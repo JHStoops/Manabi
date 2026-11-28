@@ -61,6 +61,22 @@ export const lessonEditorRoutes: FastifyPluginAsyncZod = async (app) => {
     async (request) => editor.setLessonItems(app.db, request.params.id, request.body),
   );
 
+  app.put(
+    '/authoring/lessons/:id/refreshers',
+    {
+      schema: {
+        summary: "Set the lesson's refresher items, in order (FR-041, #270)",
+        description: 'Each must be an item taught in an earlier lesson of the course.',
+        tags,
+        querystring,
+        params,
+        body: setLessonItemsRequestSchema,
+        response: { 200: lessonEditorSchema, ...errors },
+      },
+    },
+    async (request) => editor.setLessonRefreshers(app.db, request.params.id, request.body),
+  );
+
   app.get(
     '/authoring/lessons/:id/generated',
     {
@@ -88,7 +104,7 @@ export const lessonEditorRoutes: FastifyPluginAsyncZod = async (app) => {
         response: { 200: lessonPreviewSchema, ...errors },
       },
     },
-    async (request) => editor.getPreview(app.db, request.params.id),
+    async (request) => editor.getPreview(app.db, request.params.id, app.config.lessonCardDensity),
   );
 
   app.post(

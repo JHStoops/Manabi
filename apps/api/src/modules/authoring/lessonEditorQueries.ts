@@ -43,6 +43,41 @@ export async function countCourseItems(
   return row!.n;
 }
 
+/**
+ * FR-048 (#270): the active items of `ids`, each with whether an active lesson before this one on
+ * its course's path (section, unit, lesson order), drafts included, teaches it.
+ */
+export function listEarlierItems(
+  db: Queryable,
+  lessonId: number,
+  ids: readonly number[],
+): Promise<{ id: number; key: string; earlier: boolean }[]> {
+  return query(
+    db,
+    `WITH cur AS (
+       SELECT s.course_id, s.position AS sp, u.position AS up, l.position AS lp
+         FROM lessons l
+         JOIN units u ON u.id = l.unit_id
+         JOIN sections s ON s.id = u.section_id
+        WHERE l.id = $1
+     )
+     SELECT i.id, i.key, EXISTS (
+              SELECT 1
+                FROM sections s
+                JOIN units u ON u.section_id = s.id AND u.archived_at IS NULL
+                JOIN lessons l ON l.unit_id = u.id AND l.archived_at IS NULL
+                JOIN lesson_items li ON li.lesson_id = l.id
+               WHERE s.course_id = cur.course_id AND s.archived_at IS NULL
+                 AND li.item_id = i.id
+                 AND (s.position, u.position, l.position) < (cur.sp, cur.up, cur.lp)
+            ) AS earlier
+       FROM cur
+       JOIN items i ON i.course_id = cur.course_id AND i.archived_at IS NULL
+      WHERE i.id = ANY ($2::bigint[])`,
+    [lessonId, ids],
+  );
+}
+
 /** An active exercise of an active lesson; with `lock`, locked until the transaction ends. */
 export function findLessonExercise(
   db: Queryable,

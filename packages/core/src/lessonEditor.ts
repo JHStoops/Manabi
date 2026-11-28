@@ -41,11 +41,16 @@ export const lessonEditorSchema = z.object({
     sectionLevel: z.string(),
   }),
   items: z.array(itemSchema),
+  /** FR-041 (#270): items taught in earlier lessons that the author re-presents, in order. */
+  refreshers: z.array(itemSchema),
   exercises: z.array(editorExerciseSchema),
 });
 export type LessonEditor = z.infer<typeof lessonEditorSchema>;
 
-/** `PUT /authoring/lessons/:id/items`: the lesson's new items, in teaching order. */
+/**
+ * `PUT /authoring/lessons/:id/items`: the lesson's new items, in teaching order. Also the body of
+ * `PUT /authoring/lessons/:id/refreshers`, its refresher items in order (#270).
+ */
 export const setLessonItemsRequestSchema = z.object({
   itemIds: z
     .array(idSchema)

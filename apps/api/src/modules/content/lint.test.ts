@@ -34,7 +34,7 @@ async function fixture(...edits: [file: string, from: string, to: string][]): Pr
 const UNKNOWN_LESSON_ITEM: [string, string, string] = [
   'units/01-hiragana.yaml',
   'items: [ja:kana:あ, ja:kana:い]',
-  'items: [ja:kana:あ, ja:kana:ん]',
+  'items: [ja:kana:ん, ja:kana:い]',
 ];
 
 describe('pack lint file checks', () => {
@@ -144,6 +144,22 @@ describe('pack lint file checks', () => {
     ]);
     expect(await lintPack(n5First, null)).toEqual([
       notTaught('units/02-ordering.yaml:35', 'ja-en:n5:ordering:please', 'recall', 'ja:kana:あ'),
+    ]);
+  });
+
+  it('reports a refresher item not taught in an earlier published lesson (FR-041, #270)', async () => {
+    // The fixture's review lesson refreshes い from the lesson before it, which passes.
+    expect(await lintPack(FIXTURE, null)).toEqual([]);
+    const own = await fixture([
+      'units/01-hiragana.yaml',
+      'items: [ja:kana:あ, ja:kana:い]',
+      'items: [ja:kana:あ, ja:kana:い]\n    refresherItems: [ja:kana:あ, ja:word:水:みず]',
+    ]);
+    const message = (key: string) =>
+      `lesson ja-en:kana:hiragana:a-i refresher ${key} is not taught in an earlier published lesson`;
+    expect(await lintPack(own, null)).toEqual([
+      `units/01-hiragana.yaml:11: ${message('ja:kana:あ')}`,
+      `units/01-hiragana.yaml:11: ${message('ja:word:水:みず')}`,
     ]);
   });
 

@@ -11050,6 +11050,23 @@ export interface paths {
                 /** Format: date-time */
                 archivedAt: string | null;
               }[];
+              refreshers: {
+                id: number;
+                courseId: number;
+                key: string;
+                type: string;
+                levelCode: string | null;
+                data: {
+                  [key: string]: unknown;
+                };
+                overrides: {
+                  [key: string]: unknown;
+                };
+                source: string | null;
+                datasetVersion: string | null;
+                /** Format: date-time */
+                archivedAt: string | null;
+              }[];
               exercises: {
                 id: number;
                 type: string;
@@ -11262,6 +11279,270 @@ export interface paths {
                 sectionLevel: string;
               };
               items: {
+                id: number;
+                courseId: number;
+                key: string;
+                type: string;
+                levelCode: string | null;
+                data: {
+                  [key: string]: unknown;
+                };
+                overrides: {
+                  [key: string]: unknown;
+                };
+                source: string | null;
+                datasetVersion: string | null;
+                /** Format: date-time */
+                archivedAt: string | null;
+              }[];
+              refreshers: {
+                id: number;
+                courseId: number;
+                key: string;
+                type: string;
+                levelCode: string | null;
+                data: {
+                  [key: string]: unknown;
+                };
+                overrides: {
+                  [key: string]: unknown;
+                };
+                source: string | null;
+                datasetVersion: string | null;
+                /** Format: date-time */
+                archivedAt: string | null;
+              }[];
+              exercises: {
+                id: number;
+                type: string;
+                payload: {
+                  [key: string]: unknown;
+                };
+                /** @enum {string} */
+                origin: 'authored' | 'pinned';
+                key: string | null;
+                detached: boolean;
+              }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/authoring/lessons/{id}/refreshers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Set the lesson's refresher items, in order (FR-041, #270)
+     * @description Each must be an item taught in an earlier lesson of the course.
+     */
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': {
+            itemIds: number[];
+          };
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              lesson: {
+                id: number;
+                unitId: number;
+                key: string;
+                position: number;
+                /** @enum {string} */
+                type: 'kana' | 'vocabulary' | 'kanji' | 'grammar' | 'listening' | 'unit_review';
+                title: string;
+                /** @enum {string} */
+                status: 'draft' | 'published';
+                courseId: number;
+                plugin: string;
+                sectionLevel: string;
+              };
+              items: {
+                id: number;
+                courseId: number;
+                key: string;
+                type: string;
+                levelCode: string | null;
+                data: {
+                  [key: string]: unknown;
+                };
+                overrides: {
+                  [key: string]: unknown;
+                };
+                source: string | null;
+                datasetVersion: string | null;
+                /** Format: date-time */
+                archivedAt: string | null;
+              }[];
+              refreshers: {
                 id: number;
                 courseId: number;
                 key: string;
@@ -12140,6 +12421,23 @@ export interface paths {
                 sectionLevel: string;
               };
               items: {
+                id: number;
+                courseId: number;
+                key: string;
+                type: string;
+                levelCode: string | null;
+                data: {
+                  [key: string]: unknown;
+                };
+                overrides: {
+                  [key: string]: unknown;
+                };
+                source: string | null;
+                datasetVersion: string | null;
+                /** Format: date-time */
+                archivedAt: string | null;
+              }[];
+              refreshers: {
                 id: number;
                 courseId: number;
                 key: string;

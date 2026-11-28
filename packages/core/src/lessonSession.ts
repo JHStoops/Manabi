@@ -188,15 +188,18 @@ export const maxTeachingCards = (
  * FR-041, FR-048 (#256): refresher cards for items taught in earlier lessons, chosen and placed
  * among a built session's exercises. `candidates` are the earlier items (never the lesson's own),
  * most in need of a refresher first; an item gets a card only when an exercise names it, and the
- * card comes before the first exercise that does. Refreshers only fill what the density cap
- * leaves after the lesson's own cards (`existingCards`), which are never dropped. The result is in
- * showing order (by `before`, then candidate order).
+ * card comes before the first exercise that does. `authored` are the items the author added to
+ * the lesson as refreshers (#270): they come ahead of `candidates`, and one that no exercise names
+ * goes before the first exercise (owner decision on #270). Refreshers only fill what the density
+ * cap leaves after the lesson's own cards (`existingCards`), which are never dropped. The result
+ * is in showing order (by `before`, then authored, then candidate order).
  */
 export function chooseRefreshers<T extends { id: number }>(
   candidates: readonly T[],
   exercises: readonly SessionExercise[],
   existingCards: number,
   density: CardDensity = DEFAULT_CARD_DENSITY,
+  authored: readonly T[] = [],
 ): { item: T; before: number }[] {
   const budget = maxTeachingCards(exercises.length, density) - existingCards;
   if (budget <= 0) return [];
@@ -206,8 +209,8 @@ export function chooseRefreshers<T extends { id: number }>(
   });
   const chosen: { item: T; before: number; rank: number }[] = [];
   const seen = new Set<number>();
-  candidates.forEach((item, rank) => {
-    const before = firstUse.get(item.id);
+  [...authored, ...candidates].forEach((item, rank) => {
+    const before = firstUse.get(item.id) ?? (rank < authored.length ? 0 : undefined);
     if (before === undefined || seen.has(item.id) || chosen.length >= budget) return;
     seen.add(item.id);
     chosen.push({ item, before, rank });

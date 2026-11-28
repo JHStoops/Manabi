@@ -239,14 +239,15 @@ export async function lessonPinContent(
 /**
  * SDD section 6: teaching cards for the new items, then the stored exercises, filled up to 10 by
  * the plugin's generators per the lesson type's recipe. Exercises use taught items only (FR-048).
- * With a learner (`refreshers`), items from earlier lessons that the exercises use and the learner
- * is at a low stage on get refresher cards, up to the density cap (FR-041, #256).
+ * The author's refresher items get refresher cards (#270); with a learner (`refreshers.userId`),
+ * so do items from earlier lessons that the exercises use and the learner is at a low stage on,
+ * up to the density cap (FR-041, #256).
  */
 async function buildState(
   db: Queryable,
   lesson: q.LessonContextRow,
   drawing: boolean,
-  refreshers?: RefresherOptions & { userId: number },
+  refreshers?: RefresherOptions & { userId?: number },
 ): Promise<LessonSessionState> {
   const { plugin, newItems, earlierItems, context, strokeKeys, containing } = await lessonInputs(
     db,
@@ -314,16 +315,22 @@ async function buildState(
   // FR-041 (#256): a refresher card per chosen earlier item, before the first exercise that uses
   // it, after the lesson's own cards at the same place. The plain one-card form (no facet).
   const byId = new Map(earlierItems.map((i) => [i.id, i]));
-  const candidates = refreshers
-    ? (await q.listLowStageItems(db, refreshers.userId, [...byId.keys()], refreshers.maxStage)).map(
-        (r) => byId.get(r.item_id)!,
-      )
-    : [];
+  const candidates =
+    refreshers?.userId !== undefined
+      ? (
+          await q.listLowStageItems(db, refreshers.userId, [...byId.keys()], refreshers.maxStage)
+        ).map((r) => byId.get(r.item_id)!)
+      : [];
+  // #270: the author's refreshers come first; FR-048, only those an earlier lesson teaches.
+  const authored = (await q.listLessonRefreshers(db, lesson.id))
+    .map((r) => byId.get(r.id))
+    .filter((i) => i !== undefined);
   const refresherCards = chooseRefreshers(
     candidates,
     exercises,
     lessonCards.length,
     refreshers?.density,
+    authored,
   ).map(({ item, before }) => ({ item, before, refresher: true, examples: examples(item, 1) }));
   const placeOf = (card: object) => ('before' in card ? Number(card.before) : 0);
   const teachingCards = [...lessonCards, ...refresherCards]
@@ -367,7 +374,11 @@ function storedFits(context: GeneratorContext) {
  * FR-224: the lesson's session as a learner would get it, drafts included, for an admin to
  * preview. Nothing is saved: no session row, so no completion can be recorded either.
  */
-export async function previewLesson(db: Queryable, lessonId: number): Promise<LessonPreview> {
+export async function previewLesson(
+  db: Queryable,
+  lessonId: number,
+  density: CardDensity,
+): Promise<LessonPreview> {
   const lesson = await q.findLesson(db, lessonId);
   if (!lesson) throw new AppError('not_found', 'Lesson not found');
   return {
@@ -376,8 +387,8 @@ export async function previewLesson(db: Queryable, lessonId: number): Promise<Le
     lessonType: lesson.type,
     sectionLevel: lesson.level_code,
     plugin: lesson.plugin,
-    // No learner, so no refresher cards (they depend on the learner's stages, #256).
-    ...(await buildState(db, lesson, true)),
+    // No learner, so only the author's refresher cards (#270), none from stages (#256).
+    ...(await buildState(db, lesson, true, { density, maxStage: 0 })),
   };
 }
 
