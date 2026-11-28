@@ -40,7 +40,8 @@ jest.mock('../../plugins', () => {
     code: 'test',
     checkAnswer: testPlugin.checkAnswer,
     generators: { word_bank: bySentence('wb'), fill_blank: bySentence('fb') },
-    reviewFacets: () => ({ meaning: ['test_echo'] }),
+    // Reading is never asked in a challenge here, as with the real plugin's typed answers.
+    reviewFacets: () => ({ meaning: ['test_echo'], reading: ['typed_answer'] }),
     testsFacet: undefined,
   };
   return { languagePlugins: core.createLanguagePluginRegistry([japanese, test]) };
@@ -299,6 +300,52 @@ describeWithDb('unit challenge API', () => {
       },
     ]);
     expect(await sql(`SELECT * FROM item_progress WHERE item_id = $1`, [item.w2])).toEqual(notDue);
+  });
+
+  it('moves a due item up only when every due facet was asked (FR-058, FR-112)', async () => {
+    const { courseId, unit, lesson, item } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await finishUnit(userId, unit.u1!, lesson.a!);
+    // w1: only meaning due; w2: meaning and reading due, reading never asked.
+    await sql(
+      `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+       VALUES ($1, $2, 'meaning', 4, now() - interval '1 hour'),
+              ($1, $3, 'meaning', 4, now() - interval '1 hour'),
+              ($1, $3, 'reading', 4, now() - interval '1 hour')`,
+      [userId, item.w1, item.w2],
+    );
+    const body = (await start(unit.u1!, session)).json<UnitChallengeSession>();
+    await complete(body.id, session, answers(body));
+
+    expect(
+      await sql(`SELECT item_id, facet, stage FROM item_progress ORDER BY item_id, facet`),
+    ).toEqual([
+      { item_id: item.w1, facet: 'meaning', stage: 5 },
+      { item_id: item.w2, facet: 'meaning', stage: 4 },
+      { item_id: item.w2, facet: 'reading', stage: 4 },
+    ]);
+    // Every counted answer is logged; w2's show no move.
+    expect(
+      await sql(
+        `SELECT DISTINCT item_id, stage_before, stage_after FROM review_log
+          WHERE item_id = $1`,
+        [item.w2],
+      ),
+    ).toEqual([{ item_id: item.w2, stage_before: 4, stage_after: 4 }]);
+  });
+
+  it('keeps an open test-out and the challenge of one unit apart (FR-050)', async () => {
+    const { courseId, unit, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await sql(
+      `INSERT INTO lesson_sessions (user_id, unit_id, state, expires_at)
+       VALUES ($1, $2, '{"exercises": []}', now() + interval '1 hour')`,
+      [userId, unit.u1],
+    );
+    await finishUnit(userId, unit.u1!, lesson.a!);
+    const body = (await start(unit.u1!, session)).json<UnitChallengeSession>();
+    expect(body.challenge).toBe(true);
+    expect(await sql(`SELECT count(*)::int AS n FROM lesson_sessions`)).toEqual([{ n: 2 }]);
   });
 
   it('never changes unlocking, completed or skipped (FR-057)', async () => {

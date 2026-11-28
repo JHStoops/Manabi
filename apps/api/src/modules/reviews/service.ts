@@ -71,8 +71,8 @@ export async function createReviewEntries(
  * FR-058, FR-112, FR-117: answers given outside a review session (a unit challenge) that count as
  * review answers. An answer counts for each of its item's due facets that its exercise tests (the
  * plugin's facet types and `testsFacet`), and gets a review_log row; then each such item moves
- * once, up when all its counted answers were right and down when any was wrong. Items with no due
- * facet are untouched. No review XP: the session earns its own.
+ * once: down when any was wrong, up when all were right and every due facet was asked (FR-112),
+ * else not at all. Items with no due facet are untouched. No review XP: the session earns its own.
  */
 export async function applyReviewAnswers(
   db: Queryable,
@@ -107,12 +107,18 @@ export async function applyReviewAnswers(
       const row = await q.recordFacetAnswer(db, userId, itemId, a.facet, a.correct);
       before ??= row!.stage;
     }
-    const next = scheduler.next(
-      before!,
-      itemAnswers.every((a) => a.correct),
-      now,
-    );
-    await q.setItemStage(db, userId, itemId, next.stage as Stage, next.dueAt);
+    const right = itemAnswers.every((a) => a.correct);
+    // FR-112: up only when every due facet of the item was asked; untested facets keep it put.
+    const allAsked = due
+      .filter((row) => row.item_id === itemId)
+      .every((row) => itemAnswers.some((a) => a.facet === row.facet));
+    const next =
+      right && !allAsked
+        ? { stage: before!, dueAt: undefined }
+        : scheduler.next(before!, right, now);
+    if (next.dueAt !== undefined) {
+      await q.setItemStage(db, userId, itemId, next.stage as Stage, next.dueAt);
+    }
     // As in a review, the last answer's log row shows the move.
     for (const [i, a] of itemAnswers.entries()) {
       await q.insertReviewLog(db, {

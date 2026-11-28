@@ -1,4 +1,4 @@
-import type { LessonType, PublishStatus, Tile } from '@manabi/core';
+import type { LessonType, PublishStatus } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
 import type { CourseRow } from '../content/rows';
@@ -264,10 +264,6 @@ export async function listCourseLevels(db: Queryable, courseId: number): Promise
 /** FR-057, DR-13: a challenging sentence with the items its tiles link. */
 export interface ChallengeSentenceRow {
   id: number;
-  text: string;
-  tokens: Tile[];
-  translation: string;
-  grammar: string[];
   vocab_level_code: string | null;
   grammar_level_code: string | null;
   challenge_override: boolean | null;
@@ -277,7 +273,9 @@ export interface ChallengeSentenceRow {
 /**
  * FR-057, DR-13: the course's active sentences that are challenging: marked so by an author, or
  * with no override and a grammar level above the vocabulary level (by section order). The unit
- * pools are picked from these by `unitChallengePool` in core.
+ * pools are picked from these by `unitChallengePool` in core. Ids only: every path load reads it.
+ * shortcut: reads the whole course's challenging sentences per path load; filter by the levels
+ * one above completed units' sections in SQL if large imports make the path slow (NFR-02).
  */
 export function listChallengeSentences(
   db: Queryable,
@@ -291,8 +289,7 @@ export function listChallengeSentences(
         WHERE course_id = $1 AND archived_at IS NULL
         GROUP BY level_code
      )
-     SELECT s.id, s.text, s.tokens, s.translation, s.grammar, s.vocab_level_code,
-            s.grammar_level_code, s.challenge_override,
+     SELECT s.id, s.vocab_level_code, s.grammar_level_code, s.challenge_override,
             COALESCE((SELECT jsonb_agg(si.item_id ORDER BY si.item_id)
                         FROM sentence_items si WHERE si.sentence_id = s.id), '[]') AS item_ids
        FROM sentences s

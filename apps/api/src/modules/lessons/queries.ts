@@ -421,3 +421,16 @@ export async function insertIdempotencyKey(
 export function listItemsByIds(db: Queryable, itemIds: readonly number[]): Promise<ItemRow[]> {
   return query<ItemRow>(db, `SELECT * FROM items WHERE id = ANY($1::bigint[])`, [itemIds]);
 }
+
+/** FR-057: these sentences, with what generators use. */
+export function listSentencesByIds(
+  db: Queryable,
+  sentenceIds: readonly number[],
+): Promise<Pick<SentenceRow, 'id' | 'text' | 'tokens' | 'translation' | 'grammar'>[]> {
+  return query(
+    db,
+    `SELECT id, text, tokens, translation, grammar FROM sentences
+      WHERE id = ANY($1::bigint[]) ORDER BY id`,
+    [sentenceIds],
+  );
+}

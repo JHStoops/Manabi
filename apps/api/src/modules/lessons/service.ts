@@ -518,13 +518,10 @@ async function buildChallengeState(
     {
       sectionLevel: unit.level_code,
       taughtItems,
-      sentences: pool.map(({ id, text, tokens, translation, grammar }) => ({
-        id,
-        text,
-        tokens,
-        translation,
-        grammar,
-      })),
+      sentences: await q.listSentencesByIds(
+        db,
+        pool.map((s) => s.id),
+      ),
     },
     [...items.values()],
     [],
@@ -534,6 +531,8 @@ async function buildChallengeState(
     true,
     new Set(),
   );
+  // shortcut: the path offers a challenge by pool size, so a pool whose sentences make too few
+  // exercises shows the node and then answers 409; build on the path too if that happens in content.
   if (exercises.length < LESSON_MIN_EXERCISES) {
     throw new AppError('conflict', 'This unit does not have enough exercises for a challenge yet', {
       exercises: exercises.length,
