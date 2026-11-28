@@ -33,7 +33,7 @@ describe('toWordBankPayload', () => {
   });
 
   it('puts the sentence around a fill-blank blank in the prompt, and skips one with options', () => {
-    const accept = [{ text: 'は', tiles: [tile('は')] }];
+    const accept = [{ text: 'はを', tiles: [tile('は'), tile('を')] }];
     const payload = { prompt: 'I', before: 'わたし', after: 'がくせい', accept };
     expect(toWordBankPayload(FILL_BLANK_TYPE, payload, plugin)!.prompt).toBe(
       'I わたし＿＿がくせい',
@@ -41,6 +41,13 @@ describe('toWordBankPayload', () => {
     expect(
       toWordBankPayload(FILL_BLANK_TYPE, { ...payload, options: ['は', 'を'] }, plugin),
     ).toBeNull();
+  });
+
+  it('has no tile form for a single-tile answer, which the bank would give away', () => {
+    const exercise = typed([tile('みず')], 'みず');
+    expect(toWordBankPayload(exercise.type, exercise.payload, plugin)).toBeNull();
+    const none = typed([], 'みず');
+    expect(toWordBankPayload(none.type, none.payload, plugin)).toBeNull();
   });
 
   it('has no tile form for other exercise types', () => {
@@ -86,6 +93,12 @@ describe('WordBankAlternative', () => {
   it('shows the toggle below 768 px only', () => {
     setup(767);
     expect(screen.getByRole('button', { name: 'Use word bank instead' })).toBeTruthy();
+  });
+
+  it('keeps typing, with no toggle, for a single-tile answer even when the word bank is preferred', () => {
+    setup(767, true, typed([tile('みず')], 'みず'));
+    expect(screen.queryByRole('button', { name: 'Use word bank instead' })).toBeNull();
+    expect(screen.getByLabelText('typed')).toBeTruthy();
   });
 
   it('shows no toggle at 768 px and above', () => {
