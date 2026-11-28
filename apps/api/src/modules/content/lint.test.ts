@@ -88,6 +88,27 @@ describe('pack lint file checks', () => {
     ]);
   });
 
+  it("reports bad also-accepted answers in an item's data or overrides (#303)", async () => {
+    const field = (alsoAccepted: string) =>
+      fixture([
+        'items/word.yaml',
+        'meanings: [water, cold water] }] }',
+        `meanings: [water, cold water] }], alsoAccepted: ${alsoAccepted} }`,
+      ]);
+    expect(await lintPack(await field('{ meaning: [H2O], reading: [すい] }'), null)).toEqual([]);
+    for (const [bad, path] of [
+      ['{ meaning: [""] }', 'alsoAccepted.meaning.0'],
+      ['{ meaning: [H2O, h2o] }', 'alsoAccepted.meaning.1'],
+      ['{ meaning: [Cold Water] }', 'alsoAccepted.meaning.0'],
+      ['{ reading: [みず] }', 'alsoAccepted.reading.0'],
+      ['{ usage: [x] }', 'alsoAccepted'],
+    ]) {
+      expect(await lintPack(await field(bad!), null)).toEqual([
+        expect.stringContaining(`items/word.yaml:4: item ja:word:水:みず: data.${path}: `),
+      ]);
+    }
+  });
+
   it('reports grammar data problems at the front matter', async () => {
     const dir = await fixture(['grammar/wo-kudasai.md', 'pattern: 〜をください', 'pattern: 123']);
     expect(await lintPack(dir, null)).toEqual([

@@ -1,6 +1,6 @@
 import type { Item } from '@manabi/core';
 import { generators } from './generators';
-import { reviewFacets, testsFacet } from './reviewFacets';
+import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 
 describe('reviewFacets (FR-110)', () => {
   it('gives each item type its facets and their exercise types', () => {
@@ -133,5 +133,40 @@ describe('testsFacet with generated word exercises (#225)', () => {
       expect(testsFacet(meaning!, 'word', 'meaning')).toBe(true);
       expect(testsFacet(meaning!, 'word', 'reading')).toBe(false);
     }
+  });
+});
+
+describe('alsoAcceptedFacet and sentenceTypes (FR-229, #303)', () => {
+  const typed = (answerLanguage: string, tiles: { surface: string; base: string }[] = []) => ({
+    type: 'typed_answer',
+    payload: {
+      prompt: 'p',
+      answerLanguage,
+      accept: [{ text: 'a', tiles: tiles.map((t) => ({ ...t, reading: t.surface })) }],
+    },
+  });
+
+  it('takes a gloss typed in English, or a word typed as its kana reading', () => {
+    expect(alsoAcceptedFacet(typed('base'), 'kanji')).toBe('meaning');
+    expect(alsoAcceptedFacet(typed('base'), 'word')).toBe('meaning');
+    expect(alsoAcceptedFacet(typed('base'), 'kana')).toBe('reading');
+    expect(alsoAcceptedFacet(typed('target', [{ surface: 'みず', base: '水' }]), 'word')).toBe(
+      'reading',
+    );
+  });
+
+  it('takes nothing for a written-form answer, a kanji reading in a word or other types', () => {
+    expect(alsoAcceptedFacet(typed('target', [{ surface: '水', base: '水' }]), 'word')).toBeNull();
+    expect(
+      alsoAcceptedFacet(typed('target', [{ surface: 'せい', base: '生' }]), 'kanji'),
+    ).toBeNull();
+    expect(alsoAcceptedFacet(typed('base'), 'grammar')).toBeNull();
+    expect(alsoAcceptedFacet({ type: 'fill_blank', payload: {} }, 'word')).toBeNull();
+  });
+
+  it('names the sentence-based exercise types', () => {
+    expect([...sentenceTypes].sort()).toEqual(
+      ['fill_blank', 'reading_in_context', 'reorder', 'word_bank'].sort(),
+    );
   });
 });

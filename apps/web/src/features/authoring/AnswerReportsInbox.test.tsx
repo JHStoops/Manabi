@@ -36,6 +36,7 @@ function report(id: number, overrides: Partial<AnswerReport> = {}): AnswerReport
     courseTitle: 'Japanese',
     plugin: 'ja',
     reporter: 'kenji',
+    acceptScopes: ['exercise'],
     createdAt: '2026-11-20T00:00:00.000Z',
     resolvedAt: null,
     ...overrides,
@@ -91,7 +92,7 @@ describe('AnswerReportsInbox', () => {
     ).toBeTruthy();
     expect(api.POST).toHaveBeenCalledWith('/api/v1/authoring/reports/{id}/accept', {
       params: { path: { id: '1' } },
-      body: {},
+      body: { scope: 'exercise' },
     });
     expect(screen.queryByRole('button', { name: 'Accept answer 1' })).toBeNull();
     expect(screen.getByRole('status').textContent).toBe('answer 1 was added to the accept list.');
@@ -104,6 +105,52 @@ describe('AnswerReportsInbox', () => {
       body: {},
     });
     expect(screen.getByText('No open answer reports.')).toBeTruthy();
+  });
+
+  it('accepts a question about the item alone for the item (#303)', async () => {
+    const api = show([{ items: [report(1, { acceptScopes: ['item'] })], nextCursor: null }]);
+    const item = await screen.findByRole('listitem');
+    expect(item.textContent).toContain('accepting adds the answer to the item');
+    expect(item.textContent).not.toContain('accepting pins it');
+    expect(screen.queryByRole('radio')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Accept answer 1' }));
+    expect(await screen.findByText('answer 1 is now accepted for the item.')).toBeTruthy();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/authoring/reports/{id}/accept', {
+      params: { path: { id: '1' } },
+      body: { scope: 'item' },
+    });
+  });
+
+  it('defaults a sentence-based question to that sentence, and can widen it (#303)', async () => {
+    const api = show([
+      {
+        items: [
+          report(1, { acceptScopes: ['exercise', 'item'] }),
+          report(2, { acceptScopes: ['exercise', 'item'] }),
+        ],
+        nextCursor: null,
+      },
+    ]);
+    const [first, second] = await screen.findAllByRole('listitem');
+    expect(within(first!).getByRole('radio', { name: 'This sentence only' })).toHaveProperty(
+      'checked',
+      true,
+    );
+    fireEvent.click(within(first!).getByRole('button', { name: 'Accept answer 1' }));
+    await screen.findByText('answer 1 was added to the accept list.');
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/authoring/reports/{id}/accept', {
+      params: { path: { id: '1' } },
+      body: { scope: 'exercise' },
+    });
+    fireEvent.click(
+      within(second!).getByRole('radio', { name: 'This item, wherever it is asked alone' }),
+    );
+    fireEvent.click(within(second!).getByRole('button', { name: 'Accept answer 2' }));
+    await screen.findByText('answer 2 is now accepted for the item.');
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/authoring/reports/{id}/accept', {
+      params: { path: { id: '2' } },
+      body: { scope: 'item' },
+    });
   });
 
   it('keeps a report whose resolution failed, and says why', async () => {

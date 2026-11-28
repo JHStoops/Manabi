@@ -234,6 +234,20 @@ export interface LanguagePlugin {
   /** Exercise generators keyed by exercise type. */
   generators: Record<string, ExerciseGenerator>;
   /**
+   * FR-229 (#287): the exercise types whose questions are tied to a sentence. An answer reported
+   * on one is accepted for that question by default; the others ask about the item alone.
+   * Absent: none.
+   */
+  sentenceTypes?: readonly string[];
+  /**
+   * FR-229 (#303): the facet whose also-accepted answers (`alsoAccepted` in the item's data)
+   * the generator of `exercise.type` appends to this exercise's accept list, tagged
+   * `source: 'also'`, so an answer reported on it can be accepted for the item. Null when it
+   * appends none: the answer is the written form, or depends on more than the item. Absent:
+   * never.
+   */
+  alsoAcceptedFacet?(exercise: Exercise, itemType: string): ReviewFacet | null;
+  /**
    * #259, SDD section 6: whether the generator of `exercise.type` could still ask this question
    * about `item` (its payload without the accept list, as a pin records its original), comparing
    * only what the generator derives from the items themselves: prompts, terms, glosses, readings,

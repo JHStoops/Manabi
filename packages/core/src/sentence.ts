@@ -29,13 +29,15 @@ export type Tile = z.infer<typeof tileSchema>;
  * DR-12: authored answer text together with its tiles, as stored in an exercise payload.
  * `source: 'report'` marks an answer added by accepting an answer report (FR-229): a content
  * pack re-import keeps such an answer when the pack lacks it, and drops any other stored answer
- * the pack no longer lists (FR-227).
+ * the pack no longer lists (FR-227). `source: 'also'` marks an answer a generator took from the
+ * item's also-accepted answers (FR-229, #303); the feedback shows the taught answer for it.
  */
 export const answerTextSchema = z
   .object({
     text: nonEmptyTextSchema,
     tiles: z.array(tileSchema),
-    source: z.literal('report').optional(),
+    // A union of literals, not an enum: the exercise form shows a lone marker as a checkbox.
+    source: z.union([z.literal('report'), z.literal('also')]).optional(),
   })
   .strict();
 export type AnswerText = z.infer<typeof answerTextSchema>;

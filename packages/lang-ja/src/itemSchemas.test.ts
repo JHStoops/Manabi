@@ -31,6 +31,10 @@ describeSchema(
     ['uppercase romaji', { character: 'か', script: 'hiragana', romaji: 'KA' }],
     ['an unknown script', { character: 'か', script: 'kanji', romaji: 'ka' }],
     ['an extra field', { character: 'か', script: 'hiragana', romaji: 'ka', x: 1 }],
+    [
+      'an also-accepted taught sound',
+      { character: 'か', script: 'hiragana', romaji: 'ka', alsoAccepted: { reading: ['KA'] } },
+    ],
   ],
 );
 
@@ -50,8 +54,15 @@ describeSchema(
     ['a kanji with components', { ...kanji, components: ['水'] }],
     ['an astral kanji', { ...kanji, character: '𠮷' }],
     ['okurigana marked with a dot', { ...kanji, kunReadings: ['た.べる'] }],
+    ['an also-accepted meaning (#303)', { ...kanji, alsoAccepted: { meaning: ['aqua'] } }],
   ],
   [
+    // FR-228 (#303): empty, listed twice, or already taught (as answers compare).
+    ['an empty also-accepted answer', { ...kanji, alsoAccepted: { meaning: [''] } }],
+    ['a blank also-accepted answer', { ...kanji, alsoAccepted: { meaning: ['  '] } }],
+    ['a duplicate also-accepted answer', { ...kanji, alsoAccepted: { meaning: ['aqua', 'Aqua'] } }],
+    ['an also-accepted taught meaning', { ...kanji, alsoAccepted: { meaning: ['The water'] } }],
+    ['an also-accepted reading of a kanji', { ...kanji, alsoAccepted: { reading: ['すい'] } }],
     ['two characters', { ...kanji, character: '水水' }],
     ['no meanings', { ...kanji, meanings: [] }],
     ['a romaji reading', { ...kanji, onReadings: ['sui'] }],
@@ -76,8 +87,15 @@ describeSchema(
         ],
       },
     ],
+    [
+      'also-accepted meanings and readings (#303)',
+      { ...word, alsoAccepted: { meaning: ['H2O'], reading: ['すい'] } },
+    ],
   ],
   [
+    ['an also-accepted taught reading', { ...word, alsoAccepted: { reading: ['みず'] } }],
+    ['an also-accepted taught gloss', { ...word, alsoAccepted: { meaning: ['to water'] } }],
+    ['an unknown also-accepted facet', { ...word, alsoAccepted: { usage: ['x'] } }],
     ['a kanji reading', { ...word, reading: '水' }],
     ['no senses', { ...word, senses: [] }],
     ['a sense without meanings', { ...word, senses: [{ meanings: [] }] }],

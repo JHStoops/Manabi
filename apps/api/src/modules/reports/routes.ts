@@ -1,5 +1,6 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
+  acceptReportRequestSchema,
   answerReportPageSchema,
   answerReportReceiptSchema,
   answerReportSchema,
@@ -68,18 +69,21 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/authoring/reports/:id/accept',
     {
       schema: {
-        summary: "Accept a report: add its answer to the exercise's accept list",
+        summary: "Accept a report: add its answer to the item's or the exercise's accepted answers",
         description:
-          'A generated exercise is pinned first (into the lesson it was played in, or at item ' +
-          'level for reviews and test-outs), so the accept list persists.',
+          "`scope` is one of the report's `acceptScopes` (default: its first). `item` adds the " +
+          "answer to the item's also-accepted answers for the facet asked (FR-229). `exercise` " +
+          'adds it to the accept list; a generated exercise is pinned first (into the lesson it ' +
+          'was played in, or at item level for reviews and test-outs), so the list persists.',
         tags: ['authoring'],
         querystring: emptyQuerySchema,
         params: authoringIdParamsSchema,
-        body: emptyBodySchema,
+        body: acceptReportRequestSchema,
         response: { 200: answerReportSchema, ...errors },
       },
     },
-    async (request) => reports.acceptReport(app.db, scopedUserId(request), request.params.id),
+    async (request) =>
+      reports.acceptReport(app.db, scopedUserId(request), request.params.id, request.body.scope),
   );
 
   app.post(

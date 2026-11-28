@@ -16211,6 +16211,7 @@ export interface paths {
                 courseTitle: string;
                 plugin: string;
                 reporter: string | null;
+                acceptScopes: ('item' | 'exercise')[];
                 /** Format: date-time */
                 createdAt: string;
                 /** Format: date-time */
@@ -16380,8 +16381,8 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Accept a report: add its answer to the exercise's accept list
-     * @description A generated exercise is pinned first (into the lesson it was played in, or at item level for reviews and test-outs), so the accept list persists.
+     * Accept a report: add its answer to the item's or the exercise's accepted answers
+     * @description `scope` is one of the report's `acceptScopes` (default: its first). `item` adds the answer to the item's also-accepted answers for the facet asked (FR-229). `exercise` adds it to the accept list; a generated exercise is pinned first (into the lesson it was played in, or at item level for reviews and test-outs), so the list persists.
      */
     post: {
       parameters: {
@@ -16394,7 +16395,10 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/json': Record<string, never> | null;
+          'application/json': {
+            /** @enum {string} */
+            scope?: 'item' | 'exercise';
+          };
         };
       };
       responses: {
@@ -16421,6 +16425,7 @@ export interface paths {
               courseTitle: string;
               plugin: string;
               reporter: string | null;
+              acceptScopes: ('item' | 'exercise')[];
               /** Format: date-time */
               createdAt: string;
               /** Format: date-time */
@@ -16624,6 +16629,7 @@ export interface paths {
               courseTitle: string;
               plugin: string;
               reporter: string | null;
+              acceptScopes: ('item' | 'exercise')[];
               /** Format: date-time */
               createdAt: string;
               /** Format: date-time */

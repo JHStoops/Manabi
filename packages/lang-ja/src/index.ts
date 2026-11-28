@@ -7,7 +7,7 @@ import { generators } from './generators';
 import { itemSchemas } from './itemSchemas';
 import { regenerates } from './regenerates';
 import { libraryFields, searchKey } from './library';
-import { reviewFacets, testsFacet } from './reviewFacets';
+import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 import { segment } from './segment';
 import { teachingCard } from './teachingCard';
 import { readingOf, tokenize } from './tokenize';
@@ -20,7 +20,7 @@ export * from './itemSchemas';
 export { courseKana } from './kana';
 export { libraryFields, searchKey } from './library';
 export { regenerates } from './regenerates';
-export { reviewFacets, testsFacet } from './reviewFacets';
+export { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 export { segment } from './segment';
 export { readingOf, splitByScript, tokenize } from './tokenize';
 
@@ -49,6 +49,9 @@ export const japanese: LanguagePlugin = {
   teachingCard,
   // Kana and vocabulary generators (#30), EX-09 (#50), EX-10 (#219) and the kanji ones (#53).
   generators,
+  // FR-229 (#303): where an accepted report's answer goes.
+  sentenceTypes,
+  alsoAcceptedFacet,
   // #259: whether a pin's original is still generated, for the editors' detached mark.
   regenerates,
   reviewFacets,

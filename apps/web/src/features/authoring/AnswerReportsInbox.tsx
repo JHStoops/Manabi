@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AnswerReport } from '@manabi/core';
+import type { AcceptScope, AnswerReport } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Button, Section } from '../admin/ui';
 
 // FR-229, Product Spec section 11: the answer reports inbox. Open reports, oldest first; accept
-// adds the reported answer to the exercise's accept list (pinning a generated exercise first),
-// dismiss closes the report and leaves the exercise as it is.
+// adds the reported answer to the exercise's accept list (pinning a generated exercise first) or,
+// for a question about the item alone, to the item (#303); dismiss closes the report and leaves
+// the exercise as it is. A sentence-based question defaults to that sentence and can be widened.
 
 /** The accept list an author would extend: the stored exercise's, else the reported copy's. */
 function acceptList(report: AnswerReport): string[] {
@@ -24,6 +25,7 @@ export function AnswerReportsInbox() {
   const [reports, setReports] = useState<AnswerReport[] | null>(null);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
+  const [chosen, setChosen] = useState<Record<number, AcceptScope>>({});
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -54,19 +56,18 @@ export function AnswerReportsInbox() {
     setBusy(report.id);
     setMessage('');
     setError('');
+    const scope = chosen[report.id] ?? report.acceptScopes[0]!;
     try {
-      const init = { params: { path: { id: String(report.id) } }, body: {} };
+      const params = { path: { id: String(report.id) } };
       await (action === 'accept'
-        ? api.POST('/api/v1/authoring/reports/{id}/accept', init)
-        : api.POST('/api/v1/authoring/reports/{id}/dismiss', init));
+        ? api.POST('/api/v1/authoring/reports/{id}/accept', { params, body: { scope } })
+        : api.POST('/api/v1/authoring/reports/{id}/dismiss', { params, body: {} }));
       setReports((shown) => shown?.filter((r) => r.id !== report.id) ?? null);
       // The focused button goes with its report; the heading keeps keyboard users in the inbox.
       headingRef.current?.focus();
-      setMessage(
-        t(action === 'accept' ? 'authoring.reports.accepted' : 'authoring.reports.dismissed', {
-          answer: report.givenAnswer,
-        }),
-      );
+      const done =
+        action === 'dismiss' ? 'dismissed' : scope === 'item' ? 'acceptedForItem' : 'accepted';
+      setMessage(t(`authoring.reports.${done}`, { answer: report.givenAnswer }));
     } catch (err) {
       setError(apiErrorMessage(t, err));
     } finally {
@@ -87,6 +88,7 @@ export function AnswerReportsInbox() {
         <ul>
           {reports.map((report) => {
             const prompt = report.exercisePayload.prompt;
+            const scope = chosen[report.id] ?? report.acceptScopes[0];
             return (
               <li key={report.id}>
                 <p>
@@ -103,7 +105,26 @@ export function AnswerReportsInbox() {
                 <p>
                   {t('authoring.reports.acceptList')} <span>{acceptList(report).join(', ')}</span>
                 </p>
-                {report.exerciseId === null && <p>{t('authoring.reports.generated')}</p>}
+                {report.acceptScopes.length > 1 ? (
+                  <fieldset>
+                    <legend>{t('authoring.reports.scope')}</legend>
+                    {report.acceptScopes.map((option) => (
+                      <label key={option}>
+                        <input
+                          type="radio"
+                          name={`scope-${report.id}`}
+                          checked={scope === option}
+                          onChange={() => setChosen((c) => ({ ...c, [report.id]: option }))}
+                        />
+                        {t(`authoring.reports.scopes.${option}`)}
+                      </label>
+                    ))}
+                  </fieldset>
+                ) : scope === 'item' ? (
+                  <p>{t('authoring.reports.forItem')}</p>
+                ) : (
+                  report.exerciseId === null && <p>{t('authoring.reports.generated')}</p>
+                )}
                 <Button
                   type="button"
                   aria-label={t('authoring.reports.accept', { answer: report.givenAnswer })}

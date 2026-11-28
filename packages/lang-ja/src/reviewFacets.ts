@@ -4,6 +4,7 @@ import {
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
   TYPED_ANSWER_TYPE,
+  WORD_BANK_TYPE,
 } from '@manabi/core';
 import type { ChoicePayload, LanguagePlugin, TypedAnswerPayload } from '@manabi/core';
 import { effective, KANA_ONLY } from './generators';
@@ -37,6 +38,47 @@ export const reviewFacets: LanguagePlugin['reviewFacets'] = (itemType, item) => 
   return Object.fromEntries(Object.entries(facets).filter(([facet]) => facet !== 'reading'));
 };
 
+/** A word's typed answer that asks its reading: kana tiles spelling a word written with kanji. */
+function asksReading({ answerLanguage, accept }: TypedAnswerPayload): boolean {
+  const tiles = accept[0]?.tiles ?? [];
+  return (
+    answerLanguage === 'target' &&
+    tiles.length > 0 &&
+    tiles.every((t) => KANA_ONLY.test(t.surface)) &&
+    tiles.some((t) => !KANA_ONLY.test(t.base))
+  );
+}
+
+/** FR-229 (#287): EX-03 word bank, EX-05 fill the blank, EX-06 reorder, EX-09 reading in context. */
+export const sentenceTypes = [
+  WORD_BANK_TYPE,
+  FILL_BLANK_TYPE,
+  REORDER_TYPE,
+  READING_IN_CONTEXT_TYPE,
+] as const;
+
+/**
+ * FR-229 (#303): a generated typed answer takes the item's also-accepted answers when it asks
+ * the gloss in English (a kana's sound is its reading facet) or a word's kana reading. Other
+ * answers are the written form, or a kanji's reading in one word (owner decision on #303), so a
+ * report on them keeps the pin.
+ */
+export const alsoAcceptedFacet: NonNullable<LanguagePlugin['alsoAcceptedFacet']> = (
+  exercise,
+  itemType,
+) => {
+  if (exercise.type !== TYPED_ANSWER_TYPE) return null;
+  const payload = exercise.payload as TypedAnswerPayload;
+  if (payload.answerLanguage === 'base') {
+    return itemType === 'kana'
+      ? 'reading'
+      : ['kanji', 'word'].includes(itemType)
+        ? 'meaning'
+        : null;
+  }
+  return itemType === 'word' && asksReading(payload) ? 'reading' : null;
+};
+
 /**
  * A stored exercise reviews a kanji's meaning only when it plainly asks for it: a typed answer in
  * English, or a choice among items (generated meaning choices name their options' items; an
@@ -52,14 +94,7 @@ export const testsFacet: NonNullable<LanguagePlugin['testsFacet']> = (
   facet,
 ) => {
   if (itemType === 'word' && exercise.type === TYPED_ANSWER_TYPE) {
-    const { answerLanguage, accept } = exercise.payload as TypedAnswerPayload;
-    const tiles = accept[0]?.tiles ?? [];
-    const asksReading =
-      answerLanguage === 'target' &&
-      tiles.length > 0 &&
-      tiles.every((t) => KANA_ONLY.test(t.surface)) &&
-      tiles.some((t) => !KANA_ONLY.test(t.base));
-    return (facet === 'reading') === asksReading;
+    return (facet === 'reading') === asksReading(exercise.payload as TypedAnswerPayload);
   }
   if (itemType !== 'kanji' || facet !== 'meaning') return true;
   if (exercise.type === TYPED_ANSWER_TYPE) {

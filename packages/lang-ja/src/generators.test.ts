@@ -502,3 +502,93 @@ describe('EX-05 and EX-06 from a sentence (FR-057)', () => {
     expect(generators.fill_blank!(words[1]!, n5Context)).toEqual([]);
   });
 });
+
+describe('also-accepted answers (FR-229, #303)', () => {
+  // 生 is taught as "life, birth"; "raw" was accepted from a report on an isolated question.
+  const life = {
+    ...item('kanji', 'N5', {
+      character: '生',
+      meanings: ['life', 'birth'],
+      onReadings: ['セイ'],
+      kunReadings: ['い.きる'],
+      strokeCount: 5,
+      components: ['生'],
+    }),
+    overrides: { alsoAccepted: { meaning: ['raw'] } },
+  };
+  const lifeWord = {
+    ...word('生', 'せい', 'life'),
+    overrides: { alsoAccepted: { meaning: ['raw'], reading: ['なま'] } },
+  };
+  const lifeSentence: GeneratorSentence = {
+    id: 10,
+    text: '生を見る。',
+    tokens: [
+      { surface: '生', base: '生', reading: 'せい', itemId: lifeWord.id },
+      { surface: 'を', base: 'を', reading: 'を' },
+      { surface: '見る', base: '見る', reading: 'みる' },
+    ],
+    translation: 'I see life.',
+    grammar: [],
+  };
+  const ctx = {
+    ...context('N5', [...meaningKanji, life, lifeWord, ...words]),
+    sentences: [lifeSentence],
+  };
+  const grade = (e: Exercise, answer: string) =>
+    gradeResponse(e, { attempts: [answer] }, japanese).result;
+
+  it('are accepted, tagged, by an isolated typed question about the meaning', () => {
+    for (const target of [life, lifeWord]) {
+      const typed = runs('typed_answer', target, ctx).filter(
+        (e) => (e.payload as { answerLanguage: string }).answerLanguage === 'base',
+      );
+      expect(typed.length).toBeGreaterThan(0);
+      for (const e of typed) {
+        expect((e.payload as { accept: unknown[] }).accept).toContainEqual({
+          text: 'raw',
+          tiles: [],
+          source: 'also',
+        });
+        expect(grade(e, 'raw')).toBe('correct');
+        expect(japanese.alsoAcceptedFacet!(e, target.type)).toBe('meaning');
+      }
+    }
+  });
+
+  it('never become a choice option, a prompt or the written-form answer', () => {
+    const exercises = [life, lifeWord, ...meaningKanji].flatMap((target) => [
+      ...runs('choice', target, ctx),
+      ...runs('match_pairs', target, ctx),
+      ...runs('typed_answer', target, ctx),
+    ]);
+    expect(exercises.some((e) => e.type === 'choice')).toBe(true);
+    for (const e of exercises.filter((e) => e.type !== 'typed_answer')) {
+      expect(JSON.stringify(e.payload)).not.toContain('raw');
+    }
+    for (const e of exercises.filter((e) => e.type === 'typed_answer')) {
+      const p = e.payload as { prompt: string; answerLanguage: string };
+      expect(p.prompt).not.toContain('raw');
+      if (p.answerLanguage === 'target') expect(grade(e, 'raw')).toBe('wrong');
+    }
+  });
+
+  it('are not accepted by a sentence-based question', () => {
+    const [blank] = generators.fill_blank!(lifeWord, ctx);
+    expect(blank).toBeDefined();
+    expect(grade(blank!, 'raw')).toBe('wrong');
+    expect(grade(blank!, 'なま')).toBe('wrong');
+    expect(japanese.alsoAcceptedFacet!(blank!, 'word')).toBeNull();
+  });
+
+  it('count for the facet they are listed under only', () => {
+    const [reading] = generators.typed_answer!(lifeWord, { ...ctx, facet: 'reading' });
+    expect(grade(reading!, 'なま')).toBe('correct');
+    expect(grade(reading!, 'raw')).toBe('wrong');
+    expect(japanese.alsoAcceptedFacet!(reading!, 'word')).toBe('reading');
+    // The original answer stays first, so the exercise still reviews the reading facet.
+    expect(japanese.testsFacet!(reading!, 'word', 'reading')).toBe(true);
+    for (const e of runs('typed_answer', lifeWord, ctx))
+      expect(grade(e, 'なま')).not.toBe('correct');
+  });
+});
