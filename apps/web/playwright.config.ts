@@ -7,6 +7,9 @@ process.env.E2E_ADMIN_PASSWORD ??= randomBytes(12).toString('hex');
 
 const port = 4173;
 
+/** The admin's signed-in state, written by e2e/auth.setup.ts; gitignored. */
+export const ADMIN_STATE = join(__dirname, 'e2e/.auth/admin.json');
+
 // Runs against the production build served by the real API (as in Compose), on a scratch
 // database that is wiped and seeded with the kana fixture pack at every start.
 // E2E_DATABASE_URL must name a throwaway database, e.g. postgres://manabi:manabi@localhost:5432/manabi_e2e.
@@ -18,8 +21,17 @@ export default defineConfig({
   retries: 0,
   use: { baseURL: `http://localhost:${port}`, screenshot: 'only-on-failure' },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'setup', testMatch: /auth\.setup\.ts/ },
+    {
+      name: 'desktop',
+      use: { ...devices['Desktop Chrome'], storageState: ADMIN_STATE },
+      dependencies: ['setup'],
+    },
+    {
+      name: 'mobile',
+      use: { ...devices['Pixel 7'], storageState: ADMIN_STATE },
+      dependencies: ['setup'],
+    },
   ],
   webServer: {
     command: [
