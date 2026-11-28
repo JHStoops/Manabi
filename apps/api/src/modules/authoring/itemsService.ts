@@ -17,6 +17,7 @@ import { insertItem, replaceRelatedLinks, setItemOverrides } from '../content/qu
 import { findItemIds } from '../imports/queries';
 import { refreshGrammarLevelsOf } from './sentencesQueries';
 import { refreshLibraryFields } from '../library/service';
+import { syncEditedItemFacets } from '../reviews/service';
 import * as q from './itemsQueries';
 
 // FR-221, DR-06, DR-09: the item editor. Author edits go to `items.overrides` only, so the
@@ -134,6 +135,7 @@ export async function updateItemOverrides(
       await replaceRelatedLinks(db, id, await relatedIds(db, row.course_id, row.key, related));
     }
     await refreshLibraryFields(db, row.course_id, [row.key]);
+    await syncEditedItemFacets(db, row.course_id, [row.key]);
     return view((await q.findItem(db, id))!);
   });
 }

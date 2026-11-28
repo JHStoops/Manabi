@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { LessonSession } from '@manabi/core';
-import { answer, dismissAchievements, FIRST_LESSON_ACHIEVEMENTS } from './helpers';
+import {
+  answer,
+  uniqueUsername,
+  useOwnClientIp,
+  dismissAchievements,
+  FIRST_LESSON_ACHIEVEMENTS,
+} from './helpers';
 
 // NFR-32, FR-001, FR-051: an admin invites, the invitee accepts, enrolls and finishes the first
 // kana lesson of the fixture pack, then sees XP on the results and the streak on the Learn tab.
@@ -12,10 +18,8 @@ const FLOW_BUDGET_MS = 60_000;
 
 test('invite to first lesson', async ({ page }, testInfo) => {
   // FR-001: the admin creates an invite and copies its link.
-  await page.goto('/sign-in');
-  await page.getByLabel('Username or email').fill('e2eadmin');
-  await page.getByLabel('Password').fill(process.env.E2E_ADMIN_PASSWORD!);
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await useOwnClientIp(page);
+  await page.goto('/');
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Admin' }).click();
   await page.getByRole('button', { name: 'Create invite' }).click();
   const link = await page.getByLabel('Invite link').inputValue();
@@ -24,7 +28,7 @@ test('invite to first lesson', async ({ page }, testInfo) => {
   await page.context().clearCookies();
   const started = Date.now();
   await page.goto(new URL(link).pathname);
-  await page.getByLabel('Username').fill(`e2e-${testInfo.project.name}`);
+  await page.getByLabel('Username').fill(uniqueUsername('firstlesson', testInfo));
   await page.getByLabel('Display name').fill('E2E Learner');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByLabel('Confirm password').fill(PASSWORD);

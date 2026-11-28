@@ -19,6 +19,7 @@ import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { languagePlugins } from '../../plugins';
 import { refreshLibraryFields } from '../library/service';
+import { syncEditedItemFacets } from '../reviews/service';
 import { findCourseByKey, listBlockedWords } from '../content/queries';
 import {
   archiveBlockedSentences,
@@ -95,6 +96,12 @@ async function importItems(
       items,
     });
     await refreshLibraryFields(
+      db,
+      course.id,
+      items.map((item) => item.key),
+    );
+    // #282: review entries follow the re-imported items' facets (SDD section 6).
+    await syncEditedItemFacets(
       db,
       course.id,
       items.map((item) => item.key),

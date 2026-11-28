@@ -88,12 +88,37 @@ export async function insertReviewEntries(
 }
 
 /** FR-110: the items that are in anyone's reviews, with their course's plugin. */
-export function listItemsInReviews(db: Queryable): Promise<(ItemRow & { plugin: string })[]> {
+export function listItemsInReviews(
+  db: Queryable,
+  /** Only these items of one course; every course's when absent. */
+  only?: { courseId: number; keys: readonly string[] },
+): Promise<(ItemRow & { plugin: string })[]> {
   return query<ItemRow & { plugin: string }>(
     db,
     `SELECT i.*, c.plugin FROM items i JOIN courses c ON c.id = i.course_id
       WHERE i.archived_at IS NULL
+        AND ($1::bigint IS NULL OR (i.course_id = $1 AND i.key = ANY ($2::text[])))
         AND EXISTS (SELECT 1 FROM item_progress p WHERE p.item_id = i.id)`,
+    [only?.courseId ?? null, only?.keys ?? null],
+  );
+}
+
+/**
+ * #282, FR-112: deletes every learner's entries of these items for a facet `facets` does not list
+ * for the item (the plugin no longer returns it). review_log rows are kept (append-only).
+ */
+export async function deleteFacetsNotIn(
+  db: Queryable,
+  itemIds: readonly number[],
+  facets: readonly { itemId: number; facet: string }[],
+): Promise<void> {
+  await query(
+    db,
+    `DELETE FROM item_progress p
+      WHERE p.item_id = ANY ($1::bigint[])
+        AND NOT EXISTS (SELECT 1 FROM unnest($2::bigint[], $3::text[]) AS f (item_id, facet)
+                         WHERE f.item_id = p.item_id AND f.facet = p.facet)`,
+    [itemIds, facets.map((f) => f.itemId), facets.map((f) => f.facet)],
   );
 }
 

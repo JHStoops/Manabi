@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { expect } from '@playwright/test';
 import type { Page, TestInfo } from '@playwright/test';
 import pg from 'pg';
@@ -18,12 +19,22 @@ export function uniqueUsername(spec: string, testInfo: TestInfo): string {
   return `e2e-${spec}-${testInfo.project.name}-${run}`;
 }
 
+/**
+ * NFR-12: the API limits invites accepted per client address, 10 per 15 minutes. The server
+ * trusts one proxy hop (IF-08, as behind the owner's Nginx Proxy Manager), so each test appears
+ * as its own client by sending its own X-Forwarded-For; the production limiter stays as it is.
+ * Relies on the default TRUST_PROXY=1; with 0 every test shares one address and the limit returns.
+ */
+export async function useOwnClientIp(page: Page) {
+  const [a, b, c] = randomBytes(3);
+  await page.context().setExtraHTTPHeaders({ 'X-Forwarded-For': `10.${a}.${b}.${c}` });
+}
+
 /** FR-001: the admin creates an invite; the invitee accepts it and ends up signed in. */
 export async function createLearner(page: Page, username: string) {
-  await page.goto('/sign-in');
-  await page.getByLabel('Username or email').fill('e2eadmin');
-  await page.getByLabel('Password').fill(process.env.E2E_ADMIN_PASSWORD!);
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  // Starts signed in as the admin (storageState from auth.setup.ts).
+  await useOwnClientIp(page);
+  await page.goto('/');
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Admin' }).click();
   await page.getByRole('button', { name: 'Create invite' }).click();
   const link = await page.getByLabel('Invite link').inputValue();
@@ -124,10 +135,6 @@ export async function playLesson(page: Page, session: LessonSession) {
   }
   for (const exercise of session.exercises) await answer(page, exercise);
 }
-
-// Every test signs the admin in once to make its invite, and the API allows 10 login attempts
-// per 15 minutes (NFR-12), counting the successful ones. A run uses 2 per spec (desktop and
-// mobile), so a fifth spec, or --repeat-each against one server, needs a shared admin session.
 
 /** One stroke of a character as Hanzi Writer data: its median, in a 1024 x 1024 space, y up. */
 export type Median = Array<[number, number]>;
