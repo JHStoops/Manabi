@@ -23,6 +23,7 @@ export function uniqueUsername(spec: string, testInfo: TestInfo): string {
  * NFR-12: the API limits invites accepted per client address, 10 per 15 minutes. The server
  * trusts one proxy hop (IF-08, as behind the owner's Nginx Proxy Manager), so each test appears
  * as its own client by sending its own X-Forwarded-For; the production limiter stays as it is.
+ * Relies on the default TRUST_PROXY=1; with 0 every test shares one address and the limit returns.
  */
 export async function useOwnClientIp(page: Page) {
   const [a, b, c] = randomBytes(3);
