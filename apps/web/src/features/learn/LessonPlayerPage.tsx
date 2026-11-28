@@ -328,7 +328,8 @@ function answerTiles(payload: unknown): Tile[] {
 
 /**
  * FR-046, FR-047, FR-168, Product Spec section 4: the full-screen lesson player. At
- * `/unit/:unitId/test-out` it plays the unit's test-out instead (FR-024).
+ * `/unit/:unitId/test-out` it plays the unit's test-out instead (FR-024), and at
+ * `/unit/:unitId/challenge` the unit's challenge (FR-057, FR-058).
  */
 /**
  * FR-053's accuracy, computed here for a preview (FR-224), which records nothing: the whole
@@ -359,10 +360,13 @@ const unknownPlugin = (session: PlayerSession) =>
 export default function LessonPlayerPage({
   preview = false,
   review = false,
+  challenge = false,
 }: {
   preview?: boolean;
   /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
   review?: boolean;
+  /** FR-057: plays the unit's challenge at /unit/:unitId/challenge. */
+  challenge?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
@@ -384,9 +388,11 @@ export default function LessonPlayerPage({
       ? api.POST('/api/v1/reviews/sessions', { body: {} })
       : preview
         ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-        : unitId
-          ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-          : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+        : challenge
+          ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+          : unitId
+            ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+            : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -402,7 +408,7 @@ export default function LessonPlayerPage({
     return () => {
       current = false;
     };
-  }, [api, lessonId, unitId, preview, review]);
+  }, [api, lessonId, unitId, preview, review, challenge]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
   const { responses } = state;
@@ -415,8 +421,9 @@ export default function LessonPlayerPage({
     }
     let current = true;
     const params = { path: { id: String(session.id) } };
+    // FR-058: a challenge completes like a lesson.
     const done: Promise<PlayerCompletion> =
-      'unitId' in session
+      'unitId' in session && !('challenge' in session)
         ? api.POST('/api/v1/test-out-sessions/{id}/complete', {
             params,
             body,
@@ -588,6 +595,14 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'challenge' in session) {
+    content = (
+      <>
+        <h1>{t('challenge.title', { unit: session.unitTitle })}</h1>
+        <p>{t('challenge.intro', { count: session.exercises.length })}</p>
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'unitId' in session) {
     // FR-024: a test-out names its unit, length and pass mark.
     content = (
@@ -706,7 +721,9 @@ export default function LessonPlayerPage({
             ? t(completion.passed ? 'testOut.passed' : 'testOut.failed', {
                 pass: TEST_OUT_PASS_ACCURACY,
               })
-            : t('area.lesson')}
+            : 'unitId' in completion
+              ? t('challenge.done')
+              : t('area.lesson')}
         </h1>
         <p>{t('player.accuracy', { accuracy: completion.accuracy })}</p>
         {'xpEarned' in completion ? (

@@ -9,7 +9,8 @@ import { readableOn, tapTarget } from '../../theme';
 import { apiErrorMessage } from '../auth/ui';
 import { CoursePathProvider, useCoursePath, useCoursePathDispatch } from './coursePath';
 
-type PathLesson = CoursePath['sections'][number]['units'][number]['lessons'][number];
+type PathUnit = CoursePath['sections'][number]['units'][number];
+type PathLesson = PathUnit['lessons'][number];
 
 // NFR-31: state is carried by an icon and the accessible label, never by color alone.
 export const stateIcons: Record<LessonState, string> = {
@@ -200,6 +201,37 @@ function LessonNode(props: { lesson: PathLesson; color: string; offset: number }
   );
 }
 
+/**
+ * FR-057: a completed unit's optional challenge, after its last lesson (the unit review). It
+ * shows only when the path offers it, and is marked done once completed; it unlocks nothing.
+ */
+function ChallengeNode(props: { unit: PathUnit; offset: number }) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const navigate = useNavigate();
+  const state = props.unit.challengeCompleted ? 'completed' : 'available';
+  return (
+    <li>
+      <Node
+        type="button"
+        nodeColor={theme.colors.primary}
+        windOffset={props.offset}
+        lessonState={state}
+        data-state={state}
+        aria-label={t('learn.challengeLabel', {
+          title: props.unit.title,
+          state: t(`learn.state.${state}`),
+        })}
+        onClick={() => navigate(`/unit/${props.unit.id}/challenge`)}
+      >
+        <span aria-hidden="true">
+          {props.unit.challengeCompleted ? stateIcons.completed : '⚡'}
+        </span>
+      </Node>
+    </li>
+  );
+}
+
 function CourseHeader() {
   const { t } = useTranslation();
   const api = useApi();
@@ -379,6 +411,9 @@ function PathScreen() {
                         offset={winding[n++ % winding.length]!}
                       />
                     ))}
+                    {unit.challengeAvailable && (
+                      <ChallengeNode unit={unit} offset={winding[n++ % winding.length]!} />
+                    )}
                   </ol>
                 </section>
               ))}

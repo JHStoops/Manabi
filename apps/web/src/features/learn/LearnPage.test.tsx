@@ -54,6 +54,8 @@ const pathOf = (c: CourseListEntry, lessons: ReturnType<typeof lesson>[]): Cours
           title: 'Unit 1',
           status: 'published',
           testOutAvailable: false,
+          challengeAvailable: false,
+          challengeCompleted: false,
           lessons,
         },
       ],
@@ -114,6 +116,7 @@ function show(api: ReturnType<typeof fakeApi>) {
               <Route path="/learn" element={<LearnPage />} />
               <Route path="/lesson/:lessonId" element={<p>lesson intro</p>} />
               <Route path="/unit/:unitId/test-out" element={<p>test-out</p>} />
+              <Route path="/unit/:unitId/challenge" element={<p>challenge</p>} />
             </Routes>
           </MemoryRouter>
         </AppThemeProvider>
@@ -226,6 +229,34 @@ describe('LearnPage', () => {
     show(api);
     await screen.findAllByRole('button', { name: /^Greetings/ });
     expect(screen.queryByRole('link', { name: /^Test out/ })).toBeNull();
+  });
+
+  // FR-057
+  it('shows the Challenge node only when the path offers it, with an accessible label', async () => {
+    const api = fakeApi([japanese]);
+    const unit = paths['1']!.sections[0]!.units[0]!;
+    show(api);
+    await screen.findAllByRole('button', { name: /^Greetings/ });
+    expect(screen.queryByRole('button', { name: /^Challenge/ })).toBeNull();
+
+    Object.assign(unit, { challengeAvailable: true, challengeCompleted: true });
+    try {
+      show(api);
+      expect(
+        await screen.findByRole('button', {
+          name: 'Challenge for Unit 1, optional, completed',
+        }),
+      ).toBeTruthy();
+      unit.challengeCompleted = false;
+      show(api);
+      const nodes = await screen.findAllByRole('button', {
+        name: 'Challenge for Unit 1, optional, available',
+      });
+      fireEvent.click(nodes.at(-1)!);
+      expect(await screen.findByText('challenge')).toBeTruthy();
+    } finally {
+      Object.assign(unit, { challengeAvailable: false, challengeCompleted: false });
+    }
   });
 
   it('switching course makes it active and reloads the path', async () => {

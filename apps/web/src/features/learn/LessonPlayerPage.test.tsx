@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
-import type { Item, LessonSession, TestOutSession } from '@manabi/core';
+import type { Item, LessonSession, TestOutSession, UnitChallengeSession } from '@manabi/core';
 import { TEST_EXERCISE_TYPE } from '@manabi/core/src/testExerciseType';
 import type * as TestType from '@manabi/core/src/testExerciseType';
 import type * as LangJa from '@manabi/lang-ja';
@@ -83,6 +83,7 @@ function show(
             <Routes>
               <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
               <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
+              <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
               <Route
                 path="/authoring/lessons/:lessonId/preview"
                 element={<LessonPlayerPage preview />}
@@ -732,6 +733,52 @@ describe('LessonPlayerPage test-out', () => {
     await play(false);
     expect(screen.getByRole('heading', { name: /you need 85% to pass/ })).toBeTruthy();
     expect(screen.getByText('Accuracy 80%')).toBeTruthy();
+  });
+});
+
+// FR-057, FR-058: the unit challenge, played by the same player and completed like a lesson.
+describe('LessonPlayerPage challenge', () => {
+  const challenge: UnitChallengeSession = {
+    id: 11,
+    challenge: true,
+    unitId: 5,
+    unitTitle: 'Greetings',
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    sectionLevel: 'N5',
+    plugin: 'ja',
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type c${i}`, answer: `c${i}` },
+    })),
+  };
+
+  it('starts from the unit, completes as a lesson session, and shows its XP', async () => {
+    const result = { unitId: 5, accuracy: 100, xpEarned: 23, totalXp: 23, level: 1, path: {} };
+    const api = show(
+      jest.fn((path: string) =>
+        Promise.resolve(path === '/api/v1/units/{id}/challenge' ? challenge : result),
+      ),
+      '/unit/5/challenge',
+    );
+    expect(await screen.findByRole('heading', { name: 'Challenge: Greetings' })).toBeTruthy();
+    expect(screen.getByText(/10 exercises with grammar from the next level/)).toBeTruthy();
+    fireEvent.click(button('Start'));
+    for (let i = 0; i < 10; i++) {
+      await answer(`c${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('link', { name: 'Done' });
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/units/{id}/challenge', {
+      params: { path: { id: '5' } },
+      body: {},
+    });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '11' } },
+      body: { responses: challenge.exercises.map((_, i) => ({ attempts: [`c${i}`] })) },
+      idempotencyKey: 'lesson-session-11',
+    });
+    expect(screen.getByRole('heading', { name: 'Challenge complete!' })).toBeTruthy();
+    expect(screen.getByText('+23 XP')).toBeTruthy();
   });
 });
 

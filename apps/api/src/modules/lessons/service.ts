@@ -18,7 +18,6 @@ import {
   learnerSettingsSchema,
   TEACHING_CARD_MAX_WORDS,
   chooseRefreshers,
-  lessonCompletionSchema,
   isFlowCard,
   lessonFlows,
   lessonRecipes,

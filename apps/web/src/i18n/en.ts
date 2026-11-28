@@ -566,6 +566,14 @@ export const en = {
     },
     state: { locked: 'locked', available: 'available', completed: 'completed' },
     testOut: 'Test out of {{title}}',
+    // FR-057: the optional unit challenge node.
+    challengeLabel: 'Challenge for {{title}}, optional, {{state}}',
+  },
+  // FR-057, FR-058: the unit challenge, played by the lesson player.
+  challenge: {
+    title: 'Challenge: {{unit}}',
+    intro: 'Optional: {{count}} exercises with grammar from the next level. Earn extra XP.',
+    done: 'Challenge complete!',
   },
   // FR-024: the unit test-out, played by the lesson player.
   testOut: {
