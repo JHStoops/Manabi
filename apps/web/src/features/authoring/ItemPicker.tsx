@@ -6,8 +6,9 @@ import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Button, Form } from '../admin/ui';
 
-// Product Spec section 11: choose the lesson's new items. Search the course's items by key, add
-// them, and order or remove the chosen ones; `onChange` gets the new ids in teaching order.
+// Product Spec section 11: choose the lesson's new items, or its refresher items (#270). Search
+// the course's items by key, add them, and order or remove the chosen ones; `onChange` gets the
+// new ids in order.
 
 export function ItemPicker(props: {
   courseId: number;
@@ -15,6 +16,8 @@ export function ItemPicker(props: {
   plugin: LanguagePlugin | undefined;
   sectionLevel: string;
   onChange: (itemIds: number[]) => void;
+  /** #270: the picker for refresher items instead of new items. */
+  refreshers?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
@@ -47,11 +50,15 @@ export function ItemPicker(props: {
     props.onChange(next);
   };
 
+  const headingId = props.refreshers ? 'lesson-refreshers' : 'lesson-items';
   return (
-    <section aria-labelledby="lesson-items">
-      <h2 id="lesson-items">{t('lessonEditor.items')}</h2>
+    <section aria-labelledby={headingId}>
+      <h2 id={headingId}>
+        {t(props.refreshers ? 'lessonEditor.refreshers' : 'lessonEditor.items')}
+      </h2>
+      {props.refreshers && <p>{t('lessonEditor.refreshersHint')}</p>}
       {props.items.length === 0 ? (
-        <p>{t('lessonEditor.noItems')}</p>
+        <p>{t(props.refreshers ? 'lessonEditor.noRefreshers' : 'lessonEditor.noItems')}</p>
       ) : (
         <ol>
           {props.items.map((item, i) => (

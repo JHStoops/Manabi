@@ -259,6 +259,47 @@ describeWithDb('lesson sessions API', () => {
     ]);
   });
 
+  it("places the author's refresher items first, upfront when no exercise names one (FR-041, #270)", async () => {
+    await current?.close();
+    current = await testApp({ pool: pool(), env: { LESSON_CARDS_PER_EXERCISES: '2/10' } });
+    app = current.app;
+    const { lesson, item } = await seed();
+    const { userId, session } = await signIn('aiko');
+    await complete(userId, lesson.l1!);
+    await complete(userId, lesson.l2!);
+    // w2 is low-stage, but the author's two refreshers fill the cap of 2 cards first.
+    await sql(
+      `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+       VALUES ($1, $2, 'meaning', 1, now())`,
+      [userId, item.w2],
+    );
+    // The grammar lesson's 10 stored exercises: two name w2, the rest w3; none names w1.
+    for (let position = 0; position < 10; position++) {
+      await sql(
+        `INSERT INTO exercises (lesson_id, key, position, type, payload, origin)
+         VALUES ($1, $2, $3, 'choice', $4, 'authored')`,
+        [
+          lesson.g,
+          `e${position}`,
+          position,
+          { prompt: `p${position}`, options: [{ itemId: position < 2 ? item.w2 : item.w3 }] },
+        ],
+      );
+    }
+    // w4 is taught later (l3), so it is never shown even if stored as a refresher.
+    await sql(
+      `INSERT INTO lesson_refresher_items (lesson_id, item_id, position)
+       VALUES ($1, $2, 0), ($1, $3, 1), ($1, $4, 2)`,
+      [lesson.g, item.w4, item.w3, item.w1],
+    );
+
+    const body = (await start(lesson.g!, session)).json<LessonSession>();
+    expect(body.teachingCards.map((c) => [c.item.id, c.refresher, c.before])).toEqual([
+      [item.w1, true, 0],
+      [item.w3, true, 2],
+    ]);
+  });
+
   it('shows no refresher cards with REFRESHER_MAX_STAGE=0 (#256)', async () => {
     await current?.close();
     current = await testApp({ pool: pool(), env: { REFRESHER_MAX_STAGE: '0' } });

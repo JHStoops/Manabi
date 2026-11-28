@@ -177,6 +177,17 @@ export function listLessonItems(db: Queryable, lessonId: number): Promise<ItemRo
   );
 }
 
+/** FR-041 (#270): the lesson's authored refresher items in order (active items only). */
+export function listLessonRefreshers(db: Queryable, lessonId: number): Promise<ItemRow[]> {
+  return query<ItemRow>(
+    db,
+    `SELECT i.* FROM lesson_refresher_items r JOIN items i ON i.id = r.item_id
+      WHERE r.lesson_id = $1 AND i.archived_at IS NULL
+      ORDER BY r.position`,
+    [lessonId],
+  );
+}
+
 /** FR-072, FR-077: the keys of these items that have stroke data, so they can be drawn. */
 export async function listStrokeItemKeys(db: Queryable, itemIds: readonly number[]) {
   const rows = await query<{ key: string }>(

@@ -49,7 +49,8 @@ export type PackExercise = z.infer<typeof packExerciseSchema>;
 
 /**
  * One lesson inside a unit file. `items` are the keys of the new items it teaches, in order;
- * `exercises` its authored exercises, in order.
+ * `refresherItems` the keys of items taught in earlier lessons it re-presents on refresher cards
+ * (FR-041, #270), in order; `exercises` its authored exercises, in order.
  */
 export const packLessonSchema = z
   .object({
@@ -58,6 +59,8 @@ export const packLessonSchema = z
     title: nonEmptyTextSchema,
     status: publishStatusSchema.default('draft'),
     items: z.array(stableKeySchema).default([]),
+    // Optional, so exports leave it out of lessons that have none.
+    refresherItems: z.array(stableKeySchema).optional(),
     exercises: z.array(packExerciseSchema).default([]),
   })
   .strict();

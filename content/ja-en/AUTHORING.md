@@ -53,6 +53,10 @@ lessons:
           accept: [{ text: 水 }]
 ```
 
+A lesson may also list `refresherItems`: keys of items taught in earlier lessons to show again on
+a refresher card (FR-041), in order. They are not taught by the lesson. Lint reports one that no
+earlier published lesson teaches.
+
 Re-import updates an exercise in place by its key. An exercise removed from the pack is archived,
 not deleted, and comes back if its key returns. Export writes every exercise with its tiles.
 `npm run manabi -- pack lint content/ja-en` reports invalid payloads with file, line and path. It

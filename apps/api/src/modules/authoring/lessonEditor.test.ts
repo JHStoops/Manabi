@@ -111,6 +111,62 @@ describeWithDb('lesson editor API', () => {
     expect(unknown.statusCode).toBe(400);
   });
 
+  it('sets refresher items taught in earlier lessons and shows them in the preview (FR-041, #270)', async () => {
+    const [l2] = await query<{ id: number }>(
+      pool(),
+      `INSERT INTO lessons (unit_id, key, position, type, title)
+       SELECT unit_id, 'ja-en:n5:u1:l2', 1, 'vocabulary', 'Lesson 2' FROM lessons WHERE id = $1
+       RETURNING id`,
+      [lessonId],
+    );
+    await ok('PUT', `/authoring/lessons/${lessonId}/items`, { itemIds: [itemIds[0]] });
+    await ok('PUT', `/authoring/lessons/${l2!.id}/items`, {
+      itemIds: [itemIds[1], itemIds[2]],
+    });
+
+    const editor = await ok<LessonEditor>('PUT', `/authoring/lessons/${l2!.id}/refreshers`, {
+      itemIds: [itemIds[0]],
+    });
+    expect(editor.refreshers.map((i) => i.id)).toEqual([itemIds[0]]);
+    // The new items are unchanged: a refresher is not taught here.
+    expect(editor.items.map((i) => i.id)).toEqual([itemIds[1], itemIds[2]]);
+    expect(
+      (await ok<LessonEditor>('GET', `/authoring/lessons/${l2!.id}/editor`)).refreshers,
+    ).toEqual(editor.refreshers);
+
+    // The lesson's own item, and an item of the first lesson for the first lesson, are refused.
+    for (const [id, itemId] of [
+      [l2!.id, itemIds[2]],
+      [lessonId, itemIds[0]],
+    ]) {
+      const refused = await call('PUT', `/authoring/lessons/${id}/refreshers`, {
+        itemIds: [itemId],
+      });
+      expect([refused.statusCode, refused.json().error.code]).toEqual([400, 'validation_failed']);
+    }
+    expect(
+      (await call('PUT', `/authoring/lessons/${l2!.id}/refreshers`, { itemIds: [1, 1] }))
+        .statusCode,
+    ).toBe(400);
+
+    // Once the first lesson is published, the preview shows the refreshers, upfront: no
+    // generated exercise names an item.
+    await query(pool(), `UPDATE units SET status = 'published'`);
+    await query(pool(), `UPDATE lessons SET status = 'published' WHERE id = $1`, [lessonId]);
+    const preview = await ok<LessonPreview>('POST', `/authoring/lessons/${l2!.id}/preview`, {});
+    expect(preview.teachingCards.map((c) => [c.item.id, c.refresher, c.before])).toEqual([
+      [itemIds[1], false, 0],
+      [itemIds[2], false, 0],
+      [itemIds[0], true, 0],
+    ]);
+
+    // Clearing them leaves none.
+    const cleared = await ok<LessonEditor>('PUT', `/authoring/lessons/${l2!.id}/refreshers`, {
+      itemIds: [],
+    });
+    expect(cleared.refreshers).toEqual([]);
+  });
+
   it('rejects a payload its exercise type does not accept, per type', async () => {
     const bad: [string, object][] = [
       ['typed_answer', { prompt: 'water', accept: [{ text: '水' }] }],

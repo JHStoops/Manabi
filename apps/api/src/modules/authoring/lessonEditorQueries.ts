@@ -43,6 +43,38 @@ export async function countCourseItems(
   return row!.n;
 }
 
+/**
+ * FR-048 (#270): how many of `ids` are active items taught in an active lesson before this one on
+ * its course's path (section, unit, lesson order), drafts included.
+ */
+export async function countEarlierItems(
+  db: Queryable,
+  lessonId: number,
+  ids: readonly number[],
+): Promise<number> {
+  const row = await queryOne<{ n: number }>(
+    db,
+    `WITH cur AS (
+       SELECT s.course_id, s.position AS sp, u.position AS up, l.position AS lp
+         FROM lessons l
+         JOIN units u ON u.id = l.unit_id
+         JOIN sections s ON s.id = u.section_id
+        WHERE l.id = $1
+     )
+     SELECT count(DISTINCT i.id)::int AS n
+       FROM cur
+       JOIN sections s ON s.course_id = cur.course_id AND s.archived_at IS NULL
+       JOIN units u ON u.section_id = s.id AND u.archived_at IS NULL
+       JOIN lessons l ON l.unit_id = u.id AND l.archived_at IS NULL
+       JOIN lesson_items li ON li.lesson_id = l.id
+       JOIN items i ON i.id = li.item_id AND i.archived_at IS NULL
+      WHERE (s.position, u.position, l.position) < (cur.sp, cur.up, cur.lp)
+        AND i.id = ANY ($2::bigint[])`,
+    [lessonId, ids],
+  );
+  return row!.n;
+}
+
 /** An active exercise of an active lesson; with `lock`, locked until the transaction ends. */
 export function findLessonExercise(
   db: Queryable,

@@ -85,6 +85,13 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
   for (const unit of units) {
     for (const lesson of unit.lessons) {
       const here = new Set([...taught, ...lesson.items]);
+      // FR-041, FR-048 (#270): a refresher re-presents an item an earlier published lesson taught.
+      lesson.refresherItems?.forEach((key, i, at) => {
+        if (!taught.has(key)) {
+          const message = `lesson ${lesson.key} refresher ${key} is not taught in an earlier published lesson`;
+          problems.push({ message, at, field: i });
+        }
+      });
       for (const e of lesson.exercises) {
         const label = `lesson ${lesson.key} exercise ${e.key}`;
         for (const ref of objectsIn(e.payload, (o) => typeof o.item === 'string')) {
@@ -122,6 +129,9 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
   for (const lesson of pack.units.flatMap((u) => u.lessons)) {
     const label = `lesson ${lesson.key}`;
     lesson.items.forEach((key, i) => links.push({ key, label, at: lesson.items, field: i }));
+    lesson.refresherItems?.forEach((key, i, at) =>
+      links.push({ key, label: `${label} refresher`, at, field: i }),
+    );
   }
   for (const s of pack.sentences) {
     for (const tile of s.tiles) {

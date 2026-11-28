@@ -139,4 +139,23 @@ describe('refresher cards (FR-041, FR-048, #256)', () => {
     // A candidate listed twice gets one card.
     expect(chooseRefreshers([item(10), item(10)], exercises, 0)).toHaveLength(1);
   });
+
+  it("puts the author's refreshers first, upfront when no exercise names them (#270)", () => {
+    // 10 exercises allow 6 cards; 3 lesson cards leave 3: both authored (99 is in no exercise),
+    // then the most needed candidate. 12 is authored and a candidate, so it gets one card.
+    expect(
+      chooseRefreshers([item(12), item(11), item(10)], exercises, 3, undefined, [
+        item(12),
+        item(99),
+      ]),
+    ).toEqual([
+      { item: item(99), before: 0 },
+      { item: item(11), before: 1 },
+      { item: item(12), before: 6 },
+    ]);
+    // Authored refreshers stay within the cap too.
+    expect(chooseRefreshers([], exercises, 5, undefined, [item(99), item(12)])).toEqual([
+      { item: item(99), before: 0 },
+    ]);
+  });
 });
