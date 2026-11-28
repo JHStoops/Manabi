@@ -125,7 +125,7 @@ const rightAnswer = (e: Exercise): unknown => {
   const p = e.payload as Record<string, unknown>;
   if (e.type === 'choice' || e.type === 'reading_in_context') return p.correct;
   if (e.type === 'match_pairs') return [0, 1, 2, 3, 4];
-  if (e.type === 'word_bank') return (p.acceptedOrders as number[][])[0];
+  if (e.type === 'word_bank' || e.type === 'reorder') return (p.acceptedOrders as number[][])[0];
   if (e.type === 'stroke_trace' || e.type === 'draw_memory') return { mistakes: 0 };
   return (p.accept as { text: string }[])[0]!.text;
 };
@@ -140,6 +140,8 @@ describe.each<[string, Item, GeneratorContext]>([
   ['typed_answer', words[5]!, n5Context],
   ['typed_answer', words[2]!, { ...n5Context, facet: 'reading' }],
   ['word_bank', words[0]!, n5Context],
+  ['fill_blank', words[0]!, n5Context],
+  ['reorder', words[0]!, n5Context],
   ['choice', rest, meaningContext],
   ['match_pairs', rest, meaningContext],
   ['typed_answer', rest, meaningContext],
@@ -475,5 +477,28 @@ describe('kanaToRomaji', () => {
     ['コーヒー', 'koohii'],
   ])('%s is %s', (text, romaji) => {
     expect(kanaToRomaji(text)).toBe(romaji);
+  });
+});
+
+describe('EX-05 and EX-06 from a sentence (FR-057)', () => {
+  it('blanks the word in its sentence, punctuation kept', () => {
+    expect(generators.fill_blank!(words[0]!, n5Context)).toEqual([
+      {
+        type: 'fill_blank',
+        payload: {
+          prompt: 'I see a dog.',
+          before: '',
+          after: 'を見る。',
+          accept: [{ text: '犬', tiles: [sentence.tokens[0]] }],
+        },
+      },
+    ]);
+  });
+
+  it('orders the tiles of the word’s sentence, and makes nothing for a word without one', () => {
+    const [e] = generators.reorder!(words[0]!, n5Context);
+    expect(e!.payload).toMatchObject({ prompt: 'I see a dog.', acceptedOrders: [[0, 1, 2]] });
+    expect(generators.reorder!(words[1]!, n5Context)).toEqual([]);
+    expect(generators.fill_blank!(words[1]!, n5Context)).toEqual([]);
   });
 });

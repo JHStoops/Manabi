@@ -1,4 +1,11 @@
-import { XP_RULES, levelForXp, levelProgress, lessonXpReasons, xpForLevel } from './index';
+import {
+  XP_RULES,
+  levelForXp,
+  levelProgress,
+  lessonXpReasons,
+  unitChallengeXp,
+  xpForLevel,
+} from './index';
 
 describe('XP_RULES (Product Spec section 9)', () => {
   it('matches the XP table', () => {
@@ -26,6 +33,14 @@ describe('lessonXpReasons (FR-055, FR-160)', () => {
 
   it('gives a replay 5 and no bonus', () => {
     expect(lessonXpReasons(false, 100)).toEqual(['lesson_replay']);
+  });
+});
+
+describe('unitChallengeXp (FR-058)', () => {
+  it('is round(lesson amount × 1.5) for the new-lesson, accuracy-bonus and replay awards', () => {
+    expect(unitChallengeXp(true, 89)).toEqual([15]);
+    expect(unitChallengeXp(true, 90)).toEqual([15, 8]);
+    expect(unitChallengeXp(false, 100)).toEqual([8]);
   });
 });
 

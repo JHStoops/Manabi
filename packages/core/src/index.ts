@@ -41,6 +41,7 @@ export * from './srs';
 export * from './streak';
 export * from './wordLists';
 export * from './tts';
+export * from './unitChallenge';
 export * from './sentence';
 export * from './sentenceEditor';
 export * from './social';

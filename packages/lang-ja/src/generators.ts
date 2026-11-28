@@ -3,11 +3,13 @@ import type {
   ConjugatePayload,
   DrawMemoryPayload,
   Exercise,
+  FillBlankPayload,
   ExerciseGenerator,
   GeneratorContext,
   Item,
   MatchPairsPayload,
   ReadingInContextPayload,
+  ReorderPayload,
   StrokeTracePayload,
   Tile,
   TypedAnswerPayload,
@@ -17,8 +19,10 @@ import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
   DRAW_MEMORY_TYPE,
+  FILL_BLANK_TYPE,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
+  REORDER_TYPE,
   STROKE_TRACE_TYPE,
   TYPED_ANSWER_TYPE,
   WORD_BANK_TYPE,
@@ -242,6 +246,54 @@ const wordBank: ExerciseGenerator = (item, { sentences, taughtItems }) => {
   return [{ type: WORD_BANK_TYPE, payload }];
 };
 
+/** The context's sentences that use the word, each with its tiles (DR-12). */
+export const wordSentences = (item: Item, sentences: GeneratorContext['sentences']) =>
+  item.type !== 'word'
+    ? []
+    : sentences
+        .filter((s) => s.tokens.some((t) => t.itemId === item.id))
+        .map((s) => ({ sentence: s, tiles: tokenize({ text: s.text, tiles: s.tokens }) }));
+
+/**
+ * EX-05 (FR-057): a sentence of the word with the word's tile blanked, typed in. Punctuation is
+ * not a tile, so the blank is found in the text, tile by tile.
+ */
+const fillBlank: ExerciseGenerator = (item, { sentences }) =>
+  shuffled(wordSentences(item, sentences))
+    .flatMap(({ sentence, tiles }) => {
+      let at = 0;
+      for (const tile of tiles) {
+        const start = sentence.text.indexOf(tile.surface, at);
+        if (start < 0) return [];
+        at = start + tile.surface.length;
+        if (tile.itemId !== item.id) continue;
+        const payload: FillBlankPayload = {
+          prompt: sentence.translation,
+          before: sentence.text.slice(0, start),
+          after: sentence.text.slice(at),
+          accept: [{ text: tile.surface, tiles: [tile] }],
+        };
+        return [{ type: FILL_BLANK_TYPE, payload }];
+      }
+      return [];
+    })
+    .slice(0, 1);
+
+/** EX-06 (FR-057): a sentence of the word, its tiles to put in order. */
+const reorder: ExerciseGenerator = (item, { sentences }) =>
+  shuffled(wordSentences(item, sentences))
+    // At least two different tiles, or every order would be right.
+    .filter(({ tiles }) => new Set(tiles.map((t) => t.surface)).size > 1)
+    .slice(0, 1)
+    .map(({ sentence, tiles }) => {
+      const payload: ReorderPayload = {
+        prompt: sentence.translation,
+        answer: { text: sentence.text, tiles },
+        acceptedOrders: [tiles.map((_, i) => i)],
+      };
+      return { type: REORDER_TYPE, payload };
+    });
+
 /**
  * Taught words that use `kanji`, each with the kanji's reading in it (where it can be told), in
  * random order.
@@ -456,6 +508,8 @@ export const generators: Record<string, ExerciseGenerator> = {
   [CHOICE_TYPE]: choice,
   [MATCH_PAIRS_TYPE]: matchPairs,
   [WORD_BANK_TYPE]: wordBank,
+  [FILL_BLANK_TYPE]: fillBlank,
+  [REORDER_TYPE]: reorder,
   [TYPED_ANSWER_TYPE]: typedAnswer,
   [READING_IN_CONTEXT_TYPE]: readingInContext,
   [CONJUGATE_TYPE]: conjugateGenerator,

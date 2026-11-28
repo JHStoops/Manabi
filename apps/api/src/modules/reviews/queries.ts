@@ -358,3 +358,19 @@ export function forecastDueItems(
     [userId, now],
   );
 }
+
+/** FR-058: the learner's facets of these items that are due at `now`. */
+export function listDueFacetsOf(
+  db: Queryable,
+  userId: number,
+  itemIds: readonly number[],
+  now: Date,
+): Promise<ItemProgressRow[]> {
+  return query<ItemProgressRow>(
+    db,
+    `SELECT * FROM item_progress
+      WHERE user_id = $1 AND item_id = ANY($2::bigint[]) AND due_at <= $3
+      ORDER BY item_id, facet`,
+    [userId, itemIds, now],
+  );
+}

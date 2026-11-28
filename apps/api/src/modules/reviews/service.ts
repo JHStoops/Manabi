@@ -68,6 +68,65 @@ export async function createReviewEntries(
 }
 
 /**
+ * FR-058, FR-112, FR-117: answers given outside a review session (a unit challenge) that count as
+ * review answers. An answer counts for each of its item's due facets that its exercise tests (the
+ * plugin's facet types and `testsFacet`), and gets a review_log row; then each such item moves
+ * once, up when all its counted answers were right and down when any was wrong. Items with no due
+ * facet are untouched. No review XP: the session earns its own.
+ */
+export async function applyReviewAnswers(
+  db: Queryable,
+  userId: number,
+  answers: readonly { item: Item; exercise: SessionExercise; correct: boolean }[],
+  plugin: LanguagePlugin,
+  intervalHours: readonly number[],
+  now = new Date(),
+): Promise<void> {
+  const due = await q.listDueFacetsOf(
+    db,
+    userId,
+    answers.map((a) => a.item.id),
+    now,
+  );
+  const counted = new Map<number, { facet: string; exerciseType: string; correct: boolean }[]>();
+  for (const { item, exercise, correct } of answers) {
+    const types = plugin.reviewFacets(item.type, item);
+    for (const { facet } of due.filter((row) => row.item_id === item.id)) {
+      if (!(types[facet] ?? []).includes(exercise.type)) continue;
+      if (!(plugin.testsFacet?.(exercise, item.type, facet) ?? true)) continue;
+      counted.set(item.id, [
+        ...(counted.get(item.id) ?? []),
+        { facet, exerciseType: exercise.type, correct },
+      ]);
+    }
+  }
+  const scheduler = new FixedLadderScheduler(intervalHours);
+  for (const [itemId, itemAnswers] of counted) {
+    let before: Stage | undefined;
+    for (const a of itemAnswers) {
+      const row = await q.recordFacetAnswer(db, userId, itemId, a.facet, a.correct);
+      before ??= row!.stage;
+    }
+    const next = scheduler.next(
+      before!,
+      itemAnswers.every((a) => a.correct),
+      now,
+    );
+    await q.setItemStage(db, userId, itemId, next.stage as Stage, next.dueAt);
+    // As in a review, the last answer's log row shows the move.
+    for (const [i, a] of itemAnswers.entries()) {
+      await q.insertReviewLog(db, {
+        userId,
+        itemId,
+        ...a,
+        stageBefore: before!,
+        stageAfter: i === itemAnswers.length - 1 ? (next.stage as Stage) : before!,
+      });
+    }
+  }
+}
+
+/**
  * FR-110: when a plugin adds a review facet to an item type (#53: kanji meaning), items already
  * in reviews get an entry for it at their current stage and due time (their lowest-stage facet's),
  * so they are reviewed on it without starting over. Facets come from the plugin per item (#225:

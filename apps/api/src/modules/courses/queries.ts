@@ -1,4 +1,4 @@
-import type { LessonType, PublishStatus } from '@manabi/core';
+import type { LessonType, PublishStatus, Tile } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
 import type { CourseRow } from '../content/rows';
@@ -246,4 +246,92 @@ export function sumXpByEnrollment(
       GROUP BY e.user_id, e.course_id
       ORDER BY e.user_id, e.course_id`,
   );
+}
+
+/** FR-244: the course's level codes, ranked by section order (as lessons rank them). */
+export async function listCourseLevels(db: Queryable, courseId: number): Promise<string[]> {
+  const rows = await query<{ level_code: string }>(
+    db,
+    `SELECT level_code FROM sections
+      WHERE course_id = $1 AND archived_at IS NULL
+      GROUP BY level_code
+      ORDER BY min(position)`,
+    [courseId],
+  );
+  return rows.map((r) => r.level_code);
+}
+
+/** FR-057, DR-13: a challenging sentence with the items its tiles link. */
+export interface ChallengeSentenceRow {
+  id: number;
+  text: string;
+  tokens: Tile[];
+  translation: string;
+  grammar: string[];
+  vocab_level_code: string | null;
+  grammar_level_code: string | null;
+  challenge_override: boolean | null;
+  item_ids: number[];
+}
+
+/**
+ * FR-057, DR-13: the course's active sentences that are challenging: marked so by an author, or
+ * with no override and a grammar level above the vocabulary level (by section order). The unit
+ * pools are picked from these by `unitChallengePool` in core.
+ */
+export function listChallengeSentences(
+  db: Queryable,
+  courseId: number,
+): Promise<ChallengeSentenceRow[]> {
+  return query<ChallengeSentenceRow>(
+    db,
+    `WITH levels AS (
+       SELECT level_code, min(position) AS rank
+         FROM sections
+        WHERE course_id = $1 AND archived_at IS NULL
+        GROUP BY level_code
+     )
+     SELECT s.id, s.text, s.tokens, s.translation, s.grammar, s.vocab_level_code,
+            s.grammar_level_code, s.challenge_override,
+            COALESCE((SELECT jsonb_agg(si.item_id ORDER BY si.item_id)
+                        FROM sentence_items si WHERE si.sentence_id = s.id), '[]') AS item_ids
+       FROM sentences s
+       LEFT JOIN levels v ON v.level_code = s.vocab_level_code
+       LEFT JOIN levels g ON g.level_code = s.grammar_level_code
+      WHERE s.course_id = $1 AND s.archived_at IS NULL
+        AND (s.challenge_override
+             OR (s.challenge_override IS NULL AND g.rank > COALESCE(v.rank, -1)))
+      ORDER BY s.id`,
+    [courseId],
+  );
+}
+
+/** FR-057: the active items of these lessons, by lesson. */
+export function listLessonItemIds(
+  db: Queryable,
+  lessonIds: readonly number[],
+): Promise<{ lesson_id: number; item_id: number }[]> {
+  return query(
+    db,
+    `SELECT li.lesson_id, li.item_id
+       FROM lesson_items li
+       JOIN items i ON i.id = li.item_id AND i.archived_at IS NULL
+      WHERE li.lesson_id = ANY($1::bigint[])`,
+    [lessonIds],
+  );
+}
+
+/** FR-058: the units whose challenge the learner has completed, from the ledger. */
+export async function listChallengedUnitIds(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+): Promise<Set<number>> {
+  const rows = await query<{ ref_id: number }>(
+    db,
+    `SELECT DISTINCT ref_id FROM xp_events
+      WHERE user_id = $1 AND course_id = $2 AND reason = 'unit_challenge'`,
+    [userId, courseId],
+  );
+  return new Set(rows.map((r) => r.ref_id));
 }

@@ -73,7 +73,13 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
       if (preview && auth.user.role !== 'admin') {
         throw new AppError('forbidden', 'Previewing drafts needs an admin account');
       }
-      return courses.getPath(app.db, auth.userId, request.params.id, preview);
+      return courses.getPath(
+        app.db,
+        auth.userId,
+        request.params.id,
+        preview,
+        app.config.challengeMinSentences,
+      );
     },
   );
 };

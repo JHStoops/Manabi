@@ -5,6 +5,8 @@ import {
   lessonStates,
   lessonXpReasons,
   levelForXp,
+  unitChallengePool,
+  unitChallengeXp,
 } from '@manabi/core';
 import type { Course, CourseList, CourseListEntry, CoursePath, XpReason } from '@manabi/core';
 import type { Queryable } from '../../db/db';
@@ -60,12 +62,16 @@ export async function enroll(
   return { ...toCourse(course), enrolled: true, active: true };
 }
 
-/** FR-020 to FR-022: the course path with the caller's lesson states. */
+/**
+ * FR-020 to FR-022: the course path with the caller's lesson states. FR-057: a completed unit
+ * offers its challenge when its pool has at least `challengeMinSentences` sentences.
+ */
 export async function getPath(
   db: Queryable,
   userId: ScopedUserId,
   courseId: number,
   preview: boolean,
+  challengeMinSentences: number,
 ): Promise<CoursePath> {
   const course = await q.findCourse(db, courseId);
   if (!course || (course.status !== 'published' && !preview)) {
@@ -86,6 +92,18 @@ export async function getPath(
       lessons: lessons.map((l) => ({ completed: l.completed })),
     })),
   );
+
+  const pools = await challengePools(
+    db,
+    courseId,
+    units.map((lessons) => ({
+      id: lessons[0]!.unit_id,
+      levelCode: lessons[0]!.level_code,
+      lessonIds: lessons.map((l) => l.lesson_id),
+      completed: lessons[0]!.unit_completed,
+    })),
+  );
+  const challenged = pools.size > 0 ? await q.listChallengedUnitIds(db, userId, courseId) : null;
 
   const sections: CoursePath['sections'] = [];
   units.forEach((lessons, k) => {
@@ -109,6 +127,8 @@ export async function getPath(
         !first.unit_completed &&
         states[k]![0] !== 'locked' &&
         states[k]!.some((state) => state !== 'completed'),
+      challengeAvailable: (pools.get(first.unit_id)?.length ?? 0) >= challengeMinSentences,
+      challengeCompleted: challenged?.has(first.unit_id) ?? false,
       lessons: lessons.map((l, i) => ({
         id: l.lesson_id,
         key: l.lesson_key,
@@ -120,6 +140,58 @@ export async function getPath(
     });
   });
   return { course: toCourse(course), sections };
+}
+
+/** A path unit, in path order, as `challengePools` reads it. */
+export interface ChallengeUnit {
+  id: number;
+  levelCode: string;
+  lessonIds: readonly number[];
+  completed: boolean;
+}
+
+/**
+ * FR-057: the challenge pool of every completed unit among `units` (the path's units in order),
+ * by unit id. The items taught by the end of a unit are those of its lessons and every earlier
+ * one on the path. Nothing is read when no unit is completed.
+ */
+export async function challengePools(
+  db: Queryable,
+  courseId: number,
+  units: readonly ChallengeUnit[],
+): Promise<Map<number, q.ChallengeSentenceRow[]>> {
+  const pools = new Map<number, q.ChallengeSentenceRow[]>();
+  if (!units.some((u) => u.completed)) return pools;
+  const levels = await q.listCourseLevels(db, courseId);
+  const candidates = (await q.listChallengeSentences(db, courseId)).map((row) => ({
+    row,
+    itemIds: row.item_ids,
+    vocabLevelCode: row.vocab_level_code,
+    grammarLevelCode: row.grammar_level_code,
+    challengeOverride: row.challenge_override,
+  }));
+  const itemsOf = new Map<number, number[]>();
+  const lessonIds = units.flatMap((u) => u.lessonIds);
+  for (const link of await q.listLessonItemIds(db, lessonIds)) {
+    itemsOf.set(link.lesson_id, [...(itemsOf.get(link.lesson_id) ?? []), link.item_id]);
+  }
+  const taughtItemIds = new Set<number>();
+  for (const unit of units) {
+    const unitItemIds = new Set(unit.lessonIds.flatMap((id) => itemsOf.get(id) ?? []));
+    for (const id of unitItemIds) taughtItemIds.add(id);
+    if (!unit.completed) continue;
+    const pool = unitChallengePool(candidates, {
+      levels,
+      sectionLevel: unit.levelCode,
+      unitItemIds,
+      taughtItemIds,
+    });
+    pools.set(
+      unit.id,
+      pool.map((c) => c.row),
+    );
+  }
+  return pools;
 }
 
 /** The learner's course XP after an award (FR-162), for the results screen. */
@@ -137,13 +209,17 @@ export interface XpAward {
  */
 export async function awardXp(
   db: Queryable,
-  award: { userId: number; courseId: number; reason: XpReason; refId: number | null; at?: Date },
+  award: { userId: number; courseId: number; refId: number | null; at?: Date } & (
+    | { reason: XpReason }
+    // FR-058: a challenge award's amount is a scaled lesson amount (`unitChallengeXp`).
+    | { reason: 'unit_challenge'; baseAmount: number }
+  ),
 ): Promise<XpAward> {
   const { userId, courseId, reason, refId } = award;
   const at = award.at ?? new Date();
   const enrollment = await q.lockEnrollmentForAward(db, userId, courseId, at);
   if (!enrollment) throw new AppError('conflict', 'Not enrolled in this course');
-  const baseAmount = XP_RULES[reason];
+  const baseAmount = award.reason === 'unit_challenge' ? award.baseAmount : XP_RULES[award.reason];
   // shortcut: multiplier is always 1 until boosters (FR-169, FR-170) read the active one here.
   const multiplier = 1;
   const amount = baseAmount;
@@ -192,6 +268,38 @@ export async function awardLessonXp(
   let xpEarned = 0;
   for (const reason of lessonXpReasons(first, accuracy)) {
     result = await awardXp(db, { userId, courseId, reason, refId: lessonId, at });
+    xpEarned += result.xpEarned;
+  }
+  return { ...result!, xpEarned };
+}
+
+/**
+ * FR-058: XP for completing a unit challenge: the lesson awards scaled by 1.5, all with reason
+ * `unit_challenge` and the unit as ref_id; whether it is the first completion comes from the
+ * ledger. Called inside the completion transaction.
+ */
+export async function awardChallengeXp(
+  db: Queryable,
+  award: { userId: number; courseId: number; unitId: number; accuracy: number },
+): Promise<XpAward> {
+  const { userId, courseId, unitId, accuracy } = award;
+  const at = new Date();
+  // Locked before the ledger is read, as in awardLessonXp, so two completions see one first.
+  if (!(await q.lockEnrollmentForAward(db, userId, courseId, at))) {
+    throw new AppError('conflict', 'Not enrolled in this course');
+  }
+  const first = !(await q.hasXpEvent(db, userId, courseId, 'unit_challenge', unitId));
+  let result: XpAward | undefined;
+  let xpEarned = 0;
+  for (const baseAmount of unitChallengeXp(first, accuracy)) {
+    result = await awardXp(db, {
+      userId,
+      courseId,
+      reason: 'unit_challenge',
+      baseAmount,
+      refId: unitId,
+      at,
+    });
     xpEarned += result.xpEarned;
   }
   return { ...result!, xpEarned };
