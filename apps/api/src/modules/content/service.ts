@@ -48,6 +48,7 @@ import {
   replaceBlockedWords,
   listSupplementaryWords,
   replaceLessonItems,
+  replaceLessonRefreshers,
   replaceRelatedLinks,
   replaceSentenceItems,
   replaceSupplementaryWords,
@@ -445,6 +446,11 @@ export async function importPack(
             fail(`lesson ${lesson.key} belongs to another course`);
           const ids = lesson.items.map((key) => idOf(key, `lesson ${lesson.key}`));
           await replaceLessonItems(db, lessonId, ids);
+          await replaceLessonRefreshers(
+            db,
+            lessonId,
+            (lesson.refresherItems ?? []).map((key) => idOf(key, `lesson ${lesson.key} refresher`)),
+          );
 
           const before = new Map(
             (await listAuthoredExercisePayloads(db, lessonId)).map((r) => [r.key, r]),
@@ -597,6 +603,7 @@ export async function exportPack(
           title: l.title,
           status: l.status,
           items: l.item_keys,
+          ...(l.refresher_keys.length > 0 && { refresherItems: l.refresher_keys }),
           exercises: l.exercises.map((e) => ({
             ...e,
             payload: itemKeys(

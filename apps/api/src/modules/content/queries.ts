@@ -286,6 +286,21 @@ export async function replaceLessonItems(
   );
 }
 
+/** FR-041 (#270): makes the lesson's authored refresher items exactly `itemIds`, in order. */
+export async function replaceLessonRefreshers(
+  db: Queryable,
+  lessonId: number,
+  itemIds: number[],
+): Promise<void> {
+  await query(db, `DELETE FROM lesson_refresher_items WHERE lesson_id = $1`, [lessonId]);
+  await query(
+    db,
+    `INSERT INTO lesson_refresher_items (lesson_id, item_id, position)
+     SELECT $1, item_id, ord - 1 FROM unnest($2::bigint[]) WITH ORDINALITY AS t (item_id, ord)`,
+    [lessonId, itemIds],
+  );
+}
+
 /**
  * The types and payloads of a lesson's authored exercises by key, archived ones included. The rows
  * are locked: accepting an answer report (FR-229) locks its exercise to extend the accept list,
@@ -619,6 +634,7 @@ export function listActiveLessons(
 ): Promise<
   (LessonRow & {
     item_keys: string[];
+    refresher_keys: string[];
     exercises: { key: string; type: string; payload: JsonObject }[];
   })[]
 > {
@@ -627,6 +643,8 @@ export function listActiveLessons(
     `SELECT l.*,
        array(SELECT i.key FROM lesson_items li JOIN items i ON i.id = li.item_id
              WHERE li.lesson_id = l.id ORDER BY li.position)::text[] AS item_keys,
+       array(SELECT i.key FROM lesson_refresher_items r JOIN items i ON i.id = r.item_id
+             WHERE r.lesson_id = l.id ORDER BY r.position)::text[] AS refresher_keys,
        coalesce((SELECT jsonb_agg(jsonb_build_object('key', e.key, 'type', e.type,
                                                      'payload', e.payload) ORDER BY e.position)
                  FROM exercises e

@@ -284,8 +284,18 @@ describe('LessonEditorPage', () => {
     const api = {
       GET: jest
         .fn()
-        .mockResolvedValueOnce({ lesson, items: [], exercises: [pin(8, false), pin(9, true)] })
-        .mockResolvedValue({ lesson, items: [], exercises: [pin(8, false), pin(9, false)] }),
+        .mockResolvedValueOnce({
+          lesson,
+          items: [],
+          refreshers: [],
+          exercises: [pin(8, false), pin(9, true)],
+        })
+        .mockResolvedValue({
+          lesson,
+          items: [],
+          refreshers: [],
+          exercises: [pin(8, false), pin(9, false)],
+        }),
       POST: jest.fn(() => Promise.resolve({ exercise: pin(9, false) })),
     };
     page(api);
@@ -309,13 +319,48 @@ describe('LessonEditorPage', () => {
 
   it('shows why a re-tie failed', async () => {
     const api = {
-      GET: jest.fn(() => Promise.resolve({ lesson, items: [], exercises: [pin(9, true)] })),
+      GET: jest.fn(() =>
+        Promise.resolve({ lesson, items: [], refreshers: [], exercises: [pin(9, true)] }),
+      ),
       POST: jest.fn(() => Promise.reject(new Error('boom'))),
     };
     page(api);
     fireEvent.click(await screen.findByRole('button', { name: 'Re-tie Meaning of 水 9' }));
     expect(await screen.findByRole('alert')).toBeTruthy();
     expect(screen.getByText('Detached:')).toBeTruthy();
+  });
+
+  // #270: refresher items, apart from the new items, sent to their own endpoint.
+  it('orders and removes refresher items, and shows why one was refused', async () => {
+    const editor = { lesson, items: [fire], refreshers: [water, fire], exercises: [] };
+    const api = {
+      GET: jest.fn(() => Promise.resolve(editor)),
+      PUT: jest
+        .fn()
+        .mockResolvedValueOnce({ ...editor, refreshers: [fire, water] })
+        .mockRejectedValueOnce(
+          new ApiRequestError(400, 'validation_failed', 'Not taught in an earlier lesson'),
+        ),
+    };
+    page(api);
+    const section = (await screen.findByRole('heading', { name: 'Refresher items' }))
+      .parentElement!;
+    const newItems = screen.getByRole('heading', { name: 'New items' }).parentElement!;
+    expect(within(newItems).getAllByRole('listitem')).toHaveLength(1);
+    fireEvent.click(within(section).getByRole('button', { name: `Move ${fire.key} up` }));
+    expect(api.PUT).toHaveBeenLastCalledWith('/api/v1/authoring/lessons/{id}/refreshers', {
+      params: { path: { id: '3' } },
+      body: { itemIds: [2, 1] },
+    });
+    await waitFor(() =>
+      expect(within(section).getAllByRole('listitem')[0]!.textContent).toContain(fire.key),
+    );
+    fireEvent.click(within(section).getByRole('button', { name: `Remove ${water.key}` }));
+    expect(api.PUT).toHaveBeenLastCalledWith('/api/v1/authoring/lessons/{id}/refreshers', {
+      params: { path: { id: '3' } },
+      body: { itemIds: [2] },
+    });
+    expect(await screen.findByRole('alert')).toBeTruthy();
   });
 
   it('keeps the blocked-word warning shown after the first save of a new exercise', async () => {
@@ -333,6 +378,7 @@ describe('LessonEditorPage', () => {
         sectionLevel: 'N5',
       },
       items: [],
+      refreshers: [],
       exercises: [],
     };
     const api = {

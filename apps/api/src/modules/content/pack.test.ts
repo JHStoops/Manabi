@@ -26,6 +26,7 @@ const CONTENT_TABLES: Record<string, string> = {
   items: 'id',
   item_links: 'from_item_id, to_item_id, kind',
   lesson_items: 'lesson_id, item_id',
+  lesson_refresher_items: 'lesson_id, item_id',
   sentences: 'id',
   sentence_items: 'sentence_id, item_id',
   exercises: 'id',
@@ -123,6 +124,7 @@ function otherCourse(pack: ContentPack, keep: 'unit' | 'lesson'): ContentPack {
         ...l,
         key: keep === 'lesson' ? l.key : rekey(l.key),
         items: [],
+        refresherItems: [],
         exercises: [],
       })),
     })),
@@ -199,6 +201,21 @@ describeWithDb('content packs', () => {
     expect(sentences[1]).toMatchObject({ attribution: null, challenge_override: false });
     const links = await query(pool(), 'SELECT item_id FROM sentence_items');
     expect(links).toEqual([{ item_id: water!.id }, { item_id: water!.id }]);
+    // #270: the review lesson's refresher, kept apart from the items lessons teach.
+    const refreshers = await query(
+      pool(),
+      `SELECT l.key AS lesson, i.key AS item, r.position FROM lesson_refresher_items r
+       JOIN lessons l ON l.id = r.lesson_id JOIN items i ON i.id = r.item_id`,
+    );
+    expect(refreshers).toEqual([
+      { lesson: 'ja-en:kana:hiragana:review', item: 'ja:kana:い', position: 0 },
+    ]);
+    const taught = await query(
+      pool(),
+      `SELECT i.key FROM lesson_items li JOIN items i ON i.id = li.item_id
+       WHERE i.key = 'ja:kana:い'`,
+    );
+    expect(taught).toHaveLength(1);
   });
 
   it('round trips: import, export, import yields identical rows', async () => {

@@ -120,6 +120,19 @@ export default function LessonEditorPage() {
         }
       />
 
+      <ItemPicker
+        refreshers
+        courseId={lesson.courseId}
+        items={editor.refreshers}
+        plugin={plugins.has(lesson.plugin) ? plugins.get(lesson.plugin) : undefined}
+        sectionLevel={lesson.sectionLevel}
+        onChange={(itemIds) =>
+          void send(
+            api.PUT('/api/v1/authoring/lessons/{id}/refreshers', { params, body: { itemIds } }),
+          )
+        }
+      />
+
       <Section aria-labelledby="lesson-exercises">
         <h2 id="lesson-exercises" ref={exercisesHeading} tabIndex={-1}>
           {t('lessonEditor.exercises')}

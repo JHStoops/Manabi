@@ -7,6 +7,7 @@ import {
   WORD_BANK_TYPE,
 } from '@manabi/core';
 import type {
+  CardDensity,
   CreateExerciseRequest,
   EditorExercise,
   ExerciseWrite,
@@ -28,10 +29,10 @@ import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import { languagePlugins } from '../../plugins';
 import { textFields } from '../content/lint';
-import { listBlockedWords, replaceLessonItems } from '../content/queries';
+import { listBlockedWords, replaceLessonItems, replaceLessonRefreshers } from '../content/queries';
 import type { ExerciseRow, JsonObject } from '../content/rows';
 import { objectsIn } from '../content/service';
-import { listLessonItems, listStoredExercises } from '../lessons/queries';
+import { listLessonItems, listLessonRefreshers, listStoredExercises } from '../lessons/queries';
 import { generateExercises, lessonPinContent, previewLesson, toItem } from '../lessons/service';
 import * as q from './lessonEditorQueries';
 import { deleteOrArchive } from './service';
@@ -153,6 +154,7 @@ export async function getLessonEditor(db: Queryable, lessonId: number): Promise<
       sectionLevel: l.level_code,
     },
     items: (await listLessonItems(db, lessonId)).map(toItem),
+    refreshers: (await listLessonRefreshers(db, lessonId)).map(toItem),
     exercises: await toEditorExercises(await listStoredExercises(db, lessonId), () =>
       lessonPinScope(db, lessonId),
     ),
@@ -183,14 +185,52 @@ export async function setLessonItems(
   return getLessonEditor(pool, lessonId);
 }
 
+/**
+ * FR-041, FR-048 (#270): makes the lesson's refresher items exactly `itemIds`, in that order. Each
+ * must be taught in an earlier active lesson on the path; sessions use only those whose lesson is
+ * published by then.
+ */
+export async function setLessonRefreshers(
+  pool: Pool,
+  lessonId: number,
+  body: SetLessonItemsRequest,
+): Promise<LessonEditor> {
+  await withTransaction(pool, async (db) => {
+    await activeLesson(db, lessonId);
+    const found = new Map(
+      (await q.listEarlierItems(db, lessonId, body.itemIds)).map((r) => [r.id, r]),
+    );
+    // Named by key, so an author can find a stored refresher that a reorder made invalid.
+    const refused = body.itemIds.filter((id) => !found.get(id)?.earlier);
+    if (refused.length > 0) {
+      const names = refused.map((id) => found.get(id)?.key ?? String(id)).join(', ');
+      throw new AppError(
+        'validation_failed',
+        `Not taught in an earlier lesson: ${names}`,
+        refused.map((id) => ({
+          location: 'body',
+          path: ['itemIds', body.itemIds.indexOf(id)],
+          message: 'Not taught in an earlier lesson',
+        })),
+      );
+    }
+    await replaceLessonRefreshers(db, lessonId, body.itemIds);
+  });
+  return getLessonEditor(pool, lessonId);
+}
+
 export async function getGenerated(db: Queryable, lessonId: number): Promise<GeneratedExercises> {
   await activeLesson(db, lessonId);
   return { exercises: await generateExercises(db, lessonId) };
 }
 
-export async function getPreview(db: Queryable, lessonId: number): Promise<LessonPreview> {
+export async function getPreview(
+  db: Queryable,
+  lessonId: number,
+  density: CardDensity,
+): Promise<LessonPreview> {
   await activeLesson(db, lessonId);
-  return previewLesson(db, lessonId);
+  return previewLesson(db, lessonId, density);
 }
 
 /** Answer text sent without tiles, or with none, is segmented. */

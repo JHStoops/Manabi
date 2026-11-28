@@ -412,6 +412,10 @@ export const en = {
     typeAndStatus: '{{type}}, {{status}}.',
     items: 'New items',
     noItems: 'No new items yet.',
+    refreshers: 'Refresher items',
+    refreshersHint:
+      'Items taught in earlier lessons to show again on a refresher card. One shows once the lesson that teaches it is published.',
+    noRefreshers: 'No refresher items.',
     searchItems: 'Find items by key',
     search: 'Search',
     searchResults: 'Items found',
