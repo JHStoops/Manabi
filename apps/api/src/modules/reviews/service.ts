@@ -68,10 +68,40 @@ export async function createReviewEntries(
 }
 
 /**
- * FR-110: when a plugin adds a review facet to an item type (#53: kanji meaning), items already
- * in reviews get an entry for it at their current stage and due time (their lowest-stage facet's),
- * so they are reviewed on it without starting over. Facets come from the plugin per item (#225:
- * no word reading for words written only in kana). Runs at API start; existing entries are kept.
+ * #282, FR-110, FR-112: makes the review entries of items in reviews match the facets their
+ * plugin returns for them now. A facet an item lacks an entry for joins at the item's current
+ * stage and due time (its lowest-stage facet's), so it is reviewed without starting over (#53:
+ * kanji meaning; #225: a word gaining kanji gains its reading). An entry for a facet the item no
+ * longer has (a word now written only in kana) is deleted; the item's other entries keep their
+ * stage and the review log is untouched. Runs after an item edit, a pack import or a dataset
+ * import, in its transaction. Items of a course whose plugin is not installed are left alone.
+ */
+export async function syncReviewFacets(
+  db: Queryable,
+  items: readonly (Pick<ItemRow, 'id' | 'type' | 'data' | 'overrides'> & { plugin: string })[],
+): Promise<void> {
+  const codes = new Set(languagePlugins.codes());
+  const known = items.filter((item) => codes.has(item.plugin));
+  if (known.length === 0) return;
+  const facets = known.flatMap((item) =>
+    Object.keys(languagePlugins.get(item.plugin).reviewFacets(item.type, item)).map((facet) => ({
+      itemId: item.id,
+      facet,
+    })),
+  );
+  // Deleted first, so a gained facet copies its stage from a facet the item keeps.
+  await q.deleteFacetsNotIn(
+    db,
+    known.map((item) => item.id),
+    facets,
+  );
+  if (facets.length > 0) await q.insertMissingFacets(db, facets);
+}
+
+/**
+ * FR-110: at API start, items in reviews get an entry for each facet they lack (a plugin release
+ * that adds one). Insert-only: a start never deletes, so rolling back to a release without a
+ * facet keeps its progress.
  */
 export async function backfillReviewFacets(db: Queryable): Promise<void> {
   const codes = new Set(languagePlugins.codes());
@@ -83,6 +113,15 @@ export async function backfillReviewFacets(db: Queryable): Promise<void> {
       : [],
   );
   if (facets.length > 0) await q.insertMissingFacets(db, facets);
+}
+
+/** #282: `syncReviewFacets` for these items of a course, after they were edited. */
+export async function syncEditedItemFacets(
+  db: Queryable,
+  courseId: number,
+  keys: readonly string[],
+): Promise<void> {
+  await syncReviewFacets(db, await q.listItemsInReviews(db, { courseId, keys }));
 }
 
 /** FR-113: items due now and the 7-day forecast in the learner's time zone. */
@@ -171,8 +210,9 @@ async function buildState(db: Queryable, userId: number, now: Date): Promise<Rev
       const taughtItems = learned.get(courseId)!;
       const taught = new Set(taughtItems.map((i) => i.id));
       const item = toItem(facets[0]!);
-      // shortcut: an entry for a facet the item no longer has (an override changed its data) is
-      // left due but not reviewed, so it never keeps the item's other facets out of reviews.
+      // An entry for a facet the item no longer has (#282 deletes those at each edit; this guards
+      // rows written before it) is left due but not reviewed, so it never keeps
+      // the item's other facets out of reviews.
       const itemFacets = plugin.reviewFacets(item.type, item);
       const reviewed = facets.filter((row) => Object.hasOwn(itemFacets, row.facet));
       if (reviewed.length === 0) continue;
@@ -316,7 +356,13 @@ export async function answer(
 
     const { itemId, facet } = exercise;
     const row = await q.recordFacetAnswer(client, userId, itemId, facet, correct);
-    if (!row) throw new AppError('conflict', 'This item is no longer in reviews');
+    if (!row) {
+      // #282: an edit removed this facet since the session started. The answer counts for
+      // nothing, so the session can still finish and the item's other facets still move.
+      if (retryIndex !== null) state.exercises.pop();
+      await save();
+      return { correct, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
+    }
 
     const siblings = state.exercises.filter((e) => e.itemId === itemId && !e.retry);
     let next: { stage: Stage; dueAt: Date | null } | null = null;

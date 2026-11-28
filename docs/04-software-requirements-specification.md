@@ -287,7 +287,7 @@ Performance targets assume the minimum server in section 2 and 10 learners activ
 | --- | --- |
 | DR-01 | All persistent state shall live in PostgreSQL, except audio and backup files on a mounted volume |
 | DR-02 | Every item shall have a stable, unique key that does not change across imports or pack export and import |
-| DR-03 | Learner progress shall reference items by id and shall survive content edits, re-imports and republishing |
+| DR-03 | Learner progress shall reference items by id and shall survive content edits, re-imports and republishing. Exception: an edit that removes a review facet from an item (FR-112) removes the learners' review entry for that facet, with its answer counts; the item's other entries and the review log are kept |
 | DR-04 | The XP ledger and review log shall be append-only; cached totals shall be rebuildable from them |
 | DR-05 | Timestamps shall be stored in UTC; each XP event shall also store the learner's local calendar date |
 | DR-06 | Language-specific item fields shall be stored as JSON validated against the plugin's schema on every write |

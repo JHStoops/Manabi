@@ -81,13 +81,13 @@ async function seedProgress(pool: Pool, lessonKeys: string[]): Promise<void> {
   await query(
     pool,
     `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
-     VALUES ($1, $2, 'meaning', 3, now() + interval '1 day')`,
+     VALUES ($1, $2, 'reading', 3, now() + interval '1 day')`,
     [user.id, item!.id],
   );
   await query(
     pool,
     `INSERT INTO review_log (user_id, item_id, facet, exercise_type, correct, stage_before, stage_after)
-     VALUES ($1, $2, 'meaning', 'choice', true, 2, 3)`,
+     VALUES ($1, $2, 'reading', 'choice', true, 2, 3)`,
     [user.id, item!.id],
   );
   await query(

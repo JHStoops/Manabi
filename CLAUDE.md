@@ -37,7 +37,7 @@ Manabi is a self-hosted, Duolingo-style language learning web app, served from a
 - The server is the source of truth for progress. The client never decides authoritative progress.
 - Progress writes are atomic transactions.
 - The XP ledger and the review log are append-only: no updates or deletes.
-- Content pack imports never write to progress tables.
+- Content pack imports never write to progress tables. One owner-approved exception: review entries (`item_progress` rows) follow an edited item's facets (SDD section 6).
 
 ## Running things
 
