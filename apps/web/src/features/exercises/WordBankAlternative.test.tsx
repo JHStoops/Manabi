@@ -95,6 +95,12 @@ describe('WordBankAlternative', () => {
     expect(screen.getByRole('button', { name: 'Use word bank instead' })).toBeTruthy();
   });
 
+  it('keeps typing, with no toggle, for a single-tile answer even when the word bank is preferred', () => {
+    setup(767, true, typed([tile('みず')], 'みず'));
+    expect(screen.queryByRole('button', { name: 'Use word bank instead' })).toBeNull();
+    expect(screen.getByLabelText('typed')).toBeTruthy();
+  });
+
   it('shows no toggle at 768 px and above', () => {
     setup(768, true);
     expect(screen.queryByRole('button', { name: 'Use word bank instead' })).toBeNull();
