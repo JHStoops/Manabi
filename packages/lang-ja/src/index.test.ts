@@ -41,13 +41,15 @@ describe('japanese language plugin', () => {
     expect(japanese.checkAnswer).toBe(checkAnswer);
   });
 
-  it('generates choice, match pairs, reading in context, conjugate, word bank, typed answer, stroke trace and draw from memory exercises (FR-049)', () => {
+  it('generates choice, match pairs, reading in context, conjugate, word bank, fill the blank, reorder, typed answer, stroke trace and draw from memory exercises (FR-049, FR-057)', () => {
     expect(Object.keys(japanese.generators).sort()).toEqual([
       'choice',
       'conjugate',
       'draw_memory',
+      'fill_blank',
       'match_pairs',
       'reading_in_context',
+      'reorder',
       'stroke_trace',
       'typed_answer',
       'word_bank',

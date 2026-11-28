@@ -23,6 +23,7 @@ describe('loadConfig', () => {
       srsIntervalHours: [4, 24, 72, 168, 336, 720, 2880],
       lessonCardDensity: { cards: 3, exercises: 5 },
       refresherMaxStage: 4,
+      challengeMinSentences: 5,
       smtp: null,
     });
   });
@@ -62,8 +63,13 @@ describe('loadConfig', () => {
         NODE_ENV: 'test',
         LESSON_CARDS_PER_EXERCISES: ' 3 / 7 ',
         REFRESHER_MAX_STAGE: '2',
+        CHALLENGE_MIN_SENTENCES: '3',
       }),
-    ).toMatchObject({ lessonCardDensity: { cards: 3, exercises: 7 }, refresherMaxStage: 2 });
+    ).toMatchObject({
+      lessonCardDensity: { cards: 3, exercises: 7 },
+      refresherMaxStage: 2,
+      challengeMinSentences: 3,
+    });
   });
 
   it('changes review due times through SRS_INTERVAL_HOURS (FR-111)', () => {

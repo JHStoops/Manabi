@@ -3143,6 +3143,8 @@
                                 "title": { "type": "string", "minLength": 1 },
                                 "status": { "type": "string", "enum": ["draft", "published"] },
                                 "testOutAvailable": { "type": "boolean" },
+                                "challengeAvailable": { "type": "boolean" },
+                                "challengeCompleted": { "type": "boolean" },
                                 "lessons": {
                                   "type": "array",
                                   "items": {
@@ -3191,6 +3193,8 @@
                                 "title",
                                 "status",
                                 "testOutAvailable",
+                                "challengeAvailable",
+                                "challengeCompleted",
                                 "lessons"
                               ],
                               "additionalProperties": false
@@ -3844,7 +3848,7 @@
       "post": {
         "summary": "Complete a lesson session",
         "tags": ["lessons"],
-        "description": "Re-grades the responses on the server, then records lesson progress and awards XP in one transaction. A retry with the same Idempotency-Key returns the first response.",
+        "description": "Re-grades the responses on the server, then records lesson progress and awards XP in one transaction. A unit challenge session completes here too: 1.5 times lesson XP, and answers on due items count as review answers (FR-058). A retry with the same Idempotency-Key returns the first response.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3890,193 +3894,416 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "lessonId": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "exclusiveMinimum": true,
-                      "maximum": 9007199254740991
-                    },
-                    "accuracy": { "type": "integer", "minimum": 0, "maximum": 100 },
-                    "xpEarned": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
-                    "totalXp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
-                    "level": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
-                    "path": {
+                  "anyOf": [
+                    {
                       "type": "object",
                       "properties": {
-                        "course": {
+                        "lessonId": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        },
+                        "accuracy": { "type": "integer", "minimum": 0, "maximum": 100 },
+                        "xpEarned": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "totalXp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "level": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+                        "path": {
                           "type": "object",
                           "properties": {
-                            "id": {
-                              "type": "integer",
-                              "minimum": 0,
-                              "exclusiveMinimum": true,
-                              "maximum": 9007199254740991
+                            "course": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                                "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                                "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                                "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                                "title": { "type": "string", "minLength": 1 },
+                                "status": { "type": "string", "enum": ["draft", "published"] }
+                              },
+                              "required": [
+                                "id",
+                                "key",
+                                "targetLang",
+                                "baseLang",
+                                "plugin",
+                                "title",
+                                "status"
+                              ],
+                              "additionalProperties": false
                             },
-                            "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                            "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                            "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
-                            "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-                            "title": { "type": "string", "minLength": 1 },
-                            "status": { "type": "string", "enum": ["draft", "published"] }
+                            "sections": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "key": {
+                                    "type": "string",
+                                    "maxLength": 200,
+                                    "pattern": "^\\S+$"
+                                  },
+                                  "title": { "type": "string", "minLength": 1 },
+                                  "levelCode": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                                  },
+                                  "units": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": true,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "key": {
+                                          "type": "string",
+                                          "maxLength": 200,
+                                          "pattern": "^\\S+$"
+                                        },
+                                        "title": { "type": "string", "minLength": 1 },
+                                        "status": {
+                                          "type": "string",
+                                          "enum": ["draft", "published"]
+                                        },
+                                        "testOutAvailable": { "type": "boolean" },
+                                        "challengeAvailable": { "type": "boolean" },
+                                        "challengeCompleted": { "type": "boolean" },
+                                        "lessons": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": true,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "key": {
+                                                "type": "string",
+                                                "maxLength": 200,
+                                                "pattern": "^\\S+$"
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "kana",
+                                                  "vocabulary",
+                                                  "kanji",
+                                                  "grammar",
+                                                  "listening",
+                                                  "unit_review"
+                                                ]
+                                              },
+                                              "title": { "type": "string", "minLength": 1 },
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["draft", "published"]
+                                              },
+                                              "state": {
+                                                "type": "string",
+                                                "enum": ["locked", "available", "completed"]
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "key",
+                                              "type",
+                                              "title",
+                                              "status",
+                                              "state"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "key",
+                                        "title",
+                                        "status",
+                                        "testOutAvailable",
+                                        "challengeAvailable",
+                                        "challengeCompleted",
+                                        "lessons"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["id", "key", "title", "levelCode", "units"],
+                                "additionalProperties": false
+                              }
+                            }
                           },
-                          "required": [
-                            "id",
-                            "key",
-                            "targetLang",
-                            "baseLang",
-                            "plugin",
-                            "title",
-                            "status"
-                          ],
+                          "required": ["course", "sections"],
                           "additionalProperties": false
                         },
-                        "sections": {
+                        "achievements": {
                           "type": "array",
                           "items": {
                             "type": "object",
                             "properties": {
-                              "id": {
-                                "type": "integer",
-                                "minimum": 0,
-                                "exclusiveMinimum": true,
-                                "maximum": 9007199254740991
-                              },
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                              "title": { "type": "string", "minLength": 1 },
-                              "levelCode": {
+                              "group": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                                "enum": [
+                                  "streak",
+                                  "kanji",
+                                  "vocabulary",
+                                  "grammar",
+                                  "course",
+                                  "effort",
+                                  "drawing"
+                                ]
                               },
-                              "units": {
-                                "type": "array",
-                                "items": {
-                                  "type": "object",
-                                  "properties": {
-                                    "id": {
-                                      "type": "integer",
-                                      "minimum": 0,
-                                      "exclusiveMinimum": true,
-                                      "maximum": 9007199254740991
-                                    },
-                                    "key": {
-                                      "type": "string",
-                                      "maxLength": 200,
-                                      "pattern": "^\\S+$"
-                                    },
-                                    "title": { "type": "string", "minLength": 1 },
-                                    "status": { "type": "string", "enum": ["draft", "published"] },
-                                    "testOutAvailable": { "type": "boolean" },
-                                    "lessons": {
-                                      "type": "array",
-                                      "items": {
-                                        "type": "object",
-                                        "properties": {
-                                          "id": {
-                                            "type": "integer",
-                                            "minimum": 0,
-                                            "exclusiveMinimum": true,
-                                            "maximum": 9007199254740991
-                                          },
-                                          "key": {
-                                            "type": "string",
-                                            "maxLength": 200,
-                                            "pattern": "^\\S+$"
-                                          },
-                                          "type": {
-                                            "type": "string",
-                                            "enum": [
-                                              "kana",
-                                              "vocabulary",
-                                              "kanji",
-                                              "grammar",
-                                              "listening",
-                                              "unit_review"
-                                            ]
-                                          },
-                                          "title": { "type": "string", "minLength": 1 },
-                                          "status": {
-                                            "type": "string",
-                                            "enum": ["draft", "published"]
-                                          },
-                                          "state": {
-                                            "type": "string",
-                                            "enum": ["locked", "available", "completed"]
-                                          }
-                                        },
-                                        "required": [
-                                          "id",
-                                          "key",
-                                          "type",
-                                          "title",
-                                          "status",
-                                          "state"
-                                        ],
-                                        "additionalProperties": false
-                                      }
-                                    }
-                                  },
-                                  "required": [
-                                    "id",
-                                    "key",
-                                    "title",
-                                    "status",
-                                    "testOutAvailable",
-                                    "lessons"
-                                  ],
-                                  "additionalProperties": false
-                                }
+                              "title": { "type": "string", "minLength": 1 },
+                              "threshold": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
                               }
                             },
-                            "required": ["id", "key", "title", "levelCode", "units"],
+                            "required": ["key", "group", "title", "threshold"],
                             "additionalProperties": false
                           }
                         }
                       },
-                      "required": ["course", "sections"],
+                      "required": [
+                        "lessonId",
+                        "accuracy",
+                        "xpEarned",
+                        "totalXp",
+                        "level",
+                        "path",
+                        "achievements"
+                      ],
                       "additionalProperties": false
                     },
-                    "achievements": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
-                          "group": {
-                            "type": "string",
-                            "enum": [
-                              "streak",
-                              "kanji",
-                              "vocabulary",
-                              "grammar",
-                              "course",
-                              "effort",
-                              "drawing"
-                            ]
+                    {
+                      "type": "object",
+                      "properties": {
+                        "accuracy": { "type": "integer", "minimum": 0, "maximum": 100 },
+                        "xpEarned": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "totalXp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "level": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+                        "path": {
+                          "type": "object",
+                          "properties": {
+                            "course": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                                "targetLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                                "baseLang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+                                "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                                "title": { "type": "string", "minLength": 1 },
+                                "status": { "type": "string", "enum": ["draft", "published"] }
+                              },
+                              "required": [
+                                "id",
+                                "key",
+                                "targetLang",
+                                "baseLang",
+                                "plugin",
+                                "title",
+                                "status"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "sections": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "key": {
+                                    "type": "string",
+                                    "maxLength": 200,
+                                    "pattern": "^\\S+$"
+                                  },
+                                  "title": { "type": "string", "minLength": 1 },
+                                  "levelCode": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                                  },
+                                  "units": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "exclusiveMinimum": true,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "key": {
+                                          "type": "string",
+                                          "maxLength": 200,
+                                          "pattern": "^\\S+$"
+                                        },
+                                        "title": { "type": "string", "minLength": 1 },
+                                        "status": {
+                                          "type": "string",
+                                          "enum": ["draft", "published"]
+                                        },
+                                        "testOutAvailable": { "type": "boolean" },
+                                        "challengeAvailable": { "type": "boolean" },
+                                        "challengeCompleted": { "type": "boolean" },
+                                        "lessons": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "integer",
+                                                "minimum": 0,
+                                                "exclusiveMinimum": true,
+                                                "maximum": 9007199254740991
+                                              },
+                                              "key": {
+                                                "type": "string",
+                                                "maxLength": 200,
+                                                "pattern": "^\\S+$"
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "kana",
+                                                  "vocabulary",
+                                                  "kanji",
+                                                  "grammar",
+                                                  "listening",
+                                                  "unit_review"
+                                                ]
+                                              },
+                                              "title": { "type": "string", "minLength": 1 },
+                                              "status": {
+                                                "type": "string",
+                                                "enum": ["draft", "published"]
+                                              },
+                                              "state": {
+                                                "type": "string",
+                                                "enum": ["locked", "available", "completed"]
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "key",
+                                              "type",
+                                              "title",
+                                              "status",
+                                              "state"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "key",
+                                        "title",
+                                        "status",
+                                        "testOutAvailable",
+                                        "challengeAvailable",
+                                        "challengeCompleted",
+                                        "lessons"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": ["id", "key", "title", "levelCode", "units"],
+                                "additionalProperties": false
+                              }
+                            }
                           },
-                          "title": { "type": "string", "minLength": 1 },
-                          "threshold": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 9007199254740991
+                          "required": ["course", "sections"],
+                          "additionalProperties": false
+                        },
+                        "achievements": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                              "group": {
+                                "type": "string",
+                                "enum": [
+                                  "streak",
+                                  "kanji",
+                                  "vocabulary",
+                                  "grammar",
+                                  "course",
+                                  "effort",
+                                  "drawing"
+                                ]
+                              },
+                              "title": { "type": "string", "minLength": 1 },
+                              "threshold": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["key", "group", "title", "threshold"],
+                            "additionalProperties": false
                           }
                         },
-                        "required": ["key", "group", "title", "threshold"],
-                        "additionalProperties": false
-                      }
+                        "unitId": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "accuracy",
+                        "xpEarned",
+                        "totalXp",
+                        "level",
+                        "path",
+                        "achievements",
+                        "unitId"
+                      ],
+                      "additionalProperties": false
                     }
-                  },
-                  "required": [
-                    "lessonId",
-                    "accuracy",
-                    "xpEarned",
-                    "totalXp",
-                    "level",
-                    "path",
-                    "achievements"
-                  ],
-                  "additionalProperties": false
+                  ]
                 }
               }
             }
@@ -4687,6 +4914,8 @@
                                     "title": { "type": "string", "minLength": 1 },
                                     "status": { "type": "string", "enum": ["draft", "published"] },
                                     "testOutAvailable": { "type": "boolean" },
+                                    "challengeAvailable": { "type": "boolean" },
+                                    "challengeCompleted": { "type": "boolean" },
                                     "lessons": {
                                       "type": "array",
                                       "items": {
@@ -4742,6 +4971,8 @@
                                     "title",
                                     "status",
                                     "testOutAvailable",
+                                    "challengeAvailable",
+                                    "challengeCompleted",
                                     "lessons"
                                   ],
                                   "additionalProperties": false
@@ -4802,6 +5033,289 @@
                     "achievements",
                     "unitId",
                     "passed"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/units/{id}/challenge": {
+      "post": {
+        "summary": "Start a unit challenge, or resume the unexpired one",
+        "tags": ["lessons"],
+        "description": "10 to 15 exercises from the unit's challenge sentences (words up to the unit, grammar one level above its section). Offered for a completed unit with enough of them. Completed through POST /lesson-sessions/:id/complete. A session is kept for 24 hours; starting again within that time returns it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "nullable": true, "type": "object", "properties": {} }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    },
+                    "challenge": { "type": "boolean", "enum": [true] },
+                    "unitId": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    },
+                    "unitTitle": { "type": "string" },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "sectionLevel": { "type": "string" },
+                    "plugin": { "type": "string" },
+                    "exercises": {
+                      "minItems": 10,
+                      "maxItems": 15,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "payload": { "type": "object", "additionalProperties": {} }
+                        },
+                        "required": ["type", "payload"],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "challenge",
+                    "unitId",
+                    "unitTitle",
+                    "expiresAt",
+                    "sectionLevel",
+                    "plugin",
+                    "exercises"
                   ],
                   "additionalProperties": false
                 }

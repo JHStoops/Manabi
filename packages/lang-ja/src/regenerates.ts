@@ -3,14 +3,24 @@ import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
   DRAW_MEMORY_TYPE,
+  FILL_BLANK_TYPE,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
+  REORDER_TYPE,
   STROKE_TRACE_TYPE,
   TYPED_ANSWER_TYPE,
   WORD_BANK_TYPE,
 } from '@manabi/core';
 import { FORM_LABELS, formsFor } from './conjugate';
-import { card, drawnCharacter, effective, KANA_ONLY, kanjiUses, readingsOf } from './generators';
+import {
+  card,
+  drawnCharacter,
+  effective,
+  KANA_ONLY,
+  kanjiUses,
+  readingsOf,
+  wordSentences,
+} from './generators';
 import { kanjiDataSchema, wordDataSchema } from './itemSchemas';
 import { tokenize } from './tokenize';
 
@@ -205,10 +215,38 @@ function drawMemory(payload: Payload, item: Item): boolean {
   );
 }
 
+/** EX-05: a sentence of the word, unchanged, with the word's tile as the blank. */
+function fillBlank(payload: Payload, item: Item, content: PinContent): boolean {
+  return wordSentences(item, content.sentences).some(
+    ({ sentence, tiles }) =>
+      sentence.translation === payload.prompt &&
+      tiles.some(
+        (t) =>
+          t.itemId === item.id &&
+          `${String(payload.before)}${t.surface}${String(payload.after)}` === sentence.text,
+      ),
+  );
+}
+
+/** EX-06: a sentence of the word, unchanged, its tiles in order. */
+function reorder(payload: Payload, item: Item, content: PinContent): boolean {
+  if (!isObject(payload.answer)) return false;
+  const { answer } = payload;
+  return wordSentences(item, content.sentences).some(
+    ({ sentence, tiles }) =>
+      sentence.text === answer.text &&
+      sentence.translation === payload.prompt &&
+      same(answer.tiles, tiles) &&
+      same(payload.acceptedOrders, [tiles.map((_, i) => i)]),
+  );
+}
+
 const checks: Record<string, (payload: Payload, item: Item, content: PinContent) => boolean> = {
   [CHOICE_TYPE]: choice,
   [MATCH_PAIRS_TYPE]: matchPairs,
   [WORD_BANK_TYPE]: wordBank,
+  [FILL_BLANK_TYPE]: fillBlank,
+  [REORDER_TYPE]: reorder,
   [TYPED_ANSWER_TYPE]: typedAnswer,
   [READING_IN_CONTEXT_TYPE]: readingInContext,
   [CONJUGATE_TYPE]: conjugate,

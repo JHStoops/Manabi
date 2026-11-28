@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { Pool } from 'pg';
 import {
+  CHALLENGE_RECIPE,
   CHOICE_TYPE,
   DRAWING_EXERCISE_TYPES,
   DRAW_MEMORY_TYPE,
@@ -17,7 +18,6 @@ import {
   learnerSettingsSchema,
   TEACHING_CARD_MAX_WORDS,
   chooseRefreshers,
-  lessonCompletionSchema,
   isFlowCard,
   lessonFlows,
   lessonRecipes,
@@ -25,6 +25,8 @@ import {
   payloadItemIds,
   testOutCompletionSchema,
   testOutStateSchema,
+  unitChallengeStateSchema,
+  lessonOrChallengeCompletionSchema,
   z,
 } from '@manabi/core';
 import type {
@@ -47,6 +49,9 @@ import type {
   TestOutCompletionRequest,
   TestOutSession,
   TestOutState,
+  UnitChallengeCompletion,
+  UnitChallengeSession,
+  UnitChallengeState,
 } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
@@ -56,16 +61,25 @@ import type { ScopedUserId } from '../auth/service';
 import type { ExerciseRow, ItemRow } from '../content/rows';
 import {
   LESSON_METRICS,
+  REVIEW_METRICS,
   TEST_OUT_METRICS,
   evaluateAchievements,
   recordDrawnCharacters,
 } from '../achievements/service';
-import { awardLessonXp, getPath, recordTestOut } from '../courses/service';
-import { createReviewEntries } from '../reviews/service';
+import {
+  awardChallengeXp,
+  awardLessonXp,
+  challengePools,
+  getPath,
+  recordTestOut,
+} from '../courses/service';
+import type { ChallengeSentenceRow } from '../courses/queries';
+import type { LessonSessionRow } from './rows';
+import { applyReviewAnswers, createReviewEntries } from '../reviews/service';
 import * as q from './queries';
 
-// Lesson and unit test-out sessions: build, save, resume and complete (FR-024, FR-041, FR-048,
-// FR-050, FR-051 to FR-053, FR-056; SDD sections 6 and 7).
+// Lesson, unit test-out and unit challenge sessions: build, save, resume and complete (FR-024,
+// FR-041, FR-048, FR-050, FR-051 to FR-053, FR-056 to FR-058; SDD sections 6 and 7).
 
 /** JSON with object keys sorted, so equal values compare equal (jsonb reorders keys). */
 export function stableJson(value: unknown): string {
@@ -125,10 +139,11 @@ export async function startSession(
   userId: ScopedUserId,
   lessonId: number,
   refreshers: RefresherOptions,
+  challengeMinSentences: number,
 ): Promise<LessonSession> {
   const lesson = await q.findLesson(db, lessonId);
   if (!lesson) throw new AppError('not_found', 'Lesson not found');
-  const path = await getPath(db, userId, lesson.course_id, false);
+  const path = await getPath(db, userId, lesson.course_id, false, challengeMinSentences);
   const state = path.sections
     .flatMap((s) => s.units)
     .flatMap((u) => u.lessons)
@@ -476,6 +491,73 @@ async function buildTestOutState(
 }
 
 /**
+ * FR-057, SDD section 6: 10 to 15 exercises from the unit's challenge pool, made like a lesson's
+ * by the plugin's sentence generators (`CHALLENGE_RECIPE`) over the unit's items that the pool's
+ * sentences use, with the items taught by the end of the unit as distractors (FR-048). Each
+ * exercise keeps the item it was made for, for its review answer (FR-058).
+ */
+async function buildChallengeState(
+  db: Queryable,
+  unit: q.UnitContextRow,
+  pool: readonly ChallengeSentenceRow[],
+): Promise<UnitChallengeState> {
+  const plugin = languagePlugins.get(unit.plugin);
+  const lessons = await q.listUnitLessons(db, unit.id);
+  const last = lessons.at(-1);
+  const taughtItems = last ? (await q.listTaughtItems(db, last.id)).map(toItem) : [];
+  const used = new Set(pool.flatMap((s) => s.item_ids));
+  const items = new Map<number, Item>();
+  for (const lesson of lessons) {
+    for (const row of await q.listLessonItems(db, lesson.id)) {
+      if (used.has(row.id)) items.set(row.id, toItem(row));
+    }
+  }
+  // fillExercises keeps the generated objects, so each one is traced back to its item.
+  const itemOf = new Map<SessionExercise, number>();
+  const generators = Object.fromEntries(
+    Object.entries(plugin.generators).map(([type, generate]) => [
+      type,
+      (item: Item, context: GeneratorContext) => {
+        const made = generate(item, context);
+        for (const e of made) itemOf.set(e as SessionExercise, item.id);
+        return made;
+      },
+    ]),
+  );
+  const exercises = fillExercises(
+    { ...plugin, generators },
+    {
+      sectionLevel: unit.level_code,
+      taughtItems,
+      sentences: await q.listSentencesByIds(
+        db,
+        pool.map((s) => s.id),
+      ),
+    },
+    [...items.values()],
+    [],
+    CHALLENGE_RECIPE,
+    LESSON_MIN_EXERCISES,
+    LESSON_MAX_EXERCISES,
+    true,
+    new Set(),
+  );
+  // shortcut: the path offers a challenge by pool size, so a pool whose sentences make too few
+  // exercises shows the node and then answers 409; build on the path too if that happens in content.
+  if (exercises.length < LESSON_MIN_EXERCISES) {
+    throw new AppError('conflict', 'This unit does not have enough exercises for a challenge yet', {
+      exercises: exercises.length,
+      required: LESSON_MIN_EXERCISES,
+    });
+  }
+  return unitChallengeStateSchema.parse({
+    challenge: true,
+    exercises,
+    itemIds: exercises.map((e) => itemOf.get(e)!),
+  });
+}
+
+/**
  * SDD section 6: the stored exercises (up to `max`), then the recipe's generators over the new
  * items until there are `target`. Every exercise uses taught items only (FR-048), no two are
  * identical (same type and deeply equal payload), and no generated one is a pinned one's original
@@ -720,12 +802,21 @@ function countRight(
   responses: ExerciseResponse[],
   plugin: LanguagePlugin,
 ): number {
+  return gradeAll(exercises, responses, plugin).filter(Boolean).length;
+}
+
+/** FR-053: whether the shared grader counts each response right (near-misses count). */
+function gradeAll(
+  exercises: SessionExercise[],
+  responses: ExerciseResponse[],
+  plugin: LanguagePlugin,
+): boolean[] {
   if (responses.length !== exercises.length) {
     throw new AppError('validation_failed', 'Send one response per exercise', [
       { location: 'body', path: ['responses'], message: `Expected ${exercises.length} responses` },
     ]);
   }
-  return exercises.filter((exercise, i) => {
+  return exercises.map((exercise, i) => {
     try {
       return gradeResponse(exercise, responses[i]!, plugin).result !== 'wrong';
     } catch (err) {
@@ -736,7 +827,7 @@ function countRight(
         { location: 'body', path: ['responses', i], message: 'Not a valid answer' },
       ]);
     }
-  }).length;
+  });
 }
 
 /**
@@ -777,8 +868,9 @@ function completeOnce<T extends object>(
 /**
  * FR-051 to FR-053, NFR-20: completes the learner's session in one transaction. The server
  * re-grades every response with the shared grader; then it records lesson progress, awards XP,
- * records a finished unit and uses the session up. With an Idempotency-Key, a repeat of the same
- * request gets the first response and changes nothing (FR-052).
+ * records a finished unit and uses the session up. A unit challenge session completes here too
+ * (FR-058, `completeChallenge`). With an Idempotency-Key, a repeat of the same request gets the
+ * first response and changes nothing (FR-052).
  */
 export async function completeSession(
   db: Pool,
@@ -787,16 +879,27 @@ export async function completeSession(
   body: LessonCompletionRequest,
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
-): Promise<LessonCompletion> {
+  challengeMinSentences: number,
+): Promise<LessonCompletion | UnitChallengeCompletion> {
   return completeOnce(
     db,
     userId,
     idempotencyKey,
     { sessionId, body },
     // A response saved before achievements existed has none.
-    (saved) => lessonCompletionSchema.parse({ achievements: [], ...(saved as object) }),
+    (saved) => lessonOrChallengeCompletionSchema.parse({ achievements: [], ...(saved as object) }),
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
+      if (session && isChallenge(session)) {
+        return completeChallenge(
+          client,
+          userId,
+          session,
+          body,
+          srsIntervalHours,
+          challengeMinSentences,
+        );
+      }
       if (!session?.lesson_id) throw new AppError('not_found', 'Lesson session not found');
       const lesson = await q.findLesson(client, session.lesson_id);
       if (!lesson) throw new AppError('not_found', 'Lesson not found');
@@ -824,7 +927,7 @@ export async function completeSession(
         lessonId: lesson.id,
         accuracy,
         ...xp,
-        path: await getPath(client, userId, lesson.course_id, false),
+        path: await getPath(client, userId, lesson.course_id, false, challengeMinSentences),
         achievements,
       };
     },
@@ -839,10 +942,13 @@ export async function startTestOut(
   db: Pool,
   userId: ScopedUserId,
   unitId: number,
+  challengeMinSentences: number,
 ): Promise<TestOutSession> {
   const unit = await q.findUnit(db, unitId);
   if (!unit) throw new AppError('not_found', 'Unit not found');
-  const pathUnit = (await getPath(db, userId, unit.course_id, false)).sections
+  const pathUnit = (
+    await getPath(db, userId, unit.course_id, false, challengeMinSentences)
+  ).sections
     .flatMap((s) => s.units)
     .find((u) => u.id === unitId);
   if (!pathUnit) throw new AppError('not_found', 'Unit not found');
@@ -857,7 +963,7 @@ export async function startTestOut(
   const row = await withTransaction(db, async (client) => {
     await q.lockUnitSessions(client, userId, unitId);
     return (
-      (await q.resumeOpenUnitSession(client, userId, unitId)) ??
+      (await q.resumeOpenUnitSession(client, userId, unitId, false)) ??
       q.insertUnitSession(
         client,
         userId,
@@ -889,6 +995,7 @@ export async function completeTestOut(
   body: TestOutCompletionRequest,
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
+  challengeMinSentences: number,
 ): Promise<TestOutCompletion> {
   return completeOnce(
     db,
@@ -898,7 +1005,9 @@ export async function completeTestOut(
     (saved) => testOutCompletionSchema.parse({ achievements: [], ...(saved as object) }),
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
-      if (!session?.unit_id) throw new AppError('not_found', 'Test-out session not found');
+      if (!session?.unit_id || isChallenge(session)) {
+        throw new AppError('not_found', 'Test-out session not found');
+      }
       const unit = await q.findUnit(client, session.unit_id);
       if (!unit) throw new AppError('not_found', 'Unit not found');
       const { exercises } = testOutStateSchema.parse(session.state);
@@ -936,9 +1045,118 @@ export async function completeTestOut(
         accuracy,
         passed,
         ...xp,
-        path: await getPath(client, userId, unit.course_id, false),
+        path: await getPath(client, userId, unit.course_id, false, challengeMinSentences),
         achievements,
       };
     },
   );
+}
+
+/** FR-057: a unit challenge session (its state is marked `challenge`; a test-out's is not). */
+const isChallenge = (session: LessonSessionRow) =>
+  session.unit_id !== null && Object.hasOwn(session.state, 'challenge');
+
+/**
+ * FR-057, FR-050: the learner's unexpired challenge session for the unit, or a new one. Only a
+ * unit the path offers a challenge for (completed, with enough challenging sentences) can start
+ * one; the challenge is never required for anything, so starting it changes no progress.
+ */
+export async function startChallenge(
+  db: Pool,
+  userId: ScopedUserId,
+  unitId: number,
+  challengeMinSentences: number,
+): Promise<UnitChallengeSession> {
+  const unit = await q.findUnit(db, unitId);
+  if (!unit) throw new AppError('not_found', 'Unit not found');
+  const path = await getPath(db, userId, unit.course_id, false, challengeMinSentences);
+  const pathUnit = path.sections.flatMap((s) => s.units).find((u) => u.id === unitId);
+  if (!pathUnit) throw new AppError('not_found', 'Unit not found');
+  if (!pathUnit.challengeAvailable) {
+    throw new AppError('conflict', 'This unit offers no challenge');
+  }
+  if (!(await q.isEnrolled(db, userId, unit.course_id))) {
+    throw new AppError('conflict', 'Not enrolled in this course');
+  }
+
+  const row = await withTransaction(db, async (client) => {
+    await q.lockUnitSessions(client, userId, unitId);
+    const resumed = await q.resumeOpenUnitSession(client, userId, unitId, true);
+    if (resumed) return resumed;
+    // Only this unit's pool is needed, so only it counts as completed here.
+    const units = path.sections.flatMap((s) =>
+      s.units.map((u) => ({
+        id: u.id,
+        levelCode: s.levelCode,
+        lessonIds: u.lessons.map((l) => l.id),
+        completed: u.id === unitId,
+      })),
+    );
+    const pool = (await challengePools(client, unit.course_id, units)).get(unitId) ?? [];
+    return q.insertUnitSession(
+      client,
+      userId,
+      unitId,
+      await buildChallengeState(client, unit, pool),
+    );
+  });
+  return {
+    id: row.id,
+    challenge: true,
+    unitId,
+    unitTitle: unit.title,
+    expiresAt: row.expires_at.toISOString(),
+    sectionLevel: unit.level_code,
+    plugin: unit.plugin,
+    exercises: unitChallengeStateSchema.parse(row.state).exercises,
+  };
+}
+
+/**
+ * FR-058, NFR-20: completes a unit challenge inside `completeSession`'s transaction: re-graded
+ * like a lesson, 1.5 times a lesson's XP, and answers on the learner's due items applied as review
+ * answers. It writes no lesson progress or unit completion, so unlocking never depends on it.
+ */
+async function completeChallenge(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+  srsIntervalHours: readonly number[],
+  challengeMinSentences: number,
+): Promise<UnitChallengeCompletion> {
+  const unit = await q.findUnit(client, session.unit_id!);
+  if (!unit) throw new AppError('not_found', 'Unit not found');
+  const { exercises, itemIds } = unitChallengeStateSchema.parse(session.state);
+  const plugin = languagePlugins.get(unit.plugin);
+  const graded = gradeAll(exercises, body.responses, plugin);
+  const accuracy = Math.round((100 * graded.filter(Boolean).length) / exercises.length);
+
+  const xp = await awardChallengeXp(client, {
+    userId,
+    courseId: unit.course_id,
+    unitId: unit.id,
+    accuracy,
+  });
+  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
+  await applyReviewAnswers(
+    client,
+    userId,
+    exercises.flatMap((exercise, i) => {
+      const item = items.get(itemIds[i]!);
+      return item ? [{ item, exercise, correct: graded[i]! }] : [];
+    }),
+    plugin,
+    srsIntervalHours,
+  );
+  await q.deleteSession(client, session.id);
+  // FR-165: a challenge changes what a review does (answers, stages) plus XP; last, as above.
+  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS);
+  return {
+    unitId: unit.id,
+    accuracy,
+    ...xp,
+    path: await getPath(client, userId, unit.course_id, false, challengeMinSentences),
+    achievements,
+  };
 }

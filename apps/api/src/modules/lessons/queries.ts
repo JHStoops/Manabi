@@ -1,4 +1,9 @@
-import type { LessonSessionState, LessonType, TestOutState } from '@manabi/core';
+import type {
+  LessonSessionState,
+  LessonType,
+  TestOutState,
+  UnitChallengeState,
+} from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
 import type { ExerciseRow, ItemRow, SentenceRow } from '../content/rows';
@@ -93,18 +98,22 @@ export function listUnitLessons(
   );
 }
 
-/** Serializes test-out start-or-resume per learner and unit, so a double start makes one. */
+/** Serializes unit session start-or-resume per learner and unit, so two starts make one. */
 export async function lockUnitSessions(db: Queryable, userId: number, unitId: number) {
   await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
     `unit_session:${userId}:${unitId}`,
   ]);
 }
 
-/** FR-024, FR-050: the learner's newest unexpired test-out for the unit, kept 24 more hours. */
+/**
+ * FR-024, FR-057, FR-050: the learner's newest unexpired test-out (or, with `challenge`, unit
+ * challenge) for the unit, kept 24 more hours. A challenge's state is marked `challenge`.
+ */
 export function resumeOpenUnitSession(
   db: Queryable,
   userId: number,
   unitId: number,
+  challenge: boolean,
 ): Promise<LessonSessionRow | null> {
   return queryOne<LessonSessionRow>(
     db,
@@ -112,19 +121,20 @@ export function resumeOpenUnitSession(
         SET expires_at = now() + interval '24 hours', updated_at = now()
       WHERE id = (SELECT id FROM lesson_sessions
                    WHERE user_id = $1 AND unit_id = $2 AND expires_at > now()
+                     AND (state ? 'challenge') = $3
                    ORDER BY id DESC
                    LIMIT 1)
       RETURNING *`,
-    [userId, unitId],
+    [userId, unitId, challenge],
   );
 }
 
-/** FR-024, FR-050: a new test-out session, resumable for 24 hours. */
+/** FR-024, FR-057, FR-050: a new test-out or challenge session, resumable for 24 hours. */
 export function insertUnitSession(
   db: Queryable,
   userId: number,
   unitId: number,
-  state: TestOutState,
+  state: TestOutState | UnitChallengeState,
 ): Promise<LessonSessionRow> {
   return insertReturning<LessonSessionRow>(
     db,
@@ -415,5 +425,23 @@ export async function insertIdempotencyKey(
     db,
     `INSERT INTO idempotency_keys (user_id, key, request_hash, response) VALUES ($1, $2, $3, $4)`,
     [userId, key, requestHash, response],
+  );
+}
+
+/** FR-058: these items, active or not (a challenge's items, for their review facets). */
+export function listItemsByIds(db: Queryable, itemIds: readonly number[]): Promise<ItemRow[]> {
+  return query<ItemRow>(db, `SELECT * FROM items WHERE id = ANY($1::bigint[])`, [itemIds]);
+}
+
+/** FR-057: these sentences, with what generators use. */
+export function listSentencesByIds(
+  db: Queryable,
+  sentenceIds: readonly number[],
+): Promise<Pick<SentenceRow, 'id' | 'text' | 'tokens' | 'translation' | 'grammar'>[]> {
+  return query(
+    db,
+    `SELECT id, text, tokens, translation, grammar FROM sentences
+      WHERE id = ANY($1::bigint[]) ORDER BY id`,
+    [sentenceIds],
   );
 }

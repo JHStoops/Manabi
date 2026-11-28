@@ -17,7 +17,11 @@ const FACETS: Record<string, Record<string, readonly string[]>> = {
   // #53: meaning by EX-01 or EX-04 (typed_answer asks a kanji's meaning unless the facet is reading).
   kanji: { meaning: [CHOICE_TYPE, TYPED_ANSWER_TYPE], reading: [READING_IN_CONTEXT_TYPE] },
   // #225: reading by EX-04 typed in kana (typed_answer asks a word's reading when the facet is reading).
-  word: { meaning: [CHOICE_TYPE, TYPED_ANSWER_TYPE], reading: [TYPED_ANSWER_TYPE] },
+  // #114 (owner decision): a fill the blank on a word, typed from its sentence, reviews its meaning.
+  word: {
+    meaning: [CHOICE_TYPE, TYPED_ANSWER_TYPE, FILL_BLANK_TYPE],
+    reading: [TYPED_ANSWER_TYPE],
+  },
   grammar: { usage: [FILL_BLANK_TYPE, REORDER_TYPE] },
 };
 

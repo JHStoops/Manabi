@@ -10,7 +10,7 @@ describe('reviewFacets (FR-110)', () => {
       reading: ['reading_in_context'],
     });
     expect(reviewFacets('word')).toEqual({
-      meaning: ['choice', 'typed_answer'],
+      meaning: ['choice', 'typed_answer', 'fill_blank'],
       reading: ['typed_answer'],
     });
     expect(reviewFacets('grammar')).toEqual({ usage: ['fill_blank', 'reorder'] });
@@ -22,12 +22,14 @@ describe('reviewFacets (FR-110)', () => {
       overrides,
     });
     expect(reviewFacets('word', entry('水'))).toEqual({
-      meaning: ['choice', 'typed_answer'],
+      meaning: ['choice', 'typed_answer', 'fill_blank'],
       reading: ['typed_answer'],
     });
-    expect(reviewFacets('word', entry('みず'))).toEqual({ meaning: ['choice', 'typed_answer'] });
+    expect(reviewFacets('word', entry('みず'))).toEqual({
+      meaning: ['choice', 'typed_answer', 'fill_blank'],
+    });
     expect(reviewFacets('word', entry('水', { written: 'みず' }))).toEqual({
-      meaning: ['choice', 'typed_answer'],
+      meaning: ['choice', 'typed_answer', 'fill_blank'],
     });
     expect(reviewFacets('word', entry('みず', { written: '水' }))).toEqual(reviewFacets('word'));
     // Data that is not a word keeps every facet of the type.

@@ -82,6 +82,10 @@ export const pathUnitSchema = z.object({
   status: publishStatusSchema,
   /** FR-024: the unit is open and not finished, so the learner may test out of it. */
   testOutAvailable: z.boolean(),
+  /** FR-057: the unit is completed and has enough challenging sentences for a challenge. */
+  challengeAvailable: z.boolean(),
+  /** FR-058: the learner has completed the unit's challenge at least once. */
+  challengeCompleted: z.boolean(),
   lessons: z.array(pathLessonSchema),
 });
 

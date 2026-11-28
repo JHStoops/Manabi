@@ -10,15 +10,22 @@ import type {
   ReviewSession,
   TestOutCompletion,
   TestOutSession,
+  UnitChallengeCompletion,
+  UnitChallengeSession,
 } from '@manabi/core';
 
 /**
- * FR-024: the player also plays a unit test-out, which has no teaching cards. FR-224: and an
- * author's preview, which has no session id and whose completion is only its accuracy.
+ * FR-024, FR-057: the player also plays a unit test-out or challenge, which have no teaching
+ * cards. FR-224: and an author's preview, which has no session id and whose completion is only
+ * its accuracy.
  */
-export type PlayerSession = LessonSession | TestOutSession | LessonPreview | ReviewSession;
+export type PlayerSession =
+  LessonSession | TestOutSession | UnitChallengeSession | LessonPreview | ReviewSession;
 export type PlayerCompletion =
-  LessonCompletion | TestOutCompletion | Pick<LessonCompletion, 'accuracy'>;
+  | LessonCompletion
+  | TestOutCompletion
+  | UnitChallengeCompletion
+  | Pick<LessonCompletion, 'accuracy'>;
 
 const teachingCards = (session: PlayerSession | null) =>
   session && 'teachingCards' in session ? session.teachingCards : [];

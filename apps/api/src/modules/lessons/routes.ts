@@ -5,19 +5,20 @@ import {
   emptyQuerySchema,
   idempotencyHeadersSchema,
   lessonCompletionRequestSchema,
-  lessonCompletionSchema,
+  lessonOrChallengeCompletionSchema,
   lessonIdParamsSchema,
   lessonSessionIdParamsSchema,
   lessonSessionSchema,
   testOutCompletionRequestSchema,
   testOutCompletionSchema,
   testOutSessionSchema,
+  unitChallengeSessionSchema,
   unitIdParamsSchema,
 } from '@manabi/core';
 import { scopedUserId } from '../auth/guard';
 import * as lessons from './service';
 
-// Lesson and unit test-out endpoints (SDD section 8). Unit challenges are added by their issue.
+// Lesson, unit test-out and unit challenge endpoints (SDD section 8).
 export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
   // FR-041, FR-048, FR-050, FR-056
   app.post(
@@ -43,10 +44,16 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) =>
-      lessons.startSession(app.db, scopedUserId(request), request.params.id, {
-        density: app.config.lessonCardDensity,
-        maxStage: app.config.refresherMaxStage,
-      }),
+      lessons.startSession(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        {
+          density: app.config.lessonCardDensity,
+          maxStage: app.config.refresherMaxStage,
+        },
+        app.config.challengeMinSentences,
+      ),
   );
   // FR-051, FR-052, FR-053, NFR-20
   app.post(
@@ -56,14 +63,16 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         summary: 'Complete a lesson session',
         description:
           'Re-grades the responses on the server, then records lesson progress and awards XP in ' +
-          'one transaction. A retry with the same Idempotency-Key returns the first response.',
+          'one transaction. A unit challenge session completes here too: 1.5 times lesson XP, ' +
+          'and answers on due items count as review answers (FR-058). A retry with the same ' +
+          'Idempotency-Key returns the first response.',
         tags: ['lessons'],
         querystring: emptyQuerySchema,
         params: lessonSessionIdParamsSchema,
         headers: idempotencyHeadersSchema,
         body: lessonCompletionRequestSchema,
         response: {
-          200: lessonCompletionSchema,
+          200: lessonOrChallengeCompletionSchema,
           400: apiErrorSchema,
           401: apiErrorSchema,
           403: apiErrorSchema,
@@ -80,6 +89,7 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         request.body,
         request.headers['idempotency-key'],
         app.config.srsIntervalHours,
+        app.config.challengeMinSentences,
       ),
   );
   // FR-024, FR-050
@@ -105,7 +115,13 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         },
       },
     },
-    async (request) => lessons.startTestOut(app.db, scopedUserId(request), request.params.id),
+    async (request) =>
+      lessons.startTestOut(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        app.config.challengeMinSentences,
+      ),
   );
   // FR-024, FR-021, FR-052, FR-053, NFR-20
   app.post(
@@ -140,6 +156,40 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         request.body,
         request.headers['idempotency-key'],
         app.config.srsIntervalHours,
+        app.config.challengeMinSentences,
+      ),
+  );
+  // FR-057, FR-050
+  app.post(
+    '/units/:id/challenge',
+    {
+      schema: {
+        summary: 'Start a unit challenge, or resume the unexpired one',
+        description:
+          "10 to 15 exercises from the unit's challenge sentences (words up to the unit, grammar " +
+          'one level above its section). Offered for a completed unit with enough of them. ' +
+          'Completed through POST /lesson-sessions/:id/complete. A session is kept for 24 ' +
+          'hours; starting again within that time returns it.',
+        tags: ['lessons'],
+        querystring: emptyQuerySchema,
+        params: unitIdParamsSchema,
+        body: emptyBodySchema,
+        response: {
+          200: unitChallengeSessionSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+          409: apiErrorSchema,
+        },
+      },
+    },
+    async (request) =>
+      lessons.startChallenge(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        app.config.challengeMinSentences,
       ),
   );
 };

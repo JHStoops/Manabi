@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import type { CardDensity } from '@manabi/core';
-import { DEFAULT_SRS_INTERVAL_HOURS, levelCodeSchema } from '@manabi/core';
+import {
+  DEFAULT_CHALLENGE_MIN_SENTENCES,
+  DEFAULT_SRS_INTERVAL_HOURS,
+  levelCodeSchema,
+} from '@manabi/core';
 
 export type NodeEnv = 'development' | 'test' | 'production';
 
@@ -41,6 +45,8 @@ export interface Config {
    * Authored refresher items (#270) show regardless.
    */
   refresherMaxStage: number;
+  /** FR-057: a completed unit offers a challenge with at least this many challenging sentences. */
+  challengeMinSentences: number;
   /** Folder of downloaded open datasets; admin-started imports only read files inside it. */
   datasetsDir: string;
   /** IF-10: the only way email leaves the server; null when SMTP_HOST is unset (no email). */
@@ -129,6 +135,11 @@ const envSchema = z
       .refine((parts) => parts[1]! > 0, { message: 'Expected "cards/exercises", such as 3/5' })
       .transform(([cards, exercises]) => ({ cards: cards!, exercises: exercises! })),
     REFRESHER_MAX_STAGE: z.coerce.number().int().min(0).max(7).default(4),
+    CHALLENGE_MIN_SENTENCES: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .default(DEFAULT_CHALLENGE_MIN_SENTENCES),
     SMTP_HOST: z.string().optional(),
     SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
     SMTP_USER: optionalText,
@@ -198,6 +209,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     srsIntervalHours: e.SRS_INTERVAL_HOURS,
     lessonCardDensity: e.LESSON_CARDS_PER_EXERCISES,
     refresherMaxStage: e.REFRESHER_MAX_STAGE,
+    challengeMinSentences: e.CHALLENGE_MIN_SENTENCES,
     smtp: e.SMTP_HOST
       ? {
           host: e.SMTP_HOST,

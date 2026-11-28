@@ -28,6 +28,19 @@ export function lessonXpReasons(firstCompletion: boolean, accuracy: number): XpR
     : ['lesson_new'];
 }
 
+/** FR-058: a unit challenge earns a lesson's awards scaled by this (owner decision 2026-11-12). */
+export const UNIT_CHALLENGE_XP_FACTOR = 1.5;
+
+/**
+ * FR-058: the base amounts of a unit challenge's awards, each round(lesson amount × 1.5) and
+ * stored with reason `unit_challenge`: 15 (+8 at 90% or better) the first time, 8 after.
+ */
+export function unitChallengeXp(firstCompletion: boolean, accuracy: number): number[] {
+  return lessonXpReasons(firstCompletion, accuracy).map((reason) =>
+    Math.round(XP_RULES[reason] * UNIT_CHALLENGE_XP_FACTOR),
+  );
+}
+
 /**
  * FR-162: total XP needed to reach `level`. Each level needs 100 XP more than the last, so level
  * 2 is at 100, 3 at 300, 4 at 600: 50 * level * (level - 1).
