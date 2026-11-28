@@ -22,6 +22,7 @@ import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import { languagePlugins } from '../../plugins';
 import { refreshLibraryFields } from '../library/service';
+import { syncEditedItemFacets } from '../reviews/service';
 import { AudioFileError, removeClip } from '../media/audioFiles';
 import { exportCourseClips, storePackClip } from '../media/service';
 import {
@@ -408,6 +409,13 @@ export async function importPack(
         pack.items.filter((i) => i.data).map((i) => i.key),
       );
       await refreshLibraryFields(
+        db,
+        courseId,
+        pack.items.map((i) => i.key),
+      );
+      // #282: owner-approved exception to "imports never write progress": entries follow the
+      // edited items' facets (rows added or deleted only; no stage, XP or review log change).
+      await syncEditedItemFacets(
         db,
         courseId,
         pack.items.map((i) => i.key),
