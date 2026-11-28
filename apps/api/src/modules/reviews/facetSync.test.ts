@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
-import type { ContentPack, LibraryItemDetail } from '@manabi/core';
+import type { ContentPack, LibraryItemDetail, ReviewSession } from '@manabi/core';
 import { query, queryOne } from '../../db/db';
 import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
@@ -11,6 +11,7 @@ import { hashPassword } from '../auth/passwords';
 import { updateItemOverrides } from '../authoring/itemsService';
 import { readPack } from '../content/packFiles';
 import { importPack } from '../content/service';
+import { importKanjidic2 } from '../imports/service';
 import { backfillReviewFacets } from './service';
 
 // API tests for #282: edits to a word keep its review entries in step with the Japanese plugin's
@@ -19,6 +20,7 @@ import { backfillReviewFacets } from './service';
 const PASSWORD = 'correct horse battery';
 const FIXTURE = join(__dirname, '../../test/fixtures/ja-en');
 const KEY = 'ja:word:水:みず';
+const KANJIDIC2 = join(__dirname, '../../../../../packages/importers/fixtures/kanjidic2.xml');
 
 describeWithDb('review entries after item edits', () => {
   const pool = useTestDatabase();
@@ -102,10 +104,12 @@ describeWithDb('review entries after item edits', () => {
     // The review log is append-only: the reading answer stays.
     expect(await reviewLogCount()).toBe(1);
 
+    // Reviewed on its meaning meanwhile: the reading rejoins at the item's stage now.
+    await query(pool(), `UPDATE item_progress SET stage = 6 WHERE item_id = $1`, [itemId]);
     await updateItemOverrides(pool(), itemId, { overrides: {} });
     expect(await libraryFacets(session)).toEqual([
-      ['meaning', 5],
-      ['reading', 5],
+      ['meaning', 6],
+      ['reading', 6],
     ]);
   });
 
@@ -142,12 +146,74 @@ describeWithDb('review entries after item edits', () => {
     });
   });
 
-  it('catches up at API start after a dataset-style change to the data (case 1)', async () => {
+  it('never deletes an entry at API start, so a release rollback keeps progress', async () => {
     const { itemId, session } = await seed();
     await query(pool(), `UPDATE items SET data = data || '{"written": "みず"}' WHERE id = $1`, [
       itemId,
     ]);
     await backfillReviewFacets(pool());
-    expect(await libraryFacets(session)).toEqual([['meaning', 5]]);
+    expect(await libraryFacets(session)).toEqual([
+      ['meaning', 5],
+      ['reading', 5],
+    ]);
+  });
+
+  it('follows the facets on a dataset re-import', async () => {
+    await seed();
+    await importKanjidic2(pool(), { courseKey: 'ja-en', file: KANJIDIC2 });
+    const kanji = await queryOne<{ id: number }>(
+      pool(),
+      `SELECT id FROM items WHERE key = 'ja:kanji:水'`,
+    );
+    const user = await queryOne<{ id: number }>(pool(), `SELECT id FROM users`);
+    // A reading entry from before kanji had a meaning facet, and one the plugin never returns.
+    await query(
+      pool(),
+      `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+       SELECT $1, $2, f, 3, now() + interval '1 day' FROM unnest(ARRAY['reading', 'listening']) AS f`,
+      [user!.id, kanji!.id],
+    );
+    await importKanjidic2(pool(), { courseKey: 'ja-en', file: KANJIDIC2 });
+    expect(
+      await query(
+        pool(),
+        `SELECT facet, stage FROM item_progress WHERE item_id = $1 ORDER BY facet`,
+        [kanji!.id],
+      ),
+    ).toEqual([
+      { facet: 'meaning', stage: 3 },
+      { facet: 'reading', stage: 3 },
+    ]);
+  });
+
+  it('lets an open review session finish after an edit removes one of its facets', async () => {
+    const { itemId, session } = await seed();
+    await query(pool(), `UPDATE item_progress SET due_at = now() - interval '1 hour'`);
+    const started = await app.inject({
+      method: 'POST',
+      url: '/api/v1/reviews/sessions',
+      ...session,
+    });
+    expect(started.statusCode).toBe(200);
+    const { id, exercises } = started.json<ReviewSession>();
+    expect(exercises.map((e) => e.facet).sort()).toEqual(['meaning', 'reading']);
+
+    await updateItemOverrides(pool(), itemId, { overrides: { written: 'みず' } });
+    const answer = (index: number) =>
+      app.inject({
+        method: 'POST',
+        url: `/api/v1/review-sessions/${id}/answers`,
+        ...session,
+        payload: { index, response: { attempts: ['wrong'] } },
+      });
+    const reading = exercises.findIndex((e) => e.facet === 'reading');
+    const removed = await answer(reading);
+    expect(removed.statusCode).toBe(200);
+    expect(removed.json()).toMatchObject({ stage: null, xpEarned: 0, retryIndex: null });
+    // The meaning answer completes the item: it moves down a stage, and the session ends.
+    const meaning = await answer(1 - reading);
+    expect(meaning.statusCode).toBe(200);
+    expect(meaning.json<{ stage: number }>().stage).toBeLessThan(5);
+    expect(await reviewLogCount()).toBe(2);
   });
 });

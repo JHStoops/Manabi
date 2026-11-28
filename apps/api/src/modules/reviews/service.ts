@@ -73,9 +73,8 @@ export async function createReviewEntries(
  * stage and due time (its lowest-stage facet's), so it is reviewed without starting over (#53:
  * kanji meaning; #225: a word gaining kanji gains its reading). An entry for a facet the item no
  * longer has (a word now written only in kana) is deleted; the item's other entries keep their
- * stage and the review log is untouched. Runs after an item edit or pack import, in its
- * transaction, and at API start for every item in reviews (dataset re-imports). Items of a
- * course whose plugin is not installed are left alone.
+ * stage and the review log is untouched. Runs after an item edit, a pack import or a dataset
+ * import, in its transaction. Items of a course whose plugin is not installed are left alone.
  */
 export async function syncReviewFacets(
   db: Queryable,
@@ -99,9 +98,21 @@ export async function syncReviewFacets(
   if (facets.length > 0) await q.insertMissingFacets(db, facets);
 }
 
-/** Runs `syncReviewFacets` for every item in reviews, at API start. */
+/**
+ * FR-110: at API start, items in reviews get an entry for each facet they lack (a plugin release
+ * that adds one). Insert-only: a start never deletes, so rolling back to a release without a
+ * facet keeps its progress.
+ */
 export async function backfillReviewFacets(db: Queryable): Promise<void> {
-  await syncReviewFacets(db, await q.listItemsInReviews(db));
+  const codes = new Set(languagePlugins.codes());
+  const facets = (await q.listItemsInReviews(db)).flatMap((item) =>
+    codes.has(item.plugin)
+      ? Object.keys(languagePlugins.get(item.plugin).reviewFacets(item.type, item)).map(
+          (facet) => ({ itemId: item.id, facet }),
+        )
+      : [],
+  );
+  if (facets.length > 0) await q.insertMissingFacets(db, facets);
 }
 
 /** #282: `syncReviewFacets` for these items of a course, after they were edited. */
@@ -199,8 +210,8 @@ async function buildState(db: Queryable, userId: number, now: Date): Promise<Rev
       const taughtItems = learned.get(courseId)!;
       const taught = new Set(taughtItems.map((i) => i.id));
       const item = toItem(facets[0]!);
-      // An entry for a facet the item no longer has (#282 deletes those at each edit, and after a
-      // dataset re-import at the next API start) is left due but not reviewed, so it never keeps
+      // An entry for a facet the item no longer has (#282 deletes those at each edit; this guards
+      // rows written before it) is left due but not reviewed, so it never keeps
       // the item's other facets out of reviews.
       const itemFacets = plugin.reviewFacets(item.type, item);
       const reviewed = facets.filter((row) => Object.hasOwn(itemFacets, row.facet));
@@ -345,9 +356,13 @@ export async function answer(
 
     const { itemId, facet } = exercise;
     const row = await q.recordFacetAnswer(client, userId, itemId, facet, correct);
-    // shortcut: an exercise for a facet an edit removed since the session started (#282) cannot
-    // be answered, so the session stays stuck on it until it expires; fine while edits are rare.
-    if (!row) throw new AppError('conflict', 'This item is no longer in reviews');
+    if (!row) {
+      // #282: an edit removed this facet since the session started. The answer counts for
+      // nothing, so the session can still finish and the item's other facets still move.
+      if (retryIndex !== null) state.exercises.pop();
+      await save();
+      return { correct, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
+    }
 
     const siblings = state.exercises.filter((e) => e.itemId === itemId && !e.retry);
     let next: { stage: Stage; dueAt: Date | null } | null = null;
