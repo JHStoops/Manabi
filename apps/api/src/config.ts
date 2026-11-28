@@ -37,7 +37,8 @@ export interface Config {
   lessonCardDensity: CardDensity;
   /**
    * FR-041 (#256): an item from an earlier lesson gets a refresher card when the learner's lowest
-   * SRS stage on it is at most this (1 to 7; 0 turns refreshers off).
+   * SRS stage on it is at most this (1 to 7; 0 turns these off).
+   * Authored refresher items (#270) show regardless.
    */
   refresherMaxStage: number;
   /** Folder of downloaded open datasets; admin-started imports only read files inside it. */

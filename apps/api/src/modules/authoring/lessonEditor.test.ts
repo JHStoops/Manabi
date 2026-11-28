@@ -167,6 +167,77 @@ describeWithDb('lesson editor API', () => {
     expect(cleared.refreshers).toEqual([]);
   });
 
+  it('accepts only refreshers an earlier active lesson on the path teaches (FR-048, #270)', async () => {
+    // A second section (N4) before the seeded N5 one, with a lesson teaching item 0, and a lesson
+    // after the seeded one teaching item 1.
+    await query(pool(), `UPDATE sections SET position = 1`);
+    const [n4] = await query<{ id: number }>(
+      pool(),
+      `WITH s AS (
+         INSERT INTO sections (course_id, key, position, title, level_code)
+         VALUES ($1, 'ja-en:kana', 0, 'Kana', 'kana') RETURNING id
+       ), u AS (
+         INSERT INTO units (section_id, key, position, title) SELECT id, 'ja-en:kana:u', 0, 'U' FROM s
+         RETURNING id
+       )
+       INSERT INTO lessons (unit_id, key, position, type, title)
+       SELECT id, 'ja-en:kana:u:l', 0, 'kana', 'Kana' FROM u RETURNING id`,
+      [courseId],
+    );
+    const [later] = await query<{ id: number }>(
+      pool(),
+      `INSERT INTO lessons (unit_id, key, position, type, title)
+       SELECT unit_id, 'ja-en:n5:u1:l2', 1, 'vocabulary', 'Lesson 2' FROM lessons WHERE id = $1
+       RETURNING id`,
+      [lessonId],
+    );
+    await ok('PUT', `/authoring/lessons/${n4!.id}/items`, { itemIds: [itemIds[0]] });
+    await ok('PUT', `/authoring/lessons/${later!.id}/items`, { itemIds: [itemIds[1]] });
+
+    // An earlier section's draft lesson counts; a later lesson's item does not, and is named.
+    expect(
+      (
+        await ok<LessonEditor>('PUT', `/authoring/lessons/${lessonId}/refreshers`, {
+          itemIds: [itemIds[0]],
+        })
+      ).refreshers.map((i) => i.id),
+    ).toEqual([itemIds[0]]);
+    const refused = await call('PUT', `/authoring/lessons/${lessonId}/refreshers`, {
+      itemIds: [itemIds[0], itemIds[1]],
+    });
+    expect(refused.statusCode).toBe(400);
+    expect(refused.json().error).toMatchObject({
+      message: expect.stringContaining('Not taught in an earlier lesson: ja:'),
+      details: [{ path: ['itemIds', 1] }],
+    });
+
+    // Once the earlier lesson is archived, its item no longer counts.
+    await query(pool(), `UPDATE lessons SET archived_at = now() WHERE id = $1`, [n4!.id]);
+    expect(
+      (await call('PUT', `/authoring/lessons/${lessonId}/refreshers`, { itemIds: [itemIds[0]] }))
+        .statusCode,
+    ).toBe(400);
+  });
+
+  it('keeps refresher items apart in the schema (migration 0016)', async () => {
+    const insert = (lesson: number, item: number, position: number) =>
+      query(
+        pool(),
+        `INSERT INTO lesson_refresher_items (lesson_id, item_id, position) VALUES ($1, $2, $3)`,
+        [lesson, item, position],
+      );
+    await insert(lessonId, itemIds[0]!, 0);
+    // One row per item, one item per position, positions from 0, known items only.
+    await expect(insert(lessonId, itemIds[0]!, 1)).rejects.toMatchObject({ code: '23505' });
+    await expect(insert(lessonId, itemIds[1]!, 0)).rejects.toMatchObject({ code: '23505' });
+    await expect(insert(lessonId, itemIds[1]!, -1)).rejects.toMatchObject({ code: '23514' });
+    await expect(insert(lessonId, 999_999, 1)).rejects.toMatchObject({ code: '23503' });
+    // Not a taught item, and gone with its lesson.
+    expect(await count('lesson_items')).toBe(0);
+    await query(pool(), `DELETE FROM lessons WHERE id = $1`, [lessonId]);
+    expect(await count('lesson_refresher_items')).toBe(0);
+  });
+
   it('rejects a payload its exercise type does not accept, per type', async () => {
     const bad: [string, object][] = [
       ['typed_answer', { prompt: 'water', accept: [{ text: '水' }] }],

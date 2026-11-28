@@ -60,7 +60,10 @@ export const packLessonSchema = z
     status: publishStatusSchema.default('draft'),
     items: z.array(stableKeySchema).default([]),
     // Optional, so exports leave it out of lessons that have none.
-    refresherItems: z.array(stableKeySchema).optional(),
+    refresherItems: z
+      .array(stableKeySchema)
+      .refine((keys) => new Set(keys).size === keys.length, 'Each item once')
+      .optional(),
     exercises: z.array(packExerciseSchema).default([]),
   })
   .strict();

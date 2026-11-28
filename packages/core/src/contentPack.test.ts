@@ -72,6 +72,17 @@ describeSchema(
   ],
   [
     [
+      'a refresher item listed twice (#270)',
+      {
+        key: 'u',
+        section: 's',
+        title: 'U',
+        lessons: [
+          { key: 'l', type: 'kana', title: 'L', refresherItems: ['ja:kana:あ', 'ja:kana:あ'] },
+        ],
+      },
+    ],
+    [
       'an unknown lesson type',
       { key: 'u', section: 's', title: 'U', lessons: [{ key: 'l', type: 'boss', title: 'L' }] },
     ],

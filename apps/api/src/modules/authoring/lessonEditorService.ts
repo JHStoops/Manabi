@@ -197,10 +197,22 @@ export async function setLessonRefreshers(
 ): Promise<LessonEditor> {
   await withTransaction(pool, async (db) => {
     await activeLesson(db, lessonId);
-    if ((await q.countEarlierItems(db, lessonId, body.itemIds)) !== body.itemIds.length) {
-      throw new AppError('validation_failed', 'Not taught in an earlier lesson', [
-        { location: 'body', path: ['itemIds'], message: 'Not taught in an earlier lesson' },
-      ]);
+    const found = new Map(
+      (await q.listEarlierItems(db, lessonId, body.itemIds)).map((r) => [r.id, r]),
+    );
+    // Named by key, so an author can find a stored refresher that a reorder made invalid.
+    const refused = body.itemIds.filter((id) => !found.get(id)?.earlier);
+    if (refused.length > 0) {
+      const names = refused.map((id) => found.get(id)?.key ?? String(id)).join(', ');
+      throw new AppError(
+        'validation_failed',
+        `Not taught in an earlier lesson: ${names}`,
+        refused.map((id) => ({
+          location: 'body',
+          path: ['itemIds', body.itemIds.indexOf(id)],
+          message: 'Not taught in an earlier lesson',
+        })),
+      );
     }
     await replaceLessonRefreshers(db, lessonId, body.itemIds);
   });
