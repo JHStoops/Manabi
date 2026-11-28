@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// This spec mocks the session itself, so it does not start from the admin's.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 // NFR-60: the production build requests nothing from other hosts. IF-03: tabs are at least 44 px.
 for (const viewport of [
   { width: 360, height: 740 },
