@@ -30,7 +30,7 @@ import type { JsonObject } from '../content/rows';
 import { segment } from '../authoring/lessonEditorService';
 import { insertExercise } from '../authoring/lessonEditorQueries';
 import { setItemOverrides } from '../content/queries';
-import { lessonPinContent, stableJson } from '../lessons/service';
+import { stableJson } from '../lessons/service';
 import * as q from './queries';
 
 // Answer reports (FR-054, FR-229; Product Spec sections 4 and 11). A learner files one from the
@@ -70,16 +70,14 @@ async function findPlayed(
     if (!session) return null;
     const exercise = sessionStateSchema.parse(session.state).exercises.find(same);
     if (!exercise) return null;
-    const played = { type: exercise.type, payload: exercise.payload };
     return {
-      exercise: played,
+      exercise: { type: exercise.type, payload: exercise.payload },
       courseId: session.course_id,
       plugin: session.plugin,
       // A unit test-out has no lesson: accepting pins its exercise at item level.
       lessonId: session.lesson_id,
-      itemId:
-        payloadItemIds(exercise.payload)[0] ??
-        (session.lesson_id === null ? null : await askedAbout(db, session.lesson_id, played)),
+      // #286: generated questions name their item, in a tile or in `itemId`.
+      itemId: payloadItemIds(exercise.payload)[0] ?? null,
     };
   }
   const session = await q.findReviewSession(db, userId, body.session.id);
@@ -93,22 +91,6 @@ async function findPlayed(
     lessonId: null,
     itemId: exercise.itemId,
   };
-}
-
-/**
- * #303: the one lesson item a generated question names none of is about (a gloss typed in
- * English has no tiles), found by asking which item its generator could ask it about (#259).
- * Null when none or several could.
- */
-async function askedAbout(
-  db: Queryable,
-  lessonId: number,
-  exercise: SessionExercise,
-): Promise<number | null> {
-  const { plugin, content } = await lessonPinContent(db, lessonId);
-  if (!plugin.regenerates) return null;
-  const about = content.items.filter((item) => plugin.regenerates!(exercise, item, content));
-  return about.length === 1 ? about[0]!.id : null;
 }
 
 const toReceipt = (row: q.AnswerReportRow): AnswerReportReceipt => ({
@@ -194,8 +176,9 @@ function decodeCursor(cursor: string): number {
 /**
  * FR-229 (#303): where a report's answer can go, the default first. A generated question about
  * the item alone whose generator takes the item's also-accepted answers: the item only (isolated
- * questions are not pinned). A sentence-based one: that question first (today's pin, until #286
- * keys it by sentence), or the item. Every other report: the exercise.
+ * questions are not pinned). A sentence-based one: that question first (a pin keyed by its
+ * sentence, #286), or the item. Every other report (owner decision on #286: the answer is the
+ * written form): the exercise.
  */
 function acceptScopes(row: q.InboxReportRow): AcceptScope[] {
   if (row.exercise_id !== null || row.item_type === null) return ['exercise'];

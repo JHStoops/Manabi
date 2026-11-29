@@ -166,6 +166,8 @@ export const en = {
     noBadges: 'No badges yet. Finish in the top three of a week to earn one.',
   },
   // FR-165: achievement celebrations.
+  // FR-169: the XP booster chip on the Learn tab and in the player.
+  booster: { label: '{{multiplier}}x XP booster, {{time}} left' },
   achievements: {
     unlocked: 'Achievement unlocked',
     streakMilestone: 'Streak milestone',
@@ -450,10 +452,7 @@ export const en = {
     confirmRemove: 'Remove this exercise?',
     detached: 'Detached:',
     detachedHint:
-      'the generators no longer make the exercise this pin was made from, so sessions use both. Re-tie it to the current one, or remove it.',
-    retie: 'Re-tie',
-    retieEntry: 'Re-tie {{label}}',
-    retied: 'Re-tied {{label}}.',
+      'its sentence was archived or no longer uses this item. Sessions still ask it; remove it if it no longer fits.',
     write: 'Write exercise',
     exerciseForm: '{{type}} exercise',
     resegment: 'Re-segment tiles',

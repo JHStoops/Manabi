@@ -197,6 +197,7 @@ describeWithDb('streak and daily goal', () => {
         longestStreak: 1,
         freezes: 0,
         pendingFreezeSpend: null,
+        booster: null,
       });
     });
 

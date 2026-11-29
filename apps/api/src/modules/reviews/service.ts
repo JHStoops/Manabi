@@ -29,7 +29,7 @@ import { languagePlugins } from '../../plugins';
 import type { ScopedUserId } from '../auth/service';
 import type { ExerciseRow, ItemRow } from '../content/rows';
 import { REVIEW_METRICS, evaluateAchievements } from '../achievements/service';
-import { awardXp } from '../courses/service';
+import { awardXp, grantEarnedBoosters } from '../courses/service';
 import { originalKey, questionKey, toItem } from '../lessons/service';
 import * as q from './queries';
 import type { ReviewSessionRow, Stage } from './rows';
@@ -255,6 +255,22 @@ function withAnswersOf(first: SessionExercise, other: SessionExercise): SessionE
   };
 }
 
+/**
+ * #254: pins keyed by the original they were pinned from, not by their (editable) payload. Two
+ * pins of one original (one at item level, one in the single-item lesson) are served as one, the
+ * first by id with the other's extra accepted answers added, so neither loses any.
+ */
+export function pinsByOriginal(rows: readonly ExerciseRow[]): Map<string, SessionExercise> {
+  const pins = new Map<string, SessionExercise>();
+  for (const e of rows) {
+    const pin: SessionExercise = { type: e.type, payload: e.payload };
+    const key = originalKey(e);
+    const first = pins.get(key);
+    pins.set(key, first ? withAnswersOf(first, pin) : pin);
+  }
+  return pins;
+}
+
 async function buildState(db: Queryable, userId: number, now: Date): Promise<ReviewSessionState> {
   const learned = new Map<number, Item[]>();
   const exercises: ReviewSessionState['exercises'] = [];
@@ -309,17 +325,9 @@ async function buildState(db: Queryable, userId: number, now: Date): Promise<Rev
         if (storedPick) return { type: storedPick.type, payload: storedPick.payload };
         const usesTaughtOnly = (e: SessionExercise) =>
           payloadItemIds(e.payload).every((id) => taught.has(id));
-        // #254: keyed by the original it was pinned from, not by its (editable) payload. Two pins
-        // of one original (one at item level, one in the single-item lesson) are served as one,
-        // the first by id with the other's extra accepted answers added, so neither loses any.
-        const pins = new Map<string, SessionExercise>();
-        for (const e of own.filter(isPin)) {
-          const pin: SessionExercise = { type: e.type, payload: e.payload };
-          if (!usesTaughtOnly(pin)) continue;
-          const key = originalKey(e);
-          const first = pins.get(key);
-          pins.set(key, first ? withAnswersOf(first, pin) : pin);
-        }
+        const pins = pinsByOriginal(
+          own.filter((e) => isPin(e) && usesTaughtOnly({ type: e.type, payload: e.payload })),
+        );
         // FR-048: generated exercises use the learner's items only. Each type is one slot, so pins
         // never crowd out the other types: its generated exercise (replaced by the pin it is the
         // original of), or one of the type's pins whose original was not generated this time.
@@ -412,10 +420,17 @@ export async function answer(
     if (exercise.correct !== null || exercise.skipped) {
       throw new AppError('conflict', 'This exercise is already answered');
     }
-    const save = () =>
-      state.exercises.every((e) => e.correct !== null || e.skipped)
-        ? q.deleteReviewSession(client, session.id)
-        : q.saveReviewSessionState(client, session.id, state);
+    // Saves the session (deleting it once every exercise is answered or skipped), then runs the
+    // booster step: FR-169, finishing a session with nothing left due clears the reviews.
+    // shortcut: a booster earned mid-session shows in the player only on the results screen;
+    // re-read /me/stats after each answer if learners miss it.
+    const save = async (xpEarned = 0) => {
+      const finished = state.exercises.every((e) => e.correct !== null || e.skipped);
+      if (finished) await q.deleteReviewSession(client, session.id);
+      else await q.saveReviewSessionState(client, session.id, state);
+      const cleared = finished && (await q.countDueItems(client, userId, now)) === 0;
+      await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
+    };
 
     // FR-134, FR-135 (owner decision on #68): a skipped listening exercise counts for nothing,
     // with no review_log row; the item moves on its other facets. Listening comes first among an
@@ -487,7 +502,7 @@ export async function answer(
     }
     const stage = next?.stage ?? null;
 
-    await save();
+    await save(xpEarned);
     // FR-165: only the metrics this answer could change (a log row always; the stage when the
     // item moved; streak and weekly XP when XP was awarded).
     const achievements = await evaluateAchievements(

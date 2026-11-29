@@ -2,7 +2,7 @@ import type { LessonType, PublishStatus } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
 import type { CourseRow } from '../content/rows';
-import type { XpEventRow } from './rows';
+import type { BoosterRow, XpEventRow } from './rows';
 
 // Hand-written, parameterized SQL for courses, enrollments, the path and the XP ledger. The ledger
 // is append-only (DR-04): there are no UPDATE or DELETE statements against xp_events, and the
@@ -153,6 +153,52 @@ export function insertXpEvent(db: Queryable, e: NewXpEvent): Promise<XpEventRow>
       e.earnedAt,
       e.localDate,
     ],
+  );
+}
+
+/** FR-169, FR-170: the learner's booster active at `at`, or null once it has expired. */
+export function findActiveBooster(
+  db: Queryable,
+  userId: number,
+  at: Date,
+): Promise<BoosterRow | null> {
+  return queryOne<BoosterRow>(
+    db,
+    `SELECT * FROM boosters WHERE user_id = $1 AND started_at <= $2 AND ends_at > $2`,
+    [userId, at],
+  );
+}
+
+/**
+ * FR-169: the learner's booster that ends after `at`, including one a concurrent transaction
+ * started just after `at`, so a grant never overlaps it.
+ */
+export function findRunningBooster(
+  db: Queryable,
+  userId: number,
+  at: Date,
+): Promise<BoosterRow | null> {
+  return queryOne<BoosterRow>(
+    db,
+    `SELECT * FROM boosters WHERE user_id = $1 AND ends_at > $2 ORDER BY ends_at DESC LIMIT 1`,
+    [userId, at],
+  );
+}
+
+/** FR-169: moves a booster's end (extending it, or ending a replaced one now). */
+export async function setBoosterEnd(db: Queryable, id: number, endsAt: Date) {
+  await query(db, `UPDATE boosters SET ends_at = $2 WHERE id = $1`, [id, endsAt]);
+}
+
+export async function insertBooster(
+  db: Queryable,
+  b: { userId: number; multiplier: number; reason: string; startedAt: Date; endsAt: Date },
+) {
+  await query(
+    db,
+    `INSERT INTO boosters (user_id, multiplier, reason, started_at, ends_at)
+     VALUES ($1, $2, $3, $4, $5)`,
+    [b.userId, b.multiplier, b.reason, b.startedAt, b.endsAt],
   );
 }
 

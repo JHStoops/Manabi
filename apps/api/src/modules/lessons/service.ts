@@ -36,7 +36,6 @@ import type {
   GeneratorContext,
   Item,
   LanguagePlugin,
-  PinContent,
   LessonCompletion,
   LessonCompletionRequest,
   LessonFlowEntry,
@@ -70,13 +69,15 @@ import {
 import {
   awardChallengeXp,
   awardLessonXp,
+  grantEarnedBoosters,
   challengePools,
   getPath,
   recordTestOut,
 } from '../courses/service';
 import type { ChallengeSentenceRow } from '../courses/queries';
 import type { LessonSessionRow } from './rows';
-import { applyReviewAnswers, createReviewEntries } from '../reviews/service';
+import { listStoredReviewExercises } from '../reviews/queries';
+import { applyReviewAnswers, createReviewEntries, pinsByOriginal } from '../reviews/service';
 import * as q from './queries';
 
 // Lesson, unit test-out and unit challenge sessions: build, save, resume and complete (FR-024,
@@ -92,13 +93,19 @@ export function stableJson(value: unknown): string {
 }
 
 /**
- * An exercise without its accept list. A generated exercise with the same key as a pinned one is
- * that pin's original: accepting an answer report (FR-229) pins a copy with a longer accept list,
- * which replaces its original instead of being served next to it.
+ * What a pin stands for. A generated exercise with the same key as a pinned one is that pin's
+ * original: accepting an answer report (FR-229) pins a copy with a longer accept list, which
+ * replaces its original instead of being served next to it. #286: a sentence question is keyed by
+ * its type, sentence and item, so its pin outlasts edits to the sentence's text; any other by the
+ * exercise without its accept list (its question has no random parts left once pinned, #303).
  */
 export function questionKey(e: SessionExercise): string {
+  const { sentenceId, itemId } = e.payload as { sentenceId?: unknown; itemId?: unknown };
+  if (typeof sentenceId === 'number') return stableJson({ type: e.type, sentenceId, itemId });
   const payload = { ...e.payload };
   delete payload.accept;
+  // An isolated question's `itemId` (#286) is newer than pins recorded without it.
+  delete payload.itemId;
   return stableJson({ type: e.type, payload });
 }
 
@@ -247,22 +254,6 @@ async function recentFirst(db: Queryable, lessonId: number, items: Item[]): Prom
     const item = byId.get(id);
     return item ? [item] : [];
   });
-}
-
-/**
- * #259: what a lesson's pins are checked against (`LanguagePlugin.regenerates`): its new items
- * and the content its generators draw on, the items taught up to the lesson and its sentences.
- * None of it depends on a learner.
- */
-export async function lessonPinContent(
-  db: Queryable,
-  lessonId: number,
-): Promise<{ plugin: LanguagePlugin; newItems: Item[]; content: PinContent }> {
-  const lesson = await q.findLesson(db, lessonId);
-  if (!lesson) throw new AppError('not_found', 'Lesson not found');
-  const { plugin, newItems, context } = await lessonInputs(db, lesson);
-  const { sectionLevel, taughtItems: items, sentences } = context;
-  return { plugin, newItems, content: { sectionLevel, items, sentences } };
 }
 
 /**
@@ -530,13 +521,20 @@ async function buildChallengeState(
       if (used.has(row.id)) items.set(row.id, toItem(row));
     }
   }
+  // #286: accepting a report from a challenge pins at item level (FR-229); the pin stands in for
+  // the generated exercise it is the original of.
+  const pins = pinsByOriginal(
+    (await listStoredReviewExercises(db, [...items.keys()])).filter((e) => e.origin === 'pinned'),
+  );
   // fillExercises keeps the generated objects, so each one is traced back to its item.
   const itemOf = new Map<SessionExercise, number>();
   const generators = Object.fromEntries(
     Object.entries(plugin.generators).map(([type, generate]) => [
       type,
       (item: Item, context: GeneratorContext) => {
-        const made = generate(item, context);
+        const made = generate(item, context).map(
+          (e) => pins.get(questionKey(e as SessionExercise)) ?? e,
+        );
         for (const e of made) itemOf.set(e as SessionExercise, item.id);
         return made;
       },
@@ -940,7 +938,7 @@ export async function completeSession(
 
       await q.upsertLessonProgress(client, userId, lesson.id, accuracy);
       const xp = await awardLessonXp(client, userId, lesson.id, accuracy);
-      await q.insertUnitCompletionIfDone(client, userId, lesson.id);
+      const unitDone = await q.insertUnitCompletionIfDone(client, userId, lesson.id);
       await createReviewEntries(
         client,
         userId,
@@ -951,6 +949,12 @@ export async function completeSession(
       );
       await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
       await q.deleteSession(client, session.id);
+      // FR-169: a perfect lesson has no exercise marked incorrect; skipped listening exercises
+      // (FR-134) don't count, but a lesson with nothing answered (accuracy 0) is not perfect.
+      await grantEarnedBoosters(client, userId, xp.xpEarned, [
+        ...(accuracy === 100 ? (['perfect_lesson'] as const) : []),
+        ...(unitDone ? (['unit_complete'] as const) : []),
+      ]);
       // FR-165: last, so every metric sees this completion's writes.
       const achievements = await evaluateAchievements(client, userId, LESSON_METRICS);
 
@@ -1069,6 +1073,13 @@ export async function completeTestOut(
       // FR-165: a failed test-out changes no progress, its drawings included.
       if (passed) await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
       await q.deleteSession(client, session.id);
+      // FR-169: a pass that finished the unit (and so earned test-out XP) completes it.
+      await grantEarnedBoosters(
+        client,
+        userId,
+        xp.xpEarned,
+        xp.xpEarned > 0 ? ['unit_complete'] : [],
+      );
       // FR-165: last, so every metric sees this completion's writes.
       const achievements = await evaluateAchievements(client, userId, TEST_OUT_METRICS);
 
@@ -1183,6 +1194,8 @@ async function completeChallenge(
     srsIntervalHours,
   );
   await q.deleteSession(client, session.id);
+  // FR-169: a challenge is not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
   // FR-165: a challenge changes what a review does (answers, stages) plus XP; last, as above.
   const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS);
   return {

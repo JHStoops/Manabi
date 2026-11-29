@@ -5,7 +5,6 @@ import { convertInput } from './convertInput';
 import { detectGrammar } from './grammar';
 import { generators } from './generators';
 import { itemSchemas } from './itemSchemas';
-import { regenerates } from './regenerates';
 import { libraryFields, searchKey } from './library';
 import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 import { segment } from './segment';
@@ -19,7 +18,6 @@ export { detectGrammar } from './grammar';
 export * from './itemSchemas';
 export { courseKana } from './kana';
 export { libraryFields, searchKey } from './library';
-export { regenerates } from './regenerates';
 export { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 export { segment } from './segment';
 export { readingOf, splitByScript, tokenize } from './tokenize';
@@ -52,8 +50,6 @@ export const japanese: LanguagePlugin = {
   // FR-229 (#303): where an accepted report's answer goes.
   sentenceTypes,
   alsoAcceptedFacet,
-  // #259: whether a pin's original is still generated, for the editors' detached mark.
-  regenerates,
   reviewFacets,
   testsFacet,
   libraryFields,
