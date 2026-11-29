@@ -89,6 +89,12 @@ function choice(payload: Payload, item: Item, content: PinContent): boolean {
   return itemOptions(payload, item, content, fromTerm ? 'gloss' : 'term');
 }
 
+/** A payload's audio without empty refs, so an authored `sentenceId: null` still matches. */
+const heardOf = (payload: Payload) =>
+  isObject(payload.audio)
+    ? Object.fromEntries(Object.entries(payload.audio).filter(([, v]) => v != null))
+    : payload.audio;
+
 /**
  * EX-07: the word heard, with taught words or their glosses as options; or a sentence of the
  * word heard, its translation the correct option among other sentences' translations.
@@ -96,12 +102,12 @@ function choice(payload: Payload, item: Item, content: PinContent): boolean {
 function listenChoose(payload: Payload, item: Item, content: PinContent): boolean {
   const word = item.type === 'word' ? wordDataSchema.safeParse(effective(item)).data : undefined;
   if (!word) return false;
-  if (same(payload.audio, wordAudio(item, word))) {
+  if (same(heardOf(payload), wordAudio(item, word))) {
     if (payload.prompt === HEARD_PROMPT) return itemOptions(payload, item, content, 'term');
     return payload.prompt === HEARD_MEANING_PROMPT && itemOptions(payload, item, content, 'gloss');
   }
   const heard = wordSentences(item, content.sentences).find((h) =>
-    same(payload.audio, sentenceAudio(item, h)),
+    same(heardOf(payload), sentenceAudio(item, h)),
   );
   const options = list(payload.options);
   const correct = options[Number(payload.correct)];
@@ -120,9 +126,9 @@ function dictation(payload: Payload, item: Item, content: PinContent): boolean {
   return (
     !!word &&
     payload.prompt === DICTATION_PROMPT &&
-    (same(payload.audio, wordAudio(item, word)) ||
+    (same(heardOf(payload), wordAudio(item, word)) ||
       wordSentences(item, content.sentences).some((h) =>
-        same(payload.audio, sentenceAudio(item, h)),
+        same(heardOf(payload), sentenceAudio(item, h)),
       ))
   );
 }

@@ -161,6 +161,13 @@ describe('regenerates', () => {
     );
   });
 
+  it('matches listening audio with empty refs, as the editor saves them (FR-045)', () => {
+    const heard = all.find((g) => g.exercise.type === 'dictation')!;
+    const payload = heard.exercise.payload as { audio: object };
+    const authored = { ...payload, audio: { sentenceId: null, ...payload.audio } };
+    expect(regenerates({ type: 'dictation', payload: authored }, heard.item, n5Content)).toBe(true);
+  });
+
   it('answers true for a type it has no check for', () => {
     expect(regenerates({ type: 'no-such-type', payload: {} }, words[0]!, n5Content)).toBe(true);
   });

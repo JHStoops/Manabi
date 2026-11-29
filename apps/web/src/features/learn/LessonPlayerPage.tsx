@@ -778,7 +778,7 @@ export default function LessonPlayerPage({
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
       <Screen onKeyDown={onKeyDown}>
-        {/* shortcut: a review plays every served exercise, as the server saves answers by index; upgrade with listening facets (EX-07, EX-08). */}
+        {/* shortcut: a review plays every served exercise, as the server saves answers by index; upgrade with the listening facet (#68). */}
         {session && !review && <SkipListening dispatch={dispatch} />}
         <Top>
           <Close to={exit} aria-label={t('player.close')}>

@@ -100,10 +100,7 @@ describeWithDb('review entries after item edits', () => {
     const { itemId, session } = await seed();
 
     await updateItemOverrides(pool(), itemId, { overrides: { written: 'みず' } });
-    expect(await libraryFacets(session)).toEqual([
-      ['listening', 5],
-      ['meaning', 5],
-    ]);
+    expect(await libraryFacets(session)).toEqual([['meaning', 5]]);
     // The review log is append-only: the reading answer stays.
     expect(await reviewLogCount()).toBe(1);
 
@@ -111,7 +108,6 @@ describeWithDb('review entries after item edits', () => {
     await query(pool(), `UPDATE item_progress SET stage = 6 WHERE item_id = $1`, [itemId]);
     await updateItemOverrides(pool(), itemId, { overrides: {} });
     expect(await libraryFacets(session)).toEqual([
-      ['listening', 6],
       ['meaning', 6],
       ['reading', 6],
     ]);
@@ -121,16 +117,12 @@ describeWithDb('review entries after item edits', () => {
     const { pack, itemId, session } = await seed();
 
     await importPack(pool(), withWord(pack, 'みず', 'みず'));
-    expect(await libraryFacets(session)).toEqual([
-      ['listening', 5],
-      ['meaning', 5],
-    ]);
+    expect(await libraryFacets(session)).toEqual([['meaning', 5]]);
     expect(await reviewLogCount()).toBe(1);
 
     // Respelled with a different written form and reading under the same key: same item.
     await importPack(pool(), withWord(pack, 'お水', 'おみず'));
     expect(await libraryFacets(session)).toEqual([
-      ['listening', 5],
       ['meaning', 5],
       ['reading', 5],
     ]);
@@ -146,7 +138,6 @@ describeWithDb('review entries after item edits', () => {
       overrides: { written: '冷水', reading: 'れいすい' },
     });
     expect(await libraryFacets(session)).toEqual([
-      ['listening', 5],
       ['meaning', 5],
       ['reading', 5],
     ]);
@@ -162,7 +153,6 @@ describeWithDb('review entries after item edits', () => {
     ]);
     await backfillReviewFacets(pool());
     expect(await libraryFacets(session)).toEqual([
-      ['listening', 5],
       ['meaning', 5],
       ['reading', 5],
     ]);

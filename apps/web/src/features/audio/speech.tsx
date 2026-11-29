@@ -47,8 +47,8 @@ export interface Utterance {
 }
 
 export interface Speech {
-  // shortcut: listening exercises still play their prompt with the device voice, so they are
-  // skipped without one; speaker buttons with a server clip show regardless (SpeakerButton).
+  // shortcut: lessons skip listening exercises without a device voice even when a server clip
+  // could play them; speaker buttons with a server clip show regardless (SpeakerButton). #68.
   /** FR-135: whether the device has a voice for the course language. */
   canSpeak: boolean;
   speak(utterance: Utterance): Promise<void>;

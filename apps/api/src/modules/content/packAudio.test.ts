@@ -224,7 +224,7 @@ describeWithDb('content pack audio clips', () => {
     await query(
       pool(),
       `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
-       SELECT $1, $2, f, 3, now() FROM unnest(ARRAY['listening', 'meaning', 'reading']) AS f`,
+       SELECT $1, $2, f, 3, now() FROM unnest(ARRAY['meaning', 'reading']) AS f`,
       [user.id, water],
     );
     const progress = () => query(pool(), `SELECT * FROM item_progress`);
