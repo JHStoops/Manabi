@@ -4,6 +4,7 @@ import type { CourseListEntry } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { AnswerReportsInbox } from './AnswerReportsInbox';
+import { PinsToReview } from './PinsToReview';
 import { CourseTreeEditor } from './CourseTreeEditor';
 import { ItemEditor } from './ItemEditor';
 import { SentenceEditor } from './SentenceEditor';
@@ -49,6 +50,7 @@ export default function AuthoringPage() {
       {courseId !== null && <SentenceEditor key={`s${courseId}`} courseId={courseId} />}
       {/* FR-229: reports from every course, oldest first. */}
       <AnswerReportsInbox />
+      <PinsToReview />
     </>
   );
 }

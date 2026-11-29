@@ -422,6 +422,17 @@ export const en = {
       dismissed: 'The report of {{answer}} was dismissed.',
       more: 'Show more reports',
     },
+    // #305: report pins kept with author edits when their answers moved to the item.
+    pinsToReview: {
+      heading: 'Pins to review',
+      hint: "These pins' accepted answers now count for their item, but an author also changed more than the answers. Keep a pin if its other changes are still wanted, or remove it.",
+      keep: 'Keep {{label}}',
+      keepShort: 'Keep',
+      remove: 'Remove {{label}}',
+      removeShort: 'Remove',
+      kept: 'The pin was kept.',
+      removed: 'The pin was removed.',
+    },
   },
   // FR-223, FR-224, Product Spec section 11: the lesson editor.
   lessonEditor: {

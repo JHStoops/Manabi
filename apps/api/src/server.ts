@@ -3,6 +3,7 @@ import { ConfigError, loadConfig } from './config';
 import { runMigrations } from './db/migrate';
 import { createPool } from './db/pool';
 import { backfillLibraryFields } from './modules/library/service';
+import { sortReportPins } from './modules/reports/service';
 import { backfillReviewFacets } from './modules/reviews/service';
 
 async function main(): Promise<void> {
@@ -14,6 +15,8 @@ async function main(): Promise<void> {
   await backfillLibraryFields(app.db);
   // FR-110: review facets a plugin added since (#53: kanji meaning) for items already in reviews.
   await backfillReviewFacets(app.db);
+  // #305: report pins made before #286 move to item-level answers or sentence keys, once.
+  await sortReportPins(app.db, (message) => app.log.info(message));
 
   const stop = async (): Promise<void> => {
     await app.close();

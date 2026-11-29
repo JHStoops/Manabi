@@ -324,3 +324,99 @@ export async function resolveReport(
     [r.id, r.status, r.resolvedBy, r.exerciseId ?? null],
   );
 }
+
+/** #305: the active pins not sorted yet (migration 0017), oldest first. */
+export async function listUnsortedPins(db: Queryable): Promise<number[]> {
+  const rows = await query<{ id: number }>(
+    db,
+    `SELECT id FROM exercises
+      WHERE origin = 'pinned' AND needs_review IS NULL AND archived_at IS NULL
+      ORDER BY id`,
+  );
+  return rows.map((r) => r.id);
+}
+
+/**
+ * #305: an unsorted active pin, locked, with the item its first report names, else the only item
+ * of its lesson (a lesson pin of a question typed in English names none itself, nor did reports
+ * filed before #303).
+ */
+export function lockUnsortedPin(
+  db: Queryable,
+  id: number,
+): Promise<(ExerciseRow & { report_item_id: number | null }) | null> {
+  return queryOne(
+    db,
+    `SELECT e.*,
+            coalesce(
+              (SELECT r.item_id FROM answer_reports r
+                WHERE r.exercise_id = e.id AND r.item_id IS NOT NULL
+                ORDER BY r.id LIMIT 1),
+              (SELECT min(li.item_id) FROM lesson_items li
+                WHERE li.lesson_id = e.lesson_id HAVING count(*) = 1)) AS report_item_id
+       FROM exercises e
+      WHERE e.id = $1 AND e.origin = 'pinned' AND e.needs_review IS NULL
+        AND e.archived_at IS NULL
+        FOR UPDATE OF e`,
+    [id],
+  );
+}
+
+/** #305: the active sentence with this text that uses the item, if any. */
+export async function findItemSentence(
+  db: Queryable,
+  itemId: number,
+  text: string,
+): Promise<number | null> {
+  const row = await queryOne<{ id: number }>(
+    db,
+    `SELECT s.id FROM sentences s JOIN sentence_items si ON si.sentence_id = s.id
+      WHERE si.item_id = $1 AND s.text = $2 AND s.archived_at IS NULL
+      ORDER BY s.id LIMIT 1`,
+    [itemId, text],
+  );
+  return row?.id ?? null;
+}
+
+/** #305: marks a pin sorted, for review or not, recording a new original when given. */
+export async function setPinSorted(
+  db: Queryable,
+  id: number,
+  needsReview: boolean,
+  original: JsonObject | null,
+): Promise<void> {
+  await query(
+    db,
+    `UPDATE exercises
+        SET needs_review = $2, original_payload = coalesce($3, original_payload),
+            updated_at = now()
+      WHERE id = $1`,
+    [id, needsReview, original],
+  );
+}
+
+/** #305: the active pins marked for review, with where they live, oldest first. */
+export function listPinsToReview(
+  db: Queryable,
+): Promise<(ExerciseRow & { item_key: string | null; lesson_title: string | null })[]> {
+  return query(
+    db,
+    `SELECT e.*, i.key AS item_key, l.title AS lesson_title
+       FROM exercises e
+       LEFT JOIN items i ON i.id = e.item_id
+       LEFT JOIN lessons l ON l.id = e.lesson_id
+      WHERE e.needs_review AND e.archived_at IS NULL
+      ORDER BY e.id`,
+  );
+}
+
+/** #305: clears a pin's review mark; false when no active pin is marked so. */
+export async function keepPin(db: Queryable, id: number): Promise<boolean> {
+  const rows = await query(
+    db,
+    `UPDATE exercises SET needs_review = false, updated_at = now()
+      WHERE id = $1 AND needs_review AND archived_at IS NULL RETURNING id`,
+    [id],
+  );
+  return rows.length > 0;
+}

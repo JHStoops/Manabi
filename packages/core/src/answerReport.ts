@@ -100,3 +100,20 @@ export type AnswerReportsQuery = z.infer<typeof answerReportsQuerySchema>;
 
 export const answerReportPageSchema = pageSchema(answerReportSchema);
 export type AnswerReportPage = z.infer<typeof answerReportPageSchema>;
+
+/**
+ * #305: `GET /authoring/pins/review`: report pins kept with author edits when they moved to the
+ * new model, for an admin to keep or remove. Each lives at item level or in a lesson.
+ */
+export const pinToReviewSchema = z.object({
+  id: idSchema,
+  type: typeIdSchema,
+  payload: jsonObjectSchema,
+  itemId: idSchema.nullable(),
+  itemKey: z.string().nullable(),
+  lessonId: idSchema.nullable(),
+  lessonTitle: z.string().nullable(),
+});
+export type PinToReview = z.infer<typeof pinToReviewSchema>;
+export const pinsToReviewSchema = z.object({ items: z.array(pinToReviewSchema) });
+export type PinsToReview = z.infer<typeof pinsToReviewSchema>;
