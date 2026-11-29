@@ -7,6 +7,7 @@ import type { CoursePath, LessonState, LessonType } from '@manabi/core';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { readableOn, tapTarget } from '../../theme';
 import { apiErrorMessage } from '../auth/ui';
+import { BoosterChip } from './BoosterChip';
 import { CoursePathProvider, useCoursePath, useCoursePathDispatch } from './coursePath';
 
 type PathUnit = CoursePath['sections'][number]['units'][number];
@@ -356,6 +357,7 @@ function DailyStats() {
       <span aria-label={t('learn.freezes', { count: stats.freezes })}>
         <span aria-hidden="true">{`${icons.freeze} ${stats.freezes}`}</span>
       </span>
+      <BoosterChip booster={stats.booster} />
       {stats.pendingFreezeSpend && (
         <div role="group" aria-label={t('learn.freezeOffer')}>
           <p>

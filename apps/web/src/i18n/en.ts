@@ -166,6 +166,8 @@ export const en = {
     noBadges: 'No badges yet. Finish in the top three of a week to earn one.',
   },
   // FR-165: achievement celebrations.
+  // FR-169: the XP booster chip on the Learn tab and in the player.
+  booster: { label: '{{multiplier}}x XP booster, {{time}} left' },
   achievements: {
     unlocked: 'Achievement unlocked',
     streakMilestone: 'Streak milestone',

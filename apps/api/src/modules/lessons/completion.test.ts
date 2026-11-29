@@ -185,15 +185,29 @@ describeWithDb('lesson completion API', () => {
       'available',
     );
     expect(await sql(`SELECT unit_id AS id FROM unit_completions`)).toHaveLength(1);
+    // FR-169: finishing the unit earned 3x; reaching the daily goal (25 of 20) added 5 minutes.
+    expect(
+      await sql(`SELECT reason, multiplier::float, ends_at - started_at AS lasts FROM boosters`),
+    ).toEqual([{ reason: 'unit_complete', multiplier: 3, lasts: { minutes: 20 } }]);
     const replay = await complete(await start(lesson.a!, session), session, {
       responses: responses(0),
     });
-    expect(replay.json<LessonCompletion>()).toMatchObject({ accuracy: 0, xpEarned: 5 });
+    // Replay XP, boosted 3x.
+    expect(replay.json<LessonCompletion>()).toMatchObject({ accuracy: 0, xpEarned: 15 });
     expect(
       await sql(`SELECT best_accuracy, times_completed FROM lesson_progress WHERE lesson_id = $1`, [
         lesson.a,
       ]),
     ).toEqual([{ best_accuracy: 90, times_completed: 2 }]);
+  });
+
+  it('earns the 1.5x booster for a lesson with no exercise marked incorrect (FR-169)', async () => {
+    const { courseId, lesson } = await seed();
+    const { session } = await learner('aiko', courseId);
+    await complete(await start(lesson.a!, session), session, { responses: responses() });
+    expect(
+      await sql(`SELECT reason, multiplier::float, ends_at - started_at AS lasts FROM boosters`),
+    ).toEqual([{ reason: 'perfect_lesson', multiplier: 1.5, lasts: { minutes: 10 } }]);
   });
 
   it('applies a repeated Idempotency-Key once and replays the first response (FR-052)', async () => {

@@ -377,9 +377,14 @@ export async function upsertLessonProgress(
 /**
  * FR-021, FR-232: records the lesson's unit as finished once every visible (published, active)
  * lesson in it is completed. Insert-only; a unit finished before keeps its first completion.
+ * Returns whether this call finished the unit (FR-169).
  */
-export async function insertUnitCompletionIfDone(db: Queryable, userId: number, lessonId: number) {
-  await query(
+export async function insertUnitCompletionIfDone(
+  db: Queryable,
+  userId: number,
+  lessonId: number,
+): Promise<boolean> {
+  const rows = await query(
     db,
     `INSERT INTO unit_completions (user_id, unit_id)
      SELECT $1, l.unit_id FROM lessons l
@@ -389,9 +394,11 @@ export async function insertUnitCompletionIfDone(db: Queryable, userId: number, 
            WHERE o.unit_id = l.unit_id AND o.archived_at IS NULL AND o.status = 'published'
              AND NOT EXISTS (SELECT 1 FROM lesson_progress p
                               WHERE p.user_id = $1 AND p.lesson_id = o.id))
-     ON CONFLICT DO NOTHING`,
+     ON CONFLICT DO NOTHING
+     RETURNING unit_id`,
     [userId, lessonId],
   );
+  return rows.length > 0;
 }
 
 /** FR-052: serializes requests carrying the same learner's Idempotency-Key. */

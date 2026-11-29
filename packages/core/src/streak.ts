@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { activeBoosterSchema } from './booster';
 import { dailyGoalSchema } from './settings';
 
 /**
@@ -102,6 +103,8 @@ export const userStatsSchema = z.object({
   freezes: z.number().int().min(0).max(MAX_FREEZES),
   /** Set when the learner may spend `days` freezes to keep the streak (FR-164). */
   pendingFreezeSpend: z.object({ days: z.number().int().min(1).max(MAX_FREEZES) }).nullable(),
+  /** FR-169: the running XP booster, or null. */
+  booster: activeBoosterSchema.nullable(),
 });
 export type UserStats = z.infer<typeof userStatsSchema>;
 
