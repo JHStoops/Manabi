@@ -27,7 +27,7 @@ import { languagePlugins } from '../../plugins';
 import type { ScopedUserId } from '../auth/service';
 import type { ExerciseRow, ItemRow } from '../content/rows';
 import { REVIEW_METRICS, evaluateAchievements } from '../achievements/service';
-import { awardXp } from '../courses/service';
+import { awardXp, grantEarnedBoosters } from '../courses/service';
 import { originalKey, questionKey, toItem } from '../lessons/service';
 import * as q from './queries';
 import type { ReviewSessionRow, Stage } from './rows';
@@ -418,10 +418,17 @@ export async function answer(
     const retryIndex = correct
       ? null
       : state.exercises.push({ ...exercise, response: undefined, correct: null, retry: true }) - 1;
-    const save = () =>
-      state.exercises.every((e) => e.correct !== null)
-        ? q.deleteReviewSession(client, session.id)
-        : q.saveReviewSessionState(client, session.id, state);
+    // Saves the session (deleting it once every exercise is answered), then runs the booster
+    // step: FR-169, finishing a session with nothing left due clears the reviews.
+    // shortcut: a booster earned mid-session shows in the player only on the results screen;
+    // re-read /me/stats after each answer if learners miss it.
+    const save = async (xpEarned = 0) => {
+      const finished = state.exercises.every((e) => e.correct !== null);
+      if (finished) await q.deleteReviewSession(client, session.id);
+      else await q.saveReviewSessionState(client, session.id, state);
+      const cleared = finished && (await q.countDueItems(client, userId, now)) === 0;
+      await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
+    };
     if (exercise.retry) {
       await save();
       return { correct, stage: null, xpEarned: 0, retryIndex, achievements: [] };
@@ -470,7 +477,7 @@ export async function answer(
     }
     const stage = next?.stage ?? null;
 
-    await save();
+    await save(xpEarned);
     // FR-165: only the metrics this answer could change (a log row always; the stage when the
     // item moved; streak and weekly XP when XP was awarded).
     const achievements = await evaluateAchievements(

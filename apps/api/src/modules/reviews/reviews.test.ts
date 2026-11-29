@@ -158,6 +158,8 @@ describeWithDb('reviews API', () => {
   async function completeAll(lesson: Record<string, number>, session: object) {
     for (const type of ['kana', 'kanji', 'vocabulary'])
       await completeLesson(lesson[type]!, session);
+    // The boosters those lessons earned (FR-169) would multiply the review XP checked here.
+    await sql(`DELETE FROM boosters`);
   }
 
   /** Makes every facet of the given items due an hour ago, at `stage`. */
@@ -366,8 +368,11 @@ describeWithDb('reviews API', () => {
     expect(res.json<ReviewAnswerResult>()).toMatchObject({ correct: true, retryIndex: null });
     expect((await progress(userId)).map((r) => r.stage)).toEqual(rows.map((r) => r.stage));
     expect(await sql(`SELECT id FROM review_log`)).toHaveLength(4);
-    // A finished session is gone.
+    // A finished session is gone; with nothing left due, it cleared the reviews (FR-169).
     expect(await sql(`SELECT id FROM review_sessions`)).toEqual([]);
+    expect(await sql(`SELECT reason, multiplier::float FROM boosters`)).toEqual([
+      { reason: 'reviews_cleared', multiplier: 2 },
+    ]);
     expect((await answer(started.id, session, { index: 0, response: RIGHT })).statusCode).toBe(404);
   });
 

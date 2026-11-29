@@ -1,6 +1,8 @@
 import type { Pool } from 'pg';
 import {
   XP_RULES,
+  boostedXp,
+  grantBoosters,
   learnerSettingsSchema,
   lessonStates,
   lessonXpReasons,
@@ -8,13 +10,20 @@ import {
   unitChallengePool,
   unitChallengeXp,
 } from '@manabi/core';
-import type { Course, CourseList, CourseListEntry, CoursePath, XpReason } from '@manabi/core';
+import type {
+  BoosterTrigger,
+  Course,
+  CourseList,
+  CourseListEntry,
+  CoursePath,
+  XpReason,
+} from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import type { CourseRow } from '../content/rows';
 import type { AuthContext, ScopedUserId } from '../auth/service';
-import { recordXpForStreak } from '../stats/service';
+import { dayBoosterTriggers, recordXpForStreak } from '../stats/service';
 import * as q from './queries';
 
 // Courses, enrollment and the learning path (FR-020 to FR-023). Every query is scoped to the
@@ -203,7 +212,7 @@ export interface XpAward {
 }
 
 /**
- * FR-160, FR-162, DR-05: appends one award to the ledger and updates the enrollment's cached total
+ * FR-160, FR-162, FR-170, DR-05: appends one award, multiplied by any active booster, to the ledger and updates the enrollment's cached total
  * and level. Runs inside the caller's progress transaction (`db` is its client), so the award
  * commits or rolls back with the rest. The learner must be enrolled in the course.
  */
@@ -220,9 +229,10 @@ export async function awardXp(
   const enrollment = await q.lockEnrollmentForAward(db, userId, courseId, at);
   if (!enrollment) throw new AppError('conflict', 'Not enrolled in this course');
   const baseAmount = award.reason === 'unit_challenge' ? award.baseAmount : XP_RULES[award.reason];
-  // shortcut: multiplier is always 1 until boosters (FR-169, FR-170) read the active one here.
-  const multiplier = 1;
-  const amount = baseAmount;
+  // FR-170: the booster active at the award's moment multiplies it; base and multiplier are kept.
+  const booster = await q.findActiveBooster(db, userId, at);
+  const multiplier = booster ? Number(booster.multiplier) : 1;
+  const amount = boostedXp(baseAmount, multiplier);
   await q.insertXpEvent(db, {
     userId,
     courseId,
@@ -240,6 +250,37 @@ export async function awardXp(
   const level = levelForXp(totalXp);
   await q.setEnrollmentXp(db, userId, courseId, totalXp, level);
   return { xpEarned: amount, totalXp, level };
+}
+
+/**
+ * FR-169, SDD section 7: the booster step after a progress transaction's writes, inside it.
+ * `triggers` are the ones the caller saw fire; the daily goal and a 7th streak day are found
+ * from `xpEarned`, the transaction's XP. At most one booster is active (`grantBoosters`).
+ */
+export async function grantEarnedBoosters(
+  db: Queryable,
+  userId: number,
+  xpEarned: number,
+  triggers: readonly BoosterTrigger[],
+  now = new Date(),
+): Promise<void> {
+  const all = [...triggers, ...(await dayBoosterTriggers(db, userId, xpEarned))];
+  if (all.length === 0) return;
+  const row = await q.findRunningBooster(db, userId, now);
+  // `now` was taken before the user_stats lock: a booster another transaction started since (or
+  // in the same millisecond) is replaced just after its start, never overlapping it.
+  const at = row && row.started_at >= now ? new Date(row.started_at.getTime() + 1) : now;
+  const active = row && {
+    multiplier: Number(row.multiplier),
+    reason: row.reason,
+    startedAt: row.started_at,
+    endsAt: row.ends_at,
+  };
+  const next = grantBoosters(active, all, at)!;
+  if (row && next.startedAt === row.started_at) return q.setBoosterEnd(db, row.id, next.endsAt);
+  // A higher booster replaces the running one: that one ends now, so the two never overlap.
+  if (row) await q.setBoosterEnd(db, row.id, at);
+  await q.insertBooster(db, { userId, ...next });
 }
 
 /**

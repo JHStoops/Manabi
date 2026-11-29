@@ -213,6 +213,10 @@ describeWithDb('unit test-out API', () => {
         userId,
       ]),
     ).toEqual([{ id: unit.u1, tested_out: true }]);
+    // FR-169: a pass completes the unit (3x); the 30 XP also reached the daily goal (+5 minutes).
+    expect(
+      await sql(`SELECT reason, multiplier::float, ends_at - started_at AS lasts FROM boosters`),
+    ).toEqual([{ reason: 'unit_complete', multiplier: 3, lasts: { minutes: 20 } }]);
     // The session is used up, and a finished unit offers no test-out.
     expect(await counts()).toMatchObject({ progress: 0, sessions: 0 });
     expect((await complete(id, session, { responses: responses() })).statusCode).toBe(404);
@@ -238,6 +242,7 @@ describeWithDb('unit test-out API', () => {
     expect(u1!.testOutAvailable).toBe(true);
     expect(u2!.lessons[0]!.state).toBe('locked');
     expect(await counts()).toEqual({ xp: 0, units: 0, progress: 0, keys: 0, sessions: 0 });
+    expect(await sql(`SELECT 1 FROM boosters`)).toEqual([]);
   });
 
   it('applies a repeated Idempotency-Key once and replays the first response (FR-052)', async () => {

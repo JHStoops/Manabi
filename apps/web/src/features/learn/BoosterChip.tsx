@@ -1,0 +1,42 @@
+import { useEffect, useState } from 'react';
+import styled from '@emotion/styled';
+import { useTranslation } from 'react-i18next';
+import type { ActiveBooster } from '@manabi/core';
+
+const Chip = styled.span`
+  padding: ${({ theme }) => theme.spacing(1)} ${({ theme }) => theme.spacing(3)};
+  border-radius: ${({ theme }) => theme.radii.small};
+  background: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.primaryText};
+  font-size: ${({ theme }) => theme.fontSizes.body};
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+`;
+
+/**
+ * FR-169: the active XP booster's multiplier and a live countdown. The timer runs in real time
+ * from the server's end time, and the chip disappears once it expires.
+ */
+export function BoosterChip({ booster }: { booster: ActiveBooster | null }) {
+  const { t } = useTranslation();
+  const [now, setNow] = useState(Date.now);
+  const endsAt = booster ? Date.parse(booster.endsAt) : 0;
+  const left = Math.ceil((endsAt - now) / 1000);
+  useEffect(() => {
+    if (!endsAt) return;
+    setNow(Date.now());
+    const timer = setInterval(() => {
+      setNow(Date.now());
+      if (Date.now() >= endsAt) clearInterval(timer);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [endsAt]);
+  if (!booster || left <= 0) return null;
+
+  const time = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  return (
+    <Chip role="timer" aria-label={t('booster.label', { multiplier: booster.multiplier, time })}>
+      <span aria-hidden="true">{`⚡ ${booster.multiplier}x · ${time}`}</span>
+    </Chip>
+  );
+}

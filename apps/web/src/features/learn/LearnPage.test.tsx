@@ -81,6 +81,7 @@ const stats: UserStats = {
   longestStreak: 9,
   freezes: 1,
   pendingFreezeSpend: null,
+  booster: null,
 };
 
 function fakeApi(courses: CourseListEntry[], userStats = stats) {
