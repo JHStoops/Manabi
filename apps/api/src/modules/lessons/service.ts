@@ -102,6 +102,8 @@ export function questionKey(e: SessionExercise): string {
   if (typeof sentenceId === 'number') return stableJson({ type: e.type, sentenceId, itemId });
   const payload = { ...e.payload };
   delete payload.accept;
+  // An isolated question's `itemId` (#286) is newer than pins recorded without it.
+  delete payload.itemId;
   return stableJson({ type: e.type, payload });
 }
 

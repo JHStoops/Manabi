@@ -214,7 +214,8 @@ export function listLearnedItems(
 /**
  * SDD section 6: the stored exercises that review an item: its item-level exercises, and those of
  * a lesson that teaches only that item (a grammar point's pool). Active ones only: archived
- * lessons, units and sections are skipped (FR-232), as findStoredExercise does.
+ * lessons, units and sections are skipped (FR-232), as findStoredExercise does. So are detached
+ * sentence pins (#286): an archived sentence, or one no longer using the item, is not reviewed.
  */
 export function listStoredReviewExercises(
   db: Queryable,
@@ -222,7 +223,8 @@ export function listStoredReviewExercises(
 ): Promise<(ExerciseRow & { for_item_id: number })[]> {
   return query<ExerciseRow & { for_item_id: number }>(
     db,
-    `SELECT e.*, e.item_id AS for_item_id
+    `SELECT * FROM (
+     SELECT e.*, e.item_id AS for_item_id
        FROM exercises e
       WHERE e.item_id = ANY($1::bigint[]) AND e.archived_at IS NULL
      UNION ALL
@@ -235,7 +237,13 @@ export function listStoredReviewExercises(
        JOIN exercises e ON e.lesson_id = sole.lesson_id AND e.item_id IS NULL
                        AND e.archived_at IS NULL
       WHERE sole.item_id = ANY($1::bigint[])
-      ORDER BY id`,
+     ) x
+     CROSS JOIN LATERAL (SELECT coalesce(x.original_payload, x.payload) AS p) o
+     WHERE x.origin <> 'pinned' OR jsonb_typeof(o.p->'sentenceId') IS DISTINCT FROM 'number'
+        OR EXISTS (SELECT 1 FROM sentences s JOIN sentence_items si ON si.sentence_id = s.id
+                    WHERE s.id = (o.p->>'sentenceId')::bigint AND s.archived_at IS NULL
+                      AND si.item_id = (o.p->>'itemId')::bigint)
+     ORDER BY id`,
     [itemIds],
   );
 }

@@ -227,5 +227,15 @@ describeWithDb('sentence pins (#286)', () => {
       }
     }
     expect(served).toBeGreaterThan(0);
+
+    // Once the sentence is archived the pin is detached, and reviews stop asking it.
+    await sql(`UPDATE sentences SET archived_at = now() WHERE id = $1`, [sentenceId]);
+    for (let run = 0; run < 10; run++) {
+      await sql(`DELETE FROM review_sessions`);
+      const response = await call(learner, 'POST', '/reviews/sessions');
+      expect(response.statusCode).toBe(200);
+      const types = response.json<ReviewSession>().exercises.map((e) => e.type);
+      expect(types).not.toContain('fill_blank');
+    }
   });
 });

@@ -166,6 +166,33 @@ describeWithDb('accepting answers for the item (#303)', () => {
     expect(accepts(term.exercise)).toEqual(['生']);
   });
 
+  it('keeps a pin recorded before generated questions named their item in place (#286)', async () => {
+    const learner = await signIn('learner');
+    const original = { prompt: MEANING, answerLanguage: 'base' };
+    await sql(
+      `INSERT INTO exercises (lesson_id, type, origin, payload, original_payload)
+       VALUES ($1, 'typed_answer', 'pinned', $2, $3)`,
+      [
+        lessonId,
+        {
+          ...original,
+          accept: [
+            { text: 'life', tiles: [] },
+            { text: 'raw', tiles: [] },
+          ],
+        },
+        original,
+      ],
+    );
+    for (let run = 0; run < 10; run++) {
+      const { session } = await sessionAsking(learner, MEANING);
+      const asked = session.exercises.filter(
+        (e) => e.type === 'typed_answer' && e.payload.prompt === MEANING,
+      );
+      expect(asked.map(accepts)).toEqual([['life', 'raw']]);
+    }
+  });
+
   it('keeps a report on a written-form question on the pin path', async () => {
     const learner = await signIn('learner');
     const admin = await signIn('admin', 'admin');
