@@ -24,14 +24,29 @@ export type TypedAnswerPayload = z.infer<typeof typedAnswerPayloadSchema>;
 /** The text the learner typed. */
 export const typedAnswerAnswerSchema = z.string();
 
-/** FR-143: the plugin's check against the accept list; a wrong answer shows the first (EX-04, EX-08). */
+/**
+ * FR-143: the plugin's check against the accept list; a wrong answer shows the first (EX-04,
+ * EX-08).
+ */
 export function gradeTyped(
   payload: AnswerCheckPayload,
   answer: string,
   plugin: LanguagePlugin,
 ): GradeResult {
-  const check = plugin.checkAnswer(answer, payload.accept, payload.testsKanji ?? false);
-  return check.result === 'wrong' ? { ...check, feedback: payload.accept[0]!.text } : check;
+  const testsKanji = payload.testsKanji ?? false;
+  const check = plugin.checkAnswer(answer, payload.accept, testsKanji);
+  if (check.result === 'wrong') return { ...check, feedback: payload.accept[0]!.text };
+  if (check.result !== 'correct') return check;
+  // FR-229 (#304): an answer accepted only through the item's also-accepted list is correct,
+  // and feedback names what the item teaches.
+  const taught = payload.accept.filter((entry) => !entry.source);
+  if (
+    taught.length < payload.accept.length &&
+    plugin.checkAnswer(answer, taught, testsKanji).result === 'wrong'
+  ) {
+    return { ...check, feedback: taught.map((entry) => entry.text).join(', ') };
+  }
+  return check;
 }
 
 registerExerciseType({

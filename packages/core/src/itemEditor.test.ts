@@ -13,6 +13,7 @@ describe('itemFields', () => {
         components: z.array(z.string()).default([]),
         senses: z.array(z.object({ meanings: z.array(z.string()) })),
         note: z.string().optional(),
+        also: z.object({ meaning: z.array(z.string()).optional() }).optional(),
       })
       .strict()
       .refine(() => true);
@@ -24,6 +25,7 @@ describe('itemFields', () => {
       { name: 'components', kind: 'textList', optional: true },
       { name: 'senses', kind: 'json', optional: false },
       { name: 'note', kind: 'text', optional: true },
+      { name: 'also', kind: 'textLists', optional: true, keys: ['meaning'] },
     ]);
   });
 
