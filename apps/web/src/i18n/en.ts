@@ -322,6 +322,14 @@ export const en = {
       importedValue: 'Overridden. Imported value: {{value}}',
       clear: 'Clear override of {{field}}',
       onePerLine: 'one per line',
+      // FR-229 (#304): the item's also-accepted answers per facet.
+      alsoAccepted: 'Also accepted',
+      alsoAcceptedHint:
+        'Answers that count as right but are never shown as a prompt, option or in teaching.',
+      alsoAcceptedFor: 'Also accepted for {{facet}}',
+      addAnswerFor: 'Add an answer for {{facet}}',
+      addAnswer: 'Add',
+      removeAnswer: 'Remove {{answer}}',
       badJson: 'This is not valid JSON.',
       newGrammar: 'New grammar point',
       grammar: { key: 'Grammar point key', level: 'Grammar point level', pattern: 'Pattern' },
@@ -619,6 +627,7 @@ export const en = {
     check: 'Check',
     continue: 'Continue',
     correct: 'Correct!',
+    correctAlso: 'Correct. The taught answer is: {{answer}}',
     tryAgain: 'Not quite, try once more.',
     wrong: 'Not quite. The answer is: {{answer}}',
     gradeFailed: 'This answer could not be checked. Change it and try again, or leave the lesson.',

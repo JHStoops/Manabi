@@ -18,9 +18,18 @@ import {
 
 /**
  * How the editor shows a field: one line, several lines (a string schema described as
- * `LONG_TEXT`, such as Markdown), a number, one text per line, or JSON for the rest.
+ * `LONG_TEXT`, such as Markdown), a number, one text per line, text lists under fixed keys (an
+ * object of string arrays, such as `alsoAccepted` per facet; the keys are `keys`), or JSON for
+ * the rest.
  */
-export const itemFieldKindSchema = z.enum(['text', 'longText', 'number', 'textList', 'json']);
+export const itemFieldKindSchema = z.enum([
+  'text',
+  'longText',
+  'number',
+  'textList',
+  'textLists',
+  'json',
+]);
 
 /** A plugin marks a string field as multi-line with `.describe(LONG_TEXT)`. */
 export const LONG_TEXT = 'longText';
@@ -30,6 +39,7 @@ export const itemFieldSchema = z.object({
   name: z.string(),
   kind: itemFieldKindSchema,
   optional: z.boolean(),
+  keys: z.array(z.string()).optional(),
 });
 export type ItemField = z.infer<typeof itemFieldSchema>;
 
@@ -39,6 +49,18 @@ function itemField(name: string, schema: ZodTypeAny): ItemField {
   while (s instanceof z.ZodOptional || s instanceof z.ZodDefault) {
     optional = true;
     s = s.unwrap() as ZodTypeAny;
+  }
+  const isList = (v: ZodTypeAny) => {
+    let e = v;
+    while (e instanceof z.ZodOptional) e = e.unwrap() as ZodTypeAny;
+    return e instanceof z.ZodArray && e.element instanceof z.ZodString;
+  };
+  if (s instanceof z.ZodObject) {
+    const shape = s.shape as Record<string, ZodTypeAny>;
+    const keys = Object.keys(shape);
+    if (keys.length > 0 && keys.every((k) => isList(shape[k]!))) {
+      return { name, kind: 'textLists', optional, keys };
+    }
   }
   const kind: ItemFieldKind =
     s instanceof z.ZodString && s.description === LONG_TEXT

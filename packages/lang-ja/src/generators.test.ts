@@ -123,7 +123,7 @@ const runs = (type: string, target: Item, ctx: GeneratorContext): Exercise[] =>
 /** The answer each exercise type grades as correct. */
 const rightAnswer = (e: Exercise): unknown => {
   const p = e.payload as Record<string, unknown>;
-  if (e.type === 'choice' || e.type === 'reading_in_context') return p.correct;
+  if (['choice', 'reading_in_context', 'listen_choose'].includes(e.type)) return p.correct;
   if (e.type === 'match_pairs') return [0, 1, 2, 3, 4];
   if (e.type === 'word_bank' || e.type === 'reorder') return (p.acceptedOrders as number[][])[0];
   if (e.type === 'stroke_trace' || e.type === 'draw_memory') return { mistakes: 0 };
@@ -152,6 +152,10 @@ describe.each<[string, Item, GeneratorContext]>([
   ['reading_in_context', kanji[0]!, kanjiContext],
   ['reading_in_context', kanji[1]!, kanjiContext],
   ...conjugable.map((w): [string, Item, GeneratorContext] => ['conjugate', w, conjugateContext]),
+  ['listen_choose', words[0]!, n5Context],
+  ['listen_choose', words[5]!, n5Context],
+  ['dictation', words[0]!, n5Context],
+  ['dictation', words[5]!, n5Context],
 ])('%s generator for %j', (type, target, ctx) => {
   const exercises = runs(type, target, ctx);
 
@@ -505,6 +509,64 @@ describe('EX-05 and EX-06 from a sentence (FR-057)', () => {
     expect(e!.payload).toMatchObject({ prompt: 'I see a dog.', acceptedOrders: [[0, 1, 2]] });
     expect(generators.reorder!(words[1]!, n5Context)).toEqual([]);
     expect(generators.fill_blank!(words[1]!, n5Context)).toEqual([]);
+  });
+});
+
+describe('EX-07 and EX-08 listening (FR-045)', () => {
+  const heard = (e: Exercise) => (e.payload as { audio: Record<string, unknown> }).audio;
+  const grade = (e: Exercise, answer: unknown) =>
+    gradeResponse(e, { attempts: [answer] }, japanese).result;
+
+  it('hears the word and offers only taught words that sound different', () => {
+    const [bridge, chopsticks] = [word('橋', 'はし', 'bridge'), word('箸', 'はし', 'chopsticks')];
+    const ctx = context('N5', [...words, bridge, chopsticks]);
+    const made = runs('listen_choose', bridge, ctx);
+    for (const e of made) {
+      expect(heard(e)).toEqual({ text: '橋', reading: 'はし', itemId: bridge.id });
+      expect(payloadItemIds(e.payload)).not.toContain(chopsticks.id);
+    }
+    const prompts = new Set(made.map((e) => (e.payload as { prompt: string }).prompt));
+    expect(prompts).toEqual(new Set(['What did you hear?', 'What does it mean?']));
+  });
+
+  it('hears a sentence of the word and picks its translation among other sentences', () => {
+    const others = ['A', 'B', 'C'].map((t, i) => ({ ...sentence, id: 20 + i, translation: t }));
+    const made = runs('listen_choose', words[0]!, {
+      ...n5Context,
+      sentences: [sentence, ...others],
+    });
+    const e = made.find((m) => heard(m).sentenceId === 9)!;
+    expect(heard(e)).toEqual({
+      text: '犬を見る。',
+      reading: 'いぬをみる',
+      itemId: words[0]!.id,
+      sentenceId: 9,
+    });
+    expect(e.payload).toMatchObject({ prompt: 'What does it mean?' });
+    expect(grade(e, (e.payload as { correct: number }).correct)).toBe('correct');
+  });
+
+  it('types the word or its sentence in kana; the written form is accepted too', () => {
+    const made = runs('dictation', words[0]!, n5Context);
+    const ofWord = made.find((m) => heard(m).sentenceId === undefined)!;
+    expect(ofWord.payload).toMatchObject({ audio: { text: '犬', reading: 'いぬ' } });
+    expect((ofWord.payload as { accept: { text: string }[] }).accept[0]!.text).toBe('いぬ');
+    expect([grade(ofWord, 'いぬ'), grade(ofWord, '犬'), grade(ofWord, 'ねこ')]).toEqual([
+      'correct',
+      'correct',
+      'wrong',
+    ]);
+    const ofSentence = made.find((m) => heard(m).sentenceId === 9)!;
+    expect(grade(ofSentence, 'いぬをみる')).toBe('correct');
+    expect(grade(ofSentence, '犬を見る')).toBe('correct');
+    expect(grade(ofSentence, 'いぬをみた')).toBe('wrong');
+  });
+
+  it('takes a katakana word typed in hiragana, and makes nothing for items that are not words', () => {
+    const [e] = generators.dictation!(word('カメラ', 'カメラ', 'camera'), context('N5', []));
+    expect([grade(e!, 'かめら'), grade(e!, 'カメラ')]).toEqual(['correct', 'correct']);
+    expect(generators.dictation!(kana[0]!, kanaContext)).toEqual([]);
+    expect(generators.listen_choose!(rest, meaningContext)).toEqual([]);
   });
 });
 

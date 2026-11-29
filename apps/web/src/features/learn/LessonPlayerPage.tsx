@@ -560,7 +560,11 @@ export default function LessonPlayerPage({
   } else if (phase === 'feedback' && grade) {
     tone = 'correct';
     message =
-      grade.result === 'near-miss' ? `${t('player.correct')} ${grade.hint}` : t('player.correct');
+      grade.result === 'near-miss'
+        ? `${t('player.correct')} ${grade.hint}`
+        : grade.feedback
+          ? t('player.correctAlso', { answer: grade.feedback })
+          : t('player.correct');
   }
 
   // FR-167: effects play on feedback and on the results screen, if sound is on.
@@ -686,7 +690,12 @@ export default function LessonPlayerPage({
           preferred={user?.settings.preferWordBank ?? false}
           onAnswer={onAnswer}
         >
-          <Renderer payload={exercise.payload} plugin={plugin} onAnswer={onAnswer} />
+          <Renderer
+            payload={exercise.payload}
+            plugin={plugin}
+            onAnswer={onAnswer}
+            checked={phase === 'feedback'}
+          />
         </WordBankAlternative>
       </Suspense>
     );
@@ -769,7 +778,7 @@ export default function LessonPlayerPage({
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
       <Screen onKeyDown={onKeyDown}>
-        {/* shortcut: a review plays every served exercise, as the server saves answers by index; upgrade with listening facets (EX-07, EX-08). */}
+        {/* shortcut: a review plays every served exercise, as the server saves answers by index; upgrade with the listening facet (#68). */}
         {session && !review && <SkipListening dispatch={dispatch} />}
         <Top>
           <Close to={exit} aria-label={t('player.close')}>

@@ -1,5 +1,4 @@
 import type { FastifyInstance } from 'fastify';
-import { exerciseTypeIds, registerExerciseType, z } from '@manabi/core';
 import type { LessonSession, ReviewSession } from '@manabi/core';
 import { query } from '../../db/db';
 import { testApp } from '../../test/app';
@@ -118,8 +117,7 @@ describeWithDb('grammar lessons API', () => {
   it('uses only authored grammar exercises, in Product Spec order (FR-091)', async () => {
     const { courseId, lessonId } = await seed();
     const { session } = await learner(courseId);
-    // Authored out of order, with a type grammar lessons do not use and a listening exercise
-    // whose type (EX-07) is not registered yet.
+    // Authored out of order, with a type grammar lessons do not use; the listening exercise last.
     await exercises(lessonId, [
       ['word_bank', { prompt: 'word_bank' }],
       ['listen_choose', { prompt: 'listen_choose' }],
@@ -152,6 +150,7 @@ describeWithDb('grammar lessons API', () => {
       'reorder 2',
       'word_bank',
       'word_bank 2',
+      'listen_choose',
     ]);
   });
 
@@ -248,17 +247,7 @@ describeWithDb('grammar lessons API', () => {
     expect(resumed.json<LessonSession>().teachingCards[0]!.examples).toEqual([]);
   });
 
-  // Last: registering EX-07 stays for the rest of this file.
-  it('keeps one listening exercise, last, once EX-07 is registered (FR-091)', async () => {
-    // A stand-in until #67 registers EX-07 itself.
-    if (!exerciseTypeIds().includes('listen_choose')) {
-      registerExerciseType({
-        id: 'listen_choose',
-        payloadSchema: z.object({ prompt: z.string() }),
-        answerSchema: z.number(),
-        grade: () => ({ result: 'correct' }),
-      });
-    }
+  it('keeps one listening exercise, last (FR-091)', async () => {
     const { courseId, lessonId } = await seed();
     const { session } = await learner(courseId);
     await exercises(lessonId, [

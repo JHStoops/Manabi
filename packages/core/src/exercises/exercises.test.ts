@@ -2,7 +2,9 @@ import type { LanguagePlugin } from '../index';
 import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
+  DICTATION_TYPE,
   FILL_BLANK_TYPE,
+  LISTEN_CHOOSE_TYPE,
   gradeResponse,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
@@ -139,10 +141,72 @@ describe('EX-04 typed answer grader', () => {
     expect(typed(payload, 'fire')).toEqual({ result: 'wrong', feedback: 'water' });
   });
 
+  it('names the taught answers when only an also-accepted entry matches (#304)', () => {
+    const anyEntry = {
+      checkAnswer: (given: string, list: readonly { text: string }[]) =>
+        list.some((entry) => entry.text === given)
+          ? { result: 'correct' as const }
+          : { result: 'wrong' as const },
+    } as unknown as LanguagePlugin;
+    const also = {
+      ...payload,
+      accept: [
+        { text: 'life', tiles: [] },
+        { text: 'birth', tiles: [] },
+        { text: 'raw', tiles: [], source: 'also' },
+      ],
+    };
+    const grade = (answer: string) =>
+      gradeResponse({ type: TYPED_ANSWER_TYPE, payload: also }, { attempts: [answer] }, anyEntry);
+    expect(grade('raw')).toEqual({ result: 'correct', feedback: 'life, birth' });
+    expect(grade('birth')).toEqual({ result: 'correct' });
+  });
+
   it('rejects malformed payloads and answers', () => {
     expect(() => typed({ ...payload, accept: [] }, 'water')).toThrow();
     expect(() => typed({ ...payload, answerLanguage: 'ja' }, 'water')).toThrow();
     expect(() => typed(payload, 3)).toThrow();
+  });
+});
+
+describe('EX-07 listen and choose grader (FR-045)', () => {
+  const audio = { text: '水', reading: 'みず', itemId: 7 };
+  const payload = { ...choicePayload, prompt: 'What did you hear?', audio };
+
+  it('accepts only the correct option and shows it otherwise', () => {
+    expect(grade(LISTEN_CHOOSE_TYPE, payload, 1)).toEqual({ result: 'correct' });
+    expect(grade(LISTEN_CHOOSE_TYPE, payload, 3)).toEqual({ result: 'wrong', feedback: 'water' });
+  });
+
+  it('needs the audio, with a reading, and no unknown fields', () => {
+    expect(() => grade(LISTEN_CHOOSE_TYPE, choicePayload, 1)).toThrow();
+    expect(() => grade(LISTEN_CHOOSE_TYPE, { ...payload, audio: { text: '水' } }, 1)).toThrow();
+    expect(() => grade(LISTEN_CHOOSE_TYPE, { ...payload, extra: 1 }, 1)).toThrow();
+    const repeated = { ...payload, options: payload.options.map(() => ({ text: 'same' })) };
+    expect(() => grade(LISTEN_CHOOSE_TYPE, repeated, 1)).toThrow();
+  });
+});
+
+describe('EX-08 dictation grader (FR-045)', () => {
+  const checkAnswer = jest.fn((given: string, accept: readonly { text: string }[]) =>
+    given === accept[0]!.text ? { result: 'correct' as const } : { result: 'wrong' as const },
+  );
+  const accept = [{ text: 'みず', tiles: [] }];
+  const payload = { prompt: 'Type what you hear.', audio: { text: '水', reading: 'みず' }, accept };
+  const dictate = (p: object, answer: unknown) =>
+    gradeResponse({ type: DICTATION_TYPE, payload: p }, { attempts: [answer] }, {
+      checkAnswer,
+    } as unknown as LanguagePlugin);
+
+  it('checks the answer through the plugin and shows the first accepted answer when wrong', () => {
+    expect(dictate(payload, 'みず')).toEqual({ result: 'correct' });
+    expect(checkAnswer).toHaveBeenLastCalledWith('みず', accept, false);
+    expect(dictate(payload, 'みそ')).toEqual({ result: 'wrong', feedback: 'みず' });
+  });
+
+  it('rejects a payload without audio and a non-text answer', () => {
+    expect(() => dictate({ ...payload, audio: undefined }, 'みず')).toThrow();
+    expect(() => dictate(payload, 1)).toThrow();
   });
 });
 
