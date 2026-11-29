@@ -1,5 +1,6 @@
 import type { Pool } from 'pg';
 import {
+  FREEZE_RUN_DAYS,
   STREAK_DAY_XP,
   advanceStreak,
   declineFreezes,
@@ -8,7 +9,7 @@ import {
   settleMissedDays,
   spendFreezes,
 } from '@manabi/core';
-import type { StreakState, UserStats } from '@manabi/core';
+import type { BoosterTrigger, StreakState, UserStats } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
@@ -41,6 +42,34 @@ export async function recordXpForStreak(db: Queryable, userId: number, localDate
   if (stats.last_active_date !== null && stats.last_active_date >= localDate) return;
   if ((await q.sumXpOnDate(db, userId, localDate)) < STREAK_DAY_XP) return;
   await q.saveStats(db, userId, toRow(advanceStreak(toState(stats), localDate)));
+}
+
+/**
+ * FR-169: the boosters `xpEarned` (a progress transaction's XP, already recorded) earned today:
+ * reaching the daily goal, and a day that made the streak a multiple of 7. Locks user_stats
+ * first, which also serializes a learner's booster grants.
+ */
+export async function dayBoosterTriggers(
+  db: Queryable,
+  userId: number,
+  xpEarned: number,
+): Promise<BoosterTrigger[]> {
+  await q.lockStats(db, userId);
+  if (xpEarned === 0) return [];
+  const row = (await q.findUserStats(db, userId))!;
+  const before = row.today_xp - xpEarned;
+  const goal = learnerSettingsSchema.parse(row.settings).dailyGoal;
+  const triggers: BoosterTrigger[] = [];
+  if (before < goal && row.today_xp >= goal) triggers.push('daily_goal');
+  // The day started counting toward the streak in this transaction (recordXpForStreak).
+  if (
+    before < STREAK_DAY_XP &&
+    row.last_active_date === row.today &&
+    row.current_streak % FREEZE_RUN_DAYS === 0
+  ) {
+    triggers.push('streak_week');
+  }
+  return triggers;
 }
 
 /**
@@ -94,5 +123,9 @@ export async function getStats(db: Queryable, userId: ScopedUserId): Promise<Use
     longestStreak: row.longest_streak,
     freezes: row.freezes,
     pendingFreezeSpend: pendingFreezeSpend(toState(row), row.today),
+    booster: row.booster_ends_at && {
+      multiplier: Number(row.booster_multiplier),
+      endsAt: row.booster_ends_at.toISOString(),
+    },
   };
 }

@@ -11,6 +11,7 @@ export * from './answerReport';
 export * from './auth';
 export * from './authoring';
 export * from './blockedWords';
+export * from './booster';
 export * from './apiError';
 export * from './content';
 export * from './coursePath';

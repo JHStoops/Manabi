@@ -238,19 +238,25 @@ describeWithDb('unit challenge API', () => {
 
     const second = (await start(unit.u1!, session)).json<UnitChallengeSession>();
     expect(second.id).not.toBe(first.id);
+    // FR-169, FR-170: the first completion's 23 XP reached the daily goal (20), so the replay
+    // runs under the 2x booster: its row keeps the 1.5x base amount, the multiplier and both.
     const replay = await complete(second.id, session, answers(second));
-    expect(replay.json<UnitChallengeCompletion>()).toMatchObject({ xpEarned: 8, totalXp: 31 });
+    expect(replay.json<UnitChallengeCompletion>()).toMatchObject({ xpEarned: 16, totalXp: 39 });
     expect(
       await sql(
         `SELECT reason, ref_id, base_amount, multiplier::float, amount FROM xp_events ORDER BY id`,
       ),
     ).toEqual(
-      [15, 8, 8].map((amount) => ({
+      [
+        [15, 1],
+        [8, 1],
+        [8, 2],
+      ].map(([base, multiplier]) => ({
         reason: 'unit_challenge',
         ref_id: unit.u1,
-        base_amount: amount,
-        multiplier: 1,
-        amount,
+        base_amount: base,
+        multiplier,
+        amount: base! * multiplier!,
       })),
     );
   });

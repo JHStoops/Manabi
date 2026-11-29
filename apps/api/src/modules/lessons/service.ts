@@ -69,6 +69,7 @@ import {
 import {
   awardChallengeXp,
   awardLessonXp,
+  grantEarnedBoosters,
   challengePools,
   getPath,
   recordTestOut,
@@ -909,7 +910,7 @@ export async function completeSession(
 
       await q.upsertLessonProgress(client, userId, lesson.id, accuracy);
       const xp = await awardLessonXp(client, userId, lesson.id, accuracy);
-      await q.insertUnitCompletionIfDone(client, userId, lesson.id);
+      const unitDone = await q.insertUnitCompletionIfDone(client, userId, lesson.id);
       await createReviewEntries(
         client,
         userId,
@@ -920,6 +921,11 @@ export async function completeSession(
       );
       await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
       await q.deleteSession(client, session.id);
+      // FR-169: accuracy 100 means no exercise was marked incorrect.
+      await grantEarnedBoosters(client, userId, xp.xpEarned, [
+        ...(accuracy === 100 ? (['perfect_lesson'] as const) : []),
+        ...(unitDone ? (['unit_complete'] as const) : []),
+      ]);
       // FR-165: last, so every metric sees this completion's writes.
       const achievements = await evaluateAchievements(client, userId, LESSON_METRICS);
 
@@ -1037,6 +1043,13 @@ export async function completeTestOut(
       // FR-165: a failed test-out changes no progress, its drawings included.
       if (passed) await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
       await q.deleteSession(client, session.id);
+      // FR-169: a pass that finished the unit (and so earned test-out XP) completes it.
+      await grantEarnedBoosters(
+        client,
+        userId,
+        xp.xpEarned,
+        xp.xpEarned > 0 ? ['unit_complete'] : [],
+      );
       // FR-165: last, so every metric sees this completion's writes.
       const achievements = await evaluateAchievements(client, userId, TEST_OUT_METRICS);
 
@@ -1150,6 +1163,8 @@ async function completeChallenge(
     srsIntervalHours,
   );
   await q.deleteSession(client, session.id);
+  // FR-169: a challenge is not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
   // FR-165: a challenge changes what a review does (answers, stages) plus XP; last, as above.
   const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS);
   return {

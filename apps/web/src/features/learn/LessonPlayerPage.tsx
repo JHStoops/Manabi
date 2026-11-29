@@ -12,6 +12,7 @@ import {
   payloadItemIds,
 } from '@manabi/core';
 import type {
+  ActiveBooster,
   UnlockedAchievement,
   AnswerText,
   ExerciseResponse,
@@ -31,6 +32,7 @@ import { Confetti, pressable, primaryLedge, tapTarget, useSound } from '../../th
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
+import { BoosterChip } from './BoosterChip';
 import { LessonResults } from './LessonResults';
 import { ReportAnswerButton } from './ReportAnswerButton';
 
@@ -379,6 +381,20 @@ export default function LessonPlayerPage({
   useHoldCelebrations(['loading', 'intro', 'teaching', 'answering', 'feedback'].includes(phase));
   const bodyRef = useRef<HTMLElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
+
+  // FR-169: the active booster's countdown; read again on the results, which may have earned one.
+  const [booster, setBooster] = useState<ActiveBooster | null>(null);
+  const atResults = phase === 'results';
+  useEffect(() => {
+    let current = true;
+    api.GET('/api/v1/me/stats').then(
+      (stats) => current && setBooster(stats.booster),
+      () => undefined,
+    );
+    return () => {
+      current = false;
+    };
+  }, [api, atResults]);
 
   // FR-050: starting again within 24 hours resumes the same server session; leaving keeps it.
   useEffect(() => {
@@ -782,6 +798,7 @@ export default function LessonPlayerPage({
               max={total}
             />
           )}
+          <BoosterChip booster={booster} />
         </Top>
         <Body
           ref={bodyRef}

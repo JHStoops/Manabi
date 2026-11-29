@@ -3660,6 +3660,11 @@ export interface paths {
               pendingFreezeSpend: {
                 days: number;
               } | null;
+              booster: {
+                multiplier: number;
+                /** Format: date-time */
+                endsAt: string;
+              } | null;
             };
           };
         };
@@ -3768,6 +3773,11 @@ export interface paths {
               freezes: number;
               pendingFreezeSpend: {
                 days: number;
+              } | null;
+              booster: {
+                multiplier: number;
+                /** Format: date-time */
+                endsAt: string;
               } | null;
             };
           };

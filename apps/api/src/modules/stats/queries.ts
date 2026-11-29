@@ -61,6 +61,9 @@ export interface UserStatsRow extends StatsRow {
   settings: unknown;
   today: string;
   today_xp: number;
+  /** FR-169: the active booster's numeric multiplier (a string) and end, or null. */
+  booster_multiplier: string | null;
+  booster_ends_at: Date | null;
 }
 
 /** The learner's local date now, for a freeze choice. */
@@ -73,7 +76,10 @@ export async function findLocalToday(db: Queryable, userId: number): Promise<str
   return row!.today;
 }
 
-/** GET /me/stats: the cached streak, the daily-goal setting and today's XP in the learner's zone. */
+/**
+ * GET /me/stats: the cached streak, the daily-goal setting, today's XP in the learner's zone and
+ * the active booster.
+ */
 export function findUserStats(db: Queryable, userId: number): Promise<UserStatsRow | null> {
   return queryOne(
     db,
@@ -85,9 +91,12 @@ export function findUserStats(db: Queryable, userId: number): Promise<UserStatsR
             (now() AT TIME ZONE u.time_zone)::date::text AS today,
             (SELECT COALESCE(sum(x.amount), 0)::int FROM xp_events x
               WHERE x.user_id = u.id
-                AND x.local_date = (now() AT TIME ZONE u.time_zone)::date) AS today_xp
+                AND x.local_date = (now() AT TIME ZONE u.time_zone)::date) AS today_xp,
+            b.multiplier AS booster_multiplier,
+            b.ends_at AS booster_ends_at
        FROM users u
        LEFT JOIN user_stats s ON s.user_id = u.id
+       LEFT JOIN boosters b ON b.user_id = u.id AND b.started_at <= now() AND b.ends_at > now()
       WHERE u.id = $1`,
     [userId],
   );
