@@ -276,6 +276,39 @@ export function listTaughtItems(db: Queryable, lessonId: number): Promise<ItemRo
   );
 }
 
+/**
+ * FR-040 (#68): the items taught up to the lesson (as `listTaughtItems`), most recently taught
+ * first: a listening lesson's unit's items, then earlier ones.
+ */
+export async function listTaughtItemIdsRecentFirst(
+  db: Queryable,
+  lessonId: number,
+): Promise<number[]> {
+  const rows = await query<{ id: number }>(
+    db,
+    `WITH cur AS (
+       SELECT s.course_id, s.position AS sp, u.position AS up, l.position AS lp
+         FROM lessons l
+         JOIN units u ON u.id = l.unit_id
+         JOIN sections s ON s.id = u.section_id
+        WHERE l.id = $1
+     )
+     SELECT li.item_id AS id
+       FROM cur
+       JOIN sections s ON s.course_id = cur.course_id AND s.archived_at IS NULL
+       JOIN units u ON u.section_id = s.id AND u.archived_at IS NULL
+       JOIN lessons l ON l.unit_id = u.id AND l.archived_at IS NULL
+       JOIN lesson_items li ON li.lesson_id = l.id
+       JOIN items i ON i.id = li.item_id AND i.archived_at IS NULL
+      WHERE (s.position, u.position, l.position) <= (cur.sp, cur.up, cur.lp)
+        AND (l.id = $1 OR (u.status = 'published' AND l.status = 'published'))
+      GROUP BY li.item_id
+      ORDER BY max(ARRAY[s.position, u.position, l.position]) DESC, li.item_id`,
+    [lessonId],
+  );
+  return rows.map((r) => Number(r.id));
+}
+
 /** SDD section 6: the lesson's active stored exercises (authored and pinned), pinned first. */
 export function listStoredExercises(db: Queryable, lessonId: number): Promise<ExerciseRow[]> {
   return query<ExerciseRow>(

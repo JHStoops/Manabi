@@ -1,6 +1,8 @@
 import {
   CHOICE_TYPE,
+  DICTATION_TYPE,
   FILL_BLANK_TYPE,
+  LISTEN_CHOOSE_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
   TYPED_ANSWER_TYPE,
@@ -11,8 +13,8 @@ import { effective, KANA_ONLY } from './generators';
 import { wordDataSchema } from './itemSchemas';
 
 // FR-110, Product Spec section 7: review facets per item type, each with its exercise types.
-// shortcut: word listening (EX-07, EX-08) waits for #68, which adds its facet here. The API
-// backfills item_progress for new facets at start (#225: word reading).
+// The API backfills item_progress for new facets at start (#225: word reading; #68: word
+// listening).
 const FACETS: Record<string, Record<string, readonly string[]>> = {
   kana: { reading: [CHOICE_TYPE, TYPED_ANSWER_TYPE] },
   // #53: meaning by EX-01 or EX-04 (typed_answer asks a kanji's meaning unless the facet is reading).
@@ -22,6 +24,9 @@ const FACETS: Record<string, Record<string, readonly string[]>> = {
   word: {
     meaning: [CHOICE_TYPE, TYPED_ANSWER_TYPE, FILL_BLANK_TYPE],
     reading: [TYPED_ANSWER_TYPE],
+    // FR-045, Product Spec section 7 (#68): a word has audio, so a listening facet: an uploaded
+    // clip, or its kana reading, which the plugin's TTS voice (`ttsVoice`) speaks.
+    listening: [LISTEN_CHOOSE_TYPE, DICTATION_TYPE],
   },
   grammar: { usage: [FILL_BLANK_TYPE, REORDER_TYPE] },
 };

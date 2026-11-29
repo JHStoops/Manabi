@@ -2686,9 +2686,15 @@ export interface paths {
       requestBody: {
         content: {
           'application/json': {
-            responses: {
-              attempts: unknown[];
-            }[];
+            responses: (
+              | {
+                  attempts: unknown[];
+                }
+              | {
+                  /** @enum {boolean} */
+                  skipped: true;
+                }
+            )[];
           };
         };
       };
@@ -3208,9 +3214,15 @@ export interface paths {
       requestBody: {
         content: {
           'application/json': {
-            responses: {
-              attempts: unknown[];
-            }[];
+            responses: (
+              | {
+                  attempts: unknown[];
+                }
+              | {
+                  /** @enum {boolean} */
+                  skipped: true;
+                }
+            )[];
           };
         };
       };
@@ -4253,6 +4265,8 @@ export interface paths {
                 plugin: string;
                 correct: boolean | null;
                 retry: boolean;
+                /** @default false */
+                skipped: boolean;
               }[];
             };
           };
@@ -4373,12 +4387,18 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/json': {
-            index: number;
-            response: {
-              attempts: unknown[];
-            };
-          };
+          'application/json':
+            | {
+                index: number;
+                response: {
+                  attempts: unknown[];
+                };
+              }
+            | {
+                index: number;
+                /** @enum {boolean} */
+                skipped: true;
+              };
         };
       };
       responses: {

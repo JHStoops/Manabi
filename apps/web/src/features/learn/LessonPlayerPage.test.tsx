@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import type { Item, LessonSession, TestOutSession, UnitChallengeSession } from '@manabi/core';
@@ -608,9 +608,11 @@ describe('LessonPlayerPage', () => {
     const listening = { type: 'listen_choose', payload: {} };
     const withListening = { ...session, exercises: [listening, ...session.exercises] };
     const speakers = () => screen.queryAllByRole('button', { name: /^Play / });
+    const realFetch = globalThis.fetch;
 
     afterEach(() => {
-      Object.assign(globalThis, { speechSynthesis: undefined });
+      Object.assign(globalThis, { speechSynthesis: undefined, fetch: realFetch });
+      localStorage.clear();
     });
 
     it('shows no speaker buttons and skips listening exercises when the device has no voice', async () => {
@@ -619,6 +621,80 @@ describe('LessonPlayerPage', () => {
       expect(speakers()).toHaveLength(0);
       fireEvent.click(button('Next'));
       expect(await screen.findByLabelText('Type a0')).toBeTruthy(); // not the listening exercise
+    });
+
+    it('plays a listening exercise on a device without a voice when its server clip loads (#68)', async () => {
+      const fetch = jest.fn((url: string) => Promise.resolve({ ok: url.endsWith('/item/3') }));
+      Object.assign(globalThis, { fetch });
+      const heard = (itemId: number) => ({
+        type: 'dictation',
+        payload: {
+          prompt: `Type what you hear ${itemId}`,
+          audio: { text: '水', reading: 'みず', itemId },
+          accept: [{ text: 'みず', tiles: [{ surface: 'みず', base: '水', reading: 'みず' }] }],
+        },
+      });
+      show(
+        jest.fn(() =>
+          Promise.resolve({ ...session, teachingCards: [], exercises: [heard(4), heard(3)] }),
+        ),
+      );
+      fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+      // Item 4's clip fails, so it is skipped; item 3's loads, so it plays.
+      expect(await screen.findByRole('textbox', { name: 'Type what you hear 3' })).toBeTruthy();
+      expect(fetch).toHaveBeenCalledWith('/api/v1/media/audio/item/4');
+      expect(speakers()).toHaveLength(2);
+    });
+
+    it("skips listening exercises for 15 minutes on can't listen now, without an accuracy penalty (FR-134)", async () => {
+      jest.useFakeTimers();
+      Object.assign(globalThis, {
+        speechSynthesis: {
+          getVoices: () => [{ lang: 'ja-JP', name: 'Kyoko' }],
+          addEventListener() {},
+          removeEventListener() {},
+          speak() {},
+          cancel() {},
+        },
+      });
+      const dictation = {
+        type: 'dictation',
+        payload: {
+          prompt: 'Type what you hear',
+          audio: { text: '水', reading: 'みず' },
+          accept: [{ text: 'みず', tiles: [{ surface: 'みず', base: '水', reading: 'みず' }] }],
+        },
+      };
+      const preview: Partial<LessonSession> = {
+        ...session,
+        teachingCards: [],
+        exercises: [dictation, ...session.exercises.slice(1, 9), dictation],
+      };
+      delete preview.id;
+      delete preview.expiresAt;
+      const post = jest.fn(() => Promise.resolve(preview));
+      show(post, '/authoring/lessons/3/preview');
+      fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+      expect(await screen.findByRole('textbox', { name: 'Type what you hear' })).toBeTruthy();
+      fireEvent.click(button("Can't listen now"));
+      for (let i = 1; i < 9; i++) {
+        await answer(`a${i}`);
+        fireEvent.click(button('Continue'));
+      }
+      // The last listening exercise is skipped too; skips count neither right nor wrong.
+      expect(await screen.findByText('Accuracy 100%')).toBeTruthy();
+      cleanup();
+
+      // Within the 15 minutes the next lesson skips listening as well; after them it plays it.
+      show(post, '/authoring/lessons/3/preview');
+      fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+      expect(await screen.findByLabelText('Type a1')).toBeTruthy();
+      cleanup();
+      act(() => jest.advanceTimersByTime(15 * 60_000));
+      show(post, '/authoring/lessons/3/preview');
+      fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+      expect(await screen.findByLabelText('Type what you hear')).toBeTruthy();
+      jest.useRealTimers();
     });
 
     it('speaks the reading from the teaching card and the answer after feedback', async () => {

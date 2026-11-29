@@ -417,12 +417,12 @@ describeWithDb('kanji lessons API', () => {
       { item_id: items['k:体'], facet: 'meaning', stage: 8, same_due: true },
       { item_id: items['k:休'], facet: 'meaning', stage: 3, same_due: true },
     ]);
-    // The word gained only its own facets (#225: reading), not the kanji's.
+    // The word gained only its own facets (#225: reading, #68: listening), not the kanji's.
     expect(
       await sql(`SELECT facet FROM item_progress WHERE item_id = $1 ORDER BY facet`, [
         items['w:休み'],
       ]),
-    ).toEqual([{ facet: 'meaning' }, { facet: 'reading' }]);
+    ).toEqual([{ facet: 'listening' }, { facet: 'meaning' }, { facet: 'reading' }]);
 
     const reviews = await app.inject({
       method: 'POST',
@@ -442,7 +442,7 @@ describeWithDb('kanji lessons API', () => {
     );
   });
 
-  it('backfills a reading entry for words already in reviews, served as a word reading exercise (#225, FR-110)', async () => {
+  it('backfills reading and listening entries for words already in reviews, served as reading and listening exercises (#225, #68, FR-110, FR-045)', async () => {
     const { courseId, items } = await seed();
     const { userId, session } = await learner(courseId);
     // A word written only in kana has no reading facet, so it gets none.
@@ -462,9 +462,11 @@ describeWithDb('kanji lessons API', () => {
 
     await backfillReviewFacets(pool());
     await backfillReviewFacets(pool()); // A second run changes nothing.
-    expect(await sql(`SELECT facet FROM item_progress WHERE item_id = $1`, [kanaWord!.id])).toEqual(
-      [{ facet: 'meaning' }],
-    );
+    expect(
+      await sql(`SELECT facet FROM item_progress WHERE item_id = $1 ORDER BY facet`, [
+        kanaWord!.id,
+      ]),
+    ).toEqual([{ facet: 'listening' }, { facet: 'meaning' }]);
     expect(
       await sql(
         `SELECT p.item_id, p.stage, p.due_at IS NOT DISTINCT FROM m.due_at AS same_due
@@ -489,10 +491,16 @@ describeWithDb('kanji lessons API', () => {
     expect(reviews.statusCode).toBe(200);
     const exercises = reviews.json<ReviewSession>().exercises;
     expect(exercises.map((e) => [e.itemId, e.facet])).toEqual([
+      [items['w:休み'], 'listening'],
       [items['w:休み'], 'meaning'],
       [items['w:休み'], 'reading'],
     ]);
-    expect(exercises[1]).toMatchObject({
+    // #68: the word is heard (its clip, else the device voice) and picked or typed.
+    expect(['listen_choose', 'dictation']).toContain(exercises[0]!.type);
+    expect(exercises[0]!.payload).toMatchObject({
+      audio: { text: '休み', reading: 'やすみ', itemId: items['w:休み'] },
+    });
+    expect(exercises[2]).toMatchObject({
       type: 'typed_answer',
       payload: {
         prompt: 'How do you read 休み?',
@@ -501,7 +509,7 @@ describeWithDb('kanji lessons API', () => {
       },
     });
     // The meaning exercise asks for the meaning or the word, never the kana reading.
-    const meaning = exercises[0]!;
+    const meaning = exercises[1]!;
     expect(['choice', 'typed_answer']).toContain(meaning.type);
     if (meaning.type === 'typed_answer' && meaning.payload.answerLanguage === 'target') {
       expect(meaning.payload).toMatchObject({ accept: [{ text: '休み' }] });
@@ -510,7 +518,7 @@ describeWithDb('kanji lessons API', () => {
       method: 'POST',
       url: `/api/v1/review-sessions/${reviews.json<ReviewSession>().id}/answers`,
       ...session,
-      payload: { index: 1, response: { attempts: ['yasumi'] } },
+      payload: { index: 2, response: { attempts: ['yasumi'] } },
     });
     expect(answered.statusCode).toBe(200);
     expect(answered.json<{ correct: boolean }>().correct).toBe(true);
@@ -588,10 +596,12 @@ describeWithDb('kanji lessons API', () => {
       [items['w:休み']],
     );
     expect(rows.map((r) => [r.facet, r.stage])).toEqual([
+      ['listening', 4],
       ['meaning', 4],
       ['reading', 4],
     ]);
     expect(rows[0]!.due_at).toEqual(rows[1]!.due_at);
+    expect(rows[2]!.due_at).toEqual(rows[1]!.due_at);
   });
 
   it('creates entries for the facets each item has, joining an item already in reviews at its stage (#225, FR-110)', async () => {
@@ -627,8 +637,10 @@ describeWithDb('kanji lessons API', () => {
       ),
     ).toEqual(
       [
+        { item_id: kanjiWord!.id, facet: 'listening', stage: 6 },
         { item_id: kanjiWord!.id, facet: 'meaning', stage: 6 },
         { item_id: kanjiWord!.id, facet: 'reading', stage: 6 },
+        { item_id: kanaWord!.id, facet: 'listening', stage: 1 },
         { item_id: kanaWord!.id, facet: 'meaning', stage: 1 },
       ].sort((a, b) => a.item_id - b.item_id),
     );

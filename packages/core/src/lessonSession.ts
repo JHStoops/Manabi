@@ -3,7 +3,9 @@ import { unlockedAchievementsSchema } from './achievements';
 import type { LessonType } from './content';
 import { itemSchema, lessonTypeSchema } from './content';
 import { coursePathSchema } from './coursePath';
-import { exerciseResponseSchema } from './exerciseRegistry';
+import { completionResponseSchema } from './exerciseRegistry';
+import { DICTATION_TYPE } from './exercises/dictation';
+import { LISTEN_CHOOSE_TYPE } from './exercises/listen_choose';
 import { tileSchema } from './sentence';
 import {
   idParamSchema,
@@ -37,7 +39,8 @@ export const lessonRecipes: Readonly<Record<LessonType, readonly string[]>> = {
     'match_pairs',
     'draw_memory',
   ],
-  listening: ['choice', 'typed_answer'],
+  // FR-040, FR-045: audio only, over taught words (owner decision on #68).
+  listening: [LISTEN_CHOOSE_TYPE, DICTATION_TYPE],
   grammar: [],
   unit_review: [],
 };
@@ -254,11 +257,12 @@ export const lessonSessionIdParamsSchema = z.object({ id: idParamSchema });
 
 /**
  * FR-053: body of `POST /lesson-sessions/:id/complete`: the learner's response to each session
- * exercise, in session order, as answered before the retry round. Any correctness the client
- * adds is dropped; the server re-grades.
+ * exercise, in session order, as answered before the retry round, or a skip marker for a
+ * listening exercise (FR-134, FR-135). Any correctness the client adds is dropped; the server
+ * re-grades.
  */
 export const lessonCompletionRequestSchema = z.object({
-  responses: z.array(exerciseResponseSchema).min(LESSON_MIN_EXERCISES).max(LESSON_MAX_EXERCISES),
+  responses: z.array(completionResponseSchema).min(LESSON_MIN_EXERCISES).max(LESSON_MAX_EXERCISES),
 });
 export type LessonCompletionRequest = z.infer<typeof lessonCompletionRequestSchema>;
 
@@ -312,7 +316,7 @@ export type TestOutSession = z.infer<typeof testOutSessionSchema>;
 
 /** FR-053: body of `POST /test-out-sessions/:id/complete`, one response per exercise. */
 export const testOutCompletionRequestSchema = z.object({
-  responses: z.array(exerciseResponseSchema).length(TEST_OUT_EXERCISES),
+  responses: z.array(completionResponseSchema).length(TEST_OUT_EXERCISES),
 });
 export type TestOutCompletionRequest = z.infer<typeof testOutCompletionRequestSchema>;
 

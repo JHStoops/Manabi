@@ -73,6 +73,24 @@ async function answer(text: string) {
 }
 
 describe('review session', () => {
+  it('saves a listening exercise as skipped when the device has no voice (FR-135, #68)', async () => {
+    const answers = jest.fn().mockResolvedValue({
+      correct: true,
+      stage: 2,
+      xpEarned: 1,
+      retryIndex: null,
+      achievements: [],
+    });
+    const listening = { ...exercise(1), type: 'dictation', facet: 'listening', payload: {} };
+    show(answers, { ...session, exercises: [listening, exercise(1)] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    expect(await screen.findByLabelText('Type a1')).toBeTruthy();
+    expect(answers).toHaveBeenCalledWith({ index: 0, skipped: true });
+    await answer('a1');
+    expect(await screen.findByRole('button', { name: 'Continue' })).toBeTruthy();
+    expect(answers).toHaveBeenLastCalledWith({ index: 1, response: { attempts: ['a1'] } });
+  });
+
   it('gives a second try, saves the answer once and plays the server-queued retry', async () => {
     const answers = jest
       .fn()

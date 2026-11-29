@@ -8,6 +8,7 @@ import {
   drawMemoryPayloadSchema,
   GRAMMAR_EXERCISE_ORDER,
   LESSON_MAX_EXERCISES,
+  LISTENING_EXERCISE_TYPES,
   LESSON_MIN_EXERCISES,
   STROKE_TRACE_TYPE,
   SecondAttemptError,
@@ -31,7 +32,7 @@ import {
 } from '@manabi/core';
 import type {
   CardDensity,
-  ExerciseResponse,
+  CompletionResponse,
   GeneratorContext,
   Item,
   LanguagePlugin,
@@ -200,8 +201,13 @@ async function drawingOn(db: Queryable, userId: number): Promise<boolean> {
 /** What building a lesson's exercises needs: its plugin, new items and generator context. */
 async function lessonInputs(db: Queryable, lesson: q.LessonContextRow) {
   const plugin = languagePlugins.get(lesson.plugin);
-  const newItems = (await q.listLessonItems(db, lesson.id)).map(toItem);
   const taughtItems = (await q.listTaughtItems(db, lesson.id)).map(toItem);
+  // FR-040 (owner decision on #68): a listening lesson has no new items; its exercises practise
+  // the taught items, the unit's first.
+  const newItems =
+    lesson.type === 'listening'
+      ? await recentFirst(db, lesson.id, taughtItems)
+      : (await q.listLessonItems(db, lesson.id)).map(toItem);
   // FR-041 (#256): taught in an earlier lesson, so an item can get a refresher card.
   const newIds = new Set(newItems.map((i) => i.id));
   const earlierItems = taughtItems.filter((i) => !newIds.has(i.id));
@@ -233,6 +239,14 @@ async function lessonInputs(db: Queryable, lesson: q.LessonContextRow) {
     }
   }
   return { plugin, newItems, earlierItems, context, strokeKeys, containing };
+}
+
+async function recentFirst(db: Queryable, lessonId: number, items: Item[]): Promise<Item[]> {
+  const byId = new Map(items.map((i) => [i.id, i]));
+  return (await q.listTaughtItemIdsRecentFirst(db, lessonId)).flatMap((id) => {
+    const item = byId.get(id);
+    return item ? [item] : [];
+  });
 }
 
 /**
@@ -291,6 +305,10 @@ async function buildState(
       exercises: exercises.length,
       required: LESSON_MIN_EXERCISES,
     });
+  }
+  // FR-040 (#68): a listening lesson is audio only: no teaching cards, which would show the text.
+  if (lesson.type === 'listening') {
+    return lessonSessionStateSchema.parse({ teachingCards: [], exercises });
   }
   // FR-041: the first fitting sentence is a new item's example, the first two a grammar point's
   // (Product Spec section 6, sentences where it was detected); none when none fits.
@@ -796,29 +814,41 @@ function drawnItemKeys(exercises: readonly SessionExercise[]): string[] {
     .map((e) => drawMemoryPayloadSchema.parse(e.payload).itemKey);
 }
 
-/** FR-053: how many responses the shared grader counts right; near-misses count as right. */
-function countRight(
-  exercises: SessionExercise[],
-  responses: ExerciseResponse[],
-  plugin: LanguagePlugin,
-): number {
-  return gradeAll(exercises, responses, plugin).filter(Boolean).length;
+/**
+ * FR-053, FR-134: the whole percentage of answered exercises the shared grader counts right
+ * (near-misses count). Skipped listening exercises are left out; with none answered it is 0.
+ */
+function accuracyOf(graded: readonly (boolean | null)[]): number {
+  const answered = graded.filter((g) => g !== null);
+  return answered.length === 0
+    ? 0
+    : Math.round((100 * answered.filter(Boolean).length) / answered.length);
 }
 
-/** FR-053: whether the shared grader counts each response right (near-misses count). */
+/**
+ * FR-053: whether the shared grader counts each response right (near-misses count); null for a
+ * skipped listening exercise (FR-134, FR-135), which counts neither way.
+ */
 function gradeAll(
   exercises: SessionExercise[],
-  responses: ExerciseResponse[],
+  responses: CompletionResponse[],
   plugin: LanguagePlugin,
-): boolean[] {
+): (boolean | null)[] {
   if (responses.length !== exercises.length) {
     throw new AppError('validation_failed', 'Send one response per exercise', [
       { location: 'body', path: ['responses'], message: `Expected ${exercises.length} responses` },
     ]);
   }
   return exercises.map((exercise, i) => {
+    const response = responses[i]!;
+    if ('skipped' in response) {
+      if (LISTENING_EXERCISE_TYPES.includes(exercise.type)) return null;
+      throw new AppError('validation_failed', 'Only listening exercises can be skipped', [
+        { location: 'body', path: ['responses', i], message: 'Not a listening exercise' },
+      ]);
+    }
     try {
-      return gradeResponse(exercise, responses[i]!, plugin).result !== 'wrong';
+      return gradeResponse(exercise, response, plugin).result !== 'wrong';
     } catch (err) {
       // A malformed payload or answer, or a second attempt that was not allowed; anything else
       // the grader or plugin throws is a server fault (500).
@@ -904,8 +934,9 @@ export async function completeSession(
       const lesson = await q.findLesson(client, session.lesson_id);
       if (!lesson) throw new AppError('not_found', 'Lesson not found');
       const { exercises } = lessonSessionStateSchema.parse(session.state);
-      const right = countRight(exercises, body.responses, languagePlugins.get(lesson.plugin));
-      const accuracy = Math.round((100 * right) / exercises.length);
+      const accuracy = accuracyOf(
+        gradeAll(exercises, body.responses, languagePlugins.get(lesson.plugin)),
+      );
 
       await q.upsertLessonProgress(client, userId, lesson.id, accuracy);
       const xp = await awardLessonXp(client, userId, lesson.id, accuracy);
@@ -1011,8 +1042,9 @@ export async function completeTestOut(
       const unit = await q.findUnit(client, session.unit_id);
       if (!unit) throw new AppError('not_found', 'Unit not found');
       const { exercises } = testOutStateSchema.parse(session.state);
-      const right = countRight(exercises, body.responses, languagePlugins.get(unit.plugin));
-      const accuracy = Math.round((100 * right) / exercises.length);
+      const accuracy = accuracyOf(
+        gradeAll(exercises, body.responses, languagePlugins.get(unit.plugin)),
+      );
       const passed = accuracy >= TEST_OUT_PASS_ACCURACY;
 
       const xp = await recordTestOut(client, {
@@ -1130,7 +1162,7 @@ async function completeChallenge(
   const { exercises, itemIds } = unitChallengeStateSchema.parse(session.state);
   const plugin = languagePlugins.get(unit.plugin);
   const graded = gradeAll(exercises, body.responses, plugin);
-  const accuracy = Math.round((100 * graded.filter(Boolean).length) / exercises.length);
+  const accuracy = accuracyOf(graded);
 
   const xp = await awardChallengeXp(client, {
     userId,
@@ -1144,7 +1176,8 @@ async function completeChallenge(
     userId,
     exercises.flatMap((exercise, i) => {
       const item = items.get(itemIds[i]!);
-      return item ? [{ item, exercise, correct: graded[i]! }] : [];
+      const correct = graded[i]!;
+      return item && correct !== null ? [{ item, exercise, correct }] : [];
     }),
     plugin,
     srsIntervalHours,

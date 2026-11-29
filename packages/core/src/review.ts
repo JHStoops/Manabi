@@ -41,6 +41,11 @@ export const reviewExerciseSchema = sessionExerciseSchema.extend({
    * progress: only the first answer counts (FR-112).
    */
   retry: z.boolean(),
+  /**
+   * FR-134, FR-135: a listening exercise the learner skipped. It counts for nothing; the item
+   * moves on its other facets (owner decision on #68). False in sessions saved before #68.
+   */
+  skipped: z.boolean().default(false),
 });
 export type ReviewExercise = z.infer<typeof reviewExerciseSchema>;
 
@@ -67,10 +72,11 @@ export type ReviewSession = z.infer<typeof reviewSessionSchema>;
 export const reviewSessionIdParamsSchema = z.object({ id: idParamSchema });
 
 /** FR-114: body of `POST /review-sessions/:id/answers`: one exercise's response, both attempts. */
-export const reviewAnswerRequestSchema = z.object({
-  index: z.number().int().min(0),
-  response: exerciseResponseSchema,
-});
+export const reviewAnswerRequestSchema = z.union([
+  z.object({ index: z.number().int().min(0), response: exerciseResponseSchema }),
+  // FR-134, FR-135: a listening exercise skipped instead of answered.
+  z.object({ index: z.number().int().min(0), skipped: z.literal(true) }),
+]);
 export type ReviewAnswerRequest = z.infer<typeof reviewAnswerRequestSchema>;
 
 /** FR-112: the server's grade, and the item's stage once all its facets in the session are answered. */

@@ -1,6 +1,15 @@
+import { listeningAudioSchema } from '@manabi/core';
 import type { LanguagePlugin, ListeningAudio } from '@manabi/core';
+import type { ClipOwner } from '../audio/speech';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { Prompt } from './ui';
+
+/** FR-130: the item or sentence whose clip a listening exercise plays; null when it has none. */
+export function audioOwner(audio: unknown): ClipOwner | null {
+  const parsed = listeningAudioSchema.safeParse(audio).data;
+  if (parsed?.sentenceId) return { type: 'sentence', id: parsed.sentenceId };
+  return parsed?.itemId ? { type: 'item', id: parsed.itemId } : null;
+}
 
 /**
  * FR-045, Product Spec section 8: the speaker buttons of a listening exercise (EX-07, EX-08),
@@ -15,11 +24,7 @@ export function Heard({
   checked: boolean;
   plugin: LanguagePlugin;
 }) {
-  const owner = audio.sentenceId
-    ? { type: 'sentence' as const, id: audio.sentenceId }
-    : audio.itemId
-      ? { type: 'item' as const, id: audio.itemId }
-      : null;
+  const owner = audioOwner(audio);
   return (
     <div>
       <SpeakerButtons

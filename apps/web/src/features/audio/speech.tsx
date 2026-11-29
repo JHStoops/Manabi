@@ -1,17 +1,8 @@
 import { createContext, useContext, useEffect, useReducer } from 'react';
 import type { ReactNode } from 'react';
-import type { Exercise } from '@manabi/core';
 
 // FR-135, NFR-23, SDD section 10 (Audio generation): one speak() helper plays the server's clip
 // and otherwise speaks with a device voice for the course language.
-
-/** Exercise type ids that need audio to be answerable (EX-07, EX-08). */
-const LISTENING_TYPES: ReadonlySet<string> = new Set(['listen_choose', 'dictation']);
-
-/** FR-135: without a voice, listening exercises are left out of a session. */
-export function playableExercises<T extends Exercise>(exercises: readonly T[], canSpeak: boolean) {
-  return canSpeak ? [...exercises] : exercises.filter((e) => !LISTENING_TYPES.has(e.type));
-}
 
 /** A device voice for the locale: same language subtag ("ja-JP" matches "ja" and "ja_JP"). */
 export function findVoice(voices: readonly SpeechSynthesisVoice[], locale: string) {
@@ -47,8 +38,6 @@ export interface Utterance {
 }
 
 export interface Speech {
-  // shortcut: lessons skip listening exercises without a device voice even when a server clip
-  // could play them; speaker buttons with a server clip show regardless (SpeakerButton). #68.
   /** FR-135: whether the device has a voice for the course language. */
   canSpeak: boolean;
   speak(utterance: Utterance): Promise<void>;

@@ -5,6 +5,7 @@ import styled from '@emotion/styled';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
+  LISTENING_EXERCISE_TYPES,
   TEST_OUT_PASS_ACCURACY,
   UnknownLanguagePluginError,
   acceptsAnswerReports,
@@ -14,6 +15,7 @@ import {
 import type {
   UnlockedAchievement,
   AnswerText,
+  CompletionResponse,
   ExerciseResponse,
   LanguagePlugin,
   ReviewExercise,
@@ -23,7 +25,8 @@ import type {
 } from '@manabi/core';
 import { SpeakerButton } from '../audio/SpeakerButton';
 import type { ClipOwner } from '../audio/speech';
-import { SpeechProvider, useSpeech } from '../audio/speech';
+import { SpeechProvider, clipUrl, useSpeech } from '../audio/speech';
+import { audioOwner } from '../exercises/Heard';
 import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
 import { plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
@@ -34,7 +37,7 @@ import { WordBankAlternative } from '../exercises/WordBankAlternative';
 import { LessonResults } from './LessonResults';
 import { ReportAnswerButton } from './ReportAnswerButton';
 
-import { initialPlayerState, lessonPlayerReducer } from './lessonPlayer';
+import { LISTENING_SKIP_MS, initialPlayerState, lessonPlayerReducer } from './lessonPlayer';
 import type { PlayerAction, PlayerCompletion, PlayerSession } from './lessonPlayer';
 
 // FR-071: Hanzi Writer loads only when a teaching card animates strokes (NFR-04 first load).
@@ -159,6 +162,17 @@ const Speakers = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.spacing(2)};
   margin-top: ${({ theme }) => theme.spacing(3)};
+`;
+
+const SkipButton = styled.button`
+  ${({ theme }) => tapTarget(theme)};
+  align-self: center;
+  border: none;
+  background: none;
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.fontSizes.body};
+  text-decoration: underline;
+  cursor: pointer;
 `;
 
 const Term = styled.p`
@@ -306,10 +320,50 @@ function TeachingCard(props: {
 }
 
 /** FR-135: tells the player whether the device can speak, so it drops listening exercises. */
-function SkipListening({ dispatch }: { dispatch: Dispatch<PlayerAction> }) {
+/** FR-134: until when the learner can't listen; kept across lessons and reloads. */
+const SKIP_KEY = 'manabi.listeningSkippedUntil';
+function storedSkip(): number {
+  try {
+    return Number(localStorage.getItem(SKIP_KEY)) || 0;
+  } catch {
+    return 0; // Storage blocked: the skip lasts this page only.
+  }
+}
+
+/**
+ * FR-134, FR-135: tells the player whether the device has a voice and whether the learner can't
+ * listen now, and offers "can't listen now" on a listening exercise (`offer`). The skip lasts 15
+ * minutes; skipped exercises are no answers, so they cost no accuracy.
+ */
+function ListeningGate({ dispatch, offer }: { dispatch: Dispatch<PlayerAction>; offer: boolean }) {
+  const { t } = useTranslation();
   const { canSpeak } = useSpeech();
+  const [until, setUntil] = useState(storedSkip);
   useEffect(() => dispatch({ type: 'canSpeak', canSpeak }), [dispatch, canSpeak]);
-  return null;
+  useEffect(() => {
+    const left = until - Date.now();
+    if (left <= 0) return;
+    dispatch({ type: 'listeningOff', off: true });
+    const timer = setTimeout(() => dispatch({ type: 'listeningOff', off: false }), left);
+    return () => clearTimeout(timer);
+  }, [dispatch, until]);
+  if (!offer) return null;
+  return (
+    <SkipButton
+      type="button"
+      onClick={() => {
+        const next = Date.now() + LISTENING_SKIP_MS;
+        try {
+          localStorage.setItem(SKIP_KEY, String(next));
+        } catch {
+          // Storage blocked: the skip lasts this page only.
+        }
+        setUntil(next);
+      }}
+    >
+      {t('player.cantListen')}
+    </SkipButton>
+  );
 }
 
 /**
@@ -337,17 +391,22 @@ function answerTiles(payload: unknown): Tile[] {
  */
 function previewAccuracy(
   session: PlayerSession,
-  responses: ExerciseResponse[],
+  responses: CompletionResponse[],
   plugin: LanguagePlugin,
 ) {
-  const right = session.exercises.filter((exercise, i) => {
+  // FR-134: skipped listening exercises count neither way, as on the server.
+  const answered = session.exercises.flatMap((exercise, i) => {
+    const response = responses[i]!;
+    return 'skipped' in response ? [] : [{ exercise, response }];
+  });
+  const right = answered.filter(({ exercise, response }) => {
     try {
-      return gradeResponse(exercise, responses[i]!, plugin).result !== 'wrong';
+      return gradeResponse(exercise, response, plugin).result !== 'wrong';
     } catch {
       return false;
     }
   }).length;
-  return Math.round((100 * right) / session.exercises.length);
+  return answered.length ? Math.round((100 * right) / answered.length) : 0;
 }
 
 /** A review mixes courses, so each of its exercises names its own plugin. */
@@ -414,7 +473,7 @@ export default function LessonPlayerPage({
   const { responses } = state;
   useEffect(() => {
     if (phase !== 'completing' || error || !session || !('plugin' in session)) return;
-    const body = { responses: responses.filter((r): r is ExerciseResponse => r !== undefined) };
+    const body = { responses: responses.filter((r): r is CompletionResponse => r !== undefined) };
     if (!('id' in session)) {
       const accuracy = previewAccuracy(session, body.responses, plugins.get(session.plugin));
       return dispatch({ type: 'completed', completion: { accuracy } });
@@ -481,7 +540,7 @@ export default function LessonPlayerPage({
     api
       .POST('/api/v1/review-sessions/{id}/answers', {
         params: { path: { id: String((session as ReviewSession).id) } },
-        body: { index: exerciseIndex, response: responses[exerciseIndex]! },
+        body: { index: exerciseIndex, response: responses[exerciseIndex] as ExerciseResponse },
       })
       .then(
         (result) => {
@@ -505,6 +564,41 @@ export default function LessonPlayerPage({
         },
       );
   }, [api, review, phase, state.step, saveTry]);
+  // FR-135 (owner decision on #68): without a device voice, a listening exercise plays if its
+  // server clip loads; each clip is tried once, and the browser keeps it for the play.
+  const triedClips = useRef(new Set<number>());
+  useEffect(() => {
+    if (!session || state.canSpeak) return;
+    session.exercises.forEach((e, index) => {
+      if (!LISTENING_EXERCISE_TYPES.includes(e.type) || triedClips.current.has(index)) return;
+      triedClips.current.add(index);
+      const owner = audioOwner(e.payload.audio);
+      const loaded = owner
+        ? fetch(clipUrl(owner)).then(
+            (r) => r.ok,
+            () => false,
+          )
+        : Promise.resolve(false);
+      void loaded.then((playable) => dispatch({ type: 'clipChecked', index, playable }));
+    });
+  }, [session, state.canSpeak]);
+
+  // FR-134, FR-135: a skipped review exercise is saved as a skip, so the item moves on its other
+  // facets (owner decision on #68).
+  const postedSkips = useRef(new Set<number>());
+  useEffect(() => {
+    if (!review || !session || !('id' in session)) return;
+    responses.forEach((response, index) => {
+      if (!response || !('skipped' in response) || postedSkips.current.has(index)) return;
+      postedSkips.current.add(index);
+      api
+        .POST('/api/v1/review-sessions/{id}/answers', {
+          params: { path: { id: String(session.id) } },
+          body: { index, skipped: true },
+        })
+        .catch((err: unknown) => dispatch({ type: 'failed', error: err }));
+    });
+  }, [api, review, session, responses]);
   const onAnswer = useCallback((answer: unknown) => dispatch({ type: 'answered', answer }), []);
 
   // Focus management: a new screen focuses its content, feedback focuses Continue.
@@ -630,12 +724,17 @@ export default function LessonPlayerPage({
       <>
         <h1>{session.lessonTitle}</h1>
         <p>{t(`learn.lessonType.${session.lessonType}`)}</p>
-        <p>{t('player.intro', { count: items.length })}</p>
-        <ul lang={plugin.code}>
-          {items.map((item) => (
-            <li key={item.id}>{plugin.teachingCard(item, session.sectionLevel).term}</li>
-          ))}
-        </ul>
+        {/* A listening or unit review lesson teaches no new items. */}
+        {items.length > 0 && (
+          <>
+            <p>{t('player.intro', { count: items.length })}</p>
+            <ul lang={plugin.code}>
+              {items.map((item) => (
+                <li key={item.id}>{plugin.teachingCard(item, session.sectionLevel).term}</li>
+              ))}
+            </ul>
+          </>
+        )}
         {refreshers > 0 && <p>{t('player.introRefreshers', { count: refreshers })}</p>}
       </>
     );
@@ -778,8 +877,6 @@ export default function LessonPlayerPage({
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
       <Screen onKeyDown={onKeyDown}>
-        {/* shortcut: a review plays every served exercise, as the server saves answers by index; upgrade with the listening facet (#68). */}
-        {session && !review && <SkipListening dispatch={dispatch} />}
         <Top>
           <Close to={exit} aria-label={t('player.close')}>
             <span aria-hidden="true">{icons.close}</span>
@@ -820,6 +917,12 @@ export default function LessonPlayerPage({
             <SpeakerButton what="answer" reading={answerReading} />
             <SpeakerButton what="answer" reading={answerReading} slow />
           </Speakers>
+        )}
+        {session && (
+          <ListeningGate
+            dispatch={dispatch}
+            offer={phase === 'answering' && LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')}
+          />
         )}
         {showAction && (
           <Action

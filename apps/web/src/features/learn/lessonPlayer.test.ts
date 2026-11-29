@@ -230,44 +230,66 @@ describe('lessonPlayerReducer', () => {
       ).toEqual([0, 0, 2, 2]);
     });
 
-    it('keeps a card before the same exercise when listening exercises are dropped (FR-135)', () => {
+    const noClip = { type: 'clipChecked', index: 1, playable: false } as const;
+
+    it('skips a listening exercise without a voice or clip when it comes up, cards in place (FR-135)', () => {
       const s = kanji();
-      s.exercises[0] = { type: 'listen_choose', payload: {} };
+      s.exercises[1] = { type: 'listen_choose', payload: {} };
       let state = reduce(loaded(s), { type: 'canSpeak', canSpeak: false });
-      expect(state.session!.exercises).toHaveLength(3);
-      expect(
-        'teachingCards' in state.session! && state.session.teachingCards.map((c) => c.before),
-      ).toEqual([0, 0, 1, 1]);
+      state = reduce(state, noClip);
       state = reduce(reduce(reduce(state, next), next), next);
       state = right(state);
-      expect(state).toMatchObject({ phase: 'teaching', card: 2, queue: [1, 2] });
+      // Exercise 1 counts as presented, so the reading cards (before 2) come next.
+      expect(state).toMatchObject({ phase: 'teaching', card: 2, queue: [2, 3], step: 2 });
+      expect(state.responses.slice(0, 2)).toEqual([{ attempts: ['a'] }, { skipped: true }]);
     });
 
-    it('drops a refresher whose item only a dropped listening exercise used (FR-135, #256)', () => {
-      const s = session(1, 4);
-      const earlier = { ...item, id: 9 };
-      const kept = { ...item, id: 8 };
-      s.exercises[1] = { type: 'listen_choose', payload: { options: [{ itemId: 9 }] } };
-      s.exercises[2] = { type: 'test_echo', payload: { options: [{ itemId: 8 }] } };
-      s.teachingCards.push(
-        { ...s.teachingCards[0]!, item: earlier, before: 1, refresher: true },
-        { ...s.teachingCards[0]!, item: kept, before: 2, refresher: true },
-      );
-      const state = reduce(loaded(s), { type: 'canSpeak', canSpeak: false });
-      expect(
-        'teachingCards' in state.session! &&
-          state.session.teachingCards.map((c) => [c.item.id, c.before]),
-      ).toEqual([
-        [1, 0],
-        [8, 1],
+    it('plays a listening exercise once a voice loads after the start (Chrome, FR-135)', () => {
+      const s = kanji();
+      s.exercises[1] = { type: 'listen_choose', payload: {} };
+      let state = reduce(reduce(loaded(s), { type: 'canSpeak', canSpeak: false }), noClip);
+      state = reduce(reduce(reduce(state, next), next), next);
+      state = reduce(state, { type: 'canSpeak', canSpeak: true });
+      state = right(state);
+      expect(state).toMatchObject({ phase: 'answering', queue: [1, 2, 3] });
+    });
+
+    it('plays a listening exercise without a voice while its clip loads, then skips it if the clip fails (#68)', () => {
+      const s = kanji();
+      s.exercises[1] = { type: 'listen_choose', payload: {} };
+      let state = reduce(loaded(s), { type: 'canSpeak', canSpeak: false });
+      state = right(reduce(reduce(reduce(state, next), next), next));
+      expect(state).toMatchObject({ phase: 'answering', queue: [1, 2, 3] });
+      const loadedClip = reduce(state, { ...noClip, playable: true });
+      expect(loadedClip).toMatchObject({ phase: 'answering', queue: [1, 2, 3] });
+      state = reduce(state, noClip);
+      expect(state).toMatchObject({ phase: 'teaching', card: 2, queue: [2, 3] });
+      expect(state.responses[1]).toEqual({ skipped: true });
+    });
+
+    it("skips the current and later listening exercises while the learner can't listen (FR-134)", () => {
+      const s = session(0, 4);
+      s.exercises[0] = { type: 'dictation', payload: {} };
+      s.exercises[2] = { type: 'listen_choose', payload: {} };
+      let state = reduce(reduce(loaded(s), next), answered('x'));
+      state = reduce(state, wrong); // a wrong first try is not counted once skipped
+      state = reduce(state, { type: 'listeningOff', off: true });
+      expect(state).toMatchObject({ phase: 'answering', queue: [1, 2, 3], answer: undefined });
+      state = right(state);
+      expect(state.queue).toEqual([3]);
+      state = reduce(state, { type: 'listeningOff', off: false });
+      expect(right(state).phase).toBe('completing');
+      expect(state.responses).toEqual([
+        { skipped: true },
+        { attempts: ['a'] },
+        { skipped: true },
+        undefined,
       ]);
     });
 
-    it('ignores a late voice change once an exercise has been played', () => {
-      let state = reduce(reduce(reduce(loaded(kanji()), next), next), next);
-      state = right(right(state));
-      expect(state.phase).toBe('teaching');
-      expect(reduce(state, { type: 'canSpeak', canSpeak: false })).toBe(state);
+    it('keeps the skip setting when a session loads after it', () => {
+      const off = reduce(initialPlayerState, { type: 'listeningOff', off: true });
+      expect(reduce(off, { type: 'loaded', session: session(0, 1) }).listeningOff).toBe(true);
     });
   });
 

@@ -1,7 +1,6 @@
-import { payloadItemIds } from '@manabi/core';
-import { playableExercises } from '../audio/speech';
+import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
 import type {
-  ExerciseResponse,
+  CompletionResponse,
   GradeResult,
   LessonCompletion,
   LessonPreview,
@@ -42,11 +41,41 @@ const cardDue = (session: PlayerSession | null, card: number, step: number) => {
   return next !== undefined && next.before <= step;
 };
 
-/** After a card, or after the intro or feedback: the next due card, else the next exercise. */
+/** FR-134: how long "can't listen now" skips listening exercises. */
+export const LISTENING_SKIP_MS = 15 * 60_000;
+
+/**
+ * FR-134, FR-135: whether the exercise at `index` needs audio the learner can't hear now: they
+ * can't listen, or the device has no voice and the exercise's server clip did not load (owner
+ * decision on #68). While its clip is still being tried, the exercise plays.
+ */
+const blocked = (state: PlayerState, index: number | undefined) =>
+  index !== undefined &&
+  LISTENING_EXERCISE_TYPES.includes(state.session?.exercises[index]?.type ?? '') &&
+  (state.listeningOff || (!state.canSpeak && state.clips[index] === false));
+
+/**
+ * After a card, or after the intro or feedback: the next due card, else the next exercise. A
+ * listening exercise the learner can't hear is skipped when it comes up, so a voice that loads
+ * late (Chrome lists none at first) still plays the ones after it: it counts as presented, with
+ * a skip marker as its response unless it already has one (FR-134, FR-135).
+ */
 function advance(state: PlayerState, card: number, queue: number[]): PlayerState {
   if (cardDue(state.session, card, state.step)) return { ...state, phase: 'teaching', card, queue };
+  const [head, ...rest] = queue;
+  if (blocked(state, head)) {
+    const responses = [...state.responses];
+    responses[head!] ??= { skipped: true };
+    return advance({ ...state, ...freshExercise, step: state.step + 1, responses }, card, rest);
+  }
   return { ...state, phase: queue.length ? 'answering' : 'completing', card, queue };
 }
+
+/** Skips the current exercise if it is a listening one the learner can't hear now. */
+const skipCurrent = (state: PlayerState) =>
+  state.phase === 'answering' && blocked(state, state.queue[0])
+    ? advance(state, state.card, state.queue)
+    : state;
 
 /**
  * The lesson player state machine (SDD section 9, Product Spec section 4): intro, teaching
@@ -74,8 +103,17 @@ export interface PlayerState {
   attempts: unknown[];
   /** The grade of the last checked answer. */
   grade: GradeResult | null;
-  /** FR-053: each exercise's first-pass response in session order; the retry round adds none. */
-  responses: (ExerciseResponse | undefined)[];
+  /**
+   * FR-053: each exercise's first-pass response in session order, or a skip marker for a skipped
+   * listening exercise (FR-134); the retry round adds none.
+   */
+  responses: (CompletionResponse | undefined)[];
+  /** FR-135: whether the device has a voice; listening exercises are skipped without one. */
+  canSpeak: boolean;
+  /** FR-134: the learner can't listen now, so listening exercises are skipped. */
+  listeningOff: boolean;
+  /** FR-135: by exercise index, whether a listening exercise's server clip loaded. */
+  clips: Record<number, boolean>;
   completion: PlayerCompletion | null;
   error: unknown;
 }
@@ -84,8 +122,12 @@ export type PlayerAction =
   | { type: 'loaded'; session: PlayerSession }
   /** The primary action: start, next card, continue after feedback, retry a failed completion. */
   | { type: 'next' }
-  /** FR-135: whether the device can speak; without a voice, listening exercises are dropped. */
+  /** FR-135: whether the device can speak; without a voice, listening exercises are skipped. */
   | { type: 'canSpeak'; canSpeak: boolean }
+  /** FR-134: "can't listen now", or its 15 minutes are over (`off: false`). */
+  | { type: 'listeningOff'; off: boolean }
+  /** FR-135: whether the server clip of the listening exercise at `index` loaded. */
+  | { type: 'clipChecked'; index: number; playable: boolean }
   | { type: 'answered'; answer: unknown }
   /** The grade of the current answer on its own, from gradeResponse. */
   | { type: 'checked'; grade: GradeResult }
@@ -104,6 +146,9 @@ export const initialPlayerState: PlayerState = {
   attempts: [],
   grade: null,
   responses: [],
+  canSpeak: true,
+  listeningOff: false,
+  clips: {},
   completion: null,
   error: null,
 };
@@ -123,52 +168,31 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
           : action.session;
       return {
         ...initialPlayerState,
+        canSpeak: state.canSpeak,
+        listeningOff: state.listeningOff,
         phase: 'intro',
         session,
         // FR-114: a resumed review skips exercises already answered (the server rejects a second answer).
         queue: action.session.exercises.flatMap((e, i) =>
-          'correct' in e && e.correct !== null ? [] : [i],
+          'correct' in e && (e.correct !== null || e.skipped) ? [] : [i],
         ),
         responses: action.session.exercises.map(() => undefined),
       };
     }
 
-    case 'canSpeak': {
-      // shortcut: decided once before the first exercise, so a voice that loads later does not
-      // bring listening exercises back; upgrade in #68 (decide after voices load).
-      // A mid-lesson card (step > 0) is past the first exercise.
-      if (!state.session || !['intro', 'teaching'].includes(state.phase) || state.step > 0)
-        return state;
-      const all = state.session.exercises;
-      const exercises = playableExercises(all, action.canSpeak);
-      // A card keeps its place: before the same exercise, or the next one kept.
-      const kept = all.map((e) => (exercises as readonly unknown[]).includes(e));
-      const position = (before: number) => kept.slice(0, before).filter(Boolean).length;
-      const usedBy = (list: typeof all) => new Set(list.flatMap((e) => payloadItemIds(e.payload)));
-      const [usedBefore, used] = [usedBy(all), usedBy(exercises)];
-      const cards =
-        'teachingCards' in state.session
-          ? {
-              teachingCards: state.session.teachingCards
-                // A refresher (#256) whose item only dropped exercises named has nothing to refresh.
-                .filter((c) => !c.refresher || used.has(c.item.id) || !usedBefore.has(c.item.id))
-                .map((c) => ({ ...c, before: position(c.before) })),
-            }
-          : {};
-      return {
-        ...state,
-        session: { ...state.session, exercises, ...cards } as PlayerSession,
-        queue: exercises.map((_, i) => i),
-        responses: exercises.map(() => undefined),
-      };
-    }
+    case 'canSpeak':
+      return skipCurrent({ ...state, canSpeak: action.canSpeak });
+
+    case 'listeningOff':
+      return skipCurrent({ ...state, listeningOff: action.off });
+
+    case 'clipChecked':
+      return skipCurrent({ ...state, clips: { ...state.clips, [action.index]: action.playable } });
 
     case 'next':
       switch (state.phase) {
         case 'intro':
-          return cardDue(state.session, 0, state.step)
-            ? { ...state, phase: 'teaching', card: 0 }
-            : { ...state, phase: 'answering' };
+          return advance(state, 0, state.queue);
         case 'teaching':
           return advance(state, state.card + 1, state.queue);
         case 'feedback': {
