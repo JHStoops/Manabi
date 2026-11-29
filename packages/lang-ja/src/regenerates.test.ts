@@ -67,7 +67,11 @@ const sentence: GeneratorSentence = {
 const content = (sectionLevel: string, items: Item[]): PinContent => ({
   sectionLevel,
   items,
-  sentences: [sentence],
+  // Other translations, so EX-07 also hears the sentence (FR-045).
+  sentences: [
+    sentence,
+    ...['A', 'B', 'C'].map((t, i) => ({ ...sentence, id: 20 + i, translation: t })),
+  ],
 });
 const kanaContent = content(KANA_SECTION_LEVEL, kana);
 const n5Content = content('N5', [...words, ...kanji]);
@@ -155,6 +159,13 @@ describe('regenerates', () => {
     expect(regenerates(bank.exercise, bank.item, { ...n5Content, sentences: [changed] })).toBe(
       false,
     );
+  });
+
+  it('matches listening audio with empty refs, as the editor saves them (FR-045)', () => {
+    const heard = all.find((g) => g.exercise.type === 'dictation')!;
+    const payload = heard.exercise.payload as { audio: object };
+    const authored = { ...payload, audio: { sentenceId: null, ...payload.audio } };
+    expect(regenerates({ type: 'dictation', payload: authored }, heard.item, n5Content)).toBe(true);
   });
 
   it('answers true for a type it has no check for', () => {

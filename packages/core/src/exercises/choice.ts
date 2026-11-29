@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
+import type { GradeResult } from '../exerciseRegistry';
 import { idSchema, nonEmptyTextSchema } from '../primitives';
 
 /** EX-01 multiple choice (FR-042): pick the meaning, reading or item from 4 options; exact. */
@@ -27,12 +28,15 @@ export type ChoicePayload = z.infer<typeof choicePayloadSchema>;
 /** The index of the chosen option. */
 export const choiceAnswerSchema = z.number().int().min(0).max(3);
 
+/** Exact: the correct option, or wrong with the correct option's text (EX-01, EX-07). */
+export const gradeChoice = (payload: ChoicePayload, answer: number): GradeResult =>
+  answer === payload.correct
+    ? { result: 'correct' }
+    : { result: 'wrong', feedback: payload.options[payload.correct]!.text };
+
 registerExerciseType({
   id: CHOICE_TYPE,
   payloadSchema: choicePayloadSchema,
   answerSchema: choiceAnswerSchema,
-  grade: (payload, answer) =>
-    answer === payload.correct
-      ? { result: 'correct' }
-      : { result: 'wrong', feedback: payload.options[payload.correct]!.text },
+  grade: gradeChoice,
 });

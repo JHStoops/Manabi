@@ -2,8 +2,10 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
+  DICTATION_TYPE,
   FILL_BLANK_TYPE,
   gradeResponse,
+  LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
@@ -29,10 +31,16 @@ beforeEach(() => {
 
 function renderExercise(exercise: Exercise) {
   const onAnswer = jest.fn();
-  render(<ExerciseRendererHarness exercise={exercise} plugin={plugin} onAnswer={onAnswer} />);
+  const { rerender } = render(
+    <ExerciseRendererHarness exercise={exercise} plugin={plugin} onAnswer={onAnswer} />,
+  );
+  const check = () =>
+    rerender(
+      <ExerciseRendererHarness exercise={exercise} plugin={plugin} onAnswer={onAnswer} checked />,
+    );
   const result = () => gradeResponse(exercise, { attempts: [onAnswer.mock.lastCall?.[0]] }, plugin);
   const grade = () => result().result;
-  return { onAnswer, grade, result };
+  return { onAnswer, grade, result, check };
 }
 
 const choice: Exercise = {
@@ -426,5 +434,48 @@ describe('EX-10 conjugate renderer', () => {
     fireEvent.change(input, { target: { value: 'tabeta' } });
     expect(result()).toEqual({ result: 'wrong', feedback: '食べて' });
     expect(getComputedStyle(input).minHeight).toBe('44px');
+  });
+});
+
+// FR-045, Product Spec section 8: listening exercises play their clip and hide the text until checked.
+const audio = { text: '水', reading: 'みず', itemId: 7 };
+
+describe('EX-07 listen and choose renderer', () => {
+  it('plays the item, picks an option and shows what was said only once checked', async () => {
+    const { onAnswer, grade, check } = renderExercise({
+      type: LISTEN_CHOOSE_TYPE,
+      payload: { ...(choice.payload as object), prompt: 'What does it mean?', audio },
+    });
+    expect(await screen.findByRole('button', { name: 'Play word' })).toBeTruthy();
+    expect(screen.queryByText('水')).toBeNull();
+    fireEvent.keyDown(window, { key: '2' });
+    expect(onAnswer).toHaveBeenLastCalledWith(1);
+    expect(grade()).toBe('correct');
+    check();
+    expect(screen.getByText('水').getAttribute('lang')).toBe('ja');
+  });
+});
+
+describe('EX-08 dictation renderer', () => {
+  it('types what was heard with romaji-to-kana input; the text shows once checked', async () => {
+    const { onAnswer, grade, check } = renderExercise({
+      type: DICTATION_TYPE,
+      payload: {
+        prompt: 'Type what you hear, in kana.',
+        audio: { ...audio, itemId: undefined, sentenceId: 9 },
+        accept: [{ text: 'みず', tiles: [{ surface: 'みず', base: '水', reading: 'みず' }] }],
+      },
+    });
+    const input = (await screen.findByRole('textbox', {
+      name: 'Type what you hear, in kana.',
+    })) as HTMLInputElement;
+    expect(screen.getByRole('button', { name: 'Play example slowly' })).toBeTruthy();
+    expect(screen.queryByText('水')).toBeNull();
+    fireEvent.change(input, { target: { value: 'mizu' } });
+    expect(input.value).toBe('みず');
+    expect(onAnswer).toHaveBeenLastCalledWith('みず');
+    expect(grade()).toBe('correct');
+    check();
+    expect(screen.getByText('水')).toBeTruthy();
   });
 });

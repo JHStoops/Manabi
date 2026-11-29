@@ -357,8 +357,8 @@ async function buildState(
 
 /**
  * FR-091, Product Spec section 6: a grammar lesson's authored exercises in the spec's order, of
- * the grammar types only, with at most one listening exercise (last). A type not registered yet
- * (EX-07 before #67) is left out, so the lesson still plays.
+ * the grammar types only, with at most one listening exercise (last). A type not registered is
+ * left out, so the lesson still plays.
  */
 function grammarExercises(stored: ExerciseRow[], context: GeneratorContext): ExerciseRow[] {
   const registered = new Set(exerciseTypeIds());

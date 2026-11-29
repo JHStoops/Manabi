@@ -11,7 +11,7 @@ import { effective, KANA_ONLY } from './generators';
 import { wordDataSchema } from './itemSchemas';
 
 // FR-110, Product Spec section 7: review facets per item type, each with its exercise types.
-// shortcut: word listening waits for EX-07/EX-08 (#67), which adds its facet here. The API
+// shortcut: word listening (EX-07, EX-08) waits for #68, which adds its facet here. The API
 // backfills item_progress for new facets at start (#225: word reading).
 const FACETS: Record<string, Record<string, readonly string[]>> = {
   kana: { reading: [CHOICE_TYPE, TYPED_ANSWER_TYPE] },

@@ -135,7 +135,7 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
 
     case 'canSpeak': {
       // shortcut: decided once before the first exercise, so a voice that loads later does not
-      // bring listening exercises back; upgrade when listening exercises exist (EX-07, EX-08).
+      // bring listening exercises back; upgrade in #68 (decide after voices load).
       // A mid-lesson card (step > 0) is past the first exercise.
       if (!state.session || !['intro', 'teaching'].includes(state.phase) || state.step > 0)
         return state;
