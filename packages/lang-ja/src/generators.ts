@@ -278,6 +278,8 @@ const fillBlank: ExerciseGenerator = (item, { sentences }) =>
           before: sentence.text.slice(0, start),
           after: sentence.text.slice(at),
           accept: [{ text: tile.surface, tiles: [tile] }],
+          sentenceId: sentence.id,
+          itemId: item.id,
         };
         return [{ type: FILL_BLANK_TYPE, payload }];
       }
@@ -396,6 +398,7 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
           ...target.glosses.map((text) => ({ text, tiles: [] })),
           ...target.alsoGlosses.map((text) => ({ text, tiles: [], source: 'also' as const })),
         ],
+        itemId: item.id,
       };
   return [{ type: TYPED_ANSWER_TYPE, payload }];
 };

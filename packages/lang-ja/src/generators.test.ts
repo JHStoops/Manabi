@@ -300,6 +300,8 @@ describe('kanji exercises (Product Spec section 5)', () => {
         { text: 'rest', tiles: [] },
         { text: 'day off', tiles: [] },
       ],
+      // #286: no tile names the item, so the payload does.
+      itemId: rest.id,
     });
     const prompts = runs('choice', rest, meaningContext).map(
       (e) => (e.payload as { prompt: string }).prompt,
@@ -490,6 +492,9 @@ describe('EX-05 and EX-06 from a sentence (FR-057)', () => {
           before: '',
           after: 'を見る。',
           accept: [{ text: '犬', tiles: [sentence.tokens[0]] }],
+          // #286: a pin of it is keyed by its sentence and item.
+          sentenceId: 9,
+          itemId: words[0]!.id,
         },
       },
     ]);

@@ -132,7 +132,7 @@ describeWithDb('accepting answers for the item (#303)', () => {
       answer: 'raw',
     });
     expect(filed.statusCode).toBe(201);
-    // The English answer names no item; the report finds the one its question is about.
+    // No accept tile names the item; the payload's itemId does (#286).
     expect(await sql(`SELECT item_id AS id FROM answer_reports`)).toEqual([{ id: lifeId }]);
 
     const [listed] = (await call(admin, 'GET', '/authoring/reports')).json<AnswerReportPage>()

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
-import { nonEmptyTextSchema } from '../primitives';
+import { idSchema, nonEmptyTextSchema } from '../primitives';
 import { answerCheckPayloadSchema } from '../sentence';
 
 /**
@@ -22,6 +22,12 @@ export const fillBlankPayloadSchema = answerCheckPayloadSchema
      * that is the kana spelling of a kanji answer counts as correct: do not author one.
      */
     options: z.array(nonEmptyTextSchema).min(2).max(4).optional(),
+    /**
+     * #286: the sentence and item a generated exercise was made from. A pin of it is keyed by
+     * them and its type, so it stands for that question however the sentence is later edited.
+     */
+    sentenceId: idSchema.optional(),
+    itemId: idSchema.optional(),
   })
   .strict()
   .refine((p) => !p.options || new Set(p.options).size === p.options.length, {

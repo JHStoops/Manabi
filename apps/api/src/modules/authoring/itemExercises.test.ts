@@ -97,7 +97,7 @@ describeWithDb('item-level exercises in authoring API', () => {
       'GET',
       `/authoring/items/${itemIds[0]}/exercises`,
     );
-    // #259: the fixture items have no data, so no generator makes these: both are detached.
+    // #286: only a sentence pin can be detached.
     expect(exercises).toEqual([
       {
         id: first,
@@ -105,7 +105,7 @@ describeWithDb('item-level exercises in authoring API', () => {
         origin: 'pinned',
         payload: typed(['water', 'aqua']),
         key: null,
-        detached: true,
+        detached: false,
       },
       {
         id: second,
@@ -113,7 +113,7 @@ describeWithDb('item-level exercises in authoring API', () => {
         origin: 'pinned',
         payload: typed(['water']),
         key: null,
-        detached: true,
+        detached: false,
       },
     ]);
   });
