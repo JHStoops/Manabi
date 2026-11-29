@@ -10,6 +10,7 @@ import {
   createAnswerReportRequestSchema,
   emptyBodySchema,
   emptyQuerySchema,
+  pinsToReviewSchema,
 } from '@manabi/core';
 import { scopedUserId } from '../auth/guard';
 import * as reports from './service';
@@ -99,5 +100,37 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) => reports.dismissReport(app.db, scopedUserId(request), request.params.id),
+  );
+
+  app.get(
+    '/authoring/pins/review',
+    {
+      schema: {
+        summary: 'Report pins listed for review when they moved to the new model (#305)',
+        description:
+          'Pins that could not move without losing something, each with why (`reason`). Keep ' +
+          'one with `POST /authoring/pins/:id/keep` (not a `no_sentence` one), or remove it ' +
+          'with the lesson or item exercise delete.',
+        tags: ['authoring'],
+        querystring: emptyQuerySchema,
+        response: { 200: pinsToReviewSchema, ...errors },
+      },
+    },
+    async () => reports.listPinsToReview(app.db),
+  );
+
+  app.post(
+    '/authoring/pins/:id/keep',
+    {
+      schema: {
+        summary: 'Keep a pin listed for review; it leaves the list (#305)',
+        tags: ['authoring'],
+        querystring: emptyQuerySchema,
+        params: authoringIdParamsSchema,
+        body: emptyBodySchema,
+        response: { 200: pinsToReviewSchema, ...errors },
+      },
+    },
+    async (request) => reports.keepPin(app.db, request.params.id),
   );
 };

@@ -422,6 +422,24 @@ export const en = {
       dismissed: 'The report of {{answer}} was dismissed.',
       more: 'Show more reports',
     },
+    // #305: report pins kept with author edits when their answers moved to the item.
+    pinsToReview: {
+      heading: 'Pins to review',
+      hint: 'These report pins could not move to item-level answers without losing something. Keep a pin if it is still wanted, or remove it.',
+      reasons: {
+        edited:
+          'An author changed more than its accepted answers, or there is nothing to compare it with. Its added answers now count for the item; a kept pin keeps its own accept list.',
+        no_item: 'Its item could not be found, so nothing moved to an item.',
+        no_sentence: 'Its sentence is gone, so it can never stand for a generated question again.',
+      },
+      acceptList: 'Accepted:',
+      keep: 'Keep {{label}}',
+      keepShort: 'Keep',
+      remove: 'Remove {{label}}',
+      removeShort: 'Remove',
+      kept: 'The pin was kept.',
+      removed: 'The pin was removed.',
+    },
   },
   // FR-223, FR-224, Product Spec section 11: the lesson editor.
   lessonEditor: {
