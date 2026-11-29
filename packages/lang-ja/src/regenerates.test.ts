@@ -67,7 +67,11 @@ const sentence: GeneratorSentence = {
 const content = (sectionLevel: string, items: Item[]): PinContent => ({
   sectionLevel,
   items,
-  sentences: [sentence],
+  // Other translations, so EX-07 also hears the sentence (FR-045).
+  sentences: [
+    sentence,
+    ...['A', 'B', 'C'].map((t, i) => ({ ...sentence, id: 20 + i, translation: t })),
+  ],
 });
 const kanaContent = content(KANA_SECTION_LEVEL, kana);
 const n5Content = content('N5', [...words, ...kanji]);

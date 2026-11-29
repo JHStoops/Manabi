@@ -686,7 +686,12 @@ export default function LessonPlayerPage({
           preferred={user?.settings.preferWordBank ?? false}
           onAnswer={onAnswer}
         >
-          <Renderer payload={exercise.payload} plugin={plugin} onAnswer={onAnswer} />
+          <Renderer
+            payload={exercise.payload}
+            plugin={plugin}
+            onAnswer={onAnswer}
+            checked={phase === 'feedback'}
+          />
         </WordBankAlternative>
       </Suspense>
     );

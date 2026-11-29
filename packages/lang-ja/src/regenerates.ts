@@ -2,8 +2,10 @@ import type { Exercise, GeneratorContext, Item, PinContent } from '@manabi/core'
 import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
+  DICTATION_TYPE,
   DRAW_MEMORY_TYPE,
   FILL_BLANK_TYPE,
+  LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
@@ -14,11 +16,16 @@ import {
 import { FORM_LABELS, formsFor } from './conjugate';
 import {
   card,
+  DICTATION_PROMPT,
   drawnCharacter,
   effective,
+  HEARD_MEANING_PROMPT,
+  HEARD_PROMPT,
   KANA_ONLY,
   kanjiUses,
   readingsOf,
+  sentenceAudio,
+  wordAudio,
   wordSentences,
 } from './generators';
 import { kanjiDataSchema, wordDataSchema } from './itemSchemas';
@@ -59,22 +66,65 @@ const contextOf = (content: PinContent): GeneratorContext => ({
   sentences: content.sentences,
 });
 
-/** EX-01: the target's prompt, and every option's text is its own item's gloss or term. */
-function choice(payload: Payload, item: Item, content: PinContent): boolean {
+/** Four options, the item's correct, each option its own item's term or gloss (EX-01, EX-07). */
+function itemOptions(payload: Payload, item: Item, content: PinContent, show: 'term' | 'gloss') {
   const context = contextOf(content);
-  const target = card(item, context);
   const options = list(payload.options);
-  if (!target || options.length !== 4) return false;
-  const fromTerm = payload.prompt === target.termPrompt;
-  if (!fromTerm && payload.prompt !== target.glossPrompt) return false;
-  const find = itemFinder(item, content);
   const correct = options[Number(payload.correct)];
-  if (!isObject(correct) || correct.itemId !== item.id) return false;
+  if (options.length !== 4 || !isObject(correct) || correct.itemId !== item.id) return false;
+  const find = itemFinder(item, content);
   return options.every((o) => {
     const other = isObject(o) ? find(o.itemId) : undefined;
     const c = other && card(other, context);
-    return !!c && isObject(o) && o.text === (fromTerm ? c.gloss : c.term);
+    return !!c && isObject(o) && o.text === c[show];
   });
+}
+
+/** EX-01: the target's prompt, and every option's text is its own item's gloss or term. */
+function choice(payload: Payload, item: Item, content: PinContent): boolean {
+  const target = card(item, contextOf(content));
+  if (!target) return false;
+  const fromTerm = payload.prompt === target.termPrompt;
+  if (!fromTerm && payload.prompt !== target.glossPrompt) return false;
+  return itemOptions(payload, item, content, fromTerm ? 'gloss' : 'term');
+}
+
+/**
+ * EX-07: the word heard, with taught words or their glosses as options; or a sentence of the
+ * word heard, its translation the correct option among other sentences' translations.
+ */
+function listenChoose(payload: Payload, item: Item, content: PinContent): boolean {
+  const word = item.type === 'word' ? wordDataSchema.safeParse(effective(item)).data : undefined;
+  if (!word) return false;
+  if (same(payload.audio, wordAudio(item, word))) {
+    if (payload.prompt === HEARD_PROMPT) return itemOptions(payload, item, content, 'term');
+    return payload.prompt === HEARD_MEANING_PROMPT && itemOptions(payload, item, content, 'gloss');
+  }
+  const heard = wordSentences(item, content.sentences).find((h) =>
+    same(payload.audio, sentenceAudio(item, h)),
+  );
+  const options = list(payload.options);
+  const correct = options[Number(payload.correct)];
+  return (
+    !!heard &&
+    payload.prompt === HEARD_MEANING_PROMPT &&
+    isObject(correct) &&
+    correct.text === heard.sentence.translation &&
+    options.every((o) => isObject(o) && content.sentences.some((s) => s.translation === o.text))
+  );
+}
+
+/** EX-08: the word heard, or a sentence of it. */
+function dictation(payload: Payload, item: Item, content: PinContent): boolean {
+  const word = item.type === 'word' ? wordDataSchema.safeParse(effective(item)).data : undefined;
+  return (
+    !!word &&
+    payload.prompt === DICTATION_PROMPT &&
+    (same(payload.audio, wordAudio(item, word)) ||
+      wordSentences(item, content.sentences).some((h) =>
+        same(payload.audio, sentenceAudio(item, h)),
+      ))
+  );
 }
 
 /** EX-02: five pairs, the item's among them, each its own item's term and gloss. */
@@ -252,6 +302,8 @@ const checks: Record<string, (payload: Payload, item: Item, content: PinContent)
   [CONJUGATE_TYPE]: conjugate,
   [STROKE_TRACE_TYPE]: strokeTrace,
   [DRAW_MEMORY_TYPE]: drawMemory,
+  [LISTEN_CHOOSE_TYPE]: listenChoose,
+  [DICTATION_TYPE]: dictation,
 };
 
 /**

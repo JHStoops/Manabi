@@ -1,8 +1,10 @@
 import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
+  DICTATION_TYPE,
   DRAW_MEMORY_TYPE,
   FILL_BLANK_TYPE,
+  LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
@@ -23,3 +25,5 @@ registerExerciseRenderer(READING_IN_CONTEXT_TYPE, () => import('./ReadingInConte
 registerExerciseRenderer(CONJUGATE_TYPE, () => import('./ConjugateRenderer'));
 registerExerciseRenderer(STROKE_TRACE_TYPE, () => import('./StrokeTraceRenderer'));
 registerExerciseRenderer(DRAW_MEMORY_TYPE, () => import('./DrawMemoryRenderer'));
+registerExerciseRenderer(LISTEN_CHOOSE_TYPE, () => import('./ListenChooseRenderer'));
+registerExerciseRenderer(DICTATION_TYPE, () => import('./DictationRenderer'));
