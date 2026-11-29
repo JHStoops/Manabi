@@ -25,7 +25,10 @@ export function BoosterChip({ booster }: { booster: ActiveBooster | null }) {
   useEffect(() => {
     if (!endsAt) return;
     setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 1000);
+    const timer = setInterval(() => {
+      setNow(Date.now());
+      if (Date.now() >= endsAt) clearInterval(timer);
+    }, 1000);
     return () => clearInterval(timer);
   }, [endsAt]);
   if (!booster || left <= 0) return null;

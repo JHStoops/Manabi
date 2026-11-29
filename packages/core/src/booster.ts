@@ -23,6 +23,9 @@ export const BOOSTER_RULES = {
 } as const;
 export type BoosterTrigger = keyof typeof BOOSTER_RULES;
 
+/** FR-169: `streak_week` fires on each multiple of this many streak days. */
+export const BOOSTER_STREAK_DAYS = 7;
+
 /** FR-169: an equal or lower booster earned while one runs adds this to the running one. */
 export const BOOSTER_EXTEND_MINUTES = 5;
 

@@ -921,9 +921,9 @@ export async function completeSession(
       );
       await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
       await q.deleteSession(client, session.id);
-      // FR-169: accuracy 100 means no exercise was marked incorrect.
+      // FR-169: a perfect lesson has no exercise marked incorrect.
       await grantEarnedBoosters(client, userId, xp.xpEarned, [
-        ...(accuracy === 100 ? (['perfect_lesson'] as const) : []),
+        ...(right === exercises.length ? (['perfect_lesson'] as const) : []),
         ...(unitDone ? (['unit_complete'] as const) : []),
       ]);
       // FR-165: last, so every metric sees this completion's writes.

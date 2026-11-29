@@ -45,16 +45,6 @@ export function listDueFacets(
   return query<ItemProgressRow>(db, DUE_FACETS_SQL, [userId, now, limit]);
 }
 
-/** FR-169: whether any of the learner's review entries is due at `now`. */
-export async function hasDueFacets(db: Queryable, userId: number, now: Date): Promise<boolean> {
-  const row = await queryOne<{ due: boolean }>(
-    db,
-    `SELECT EXISTS (SELECT 1 FROM item_progress WHERE user_id = $1 AND due_at <= $2) AS due`,
-    [userId, now],
-  );
-  return row!.due;
-}
-
 export interface NewReviewLog {
   userId: number;
   itemId: number;

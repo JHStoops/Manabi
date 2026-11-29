@@ -1,6 +1,6 @@
 import type { Pool } from 'pg';
 import {
-  FREEZE_RUN_DAYS,
+  BOOSTER_STREAK_DAYS,
   STREAK_DAY_XP,
   advanceStreak,
   declineFreezes,
@@ -65,7 +65,7 @@ export async function dayBoosterTriggers(
   if (
     before < STREAK_DAY_XP &&
     row.last_active_date === row.today &&
-    row.current_streak % FREEZE_RUN_DAYS === 0
+    row.current_streak % BOOSTER_STREAK_DAYS === 0
   ) {
     triggers.push('streak_week');
   }

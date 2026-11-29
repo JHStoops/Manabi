@@ -112,6 +112,19 @@ describeWithDb('XP boosters', () => {
     ]);
   });
 
+  it('replaces a booster started after the grant time without overlapping it', async () => {
+    const { userId } = await learner();
+    const now = new Date();
+    // A concurrent transaction started this one just after `now` was taken.
+    await boost(userId, 1.5, minutes(1, now), minutes(11, now));
+    await grant(userId, ['unit_complete'], now);
+    const later = new Date(minutes(1, now).getTime() + 1);
+    expect((await boosters(userId)).map((b) => [b.multiplier, b.ends_at])).toEqual([
+      [1.5, later],
+      [3, minutes(15, later)],
+    ]);
+  });
+
   it('grants 2x when XP reaches the daily goal, once', async () => {
     const { userId, courseId } = await learner();
     const earn = () =>

@@ -266,17 +266,20 @@ export async function grantEarnedBoosters(
 ): Promise<void> {
   const all = [...triggers, ...(await dayBoosterTriggers(db, userId, xpEarned))];
   if (all.length === 0) return;
-  const row = await q.findActiveBooster(db, userId, now);
+  const row = await q.findRunningBooster(db, userId, now);
+  // `now` was taken before the user_stats lock: a booster another transaction started since (or
+  // in the same millisecond) is replaced just after its start, never overlapping it.
+  const at = row && row.started_at >= now ? new Date(row.started_at.getTime() + 1) : now;
   const active = row && {
     multiplier: Number(row.multiplier),
     reason: row.reason,
     startedAt: row.started_at,
     endsAt: row.ends_at,
   };
-  const next = grantBoosters(active, all, now)!;
+  const next = grantBoosters(active, all, at)!;
   if (row && next.startedAt === row.started_at) return q.setBoosterEnd(db, row.id, next.endsAt);
   // A higher booster replaces the running one: that one ends now, so the two never overlap.
-  if (row) await q.setBoosterEnd(db, row.id, now);
+  if (row) await q.setBoosterEnd(db, row.id, at);
   await q.insertBooster(db, { userId, ...next });
 }
 

@@ -169,6 +169,22 @@ export function findActiveBooster(
   );
 }
 
+/**
+ * FR-169: the learner's booster that ends after `at`, including one a concurrent transaction
+ * started just after `at`, so a grant never overlaps it.
+ */
+export function findRunningBooster(
+  db: Queryable,
+  userId: number,
+  at: Date,
+): Promise<BoosterRow | null> {
+  return queryOne<BoosterRow>(
+    db,
+    `SELECT * FROM boosters WHERE user_id = $1 AND ends_at > $2 ORDER BY ends_at DESC LIMIT 1`,
+    [userId, at],
+  );
+}
+
 /** FR-169: moves a booster's end (extending it, or ending a replaced one now). */
 export async function setBoosterEnd(db: Queryable, id: number, endsAt: Date) {
   await query(db, `UPDATE boosters SET ends_at = $2 WHERE id = $1`, [id, endsAt]);

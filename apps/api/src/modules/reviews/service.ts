@@ -412,11 +412,13 @@ export async function answer(
       : state.exercises.push({ ...exercise, response: undefined, correct: null, retry: true }) - 1;
     // Saves the session (deleting it once every exercise is answered), then runs the booster
     // step: FR-169, finishing a session with nothing left due clears the reviews.
+    // shortcut: a booster earned mid-session shows in the player only on the results screen;
+    // re-read /me/stats after each answer if learners miss it.
     const save = async (xpEarned = 0) => {
       const finished = state.exercises.every((e) => e.correct !== null);
       if (finished) await q.deleteReviewSession(client, session.id);
       else await q.saveReviewSessionState(client, session.id, state);
-      const cleared = finished && !(await q.hasDueFacets(client, userId, now));
+      const cleared = finished && (await q.countDueItems(client, userId, now)) === 0;
       await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
     };
     if (exercise.retry) {
