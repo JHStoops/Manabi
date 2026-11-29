@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Exercise, LanguagePlugin } from '@manabi/core';
 import { AppThemeProvider } from '../../theme';
+import { SpeechProvider } from '../audio/speech';
 import { getExerciseRenderer } from './registry';
 
 /**
@@ -13,18 +14,27 @@ export function ExerciseRendererHarness({
   exercise,
   plugin,
   onAnswer,
+  checked,
 }: {
   exercise: Exercise;
   plugin: LanguagePlugin;
   onAnswer(answer: unknown): void;
+  checked?: boolean;
 }) {
   const { t } = useTranslation();
   const Renderer = getExerciseRenderer(exercise.type);
   return (
     <AppThemeProvider>
-      <Suspense fallback={<p>{t('app.loading')}</p>}>
-        <Renderer payload={exercise.payload} plugin={plugin} onAnswer={onAnswer} />
-      </Suspense>
+      <SpeechProvider locale={plugin.ttsVoice?.locale ?? ''}>
+        <Suspense fallback={<p>{t('app.loading')}</p>}>
+          <Renderer
+            payload={exercise.payload}
+            plugin={plugin}
+            onAnswer={onAnswer}
+            checked={checked}
+          />
+        </Suspense>
+      </SpeechProvider>
     </AppThemeProvider>
   );
 }

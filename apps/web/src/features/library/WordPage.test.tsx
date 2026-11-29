@@ -95,6 +95,17 @@ describe('WordPage', () => {
     screen.getByRole('link', { name: '本' });
   });
 
+  it('shows only the taught meanings, never the also-accepted answers (FR-229, #304)', async () => {
+    const body = detail([]);
+    body.data = {
+      ...body.data,
+      alsoAccepted: { meaning: ['Nippon'], reading: ['にっぽん'] },
+    } as never;
+    mount(body);
+    await screen.findByText('Japan');
+    expect(document.body.textContent).not.toMatch(/Nippon|にっぽん/);
+  });
+
   it('has 44 px back and kanji links (#263, IF-03)', async () => {
     mount(detail([kanjiLink('日')]));
     expectTapTarget(await screen.findByRole('link', { name: 'Library' }));

@@ -13524,8 +13524,9 @@ export interface paths {
               fields: {
                 name: string;
                 /** @enum {string} */
-                kind: 'text' | 'longText' | 'number' | 'textList' | 'json';
+                kind: 'text' | 'longText' | 'number' | 'textList' | 'textLists' | 'json';
                 optional: boolean;
+                keys?: string[];
               }[];
               related: string[];
             };
@@ -13723,8 +13724,9 @@ export interface paths {
               fields: {
                 name: string;
                 /** @enum {string} */
-                kind: 'text' | 'longText' | 'number' | 'textList' | 'json';
+                kind: 'text' | 'longText' | 'number' | 'textList' | 'textLists' | 'json';
                 optional: boolean;
+                keys?: string[];
               }[];
               related: string[];
             };
@@ -13924,8 +13926,9 @@ export interface paths {
               fields: {
                 name: string;
                 /** @enum {string} */
-                kind: 'text' | 'longText' | 'number' | 'textList' | 'json';
+                kind: 'text' | 'longText' | 'number' | 'textList' | 'textLists' | 'json';
                 optional: boolean;
+                keys?: string[];
               }[];
               related: string[];
             };

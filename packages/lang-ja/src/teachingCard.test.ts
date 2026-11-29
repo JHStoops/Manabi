@@ -63,6 +63,18 @@ describe('teachingCard', () => {
     });
   });
 
+  it('shows only the taught meanings, never the also-accepted answers (FR-229, #304)', () => {
+    const kanji = item('kanji', {
+      character: '生',
+      meanings: ['life', 'birth'],
+      onReadings: ['セイ'],
+      kunReadings: [],
+      strokeCount: 5,
+      alsoAccepted: { meaning: ['raw'] },
+    });
+    expect(JSON.stringify(card(kanji))).not.toContain('raw');
+  });
+
   it('speaks a kanji without the KANJIDIC okurigana and affix markers', () => {
     const data = { character: '食', meanings: ['eat'], onReadings: ['ショク'], strokeCount: 9 };
     expect(card(item('kanji', { ...data, kunReadings: ['た.べる'] })).spoken).toBe('たべる');

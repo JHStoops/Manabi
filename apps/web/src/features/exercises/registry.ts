@@ -12,6 +12,8 @@ export interface ExerciseRendererProps<Payload = unknown, Answer = unknown> {
   payload: Payload;
   plugin: LanguagePlugin;
   onAnswer(answer: Answer): void;
+  /** True once the answer is checked (feedback shows); listening exercises then show the text. */
+  checked?: boolean;
 }
 
 type Renderer = LazyExoticComponent<ComponentType<ExerciseRendererProps>>;

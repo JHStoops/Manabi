@@ -20680,9 +20680,10 @@
                           "name": { "type": "string" },
                           "kind": {
                             "type": "string",
-                            "enum": ["text", "longText", "number", "textList", "json"]
+                            "enum": ["text", "longText", "number", "textList", "textLists", "json"]
                           },
-                          "optional": { "type": "boolean" }
+                          "optional": { "type": "boolean" },
+                          "keys": { "type": "array", "items": { "type": "string" } }
                         },
                         "required": ["name", "kind", "optional"],
                         "additionalProperties": false
@@ -20960,9 +20961,10 @@
                           "name": { "type": "string" },
                           "kind": {
                             "type": "string",
-                            "enum": ["text", "longText", "number", "textList", "json"]
+                            "enum": ["text", "longText", "number", "textList", "textLists", "json"]
                           },
-                          "optional": { "type": "boolean" }
+                          "optional": { "type": "boolean" },
+                          "keys": { "type": "array", "items": { "type": "string" } }
                         },
                         "required": ["name", "kind", "optional"],
                         "additionalProperties": false
@@ -21262,9 +21264,10 @@
                           "name": { "type": "string" },
                           "kind": {
                             "type": "string",
-                            "enum": ["text", "longText", "number", "textList", "json"]
+                            "enum": ["text", "longText", "number", "textList", "textLists", "json"]
                           },
-                          "optional": { "type": "boolean" }
+                          "optional": { "type": "boolean" },
+                          "keys": { "type": "array", "items": { "type": "string" } }
                         },
                         "required": ["name", "kind", "optional"],
                         "additionalProperties": false

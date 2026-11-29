@@ -1,12 +1,15 @@
 import type {
   ChoicePayload,
   ConjugatePayload,
+  DictationPayload,
   DrawMemoryPayload,
   Exercise,
   FillBlankPayload,
   ExerciseGenerator,
   GeneratorContext,
   Item,
+  ListenChoosePayload,
+  ListeningAudio,
   MatchPairsPayload,
   ReadingInContextPayload,
   ReorderPayload,
@@ -18,8 +21,10 @@ import type {
 import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
+  DICTATION_TYPE,
   DRAW_MEMORY_TYPE,
   FILL_BLANK_TYPE,
+  LISTEN_CHOOSE_TYPE,
   MATCH_PAIRS_TYPE,
   READING_IN_CONTEXT_TYPE,
   REORDER_TYPE,
@@ -32,7 +37,7 @@ import { conjugate, FORM_LABELS, formsFor } from './conjugate';
 import type { KanjiData, WordData } from './itemSchemas';
 import { kanaDataSchema, kanjiDataSchema, wordDataSchema } from './itemSchemas';
 import { kanaToRomaji } from './romaji';
-import { tokenize } from './tokenize';
+import { readingOf, tokenize } from './tokenize';
 
 // FR-049: exercises generated from kana, word and kanji items for kana, vocabulary and kanji
 // lessons (Product Spec sections 4 and 5, exercise catalog). FR-048: the session builder passes
@@ -400,6 +405,108 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
   return [{ type: TYPED_ANSWER_TYPE, payload }];
 };
 
+export const HEARD_PROMPT = 'What did you hear?';
+export const HEARD_MEANING_PROMPT = 'What does it mean?';
+export const DICTATION_PROMPT = 'Type what you hear, in kana.';
+
+/** FR-045: a word heard on its own: its clip, else the device voice saying its reading. */
+export const wordAudio = (item: Item, word: WordData): ListeningAudio => ({
+  text: word.written,
+  reading: word.reading,
+  itemId: item.id,
+});
+
+/** FR-045: a sentence of the word heard: the sentence's clip, else its tiles' reading. */
+export const sentenceAudio = (
+  item: Item,
+  { sentence, tiles }: ReturnType<typeof wordSentences>[number],
+): ListeningAudio => ({
+  text: sentence.text,
+  reading: readingOf(tiles),
+  itemId: item.id,
+  sentenceId: sentence.id,
+});
+
+const wordOf = (item: Item) =>
+  item.type === 'word' ? wordDataSchema.safeParse(effective(item)).data : undefined;
+
+/**
+ * EX-07 (FR-045): hear a sentence of the word and pick its translation among those of 3 other
+ * sentences; or hear the word and pick it, or its meaning, among 3 taught words (as EX-01) that
+ * do not sound the same, so the audio tells them apart.
+ */
+const listenChoose: ExerciseGenerator = (item, context) => {
+  const target = item.type === 'word' ? card(item, context) : undefined;
+  if (!target) return [];
+  const heard = shuffled(wordSentences(item, context.sentences))[0];
+  const translations = shuffled([...new Set(context.sentences.map((s) => s.translation))])
+    .filter((t) => t !== heard?.sentence.translation)
+    .slice(0, 3);
+  if (heard && translations.length === 3 && Math.random() < 0.5) {
+    const options = shuffled([heard.sentence.translation, ...translations]);
+    const payload: ListenChoosePayload = {
+      prompt: HEARD_MEANING_PROMPT,
+      audio: sentenceAudio(item, heard),
+      options: options.map((text) => ({ text })),
+      correct: options.indexOf(heard.sentence.translation),
+    };
+    return [{ type: LISTEN_CHOOSE_TYPE, payload }];
+  }
+  const sound = toHiragana(target.reading);
+  const others = distractors(
+    target,
+    {
+      ...context,
+      taughtItems: context.taughtItems.filter((other) => {
+        const c = other.id === item.id ? undefined : card(other, context);
+        return !c || toHiragana(c.reading) !== sound;
+      }),
+    },
+    3,
+  );
+  if (!others) return [];
+  const options = shuffled([target, ...others]);
+  const said = Math.random() < 0.5;
+  const payload: ListenChoosePayload = {
+    prompt: said ? HEARD_PROMPT : HEARD_MEANING_PROMPT,
+    audio: wordAudio(item, wordOf(item)!),
+    options: options.map((c) => ({ text: said ? c.term : c.gloss, itemId: c.item.id })),
+    correct: options.indexOf(target),
+  };
+  return [{ type: LISTEN_CHOOSE_TYPE, payload }];
+};
+
+/**
+ * EX-08 (FR-045): hear the word, or a sentence of it, and type it in kana. The first accepted
+ * answer (the feedback) is the hiragana reading; the text as written (kanji, katakana) and its
+ * kana spellings are accepted too, through the tiles (FR-143).
+ */
+// shortcut: a sentence typed partly in kanji and partly as kana for a katakana word matches
+// neither accepted entry; upgrade by giving each tile its own kana alternative in checkAnswer.
+const dictation: ExerciseGenerator = (item, context) => {
+  const word = wordOf(item);
+  if (!word) return [];
+  const heard = shuffled(wordSentences(item, context.sentences))[0];
+  const tile: Tile = {
+    surface: word.written,
+    base: word.written,
+    reading: word.reading,
+    itemId: item.id,
+  };
+  const [text, tiles, audio] =
+    heard && Math.random() < 0.5
+      ? [heard.sentence.text, heard.tiles, sentenceAudio(item, heard)]
+      : [word.written, [tile], wordAudio(item, word)];
+  const kana = tiles.map((t) => ({ ...t, surface: toHiragana(t.reading) }));
+  const spoken = kana.map((t) => t.surface).join('');
+  const payload: DictationPayload = {
+    prompt: DICTATION_PROMPT,
+    audio,
+    accept: [{ text: spoken, tiles: kana }, ...(text === spoken ? [] : [{ text, tiles }])],
+  };
+  return [{ type: DICTATION_TYPE, payload }];
+};
+
 /**
  * The reading of `kanji` inside a word, or undefined when it cannot be told for sure: the kanji
  * must appear once, and the kana around it fix the reading, or one of its readings (or the
@@ -532,4 +639,6 @@ export const generators: Record<string, ExerciseGenerator> = {
   [CONJUGATE_TYPE]: conjugateGenerator,
   [STROKE_TRACE_TYPE]: strokeTrace,
   [DRAW_MEMORY_TYPE]: drawMemory,
+  [LISTEN_CHOOSE_TYPE]: listenChoose,
+  [DICTATION_TYPE]: dictation,
 };
