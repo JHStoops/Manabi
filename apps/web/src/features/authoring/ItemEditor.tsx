@@ -155,6 +155,90 @@ export function ItemEditor({ courseId }: { courseId: number }) {
   );
 }
 
+type Lists = Record<string, string[]>;
+
+/**
+ * FR-229 (#304): a field of text lists under fixed keys, such as an item's also-accepted answers
+ * per facet. Kept as JSON text like any other field, so it saves through the same submit.
+ */
+function AlsoAccepted({
+  field,
+  value,
+  onChange,
+}: {
+  field: ItemField;
+  value: string;
+  onChange: (text: string) => void;
+}) {
+  const { t } = useTranslation();
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const lists = (value ? JSON.parse(value) : {}) as Lists;
+  const set = (key: string, list: string[]) => {
+    const next = { ...lists, [key]: list };
+    if (list.length === 0) delete next[key];
+    onChange(JSON.stringify(next));
+  };
+  return (
+    <fieldset>
+      <legend>{t('authoring.items.alsoAccepted')}</legend>
+      <p>{t('authoring.items.alsoAcceptedHint')}</p>
+      {(field.keys ?? []).map((key) => {
+        const list = lists[key] ?? [];
+        const draft = (drafts[key] ?? '').trim();
+        return (
+          <div key={key}>
+            <h4>{key}</h4>
+            <ul aria-label={t('authoring.items.alsoAcceptedFor', { facet: key })}>
+              {list.map((answer) => (
+                <li key={answer}>
+                  {answer}{' '}
+                  <Button
+                    type="button"
+                    onClick={() =>
+                      set(
+                        key,
+                        list.filter((a) => a !== answer),
+                      )
+                    }
+                  >
+                    {t('authoring.items.removeAnswer', { answer })}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+            <label>
+              {t('authoring.items.addAnswerFor', { facet: key })}
+              <input
+                value={drafts[key] ?? ''}
+                onChange={(e) => setDrafts((d) => ({ ...d, [key]: e.target.value }))}
+                // Enter adds the answer; it must not save the whole item with the draft lost.
+                onKeyDown={(e) => {
+                  if (e.key !== 'Enter') return;
+                  e.preventDefault();
+                  if (draft && !list.includes(draft)) {
+                    set(key, [...list, draft]);
+                    setDrafts((d) => ({ ...d, [key]: '' }));
+                  }
+                }}
+              />
+            </label>
+            <Button
+              type="button"
+              disabled={!draft || list.includes(draft)}
+              onClick={() => {
+                set(key, [...list, draft]);
+                setDrafts((d) => ({ ...d, [key]: '' }));
+              }}
+            >
+              {t('authoring.items.addAnswer')}
+            </Button>
+          </div>
+        );
+      })}
+    </fieldset>
+  );
+}
+
 function ItemForm({
   item,
   onSaved,
@@ -211,7 +295,13 @@ function ItemForm({
       }
       // An empty list matches a list field the data leaves out (its schema default).
       const imported = item.data[field.name] ?? (field.kind === 'textList' ? [] : undefined);
-      if (value !== undefined && !same(value, imported)) overrides[field.name] = value;
+      // An emptied map of lists is no edit unless it removes an earlier override.
+      const unedited =
+        field.kind === 'textLists' &&
+        !imported &&
+        !Object.hasOwn(item.overrides, field.name) &&
+        same(value, {});
+      if (value !== undefined && !same(value, imported) && !unedited) overrides[field.name] = value;
     }
     void save(overrides, authored);
   }
@@ -256,6 +346,16 @@ function ItemForm({
           onChange: (e: { target: { value: string } }) =>
             setValues((v) => ({ ...v, [field.name]: e.target.value })),
         };
+        if (field.kind === 'textLists') {
+          return (
+            <AlsoAccepted
+              key={field.name}
+              field={field}
+              value={values[field.name] ?? ''}
+              onChange={(text) => setValues((v) => ({ ...v, [field.name]: text }))}
+            />
+          );
+        }
         return (
           <div key={field.name}>
             <label htmlFor={id}>

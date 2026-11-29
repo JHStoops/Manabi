@@ -560,7 +560,11 @@ export default function LessonPlayerPage({
   } else if (phase === 'feedback' && grade) {
     tone = 'correct';
     message =
-      grade.result === 'near-miss' ? `${t('player.correct')} ${grade.hint}` : t('player.correct');
+      grade.result === 'near-miss'
+        ? `${t('player.correct')} ${grade.hint}`
+        : grade.feedback
+          ? t('player.correctAlso', { answer: grade.feedback })
+          : t('player.correct');
   }
 
   // FR-167: effects play on feedback and on the results screen, if sound is on.

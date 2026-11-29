@@ -139,6 +139,27 @@ describe('EX-04 typed answer grader', () => {
     expect(typed(payload, 'fire')).toEqual({ result: 'wrong', feedback: 'water' });
   });
 
+  it('names the taught answers when only an also-accepted entry matches (#304)', () => {
+    const anyEntry = {
+      checkAnswer: (given: string, list: readonly { text: string }[]) =>
+        list.some((entry) => entry.text === given)
+          ? { result: 'correct' as const }
+          : { result: 'wrong' as const },
+    } as unknown as LanguagePlugin;
+    const also = {
+      ...payload,
+      accept: [
+        { text: 'life', tiles: [] },
+        { text: 'birth', tiles: [] },
+        { text: 'raw', tiles: [], source: 'also' },
+      ],
+    };
+    const grade = (answer: string) =>
+      gradeResponse({ type: TYPED_ANSWER_TYPE, payload: also }, { attempts: [answer] }, anyEntry);
+    expect(grade('raw')).toEqual({ result: 'correct', feedback: 'life, birth' });
+    expect(grade('birth')).toEqual({ result: 'correct' });
+  });
+
   it('rejects malformed payloads and answers', () => {
     expect(() => typed({ ...payload, accept: [] }, 'water')).toThrow();
     expect(() => typed({ ...payload, answerLanguage: 'ja' }, 'water')).toThrow();
