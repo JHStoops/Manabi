@@ -106,11 +106,11 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/authoring/pins/review',
     {
       schema: {
-        summary: 'Report pins marked for review when they moved to item-level answers (#305)',
+        summary: 'Report pins listed for review when they moved to the new model (#305)',
         description:
-          'Pins kept because an author also edited more than their accepted answers. Keep one ' +
-          'with `POST /authoring/pins/:id/keep`, or remove it with the lesson or item exercise ' +
-          'delete.',
+          'Pins that could not move without losing something, each with why (`reason`). Keep ' +
+          'one with `POST /authoring/pins/:id/keep` (not a `no_sentence` one), or remove it ' +
+          'with the lesson or item exercise delete.',
         tags: ['authoring'],
         querystring: emptyQuerySchema,
         response: { 200: pinsToReviewSchema, ...errors },
@@ -123,7 +123,7 @@ export const reportsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/authoring/pins/:id/keep',
     {
       schema: {
-        summary: 'Keep a pin marked for review; it leaves the review list (#305)',
+        summary: 'Keep a pin listed for review; it leaves the list (#305)',
         tags: ['authoring'],
         querystring: emptyQuerySchema,
         params: authoringIdParamsSchema,

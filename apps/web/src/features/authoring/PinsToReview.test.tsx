@@ -16,10 +16,19 @@ beforeEach(() => {
   })) as unknown as typeof window.matchMedia;
 });
 
-const pin = (id: number, at: { itemId?: number; lessonId?: number }): PinToReview => ({
+const pin = (
+  id: number,
+  at: { itemId?: number; lessonId?: number },
+  reason: PinToReview['reason'] = 'edited',
+): PinToReview => ({
   id,
+  reason,
   type: 'typed_answer',
-  payload: { prompt: `Edited ${id}`, answerLanguage: 'base', accept: [] },
+  payload: {
+    prompt: `Edited ${id}`,
+    answerLanguage: 'base',
+    accept: [{ text: 'life' }, { text: 'raw' }],
+  },
   itemId: at.itemId ?? null,
   itemKey: at.itemId ? 'ja:word:生:せい' : null,
   lessonId: at.lessonId ?? null,
@@ -88,4 +97,14 @@ it('shows why an action failed', async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Keep typed_answer Edited 5' }));
   expect(await screen.findByRole('alert')).toBeTruthy();
   expect(screen.getByText('Edited 5')).toBeTruthy();
+});
+
+it('shows why a pin is listed and its answers, and offers no keep for a lost sentence', async () => {
+  show([[pin(5, { itemId: 9 }, 'no_sentence')]]);
+  expect(await screen.findByText('life, raw')).toBeTruthy();
+  expect(
+    screen.getByText('Its sentence is gone, so it can never stand for a generated question again.'),
+  ).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /^Keep/ })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Remove typed_answer Edited 5' })).toBeTruthy();
 });

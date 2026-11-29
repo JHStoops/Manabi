@@ -65,20 +65,32 @@ export function PinsToReview() {
           const prompt = typeof pin.payload.prompt === 'string' ? pin.payload.prompt : '';
           const where = pin.itemKey ?? pin.lessonTitle ?? '';
           const label = `${pin.type} ${prompt}`;
+          const accept = Array.isArray(pin.payload.accept)
+            ? (pin.payload.accept as { text?: unknown }[]).map((a) => String(a.text))
+            : [];
           return (
             <li key={pin.id}>
               <p>
                 <strong>{pin.type}</strong> {where}
               </p>
               {prompt && <p>{prompt}</p>}
-              <Button
-                type="button"
-                aria-label={t('authoring.pinsToReview.keep', { label })}
-                aria-disabled={busy}
-                onClick={() => void act(pin, 'keep')}
-              >
-                {t('authoring.pinsToReview.keepShort')}
-              </Button>{' '}
+              <p>
+                {t('authoring.pinsToReview.acceptList')} <span>{accept.join(', ')}</span>
+              </p>
+              <p>{t(`authoring.pinsToReview.reasons.${pin.reason}`)}</p>
+              {/* #286: a pin without its sentence never stands for a generated question again. */}
+              {pin.reason !== 'no_sentence' && (
+                <>
+                  <Button
+                    type="button"
+                    aria-label={t('authoring.pinsToReview.keep', { label })}
+                    aria-disabled={busy}
+                    onClick={() => void act(pin, 'keep')}
+                  >
+                    {t('authoring.pinsToReview.keepShort')}
+                  </Button>{' '}
+                </>
+              )}
               <Button
                 type="button"
                 aria-label={t('authoring.pinsToReview.remove', { label })}

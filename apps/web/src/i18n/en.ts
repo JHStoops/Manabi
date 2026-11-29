@@ -425,7 +425,14 @@ export const en = {
     // #305: report pins kept with author edits when their answers moved to the item.
     pinsToReview: {
       heading: 'Pins to review',
-      hint: "These pins' accepted answers now count for their item, but an author also changed more than the answers. Keep a pin if its other changes are still wanted, or remove it.",
+      hint: 'These report pins could not move to item-level answers without losing something. Keep a pin if it is still wanted, or remove it.',
+      reasons: {
+        edited:
+          'An author changed more than its accepted answers, or there is nothing to compare it with. Its added answers now count for the item; a kept pin keeps its own accept list.',
+        no_item: 'Its item could not be found, so nothing moved to an item.',
+        no_sentence: 'Its sentence is gone, so it can never stand for a generated question again.',
+      },
+      acceptList: 'Accepted:',
       keep: 'Keep {{label}}',
       keepShort: 'Keep',
       remove: 'Remove {{label}}',

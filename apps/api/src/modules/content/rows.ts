@@ -159,10 +159,10 @@ export interface ExerciseRow {
    */
   original_payload: JsonObject | null;
   /**
-   * #305: a report pin kept with author edits, listed in the authoring inbox for review. Null
-   * for a pin not sorted yet (migration 0017).
+   * #305: why a report pin is listed for review in the authoring inbox, or `none`. Null for a
+   * pin not sorted yet (migration 0017).
    */
-  needs_review: boolean | null;
+  pin_review: string | null;
   /** Authored exercises from a pack: key within the lesson, position in it (migration 0008). */
   key: string | null;
   position: number | null;

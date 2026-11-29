@@ -16609,8 +16609,8 @@ export interface paths {
       cookie?: never;
     };
     /**
-     * Report pins marked for review when they moved to item-level answers (#305)
-     * @description Pins kept because an author also edited more than their accepted answers. Keep one with `POST /authoring/pins/:id/keep`, or remove it with the lesson or item exercise delete.
+     * Report pins listed for review when they moved to the new model (#305)
+     * @description Pins that could not move without losing something, each with why (`reason`). Keep one with `POST /authoring/pins/:id/keep` (not a `no_sentence` one), or remove it with the lesson or item exercise delete.
      */
     get: {
       parameters: {
@@ -16638,6 +16638,8 @@ export interface paths {
                 itemKey: string | null;
                 lessonId: number | null;
                 lessonTitle: string | null;
+                /** @enum {string} */
+                reason: 'edited' | 'no_item' | 'no_sentence';
               }[];
             };
           };
@@ -16801,7 +16803,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Keep a pin marked for review; it leaves the review list (#305) */
+    /** Keep a pin listed for review; it leaves the list (#305) */
     post: {
       parameters: {
         query?: never;
@@ -16834,6 +16836,8 @@ export interface paths {
                 itemKey: string | null;
                 lessonId: number | null;
                 lessonTitle: string | null;
+                /** @enum {string} */
+                reason: 'edited' | 'no_item' | 'no_sentence';
               }[];
             };
           };

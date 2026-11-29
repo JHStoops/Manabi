@@ -20,6 +20,7 @@ import type {
   AnswerReportsQuery,
   CreateAnswerReportRequest,
   PinsToReview,
+  PinToReview,
   LanguagePlugin,
   SessionExercise,
 } from '@manabi/core';
@@ -348,68 +349,80 @@ const acceptTexts = (payload: JsonObject) =>
 
 /**
  * #305 (owner decision on #287, Q5): sorts the report pins made before #286 into the new model,
- * once each (migration 0017 marks them unsorted), logging what it does to each:
+ * once each (migration 0017 leaves them unsorted), logging what it does to each:
  * - an isolated question whose answer is the item's meaning or reading (`alsoAcceptedFacet`):
- *   its answers join the item's alsoAccepted for that facet. Unchanged otherwise, the pin goes
- *   (archived when a report refers to it); with other author edits too, it stays, marked for
- *   review in the authoring inbox;
+ *   the answers added to it since it was generated (its accept list then is in the report it was
+ *   pinned from) join the item's alsoAccepted for that facet. If nothing else changed, the pin
+ *   goes (archived when a report refers to it); otherwise, or with no report to compare with, it
+ *   stays, listed for review (`edited`), so no author edit is lost;
  * - a fill the blank (the only sentence question with an accept list): re-keyed by the sentence
- *   its text came from and its item (#286), or marked for review when that sentence is gone;
+ *   its text came from and its item (#286), or listed for review when that sentence is gone;
  * - any other pin (answered with the written form, owner decision on #303) stays as it is.
- * A pin whose item cannot be found is marked for review. Each pin is one transaction; content
- * rows only, no progress table is touched. A rerun finds nothing left to sort.
+ * A pin whose item cannot be found is listed for review. Pins of archived lessons or items wait
+ * until those are restored. Each pin is one transaction; content rows only, no progress table is
+ * touched. A rerun finds nothing left to sort.
  */
-// shortcut: an answer the item schema rejects is taken as already taught (FR-228 rejects taught
-// ones); one rejected for its form would go with the pin, so it is logged. Pins made before #251
-// have no report marker to tell answers apart; upgrade if the log shows such answers.
 export async function sortReportPins(pool: Pool, log: (message: string) => void): Promise<void> {
   for (const id of await q.listUnsortedPins(pool)) {
-    await withTransaction(pool, async (db) => {
-      const pin = await q.lockUnsortedPin(db, id);
-      if (!pin) return;
-      const done = (needsReview: boolean, what: string, original?: JsonObject) => {
-        log(`#305 pin ${id} (${pin.type}): ${what}`);
-        return q.setPinSorted(db, id, needsReview, original ?? null);
-      };
-      const itemId = pin.item_id ?? payloadItemIds(pin.payload)[0] ?? pin.report_item_id;
-      const item = itemId === null ? null : await q.lockItem(db, itemId);
-      if (!item || item.archived_at !== null)
-        return done(true, 'item not found, marked for review');
-      const plugin = languagePlugins.get(item.plugin);
-      const original = pin.original_payload ?? omitAccept(pin.payload);
+    try {
+      await withTransaction(pool, (db) => sortPin(db, id, (m) => log(`#305 pin ${id}: ${m}`)));
+    } catch (err) {
+      // A pin the plugin cannot read must not stop the API from starting; it stays unsorted.
+      log(`#305 pin ${id}: not sorted (${err instanceof Error ? err.message : String(err)})`);
+    }
+  }
+}
 
-      if (pin.type === FILL_BLANK_TYPE) {
-        if (typeof original.sentenceId === 'number') return done(false, 'already keyed');
-        const blank = acceptTexts(pin.payload)[0] ?? '';
-        const text = `${String(original.before)}${blank}${String(original.after)}`;
-        const sentenceId = await q.findItemSentence(db, item.id, text);
-        if (sentenceId === null) return done(true, 'sentence not found, marked for review');
-        return done(false, `re-keyed to sentence ${sentenceId}`, {
-          ...original,
-          sentenceId,
-          itemId: item.id,
-        });
-      }
-      const facet = plugin.alsoAcceptedFacet?.({ type: pin.type, payload: pin.payload }, item.type);
-      if (!facet) return done(false, 'kept: not a meaning or reading question');
-      const moved: string[] = [];
-      for (const answer of acceptTexts(pin.payload)) {
-        const issues = await addAlsoAccepted(db, item, facet, answer);
-        if (issues) log(`#305 pin ${id}: "${answer}" not added (${issues[0]!.message})`);
-        else moved.push(answer);
-      }
-      const what = `answers [${moved.join(', ')}] in ${item.key} alsoAccepted.${facet}`;
-      if (stableJson(omitAccept(pin.payload)) !== stableJson(original)) {
-        return done(true, `${what}; other edits, marked for review`);
-      }
-      await done(false, `${what}; removed`);
-      await deleteOrArchive(
-        db,
-        () => deleteExercise(db, id),
-        () => archiveExercise(db, id),
-      );
+// shortcut: an added answer the item schema rejects is taken as already taught (FR-228 rejects
+// taught ones); one rejected for its form would go with the pin, so it is logged. Upgrade if the
+// log shows such answers.
+async function sortPin(db: Queryable, id: number, log: (message: string) => void): Promise<void> {
+  const pin = await q.lockUnsortedPin(db, id);
+  if (!pin) return;
+  const done = (review: q.PinReview, what: string, original?: JsonObject) => {
+    log(`${pin.type}, ${what}`);
+    return q.setPinSorted(db, id, review, original ?? null);
+  };
+  const itemId = pin.item_id ?? payloadItemIds(pin.payload)[0] ?? pin.report_item_id;
+  const item = itemId === null ? null : await q.lockItem(db, itemId);
+  if (!item || item.archived_at !== null) return done('no_item', 'item not found: for review');
+  const plugin = languagePlugins.get(item.plugin);
+  const original = pin.original_payload ?? omitAccept(pin.payload);
+
+  if (pin.type === FILL_BLANK_TYPE) {
+    if (typeof original.sentenceId === 'number') return done('none', 'already keyed');
+    const blank = acceptTexts(pin.payload)[0] ?? '';
+    const text = `${String(original.before)}${blank}${String(original.after)}`;
+    const sentenceId = await q.findItemSentence(db, item.id, text);
+    if (sentenceId === null) return done('no_sentence', 'sentence not found: for review');
+    return done('none', `re-keyed to sentence ${sentenceId}`, {
+      ...original,
+      sentenceId,
+      itemId: item.id,
     });
   }
+  const facet = plugin.alsoAcceptedFacet?.({ type: pin.type, payload: pin.payload }, item.type);
+  if (!facet) return done('none', 'kept: not a meaning or reading question');
+  const texts = acceptTexts(pin.payload);
+  const generated = pin.report_payload ? acceptTexts(pin.report_payload) : null;
+  const moved: string[] = [];
+  for (const answer of generated ? texts.filter((t) => !generated.includes(t)) : texts) {
+    const issues = await addAlsoAccepted(db, item, facet, answer);
+    if (issues) log(`"${answer}" not added (${issues[0]!.message})`);
+    else moved.push(answer);
+  }
+  const what = `answers [${moved.join(', ')}] in ${item.key} alsoAccepted.${facet}`;
+  const edited =
+    generated === null ||
+    generated.some((t) => !texts.includes(t)) ||
+    stableJson(omitAccept(pin.payload)) !== stableJson(original);
+  if (edited) return done('edited', `${what}; edited or nothing to compare with: for review`);
+  await done('none', `${what}; pin removed`);
+  await deleteOrArchive(
+    db,
+    () => deleteExercise(db, id),
+    () => archiveExercise(db, id),
+  );
 }
 
 function omitAccept(payload: JsonObject): JsonObject {
@@ -429,11 +442,15 @@ export async function listPinsToReview(db: Queryable): Promise<PinsToReview> {
       itemKey: r.item_key,
       lessonId: r.lesson_id,
       lessonTitle: r.lesson_title,
+      reason: r.pin_review as PinToReview['reason'],
     })),
   };
 }
 
-/** #305: an admin keeps a pin marked for review; it leaves the inbox. */
+/**
+ * #305: an admin keeps a pin listed for review; it leaves the inbox. Not one whose sentence is
+ * gone: it would never stand for a generated question again (#286), so it can only be removed.
+ */
 export async function keepPin(db: Queryable, id: number): Promise<PinsToReview> {
   if (!(await q.keepPin(db, id))) throw new AppError('not_found', 'Pin to review not found');
   return listPinsToReview(db);
