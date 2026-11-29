@@ -75,6 +75,19 @@ export function setItemOverrides(
   );
 }
 
+/** #303: a course's items with these keys, as stored before a pack import. */
+export function listItemsByKeys(
+  db: Queryable,
+  courseId: number,
+  keys: readonly string[],
+): Promise<Pick<ItemRow, 'key' | 'data' | 'overrides'>[]> {
+  return query(
+    db,
+    `SELECT key, data, overrides FROM items WHERE course_id = $1 AND key = ANY($2)`,
+    [courseId, keys],
+  );
+}
+
 export function listItemsByCourse(db: Queryable, courseId: number): Promise<ItemRow[]> {
   return query<ItemRow>(db, `SELECT * FROM items WHERE course_id = $1 ORDER BY id`, [courseId]);
 }

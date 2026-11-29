@@ -1,6 +1,6 @@
 import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
-import type { ExerciseRow, JsonObject } from '../content/rows';
+import type { ExerciseRow, ItemRow, JsonObject } from '../content/rows';
 
 // Hand-written, parameterized SQL for answer reports (FR-054, FR-229). Nothing here writes to a
 // progress table.
@@ -27,6 +27,8 @@ export interface InboxReportRow extends AnswerReportRow {
   course_id: number;
   course_title: string;
   plugin: string;
+  /** The report's item's type (or its stored exercise's item's). */
+  item_type: string | null;
 }
 
 /** Serializes filing per learner, so a double tap files one report. */
@@ -161,7 +163,7 @@ export function insertReport(
 // reached through the report's (or its exercise's) item or lesson.
 const INBOX_SELECT = `
   SELECT r.*, u.username AS reporter, e.payload -> 'accept' AS current_accept,
-         c.id AS course_id, c.title AS course_title, c.plugin
+         c.id AS course_id, c.title AS course_title, c.plugin, i.type AS item_type
     FROM answer_reports r
     LEFT JOIN users u ON u.id = r.user_id
     LEFT JOIN exercises e ON e.id = r.exercise_id
@@ -236,6 +238,19 @@ export async function isActiveItem(db: Queryable, itemId: number): Promise<boole
     itemId,
   ]);
   return row !== null;
+}
+
+/** #303: an item with its course's plugin, locked for changing its overrides. */
+export function lockItem(
+  db: Queryable,
+  id: number,
+): Promise<(ItemRow & { plugin: string }) | null> {
+  return queryOne(
+    db,
+    `SELECT i.*, c.plugin FROM items i JOIN courses c ON c.id = i.course_id
+      WHERE i.id = $1 FOR UPDATE OF i`,
+    [id],
+  );
 }
 
 /** FR-229: a generated exercise pinned at item level, where reviews find it (SDD section 6). */

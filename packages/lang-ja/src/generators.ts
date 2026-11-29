@@ -88,6 +88,8 @@ export interface Card {
   gloss: string;
   /** Every accepted typed gloss. */
   glosses: string[];
+  /** FR-229 (#303): glosses also accepted when typed; never prompts, options or teaching text. */
+  alsoGlosses: string[];
   /** Asks for the gloss of the term. */
   termPrompt: string;
   /** Asks for the term with this gloss. */
@@ -109,6 +111,8 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
       reading: character,
       gloss: sound,
       glosses: [sound],
+      // A kana's gloss is its sound: its reading facet.
+      alsoGlosses: kana.alsoAccepted?.reading ?? [],
       termPrompt: `What sound is ${character}?`,
       glossPrompt: `Which kana is “${sound}”?`,
     };
@@ -124,6 +128,7 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
       reading: word.reading,
       gloss: glosses[0]!,
       glosses,
+      alsoGlosses: word.alsoAccepted?.meaning ?? [],
       termPrompt: `What does ${shown} mean?`,
       glossPrompt: `Which word means “${glosses[0]!}”?`,
     };
@@ -139,6 +144,7 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
       reading: readingsOf(kanji)[0] ?? character,
       gloss: meanings[0]!,
       glosses: meanings,
+      alsoGlosses: kanji.alsoAccepted?.meaning ?? [],
       termPrompt: `What does the kanji ${character} mean?`,
       glossPrompt: `Which kanji means “${meanings[0]!}”?`,
     };
@@ -338,10 +344,18 @@ function typedWordReading(item: Item, word: WordData): Exercise[] {
   const payload: TypedAnswerPayload = {
     prompt: `How do you read ${word.written}?`,
     answerLanguage: 'target',
-    accept: [...new Set([word.reading, toHiragana(word.reading)])].map((text) => ({
-      text,
-      tiles: [{ surface: text, base: word.written, reading: word.reading, itemId: item.id }],
-    })),
+    accept: [
+      ...[...new Set([word.reading, toHiragana(word.reading)])].map((text) => ({
+        text,
+        tiles: [{ surface: text, base: word.written, reading: word.reading, itemId: item.id }],
+      })),
+      // FR-229 (#303): after the taught reading, so `testsFacet` still sees the original first.
+      ...(word.alsoAccepted?.reading ?? []).map((text) => ({
+        text,
+        tiles: [{ surface: text, base: word.written, reading: text, itemId: item.id }],
+        source: 'also' as const,
+      })),
+    ],
   };
   return [{ type: TYPED_ANSWER_TYPE, payload }];
 }
@@ -378,7 +392,10 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
     : {
         prompt: target.termPrompt,
         answerLanguage: 'base',
-        accept: target.glosses.map((text) => ({ text, tiles: [] })),
+        accept: [
+          ...target.glosses.map((text) => ({ text, tiles: [] })),
+          ...target.alsoGlosses.map((text) => ({ text, tiles: [], source: 'also' as const })),
+        ],
       };
   return [{ type: TYPED_ANSWER_TYPE, payload }];
 };

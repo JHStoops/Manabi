@@ -48,7 +48,12 @@ jest.mock('../../plugins', () => {
       },
     },
   ];
-  const ja: LanguagePlugin = { ...japanese, generators: { choice, typed_answer: typed } };
+  // These tests cover the pin path; alsoAccepted.test.ts covers accepting for the item (#303).
+  const ja: LanguagePlugin = {
+    ...japanese,
+    generators: { choice, typed_answer: typed },
+    alsoAcceptedFacet: undefined,
+  };
   return { languagePlugins: core.createLanguagePluginRegistry([ja]) };
 });
 

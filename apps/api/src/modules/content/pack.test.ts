@@ -685,6 +685,84 @@ describeWithDb('content packs', () => {
     });
   });
 
+  it("keeps an item's report-accepted answers when a re-import changes its glosses (#303)", async () => {
+    const pack = await readPack(FIXTURE);
+    await importPack(pool(), pack);
+    const course = await queryOne<{ id: number }>(pool(), 'SELECT id FROM courses');
+    await insertItem(pool(), {
+      courseId: course!.id,
+      key: 'ja:kanji:生',
+      type: 'kanji',
+      levelCode: 'N5',
+      data: {
+        character: '生',
+        meanings: ['life'],
+        onReadings: ['セイ'],
+        kunReadings: ['い.きる'],
+        strokeCount: 5,
+      },
+      source: 'kanjidic2',
+      datasetVersion: '2026-10-01',
+    });
+    // As accepting a report from "What does the kanji 生 mean?" stores it (FR-229).
+    await query(
+      pool(),
+      `UPDATE items SET overrides = '{"alsoAccepted": {"meaning": ["raw", "fresh"]}}'
+        WHERE key = 'ja:kanji:生'`,
+    );
+    // The pack changes the glosses, now teaching "fresh" (so that entry is dropped).
+    pack.items.push({
+      key: 'ja:kanji:生',
+      type: 'kanji',
+      level: null,
+      overrides: { meanings: ['life', 'birth', 'fresh'] },
+    });
+    await importPack(pool(), pack);
+    const stored = async () =>
+      (await queryOne<{ overrides: object }>(
+        pool(),
+        `SELECT overrides FROM items WHERE key = 'ja:kanji:生'`,
+      ))!.overrides;
+    expect(await stored()).toEqual({
+      meanings: ['life', 'birth', 'fresh'],
+      alsoAccepted: { meaning: ['raw'] },
+    });
+    // Export writes the kept answer, so a round trip keeps it without duplicating it.
+    const exported = await exportPack(pool(), 'ja-en');
+    expect(exported.items).toContainEqual({
+      key: 'ja:kanji:生',
+      type: 'kanji',
+      level: null,
+      overrides: { meanings: ['life', 'birth', 'fresh'], alsoAccepted: { meaning: ['raw'] } },
+    });
+    await importPack(pool(), exported);
+    expect(await stored()).toEqual({
+      meanings: ['life', 'birth', 'fresh'],
+      alsoAccepted: { meaning: ['raw'] },
+    });
+  });
+
+  it('lets an also-accepted answer the last pack listed follow the pack (#303)', async () => {
+    const pack = await readPack(FIXTURE);
+    const water = pack.items.find((i) => i.key === 'ja:word:水:みず')!;
+    water.data = { ...water.data, alsoAccepted: { reading: ['すい'] } };
+    await importPack(pool(), pack);
+    // Accepting "H2O" copied the merged list, the pack's すい with it, into the overrides.
+    await query(
+      pool(),
+      `UPDATE items SET overrides = overrides ||
+         '{"alsoAccepted": {"reading": ["すい"], "meaning": ["H2O"]}}'::jsonb
+        WHERE key = 'ja:word:水:みず'`,
+    );
+    delete water.data!.alsoAccepted;
+    await importPack(pool(), pack);
+    const row = await queryOne<{ overrides: { alsoAccepted?: object } }>(
+      pool(),
+      `SELECT overrides FROM items WHERE key = 'ja:word:水:みず'`,
+    );
+    expect(row!.overrides.alsoAccepted).toEqual({ meaning: ['H2O'] });
+  });
+
   it('imports a pack linking dataset items on an empty database in the documented order', async () => {
     // FR-227, FR-234: the lesson links KanjiVG kana and a kana-level supplementary JMdict word,
     // and 水 is an override of the JMdict item, so none of them exist before the dataset imports.

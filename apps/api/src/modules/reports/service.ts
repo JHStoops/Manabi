@@ -4,6 +4,7 @@ import {
   getExerciseType,
   gradeResponse,
   idSchema,
+  parseItemData,
   payloadItemIds,
   pluginIdSchema,
   SecondAttemptError,
@@ -11,6 +12,7 @@ import {
   z,
 } from '@manabi/core';
 import type {
+  AcceptScope,
   AnswerReport,
   AnswerReportPage,
   AnswerReportReceipt,
@@ -27,7 +29,8 @@ import type { ScopedUserId } from '../auth/service';
 import type { JsonObject } from '../content/rows';
 import { segment } from '../authoring/lessonEditorService';
 import { insertExercise } from '../authoring/lessonEditorQueries';
-import { stableJson } from '../lessons/service';
+import { setItemOverrides } from '../content/queries';
+import { lessonPinContent, stableJson } from '../lessons/service';
 import * as q from './queries';
 
 // Answer reports (FR-054, FR-229; Product Spec sections 4 and 11). A learner files one from the
@@ -67,13 +70,16 @@ async function findPlayed(
     if (!session) return null;
     const exercise = sessionStateSchema.parse(session.state).exercises.find(same);
     if (!exercise) return null;
+    const played = { type: exercise.type, payload: exercise.payload };
     return {
-      exercise: { type: exercise.type, payload: exercise.payload },
+      exercise: played,
       courseId: session.course_id,
       plugin: session.plugin,
       // A unit test-out has no lesson: accepting pins its exercise at item level.
       lessonId: session.lesson_id,
-      itemId: payloadItemIds(exercise.payload)[0] ?? null,
+      itemId:
+        payloadItemIds(exercise.payload)[0] ??
+        (session.lesson_id === null ? null : await askedAbout(db, session.lesson_id, played)),
     };
   }
   const session = await q.findReviewSession(db, userId, body.session.id);
@@ -87,6 +93,22 @@ async function findPlayed(
     lessonId: null,
     itemId: exercise.itemId,
   };
+}
+
+/**
+ * #303: the one lesson item a generated question names none of is about (a gloss typed in
+ * English has no tiles), found by asking which item its generator could ask it about (#259).
+ * Null when none or several could.
+ */
+async function askedAbout(
+  db: Queryable,
+  lessonId: number,
+  exercise: SessionExercise,
+): Promise<number | null> {
+  const { plugin, content } = await lessonPinContent(db, lessonId);
+  if (!plugin.regenerates) return null;
+  const about = content.items.filter((item) => plugin.regenerates!(exercise, item, content));
+  return about.length === 1 ? about[0]!.id : null;
 }
 
 const toReceipt = (row: q.AnswerReportRow): AnswerReportReceipt => ({
@@ -169,6 +191,20 @@ function decodeCursor(cursor: string): number {
   return id;
 }
 
+/**
+ * FR-229 (#303): where a report's answer can go, the default first. A generated question about
+ * the item alone whose generator takes the item's also-accepted answers: the item only (isolated
+ * questions are not pinned). A sentence-based one: that question first (today's pin, until #286
+ * keys it by sentence), or the item. Every other report: the exercise.
+ */
+function acceptScopes(row: q.InboxReportRow): AcceptScope[] {
+  if (row.exercise_id !== null || row.item_type === null) return ['exercise'];
+  const plugin = languagePlugins.get(row.plugin);
+  const exercise = { type: row.exercise_type, payload: row.exercise_payload };
+  if ((plugin.alsoAcceptedFacet?.(exercise, row.item_type) ?? null) === null) return ['exercise'];
+  return plugin.sentenceTypes?.includes(row.exercise_type) ? ['exercise', 'item'] : ['item'];
+}
+
 function toReport(row: q.InboxReportRow): AnswerReport {
   const accept = Array.isArray(row.current_accept) ? (row.current_accept as unknown[]) : null;
   return {
@@ -190,6 +226,7 @@ function toReport(row: q.InboxReportRow): AnswerReport {
     courseTitle: row.course_title,
     plugin: row.plugin,
     reporter: row.reporter,
+    acceptScopes: acceptScopes(row),
     createdAt: row.created_at.toISOString(),
     resolvedAt: row.resolved_at?.toISOString() ?? null,
   };
@@ -268,21 +305,71 @@ async function targetExercise(db: Queryable, report: q.AnswerReportRow) {
 }
 
 /**
+ * FR-229 (#303): adds the answer to the item's also-accepted answers for the facet the question
+ * asked, in `overrides` (FR-221: kept across re-imports). The list starts from the item's merged
+ * one, so a pack's entries are kept. An answer that already folds to one of them is not added
+ * again; the plugin's item schema checks the rest (FR-228).
+ */
+async function acceptForItem(db: Queryable, report: q.AnswerReportRow): Promise<void> {
+  const item = report.item_id === null ? null : await q.lockItem(db, report.item_id);
+  if (!item || item.archived_at !== null) {
+    throw new AppError('conflict', 'The item was removed; dismiss the report instead');
+  }
+  const plugin = languagePlugins.get(item.plugin);
+  const exercise = { type: report.exercise_type, payload: report.exercise_payload };
+  const facet = plugin.alsoAcceptedFacet?.(exercise, item.type) ?? null;
+  if (facet === null) throw new AppError('conflict', 'This answer cannot be accepted for the item');
+  const merged = { ...item.data, ...item.overrides };
+  const also = isObject(merged.alsoAccepted) ? merged.alsoAccepted : {};
+  const list = Array.isArray(also[facet]) ? (also[facet] as unknown[]) : [];
+  const fold = (text: unknown) => plugin.normalizeAnswer(String(text), {});
+  if (list.some((a) => fold(a) === fold(report.given_answer))) return;
+  const overrides = {
+    ...item.overrides,
+    alsoAccepted: { ...also, [facet]: [...list, report.given_answer] },
+  };
+  try {
+    parseItemData(plugin, item.type, { ...item.data, ...overrides });
+  } catch (err) {
+    if (!(err instanceof z.ZodError)) throw err;
+    throw new AppError('conflict', 'The answer does not fit the item', err.issues);
+  }
+  await setItemOverrides(db, item.key, overrides);
+}
+
+const isObject = (value: unknown): value is JsonObject =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/**
  * FR-229: accepts the report: its answer joins the exercise's accept list, and the report closes.
  * An answer the grader already accepts with the current list (an earlier report added it, or it
  * matches after normalisation) is not added again. A course-language answer gets its tiles
  * segmented as the lesson editor does (DR-12); an answer in the base language has none, like the
- * generated ones. One transaction; resolving is serialized, so concurrent accepts of one
+ * generated ones. `wanted` picks one of the report's accept scopes (#303); the item scope adds
+ * the answer to the item instead. One transaction; resolving is serialized, so concurrent accepts of one
  * generated exercise pin it once.
  */
 export async function acceptReport(
   pool: Pool,
   adminId: ScopedUserId,
   id: number,
+  wanted?: AcceptScope,
 ): Promise<AnswerReport> {
   await withTransaction(pool, async (db) => {
     await q.lockResolving(db);
     const report = await openReport(db, id);
+    const scopes = acceptScopes((await q.findInboxReport(db, id))!);
+    const scope = wanted ?? scopes[0]!;
+    if (!scopes.includes(scope)) {
+      throw new AppError('validation_failed', 'This report cannot be accepted that way', [
+        { location: 'body', path: ['scope'], message: `Expected one of: ${scopes.join(', ')}` },
+      ]);
+    }
+    if (scope === 'item') {
+      await acceptForItem(db, report);
+      await q.resolveReport(db, { id, status: 'accepted', resolvedBy: adminId });
+      return;
+    }
     const exercise = await targetExercise(db, report);
     const payload = structuredClone(exercise.payload);
     const accept = Array.isArray(payload.accept) ? (payload.accept as JsonObject[]) : null;

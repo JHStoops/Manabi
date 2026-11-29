@@ -54,6 +54,18 @@ export const answerReportReceiptSchema = z.object({
 export type AnswerReportReceipt = z.infer<typeof answerReportReceiptSchema>;
 
 /** FR-229: one report in the author inbox. */
+/**
+ * FR-229 (#303): where accepting puts the answer. `item`: the item's also-accepted answers for
+ * the facet asked, so every question about the item alone accepts it. `exercise`: the stored
+ * exercise's accept list (a generated one is pinned first).
+ */
+export const acceptScopeSchema = z.enum(['item', 'exercise']);
+export type AcceptScope = z.infer<typeof acceptScopeSchema>;
+
+/** `POST /authoring/reports/:id/accept`: the report's default scope (its first) when left out. */
+export const acceptReportRequestSchema = z.object({ scope: acceptScopeSchema.optional() }).strict();
+export type AcceptReportRequest = z.infer<typeof acceptReportRequestSchema>;
+
 export const answerReportSchema = z.object({
   id: idSchema,
   status: answerReportStatusSchema,
@@ -73,6 +85,8 @@ export const answerReportSchema = z.object({
   plugin: pluginIdSchema,
   /** Null once the reporter's account is deleted (DR-07). */
   reporter: z.string().nullable(),
+  /** FR-229 (#303): the scopes accepting can use, the default first. */
+  acceptScopes: z.array(acceptScopeSchema).min(1),
   createdAt: timestampSchema,
   resolvedAt: timestampSchema.nullable(),
 });

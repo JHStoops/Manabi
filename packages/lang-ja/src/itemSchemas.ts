@@ -1,4 +1,5 @@
 import { LONG_TEXT, z } from '@manabi/core';
+import { normalizeAnswer, toHiragana } from './answer';
 
 /**
  * DR-06: Japanese item `data` schemas, keyed by item type. The item envelope (key, type, level,
@@ -13,18 +14,58 @@ const katakana = /^[゠-ヿ]+$/u;
 /** Kana, plus '.' marking okurigana and '-' marking a prefix or suffix (KANJIDIC2 style). */
 const kanaReading = /^[-.ぁ-ゟ゠-ヿ]+$/u;
 
+/**
+ * FR-229 (#303): answers also accepted for one facet of an item, in questions about the item
+ * alone. They are never prompts, options or teaching text, so they are kept apart from what the
+ * item teaches. Keys are the facets whose answers are the item's meaning or reading.
+ */
+const answers = z
+  .array(z.string().regex(/^\S(.*\S)?$/su, 'No spaces around the answer'))
+  .optional();
+
+const fold = (answer: string) => normalizeAnswer(answer, {});
+
+/**
+ * FR-228: each also-accepted answer differs (as answers compare) from the others and from what
+ * the item teaches for that facet.
+ */
+function checkAlsoAccepted(
+  also: Partial<Record<string, string[]>> | undefined,
+  taught: Record<string, readonly string[]>,
+  ctx: z.RefinementCtx,
+) {
+  for (const [facet, list] of Object.entries(also ?? {})) {
+    const seen = new Set((taught[facet] ?? []).map(fold));
+    list?.forEach((answer, i) => {
+      const key = fold(answer);
+      if (seen.has(key)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Already accepted',
+          path: ['alsoAccepted', facet, i],
+        });
+      }
+      seen.add(key);
+    });
+  }
+}
+
 /** One hiragana or katakana character (or digraph such as きゃ) and its romaji. */
 export const kanaDataSchema = z
   .object({
     character: text.max(3),
     script: z.enum(['hiragana', 'katakana']),
     romaji: z.string().regex(/^[a-z-]+$/),
+    alsoAccepted: z.object({ reading: answers }).strict().optional(),
   })
   .strict()
   .refine((kana) => (kana.script === 'hiragana' ? hiragana : katakana).test(kana.character), {
     message: 'Character does not match its script',
     path: ['character'],
-  });
+  })
+  .superRefine((kana, ctx) =>
+    checkAlsoAccepted(kana.alsoAccepted, { reading: [kana.romaji] }, ctx),
+  );
 export type KanaData = z.infer<typeof kanaDataSchema>;
 
 /** A kanji: meanings (primary first), on and kun readings, stroke count and components. */
@@ -40,8 +81,12 @@ export const kanjiDataSchema = z
      * `component` are authoritative for links between course items.
      */
     components: z.array(text).default([]),
+    alsoAccepted: z.object({ meaning: answers }).strict().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((kanji, ctx) =>
+    checkAlsoAccepted(kanji.alsoAccepted, { meaning: kanji.meanings }, ctx),
+  );
 export type KanjiData = z.infer<typeof kanjiDataSchema>;
 
 /**
@@ -59,8 +104,19 @@ export const wordDataSchema = z
           .strict(),
       )
       .min(1),
+    alsoAccepted: z.object({ meaning: answers, reading: answers }).strict().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((word, ctx) =>
+    checkAlsoAccepted(
+      word.alsoAccepted,
+      {
+        meaning: word.senses.flatMap((s) => s.meanings),
+        reading: [word.reading, toHiragana(word.reading)],
+      },
+      ctx,
+    ),
+  );
 export type WordData = z.infer<typeof wordDataSchema>;
 
 /** One formation row: a word type, its form and a worked example (Product Spec section 6). */

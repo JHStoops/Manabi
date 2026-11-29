@@ -24602,6 +24602,11 @@
                           "courseTitle": { "type": "string" },
                           "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
                           "reporter": { "nullable": true, "type": "string" },
+                          "acceptScopes": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": { "type": "string", "enum": ["item", "exercise"] }
+                          },
                           "createdAt": {
                             "type": "string",
                             "format": "date-time",
@@ -24628,6 +24633,7 @@
                           "courseTitle",
                           "plugin",
                           "reporter",
+                          "acceptScopes",
                           "createdAt",
                           "resolvedAt"
                         ],
@@ -24852,14 +24858,18 @@
     },
     "/api/v1/authoring/reports/{id}/accept": {
       "post": {
-        "summary": "Accept a report: add its answer to the exercise's accept list",
+        "summary": "Accept a report: add its answer to the item's or the exercise's accepted answers",
         "tags": ["authoring"],
-        "description": "A generated exercise is pinned first (into the lesson it was played in, or at item level for reviews and test-outs), so the accept list persists.",
+        "description": "`scope` is one of the report's `acceptScopes` (default: its first). `item` adds the answer to the item's also-accepted answers for the facet asked (FR-229). `exercise` adds it to the accept list; a generated exercise is pinned first (into the lesson it was played in, or at item level for reviews and test-outs), so the list persists.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "nullable": true, "type": "object", "properties": {} }
+              "schema": {
+                "type": "object",
+                "properties": { "scope": { "type": "string", "enum": ["item", "exercise"] } },
+                "additionalProperties": false
+              }
             }
           }
         },
@@ -24924,6 +24934,11 @@
                     "courseTitle": { "type": "string" },
                     "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
                     "reporter": { "nullable": true, "type": "string" },
+                    "acceptScopes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": { "type": "string", "enum": ["item", "exercise"] }
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time",
@@ -24950,6 +24965,7 @@
                     "courseTitle",
                     "plugin",
                     "reporter",
+                    "acceptScopes",
                     "createdAt",
                     "resolvedAt"
                   ],
@@ -25234,6 +25250,11 @@
                     "courseTitle": { "type": "string" },
                     "plugin": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
                     "reporter": { "nullable": true, "type": "string" },
+                    "acceptScopes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": { "type": "string", "enum": ["item", "exercise"] }
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time",
@@ -25260,6 +25281,7 @@
                     "courseTitle",
                     "plugin",
                     "reporter",
+                    "acceptScopes",
                     "createdAt",
                     "resolvedAt"
                   ],

@@ -395,6 +395,15 @@ export const en = {
       answer: 'Reported answer:',
       acceptList: 'Accepted now:',
       generated: 'Generated exercise: accepting pins it, so the answer is kept.',
+      // #303: an answer accepted for the item counts in every question about the item alone.
+      forItem:
+        'A question about the item alone: accepting adds the answer to the item, so every such question accepts it.',
+      scope: 'Accept for',
+      scopes: {
+        exercise: 'This sentence only',
+        item: 'This item, wherever it is asked alone',
+      },
+      acceptedForItem: '{{answer}} is now accepted for the item.',
       accept: 'Accept {{answer}}',
       acceptShort: 'Accept',
       dismiss: 'Dismiss {{answer}}',

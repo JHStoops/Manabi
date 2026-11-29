@@ -52,6 +52,7 @@ import {
   replaceRelatedLinks,
   replaceSentenceItems,
   replaceSupplementaryWords,
+  listItemsByKeys,
   setImportedItemOverrides,
   updatePackSentence,
   upsertAuthoredExercise,
@@ -167,6 +168,46 @@ function mergeAcceptedAnswers(
     texts.add(answer.text);
     payload.accept.push(answer);
     kept.push(answer.text);
+  }
+  return kept;
+}
+
+/**
+ * FR-221, FR-229 (#303): answers accepted for an item from reports live in its stored
+ * `overrides.alsoAccepted`, which the pack's overrides would replace. Each stored entry the
+ * pack's merged item lacks is added to the pack's overrides, unless the item's new data rejects
+ * it (it is now taught, or its facet is gone); the overrides to store are returned. Accepting a
+ * report copies the item's merged list into `overrides`, so an entry the stored `data` (the last
+ * pack's) lists came from the pack, and follows it.
+ */
+// shortcut: an entry deleted from the pack file survives while the server still has it (remove it
+// in the item editor); upgrade with a source marker like #251's if authors delete them in git.
+function keepAlsoAccepted(
+  plugin: LanguagePlugin,
+  type: string,
+  data: JsonObject,
+  overrides: JsonObject,
+  stored: { data: JsonObject; overrides: JsonObject } | undefined,
+): JsonObject {
+  const alsoOf = (o: JsonObject | undefined) => (isObject(o?.alsoAccepted) ? o.alsoAccepted : {});
+  const fromPack = alsoOf(stored?.data);
+  let kept = overrides;
+  for (const [facet, answers] of Object.entries(alsoOf(stored?.overrides))) {
+    const packed = Array.isArray(fromPack[facet]) ? (fromPack[facet] as unknown[]) : [];
+    for (const answer of Array.isArray(answers) ? answers : []) {
+      if (packed.includes(answer)) continue;
+      const merged = { ...data, ...kept };
+      const also = isObject(merged.alsoAccepted) ? merged.alsoAccepted : {};
+      const list = Array.isArray(also[facet]) ? (also[facet] as unknown[]) : [];
+      if (list.includes(answer)) continue;
+      const next = { ...kept, alsoAccepted: { ...also, [facet]: [...list, answer] } };
+      try {
+        parseItemData(plugin, type, { ...data, ...next });
+        kept = next;
+      } catch (err) {
+        if (!(err instanceof ZodError)) throw err;
+      }
+    }
   }
   return kept;
 }
@@ -386,7 +427,24 @@ export async function importPack(
       if (structureOnly) return;
 
       // Items first: lessons, links and tiles refer to them.
-      for (const item of pack.items) {
+      const storedItems = new Map(
+        (
+          await listItemsByKeys(
+            db,
+            courseId,
+            pack.items.map((i) => i.key),
+          )
+        ).map((i) => [i.key, i]),
+      );
+      for (const packItem of pack.items) {
+        const stored = storedItems.get(packItem.key);
+        const data = packItem.data ?? stored?.data;
+        const item = data
+          ? {
+              ...packItem,
+              overrides: keepAlsoAccepted(plugin, packItem.type, data, packItem.overrides, stored),
+            }
+          : packItem;
         if (item.data) {
           const id = await upsertAuthoredItem(db, {
             courseId,
