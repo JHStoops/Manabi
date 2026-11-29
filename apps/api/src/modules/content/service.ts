@@ -176,7 +176,9 @@ function mergeAcceptedAnswers(
  * FR-221, FR-229 (#303): answers accepted for an item from reports live in its stored
  * `overrides.alsoAccepted`, which the pack's overrides would replace. Each stored entry the
  * pack's merged item lacks is added to the pack's overrides, unless the item's new data rejects
- * it (it is now taught, or its facet is gone); the overrides to store are returned.
+ * it (it is now taught, or its facet is gone); the overrides to store are returned. Accepting a
+ * report copies the item's merged list into `overrides`, so an entry the stored `data` (the last
+ * pack's) lists came from the pack, and follows it.
  */
 // shortcut: an entry deleted from the pack file survives while the server still has it (remove it
 // in the item editor); upgrade with a source marker like #251's if authors delete them in git.
@@ -185,12 +187,15 @@ function keepAlsoAccepted(
   type: string,
   data: JsonObject,
   overrides: JsonObject,
-  stored: JsonObject | undefined,
+  stored: { data: JsonObject; overrides: JsonObject } | undefined,
 ): JsonObject {
-  const storedAlso = isObject(stored?.alsoAccepted) ? stored.alsoAccepted : {};
+  const alsoOf = (o: JsonObject | undefined) => (isObject(o?.alsoAccepted) ? o.alsoAccepted : {});
+  const fromPack = alsoOf(stored?.data);
   let kept = overrides;
-  for (const [facet, answers] of Object.entries(storedAlso)) {
+  for (const [facet, answers] of Object.entries(alsoOf(stored?.overrides))) {
+    const packed = Array.isArray(fromPack[facet]) ? (fromPack[facet] as unknown[]) : [];
     for (const answer of Array.isArray(answers) ? answers : []) {
+      if (packed.includes(answer)) continue;
       const merged = { ...data, ...kept };
       const also = isObject(merged.alsoAccepted) ? merged.alsoAccepted : {};
       const list = Array.isArray(also[facet]) ? (also[facet] as unknown[]) : [];
@@ -437,13 +442,7 @@ export async function importPack(
         const item = data
           ? {
               ...packItem,
-              overrides: keepAlsoAccepted(
-                plugin,
-                packItem.type,
-                data,
-                packItem.overrides,
-                stored?.overrides,
-              ),
+              overrides: keepAlsoAccepted(plugin, packItem.type, data, packItem.overrides, stored),
             }
           : packItem;
         if (item.data) {

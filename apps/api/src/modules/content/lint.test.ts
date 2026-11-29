@@ -102,6 +102,7 @@ describe('pack lint file checks', () => {
       ['{ meaning: [Cold Water] }', 'alsoAccepted.meaning.0'],
       ['{ reading: [みず] }', 'alsoAccepted.reading.0'],
       ['{ usage: [x] }', 'alsoAccepted'],
+      ['{ meaning: [" raw"] }', 'alsoAccepted.meaning.0'],
     ]) {
       expect(await lintPack(await field(bad!), null)).toEqual([
         expect.stringContaining(`items/word.yaml:4: item ja:word:水:みず: data.${path}: `),

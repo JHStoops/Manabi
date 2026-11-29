@@ -19,7 +19,9 @@ const kanaReading = /^[-.ぁ-ゟ゠-ヿ]+$/u;
  * alone. They are never prompts, options or teaching text, so they are kept apart from what the
  * item teaches. Keys are the facets whose answers are the item's meaning or reading.
  */
-const answers = z.array(z.string().trim().min(1)).optional();
+const answers = z
+  .array(z.string().regex(/^\S(.*\S)?$/su, 'No spaces around the answer'))
+  .optional();
 
 const fold = (answer: string) => normalizeAnswer(answer, {});
 

@@ -742,6 +742,27 @@ describeWithDb('content packs', () => {
     });
   });
 
+  it('lets an also-accepted answer the last pack listed follow the pack (#303)', async () => {
+    const pack = await readPack(FIXTURE);
+    const water = pack.items.find((i) => i.key === 'ja:word:水:みず')!;
+    water.data = { ...water.data, alsoAccepted: { reading: ['すい'] } };
+    await importPack(pool(), pack);
+    // Accepting "H2O" copied the merged list, the pack's すい with it, into the overrides.
+    await query(
+      pool(),
+      `UPDATE items SET overrides = overrides ||
+         '{"alsoAccepted": {"reading": ["すい"], "meaning": ["H2O"]}}'::jsonb
+        WHERE key = 'ja:word:水:みず'`,
+    );
+    delete water.data!.alsoAccepted;
+    await importPack(pool(), pack);
+    const row = await queryOne<{ overrides: { alsoAccepted?: object } }>(
+      pool(),
+      `SELECT overrides FROM items WHERE key = 'ja:word:水:みず'`,
+    );
+    expect(row!.overrides.alsoAccepted).toEqual({ meaning: ['H2O'] });
+  });
+
   it('imports a pack linking dataset items on an empty database in the documented order', async () => {
     // FR-227, FR-234: the lesson links KanjiVG kana and a kana-level supplementary JMdict word,
     // and 水 is an override of the JMdict item, so none of them exist before the dataset imports.
