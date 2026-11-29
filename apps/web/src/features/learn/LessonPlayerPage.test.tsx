@@ -474,6 +474,27 @@ describe('LessonPlayerPage', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/cannot play this course/);
   });
 
+  it('names the taught answer when an also-accepted answer is right, only then (FR-229, #304)', async () => {
+    // The mocked plugin checks only the first entry, so the also entry leads the list here.
+    const typed = (accept: object[]) => ({
+      type: 'typed_answer',
+      payload: { prompt: 'Sei', answerLanguage: 'base', accept },
+    });
+    const life = { text: 'life', tiles: [] };
+    const raw = { text: 'raw', tiles: [], source: 'also' };
+    show(
+      jest.fn(() =>
+        Promise.resolve({ ...session, exercises: [typed([raw, life]), typed([life, raw])] }),
+      ),
+    );
+    await startExercises();
+    await answer('raw');
+    expect(status()).toBe('✓Correct. Also means: life');
+    fireEvent.click(button('Continue'));
+    await answer('life');
+    expect(status()).toBe('✓Correct!');
+  });
+
   it('counts wrong-then-right as correct and re-queues an exercise wrong twice', async () => {
     const api = show();
     await startExercises();

@@ -36,6 +36,7 @@ function water(overrides: Record<string, unknown> = {}): AuthoringItem {
       { name: 'kunReadings', kind: 'textList', optional: false },
       { name: 'strokeCount', kind: 'number', optional: false },
       { name: 'components', kind: 'textList', optional: true },
+      { name: 'alsoAccepted', kind: 'textLists', optional: true, keys: ['meaning', 'reading'] },
     ],
     related: [],
   };
@@ -108,6 +109,39 @@ describe('ItemEditor', () => {
       body: { overrides: { meanings: ['water', 'aqua'] } },
     });
     expect(screen.getByLabelText(/^meanings/)).toHaveProperty('value', 'water\naqua');
+  });
+
+  it('adds and removes an also-accepted answer per facet (FR-229, #304)', async () => {
+    const api = await open(water());
+    fireEvent.change(screen.getByLabelText('Add an answer for meaning'), {
+      target: { value: ' liquid ' },
+    });
+    const [addMeaning] = screen.getAllByRole('button', { name: 'Add' });
+    fireEvent.click(addMeaning!);
+    expect(
+      within(screen.getByRole('list', { name: 'Also accepted for meaning' })).getByText('liquid'),
+    ).toBeTruthy();
+    expect(screen.queryAllByRole('listitem', { name: /reading/ })).toHaveLength(0);
+
+    const saved = { meaning: ['liquid'] };
+    api.PATCH.mockResolvedValueOnce(water({ alsoAccepted: saved }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(api.PATCH).toHaveBeenCalledTimes(1));
+    expect(api.PATCH).toHaveBeenCalledWith('/api/v1/authoring/items/{id}', {
+      params: { path: { id: '3' } },
+      body: { overrides: { alsoAccepted: saved } },
+    });
+
+    // Removing the last entry saves an empty map, replacing the stored override.
+    fireEvent.click(screen.getByRole('button', { name: 'Remove liquid' }));
+    expect(screen.queryByText('liquid')).toBeNull();
+    api.PATCH.mockResolvedValueOnce(water());
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(api.PATCH).toHaveBeenCalledTimes(2));
+    expect(api.PATCH).toHaveBeenLastCalledWith('/api/v1/authoring/items/{id}', {
+      params: { path: { id: '3' } },
+      body: { overrides: { alsoAccepted: {} } },
+    });
   });
 
   it('clears an override, bringing back the imported value', async () => {
