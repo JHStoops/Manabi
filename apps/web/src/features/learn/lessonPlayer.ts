@@ -71,9 +71,12 @@ function advance(state: PlayerState, card: number, queue: number[]): PlayerState
   return { ...state, phase: queue.length ? 'answering' : 'completing', card, queue };
 }
 
-/** Skips the current exercise if it is a listening one the learner can't hear now. */
+/**
+ * Skips the current exercise if it is a listening one the learner can't hear now, and no answer
+ * was checked yet: a wrong first try is never turned into a skip.
+ */
 const skipCurrent = (state: PlayerState) =>
-  state.phase === 'answering' && blocked(state, state.queue[0])
+  state.phase === 'answering' && state.attempts.length === 0 && blocked(state, state.queue[0])
     ? advance(state, state.card, state.queue)
     : state;
 

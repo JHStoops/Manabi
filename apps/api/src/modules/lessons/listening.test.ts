@@ -177,6 +177,34 @@ describeWithDb('listening lessons API', () => {
     expect(await sql(`SELECT 1 FROM item_progress WHERE user_id = $1`, [userId])).toEqual([]);
   });
 
+  it('accepts skip markers in a unit test-out, leaving them out of its accuracy (FR-134, FR-024)', async () => {
+    const { courseId, lesson } = await seed();
+    const { userId, session } = await learner(courseId);
+    await completeEarlier(userId, [lesson.v0!]);
+    const [unit] = await sql(`SELECT unit_id AS id FROM lessons WHERE id = $1`, [lesson.l]);
+    const started = await app.inject({
+      method: 'POST',
+      url: `/api/v1/units/${unit!.id}/test-out`,
+      ...session,
+    });
+    expect(started.statusCode).toBe(200);
+    const body = started.json<{ id: number; exercises: SessionExercise[] }>();
+    const listening = body.exercises.filter((e) => ['listen_choose', 'dictation'].includes(e.type));
+    expect(listening.length).toBeGreaterThan(0);
+    const done = await app.inject({
+      method: 'POST',
+      url: `/api/v1/test-out-sessions/${body.id}/complete`,
+      ...session,
+      payload: {
+        responses: body.exercises.map((e) =>
+          listening.includes(e) ? { skipped: true } : { attempts: [rightAnswer(e)] },
+        ),
+      },
+    });
+    expect(done.statusCode).toBe(200);
+    expect(done.json()).toMatchObject({ accuracy: 100, passed: true });
+  });
+
   it('rejects a skip marker for an exercise that is not a listening one (FR-134)', async () => {
     const { courseId, lesson } = await seed();
     const { session } = await learner(courseId);

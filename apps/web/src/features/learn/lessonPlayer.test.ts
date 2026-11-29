@@ -271,9 +271,11 @@ describe('lessonPlayerReducer', () => {
       const s = session(0, 4);
       s.exercises[0] = { type: 'dictation', payload: {} };
       s.exercises[2] = { type: 'listen_choose', payload: {} };
-      let state = reduce(reduce(loaded(s), next), answered('x'));
-      state = reduce(state, wrong); // a wrong first try is not counted once skipped
-      state = reduce(state, { type: 'listeningOff', off: true });
+      const tried = reduce(reduce(reduce(loaded(s), next), answered('x')), wrong);
+      // A wrong first try is never turned into a skip: the second try still counts.
+      const off = { type: 'listeningOff', off: true } as const;
+      expect(reduce(tried, off)).toMatchObject({ phase: 'answering', queue: [0, 1, 2, 3] });
+      let state = reduce(reduce(loaded(s), next), off);
       expect(state).toMatchObject({ phase: 'answering', queue: [1, 2, 3], answer: undefined });
       state = right(state);
       expect(state.queue).toEqual([3]);

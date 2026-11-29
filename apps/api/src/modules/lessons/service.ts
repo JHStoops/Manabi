@@ -649,7 +649,8 @@ function fillExercises(
     // target before every new item is covered.
     for (let added = true; added && exercises.length < target;) {
       added = false;
-      for (let k = 0; k < types * items; k++) {
+      // Stops at the target, so a lesson over many taught items (listening) stays fast (NFR-02).
+      for (let k = 0; k < types * items && exercises.length < target; k++) {
         const generate = generators[k % types]!;
         const item = newItems[(k + Math.floor(k / lcm)) % items]!;
         for (const e of generate(item, context) as SessionExercise[]) {

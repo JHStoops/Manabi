@@ -322,11 +322,11 @@ function TeachingCard(props: {
 }
 
 /** FR-135: tells the player whether the device can speak, so it drops listening exercises. */
-/** FR-134: until when the learner can't listen; kept across lessons and reloads. */
-const SKIP_KEY = 'manabi.listeningSkippedUntil';
-function storedSkip(): number {
+/** FR-134: until when this learner can't listen; kept across lessons and reloads, per user. */
+const skipKey = (userId: number | undefined) => `manabi.listeningSkippedUntil.${userId ?? ''}`;
+function storedSkip(key: string): number {
   try {
-    return Number(localStorage.getItem(SKIP_KEY)) || 0;
+    return Number(localStorage.getItem(key)) || 0;
   } catch {
     return 0; // Storage blocked: the skip lasts this page only.
   }
@@ -337,10 +337,19 @@ function storedSkip(): number {
  * listen now, and offers "can't listen now" on a listening exercise (`offer`). The skip lasts 15
  * minutes; skipped exercises are no answers, so they cost no accuracy.
  */
-function ListeningGate({ dispatch, offer }: { dispatch: Dispatch<PlayerAction>; offer: boolean }) {
+function ListeningGate({
+  dispatch,
+  offer,
+  userId,
+}: {
+  dispatch: Dispatch<PlayerAction>;
+  offer: boolean;
+  userId: number | undefined;
+}) {
   const { t } = useTranslation();
   const { canSpeak } = useSpeech();
-  const [until, setUntil] = useState(storedSkip);
+  const key = skipKey(userId);
+  const [until, setUntil] = useState(() => storedSkip(key));
   useEffect(() => dispatch({ type: 'canSpeak', canSpeak }), [dispatch, canSpeak]);
   useEffect(() => {
     const left = until - Date.now();
@@ -356,7 +365,7 @@ function ListeningGate({ dispatch, offer }: { dispatch: Dispatch<PlayerAction>; 
       onClick={() => {
         const next = Date.now() + LISTENING_SKIP_MS;
         try {
-          localStorage.setItem(SKIP_KEY, String(next));
+          localStorage.setItem(key, String(next));
         } catch {
           // Storage blocked: the skip lasts this page only.
         }
@@ -547,17 +556,45 @@ export default function LessonPlayerPage({
     if (reviewOver) flush();
     return flush;
   }, [reviewOver, celebrate]);
+  // FR-134, FR-135: a skipped review exercise is saved as a skip, so the item moves on its other
+  // facets (owner decision on #68). Skips are saved in order, and answer saves wait for them, so
+  // the server sees a word's listening skip before its other answers settle the word. A failed
+  // skip is sent again on the next change (an answer, or Retry).
+  const postedSkips = useRef(new Set<number>());
+  const skipsSaved = useRef<Promise<unknown>>(Promise.resolve());
+  useEffect(() => {
+    if (!review || !session || !('id' in session)) return;
+    responses.forEach((response, index) => {
+      if (!response || !('skipped' in response) || postedSkips.current.has(index)) return;
+      postedSkips.current.add(index);
+      const post = skipsSaved.current
+        .catch(() => undefined)
+        .then(() =>
+          api.POST('/api/v1/review-sessions/{id}/answers', {
+            params: { path: { id: String(session.id) } },
+            body: { index, skipped: true },
+          }),
+        );
+      skipsSaved.current = post;
+      post.catch((err: unknown) => {
+        postedSkips.current.delete(index);
+        dispatch({ type: 'failed', error: err });
+      });
+    });
+  }, [api, review, session, responses, saveTry]);
   useEffect(() => {
     if (!review || phase !== 'feedback' || !session || !exercise || exerciseIndex === undefined)
       return;
     const key = `${state.step}:${saveTry}`;
     if (savedStep.current === key) return;
     savedStep.current = key;
-    api
-      .POST('/api/v1/review-sessions/{id}/answers', {
-        params: { path: { id: String((session as ReviewSession).id) } },
-        body: { index: exerciseIndex, response: responses[exerciseIndex] as ExerciseResponse },
-      })
+    skipsSaved.current
+      .then(() =>
+        api.POST('/api/v1/review-sessions/{id}/answers', {
+          params: { path: { id: String((session as ReviewSession).id) } },
+          body: { index: exerciseIndex, response: responses[exerciseIndex] as ExerciseResponse },
+        }),
+      )
       .then(
         (result) => {
           setSavedAt(state.step);
@@ -581,40 +618,28 @@ export default function LessonPlayerPage({
       );
   }, [api, review, phase, state.step, saveTry]);
   // FR-135 (owner decision on #68): without a device voice, a listening exercise plays if its
-  // server clip loads; each clip is tried once, and the browser keeps it for the play.
-  const triedClips = useRef(new Set<number>());
+  // server clip loads. Only the exercise up next is tried, so a voice that loads a moment late
+  // (Chrome) costs at most one clip; the browser keeps the clip for the play.
+  const clipTried = exerciseIndex === undefined ? true : state.clips[exerciseIndex] !== undefined;
   useEffect(() => {
-    if (!session || state.canSpeak) return;
-    session.exercises.forEach((e, index) => {
-      if (!LISTENING_EXERCISE_TYPES.includes(e.type) || triedClips.current.has(index)) return;
-      triedClips.current.add(index);
-      const owner = audioOwner(e.payload.audio);
-      const loaded = owner
-        ? fetch(clipUrl(owner)).then(
-            (r) => r.ok,
-            () => false,
-          )
-        : Promise.resolve(false);
-      void loaded.then((playable) => dispatch({ type: 'clipChecked', index, playable }));
-    });
-  }, [session, state.canSpeak]);
+    if (state.canSpeak || clipTried || !exercise || exerciseIndex === undefined) return;
+    if (!LISTENING_EXERCISE_TYPES.includes(exercise.type)) return;
+    let current = true;
+    const owner = audioOwner(exercise.payload.audio);
+    const loaded = owner
+      ? fetch(clipUrl(owner)).then(
+          (r) => r.ok,
+          () => false,
+        )
+      : Promise.resolve(false);
+    void loaded.then(
+      (playable) => current && dispatch({ type: 'clipChecked', index: exerciseIndex, playable }),
+    );
+    return () => {
+      current = false;
+    };
+  }, [state.canSpeak, clipTried, exercise, exerciseIndex]);
 
-  // FR-134, FR-135: a skipped review exercise is saved as a skip, so the item moves on its other
-  // facets (owner decision on #68).
-  const postedSkips = useRef(new Set<number>());
-  useEffect(() => {
-    if (!review || !session || !('id' in session)) return;
-    responses.forEach((response, index) => {
-      if (!response || !('skipped' in response) || postedSkips.current.has(index)) return;
-      postedSkips.current.add(index);
-      api
-        .POST('/api/v1/review-sessions/{id}/answers', {
-          params: { path: { id: String(session.id) } },
-          body: { index, skipped: true },
-        })
-        .catch((err: unknown) => dispatch({ type: 'failed', error: err }));
-    });
-  }, [api, review, session, responses]);
   const onAnswer = useCallback((answer: unknown) => dispatch({ type: 'answered', answer }), []);
 
   // Focus management: a new screen focuses its content, feedback focuses Continue.
@@ -937,8 +962,14 @@ export default function LessonPlayerPage({
         )}
         {session && (
           <ListeningGate
+            key={user?.id}
             dispatch={dispatch}
-            offer={phase === 'answering' && LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')}
+            userId={user?.id}
+            offer={
+              phase === 'answering' &&
+              state.attempts.length === 0 &&
+              LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')
+            }
           />
         )}
         {showAction && (

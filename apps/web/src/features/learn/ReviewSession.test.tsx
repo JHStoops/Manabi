@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { TEST_EXERCISE_TYPE } from '@manabi/core/src/testExerciseType';
@@ -67,6 +67,11 @@ function show(answers: jest.Mock, started: object = session) {
 }
 
 const button = (name: string) => screen.getByRole('button', { name });
+/** Continue once the server has the answer (it waits for the save). */
+async function continueSaved() {
+  await waitFor(() => expect(button('Continue').getAttribute('aria-disabled')).toBe('false'));
+  fireEvent.click(button('Continue'));
+}
 async function answer(text: string) {
   fireEvent.change(await screen.findByRole('textbox'), { target: { value: text } });
   fireEvent.click(button('Check'));
@@ -127,13 +132,12 @@ describe('review session', () => {
       expect.objectContaining({ params: { path: { id: '5' } } }),
     );
 
-    fireEvent.click(button('Continue'));
+    await continueSaved();
     await answer('a2');
-    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    await continueSaved();
     await answer('a1'); // the retry of the first exercise, as a new index
-    await screen.findByRole('button', { name: 'Continue' });
+    await continueSaved();
     expect(answers.mock.calls[2]![0]).toMatchObject({ index: 2 });
-    fireEvent.click(button('Continue'));
     expect(await screen.findByRole('heading', { name: 'Review complete' })).toBeTruthy();
     expect(screen.getByText('Accuracy 50%')).toBeTruthy();
     expect(screen.getByText('+2 XP')).toBeTruthy();
