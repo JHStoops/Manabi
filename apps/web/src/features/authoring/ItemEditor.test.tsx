@@ -116,6 +116,8 @@ describe('ItemEditor', () => {
     fireEvent.change(screen.getByLabelText('Add an answer for meaning'), {
       target: { value: ' liquid ' },
     });
+    fireEvent.keyDown(screen.getByLabelText('Add an answer for meaning'), { key: 'Enter' });
+    expect(screen.getAllByText('liquid')).toHaveLength(1);
     const [addMeaning] = screen.getAllByRole('button', { name: 'Add' });
     fireEvent.click(addMeaning!);
     expect(

@@ -211,6 +211,15 @@ function AlsoAccepted({
               <input
                 value={drafts[key] ?? ''}
                 onChange={(e) => setDrafts((d) => ({ ...d, [key]: e.target.value }))}
+                // Enter adds the answer; it must not save the whole item with the draft lost.
+                onKeyDown={(e) => {
+                  if (e.key !== 'Enter') return;
+                  e.preventDefault();
+                  if (draft && !list.includes(draft)) {
+                    set(key, [...list, draft]);
+                    setDrafts((d) => ({ ...d, [key]: '' }));
+                  }
+                }}
               />
             </label>
             <Button

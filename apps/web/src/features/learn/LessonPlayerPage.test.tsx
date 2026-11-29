@@ -489,7 +489,7 @@ describe('LessonPlayerPage', () => {
     );
     await startExercises();
     await answer('raw');
-    expect(status()).toBe('✓Correct. Also means: life');
+    expect(status()).toBe('✓Correct. The taught answer is: life');
     fireEvent.click(button('Continue'));
     await answer('life');
     expect(status()).toBe('✓Correct!');

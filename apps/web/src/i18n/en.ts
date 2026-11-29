@@ -630,7 +630,7 @@ export const en = {
     check: 'Check',
     continue: 'Continue',
     correct: 'Correct!',
-    correctAlso: 'Correct. Also means: {{answer}}',
+    correctAlso: 'Correct. The taught answer is: {{answer}}',
     tryAgain: 'Not quite, try once more.',
     wrong: 'Not quite. The answer is: {{answer}}',
     gradeFailed: 'This answer could not be checked. Change it and try again, or leave the lesson.',

@@ -29,9 +29,10 @@ registerExerciseType({
     const testsKanji = payload.testsKanji ?? false;
     const check = plugin.checkAnswer(answer, payload.accept, testsKanji);
     if (check.result === 'wrong') return { ...check, feedback: payload.accept[0]!.text };
+    if (check.result !== 'correct') return check;
     // FR-229 (#304): an answer accepted only through the item's also-accepted list is correct,
     // and feedback names what the item teaches.
-    const taught = payload.accept.filter((entry) => entry.source !== 'also');
+    const taught = payload.accept.filter((entry) => !entry.source);
     if (
       taught.length < payload.accept.length &&
       plugin.checkAnswer(answer, taught, testsKanji).result === 'wrong'
