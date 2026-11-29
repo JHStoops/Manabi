@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { TEST_EXERCISE_TYPE } from '@manabi/core/src/testExerciseType';
@@ -67,12 +67,35 @@ function show(answers: jest.Mock, started: object = session) {
 }
 
 const button = (name: string) => screen.getByRole('button', { name });
+/** Continue once the server has the answer (it waits for the save). */
+async function continueSaved() {
+  await waitFor(() => expect(button('Continue').getAttribute('aria-disabled')).toBe('false'));
+  fireEvent.click(button('Continue'));
+}
 async function answer(text: string) {
   fireEvent.change(await screen.findByRole('textbox'), { target: { value: text } });
   fireEvent.click(button('Check'));
 }
 
 describe('review session', () => {
+  it('saves a listening exercise as skipped when the device has no voice (FR-135, #68)', async () => {
+    const answers = jest.fn().mockResolvedValue({
+      correct: true,
+      stage: 2,
+      xpEarned: 1,
+      retryIndex: null,
+      achievements: [],
+    });
+    const listening = { ...exercise(1), type: 'dictation', facet: 'listening', payload: {} };
+    show(answers, { ...session, exercises: [listening, exercise(1)] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    expect(await screen.findByLabelText('Type a1')).toBeTruthy();
+    expect(answers).toHaveBeenCalledWith({ index: 0, skipped: true });
+    await answer('a1');
+    expect(await screen.findByRole('button', { name: 'Continue' })).toBeTruthy();
+    expect(answers).toHaveBeenLastCalledWith({ index: 1, response: { attempts: ['a1'] } });
+  });
+
   it('gives a second try, saves the answer once and plays the server-queued retry', async () => {
     const answers = jest
       .fn()
@@ -109,13 +132,12 @@ describe('review session', () => {
       expect.objectContaining({ params: { path: { id: '5' } } }),
     );
 
-    fireEvent.click(button('Continue'));
+    await continueSaved();
     await answer('a2');
-    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    await continueSaved();
     await answer('a1'); // the retry of the first exercise, as a new index
-    await screen.findByRole('button', { name: 'Continue' });
+    await continueSaved();
     expect(answers.mock.calls[2]![0]).toMatchObject({ index: 2 });
-    fireEvent.click(button('Continue'));
     expect(await screen.findByRole('heading', { name: 'Review complete' })).toBeTruthy();
     expect(screen.getByText('Accuracy 50%')).toBeTruthy();
     expect(screen.getByText('+2 XP')).toBeTruthy();

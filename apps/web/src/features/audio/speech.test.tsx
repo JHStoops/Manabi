@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '../../i18n';
 import { AppThemeProvider } from '../../theme';
 import { SpeakerButton, SpeakerButtons } from './SpeakerButton';
-import { SpeechProvider, findVoice, playableExercises } from './speech';
+import { SpeechProvider, findVoice } from './speech';
 
 const jaVoice = { lang: 'ja-JP', name: 'Kyoko' } as SpeechSynthesisVoice;
 const enVoice = { lang: 'en-US', name: 'Alex' } as SpeechSynthesisVoice;
@@ -162,21 +162,5 @@ describe('findVoice', () => {
       'ja_JP',
     );
     expect(findVoice([enVoice], 'ja-JP')).toBeUndefined();
-  });
-});
-
-describe('playableExercises', () => {
-  const exercises = [
-    { type: 'choice', payload: {} },
-    { type: 'listen_choose', payload: {} },
-    { type: 'dictation', payload: {} },
-  ];
-
-  it('filters listening exercises out when no voice exists', () => {
-    expect(playableExercises(exercises, false).map((e) => e.type)).toEqual(['choice']);
-  });
-
-  it('keeps every exercise when a voice exists', () => {
-    expect(playableExercises(exercises, true)).toHaveLength(3);
   });
 });

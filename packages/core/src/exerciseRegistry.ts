@@ -22,6 +22,17 @@ export interface Exercise {
 export const exerciseResponseSchema = z.object({ attempts: z.array(z.unknown()).min(1).max(2) });
 export type ExerciseResponse = z.infer<typeof exerciseResponseSchema>;
 
+/**
+ * FR-134, FR-135: in place of a response, a listening exercise the learner skipped (can't listen
+ * now, or no way to play it). It is no answer: it counts neither right nor wrong.
+ */
+export const skippedResponseSchema = z.object({ skipped: z.literal(true) }).strict();
+export type SkippedResponse = z.infer<typeof skippedResponseSchema>;
+
+/** What a lesson, test-out or challenge completion sends per exercise: a response or a skip. */
+export const completionResponseSchema = z.union([exerciseResponseSchema, skippedResponseSchema]);
+export type CompletionResponse = z.infer<typeof completionResponseSchema>;
+
 /** A grade: correct, near-miss with a hint, or wrong, plus optional feedback text to show. */
 export type GradeResult = CheckResult & { feedback?: string };
 

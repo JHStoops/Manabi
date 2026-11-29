@@ -530,7 +530,12 @@ describe('EX-07 and EX-08 listening (FR-045)', () => {
   });
 
   it('hears a sentence of the word and picks its translation among other sentences', () => {
-    const others = ['A', 'B', 'C'].map((t, i) => ({ ...sentence, id: 20 + i, translation: t }));
+    const others = ['A', 'B', 'C'].map((t, i) => ({
+      ...sentence,
+      id: 20 + i,
+      translation: t,
+      tokens: [],
+    }));
     const made = runs('listen_choose', words[0]!, {
       ...n5Context,
       sentences: [sentence, ...others],

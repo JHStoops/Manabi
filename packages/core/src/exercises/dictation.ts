@@ -2,7 +2,7 @@ import type { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
 import { nonEmptyTextSchema } from '../primitives';
 import { answerCheckPayloadSchema } from '../sentence';
-import { listeningAudioSchema } from './listen_choose';
+import { LISTEN_CHOOSE_TYPE, listeningAudioSchema } from './listen_choose';
 import { gradeTyped, typedAnswerAnswerSchema } from './typed_answer';
 
 /**
@@ -15,6 +15,12 @@ export const dictationPayloadSchema = answerCheckPayloadSchema
   .extend({ prompt: nonEmptyTextSchema, audio: listeningAudioSchema })
   .strict();
 export type DictationPayload = z.infer<typeof dictationPayloadSchema>;
+
+/**
+ * FR-134, FR-135: the exercise types that need audio. A learner who can't listen now, or whose
+ * device can't play them, skips them without penalty (`skippedResponseSchema`).
+ */
+export const LISTENING_EXERCISE_TYPES: readonly string[] = [LISTEN_CHOOSE_TYPE, DICTATION_TYPE];
 
 registerExerciseType({
   id: DICTATION_TYPE,

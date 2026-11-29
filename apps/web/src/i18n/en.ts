@@ -623,6 +623,8 @@ export const en = {
   // FR-046, FR-047, Product Spec section 4: the lesson player.
   player: {
     close: 'Leave lesson',
+    // FR-134
+    cantListen: "Can't listen now",
     progress: 'Lesson progress',
     intro: 'This lesson teaches {{count}} new items.',
     introRefreshers_one: 'It also brings back {{count}} item from an earlier lesson.',

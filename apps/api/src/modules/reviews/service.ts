@@ -2,6 +2,7 @@ import type { Pool } from 'pg';
 import {
   FixedLadderScheduler,
   KANA_LESSON_START_STAGE,
+  LISTENING_EXERCISE_TYPES,
   REVIEW_SESSION_ITEMS,
   SecondAttemptError,
   gradeResponse,
@@ -18,6 +19,7 @@ import type {
   ReviewSession,
   ReviewSessionState,
   ReviewSummary,
+  ExerciseResponse,
   SessionExercise,
 } from '@manabi/core';
 import type { Queryable } from '../../db/db';
@@ -295,7 +297,13 @@ async function buildState(db: Queryable, userId: number, now: Date): Promise<Rev
       // rows written before it) is left due but not reviewed, so it never keeps
       // the item's other facets out of reviews.
       const itemFacets = plugin.reviewFacets(item.type, item);
-      const reviewed = facets.filter((row) => Object.hasOwn(itemFacets, row.facet));
+      // Listening facets first (FR-134): a skipped listening exercise is then never the item's
+      // last, so the answers after it still move the item.
+      const listens = (facet: string) =>
+        (itemFacets[facet] ?? []).every((t) => LISTENING_EXERCISE_TYPES.includes(t));
+      const reviewed = facets
+        .filter((row) => Object.hasOwn(itemFacets, row.facet))
+        .sort((a, b) => Number(listens(b.facet)) - Number(listens(a.facet)));
       if (reviewed.length === 0) continue;
 
       const picked = reviewed.map((row): SessionExercise | undefined => {
@@ -361,6 +369,7 @@ async function buildState(db: Queryable, userId: number, now: Date): Promise<Rev
           courseId,
           correct: null,
           retry: false,
+          skipped: false,
         }),
       );
       items++;
@@ -370,9 +379,9 @@ async function buildState(db: Queryable, userId: number, now: Date): Promise<Rev
 }
 
 /** The server's grade of one response; near-misses count as right (FR-053). */
-function isRight(exercise: SessionExercise, body: ReviewAnswerRequest, plugin: LanguagePlugin) {
+function isRight(exercise: SessionExercise, response: ExerciseResponse, plugin: LanguagePlugin) {
   try {
-    return gradeResponse(exercise, body.response, plugin).result !== 'wrong';
+    return gradeResponse(exercise, response, plugin).result !== 'wrong';
   } catch (err) {
     // A malformed answer, or a second attempt that was not allowed; anything else is a 500.
     if (!(err instanceof z.ZodError || err instanceof SecondAttemptError)) throw err;
@@ -408,27 +417,43 @@ export async function answer(
         { location: 'body', path: ['index'], message: `Expected below ${state.exercises.length}` },
       ]);
     }
-    if (exercise.correct !== null) {
+    if (exercise.correct !== null || exercise.skipped) {
       throw new AppError('conflict', 'This exercise is already answered');
     }
-
-    const correct = isRight(exercise, body, languagePlugins.get(exercise.plugin));
-    exercise.correct = correct;
-    exercise.response = body.response;
-    const retryIndex = correct
-      ? null
-      : state.exercises.push({ ...exercise, response: undefined, correct: null, retry: true }) - 1;
-    // Saves the session (deleting it once every exercise is answered), then runs the booster
-    // step: FR-169, finishing a session with nothing left due clears the reviews.
+    // Saves the session (deleting it once every exercise is answered or skipped), then runs the
+    // booster step: FR-169, finishing a session with nothing left due clears the reviews.
     // shortcut: a booster earned mid-session shows in the player only on the results screen;
     // re-read /me/stats after each answer if learners miss it.
     const save = async (xpEarned = 0) => {
-      const finished = state.exercises.every((e) => e.correct !== null);
+      const finished = state.exercises.every((e) => e.correct !== null || e.skipped);
       if (finished) await q.deleteReviewSession(client, session.id);
       else await q.saveReviewSessionState(client, session.id, state);
       const cleared = finished && (await q.countDueItems(client, userId, now)) === 0;
       await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
     };
+
+    // FR-134, FR-135 (owner decision on #68): a skipped listening exercise counts for nothing,
+    // with no review_log row; the item moves on its other facets. Listening comes first among an
+    // item's exercises, so its other answers settle it.
+    // shortcut: a skip sent after every other facet of the item was answered leaves the item
+    // due and unmoved; settle it here too if clients ever answer out of order.
+    if ('skipped' in body) {
+      if (!LISTENING_EXERCISE_TYPES.includes(exercise.type)) {
+        throw new AppError('validation_failed', 'Only listening exercises can be skipped', [
+          { location: 'body', path: ['skipped'], message: 'Not a listening exercise' },
+        ]);
+      }
+      exercise.skipped = true;
+      await save();
+      return { correct: false, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
+    }
+
+    const correct = isRight(exercise, body.response, languagePlugins.get(exercise.plugin));
+    exercise.correct = correct;
+    exercise.response = body.response;
+    const retryIndex = correct
+      ? null
+      : state.exercises.push({ ...exercise, response: undefined, correct: null, retry: true }) - 1;
     if (exercise.retry) {
       await save();
       return { correct, stage: null, xpEarned: 0, retryIndex, achievements: [] };
@@ -444,7 +469,7 @@ export async function answer(
       return { correct, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
     }
 
-    const siblings = state.exercises.filter((e) => e.itemId === itemId && !e.retry);
+    const siblings = state.exercises.filter((e) => e.itemId === itemId && !e.retry && !e.skipped);
     let next: { stage: Stage; dueAt: Date | null } | null = null;
     if (siblings.every((e) => e.correct !== null)) {
       const right = siblings.every((e) => e.correct);
