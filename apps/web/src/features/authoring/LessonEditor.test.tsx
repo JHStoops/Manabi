@@ -279,55 +279,23 @@ describe('LessonEditorPage', () => {
     );
   }
 
-  // #259: a pin whose original the generators no longer make.
-  it('marks a detached pin only, and re-ties it', async () => {
+  // #286: a sentence pin whose sentence is archived or no longer uses the item.
+  it('marks a detached pin only', async () => {
     const api = {
-      GET: jest
-        .fn()
-        .mockResolvedValueOnce({
+      GET: jest.fn(() =>
+        Promise.resolve({
           lesson,
           items: [],
           refreshers: [],
           exercises: [pin(8, false), pin(9, true)],
-        })
-        .mockResolvedValue({
-          lesson,
-          items: [],
-          refreshers: [],
-          exercises: [pin(8, false), pin(9, false)],
         }),
-      POST: jest.fn(() => Promise.resolve({ exercise: pin(9, false) })),
+      ),
     };
     page(api);
     const list = (await screen.findByRole('heading', { name: 'Exercises' })).parentElement!;
     const items = within(list).getAllByRole('listitem');
     expect(items[0]!.textContent).not.toContain('Detached');
     expect(items[1]!.textContent).toContain('Detached:');
-    fireEvent.click(within(items[1]!).getByRole('button', { name: 'Re-tie Meaning of 水 9' }));
-    await waitFor(() => expect(within(list).queryByText('Detached:')).toBeNull());
-    expect(api.POST).toHaveBeenCalledWith('/api/v1/authoring/exercises/{id}/retie', {
-      params: { path: { id: '9' } },
-      body: {},
-    });
-    expect(api.GET).toHaveBeenCalledTimes(2);
-    // Focus stays in the section and the re-tie is announced.
-    await waitFor(() =>
-      expect(screen.getByRole('status').textContent).toBe('Re-tied Meaning of 水 9.'),
-    );
-    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Exercises' }));
-  });
-
-  it('shows why a re-tie failed', async () => {
-    const api = {
-      GET: jest.fn(() =>
-        Promise.resolve({ lesson, items: [], refreshers: [], exercises: [pin(9, true)] }),
-      ),
-      POST: jest.fn(() => Promise.reject(new Error('boom'))),
-    };
-    page(api);
-    fireEvent.click(await screen.findByRole('button', { name: 'Re-tie Meaning of 水 9' }));
-    expect(await screen.findByRole('alert')).toBeTruthy();
-    expect(screen.getByText('Detached:')).toBeTruthy();
   });
 
   // #270: refresher items, apart from the new items, sent to their own endpoint.

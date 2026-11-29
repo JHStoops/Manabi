@@ -50,25 +50,6 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
     setStatus(t('authoring.items.removed', { title: label(e) }));
   }
 
-  // #259: ties a detached pin to what the generators make now, then lists the item's again.
-  async function retie(e: EditorExercise) {
-    setStatus('');
-    setMessage('');
-    try {
-      await api.POST('/api/v1/authoring/exercises/{id}/retie', {
-        params: { path: { id: String(e.id) } },
-        body: {},
-      });
-    } catch (err) {
-      setMessage(apiErrorMessage(t, err));
-      return;
-    }
-    if (!(await load())) return;
-    // The re-tie button is gone with the mark; keep focus in the section and say what happened.
-    heading.current?.focus();
-    setStatus(t('lessonEditor.retied', { label: label(e) }));
-  }
-
   const load = () => send(api.GET('/api/v1/authoring/items/{id}/exercises', { params }));
   // Keyed by item in the item editor, so a new item gets a fresh list and no stale responses.
   useEffect(() => {
@@ -90,7 +71,7 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
           {exercises.map((e) => (
             <li key={e.id}>
               <strong>{e.type}</strong> {t(`lessonEditor.origin.${e.origin}`)} {summary(e)}{' '}
-              <DetachedPin exercise={e} label={label(e)} onRetie={retie} />
+              <DetachedPin exercise={e} />
               <Button
                 type="button"
                 aria-label={t('lessonEditor.editEntry', { title: label(e) })}

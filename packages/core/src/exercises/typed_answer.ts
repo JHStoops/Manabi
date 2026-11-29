@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
 import type { GradeResult } from '../exerciseRegistry';
 import type { LanguagePlugin } from '../languagePlugin';
-import { nonEmptyTextSchema } from '../primitives';
+import { idSchema, nonEmptyTextSchema } from '../primitives';
 import { answerCheckPayloadSchema } from '../sentence';
 import type { AnswerCheckPayload } from '../sentence';
 
@@ -17,6 +17,8 @@ export const typedAnswerPayloadSchema = answerCheckPayloadSchema
     prompt: nonEmptyTextSchema,
     /** `target`: answered in the course language, with romaji-to-kana input (FR-142). */
     answerLanguage: z.enum(['target', 'base']),
+    /** #286: the item a generated question asks about, where no accept tile names it. */
+    itemId: idSchema.optional(),
   })
   .strict();
 export type TypedAnswerPayload = z.infer<typeof typedAnswerPayloadSchema>;

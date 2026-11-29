@@ -452,10 +452,7 @@ export const en = {
     confirmRemove: 'Remove this exercise?',
     detached: 'Detached:',
     detachedHint:
-      'the generators no longer make the exercise this pin was made from, so sessions use both. Re-tie it to the current one, or remove it.',
-    retie: 'Re-tie',
-    retieEntry: 'Re-tie {{label}}',
-    retied: 'Re-tied {{label}}.',
+      'its sentence was archived or no longer uses this item. Sessions still ask it; remove it if it no longer fits.',
     write: 'Write exercise',
     exerciseForm: '{{type}} exercise',
     resegment: 'Re-segment tiles',
