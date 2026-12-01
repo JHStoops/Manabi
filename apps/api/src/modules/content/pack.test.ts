@@ -984,8 +984,29 @@ describeWithDb('content packs', () => {
     await mkdir(join(dir, 'audio'));
     await writeFile(join(dir, 'audio/clips.yaml'), '[]');
     await expect(readPack(dir)).rejects.toMatchObject({
-      problems: ['audio/: (root): packs carry no recordings; upload them in the app instead'],
+      problems: [
+        'audio/: (root): packs carry no recordings; remove the audio/ folder and upload them in the app instead',
+      ],
     });
+  });
+
+  it('import and export leave uploaded recordings alone and write no audio (#274)', async () => {
+    await importPack(pool(), await readPack(FIXTURE));
+    const item = await queryOne<{ id: number }>(pool(), 'SELECT id FROM items ORDER BY id LIMIT 1');
+    await query(
+      pool(),
+      `INSERT INTO audio_assets (owner_type, owner_id, voice, path, origin, text_hash)
+       VALUES ('item', $1, NULL, 'audio/item/up.opus', 'uploaded', 'x')`,
+      [item!.id],
+    );
+    const before = await snapshot(pool(), { audio_assets: 'id' });
+    await importPack(pool(), await readPack(FIXTURE));
+    const exported = await exportPack(pool(), 'ja-en');
+    expect(exported).not.toHaveProperty('audio');
+    expect(await snapshot(pool(), { audio_assets: 'id' })).toEqual(before);
+    const dir = await tmp();
+    await writePack(dir, exported);
+    expect(await readPack(dir)).toBeDefined();
   });
 
   it('rejects an export of an unknown course', async () => {

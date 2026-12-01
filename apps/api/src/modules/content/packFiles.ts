@@ -148,7 +148,9 @@ export async function readPack(dir: string): Promise<ContentPack> {
     check(supplementary, (await readOr(supplementary, '[]'))!, packSupplementaryWordsFileSchema) ??
     [];
   if ((await listNames(join(dir, 'audio'))).length > 0) {
-    problems.push('audio/: (root): packs carry no recordings; upload them in the app instead');
+    problems.push(
+      'audio/: (root): packs carry no recordings; remove the audio/ folder and upload them in the app instead',
+    );
   }
   if (problems.length > 0 || !course) throw new ContentPackError(problems);
   return { course, ...pack };
