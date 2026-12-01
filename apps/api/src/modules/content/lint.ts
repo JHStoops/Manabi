@@ -4,17 +4,26 @@ import { segmentText } from '@manabi/importers';
 import type { Queryable } from '../../db/db';
 import { languagePlugins } from '../../plugins';
 import { originOf, readPack } from './packFiles';
-import { findCourseByKey, findLintItems } from './queries';
+import { findCourseByKey, findLintItems, findUploadedClipOwners } from './queries';
 import type { JsonObject } from './rows';
 import { itemDataProblems, objectsIn, packProblems } from './service';
 import type { PackProblem } from './service';
 
 // FR-228 content lint (SDD section 13), run by `manabi pack lint <dir>`. The file checks always
 // run. The database checks run only when a database is given: stroke data and the items the
-// dataset importers create (KANJIDIC2, JMdict, KanjiVG) exist only there.
-// STUB: uploaded clips do not count yet (#170), so every word and sentence needs a reading.
+// dataset importers create (KANJIDIC2, JMdict, KanjiVG) exist only there, and so do the clips an
+// admin uploaded (FR-132): a word or sentence with one needs no reading, so without a database
+// every word and sentence needs a reading.
 
 const WORD_TYPE = 'word';
+
+/**
+ * The key a sentence goes by: its source and source id when imported, else its text.
+ * shortcut: authored sentences with equal text share a key, so one clip voices both; add a unique
+ * key if authors repeat a sentence.
+ */
+const sentenceKey = (s: { source: string | null; sourceId: string | null; text: string }) =>
+  s.source ? `${s.source}:${s.sourceId}` : s.text;
 
 const hasReading = (data: JsonObject) => typeof data.reading === 'string' && data.reading !== '';
 
@@ -56,6 +65,8 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
     throw err;
   }
   const problems = packProblems(pack);
+  // Reading problems by the owner an uploaded clip would voice instead: `item:<key>` or `sentence:<key>`.
+  const voiceless = new Map<PackProblem, string>();
   if (!languagePlugins.has(pack.course.plugin)) return problems.map(format);
   const plugin = languagePlugins.get(pack.course.plugin);
 
@@ -69,8 +80,11 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
     }
     // shortcut: a reading only has to be non-empty, not kana, since no plugin member says what
     // TTS can read; add one if authors put kanji in tile readings.
-    if (plugin.readingOf(s.tiles) === '')
-      problems.push({ message: `sentence "${s.text}": no reading to generate audio from`, ...at });
+    if (plugin.readingOf(s.tiles) === '') {
+      const problem = { message: `sentence "${s.text}": no reading to generate audio from`, ...at };
+      problems.push(problem);
+      voiceless.set(problem, `sentence:${sentenceKey(s)}`);
+    }
   }
 
   // FR-048: an exercise (its tiles included) uses only items taught in its lesson or an earlier
@@ -121,8 +135,11 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
 
   const authored = new Map(pack.items.filter((i) => i.data).map((i) => [i.key, i]));
   for (const item of authored.values()) {
-    if (item.type === WORD_TYPE && !hasReading({ ...item.data, ...item.overrides }))
-      problems.push({ message: `item ${item.key}: no reading to generate audio from`, at: item });
+    if (item.type === WORD_TYPE && !hasReading({ ...item.data, ...item.overrides })) {
+      const problem = { message: `item ${item.key}: no reading to generate audio from`, at: item };
+      problems.push(problem);
+      voiceless.set(problem, `item:${item.key}`);
+    }
   }
 
   const links: Link[] = [];
@@ -157,6 +174,19 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
   }
   const keys = [...new Set([...links.map((l) => l.key), ...pack.items.map((i) => i.key)])];
   const rows = new Map((await findLintItems(db, course.id, keys)).map((r) => [r.key, r]));
+
+  // shortcut: a clip recorded for an older reading counts too (text_hash is not compared); check it
+  // if lint should then ask for the new reading or recording.
+  const clipped = new Set(
+    (await findUploadedClipOwners(db, course.id)).map((r) =>
+      r.item_key === null
+        ? `sentence:${sentenceKey({ ...r, sourceId: r.source_id })}`
+        : `item:${r.item_key}`,
+    ),
+  );
+  for (const [problem, owner] of voiceless) {
+    if (clipped.has(owner)) problems.splice(problems.indexOf(problem), 1);
+  }
 
   // Items only the database has: links to them must resolve, and overrides need their item.
   const where = new Map<string, { at: object; field?: string | number }>();
@@ -207,7 +237,12 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
       const message = `item ${key}: no stroke data for ${character} (import the pack, then the course's stroke data)`;
       problems.push({ message, at, field });
     }
-    if (type === WORD_TYPE && !authored.has(key) && !hasReading(data))
+    if (
+      type === WORD_TYPE &&
+      !authored.has(key) &&
+      !hasReading(data) &&
+      !clipped.has(`item:${key}`)
+    )
       problems.push({ message: `item ${key}: no reading to generate audio from`, at, field });
   }
   return problems.map(format);
