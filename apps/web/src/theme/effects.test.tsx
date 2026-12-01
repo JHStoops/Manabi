@@ -9,6 +9,8 @@ import { Confetti, useSound } from './effects';
 
 // FR-166, FR-167: settings take effect.
 let reduceDevice = false;
+const setGain = jest.fn();
+const rampGain = jest.fn();
 const audioContext = jest.fn(() => ({
   currentTime: 0,
   destination: {},
@@ -19,7 +21,7 @@ const audioContext = jest.fn(() => ({
     stop() {},
   }),
   createGain: () => ({
-    gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+    gain: { setValueAtTime: setGain, exponentialRampToValueAtTime: rampGain },
     connect: (node: unknown) => node,
   }),
   close: () => Promise.resolve(),
@@ -28,6 +30,8 @@ const audioContext = jest.fn(() => ({
 beforeEach(() => {
   reduceDevice = false;
   audioContext.mockClear();
+  setGain.mockClear();
+  rampGain.mockClear();
   (globalThis as unknown as { AudioContext: unknown }).AudioContext = audioContext;
   window.matchMedia = ((query: string) => ({
     matches: query === '(prefers-reduced-motion: reduce)' && reduceDevice,
@@ -126,5 +130,30 @@ describe('settings take effect', () => {
     );
     screen.getByText('ding').click();
     expect(audioContext).toHaveBeenCalledTimes(1);
+  });
+
+  it('shapes each note with an attack and a decay so it does not click', async () => {
+    await mount(
+      {},
+      <>
+        <Sound />
+        {ready}
+      </>,
+    );
+    screen.getByText('ding').click();
+    expect(setGain).toHaveBeenCalledTimes(2); // correct has two notes
+    expect(rampGain).toHaveBeenCalledTimes(4); // attack + decay each
+  });
+
+  it('does nothing without Web Audio', async () => {
+    delete (globalThis as unknown as { AudioContext?: unknown }).AudioContext;
+    await mount(
+      {},
+      <>
+        <Sound />
+        {ready}
+      </>,
+    );
+    expect(() => screen.getByText('ding').click()).not.toThrow();
   });
 });
