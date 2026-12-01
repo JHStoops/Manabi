@@ -263,6 +263,11 @@ export interface LanguagePlugin {
   /** FR-136: the reading sent to TTS for these tiles (Japanese: readings joined, no spaces). */
   readingOf(tiles: readonly Tile[]): string;
   /**
+   * FR-130, FR-136: the reading an item's server clip speaks, with the author's overrides applied
+   * (Japanese: a word's kana reading, a kana's character). Null: the item has no clip.
+   */
+  itemReading(item: Pick<Item, 'type' | 'data' | 'overrides'>): string | null;
+  /**
    * FR-238: the Node-only analyzer adapter whose tokens `segment` and `detectGrammar` consume.
    * null: the importers' generic whitespace adapter supplies tokens (pos empty, baseForm/reading
    * null). The plugin never imports the analyzer itself.

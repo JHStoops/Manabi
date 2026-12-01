@@ -9,11 +9,11 @@ import type { AudioAssetPathRow, AudioOwnerRow } from './rows';
 const OWNER_SQL: Record<AudioOwnerType, string> = {
   item: `SELECT c.plugin,
                 COALESCE(i.overrides->>'written', i.data->>'written', i.key) AS text,
-                COALESCE(i.overrides->>'reading', i.data->>'reading') AS reading,
+                jsonb_build_object('type', i.type, 'data', i.data, 'overrides', i.overrides) AS item,
                 NULL AS tiles
            FROM items i JOIN courses c ON c.id = i.course_id
           WHERE i.id = $1`,
-  sentence: `SELECT c.plugin, s.text, NULL AS reading, s.tokens AS tiles
+  sentence: `SELECT c.plugin, s.text, NULL AS item, s.tokens AS tiles
                FROM sentences s JOIN courses c ON c.id = s.course_id
               WHERE s.id = $1`,
 };

@@ -120,3 +120,10 @@ export function teachingCard(
   // Invalid data shows only the item key.
   return { term: item.key, reading: null, meaning: null, spoken: item.key };
 }
+
+/** FR-130, FR-136 (#315): a kana's clip speaks its character; other items speak their reading. */
+export function itemReading(item: Pick<Item, 'type' | 'data' | 'overrides'>): string | null {
+  const data = effective(item);
+  const reading = item.type === 'kana' ? data.character : data.reading;
+  return typeof reading === 'string' ? reading : null;
+}

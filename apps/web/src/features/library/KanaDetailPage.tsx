@@ -6,6 +6,8 @@ import type { LibraryItem, LibraryItemDetail } from '@manabi/core';
 import { tapTarget } from '../../theme';
 import { useApi } from '../../state/session';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
+import { SpeakerButtons } from '../audio/SpeakerButton';
+import { SpeechProvider } from '../audio/speech';
 import { apiErrorMessage } from '../auth/ui';
 import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
@@ -111,6 +113,14 @@ export default function KanaDetailPage() {
           <h1>{kana.romaji}</h1>
           <p>{[t(`library.script.${kana.script}`), stage].join(' · ')}</p>
         </div>
+        {/* FR-130, #315: the kana's server clip, so it plays with no device voice. */}
+        <SpeechProvider locale={plugin.ttsVoice.locale}>
+          <SpeakerButtons
+            reading={kana.character}
+            what="word"
+            owner={{ type: 'item', id: item.id }}
+          />
+        </SpeechProvider>
       </Header>
 
       {hasCanvas && (
