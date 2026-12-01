@@ -715,15 +715,14 @@ describe('LessonPlayerPage', () => {
           this.play = () => Promise.resolve();
         },
       });
-      const typed = (clip?: object) => ({
+      const typed = (answerClip?: object) => ({
         type: 'typed_answer',
         payload: {
           prompt: 'Water',
           answerLanguage: 'target',
-          accept: [
-            { text: 'みず', tiles: [{ surface: 'みず', base: '水', reading: 'みず' }], clip },
-          ],
+          accept: [{ text: 'みず', tiles: [{ surface: 'みず', base: '水', reading: 'みず' }] }],
         },
+        answerClip,
       });
       show(
         jest.fn(() =>

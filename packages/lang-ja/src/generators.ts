@@ -254,11 +254,11 @@ const wordBank: ExerciseGenerator = (item, { sentences, taughtItems }) => {
   });
   const payload: WordBankPayload = {
     prompt: sentence.translation,
-    answer: { text: sentence.text, tiles, clip: sentenceClip(sentence.id) },
+    answer: { text: sentence.text, tiles },
     distractors: extra.slice(0, 2),
     acceptedOrders: [tiles.map((_, i) => i)],
   };
-  return [{ type: WORD_BANK_TYPE, payload }];
+  return [{ type: WORD_BANK_TYPE, payload, answerClip: sentenceClip(sentence.id) }];
 };
 
 /** The context's sentences that use the word, each with its tiles (DR-12). */
@@ -286,18 +286,13 @@ const fillBlank: ExerciseGenerator = (item, { sentences }) =>
           prompt: sentence.translation,
           before: sentence.text.slice(0, start),
           after: sentence.text.slice(at),
-          accept: [
-            {
-              text: tile.surface,
-              tiles: [tile],
-              // A blank in another form (a conjugation) is not what the word's clip says.
-              ...(tile.reading === wordOf(item)?.reading && { clip: itemClip(item) }),
-            },
-          ],
+          accept: [{ text: tile.surface, tiles: [tile] }],
           sentenceId: sentence.id,
           itemId: item.id,
         };
-        return [{ type: FILL_BLANK_TYPE, payload }];
+        // A blank in another form (a conjugation) is not what the word's clip says.
+        const said = tile.reading === wordOf(item)?.reading;
+        return [{ type: FILL_BLANK_TYPE, payload, ...(said && { answerClip: itemClip(item) }) }];
       }
       return [];
     })
@@ -312,10 +307,10 @@ const reorder: ExerciseGenerator = (item, { sentences }) =>
     .map(({ sentence, tiles }) => {
       const payload: ReorderPayload = {
         prompt: sentence.translation,
-        answer: { text: sentence.text, tiles, clip: sentenceClip(sentence.id) },
+        answer: { text: sentence.text, tiles },
         acceptedOrders: [tiles.map((_, i) => i)],
       };
-      return { type: REORDER_TYPE, payload };
+      return { type: REORDER_TYPE, payload, answerClip: sentenceClip(sentence.id) };
     });
 
 /**
@@ -366,7 +361,6 @@ function typedWordReading(item: Item, word: WordData): Exercise[] {
       ...[...new Set([word.reading, toHiragana(word.reading)])].map((text) => ({
         text,
         tiles: [{ surface: text, base: word.written, reading: word.reading, itemId: item.id }],
-        clip: itemClip(item),
       })),
       // FR-229 (#303): after the taught reading, so `testsFacet` still sees the original first.
       ...(word.alsoAccepted?.reading ?? []).map((text) => ({
@@ -376,7 +370,7 @@ function typedWordReading(item: Item, word: WordData): Exercise[] {
       })),
     ],
   };
-  return [{ type: TYPED_ANSWER_TYPE, payload }];
+  return [{ type: TYPED_ANSWER_TYPE, payload, answerClip: itemClip(item) }];
 }
 
 /**
@@ -406,7 +400,7 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
     ? {
         prompt: target.glossPrompt,
         answerLanguage: 'target',
-        accept: [{ text: target.term, tiles: [tile], clip: itemClip(item) }],
+        accept: [{ text: target.term, tiles: [tile] }],
       }
     : {
         prompt: target.termPrompt,
@@ -417,7 +411,7 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
         ],
         itemId: item.id,
       };
-  return [{ type: TYPED_ANSWER_TYPE, payload }];
+  return [{ type: TYPED_ANSWER_TYPE, payload, ...(toTerm && { answerClip: itemClip(item) }) }];
 };
 
 export const HEARD_PROMPT = 'What did you hear?';
@@ -517,16 +511,10 @@ const dictation: ExerciseGenerator = (item, context) => {
   const payload: DictationPayload = {
     prompt: DICTATION_PROMPT,
     audio,
-    accept: [
-      {
-        text: spoken,
-        tiles: kana,
-        clip: audio.sentenceId ? sentenceClip(audio.sentenceId) : itemClip(item),
-      },
-      ...(text === spoken ? [] : [{ text, tiles }]),
-    ],
+    accept: [{ text: spoken, tiles: kana }, ...(text === spoken ? [] : [{ text, tiles }])],
   };
-  return [{ type: DICTATION_TYPE, payload }];
+  const answerClip = audio.sentenceId ? sentenceClip(audio.sentenceId) : itemClip(item);
+  return [{ type: DICTATION_TYPE, payload, answerClip }];
 };
 
 /**

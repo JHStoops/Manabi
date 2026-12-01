@@ -227,7 +227,15 @@ export function chooseRefreshers<T extends { id: number }>(
  * One exercise of a session: its registry type id and payload (prompt, options, accept list with
  * tiles). Items it uses are named by `itemId` fields inside the payload (tiles, refs).
  */
-export const sessionExerciseSchema = z.object({ type: typeIdSchema, payload: jsonObjectSchema });
+export const sessionExerciseSchema = z.object({
+  type: typeIdSchema,
+  payload: jsonObjectSchema,
+  /** FR-130 (#276): see `Exercise.answerClip`. */
+  answerClip: z
+    .object({ type: z.enum(['item', 'sentence']), id: idSchema })
+    .strict()
+    .optional(),
+});
 export type SessionExercise = z.infer<typeof sessionExerciseSchema>;
 
 /** What `lesson_sessions.state` holds (FR-050). */

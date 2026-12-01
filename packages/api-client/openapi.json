@@ -3594,7 +3594,21 @@
                         "type": "object",
                         "properties": {
                           "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-                          "payload": { "type": "object", "additionalProperties": {} }
+                          "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          }
                         },
                         "required": ["type", "payload"],
                         "additionalProperties": false
@@ -4563,7 +4577,21 @@
                         "type": "object",
                         "properties": {
                           "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-                          "payload": { "type": "object", "additionalProperties": {} }
+                          "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          }
                         },
                         "required": ["type", "payload"],
                         "additionalProperties": false
@@ -5330,7 +5358,21 @@
                         "type": "object",
                         "properties": {
                           "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-                          "payload": { "type": "object", "additionalProperties": {} }
+                          "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          }
                         },
                         "required": ["type", "payload"],
                         "additionalProperties": false
@@ -6415,6 +6457,20 @@
                         "properties": {
                           "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
                           "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          },
                           "itemId": {
                             "type": "integer",
                             "minimum": 0,
@@ -18522,7 +18578,21 @@
                         "type": "object",
                         "properties": {
                           "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-                          "payload": { "type": "object", "additionalProperties": {} }
+                          "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          }
                         },
                         "required": ["type", "payload"],
                         "additionalProperties": false
@@ -18957,7 +19027,21 @@
                         "type": "object",
                         "properties": {
                           "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-                          "payload": { "type": "object", "additionalProperties": {} }
+                          "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          }
                         },
                         "required": ["type", "payload"],
                         "additionalProperties": false
@@ -24068,7 +24152,21 @@
                     "type": "object",
                     "properties": {
                       "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-                      "payload": { "type": "object", "additionalProperties": {} }
+                      "payload": { "type": "object", "additionalProperties": {} },
+                      "answerClip": {
+                        "type": "object",
+                        "properties": {
+                          "type": { "type": "string", "enum": ["item", "sentence"] },
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": ["type", "id"],
+                        "additionalProperties": false
+                      }
                     },
                     "required": ["type", "payload"]
                   },

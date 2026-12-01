@@ -955,8 +955,13 @@ export default function LessonPlayerPage({
         {answerReading && (
           <Speakers>
             {/* FR-130 (#276): the answer's server clip, when one says it. */}
-            <SpeakerButton what="answer" reading={answerReading} owner={answer?.clip} />
-            <SpeakerButton what="answer" reading={answerReading} owner={answer?.clip} slow />
+            <SpeakerButton what="answer" reading={answerReading} owner={exercise?.answerClip} />
+            <SpeakerButton
+              what="answer"
+              reading={answerReading}
+              owner={exercise?.answerClip}
+              slow
+            />
           </Speakers>
         )}
         {session && (

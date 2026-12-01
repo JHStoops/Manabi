@@ -2498,6 +2498,11 @@ export interface paths {
                 payload: {
                   [key: string]: unknown;
                 };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
+                };
               }[];
               id: number;
               lessonId: number;
@@ -3028,6 +3033,11 @@ export interface paths {
                 payload: {
                   [key: string]: unknown;
                 };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
+                };
               }[];
               id: number;
               unitId: number;
@@ -3487,6 +3497,11 @@ export interface paths {
                 type: string;
                 payload: {
                   [key: string]: unknown;
+                };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
                 };
               }[];
             };
@@ -4269,6 +4284,11 @@ export interface paths {
                 type: string;
                 payload: {
                   [key: string]: unknown;
+                };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
                 };
                 itemId: number;
                 facet: string;
@@ -12068,6 +12088,11 @@ export interface paths {
                 payload: {
                   [key: string]: unknown;
                 };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
+                };
               }[];
             };
           };
@@ -12324,6 +12349,11 @@ export interface paths {
                 type: string;
                 payload: {
                   [key: string]: unknown;
+                };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
                 };
               }[];
               lessonId: number;
@@ -15817,6 +15847,11 @@ export interface paths {
               type: string;
               payload: {
                 [key: string]: unknown;
+              };
+              answerClip?: {
+                /** @enum {string} */
+                type: 'item' | 'sentence';
+                id: number;
               };
             };
             answer: string;
