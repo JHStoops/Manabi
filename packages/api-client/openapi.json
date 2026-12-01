@@ -24238,7 +24238,22 @@
       "put": {
         "summary": "Upload a recording (audio/ogg, audio/opus, audio/mpeg, audio/mp3, audio/wav, audio/x-wav, audio/wave, audio/webm, audio/mp4, audio/x-m4a, audio/flac; at most 5 MB) that replaces the generated clip",
         "tags": ["authoring"],
-        "requestBody": { "required": true, "content": { "application/json": { "schema": {} } } },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "audio/ogg": { "schema": { "type": "string", "format": "binary" } },
+            "audio/opus": { "schema": { "type": "string", "format": "binary" } },
+            "audio/mpeg": { "schema": { "type": "string", "format": "binary" } },
+            "audio/mp3": { "schema": { "type": "string", "format": "binary" } },
+            "audio/wav": { "schema": { "type": "string", "format": "binary" } },
+            "audio/x-wav": { "schema": { "type": "string", "format": "binary" } },
+            "audio/wave": { "schema": { "type": "string", "format": "binary" } },
+            "audio/webm": { "schema": { "type": "string", "format": "binary" } },
+            "audio/mp4": { "schema": { "type": "string", "format": "binary" } },
+            "audio/x-m4a": { "schema": { "type": "string", "format": "binary" } },
+            "audio/flac": { "schema": { "type": "string", "format": "binary" } }
+          }
+        },
         "parameters": [
           {
             "schema": { "type": "string", "enum": ["item", "sentence"] },
@@ -24431,6 +24446,46 @@
             }
           },
           "413": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "415": {
             "description": "Default Response",
             "content": {
               "application/json": {

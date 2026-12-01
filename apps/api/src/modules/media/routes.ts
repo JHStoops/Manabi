@@ -140,7 +140,7 @@ export const mediaRoutes: FastifyPluginAsyncZod = async (app) => {
         querystring: emptyQuerySchema,
         // The raw audio bytes, parsed as a Buffer by the content type parser above.
         body: z.instanceof(Buffer),
-        response: { 200: authoringAudioStatusSchema, ...authoringErrors },
+        response: { 200: authoringAudioStatusSchema, ...authoringErrors, 415: apiErrorSchema },
       },
     },
     async (request) => uploadClip(app.db, app.config.mediaDir, request.params, request.body),
