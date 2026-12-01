@@ -15484,7 +15484,17 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/json': unknown;
+          'audio/ogg': string;
+          'audio/opus': string;
+          'audio/mpeg': string;
+          'audio/mp3': string;
+          'audio/wav': string;
+          'audio/x-wav': string;
+          'audio/wave': string;
+          'audio/webm': string;
+          'audio/mp4': string;
+          'audio/x-m4a': string;
+          'audio/flac': string;
         };
       };
       responses: {
@@ -15614,6 +15624,34 @@ export interface paths {
         };
         /** @description Default Response */
         413: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        415: {
           headers: {
             [name: string]: unknown;
           };

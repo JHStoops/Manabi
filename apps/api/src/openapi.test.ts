@@ -1,8 +1,10 @@
+import { AUDIO_UPLOAD_TYPES } from '@manabi/core';
 import { buildOpenApiDocument } from './openapi';
 
 type Operation = {
   parameters?: { in: string; name: string; schema: Record<string, unknown> }[];
   responses: Record<string, unknown>;
+  requestBody?: { content: Record<string, { schema: unknown }> };
 };
 
 // IF-05
@@ -39,5 +41,16 @@ describe('buildOpenApiDocument', () => {
 
   it('keeps the error shape on error responses', () => {
     expect(operation('/api/v1/me', 'get').responses).toHaveProperty('401');
+  });
+
+  // FR-132
+  it('describes the raw audio upload body and its 415', () => {
+    const put = operation('/api/v1/authoring/audio/{ownerType}/{ownerId}', 'put');
+    expect(Object.keys(put.requestBody?.content ?? {})).toEqual([...AUDIO_UPLOAD_TYPES]);
+    expect(put.requestBody?.content['audio/webm']?.schema).toEqual({
+      type: 'string',
+      format: 'binary',
+    });
+    expect(put.responses).toHaveProperty('415');
   });
 });
