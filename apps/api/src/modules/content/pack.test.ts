@@ -1,4 +1,4 @@
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Pool } from 'pg';
@@ -975,6 +975,16 @@ describeWithDb('content packs', () => {
     const dir = await tmp();
     await expect(readPack(dir)).rejects.toMatchObject({
       problems: ['course.yaml: (root): file not found'],
+    });
+  });
+
+  it('fails a pack that still has an audio/ folder; packs carry no recordings (#274)', async () => {
+    const dir = await tmp();
+    await cp(FIXTURE, dir, { recursive: true });
+    await mkdir(join(dir, 'audio'));
+    await writeFile(join(dir, 'audio/clips.yaml'), '[]');
+    await expect(readPack(dir)).rejects.toMatchObject({
+      problems: ['audio/: (root): packs carry no recordings; upload them in the app instead'],
     });
   });
 

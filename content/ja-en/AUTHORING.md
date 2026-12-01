@@ -3,7 +3,7 @@
 Placeholder. This document will describe:
 
 - Data sources and their licences
-- Pack structure, with worked examples (`course.yaml`, `units/`, `items/`, `grammar/`, `lists/`, `audio/`)
+- Pack structure, with worked examples (`course.yaml`, `units/`, `items/`, `grammar/`, `lists/`)
 - Conventions (ids, naming, ordering, glosses)
 - The procedure for adding a level
 - The validation command
@@ -66,24 +66,8 @@ files within each section, then lessons, and an earlier lesson counts only once 
 published. Any word from `lists/blocked-words.yaml` in an exercise's tiles or text (prompts,
 options, answer text) is reported too, with the text segmented as import does (FR-237).
 
-## Recorded clips (`audio/`)
+## Recordings
 
-Words and sentences get a generated voice clip on first play. To use a recording instead (FR-132),
-put the file in `audio/` and list it with its owner in `audio/clips.yaml`:
-
-```yaml
-- file: mizu.wav
-  item: ja:word:水:みず # an item, by stable key
-- file: tatoeba-4702.m4a
-  sentence: { source: tatoeba, sourceId: '4702' } # an imported sentence
-- file: mizu-desu.ogg
-  sentence: { text: 水です。 } # an authored sentence, by its text
-```
-
-File names are plain names inside `audio/` (no folders) ending in `.opus`, `.ogg`, `.oga`, `.mp3`,
-`.wav`, `.webm`, `.m4a` or `.flac`. Each recording is at most 5 MB and 30 seconds. Import checks
-each file and transcodes it to the same mono Opus as generated clips, stored for the owner's
-reading at import time; a clip whose owner is not in the course, a file that is missing or not
-listed, or a file that is not audio stops the import. Import only adds and replaces recordings:
-one an author uploaded on the server that the pack lacks is kept. Export writes every uploaded
-recording back (as `item-<hash>.opus` and `sentence-<hash>.opus`) and never the generated clips.
+Packs carry no audio (FR-227). An admin uploads a recording for a word or sentence in the app
+(FR-132); it stays on the server, and pack import and export never touch it. A pack that still has
+an `audio/` folder fails to read, so remove the folder.
