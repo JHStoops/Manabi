@@ -1,6 +1,7 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
   apiErrorSchema,
+  drillSessionSchema,
   emptyBodySchema,
   emptyQuerySchema,
   idempotencyHeadersSchema,
@@ -9,6 +10,7 @@ import {
   lessonIdParamsSchema,
   lessonSessionIdParamsSchema,
   lessonSessionSchema,
+  libraryItemKeyParamsSchema,
   testOutCompletionRequestSchema,
   testOutCompletionSchema,
   testOutSessionSchema,
@@ -18,7 +20,7 @@ import {
 import { scopedUserId } from '../auth/guard';
 import * as lessons from './service';
 
-// Lesson, unit test-out and unit challenge endpoints (SDD section 8).
+// Lesson, unit test-out, unit challenge and drill endpoints (SDD section 8).
 export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
   // FR-041, FR-048, FR-050, FR-056
   app.post(
@@ -64,7 +66,8 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         description:
           'Re-grades the responses on the server, then records lesson progress and awards XP in ' +
           'one transaction. A unit challenge session completes here too: 1.5 times lesson XP, ' +
-          'and answers on due items count as review answers (FR-058). A retry with the same ' +
+          'and answers on due items count as review answers (FR-058). A drill completes here ' +
+          'too, with drill XP only (FR-094). A retry with the same ' +
           'Idempotency-Key returns the first response.',
         tags: ['lessons'],
         querystring: emptyQuerySchema,
@@ -191,5 +194,33 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         request.params.id,
         app.config.challengeMinSentences,
       ),
+  );
+  // FR-094, FR-050
+  app.post(
+    '/items/:key/drill',
+    {
+      schema: {
+        summary: 'Start a 10-exercise drill on an item, or resume the unexpired one',
+        description:
+          "The item's review exercises, then its lesson type's generators. An item the learner " +
+          'has not learned yet is not locked: the drill starts with its teaching card and ' +
+          '`beyond` says where the path teaches it. Completed through ' +
+          'POST /lesson-sessions/:id/complete. A session is kept for 24 hours; starting again ' +
+          'within that time returns it. 409 when no lesson teaches the item.',
+        tags: ['library'],
+        querystring: emptyQuerySchema,
+        params: libraryItemKeyParamsSchema,
+        body: emptyBodySchema,
+        response: {
+          200: drillSessionSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+          409: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => lessons.startDrill(app.db, scopedUserId(request), request.params.key),
   );
 };

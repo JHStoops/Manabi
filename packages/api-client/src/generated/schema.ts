@@ -2675,7 +2675,7 @@ export interface paths {
     put?: never;
     /**
      * Complete a lesson session
-     * @description Re-grades the responses on the server, then records lesson progress and awards XP in one transaction. A unit challenge session completes here too: 1.5 times lesson XP, and answers on due items count as review answers (FR-058). A retry with the same Idempotency-Key returns the first response.
+     * @description Re-grades the responses on the server, then records lesson progress and awards XP in one transaction. A unit challenge session completes here too: 1.5 times lesson XP, and answers on due items count as review answers (FR-058). A drill completes here too, with drill XP only (FR-094). A retry with the same Idempotency-Key returns the first response.
      */
     post: {
       parameters: {
@@ -2844,6 +2844,27 @@ export interface paths {
                     threshold: number;
                   }[];
                   unitId: number;
+                }
+              | {
+                  accuracy: number;
+                  xpEarned: number;
+                  totalXp: number;
+                  level: number;
+                  achievements: {
+                    key: string;
+                    /** @enum {string} */
+                    group:
+                      | 'streak'
+                      | 'kanji'
+                      | 'vocabulary'
+                      | 'grammar'
+                      | 'course'
+                      | 'effort'
+                      | 'drawing';
+                    title: string;
+                    threshold: number;
+                  }[];
+                  itemKey: string;
                 };
           };
         };
@@ -3507,6 +3528,294 @@ export interface paths {
                   id: number;
                 };
               }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/items/{key}/drill': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start a 10-exercise drill on an item, or resume the unexpired one
+     * @description The item's review exercises, then its lesson type's generators. An item the learner has not learned yet is not locked: the drill starts with its teaching card and `beyond` says where the path teaches it. Completed through POST /lesson-sessions/:id/complete. A session is kept for 24 hours; starting again within that time returns it. 409 when no lesson teaches the item.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          key: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': Record<string, never> | null;
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              teachingCards: {
+                item: {
+                  id: number;
+                  courseId: number;
+                  key: string;
+                  type: string;
+                  levelCode: string | null;
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  overrides: {
+                    [key: string]: unknown;
+                  };
+                  source: string | null;
+                  datasetVersion: string | null;
+                  /** Format: date-time */
+                  archivedAt: string | null;
+                };
+                /** @default [] */
+                examples: {
+                  /** @default null */
+                  sentenceId: number | null;
+                  text: string;
+                  translation: string;
+                  tiles: {
+                    surface: string;
+                    base: string;
+                    reading: string;
+                    itemId?: number | null;
+                    /** @enum {boolean} */
+                    pattern?: true;
+                  }[];
+                }[];
+                /** @default [] */
+                words: {
+                  id: number;
+                  courseId: number;
+                  key: string;
+                  type: string;
+                  levelCode: string | null;
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  overrides: {
+                    [key: string]: unknown;
+                  };
+                  source: string | null;
+                  datasetVersion: string | null;
+                  /** Format: date-time */
+                  archivedAt: string | null;
+                }[];
+                /** @default false */
+                strokeAnimation: boolean;
+                /**
+                 * @default null
+                 * @enum {string|null}
+                 */
+                facet: 'meaning' | 'reading' | null;
+                /** @default 0 */
+                before: number;
+                /** @default false */
+                refresher: boolean;
+              }[];
+              exercises: {
+                type: string;
+                payload: {
+                  [key: string]: unknown;
+                };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
+                };
+              }[];
+              /** @enum {boolean} */
+              drill: true;
+              beyond: {
+                levelCode: string;
+                unitTitle: string;
+              } | null;
+              id: number;
+              item: {
+                id: number;
+                courseId: number;
+                key: string;
+                type: string;
+                levelCode: string | null;
+                data: {
+                  [key: string]: unknown;
+                };
+                overrides: {
+                  [key: string]: unknown;
+                };
+                source: string | null;
+                datasetVersion: string | null;
+                /** Format: date-time */
+                archivedAt: string | null;
+              };
+              /** Format: date-time */
+              expiresAt: string;
+              sectionLevel: string;
+              plugin: string;
             };
           };
         };
@@ -4762,6 +5071,7 @@ export interface paths {
                 [key: string]: unknown;
               };
               stage: number | null;
+              taught: boolean;
               facets: {
                 facet: string;
                 stage: number;

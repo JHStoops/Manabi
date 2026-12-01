@@ -89,6 +89,7 @@ export async function getItem(
   ]);
   return {
     ...toItem(item),
+    taught: item.taught,
     facets: facets.map((f) => ({
       facet: f.facet,
       stage: f.stage,

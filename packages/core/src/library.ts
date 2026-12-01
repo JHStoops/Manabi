@@ -61,6 +61,8 @@ export const libraryItemKeyParamsSchema = z.object({ key: stableKeySchema });
 
 /** `GET /items/:key`: the item, the learner's facets, linked items and example sentences. */
 export const libraryItemDetailSchema = libraryItemSchema.extend({
+  /** FR-094: a published lesson teaches the item, so it has a drill. */
+  taught: z.boolean(),
   facets: z.array(
     z.object({ facet: typeIdSchema, stage: stageSchema, dueAt: timestampSchema.nullable() }),
   ),

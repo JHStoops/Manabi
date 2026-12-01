@@ -3,6 +3,7 @@ import type { Pool } from 'pg';
 import {
   CHALLENGE_RECIPE,
   CHOICE_TYPE,
+  DRILL_EXERCISES,
   DRAWING_EXERCISE_TYPES,
   DRAW_MEMORY_TYPE,
   drawMemoryPayloadSchema,
@@ -26,6 +27,7 @@ import {
   payloadItemIds,
   testOutCompletionSchema,
   testOutStateSchema,
+  drillStateSchema,
   unitChallengeStateSchema,
   lessonOrChallengeCompletionSchema,
   z,
@@ -33,6 +35,9 @@ import {
 import type {
   CardDensity,
   CompletionResponse,
+  DrillCompletion,
+  DrillSession,
+  DrillState,
   GeneratorContext,
   Item,
   LanguagePlugin,
@@ -67,6 +72,7 @@ import {
   recordDrawnCharacters,
 } from '../achievements/service';
 import {
+  awardXp,
   awardChallengeXp,
   awardLessonXp,
   grantEarnedBoosters,
@@ -75,6 +81,7 @@ import {
   recordTestOut,
 } from '../courses/service';
 import type { ChallengeSentenceRow } from '../courses/queries';
+import { findCourse } from '../courses/queries';
 import type { LessonSessionRow } from './rows';
 import { listStoredReviewExercises } from '../reviews/queries';
 import { applyReviewAnswers, createReviewEntries, pinsByOriginal } from '../reviews/service';
@@ -909,7 +916,7 @@ export async function completeSession(
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
   challengeMinSentences: number,
-): Promise<LessonCompletion | UnitChallengeCompletion> {
+): Promise<LessonCompletion | UnitChallengeCompletion | DrillCompletion> {
   return completeOnce(
     db,
     userId,
@@ -919,6 +926,7 @@ export async function completeSession(
     (saved) => lessonOrChallengeCompletionSchema.parse({ achievements: [], ...(saved as object) }),
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
+      if (session?.item_id) return completeDrill(client, userId, session, body);
       if (session && isChallenge(session)) {
         return completeChallenge(
           client,
@@ -1216,4 +1224,149 @@ async function completeChallenge(
     path: await getPath(client, userId, unit.course_id, false, challengeMinSentences),
     achievements,
   };
+}
+
+/**
+ * FR-094, FR-050: the learner's unexpired drill on the item, or a new one of 10 exercises. Nothing
+ * is locked (owner decision on #76): an item the learner has not learned yet starts with its
+ * teaching card, and the session says where the path teaches it. Only items a published lesson
+ * teaches, in a course the learner is enrolled in, can be drilled.
+ */
+export async function startDrill(
+  db: Pool,
+  userId: ScopedUserId,
+  key: string,
+): Promise<DrillSession> {
+  const row = await q.findDrillItem(db, userId, key);
+  if (!row) throw new AppError('not_found', 'Item not found');
+  if (row.lesson_id === null) {
+    throw new AppError('conflict', 'No lesson teaches this item yet, so it has no drill');
+  }
+  const lesson = (await q.findLesson(db, row.lesson_id))!;
+  if (!(await q.isEnrolled(db, userId, lesson.course_id))) {
+    throw new AppError('conflict', 'Not enrolled in this course');
+  }
+  const item = toItem(row);
+  const beyond = row.learned ? null : { levelCode: row.section_level!, unitTitle: row.unit_title! };
+  const session = await withTransaction(db, async (client) => {
+    await q.lockItemSessions(client, userId, item.id);
+    return (
+      (await q.resumeOpenItemSession(client, userId, item.id)) ??
+      q.insertItemSession(
+        client,
+        userId,
+        item.id,
+        await buildDrillState(client, item, lesson, beyond, await drawingOn(client, userId)),
+      )
+    );
+  });
+  return {
+    id: session.id,
+    item,
+    expiresAt: session.expires_at.toISOString(),
+    sectionLevel: lesson.level_code,
+    plugin: lesson.plugin,
+    ...drillStateSchema.parse(session.state),
+  };
+}
+
+/**
+ * FR-094, SDD section 6: a drill's exercises are built like its teaching lesson's, for the item
+ * alone: its item-level exercises (those reviews use), then the generators of the lesson type's
+ * recipe and of the item's review facets, asked for each facet, with the items taught by the end
+ * of that lesson as distractors (FR-048). Too few distinct exercises are repeated in turn up to 10.
+ */
+async function buildDrillState(
+  db: Queryable,
+  item: Item,
+  lesson: q.LessonContextRow,
+  beyond: DrillState['beyond'],
+  drawing: boolean,
+): Promise<DrillState> {
+  const plugin = languagePlugins.get(lesson.plugin);
+  const taughtItems = (await q.listTaughtItems(db, lesson.id)).map(toItem);
+  const sentences = await q.listSentences(
+    db,
+    lesson.course_id,
+    lesson.level_code,
+    [item.id],
+    taughtItems.map((i) => i.id),
+  );
+  const strokeKeys = await q.listStrokeItemKeys(db, [item.id]);
+  // FR-110: as in reviews, every facet of the item is asked, with its review exercise types too.
+  const facets = plugin.reviewFacets(item.type, item);
+  const generators = Object.fromEntries(
+    Object.entries(plugin.generators).map(([type, generate]) => [
+      type,
+      (target: Item, context: GeneratorContext) =>
+        [undefined, ...Object.keys(facets)].flatMap((facet) =>
+          generate(target, facet === undefined ? context : { ...context, facet }),
+        ),
+    ]),
+  );
+  const made = fillExercises(
+    { ...plugin, generators },
+    { sectionLevel: lesson.level_code, taughtItems, sentences },
+    [item],
+    await listStoredReviewExercises(db, [item.id]),
+    [...new Set([...lessonRecipes[lesson.type], ...Object.values(facets).flat()])],
+    DRILL_EXERCISES,
+    DRILL_EXERCISES,
+    drawing,
+    strokeKeys,
+  );
+  if (made.length === 0) {
+    throw new AppError('conflict', 'This item has no exercises for a drill yet');
+  }
+  const exercises = Array.from({ length: DRILL_EXERCISES }, (_, i) => made[i % made.length]!);
+  // FR-041: a teaching card first when the learner has not learned the item, with its examples
+  // as a lesson would show them.
+  const examples = sentences
+    .filter((s) => s.tokens.some((t) => t.itemId === item.id) || s.grammar.includes(item.key))
+    .slice(0, lesson.type === 'grammar' ? 2 : 1)
+    .map((s) => ({ sentenceId: s.id, text: s.text, translation: s.translation, tiles: s.tokens }));
+  const teachingCards = beyond
+    ? [
+        {
+          item,
+          examples,
+          strokeAnimation:
+            lesson.type === 'kanji' && plugin.features.strokeDrawing && strokeKeys.has(item.key),
+        },
+      ]
+    : [];
+  return drillStateSchema.parse({ drill: true, teachingCards, exercises, beyond });
+}
+
+/**
+ * FR-094, NFR-20: completes a drill inside `completeSession`'s transaction: re-graded like a
+ * lesson, then drill XP. Practising writes no review answers and no path progress (owner decision
+ * on #76), so nothing but XP depends on it.
+ */
+async function completeDrill(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+): Promise<DrillCompletion> {
+  const [item] = await q.listItemsByIds(client, [session.item_id!]);
+  if (!item) throw new AppError('not_found', 'Item not found');
+  const course = await findCourse(client, item.course_id);
+  if (!course) throw new AppError('not_found', 'Course not found');
+  const { exercises } = drillStateSchema.parse(session.state);
+  const accuracy = accuracyOf(
+    gradeAll(exercises, body.responses, languagePlugins.forCourse(course)),
+  );
+  const xp = await awardXp(client, {
+    userId,
+    courseId: item.course_id,
+    reason: 'drill',
+    refId: item.id,
+  });
+  await q.deleteSession(client, session.id);
+  // FR-169: a drill is not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  // FR-165: only XP changed; last, so the metrics see the award.
+  const achievements = await evaluateAchievements(client, userId, ['streak_days', 'xp_in_week']);
+  return { itemKey: item.key, accuracy, ...xp, achievements };
 }

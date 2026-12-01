@@ -12,6 +12,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { BackLink } from './BackLink';
+import { PracticeLink } from './PracticeLink';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji library: "The same stroke animation, trace
 // and draw features apply to kana"): one kana from GET /items/:key, with the kanji page's canvas.
@@ -122,6 +123,7 @@ export default function KanaDetailPage() {
           />
         </SpeechProvider>
       </Header>
+      {item.taught && <PracticeLink itemKey={item.key} />}
 
       {hasCanvas && (
         <section aria-labelledby="a-strokes">

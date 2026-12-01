@@ -120,6 +120,7 @@ describe('GrammarPointPage', () => {
       formation: [{ wordType: 'Noun', form: 'N + です', example: '学生です' }],
       explanation: 'Says what **A** is.\n\n<script>alert(1)</script>Polite.',
     }),
+    taught: true,
     facets: [],
     links: [
       { kind: 'related', direction: 'outgoing', item: items[1] },
@@ -147,10 +148,20 @@ describe('GrammarPointPage', () => {
     screen.getByText('I am a student.');
     expect(screen.getAllByRole('link', { name: 'Verb + はず' })).toHaveLength(1);
     expect(document.querySelector('script')).toBeNull();
+    // FR-094: "practice this" starts a drill on the point.
+    expect(screen.getByRole('link', { name: 'Practice this' }).getAttribute('href')).toBe(
+      `/drill/${encodeURIComponent(detail.key)}`,
+    );
   });
 });
 
-const detail0 = () => ({ ...point('k', 'N4', null, {}), facets: [], links: [], sentences: [] });
+const detail0 = () => ({
+  ...point('k', 'N4', null, {}),
+  taught: false,
+  facets: [],
+  links: [],
+  sentences: [],
+});
 
 describe('GrammarPointPage states', () => {
   it('shows a not-yet-learned stub without optional blocks', async () => {
@@ -158,6 +169,8 @@ describe('GrammarPointPage states', () => {
     mount(<GrammarPointPage />, () => stub, '/library/grammar/ja:grammar:hazu');
     await screen.findByRole('heading', { name: 'Verb + はず' });
     screen.getByText('Not yet learned');
+    // FR-094: no lesson teaches it, so it has no drill.
+    expect(screen.queryByRole('link', { name: 'Practice this' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Formation' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Related' })).toBeNull();
   });

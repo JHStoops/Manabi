@@ -2,7 +2,7 @@ import type { Dispatch } from 'react';
 import { Suspense, lazy, useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import styled from '@emotion/styled';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   LISTENING_EXERCISE_TYPES,
@@ -430,17 +430,21 @@ export default function LessonPlayerPage({
   preview = false,
   review = false,
   challenge = false,
+  drill = false,
 }: {
   preview?: boolean;
   /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
   review?: boolean;
   /** FR-057: plays the unit's challenge at /unit/:unitId/challenge. */
   challenge?: boolean;
+  /** FR-094: plays a drill on the item at /drill/:itemKey; leaving goes back where it started. */
+  drill?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
   const { user } = useSession();
-  const { lessonId = '', unitId = '' } = useParams();
+  const { lessonId = '', unitId = '', itemKey = '' } = useParams();
+  const from = (useLocation().state as { from?: string } | null)?.from;
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
   const celebrate = useCelebrate();
@@ -469,13 +473,15 @@ export default function LessonPlayerPage({
     const params = { path: { id: unitId || lessonId } };
     const load: Promise<PlayerSession> = review
       ? api.POST('/api/v1/reviews/sessions', { body: {} })
-      : preview
-        ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-        : challenge
-          ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-          : unitId
-            ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-            : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+      : drill
+        ? api.POST('/api/v1/items/{key}/drill', { params: { path: { key: itemKey } }, body: {} })
+        : preview
+          ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+          : challenge
+            ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+            : unitId
+              ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+              : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -491,7 +497,7 @@ export default function LessonPlayerPage({
     return () => {
       current = false;
     };
-  }, [api, lessonId, unitId, preview, review, challenge]);
+  }, [api, lessonId, unitId, itemKey, preview, review, challenge, drill]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
   const { responses } = state;
@@ -733,6 +739,26 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'drill' in session && plugin) {
+    // Owner decision on #76: nothing is locked; an item beyond the learner's path says so here,
+    // once per drill, and its teaching card comes first.
+    content = (
+      <>
+        <h1>
+          {t('drill.title')}{' '}
+          <span lang={plugin.code}>
+            {plugin.teachingCard(session.item, session.sectionLevel).term}
+          </span>
+        </h1>
+        <p>{t('drill.intro', { count: session.exercises.length })}</p>
+        {session.beyond && (
+          <p role="note">
+            {t('drill.beyond', { level: session.beyond.levelCode, unit: session.beyond.unitTitle })}
+          </p>
+        )}
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'challenge' in session) {
     content = (
       <>
@@ -752,7 +778,7 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
-  } else if (phase === 'intro' && session && 'teachingCards' in session && plugin) {
+  } else if (phase === 'intro' && session && 'lessonTitle' in session && plugin) {
     // Product Spec section 4: the lesson's title, type and the items it will teach (a kanji has
     // two cards, one item).
     const items = newItems(session.teachingCards);
@@ -871,7 +897,9 @@ export default function LessonPlayerPage({
               })
             : 'unitId' in completion
               ? t('challenge.done')
-              : t('area.lesson')}
+              : 'itemKey' in completion
+                ? t('drill.done')
+                : t('area.lesson')}
         </h1>
         <p>{t('player.accuracy', { accuracy: completion.accuracy })}</p>
         {'xpEarned' in completion ? (
@@ -884,7 +912,13 @@ export default function LessonPlayerPage({
   }
 
   const total = session?.exercises.length ?? 0;
-  const exit = review ? '/review' : preview ? `/authoring/lessons/${lessonId}` : '/learn';
+  const exit = review
+    ? '/review'
+    : preview
+      ? `/authoring/lessons/${lessonId}`
+      : drill
+        ? (from ?? '/library')
+        : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

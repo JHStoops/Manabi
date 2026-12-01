@@ -38,20 +38,27 @@ export async function lockUserReports(db: Queryable, userId: number): Promise<vo
   ]);
 }
 
-/** A lesson or test-out session of the learner, with its lesson (none for a test-out) and course. */
+/** A lesson, unit (test-out, challenge) or drill session of the learner, with its lesson (if any) and course. */
 export function findLessonSession(
   db: Queryable,
   userId: number,
   sessionId: number,
-): Promise<{ state: unknown; lesson_id: number | null; course_id: number; plugin: string } | null> {
+): Promise<{
+  state: unknown;
+  lesson_id: number | null;
+  item_id: number | null;
+  course_id: number;
+  plugin: string;
+} | null> {
   return queryOne(
     db,
-    `SELECT ls.state, ls.lesson_id, c.id AS course_id, c.plugin
+    `SELECT ls.state, ls.lesson_id, ls.item_id, c.id AS course_id, c.plugin
        FROM lesson_sessions ls
        LEFT JOIN lessons l ON l.id = ls.lesson_id
-       JOIN units u ON u.id = coalesce(l.unit_id, ls.unit_id)
-       JOIN sections s ON s.id = u.section_id
-       JOIN courses c ON c.id = s.course_id
+       LEFT JOIN units u ON u.id = coalesce(l.unit_id, ls.unit_id)
+       LEFT JOIN sections s ON s.id = u.section_id
+       LEFT JOIN items i ON i.id = ls.item_id
+       JOIN courses c ON c.id = coalesce(s.course_id, i.course_id)
       WHERE ls.id = $1 AND ls.user_id = $2`,
     [sessionId, userId],
   );
