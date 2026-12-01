@@ -748,3 +748,23 @@ export function findLintItems(
     [courseId, keys],
   );
 }
+
+/** FR-132, #170: the active items and sentences of a course that have an uploaded recording. */
+export function findUploadedClipOwners(
+  db: Queryable,
+  courseId: number,
+): Promise<
+  { item_key: string | null; source: string | null; source_id: string | null; text: string }[]
+> {
+  return query(
+    db,
+    `SELECT i.key AS item_key, s.source, s.source_id, s.text
+     FROM audio_assets a
+     LEFT JOIN items i ON a.owner_type = 'item' AND i.id = a.owner_id
+       AND i.course_id = $1 AND i.archived_at IS NULL
+     LEFT JOIN sentences s ON a.owner_type = 'sentence' AND s.id = a.owner_id
+       AND s.course_id = $1 AND s.archived_at IS NULL
+     WHERE a.origin = 'uploaded' AND (i.id IS NOT NULL OR s.id IS NOT NULL)`,
+    [courseId],
+  );
+}

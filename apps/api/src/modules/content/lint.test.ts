@@ -346,4 +346,46 @@ describeWithDb('pack lint database checks', () => {
       'units/02-ordering.yaml:8: item ja:word:火:ひ: no reading to generate audio from',
     ]);
   });
+
+  it('counts an uploaded clip as a way to voice a word or sentence without a reading (#170)', async () => {
+    const courseId = await importFixture();
+    await importItem(courseId, 'ja:word:火:ひ', 'word', {
+      written: '火',
+      senses: [{ meanings: ['fire'] }],
+    });
+    const dir = await fixture(
+      [
+        'units/02-ordering.yaml',
+        'items: [ja:word:水:みず]',
+        'items: [ja:word:水:みず, ja:word:火:ひ]',
+      ],
+      [
+        'sentences.yaml',
+        '  tiles:\n    - { surface: 水, base: 水, reading: みず, item: ja:word:水:みず }\n    - { surface: です, base: です, reading: です }\n  challengeOverride',
+        '  tiles: []\n  challengeOverride',
+      ],
+    );
+    const missing = [
+      'sentences.yaml:28: sentence "水です。": no reading to generate audio from',
+      'units/02-ordering.yaml:8: item ja:word:火:ひ: no reading to generate audio from',
+    ];
+    expect(await lintPack(dir, pool())).toEqual(missing);
+
+    // A clip for another owner changes nothing; an uploaded one for each of these passes them.
+    const upload = (type: string, table: string, where: string) =>
+      query(
+        pool(),
+        `INSERT INTO audio_assets (owner_type, owner_id, voice, path, origin, text_hash)
+         SELECT $1, id, NULL, 'audio/' || $1 || '/' || id || '.opus', 'uploaded', 'x'
+         FROM ${table} WHERE ${where}`,
+        [type],
+      );
+    await upload('item', 'items', `key = 'ja:word:水:みず'`);
+    expect(await lintPack(dir, pool())).toEqual(missing);
+    await upload('sentence', 'sentences', `text = '水です。'`);
+    await upload('item', 'items', `key = 'ja:word:火:ひ'`);
+    expect(await lintPack(dir, pool())).toEqual([]);
+    // Without a database the file-only rule still applies.
+    expect(await lintPack(dir, null)).toEqual([missing[0]]);
+  });
 });
