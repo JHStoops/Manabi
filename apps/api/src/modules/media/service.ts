@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { FastifyBaseLogger } from 'fastify';
 import type { Pool } from 'pg';
-import type { AuthoringAudioStatus, PackAudioClip, StrokeData, TtsProvider } from '@manabi/core';
+import type { AuthoringAudioStatus, StrokeData, TtsProvider } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
@@ -23,7 +23,6 @@ import {
   findStrokeData,
   findUploadedAudio,
   listAudioAssets,
-  listCourseUploadedAudio,
   lockAudioOwner,
   upsertGeneratedAudio,
   upsertUploadedAudio,
@@ -226,59 +225,6 @@ export async function removeUpload(
   const path = await deleteUploadedAudio(pool, ownerType, ownerId);
   if (path) await removeClip(mediaDir, path);
   return { uploaded: false, stale: false };
-}
-
-/**
- * #128: records a content pack's recorded clip for an owner, inside the import's transaction.
- * A clip whose bytes equal the stored upload (a pack exported here and imported back) keeps its
- * file and row as they are, so round trips never re-encode it; otherwise it is checked, transcoded
- * and recorded for the owner's current reading like an upload. Throws AudioFileError for bad audio.
- */
-export async function storePackClip(
-  db: Queryable,
-  mediaDir: string,
-  owner: { ownerType: AudioOwnerType; ownerId: number },
-  bytes: Uint8Array,
-): Promise<{ written: string | null; replaced: string | null }> {
-  const { ownerType, ownerId } = owner;
-  const before = await findUploadedAudio(db, ownerType, ownerId);
-  const stored = before && (await readFile(join(mediaDir, before.path)).catch(() => null));
-  // Unchanged: the row keeps the hash of the reading the recording was made for, so a round
-  // trip never turns a stale recording into a current one.
-  if (before && stored?.equals(bytes)) return { written: null, replaced: null };
-  return storeUploadedClip(db, mediaDir, owner, await transcodeUpload(bytes));
-}
-
-/**
- * #128: a course's uploaded clips as pack entries, with file names that stay the same from one
- * export to the next (a hash of the owner's reference) and the stored Opus bytes. Generated
- * clips are never exported: they are made again on first play.
- */
-export async function exportCourseClips(
-  db: Queryable,
-  mediaDir: string,
-  courseId: number,
-): Promise<PackAudioClip[]> {
-  const clips: PackAudioClip[] = [];
-  for (const row of await listCourseUploadedAudio(db, courseId)) {
-    // A recording made for an older reading is not played, so it is not carried either: an
-    // import would record it for the reading the owner has then.
-    const owner = await findAudioOwner(db, row.owner_type, row.owner_id);
-    if (!owner || spoken(owner).textHash !== row.text_hash) continue;
-    const data = await readFile(join(mediaDir, row.path));
-    if (row.owner_type === 'item') {
-      const file = `item-${sha256(row.item_key!).slice(0, 16)}.opus`;
-      clips.push({ file, item: row.item_key!, data });
-    } else {
-      const sentence =
-        row.sentence_source !== null
-          ? { source: row.sentence_source, sourceId: row.sentence_source_id! }
-          : { text: row.sentence_text! };
-      const file = `sentence-${sha256(JSON.stringify(sentence)).slice(0, 16)}.opus`;
-      clips.push({ file, sentence, data });
-    }
-  }
-  return clips;
 }
 
 /** The bytes of a stored clip. */
