@@ -192,3 +192,18 @@ describe('teachingCard', () => {
     });
   });
 });
+
+describe('itemReading (#315, FR-136)', () => {
+  it.each<[string, Item, string | null]>([
+    ['a kana its character', item('kana', { character: 'さ' }), 'さ'],
+    ['a word its reading', item('word', { written: '水', reading: 'みず' }), 'みず'],
+    [
+      "a word its author's reading",
+      item('word', { written: '上手', reading: 'うわて' }, { reading: 'じょうず' }),
+      'じょうず',
+    ],
+    ['a kanji nothing', item('kanji', { character: '水', onReadings: ['スイ'] }), null],
+  ])('gives %s', (_label, i, reading) => {
+    expect(japanese.itemReading(i)).toBe(reading);
+  });
+});

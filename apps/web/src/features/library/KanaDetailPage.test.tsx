@@ -118,6 +118,13 @@ describe('KanaDetailPage', () => {
     );
   });
 
+  it("shows the kana's clip speakers with no device voice (#315, FR-130)", async () => {
+    mount(kana('さ', 'sa'));
+    await screen.findByRole('heading', { name: 'sa', level: 1 });
+    screen.getByRole('button', { name: 'Play word' });
+    screen.getByRole('button', { name: 'Play word slowly' });
+  });
+
   it('shows a katakana kana that is not started', async () => {
     const item = kana('ア', 'a');
     mount({ ...item, stage: null, data: { ...item.data, script: 'katakana' } });

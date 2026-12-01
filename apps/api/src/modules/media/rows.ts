@@ -1,13 +1,13 @@
-import type { Tile } from '@manabi/core';
+import type { Item, Tile } from '@manabi/core';
 import type { AudioOrigin } from '../content/rows';
 
-/** What a clip is generated from: an item's reading, or a sentence's tiles. */
+/** What a clip is generated from: an item (its plugin picks the reading), or a sentence's tiles. */
 export interface AudioOwnerRow {
   plugin: string;
   /** Written form, for logs and plugins whose engine reads it. */
   text: string;
-  /** Items only. */
-  reading: string | null;
+  /** Items only: what the plugin picks the reading from. */
+  item: Pick<Item, 'type' | 'data' | 'overrides'> | null;
   /** Sentences only. */
   tiles: Tile[] | null;
 }

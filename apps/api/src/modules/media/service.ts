@@ -43,7 +43,7 @@ function spoken(owner: AudioOwnerRow) {
       ? owner.text
       : owner.tiles
         ? plugin.readingOf(owner.tiles)
-        : (owner.reading ?? '');
+        : ((owner.item && plugin.itemReading(owner.item)) ?? '');
   return { voice, providerLanguage, reading, textHash: sha256(reading) };
 }
 

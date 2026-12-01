@@ -131,6 +131,23 @@ describeWithDb('media audio API', () => {
     ]);
   });
 
+  it('generates a kana clip from its character (#315, FR-130)', async () => {
+    const tts = fakeTts();
+    const get = await start(tts.provider);
+    const courseId = await seedCourse(pool());
+    const [kana] = await query<{ id: number }>(
+      pool(),
+      `INSERT INTO items (course_id, key, type, data) VALUES ($1, 'ja:kana:sa', 'kana', $2)
+       RETURNING id`,
+      [courseId, JSON.stringify({ character: 'さ', script: 'hiragana', romaji: 'sa' })],
+    );
+
+    expect((await get(`/api/v1/media/audio/item/${kana!.id}`)).statusCode).toBe(200);
+    expect(tts.calls).toEqual([
+      { text: 'ja:kana:sa', reading: 'さ', voice: 'jf_alpha', language: 'j' },
+    ]);
+  });
+
   it('regenerates when the reading changes', async () => {
     const tts = fakeTts();
     const get = await start(tts.provider);
