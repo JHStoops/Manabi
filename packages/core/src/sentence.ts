@@ -38,6 +38,11 @@ export const answerTextSchema = z
     tiles: z.array(tileSchema),
     // A union of literals, not an enum: the exercise form shows a lone marker as a checkbox.
     source: z.union([z.literal('report'), z.literal('also')]).optional(),
+    /** FR-130 (#276): the item or sentence whose server clip says this answer, when one does. */
+    clip: z
+      .object({ type: z.enum(['item', 'sentence']), id: idSchema })
+      .strict()
+      .optional(),
   })
   .strict();
 export type AnswerText = z.infer<typeof answerTextSchema>;

@@ -195,6 +195,8 @@ describe('EX-04 word reading (#225)', () => {
         {
           text: 'みず',
           tiles: [{ surface: 'みず', base: '水', reading: 'みず', itemId: words[2]!.id }],
+          // FR-130 (#276): the word's clip says the answer.
+          clip: { type: 'item', id: words[2]!.id },
         },
       ],
     });
@@ -495,7 +497,9 @@ describe('EX-05 and EX-06 from a sentence (FR-057)', () => {
           prompt: 'I see a dog.',
           before: '',
           after: 'を見る。',
-          accept: [{ text: '犬', tiles: [sentence.tokens[0]] }],
+          accept: [
+            { text: '犬', tiles: [sentence.tokens[0]], clip: { type: 'item', id: words[0]!.id } },
+          ],
           // #286: a pin of it is keyed by its sentence and item.
           sentenceId: 9,
           itemId: words[0]!.id,
@@ -506,9 +510,24 @@ describe('EX-05 and EX-06 from a sentence (FR-057)', () => {
 
   it('orders the tiles of the word’s sentence, and makes nothing for a word without one', () => {
     const [e] = generators.reorder!(words[0]!, n5Context);
-    expect(e!.payload).toMatchObject({ prompt: 'I see a dog.', acceptedOrders: [[0, 1, 2]] });
+    expect(e!.payload).toMatchObject({
+      prompt: 'I see a dog.',
+      answer: { clip: { type: 'sentence', id: 9 } },
+      acceptedOrders: [[0, 1, 2]],
+    });
     expect(generators.reorder!(words[1]!, n5Context)).toEqual([]);
     expect(generators.fill_blank!(words[1]!, n5Context)).toEqual([]);
+  });
+
+  it("gives a blank in another form no clip, as the word's clip says its reading (#276)", () => {
+    const seen = { ...sentence, tokens: [{ ...sentence.tokens[0]!, reading: 'いぬたち' }] };
+    const [e] = generators.fill_blank!(words[0]!, { ...n5Context, sentences: [seen] });
+    expect((e!.payload as { accept: object[] }).accept[0]).not.toHaveProperty('clip');
+  });
+
+  it("gives a word bank's answer its sentence's clip (#276)", () => {
+    const [e] = generators.word_bank!(words[0]!, n5Context);
+    expect(e!.payload).toMatchObject({ answer: { clip: { type: 'sentence', id: 9 } } });
   });
 });
 
@@ -555,13 +574,20 @@ describe('EX-07 and EX-08 listening (FR-045)', () => {
     const made = runs('dictation', words[0]!, n5Context);
     const ofWord = made.find((m) => heard(m).sentenceId === undefined)!;
     expect(ofWord.payload).toMatchObject({ audio: { text: '犬', reading: 'いぬ' } });
-    expect((ofWord.payload as { accept: { text: string }[] }).accept[0]!.text).toBe('いぬ');
+    // FR-130 (#276): the answer is said by the clip that was heard.
+    expect((ofWord.payload as { accept: object[] }).accept[0]).toMatchObject({
+      text: 'いぬ',
+      clip: { type: 'item', id: words[0]!.id },
+    });
     expect([grade(ofWord, 'いぬ'), grade(ofWord, '犬'), grade(ofWord, 'ねこ')]).toEqual([
       'correct',
       'correct',
       'wrong',
     ]);
     const ofSentence = made.find((m) => heard(m).sentenceId === 9)!;
+    expect((ofSentence.payload as { accept: object[] }).accept[0]).toMatchObject({
+      clip: { type: 'sentence', id: 9 },
+    });
     expect(grade(ofSentence, 'いぬをみる')).toBe('correct');
     expect(grade(ofSentence, '犬を見る')).toBe('correct');
     expect(grade(ofSentence, 'いぬをみた')).toBe('wrong');

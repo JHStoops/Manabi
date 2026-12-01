@@ -707,6 +707,45 @@ describe('LessonPlayerPage', () => {
       jest.useRealTimers();
     });
 
+    it("plays the answer's server clip after feedback with no device voice (#276, FR-130)", async () => {
+      const clips: string[] = [];
+      Object.assign(globalThis, {
+        Audio: function (this: { play: () => Promise<void> }, src: string) {
+          clips.push(src);
+          this.play = () => Promise.resolve();
+        },
+      });
+      const typed = (clip?: object) => ({
+        type: 'typed_answer',
+        payload: {
+          prompt: 'Water',
+          answerLanguage: 'target',
+          accept: [
+            { text: 'みず', tiles: [{ surface: 'みず', base: '水', reading: 'みず' }], clip },
+          ],
+        },
+      });
+      show(
+        jest.fn(() =>
+          Promise.resolve({
+            ...session,
+            teachingCards: [],
+            exercises: [typed({ type: 'item', id: 3 }), typed()],
+          }),
+        ),
+      );
+      fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+      fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'みず' } });
+      fireEvent.click(button('Check'));
+      fireEvent.click(screen.getByRole('button', { name: 'Play answer' }));
+      await waitFor(() => expect(clips).toEqual(['/api/v1/media/audio/item/3']));
+      // An answer no clip says has no speaker without a device voice.
+      fireEvent.click(button('Continue'));
+      fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'みず' } });
+      fireEvent.click(button('Check'));
+      expect(screen.queryByRole('button', { name: 'Play answer' })).toBeNull();
+    });
+
     it('speaks the reading from the teaching card and the answer after feedback', async () => {
       const speak = jest.fn();
       Object.assign(globalThis, {

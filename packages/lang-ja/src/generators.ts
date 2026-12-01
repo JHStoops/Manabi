@@ -71,6 +71,10 @@ export const effective = (item: Pick<Item, 'data' | 'overrides'>) => ({
   ...item.overrides,
 });
 
+/** FR-130 (#276): an answer said by the item's clip, which speaks a word's reading. */
+const itemClip = (item: Item) => ({ type: 'item' as const, id: item.id });
+const sentenceClip = (id: number) => ({ type: 'sentence' as const, id });
+
 /** Kana only (or empty). */
 export const KANA_ONLY = /^[ぁ-ゟ゠-ヿ]*$/u;
 
@@ -250,7 +254,7 @@ const wordBank: ExerciseGenerator = (item, { sentences, taughtItems }) => {
   });
   const payload: WordBankPayload = {
     prompt: sentence.translation,
-    answer: { text: sentence.text, tiles },
+    answer: { text: sentence.text, tiles, clip: sentenceClip(sentence.id) },
     distractors: extra.slice(0, 2),
     acceptedOrders: [tiles.map((_, i) => i)],
   };
@@ -282,7 +286,14 @@ const fillBlank: ExerciseGenerator = (item, { sentences }) =>
           prompt: sentence.translation,
           before: sentence.text.slice(0, start),
           after: sentence.text.slice(at),
-          accept: [{ text: tile.surface, tiles: [tile] }],
+          accept: [
+            {
+              text: tile.surface,
+              tiles: [tile],
+              // A blank in another form (a conjugation) is not what the word's clip says.
+              ...(tile.reading === wordOf(item)?.reading && { clip: itemClip(item) }),
+            },
+          ],
           sentenceId: sentence.id,
           itemId: item.id,
         };
@@ -301,7 +312,7 @@ const reorder: ExerciseGenerator = (item, { sentences }) =>
     .map(({ sentence, tiles }) => {
       const payload: ReorderPayload = {
         prompt: sentence.translation,
-        answer: { text: sentence.text, tiles },
+        answer: { text: sentence.text, tiles, clip: sentenceClip(sentence.id) },
         acceptedOrders: [tiles.map((_, i) => i)],
       };
       return { type: REORDER_TYPE, payload };
@@ -355,6 +366,7 @@ function typedWordReading(item: Item, word: WordData): Exercise[] {
       ...[...new Set([word.reading, toHiragana(word.reading)])].map((text) => ({
         text,
         tiles: [{ surface: text, base: word.written, reading: word.reading, itemId: item.id }],
+        clip: itemClip(item),
       })),
       // FR-229 (#303): after the taught reading, so `testsFacet` still sees the original first.
       ...(word.alsoAccepted?.reading ?? []).map((text) => ({
@@ -394,7 +406,7 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
     ? {
         prompt: target.glossPrompt,
         answerLanguage: 'target',
-        accept: [{ text: target.term, tiles: [tile] }],
+        accept: [{ text: target.term, tiles: [tile], clip: itemClip(item) }],
       }
     : {
         prompt: target.termPrompt,
@@ -505,7 +517,14 @@ const dictation: ExerciseGenerator = (item, context) => {
   const payload: DictationPayload = {
     prompt: DICTATION_PROMPT,
     audio,
-    accept: [{ text: spoken, tiles: kana }, ...(text === spoken ? [] : [{ text, tiles }])],
+    accept: [
+      {
+        text: spoken,
+        tiles: kana,
+        clip: audio.sentenceId ? sentenceClip(audio.sentenceId) : itemClip(item),
+      },
+      ...(text === spoken ? [] : [{ text, tiles }]),
+    ],
   };
   return [{ type: DICTATION_TYPE, payload }];
 };

@@ -22,7 +22,6 @@ import type {
   ReviewExercise,
   ReviewSession,
   TeachingCard as TeachingCardData,
-  Tile,
 } from '@manabi/core';
 import { SpeakerButton } from '../audio/SpeakerButton';
 import type { ClipOwner } from '../audio/speech';
@@ -378,17 +377,17 @@ function ListeningGate({
 }
 
 /**
- * DR-12: the tiles of an exercise's answer text, when its payload has any (typed, word bank, fill
- * blank) and it is in the course language. shortcut: a fill-blank speaks only the blank word, as
- * `before` and `after` have no stored readings; upgrade when they gain tiles.
+ * DR-12: an exercise's answer text, when its payload has one (typed, word bank, fill blank) and
+ * it is in the course language. shortcut: a fill-blank speaks only the blank word, as `before`
+ * and `after` have no stored readings; upgrade when they gain tiles.
  */
-function answerTiles(payload: unknown): Tile[] {
+function answerText(payload: unknown): AnswerText | undefined {
   const { answer, accept, answerLanguage } = payload as {
     answer?: AnswerText;
     accept?: AnswerText[];
     answerLanguage?: string;
   };
-  return answerLanguage === 'base' ? [] : ((answer ?? accept?.[0])?.tiles ?? []);
+  return answerLanguage === 'base' ? undefined : (answer ?? accept?.[0]);
 }
 
 /**
@@ -910,10 +909,9 @@ export default function LessonPlayerPage({
     !('unitId' in session && payloadItemIds(exercise.payload).length === 0);
 
   // FR-135: hear the answer after feedback; choice exercises have no tiles, so no button yet.
-  const answerReading =
-    phase === 'feedback' && exercise && plugin
-      ? plugin.readingOf(answerTiles(exercise.payload))
-      : '';
+  const answer = phase === 'feedback' && exercise ? answerText(exercise.payload) : undefined;
+  // Some exercise types' `answer` is plain text, with no tiles.
+  const answerReading = answer && plugin ? plugin.readingOf(answer.tiles ?? []) : '';
 
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
@@ -956,8 +954,9 @@ export default function LessonPlayerPage({
         )}
         {answerReading && (
           <Speakers>
-            <SpeakerButton what="answer" reading={answerReading} />
-            <SpeakerButton what="answer" reading={answerReading} slow />
+            {/* FR-130 (#276): the answer's server clip, when one says it. */}
+            <SpeakerButton what="answer" reading={answerReading} owner={answer?.clip} />
+            <SpeakerButton what="answer" reading={answerReading} owner={answer?.clip} slow />
           </Speakers>
         )}
         {session && (
