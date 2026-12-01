@@ -346,7 +346,7 @@ A new language is a content pack plus a small language plugin; the learner exper
 
 | Part | What it provides | Japanese | A language like Spanish |
 | --- | --- | --- | --- |
-| Content pack | Course tree, items, sentences, grammar points, audio | Kana, N5 to N3 | Its own units and items |
+| Content pack | Course tree, items, sentences, grammar points | Kana, N5 to N3 | Its own units and items |
 | Scripts | Which writing systems exist and how to show readings | Hiragana, katakana, kanji, furigana | Latin only, no readings |
 | Character study | Whether character pages, stroke animation and drawing are on | On | Off |
 | Input help | How typed answers are assisted | Romaji-to-kana | Accent-key helper |
