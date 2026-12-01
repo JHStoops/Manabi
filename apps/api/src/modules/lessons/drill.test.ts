@@ -225,12 +225,18 @@ describeWithDb('drill API', () => {
   it('takes answer reports from its exercises (FR-054)', async () => {
     const { courseId, item } = await seed();
     const { session } = await learner('aiko', courseId);
-    const payload = { prompt: 'stored', answer: 'Water', accept: [{ text: 'Water', tiles: [] }] };
+    // A distractor's itemId comes first, as in a shuffled choice; the report is still w2's.
+    const payload = {
+      prompt: 'stored',
+      answer: 'Water',
+      options: [{ itemId: item.w1 }, { itemId: item.w2 }],
+      accept: [{ text: 'Water', tiles: [] }],
+    };
     await sql(
       `INSERT INTO exercises (item_id, type, payload, origin) VALUES ($1, 'test_echo', $2, 'authored')`,
-      [item.w1, payload],
+      [item.w2, payload],
     );
-    const drill = (await start('w1', session)).json<DrillSession>();
+    const drill = (await start('w2', session)).json<DrillSession>();
     const reported = await app.inject({
       method: 'POST',
       url: '/api/v1/answer-reports',
@@ -243,7 +249,7 @@ describeWithDb('drill API', () => {
     });
     expect(reported.statusCode).toBe(201);
     expect(await sql(`SELECT item_id, lesson_id FROM answer_reports`)).toEqual([
-      { item_id: item.w1, lesson_id: null },
+      { item_id: item.w2, lesson_id: null },
     ]);
   });
 
@@ -254,6 +260,11 @@ describeWithDb('drill API', () => {
 
     expect((await start('nope', aiko.session)).statusCode).toBe(404);
     expect((await start('w3', aiko.session)).statusCode).toBe(409);
+    // The library says which items have a drill (a published lesson teaches them).
+    const detail = (key: string) =>
+      app.inject({ method: 'GET', url: `/api/v1/items/${key}`, ...aiko.session });
+    expect((await detail('w1')).json()).toMatchObject({ taught: true });
+    expect((await detail('w3')).json()).toMatchObject({ taught: false });
     expect((await start('w1', ben.session)).statusCode).toBe(409);
     const drill = (await start('w1', aiko.session)).json<DrillSession>();
     expect((await complete(drill.id, ben.session)).statusCode).toBe(404);

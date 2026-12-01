@@ -5062,6 +5062,7 @@ export interface paths {
                 [key: string]: unknown;
               };
               stage: number | null;
+              taught: boolean;
               facets: {
                 facet: string;
                 stage: number;

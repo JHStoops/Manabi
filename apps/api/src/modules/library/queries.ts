@@ -75,10 +75,18 @@ export function findItem(
   db: Queryable,
   userId: number,
   key: string,
-): Promise<(LibraryItemRow & { course_id: number }) | null> {
+): Promise<(LibraryItemRow & { course_id: number; taught: boolean }) | null> {
   return queryOne(
     db,
-    `SELECT ${ITEM}, i.course_id FROM items i ${STAGE} WHERE i.key = $2 AND i.archived_at IS NULL`,
+    `SELECT ${ITEM}, i.course_id,
+            EXISTS (SELECT 1 FROM lesson_items li
+                      JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published'
+                                    AND l.archived_at IS NULL
+                      JOIN units u ON u.id = l.unit_id AND u.status = 'published'
+                                  AND u.archived_at IS NULL
+                      JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+                     WHERE li.item_id = i.id) AS taught
+       FROM items i ${STAGE} WHERE i.key = $2 AND i.archived_at IS NULL`,
     [userId, key],
   );
 }

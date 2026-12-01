@@ -74,7 +74,7 @@ export default function WordPage() {
       <p>
         {item.stage !== null ? t('library.stage', { stage: item.stage }) : t('library.notStarted')}
       </p>
-      <PracticeLink itemKey={item.key} />
+      {item.taught && <PracticeLink itemKey={item.key} />}
       <ol>
         {senses.map((s, i) => (
           <li key={i}>

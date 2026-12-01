@@ -38,6 +38,7 @@ const word = {
   type: 'word',
   data: { written: '水', reading: 'みず', senses: [{ partsOfSpeech: ['n'], meanings: ['water'] }] },
   stage: null,
+  taught: true,
   facets: [],
   links: [],
   sentences: [],
@@ -126,6 +127,7 @@ describe('44 px back links (#263, IF-03)', () => {
       levelCode: 'N5',
       data: { pattern: 'は', meaning: 'topic', formation: [], explanation: '' },
       stage: null,
+      taught: true,
       facets: [],
       links: [
         {

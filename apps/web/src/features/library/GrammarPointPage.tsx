@@ -92,7 +92,7 @@ function GrammarPoint() {
             ? t('grammar.notYetLearned')
             : t(`grammar.stage.${stageName(item.stage)}`)}
         </p>
-        <PracticeLink itemKey={item.key} />
+        {item.taught && <PracticeLink itemKey={item.key} />}
       </header>
       {formation.length > 0 && (
         <section>

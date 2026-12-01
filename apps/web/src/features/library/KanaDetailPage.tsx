@@ -123,7 +123,7 @@ export default function KanaDetailPage() {
           />
         </SpeechProvider>
       </Header>
-      <PracticeLink itemKey={item.key} />
+      {item.taught && <PracticeLink itemKey={item.key} />}
 
       {hasCanvas && (
         <section aria-labelledby="a-strokes">

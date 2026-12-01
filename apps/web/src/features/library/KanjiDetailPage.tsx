@@ -170,7 +170,7 @@ export default function KanjiDetailPage() {
           </p>
         </div>
       </Header>
-      <PracticeLink itemKey={item.key} />
+      {item.taught && <PracticeLink itemKey={item.key} />}
 
       <section aria-labelledby="k-strokes">
         <h2 id="k-strokes">{t('library.strokeOrder')}</h2>
