@@ -216,10 +216,10 @@ function TeachingCard(props: {
     { facet: props.card.facet, words: props.card.words },
   );
   const lang = props.plugin.code;
-  // FR-130: the item's server clip speaks its stored reading, so it plays when the card speaks
-  // that reading (a word); any other spoken text (a kanji's reading) uses the device voice.
+  // FR-130: the item's server clip plays when the card speaks what the clip speaks (a word's
+  // reading, a kana, #315); any other spoken text (a kanji's reading) uses the device voice.
   const wordClip: ClipOwner | null =
-    spoken !== '' && props.card.item.data.reading === spoken
+    spoken !== '' && props.plugin.itemReading(props.card.item) === spoken
       ? { type: 'item', id: props.card.item.id }
       : null;
   const exampleClip = (id: number | null): ClipOwner | null =>

@@ -8,7 +8,7 @@ import { itemSchemas } from './itemSchemas';
 import { libraryFields, searchKey } from './library';
 import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 import { segment } from './segment';
-import { teachingCard } from './teachingCard';
+import { itemReading, teachingCard } from './teachingCard';
 import { readingOf, tokenize } from './tokenize';
 
 export { annotate } from './annotate';
@@ -63,6 +63,7 @@ export const japanese: LanguagePlugin = {
     input: 'reading',
   },
   readingOf,
+  itemReading,
   // FR-238: kuromoji 0.1.2 with its IPADIC dictionary, run by the adapter in packages/importers.
   analyzer: 'kuromoji-ipadic',
   segment,

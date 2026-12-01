@@ -615,10 +615,20 @@ describe('LessonPlayerPage', () => {
       localStorage.clear();
     });
 
-    it('shows no speaker buttons and skips listening exercises when the device has no voice', async () => {
+    it("shows a kana card's clip speakers and skips listening exercises when the device has no voice", async () => {
+      const clips: string[] = [];
+      Object.assign(globalThis, {
+        Audio: function (this: { play: () => Promise<void> }, src: string) {
+          clips.push(src);
+          this.play = () => Promise.resolve();
+        },
+      });
       show(jest.fn(() => Promise.resolve(withListening)));
       fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
-      expect(speakers()).toHaveLength(0);
+      // #315: the kana's server clip plays with no device voice (normal and slow).
+      expect(speakers()).toHaveLength(2);
+      fireEvent.click(speakers()[0]!);
+      await waitFor(() => expect(clips).toEqual([`/api/v1/media/audio/item/${kana.id}`]));
       fireEvent.click(button('Next'));
       expect(await screen.findByLabelText('Type a0')).toBeTruthy(); // not the listening exercise
     });
