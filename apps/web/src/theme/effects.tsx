@@ -12,14 +12,17 @@ export function useMotion(): boolean {
   return !useSettings().reducedMotion && !deviceReduces;
 }
 
-// Short tones (frequency in Hz, in order) instead of audio files: nothing to load or license.
+// Short soft tones (frequency in Hz, in order) instead of audio files: nothing to load or license.
+// Each note is a sine with a gain envelope (quick attack, smooth decay) so it never clicks.
 const effects = {
-  correct: [660, 880],
-  wrong: [220],
-  complete: [523, 659, 784, 1047],
+  correct: { hz: [523, 784], decay: 0.35 },
+  wrong: { hz: [262], decay: 0.3 },
+  complete: { hz: [523, 659, 784, 1047], decay: 0.9 },
   // FR-165: an achievement unlocked.
-  achievement: [784, 988, 1175, 1568],
+  achievement: { hz: [784, 988, 1175, 1568], decay: 0.7 },
 };
+const PEAK_GAIN = 0.12;
+const NOTE_GAP_S = 0.12;
 
 /** Returns play(effect); it does nothing when sound effects are off or the browser has no Web Audio. */
 export function useSound(): (effect: keyof typeof effects) => void {
@@ -27,14 +30,20 @@ export function useSound(): (effect: keyof typeof effects) => void {
   return (effect) => {
     if (!soundEffects || typeof AudioContext === 'undefined') return;
     const ctx = new AudioContext();
-    effects[effect].forEach((hz, i) => {
+    const { hz, decay } = effects[effect];
+    hz.forEach((freq, i) => {
+      const start = ctx.currentTime + i * NOTE_GAP_S;
       const osc = ctx.createOscillator();
-      osc.frequency.value = hz;
-      osc.connect(ctx.destination);
-      osc.start(ctx.currentTime + i * 0.12);
-      osc.stop(ctx.currentTime + i * 0.12 + 0.1);
+      const gain = ctx.createGain();
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(PEAK_GAIN, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + decay);
     });
-    setTimeout(() => void ctx.close(), 1000);
+    setTimeout(() => void ctx.close(), (hz.length * NOTE_GAP_S + 1.2) * 1000);
   };
 }
 

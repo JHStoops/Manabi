@@ -12,7 +12,16 @@ let reduceDevice = false;
 const audioContext = jest.fn(() => ({
   currentTime: 0,
   destination: {},
-  createOscillator: () => ({ frequency: {}, connect() {}, start() {}, stop() {} }),
+  createOscillator: () => ({
+    frequency: {},
+    connect: (node: unknown) => node,
+    start() {},
+    stop() {},
+  }),
+  createGain: () => ({
+    gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+    connect: (node: unknown) => node,
+  }),
   close: () => Promise.resolve(),
 }));
 
