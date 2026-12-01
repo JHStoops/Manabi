@@ -3,7 +3,6 @@ import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { isFullScreenCelebration } from '@manabi/core';
-import { en } from '../../i18n/en';
 import {
   currentCelebration,
   useCelebrationDispatch,
@@ -16,8 +15,6 @@ import { Confetti, pressable, primaryLedge, tapTarget, useMotion, useSound } fro
 // (Product Spec section 9); other unlocks show a centered card. Confetti and the grow-in follow
 // the motion settings, the fanfare follows the sound-effects setting. #272: the title is
 // translated by achievement key, and a per-language unlock names its language.
-
-const titles = en.achievements.titles;
 
 const growIn = keyframes`
   from { transform: scale(0.8); opacity: 0; }
@@ -146,8 +143,8 @@ export function CelebrationHost() {
           {t(full ? 'achievements.streakMilestone' : 'achievements.unlocked')}
         </p>
         <h2 id="celebration-title">
-          {shown.key in titles
-            ? t(`achievements.titles.${shown.key as keyof typeof titles}`)
+          {i18n.exists(`achievements.titles.${shown.key}`)
+            ? t(`achievements.titles.${shown.key}` as 'achievements.titles.streak_7')
             : shown.title}
         </h2>
         {shown.language && (

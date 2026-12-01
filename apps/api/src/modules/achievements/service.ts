@@ -150,7 +150,6 @@ export async function listAchievements(db: Pool, userId: ScopedUserId): Promise<
         (row) =>
           row.earned_at !== null ||
           row.plugin === null ||
-          !languagePlugins.has(row.plugin) ||
           metricAppliesTo(row.metric, languagePlugins.get(row.plugin)),
       )
       .map((row) => ({

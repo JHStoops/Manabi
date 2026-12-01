@@ -5,7 +5,8 @@ import { query, queryOne } from '../../db/db';
 // definitions, the learner's unlocks, and one query per metric family. Every metric reads tables
 // the progress transaction has already written, so it sees that transaction's own changes.
 // #272: `perLanguage` is the list of per-language metric families (core's PER_LANGUAGE_FAMILIES);
-// their unlocks carry a language, the others have none (NULL).
+// their unlocks carry a language, the others have none (NULL). A language's metrics count all of
+// its courses together (per language, not per course: owner decision on #272).
 
 export interface DefinitionRow {
   key: string;
@@ -277,7 +278,10 @@ export function xpInWeek(db: Queryable, userId: number, timeZone: string): Promi
   );
 }
 
-/** characters_drawn: distinct characters of the language drawn from memory in lessons. */
+/**
+ * characters_drawn: distinct characters of the language drawn from memory in lessons; every
+ * drawn character counts (Japanese: kana and kanji, owner decision on #272).
+ */
 export function charactersDrawn(db: Queryable, userId: number, language: string): Promise<number> {
   return valueOf(
     db,
