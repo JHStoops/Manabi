@@ -110,8 +110,10 @@ export function RecordingUpload({ ownerType, ownerId }: Owner) {
       () =>
         api.PUT('/api/v1/authoring/audio/{ownerType}/{ownerId}', {
           params,
-          // The raw file is the body (the route reads audio types only), not JSON.
-          body: file,
+          // The raw file is the body (the route reads audio types only), not JSON. The generated
+          // type is `string` (binary), and openapi-fetch would JSON-encode a Blob without the
+          // serializer below.
+          body: file as unknown as string,
           bodySerializer: (body: unknown) => body as Blob,
           headers: { 'content-type': type },
         }),

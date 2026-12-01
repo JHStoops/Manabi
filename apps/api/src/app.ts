@@ -14,7 +14,7 @@ import {
 } from 'fastify-type-provider-zod';
 import type { FastifyPluginAsyncZod, ZodTypeProvider } from 'fastify-type-provider-zod';
 import type { Pool } from 'pg';
-import { emptyQuerySchema } from '@manabi/core';
+import { AUDIO_UPLOAD_TYPES, emptyQuerySchema } from '@manabi/core';
 import type { TtsProvider } from '@manabi/core';
 import type { Config, TrustProxy } from './config';
 import { apiNotFound, errorHandler } from './errors';
@@ -182,6 +182,26 @@ export async function buildApp({
     // IF-05: request parts are documented by their input side (what the client sends), so a
     // piped schema such as `idParamSchema` reads as a digit string; responses by their output.
     transform: jsonSchemaTransform,
+    // FR-132, SDD section 8: the audio upload reads a raw body, which the Zod type provider cannot
+    // describe, so its requestBody is written here.
+    transformObject: (input) => {
+      const doc = ('openapiObject' in input ? input.openapiObject : {}) as {
+        paths?: Record<string, Record<string, { requestBody?: object }>>;
+      };
+      const put = doc.paths?.[`${API_PREFIX}/authoring/audio/{ownerType}/{ownerId}`]?.put;
+      if (put) {
+        put.requestBody = {
+          required: true,
+          content: Object.fromEntries(
+            AUDIO_UPLOAD_TYPES.map((type) => [
+              type,
+              { schema: { type: 'string', format: 'binary' } },
+            ]),
+          ),
+        };
+      }
+      return doc as never;
+    },
   });
 
   app.setErrorHandler(errorHandler);
