@@ -11,6 +11,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
+import { PracticeLink } from './PracticeLink';
 import { grammarOf, stageName } from './grammar';
 import { Markdown } from './Markdown';
 
@@ -91,6 +92,7 @@ function GrammarPoint() {
             ? t('grammar.notYetLearned')
             : t(`grammar.stage.${stageName(item.stage)}`)}
         </p>
+        {item.taught && <PracticeLink itemKey={item.key} />}
       </header>
       {formation.length > 0 && (
         <section>

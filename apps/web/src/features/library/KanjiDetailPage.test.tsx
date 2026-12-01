@@ -52,6 +52,7 @@ const word = (key: string, written: string, stage: number | null): LibraryItem =
 
 const detail: LibraryItemDetail = {
   ...kanji('ja:kanji:食', '食'),
+  taught: true,
   facets: [],
   links: [
     { kind: 'component', direction: 'outgoing', item: kanji('ja:kanji:良', '良') },

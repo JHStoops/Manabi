@@ -37,6 +37,7 @@ const detail = (links: unknown[], stage: number | null = 3) => ({
     senses: [{ partsOfSpeech: ['n'], meanings: ['Japan'] }],
   },
   stage,
+  taught: true,
   facets: [],
   links,
   sentences: [

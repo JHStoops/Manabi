@@ -10,6 +10,7 @@ import {
   sessionExerciseSchema,
 } from './lessonSession';
 import { idSchema, timestampSchema } from './primitives';
+import { drillCompletionSchema } from './drill';
 
 // Unit challenges (FR-057, FR-058, DR-13; SDD section 6 "Unit challenge").
 
@@ -104,8 +105,9 @@ export const unitChallengeCompletionSchema = lessonCompletionSchema
   .extend({ unitId: idSchema });
 export type UnitChallengeCompletion = z.infer<typeof unitChallengeCompletionSchema>;
 
-/** `POST /lesson-sessions/:id/complete` answers for a lesson or a unit challenge session. */
+/** `POST /lesson-sessions/:id/complete` answers for a lesson, unit challenge or drill session. */
 export const lessonOrChallengeCompletionSchema = z.union([
   lessonCompletionSchema,
   unitChallengeCompletionSchema,
+  drillCompletionSchema,
 ]);

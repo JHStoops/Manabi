@@ -12,6 +12,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { BackLink } from './BackLink';
+import { PracticeLink } from './PracticeLink';
 import { AnnotatedText } from '../text/AnnotatedText';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji detail page): one kanji from GET /items/:key.
@@ -169,6 +170,7 @@ export default function KanjiDetailPage() {
           </p>
         </div>
       </Header>
+      {item.taught && <PracticeLink itemKey={item.key} />}
 
       <section aria-labelledby="k-strokes">
         <h2 id="k-strokes">{t('library.strokeOrder')}</h2>

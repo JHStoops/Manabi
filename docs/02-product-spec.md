@@ -148,7 +148,7 @@ Tapping any word in an example opens a small card with its reading and meaning, 
 
 **Grammar reference**
 
-A list of all grammar points grouped by level and by theme (particles, verb forms, adjectives, connecting sentences, and so on), searchable by pattern or English meaning. Points not yet reached are readable but marked "not yet learned". A "practice this" button starts a 10-exercise drill on any learned point.
+A list of all grammar points grouped by level and by theme (particles, verb forms, adjectives, connecting sentences, and so on), searchable by pattern or English meaning. Points not yet reached are readable but marked "not yet learned". A "practice this" button starts a 10-exercise drill on any point (word, kanji and kana pages have one too). A point not yet reached is not locked: the drill says where the path teaches it and starts with its teaching card.
 
 ## 7. Reviews
 
