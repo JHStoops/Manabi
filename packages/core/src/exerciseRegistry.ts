@@ -12,6 +12,11 @@ import { typeIdSchema } from './primitives';
 export interface Exercise {
   type: string;
   payload: unknown;
+  /**
+   * FR-130 (#276): the item or sentence whose server clip says the answer, when one does. Set by
+   * generators only, beside the payload, so authored exercises, pins and packs never carry an id.
+   */
+  answerClip?: { type: 'item' | 'sentence'; id: number };
 }
 
 /**
