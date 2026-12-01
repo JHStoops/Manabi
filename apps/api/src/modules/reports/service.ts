@@ -80,8 +80,8 @@ async function findPlayed(
       plugin: session.plugin,
       // A unit test-out has no lesson: accepting pins its exercise at item level.
       lessonId: session.lesson_id,
-      // #286: generated questions name their item, in a tile or in `itemId`.
-      itemId: payloadItemIds(exercise.payload)[0] ?? null,
+      // #286: generated questions name their item, in a tile or in `itemId`; a drill's is its item.
+      itemId: payloadItemIds(exercise.payload)[0] ?? session.item_id,
     };
   }
   const session = await q.findReviewSession(db, userId, body.session.id);

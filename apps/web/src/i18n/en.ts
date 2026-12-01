@@ -613,6 +613,16 @@ export const en = {
     intro: 'Optional: {{count}} exercises with grammar from the next level. Earn extra XP.',
     done: 'Challenge complete!',
   },
+  // FR-094: practice drills on one item, played by the lesson player.
+  drill: {
+    practice: 'Practice this',
+    // The term follows, in its own language.
+    title: 'Practice',
+    intro: '{{count}} exercises to practise this item. Earn XP.',
+    beyond:
+      "This is beyond where you are on your path (taught in {{level}}, {{unit}}). Go ahead if you're curious!",
+    done: 'Practice complete!',
+  },
   // FR-024: the unit test-out, played by the lesson player.
   testOut: {
     title: 'Test out of {{unit}}',

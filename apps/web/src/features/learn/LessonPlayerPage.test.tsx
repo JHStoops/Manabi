@@ -1,7 +1,13 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
-import type { Item, LessonSession, TestOutSession, UnitChallengeSession } from '@manabi/core';
+import type {
+  DrillSession,
+  Item,
+  LessonSession,
+  TestOutSession,
+  UnitChallengeSession,
+} from '@manabi/core';
 import { TEST_EXERCISE_TYPE } from '@manabi/core/src/testExerciseType';
 import type * as TestType from '@manabi/core/src/testExerciseType';
 import type * as LangJa from '@manabi/lang-ja';
@@ -72,7 +78,7 @@ function show(
   post: jest.Mock = jest.fn((path: string) =>
     Promise.resolve(path === '/api/v1/lessons/{id}/sessions' ? session : completion),
   ),
-  entry = '/lesson/3',
+  entry: string | { pathname: string; state: unknown } = '/lesson/3',
 ) {
   const api = { POST: post, GET: jest.fn(() => Promise.resolve({ settings: {} })) };
   render(
@@ -84,6 +90,7 @@ function show(
               <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
               <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
               <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
+              <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
               <Route
                 path="/authoring/lessons/:lessonId/preview"
                 element={<LessonPlayerPage preview />}
@@ -924,6 +931,80 @@ describe('LessonPlayerPage challenge', () => {
     });
     expect(screen.getByRole('heading', { name: 'Challenge complete!' })).toBeTruthy();
     expect(screen.getByText('+23 XP')).toBeTruthy();
+  });
+});
+
+// FR-094: a drill on one item, played by the same player and completed like a lesson.
+describe('LessonPlayerPage drill', () => {
+  const drill: DrillSession = {
+    id: 12,
+    drill: true,
+    item: kana,
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    sectionLevel: 'kana',
+    plugin: 'ja',
+    beyond: null,
+    teachingCards: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type d${i}`, answer: `d${i}` },
+    })),
+  };
+  const result = { itemKey: 'k1', accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (session: DrillSession) =>
+    show(
+      jest.fn((path: string) =>
+        Promise.resolve(path === '/api/v1/items/{key}/drill' ? session : result),
+      ),
+      { pathname: '/drill/k1', state: { from: '/library/kana/k1' } },
+    );
+
+  it('names the item, completes as a lesson session, shows its XP and goes back', async () => {
+    const api = start(drill);
+    expect(await screen.findByRole('heading', { name: 'Practice あ' })).toBeTruthy();
+    expect(screen.queryByRole('note')).toBeNull();
+    fireEvent.click(button('Start'));
+    for (let i = 0; i < 10; i++) {
+      await answer(`d${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/items/{key}/drill', {
+      params: { path: { key: 'k1' } },
+      body: {},
+    });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '12' } },
+      body: { responses: drill.exercises.map((_, i) => ({ attempts: [`d${i}`] })) },
+      idempotencyKey: 'lesson-session-12',
+    });
+    expect(screen.getByText('+5 XP')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe(
+      '/library/kana/k1',
+    );
+  });
+
+  it('says when the item is beyond the path, then teaches it first (owner decision on #76)', async () => {
+    start({
+      ...drill,
+      beyond: { levelCode: 'N4', unitTitle: 'Travel' },
+      teachingCards: [
+        {
+          item: kana,
+          examples: [],
+          words: [],
+          strokeAnimation: false,
+          facet: null,
+          before: 0,
+          refresher: false,
+        },
+      ],
+    });
+    expect((await screen.findByRole('note')).textContent).toBe(
+      "This is beyond where you are on your path (taught in N4, Travel). Go ahead if you're curious!",
+    );
+    await startExercises();
+    expect(await screen.findByText('Type d0')).toBeTruthy();
   });
 });
 

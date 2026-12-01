@@ -113,7 +113,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-091 | Deliver grammar lessons built from authored exercises of types EX-01, EX-03, EX-05, EX-06, EX-07 and EX-10 | PR-21 | M2 |
 | FR-092 | Provide a grammar reference listing all points by level and theme, searchable by pattern and English meaning | PR-22 | M2 |
 | FR-093 | Open a word card with reading and meaning when a word in an example sentence is tapped | PR-23 | v1.0 |
-| FR-094 | Start a 10-exercise drill on any learned grammar point from its page | PR-21 | v1.0 |
+| FR-094 | Start a 10-exercise drill on any grammar point or other item from its page; an item not yet learned is not locked, but says where the path teaches it and starts with its teaching card | PR-21 | v1.0 |
 
 ### 3.6 Vocabulary and library
 

@@ -1,4 +1,5 @@
 import type {
+  DrillState,
   LessonSessionState,
   LessonType,
   TestOutState,
@@ -142,6 +143,87 @@ export function insertUnitSession(
      VALUES ($1, $2, $3, now() + interval '24 hours')
      RETURNING *`,
     [userId, unitId, state],
+  );
+}
+
+/**
+ * FR-094: an active item, the first published lesson in path order that teaches it (null when
+ * none does), that lesson's unit title and section level, and whether the learner has learned it
+ * (it has review entries, written when its lesson or unit test-out was completed).
+ */
+export function findDrillItem(
+  db: Queryable,
+  userId: number,
+  key: string,
+): Promise<
+  | (ItemRow & {
+      lesson_id: number | null;
+      unit_title: string | null;
+      section_level: string | null;
+      learned: boolean;
+    })
+  | null
+> {
+  return queryOne(
+    db,
+    `SELECT i.*, t.lesson_id, t.unit_title, t.section_level,
+            EXISTS (SELECT 1 FROM item_progress p
+                     WHERE p.user_id = $1 AND p.item_id = i.id) AS learned
+       FROM items i
+       LEFT JOIN LATERAL (
+         SELECT l.id AS lesson_id, u.title AS unit_title, s.level_code AS section_level
+           FROM lesson_items li
+           JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published'
+                         AND l.archived_at IS NULL
+           JOIN units u ON u.id = l.unit_id AND u.status = 'published' AND u.archived_at IS NULL
+           JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+          WHERE li.item_id = i.id
+          ORDER BY s.position, u.position, l.position
+          LIMIT 1) t ON true
+      WHERE i.key = $2 AND i.archived_at IS NULL`,
+    [userId, key],
+  );
+}
+
+/** Serializes drill start-or-resume per learner and item, so two starts make one. */
+export async function lockItemSessions(db: Queryable, userId: number, itemId: number) {
+  await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `item_session:${userId}:${itemId}`,
+  ]);
+}
+
+/** FR-094, FR-050: the learner's newest unexpired drill on the item, kept 24 more hours. */
+export function resumeOpenItemSession(
+  db: Queryable,
+  userId: number,
+  itemId: number,
+): Promise<LessonSessionRow | null> {
+  return queryOne<LessonSessionRow>(
+    db,
+    `UPDATE lesson_sessions
+        SET expires_at = now() + interval '24 hours', updated_at = now()
+      WHERE id = (SELECT id FROM lesson_sessions
+                   WHERE user_id = $1 AND item_id = $2 AND expires_at > now()
+                   ORDER BY id DESC
+                   LIMIT 1)
+      RETURNING *`,
+    [userId, itemId],
+  );
+}
+
+/** FR-094, FR-050: a new drill session, resumable for 24 hours. */
+export function insertItemSession(
+  db: Queryable,
+  userId: number,
+  itemId: number,
+  state: DrillState,
+): Promise<LessonSessionRow> {
+  return insertReturning<LessonSessionRow>(
+    db,
+    `INSERT INTO lesson_sessions (user_id, item_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
+     RETURNING *`,
+    [userId, itemId, state],
   );
 }
 

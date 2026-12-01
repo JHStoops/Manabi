@@ -10,6 +10,7 @@ import { AnnotatedText } from '../text/AnnotatedText';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
+import { PracticeLink } from './PracticeLink';
 import { useApi } from '../../state/session';
 
 // FR-100: reading, meanings, part of speech, audio, an example sentence and links to the
@@ -73,6 +74,7 @@ export default function WordPage() {
       <p>
         {item.stage !== null ? t('library.stage', { stage: item.stage }) : t('library.notStarted')}
       </p>
+      <PracticeLink itemKey={item.key} />
       <ol>
         {senses.map((s, i) => (
           <li key={i}>

@@ -1,6 +1,8 @@
 import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
 import type {
   CompletionResponse,
+  DrillCompletion,
+  DrillSession,
   GradeResult,
   LessonCompletion,
   LessonPreview,
@@ -16,14 +18,20 @@ import type {
 /**
  * FR-024, FR-057: the player also plays a unit test-out or challenge, which have no teaching
  * cards. FR-224: and an author's preview, which has no session id and whose completion is only
- * its accuracy.
+ * its accuracy. FR-094: and a drill on one item.
  */
 export type PlayerSession =
-  LessonSession | TestOutSession | UnitChallengeSession | LessonPreview | ReviewSession;
+  | LessonSession
+  | TestOutSession
+  | UnitChallengeSession
+  | LessonPreview
+  | ReviewSession
+  | DrillSession;
 export type PlayerCompletion =
   | LessonCompletion
   | TestOutCompletion
   | UnitChallengeCompletion
+  | DrillCompletion
   | Pick<LessonCompletion, 'accuracy'>;
 
 const teachingCards = (session: PlayerSession | null) =>
