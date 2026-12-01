@@ -17,7 +17,11 @@ import type { PackProblem } from './service';
 
 const WORD_TYPE = 'word';
 
-/** The key a sentence goes by: its source and source id when imported, else its text. */
+/**
+ * The key a sentence goes by: its source and source id when imported, else its text.
+ * shortcut: authored sentences with equal text share a key, so one clip voices both; add a unique
+ * key if authors repeat a sentence.
+ */
 const sentenceKey = (s: { source: string | null; sourceId: string | null; text: string }) =>
   s.source ? `${s.source}:${s.sourceId}` : s.text;
 

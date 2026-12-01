@@ -382,6 +382,14 @@ describeWithDb('pack lint database checks', () => {
       );
     await upload('item', 'items', `key = 'ja:word:水:みず'`);
     expect(await lintPack(dir, pool())).toEqual(missing);
+    // A generated clip is no recording.
+    await query(
+      pool(),
+      `INSERT INTO audio_assets (owner_type, owner_id, voice, path, origin, text_hash)
+       SELECT 'sentence', id, 'jf_alpha', 'audio/sentence/g.opus', 'generated', 'x'
+       FROM sentences WHERE text = '水です。'`,
+    );
+    expect(await lintPack(dir, pool())).toEqual(missing);
     await upload('sentence', 'sentences', `text = '水です。'`);
     await upload('item', 'items', `key = 'ja:word:火:ひ'`);
     expect(await lintPack(dir, pool())).toEqual([]);
