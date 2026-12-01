@@ -4,6 +4,8 @@ import { query, queryOne } from '../../db/db';
 // Hand-written, parameterized SQL for achievements (FR-165, SDD section 7): the seeded
 // definitions, the learner's unlocks, and one query per metric family. Every metric reads tables
 // the progress transaction has already written, so it sees that transaction's own changes.
+// #272: `perLanguage` is the list of per-language metric families (core's PER_LANGUAGE_FAMILIES);
+// their unlocks carry a language, the others have none (NULL).
 
 export interface DefinitionRow {
   key: string;
@@ -11,68 +13,120 @@ export interface DefinitionRow {
   metric: string;
   threshold: number;
   title: string;
+  /** The language the unlock is (or would be) in; null for an account-wide definition. */
+  language: string | null;
 }
 
-/** Definitions the learner has not earned yet whose metric is in one of the families given. */
+/** The language (target_lang) and plugin code of a course. */
+export function courseLanguage(
+  db: Queryable,
+  courseId: number,
+): Promise<{ language: string; plugin: string } | null> {
+  return queryOne(db, `SELECT target_lang AS language, plugin FROM courses WHERE id = $1`, [
+    courseId,
+  ]);
+}
+
+/**
+ * Definitions whose metric is in one of the families given that the learner has not earned yet:
+ * per-language ones in `language`, account-wide ones at all.
+ */
 export function listUnearnedDefinitions(
   db: Queryable,
   userId: number,
   families: readonly string[],
+  language: string,
+  perLanguage: readonly string[],
 ): Promise<DefinitionRow[]> {
   return query(
     db,
-    `SELECT a.key, a.group_key, a.metric, a.threshold, a.title
+    `SELECT a.key, a.group_key, a.metric, a.threshold, a.title, l.language
        FROM achievements a
+      CROSS JOIN LATERAL (SELECT CASE WHEN split_part(a.metric, ':', 1) = ANY ($4::text[])
+                                      THEN $3 END AS language) l
       WHERE split_part(a.metric, ':', 1) = ANY ($2::text[])
         AND NOT EXISTS (SELECT 1 FROM user_achievements ua
-                         WHERE ua.user_id = $1 AND ua.achievement_key = a.key)
+                         WHERE ua.user_id = $1 AND ua.achievement_key = a.key
+                           AND ua.language IS NOT DISTINCT FROM l.language)
       ORDER BY a.group_key, a.threshold, a.key`,
-    [userId, families],
+    [userId, families, language, perLanguage],
   );
 }
 
 /**
- * FR-165: records an unlock once. Returns false when the learner already had it (a concurrent
- * transaction, or a repeat), so the caller celebrates only what this transaction inserted.
+ * FR-165: records an unlock once (per language for a per-language one). Returns false when the
+ * learner already had it (a concurrent transaction, or a repeat), so the caller celebrates only
+ * what this transaction inserted.
  */
 export async function insertUserAchievement(
   db: Queryable,
   userId: number,
   key: string,
+  language: string | null,
 ): Promise<boolean> {
   const rows = await query(
     db,
-    `INSERT INTO user_achievements (user_id, achievement_key) VALUES ($1, $2)
+    `INSERT INTO user_achievements (user_id, achievement_key, language) VALUES ($1, $2, $3)
      ON CONFLICT DO NOTHING RETURNING achievement_key`,
-    [userId, key],
+    [userId, key, language],
   );
   return rows.length === 1;
 }
 
 export interface UserAchievementListRow extends DefinitionRow {
+  /** The plugin code of a course in `language`; null for an account-wide definition. */
+  plugin: string | null;
   earned_at: Date | null;
   seen_at: Date | null;
 }
 
-/** GET /me/achievements: every definition, with the learner's unlock when there is one. */
-export function listForUser(db: Queryable, userId: number): Promise<UserAchievementListRow[]> {
+/**
+ * GET /me/achievements: every account-wide definition, and every per-language one for each
+ * language the learner is enrolled in or has an unlock in, with the learner's unlock if any.
+ */
+export function listForUser(
+  db: Queryable,
+  userId: number,
+  perLanguage: readonly string[],
+): Promise<UserAchievementListRow[]> {
   return query(
     db,
-    `SELECT a.key, a.group_key, a.metric, a.threshold, a.title, ua.earned_at, ua.seen_at
+    `WITH langs AS (
+       SELECT DISTINCT ON (c.target_lang) c.target_lang AS language, c.plugin
+         FROM courses c
+        WHERE c.target_lang IN (SELECT co.target_lang FROM enrollments e
+                                  JOIN courses co ON co.id = e.course_id
+                                 WHERE e.user_id = $1
+                                UNION
+                                SELECT ua.language FROM user_achievements ua
+                                 WHERE ua.user_id = $1)
+        ORDER BY c.target_lang, c.id)
+     SELECT a.key, a.group_key, a.metric, a.threshold, a.title, l.language, l.plugin,
+            ua.earned_at, ua.seen_at
        FROM achievements a
-       LEFT JOIN user_achievements ua ON ua.achievement_key = a.key AND ua.user_id = $1
-      ORDER BY a.group_key, a.threshold, a.key`,
-    [userId],
+       LEFT JOIN langs l ON split_part(a.metric, ':', 1) = ANY ($2::text[])
+       LEFT JOIN user_achievements ua
+              ON ua.user_id = $1 AND ua.achievement_key = a.key
+             AND ua.language IS NOT DISTINCT FROM l.language
+      WHERE l.language IS NOT NULL OR NOT split_part(a.metric, ':', 1) = ANY ($2::text[])
+      ORDER BY l.language NULLS FIRST, a.group_key, a.threshold, a.key`,
+    [userId, perLanguage],
   );
 }
 
-/** FR-165: marks celebrations as shown; keys already seen or not earned are left alone. */
-export async function markSeen(db: Queryable, userId: number, keys: readonly string[]) {
+/** FR-165: marks celebrations as shown; ones already seen or not earned are left alone. */
+export async function markSeen(
+  db: Queryable,
+  userId: number,
+  unlocks: readonly { key: string; language: string | null }[],
+) {
   await query(
     db,
-    `UPDATE user_achievements SET seen_at = now()
-      WHERE user_id = $1 AND achievement_key = ANY ($2::text[]) AND seen_at IS NULL`,
-    [userId, keys],
+    `UPDATE user_achievements ua SET seen_at = now()
+       FROM unnest($2::text[], $3::text[]) AS s(key, language)
+      WHERE ua.user_id = $1 AND ua.achievement_key = s.key
+        AND ua.language IS NOT DISTINCT FROM s.language AND ua.seen_at IS NULL`,
+    [userId, unlocks.map((u) => u.key), unlocks.map((u) => u.language)],
   );
 }
 
@@ -119,46 +173,62 @@ export function streakDays(db: Queryable, userId: number): Promise<number> {
 }
 
 /**
- * familiar_items:<type>: unarchived items of the type with every facet at stage 4 (Familiar) or
- * above, across the learner's courses.
+ * familiar_items:<role>: unarchived items of the role's types (`itemTypes`) in the language's
+ * courses with every facet at stage 4 (Familiar) or above.
  */
-export function familiarItems(db: Queryable, userId: number, itemType: string): Promise<number> {
+export function familiarItems(
+  db: Queryable,
+  userId: number,
+  language: string,
+  itemTypes: readonly string[],
+): Promise<number> {
   return valueOf(
     db,
     `SELECT count(*)::int AS n FROM (
        SELECT p.item_id FROM item_progress p
          JOIN items i ON i.id = p.item_id
-        WHERE p.user_id = $1 AND i.type = $2 AND i.archived_at IS NULL
+         JOIN courses co ON co.id = i.course_id
+        WHERE p.user_id = $1 AND co.target_lang = $2 AND i.type = ANY ($3::text[])
+          AND i.archived_at IS NULL
         GROUP BY p.item_id
        HAVING min(p.stage) >= 4) familiar`,
-    [userId, itemType],
+    [userId, language, itemTypes],
   );
 }
 
-/** learned_items:<type>: unarchived items of the type that have entered reviews. */
-export function learnedItems(db: Queryable, userId: number, itemType: string): Promise<number> {
+/** learned_items:<role>: unarchived items of the role's types in the language, in reviews. */
+export function learnedItems(
+  db: Queryable,
+  userId: number,
+  language: string,
+  itemTypes: readonly string[],
+): Promise<number> {
   return valueOf(
     db,
     `SELECT count(DISTINCT p.item_id)::int AS n FROM item_progress p
        JOIN items i ON i.id = p.item_id
-      WHERE p.user_id = $1 AND i.type = $2 AND i.archived_at IS NULL`,
-    [userId, itemType],
+       JOIN courses co ON co.id = i.course_id
+      WHERE p.user_id = $1 AND co.target_lang = $2 AND i.type = ANY ($3::text[])
+        AND i.archived_at IS NULL`,
+    [userId, language, itemTypes],
   );
 }
 
 /**
- * section_complete:<level>: 1 when the learner has finished every published, unarchived unit of
- * a section (with at least one such unit) at that level code, in a published course they are
- * enrolled in.
+ * sections_completed: sections the learner has finished (every published, unarchived unit, with
+ * at least one such unit) in published courses of the language they are enrolled in.
  */
-export function sectionComplete(db: Queryable, userId: number, levelCode: string): Promise<number> {
+export function sectionsCompleted(
+  db: Queryable,
+  userId: number,
+  language: string,
+): Promise<number> {
   return valueOf(
     db,
-    `SELECT (EXISTS (
-       SELECT 1 FROM sections s
+    `SELECT count(*)::int AS n FROM sections s
          JOIN enrollments e ON e.course_id = s.course_id AND e.user_id = $1
          JOIN courses co ON co.id = s.course_id AND co.status = 'published'
-        WHERE s.level_code = $2 AND s.archived_at IS NULL
+        WHERE co.target_lang = $2 AND s.archived_at IS NULL
           AND EXISTS (SELECT 1 FROM units u
                        WHERE u.section_id = s.id AND u.archived_at IS NULL
                          AND u.status = 'published')
@@ -166,8 +236,8 @@ export function sectionComplete(db: Queryable, userId: number, levelCode: string
             SELECT 1 FROM units u
              WHERE u.section_id = s.id AND u.archived_at IS NULL AND u.status = 'published'
                AND NOT EXISTS (SELECT 1 FROM unit_completions c
-                                WHERE c.user_id = $1 AND c.unit_id = u.id))))::int AS n`,
-    [userId, levelCode],
+                                WHERE c.user_id = $1 AND c.unit_id = u.id))`,
+    [userId, language],
   );
 }
 
@@ -207,9 +277,14 @@ export function xpInWeek(db: Queryable, userId: number, timeZone: string): Promi
   );
 }
 
-/** characters_drawn: distinct characters drawn from memory in completed lessons. */
-export function charactersDrawn(db: Queryable, userId: number): Promise<number> {
-  return valueOf(db, `SELECT count(*)::int AS n FROM drawn_characters WHERE user_id = $1`, [
-    userId,
-  ]);
+/** characters_drawn: distinct characters of the language drawn from memory in lessons. */
+export function charactersDrawn(db: Queryable, userId: number, language: string): Promise<number> {
+  return valueOf(
+    db,
+    `SELECT count(*)::int AS n FROM drawn_characters d
+       JOIN items i ON i.id = d.item_id
+       JOIN courses co ON co.id = i.course_id
+      WHERE d.user_id = $1 AND co.target_lang = $2`,
+    [userId, language],
+  );
 }

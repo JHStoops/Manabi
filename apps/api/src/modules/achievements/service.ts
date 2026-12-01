@@ -1,7 +1,21 @@
 import type { Pool } from 'pg';
-import { achievementGroupSchema, newlyEarned, parseMetric } from '@manabi/core';
-import type { AchievementList, MetricFamily, UnlockedAchievement } from '@manabi/core';
+import {
+  PER_LANGUAGE_FAMILIES,
+  achievementGroupSchema,
+  achievementItemTypes,
+  metricAppliesTo,
+  newlyEarned,
+  parseMetric,
+} from '@manabi/core';
+import type {
+  AchievementList,
+  AchievementsSeenRequest,
+  LanguagePlugin,
+  MetricFamily,
+  UnlockedAchievement,
+} from '@manabi/core';
 import type { Queryable } from '../../db/db';
+import { languagePlugins } from '../../plugins';
 import type { ScopedUserId } from '../auth/service';
 import { serverTimeZone } from '../social/service';
 import * as q from './queries';
@@ -11,6 +25,8 @@ import * as q from './queries';
 // with the metric families it could have changed; only those metrics are recomputed, and newly
 // met definitions are inserted in the same transaction, so an unlock commits or rolls back with
 // the progress that earned it.
+// #272: per-language definitions are counted, and earned, in the language of the course the
+// progress was made in; account-wide ones across all of the learner's courses.
 
 /** Metric families each progress transaction can change. */
 export const LESSON_METRICS: readonly MetricFamily[] = [
@@ -19,7 +35,7 @@ export const LESSON_METRICS: readonly MetricFamily[] = [
   'perfect_lessons',
   'familiar_items',
   'learned_items',
-  'section_complete',
+  'sections_completed',
   'characters_drawn',
 ];
 export const TEST_OUT_METRICS: readonly MetricFamily[] = [
@@ -27,7 +43,7 @@ export const TEST_OUT_METRICS: readonly MetricFamily[] = [
   'xp_in_week',
   'familiar_items',
   'learned_items',
-  'section_complete',
+  'sections_completed',
   'characters_drawn',
 ];
 export const REVIEW_METRICS: readonly MetricFamily[] = [
@@ -37,19 +53,29 @@ export const REVIEW_METRICS: readonly MetricFamily[] = [
   'familiar_items',
 ];
 
-function computeMetric(db: Queryable, userId: number, metric: string): Promise<number> | null {
+interface Language {
+  language: string;
+  plugin: LanguagePlugin;
+}
+
+function computeMetric(
+  db: Queryable,
+  userId: number,
+  metric: string,
+  { language, plugin }: Language,
+): Promise<number> | null {
   const parsed = parseMetric(metric);
   if (!parsed) return null;
-  const arg = parsed.arg ?? '';
+  const types = achievementItemTypes(plugin, parsed.arg ?? '');
   switch (parsed.family) {
     case 'streak_days':
       return q.streakDays(db, userId);
     case 'familiar_items':
-      return q.familiarItems(db, userId, arg);
+      return q.familiarItems(db, userId, language, types);
     case 'learned_items':
-      return q.learnedItems(db, userId, arg);
-    case 'section_complete':
-      return q.sectionComplete(db, userId, arg);
+      return q.learnedItems(db, userId, language, types);
+    case 'sections_completed':
+      return q.sectionsCompleted(db, userId, language);
     case 'perfect_lessons':
       return q.perfectLessons(db, userId);
     case 'reviews_in_day':
@@ -57,12 +83,13 @@ function computeMetric(db: Queryable, userId: number, metric: string): Promise<n
     case 'xp_in_week':
       return q.xpInWeek(db, userId, serverTimeZone());
     case 'characters_drawn':
-      return q.charactersDrawn(db, userId);
+      return q.charactersDrawn(db, userId, language);
   }
 }
 
 const toUnlocked = (row: q.DefinitionRow): UnlockedAchievement => ({
   key: row.key,
+  language: row.language,
   group: achievementGroupSchema.parse(row.group_key),
   title: row.title,
   threshold: row.threshold,
@@ -70,28 +97,36 @@ const toUnlocked = (row: q.DefinitionRow): UnlockedAchievement => ({
 
 /**
  * FR-165: inside the caller's progress transaction, recomputes the metrics of the given families
- * that some unearned definition uses and records each definition now met. Idempotent: an unlock
- * is inserted once (the primary key), and only rows this call inserted are returned.
+ * that some unearned definition uses and records each definition now met. Per-language ones are
+ * counted and earned in the language of `courseId`, the course the progress was made in (#272).
+ * Idempotent: an unlock is inserted once (the unique key), and only rows this call inserted are
+ * returned.
  */
 export async function evaluateAchievements(
   db: Queryable,
   userId: number,
   families: readonly MetricFamily[],
+  courseId: number,
 ): Promise<UnlockedAchievement[]> {
   if (families.length === 0) return [];
+  const course = await q.courseLanguage(db, courseId);
+  if (!course) throw new Error(`Course ${courseId} not found`);
+  const scope = { language: course.language, plugin: languagePlugins.get(course.plugin) };
   await q.lockLearnerAchievements(db, userId);
-  const definitions = await q.listUnearnedDefinitions(db, userId, families);
+  const definitions = (
+    await q.listUnearnedDefinitions(db, userId, families, scope.language, PER_LANGUAGE_FAMILIES)
+  ).filter((d) => d.language === null || metricAppliesTo(d.metric, scope.plugin));
   if (definitions.length === 0) return [];
   const values = new Map<string, number>();
   for (const metric of new Set(definitions.map((d) => d.metric))) {
-    const value = computeMetric(db, userId, metric);
+    const value = computeMetric(db, userId, metric, scope);
     // A metric the engine does not know (a definition added ahead of its code) earns nothing.
     if (value) values.set(metric, await value);
   }
   const met = new Set(newlyEarned(definitions, values, new Set()));
   const unlocked: UnlockedAchievement[] = [];
   for (const row of definitions) {
-    if (met.has(row.key) && (await q.insertUserAchievement(db, userId, row.key))) {
+    if (met.has(row.key) && (await q.insertUserAchievement(db, userId, row.key, row.language))) {
       unlocked.push(toUnlocked(row));
     }
   }
@@ -103,15 +138,26 @@ export function recordDrawnCharacters(db: Queryable, userId: number, itemKeys: r
   return q.insertDrawnCharacters(db, userId, [...new Set(itemKeys)]);
 }
 
-/** GET /me/achievements: every definition, earned or not. */
+/**
+ * GET /me/achievements: every definition, earned or not; per-language ones once per language,
+ * leaving out those that cannot apply to the language (no character study, say) unless earned.
+ */
 export async function listAchievements(db: Pool, userId: ScopedUserId): Promise<AchievementList> {
-  const rows = await q.listForUser(db, userId);
+  const rows = await q.listForUser(db, userId, PER_LANGUAGE_FAMILIES);
   return {
-    achievements: rows.map((row) => ({
-      ...toUnlocked(row),
-      earnedAt: row.earned_at?.toISOString() ?? null,
-      seenAt: row.seen_at?.toISOString() ?? null,
-    })),
+    achievements: rows
+      .filter(
+        (row) =>
+          row.earned_at !== null ||
+          row.plugin === null ||
+          !languagePlugins.has(row.plugin) ||
+          metricAppliesTo(row.metric, languagePlugins.get(row.plugin)),
+      )
+      .map((row) => ({
+        ...toUnlocked(row),
+        earnedAt: row.earned_at?.toISOString() ?? null,
+        seenAt: row.seen_at?.toISOString() ?? null,
+      })),
   };
 }
 
@@ -119,8 +165,8 @@ export async function listAchievements(db: Pool, userId: ScopedUserId): Promise<
 export async function markSeen(
   db: Pool,
   userId: ScopedUserId,
-  keys: readonly string[],
+  unlocks: AchievementsSeenRequest['achievements'],
 ): Promise<AchievementList> {
-  await q.markSeen(db, userId, keys);
+  await q.markSeen(db, userId, unlocks);
   return listAchievements(db, userId);
 }

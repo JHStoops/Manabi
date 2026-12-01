@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { query } from './db';
 import { defaultMigrationsDir, runMigrations } from './migrate';
@@ -64,6 +65,54 @@ describeWithDb('runMigrations against PostgreSQL', () => {
       `SELECT name FROM "${schema}".pgmigrations ORDER BY id`,
     );
     expect(applied.map((r) => r.name)).toEqual(first);
+  });
+
+  it('0018 keeps existing unlocks: content ones move to Japanese (#272, FR-165)', async () => {
+    const url = testDatabaseUrl();
+    const before = mkdtempSync(join(tmpdir(), 'manabi-0017-'));
+    try {
+      for (const f of sqlFiles.filter((f) => f < '0018')) {
+        copyFileSync(join(migrationsDir, f), join(before, f));
+      }
+      await runMigrations({ databaseUrl: url, schema, dir: before });
+    } finally {
+      rmSync(before, { recursive: true });
+    }
+    const db = getPool();
+    const [user] = await query<{ id: number }>(
+      db,
+      `INSERT INTO "${schema}".users (username, password_hash, display_name, time_zone)
+       VALUES ('aiko', '$argon2id$x', 'Aiko', 'Asia/Tokyo') RETURNING id`,
+    );
+    const earn = (key: string, at: string, seen: string | null = null) =>
+      query(
+        db,
+        `INSERT INTO "${schema}".user_achievements (user_id, achievement_key, earned_at, seen_at)
+         VALUES ($1, $2, $3, $4)`,
+        [user!.id, key, at, seen],
+      );
+    await earn('streak_7', '2026-01-01T00:00:00Z', '2026-01-01T00:01:00Z');
+    await earn('kanji_10', '2026-01-02T00:00:00Z');
+    await earn('words_100', '2026-01-03T00:00:00Z');
+    await earn('drawn_100', '2026-01-03T00:00:00Z');
+    await earn('section_n5', '2026-01-05T00:00:00Z');
+    await earn('section_kana', '2026-01-04T00:00:00Z', '2026-01-04T00:01:00Z');
+
+    await runMigrations({ databaseUrl: url, schema });
+
+    const rows = await query(
+      db,
+      `SELECT achievement_key AS key, language, earned_at::text AS earned, seen_at IS NOT NULL AS seen
+         FROM "${schema}".user_achievements ORDER BY earned_at, achievement_key`,
+    );
+    expect(rows).toEqual([
+      { key: 'streak_7', language: null, earned: '2026-01-01 00:00:00+00', seen: true },
+      { key: 'characters_10', language: 'ja', earned: '2026-01-02 00:00:00+00', seen: false },
+      { key: 'drawn_100', language: 'ja', earned: '2026-01-03 00:00:00+00', seen: false },
+      { key: 'words_100', language: 'ja', earned: '2026-01-03 00:00:00+00', seen: false },
+      { key: 'sections_1', language: 'ja', earned: '2026-01-04 00:00:00+00', seen: true },
+      { key: 'sections_2', language: 'ja', earned: '2026-01-05 00:00:00+00', seen: false },
+    ]);
   });
 
   describe('while another process holds the migration lock', () => {

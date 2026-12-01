@@ -957,7 +957,12 @@ export async function completeSession(
         ...(unitDone ? (['unit_complete'] as const) : []),
       ]);
       // FR-165: last, so every metric sees this completion's writes.
-      const achievements = await evaluateAchievements(client, userId, LESSON_METRICS);
+      const achievements = await evaluateAchievements(
+        client,
+        userId,
+        LESSON_METRICS,
+        lesson.course_id,
+      );
 
       return {
         lessonId: lesson.id,
@@ -1082,7 +1087,12 @@ export async function completeTestOut(
         xp.xpEarned > 0 ? ['unit_complete'] : [],
       );
       // FR-165: last, so every metric sees this completion's writes.
-      const achievements = await evaluateAchievements(client, userId, TEST_OUT_METRICS);
+      const achievements = await evaluateAchievements(
+        client,
+        userId,
+        TEST_OUT_METRICS,
+        unit.course_id,
+      );
 
       return {
         unitId: unit.id,
@@ -1198,7 +1208,7 @@ async function completeChallenge(
   // FR-169: a challenge is not a lesson or a unit; only its XP can reach the daily goal or streak.
   await grantEarnedBoosters(client, userId, xp.xpEarned, []);
   // FR-165: a challenge changes what a review does (answers, stages) plus XP; last, as above.
-  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS);
+  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, unit.course_id);
   return {
     unitId: unit.id,
     accuracy,

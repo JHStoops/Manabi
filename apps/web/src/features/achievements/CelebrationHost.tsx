@@ -3,6 +3,7 @@ import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { isFullScreenCelebration } from '@manabi/core';
+import { en } from '../../i18n/en';
 import {
   currentCelebration,
   useCelebrationDispatch,
@@ -13,7 +14,10 @@ import { Confetti, pressable, primaryLedge, tapTarget, useMotion, useSound } fro
 
 // FR-165, FR-167: the one-time achievement celebration. Streak milestones fill the screen
 // (Product Spec section 9); other unlocks show a centered card. Confetti and the grow-in follow
-// the motion settings, the fanfare follows the sound-effects setting.
+// the motion settings, the fanfare follows the sound-effects setting. #272: the title is
+// translated by achievement key, and a per-language unlock names its language.
+
+const titles = en.achievements.titles;
 
 const growIn = keyframes`
   from { transform: scale(0.8); opacity: 0; }
@@ -77,7 +81,7 @@ const Dismiss = styled.button`
 
 /** Shows the head of the celebration queue, records it as seen, and moves on when dismissed. */
 export function CelebrationHost() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const api = useApi();
   const shown = currentCelebration(useCelebrations());
   const dispatch = useCelebrationDispatch();
@@ -87,18 +91,22 @@ export function CelebrationHost() {
   const returnFocus = useRef<Element | null>(null);
   const announced = useRef<string | null>(null);
   const key = shown?.key;
+  const language = shown?.language ?? null;
 
   // Shown once: recorded as seen as soon as it is on screen, so a reload does not show it again.
   // The ref keeps StrictMode's second effect run from playing and posting twice.
   useEffect(() => {
-    if (!key || announced.current === key) return;
-    announced.current = key;
+    const id = `${key}/${language}`;
+    if (!key || announced.current === id) return;
+    announced.current = id;
     if (!returnFocus.current) returnFocus.current = document.activeElement;
     play('achievement');
     dismissRef.current?.focus();
     // A failed save only means it may show again on the next load.
-    api.POST('/api/v1/me/achievements/seen', { body: { keys: [key] } }).catch(() => undefined);
-  }, [api, key, play]);
+    api
+      .POST('/api/v1/me/achievements/seen', { body: { achievements: [{ key, language }] } })
+      .catch(() => undefined);
+  }, [api, key, language, play]);
 
   // When the last one closes, focus goes back where it was (for example the results' Done link).
   useEffect(() => {
@@ -137,7 +145,14 @@ export function CelebrationHost() {
         <p id="celebration-kind">
           {t(full ? 'achievements.streakMilestone' : 'achievements.unlocked')}
         </p>
-        <h2 id="celebration-title">{shown.title}</h2>
+        <h2 id="celebration-title">
+          {shown.key in titles
+            ? t(`achievements.titles.${shown.key as keyof typeof titles}`)
+            : shown.title}
+        </h2>
+        {shown.language && (
+          <p>{new Intl.DisplayNames([i18n.language], { type: 'language' }).of(shown.language)}</p>
+        )}
         <Dismiss ref={dismissRef} type="button" onClick={dismiss}>
           {t('achievements.continue')}
         </Dismiss>

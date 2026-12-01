@@ -50,6 +50,9 @@ export interface TeachingCardFields {
   formation?: readonly { wordType: string; form: string; example: string }[];
 }
 
+/** FR-165: the neutral item groups achievements count (see `achievementItemTypes`). */
+export type AchievementItemRole = 'characters' | 'words' | 'grammar';
+
 /** A review facet is one independently scheduled way of recalling an item (e.g. "reading"). */
 export type ReviewFacet = string;
 
@@ -188,6 +191,12 @@ export interface LanguagePlugin {
   features: LanguageFeatures;
   /** Zod schemas for language-specific item `data`, keyed by item type (DR-06). */
   itemSchemas: Record<string, ZodTypeAny>;
+  /**
+   * FR-165 (#272): which of this language's item types count toward the neutral per-language
+   * achievements (`familiar_items:<role>`, `learned_items:<role>`). An empty list: the language
+   * has no such achievement (no character study, say).
+   */
+  achievementItemTypes: Readonly<Record<AchievementItemRole, readonly string[]>>;
   /** Normalizes a typed answer before comparison (kana folding, width, case, punctuation). */
   normalizeAnswer(text: string, context: AnswerContext): string;
   /**
