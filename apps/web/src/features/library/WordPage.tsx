@@ -66,7 +66,14 @@ export default function WordPage() {
   return (
     <SpeechProvider locale={plugin.ttsVoice.locale}>
       <BackLink to="/library">{t('area.library')}</BackLink>
-      <h1 lang={plugin.code}>{written}</h1>
+      <h1>
+        {/* FR-093 (owner decision on #76): a headword is tappable as its item. */}
+        <AnnotatedText
+          plugin={plugin}
+          tiles={[{ surface: written, base: written, reading: written, itemId: item.id }]}
+          learnedItems={[]}
+        />
+      </h1>
       <p lang={plugin.code}>
         {reading}{' '}
         <SpeakerButtons reading={reading} what="word" owner={{ type: 'item', id: item.id }} />

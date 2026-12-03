@@ -73,6 +73,8 @@ Adding a language means writing one plugin package and one content pack; core, A
 | `generators` | Functions that build exercises of each type from an item and its course context |
 | `reviewFacets(itemType, item?)` | Which facets an item is reviewed on (meaning, reading, listening), each with the exercise types that review it; given an item, only the facets that item has (a word written only in kana has no reading facet) |
 | `ttsVoice` | Provider, voice id, any provider language option, the locale for the device-voice fallback, and which text to send (reading or written form) (Japanese: Kokoro, `jf_alpha`, `lang_code` `j`, `ja-JP`, always the kana reading) |
+| `lookupKeys(tiles)` | FR-093: the item keys (as prefixes) a run of tiles may be filed under, most likely first: one tile by its base form, several by their surfaces joined (Japanese: `ja:word:<written>:<reading>`); empty for text not in the language |
+| `phrases(tiles, known)` | FR-093: the text's phrases, left to right, each the longest run of 2 or more tiles one of whose lookup keys is known (Japanese: up to 6 tiles), so a phrase beats its words |
 | `readingOf(tiles)` | The reading sent to the TTS engine for a sentence or answer, built from its tiles (Japanese: the tile readings joined) |
 | `itemReading(item)` | The reading an item's clip is generated from, with overrides applied (Japanese: a word's kana reading, a kana's character); null when the item has no clip |
 
@@ -244,7 +246,7 @@ The web app uses only the public REST API under `/api/v1`, so a mobile client ge
 | Courses | `GET /courses`, `POST /courses/:id/enroll`, `GET /courses/:id/path` (sections, units, lessons with the learner's state) |
 | Lessons | `POST /lessons/:id/sessions` (start or resume), `POST /lesson-sessions/:id/complete`, `POST /units/:id/test-out` (start or resume a unit test-out), `POST /test-out-sessions/:id/complete`, `POST /units/:id/challenge` (start or resume a unit challenge) |
 | Reviews | `GET /reviews/summary` (due now, forecast), `POST /reviews/sessions`, `POST /review-sessions/:id/answers` |
-| Library | `GET /items` (filter by type, level, stage, search), `GET /items/:key`, `PUT /items/:key/note`, `POST /items/:key/drill`, `PATCH /items/:key/progress` |
+| Library | `GET /items` (filter by type, level, stage, search), `GET /items/:key`, `PUT /items/:key/note`, `POST /items/:key/drill`, `PATCH /items/:key/progress`, `POST /define` (tap-to-define: a text's tiles in, each tile's item and the text's phrases out) |
 | Media | `GET /media/audio/:ownerType/:ownerId` (the uploaded or cached clip; generated on the first request), `GET /media/strokes/:itemKey` |
 | Social | `GET /leaderboard`, `GET /users/:id/profile`, `PUT /follows/:userId`, `DELETE /follows/:userId`, `GET /friends`, `POST /nudges` |
 | Profile | `GET /me/stats`, `GET /me/achievements`, `POST /me/achievements/seen`, `GET /me/export`, `DELETE /me` |
@@ -267,7 +269,7 @@ The web app is a client-rendered React SPA organized by feature, with all state 
 | Exercise renderers | A registry maps exercise type id to a lazily loaded component with one contract: `payload` and the course's language `plugin` in, `onAnswer(response)` out |
 | Styling and theming | Emotion (CSS-in-JS). Each theme is one typed object (colors, lesson-type colors, spacing, radii, type scale) with a light and a dark variant, supplied through Emotion's ThemeProvider; components read it in their style functions and share style objects from a common styles module |
 | Motion and sound | A small animation library for transitions and confetti; short audio sprites for effects; both gated by settings and `prefers-reduced-motion` |
-| Japanese text | One `<AnnotatedText>` component renders the stored tiles with `<ruby>` furigana from their stored readings according to the setting; tapping a tile opens the word card, looked up by the tile's base form |
+| Japanese text | One `<AnnotatedText>` component renders the stored tiles with `<ruby>` furigana from their stored readings according to the setting; every tile is a button (Enter or Space too) that opens a word card: the first tap on a text sends its tiles to `POST /define` once (kept for the page's life, never per tap), and a tile inside a phrase opens the phrase's card, which lists its words. Text that is exactly one item (a headword, a teaching card's term or words, a choice's correct option) is one tile linked to the item. An exercise's answer is tappable only after the exercise is answered, on the feedback line; free text without tiles (formation tables, fill-blank halves, UI prompts) is not tappable (owner decision on #76) |
 | Input | A kana input component wraps a text field and applies the plugin's `convertInput` (wanakana for Japanese) without fighting a device IME |
 | Layout | Mobile-first; bottom tab bar under 768 px, side rail above; lesson player is full screen at all sizes |
 | PWA | Web app manifest and a service worker that caches the app shell and recently played audio; installable to the home screen. No offline study in v1 |

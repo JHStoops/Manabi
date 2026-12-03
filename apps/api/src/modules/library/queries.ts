@@ -2,7 +2,7 @@ import type { SentenceAttribution, Tile } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { query, queryOne } from '../../db/db';
 import type { ItemLinkKind } from '@manabi/core';
-import type { JsonObject } from '../content/rows';
+import type { ItemRow, JsonObject } from '../content/rows';
 
 // Hand-written SQL for the library (FR-075, FR-092, FR-102; SDD section 8). Item `data` is read
 // merged with `overrides` (DR-09), the same shallow merge the content service applies.
@@ -222,5 +222,46 @@ export function listCoursesMissingLibraryFields(db: Queryable): Promise<{ id: nu
     db,
     `SELECT id FROM courses c
       WHERE EXISTS (SELECT 1 FROM items i WHERE i.course_id = c.id AND i.search_text IS NULL)`,
+  );
+}
+
+/** FR-093: items of visible courses of the plugin; admins also see drafts, as in the library. */
+const DEFINABLE = `JOIN courses c ON c.id = i.course_id AND c.plugin = $2
+                     AND (c.status = 'published' OR $3)
+                   WHERE i.archived_at IS NULL`;
+
+/** FR-093: the active items with these ids. */
+export function listDefinableItems(
+  db: Queryable,
+  ids: readonly number[],
+  plugin: string,
+  drafts: boolean,
+): Promise<ItemRow[]> {
+  return query<ItemRow>(db, `SELECT i.* FROM items i ${DEFINABLE} AND i.id = ANY($1::bigint[])`, [
+    ids,
+    plugin,
+    drafts,
+  ]);
+}
+
+/**
+ * FR-093: per key prefix, the first active item (by id) whose key starts with it.
+ * shortcut: starts_with scans the plugin's items per prefix, fine at a few thousand items; add a
+ * text_pattern_ops index on items.key if lookups get slow.
+ */
+export function findItemsByKeyPrefix(
+  db: Queryable,
+  prefixes: readonly string[],
+  plugin: string,
+  drafts: boolean,
+): Promise<(ItemRow & { prefix: string })[]> {
+  return query<ItemRow & { prefix: string }>(
+    db,
+    `SELECT DISTINCT ON (p.prefix) p.prefix, i.*
+       FROM unnest($1::text[]) AS p(prefix)
+       JOIN items i ON starts_with(i.key, p.prefix)
+       ${DEFINABLE}
+      ORDER BY p.prefix, i.id`,
+    [prefixes, plugin, drafts],
   );
 }

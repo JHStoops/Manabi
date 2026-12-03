@@ -613,6 +613,15 @@ export const en = {
     intro: 'Optional: {{count}} exercises with grammar from the next level. Earn extra XP.',
     done: 'Challenge complete!',
   },
+  // FR-093 (#76): the card a tapped word or phrase opens.
+  wordCard: {
+    label: 'Word card',
+    close: 'Close word card',
+    open: 'Open in library',
+    words: 'Words in this phrase:',
+    unknown: 'Not in the dictionary yet.',
+    failed: "Couldn't look this up. Tap the word to try again.",
+  },
   // FR-094: practice drills on one item, played by the lesson player.
   drill: {
     practice: 'Practice this',
@@ -664,6 +673,8 @@ export const en = {
     wrong: 'Not quite. The answer is: {{answer}}',
     gradeFailed: 'This answer could not be checked. Change it and try again, or leave the lesson.',
     wrongNoAnswer: 'Not quite. This one comes back at the end.',
+    // FR-093: the answer, tappable word by word, after feedback.
+    answerWords: 'Answer:',
     saving: 'Saving your results…',
     retry: 'Try again',
     accuracy: 'Accuracy {{accuracy}}%',

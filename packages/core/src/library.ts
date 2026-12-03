@@ -9,7 +9,7 @@ import {
   typeIdSchema,
 } from './primitives';
 import { stageSchema } from './progress';
-import { itemLinkKindSchema } from './content';
+import { itemLinkKindSchema, itemSchema } from './content';
 import { sentenceAttributionSchema, tileSchema } from './sentence';
 
 /** Library: item lists and item detail (FR-075, FR-092, FR-102; SDD section 8). */
@@ -86,3 +86,24 @@ export const libraryItemDetailSchema = libraryItemSchema.extend({
   ),
 });
 export type LibraryItemDetail = z.infer<typeof libraryItemDetailSchema>;
+
+/**
+ * FR-093, DR-12: `POST /define` body: a text's tiles (stored, or one tile for a single item) in a
+ * course language's plugin, looked up once per text when a learner first taps it.
+ */
+export const defineRequestSchema = z
+  .object({ plugin: z.string().min(1), tiles: z.array(tileSchema).min(1).max(100) })
+  .strict();
+export type DefineRequest = z.infer<typeof defineRequestSchema>;
+
+/**
+ * FR-093: each tile's item (its linked item, else a word filed under its `lookupKeys`), or null
+ * when none is known; and the text's phrases (owner decision on #76: phrases trump words).
+ */
+export const defineResultSchema = z.object({
+  tiles: z.array(itemSchema.nullable()),
+  phrases: z.array(
+    z.object({ start: z.number().int().min(0), end: z.number().int().min(2), item: itemSchema }),
+  ),
+});
+export type DefineResult = z.infer<typeof defineResultSchema>;

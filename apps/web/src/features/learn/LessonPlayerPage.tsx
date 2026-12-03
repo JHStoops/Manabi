@@ -14,8 +14,11 @@ import {
 } from '@manabi/core';
 import type {
   ActiveBooster,
+  Item,
+  Tile,
   UnlockedAchievement,
   AnswerText,
+  ChoicePayload,
   CompletionResponse,
   ExerciseResponse,
   LanguagePlugin,
@@ -34,6 +37,7 @@ import { Confetti, pressable, primaryLedge, tapTarget, useSound } from '../../th
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
+import { AnnotatedText } from '../text/AnnotatedText';
 import { BoosterChip } from './BoosterChip';
 import { LessonResults } from './LessonResults';
 import { ReportAnswerButton } from './ReportAnswerButton';
@@ -197,6 +201,17 @@ const WordList = styled.ul`
  * The distinct new items of these teaching cards, in card order. Refresher cards re-present items
  * from earlier lessons, so they are left out (FR-041, #256).
  */
+/**
+ * FR-093 (owner decision on #76): text that is exactly one item is tappable as that item. Its
+ * reading is its surface, so it gets no furigana (a meaning card does not show the reading).
+ */
+const itemTile = (item: Item, term: string): Tile => ({
+  surface: term,
+  base: term,
+  reading: term,
+  itemId: item.id,
+});
+
 const newItems = (cards: readonly TeachingCardData[]) => [
   ...new Map(cards.filter((c) => !c.refresher).map((c) => [c.item.id, c.item])).values(),
 ];
@@ -226,7 +241,13 @@ function TeachingCard(props: {
   return (
     <Card>
       {/* The session has no targetLang; the plugin code is the language code (ja). */}
-      <Term lang={lang}>{term}</Term>
+      <Term>
+        <AnnotatedText
+          plugin={props.plugin}
+          tiles={[itemTile(props.card.item, term)]}
+          learnedItems={[]}
+        />
+      </Term>
       {props.card.strokeAnimation && (
         <Suspense fallback={null}>
           <StrokeCanvas itemKey={props.card.item.key} character={term} mode="animate" />
@@ -277,7 +298,11 @@ function TeachingCard(props: {
               const fields = props.plugin.teachingCard(word, props.sectionLevel);
               return (
                 <li key={word.id}>
-                  <span lang={lang}>{fields.term}</span>
+                  <AnnotatedText
+                    plugin={props.plugin}
+                    tiles={[itemTile(word, fields.term)]}
+                    learnedItems={[]}
+                  />
                   {fields.reading && <span lang={lang}>{fields.reading}</span>}
                   {fields.meaning && <span>{fields.meaning}</span>}
                 </li>
@@ -297,7 +322,14 @@ function TeachingCard(props: {
           <dl>
             <div>
               <dt>{t('player.example')}</dt>
-              <dd lang={lang}>{example.text}</dd>
+              <dd lang={lang}>
+                {example.tiles.length > 0 ? (
+                  // shortcut: no learned-items list here, so furigana "unlearned only" shows all.
+                  <AnnotatedText plugin={props.plugin} tiles={example.tiles} learnedItems={[]} />
+                ) : (
+                  example.text
+                )}
+              </dd>
               <dd>{example.translation}</dd>
             </div>
           </dl>
@@ -946,6 +978,24 @@ export default function LessonPlayerPage({
   const answer = phase === 'feedback' && exercise ? answerText(exercise.payload) : undefined;
   // Some exercise types' `answer` is plain text, with no tiles.
   const answerReading = answer && plugin ? plugin.readingOf(answer.tiles ?? []) : '';
+  // FR-093 (#76): once answered, the answer's words are tappable: its tiles, or a choice's correct
+  // option when that is one item in the course language. Before, nothing of it is.
+  const correctOption =
+    phase === 'feedback' && exercise?.type === 'choice'
+      ? (exercise.payload as ChoicePayload).options[(exercise.payload as ChoicePayload).correct]
+      : undefined;
+  const answerTiles: Tile[] | undefined = answer?.tiles?.length
+    ? answer.tiles
+    : correctOption?.itemId && plugin
+      ? [
+          {
+            surface: correctOption.text,
+            base: correctOption.text,
+            reading: correctOption.text,
+            itemId: correctOption.itemId,
+          },
+        ].filter((tile) => plugin.lookupKeys([tile]).length > 0)
+      : undefined;
 
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
@@ -985,6 +1035,12 @@ export default function LessonPlayerPage({
             answer={lastAnswer}
             onSent={() => actionRef.current?.focus()}
           />
+        )}
+        {answerTiles && answerTiles.length > 0 && plugin && (
+          <p>
+            {t('player.answerWords')}{' '}
+            <AnnotatedText plugin={plugin} tiles={answerTiles} learnedItems={[]} />
+          </p>
         )}
         {answerReading && (
           <Speakers>

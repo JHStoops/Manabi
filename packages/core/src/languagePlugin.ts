@@ -204,6 +204,21 @@ export interface LanguagePlugin {
    */
   tokenize(input: TokenizeInput): Tile[];
   /**
+   * FR-093: the item keys a run of consecutive tiles may be filed under, as key prefixes, most
+   * likely first: one tile by its base form, several (a phrase) by their surfaces joined. Empty:
+   * the run is never looked up (not text of this language).
+   */
+  lookupKeys(tiles: readonly Tile[]): string[];
+  /**
+   * FR-093 (owner decision on #76: phrases trump words): the phrases among the tiles, left to
+   * right, each the longest run starting there that one of its `lookupKeys` is `known` for. A
+   * single tile is never a phrase.
+   */
+  phrases(
+    tiles: readonly Tile[],
+    known: (key: string) => boolean,
+  ): { start: number; end: number }[];
+  /**
    * FR-140: reading annotations (furigana) for a sentence's stored tiles in the learner's mode.
    * `learnedItems`: the learner's items at stage 4 or above, which `unlearned` mode leaves bare.
    * Offsets are into the tiles' surfaces joined.
