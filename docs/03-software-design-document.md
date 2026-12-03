@@ -161,7 +161,7 @@ One PostgreSQL database holds content, accounts and progress. There is no ORM: e
 | `nudges` | id, from_user_id, to_user_id, kind, sent_at, local_date, seen_at | One per pair per day (the sender's local date) |
 | `weekly_results` | week_start, user_id, xp, rank | Written at rollover; the live board is a query over `xp_events` |
 | `achievements` | key, group_key, metric, threshold, title | Seeded definitions (`group` is a reserved word in SQL) |
-| `user_achievements` | user_id, achievement_key, earned_at, seen_at | seen_at marks the celebration as shown |
+| `user_achievements` | user_id, achievement_key, language, earned_at, seen_at | seen_at marks the celebration as shown; language is set for per-language achievements, null for account-wide ones |
 | `answer_reports` | id, user_id, exercise_id (nullable), item_id (nullable), lesson_id (nullable), exercise_type, exercise_payload (JSONB), given_answer, status, resolved_by, resolved_at | Author inbox; keeps a copy of the exercise, since session-generated ones are not stored; points at the stored exercise, the item and/or the lesson it was played in (where accepting pins a generated one); user_id is nulled when the reporter's account is deleted |
 | `import_runs` | id, importer, started_at, finished_at, status, summary (JSONB) |  |
 
@@ -218,7 +218,7 @@ Scheduling, XP and streak rules are pure functions in `packages/core`, configure
 
 **Leaderboard.** The live board is an aggregate over `xp_events` for the current week, filtered to learners who opted in, cached in memory for 30 seconds. A scheduled job at week end writes `weekly_results` and awards top-three badges.
 
-**Achievements.** Definitions are data: a metric name and a threshold. After any progress transaction, the service recomputes only the metrics that transaction could have changed and inserts newly earned rows; the response includes them so the client can celebrate.
+**Achievements.** Definitions are data: a metric name and a threshold. After any progress transaction, the service recomputes only the metrics that transaction could have changed and inserts newly earned rows; the response includes them so the client can celebrate. Definitions are one language-neutral set: content metrics (items at Familiar or learned, sections completed, characters drawn) count within the language of the course the progress was made in and are earned once per language, with item roles (characters, words, grammar) mapped to item types by the language plugin; the others are earned once per account. Titles are translated on the client by achievement key.
 
 **Notifications.** In-app only in v1: nudges, achievements and weekly results are read from their tables on app load. The design leaves a `notifications` channel abstraction so email or push can be added later.
 

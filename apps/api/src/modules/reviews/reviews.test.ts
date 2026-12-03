@@ -613,7 +613,9 @@ describeWithDb('reviews API', () => {
     res = await answer(started.id, session, { index: index('reading'), response: RIGHT });
     expect(res.json<ReviewAnswerResult>()).toMatchObject({
       xpEarned: 1,
-      achievements: [{ key: 'streak_7', group: 'streak', title: '7-day streak', threshold: 7 }],
+      achievements: [
+        { key: 'streak_7', language: null, group: 'streak', title: '7-day streak', threshold: 7 },
+      ],
     });
     expect(
       await sql(`SELECT achievement_key FROM user_achievements WHERE user_id = $1`, [userId]),

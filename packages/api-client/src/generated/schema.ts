@@ -2764,11 +2764,12 @@ export interface paths {
                   };
                   achievements: {
                     key: string;
+                    language: string | null;
                     /** @enum {string} */
                     group:
                       | 'streak'
-                      | 'kanji'
-                      | 'vocabulary'
+                      | 'characters'
+                      | 'words'
                       | 'grammar'
                       | 'course'
                       | 'effort'
@@ -2829,11 +2830,12 @@ export interface paths {
                   };
                   achievements: {
                     key: string;
+                    language: string | null;
                     /** @enum {string} */
                     group:
                       | 'streak'
-                      | 'kanji'
-                      | 'vocabulary'
+                      | 'characters'
+                      | 'words'
                       | 'grammar'
                       | 'course'
                       | 'effort'
@@ -2850,11 +2852,12 @@ export interface paths {
                   level: number;
                   achievements: {
                     key: string;
+                    language: string | null;
                     /** @enum {string} */
                     group:
                       | 'streak'
-                      | 'kanji'
-                      | 'vocabulary'
+                      | 'characters'
+                      | 'words'
                       | 'grammar'
                       | 'course'
                       | 'effort'
@@ -3311,9 +3314,10 @@ export interface paths {
               };
               achievements: {
                 key: string;
+                language: string | null;
                 /** @enum {string} */
                 group:
-                  'streak' | 'kanji' | 'vocabulary' | 'grammar' | 'course' | 'effort' | 'drawing';
+                  'streak' | 'characters' | 'words' | 'grammar' | 'course' | 'effort' | 'drawing';
                 title: string;
                 threshold: number;
               }[];
@@ -4264,9 +4268,10 @@ export interface paths {
             'application/json': {
               achievements: {
                 key: string;
+                language: string | null;
                 /** @enum {string} */
                 group:
-                  'streak' | 'kanji' | 'vocabulary' | 'grammar' | 'course' | 'effort' | 'drawing';
+                  'streak' | 'characters' | 'words' | 'grammar' | 'course' | 'effort' | 'drawing';
                 title: string;
                 threshold: number;
                 /** Format: date-time */
@@ -4335,7 +4340,10 @@ export interface paths {
       requestBody: {
         content: {
           'application/json': {
-            keys: string[];
+            achievements: {
+              key: string;
+              language: string | null;
+            }[];
           };
         };
       };
@@ -4349,9 +4357,10 @@ export interface paths {
             'application/json': {
               achievements: {
                 key: string;
+                language: string | null;
                 /** @enum {string} */
                 group:
-                  'streak' | 'kanji' | 'vocabulary' | 'grammar' | 'course' | 'effort' | 'drawing';
+                  'streak' | 'characters' | 'words' | 'grammar' | 'course' | 'effort' | 'drawing';
                 title: string;
                 threshold: number;
                 /** Format: date-time */
@@ -4754,9 +4763,10 @@ export interface paths {
               retryIndex: number | null;
               achievements: {
                 key: string;
+                language: string | null;
                 /** @enum {string} */
                 group:
-                  'streak' | 'kanji' | 'vocabulary' | 'grammar' | 'course' | 'effort' | 'drawing';
+                  'streak' | 'characters' | 'words' | 'grammar' | 'course' | 'effort' | 'drawing';
                 title: string;
                 threshold: number;
               }[];

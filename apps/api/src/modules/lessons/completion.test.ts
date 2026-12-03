@@ -250,13 +250,19 @@ describeWithDb('lesson completion API', () => {
     const sessionId = await start(lesson.a!, session);
     const first = await complete(sessionId, session, { responses: responses() }, 'key-1');
     expect(first.json<LessonCompletion>().achievements).toEqual([
-      { key: 'first_perfect_lesson', group: 'effort', title: 'First perfect lesson', threshold: 1 },
+      {
+        key: 'first_perfect_lesson',
+        language: null,
+        group: 'effort',
+        title: 'First perfect lesson',
+        threshold: 1,
+      },
     ]);
     const again = await complete(sessionId, session, { responses: responses() }, 'key-1');
     expect(again.json()).toEqual(first.json());
 
     // Another perfect lesson does not unlock it again; finishing every unit of the N5 section
-    // unlocks "N5 complete".
+    // unlocks the first section achievement, in Japanese (#272).
     expect(
       unlocked(
         await complete(await start(lesson.b!, session), session, { responses: responses() }),
@@ -266,13 +272,17 @@ describeWithDb('lesson completion API', () => {
       unlocked(
         await complete(await start(lesson.c!, session), session, { responses: responses(2) }),
       ),
-    ).toEqual(['section_n5']);
+    ).toEqual(['sections_1']);
     expect(
       await sql<{ key: string }>(
-        `SELECT achievement_key AS key FROM user_achievements WHERE user_id = $1 ORDER BY 1`,
+        `SELECT achievement_key AS key, language FROM user_achievements
+          WHERE user_id = $1 ORDER BY 1`,
         [userId],
       ),
-    ).toEqual([{ key: 'first_perfect_lesson' }, { key: 'section_n5' }]);
+    ).toEqual([
+      { key: 'first_perfect_lesson', language: null },
+      { key: 'sections_1', language: 'ja' },
+    ]);
   });
 
   it('completes a session once when two different keys race (FR-051, FR-052)', async () => {
