@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { LibraryItem, LibraryItemDetail } from '@manabi/core';
 import { tapTarget } from '../../theme';
@@ -11,6 +11,7 @@ import { SpeechProvider } from '../audio/speech';
 import { apiErrorMessage } from '../auth/ui';
 import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
+import { AnnotatedText } from '../text/AnnotatedText';
 import { BackLink } from './BackLink';
 import { PracticeLink } from './PracticeLink';
 
@@ -151,9 +152,19 @@ export default function KanaDetailPage() {
               };
               return (
                 <li key={w.key}>
-                  <Link to={`/library/words/${encodeURIComponent(w.key)}`}>
-                    <span lang="ja">{word.written}</span>
-                  </Link>{' '}
+                  {/* FR-093 (owner decision on #76): a listed word opens its word card. */}
+                  <AnnotatedText
+                    plugin={plugin}
+                    tiles={[
+                      {
+                        surface: word.written,
+                        base: word.written,
+                        reading: word.written,
+                        itemId: w.id,
+                      },
+                    ]}
+                    learnedItems={[]}
+                  />{' '}
                   <span lang="ja">{word.reading}</span> {word.senses[0]?.meanings.join(', ')}
                 </li>
               );

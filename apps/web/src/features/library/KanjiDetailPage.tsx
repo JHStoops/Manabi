@@ -226,9 +226,19 @@ export default function KanjiDetailPage() {
               };
               return (
                 <li key={w.key}>
-                  <Link to={`/library/words/${encodeURIComponent(w.key)}`}>
-                    <span lang="ja">{word.written}</span>
-                  </Link>{' '}
+                  {/* FR-093 (owner decision on #76): a listed word opens its word card. */}
+                  <AnnotatedText
+                    plugin={plugin}
+                    tiles={[
+                      {
+                        surface: word.written,
+                        base: word.written,
+                        reading: word.written,
+                        itemId: w.id,
+                      },
+                    ]}
+                    learnedItems={[]}
+                  />{' '}
                   <span lang="ja">{word.reading}</span>{' '}
                   {[word.senses[0]?.meanings.join(', '), stage(w)].join(' · ')}{' '}
                   <SpeakerButtons
@@ -251,7 +261,7 @@ export default function KanjiDetailPage() {
               <li key={s.id}>
                 <p>
                   {/* shortcut: furigana as if nothing were learned; wire the learner's items when #56 loads them. */}
-                  <AnnotatedText plugin={plugin} tiles={s.tokens} learnedItems={[]} />
+                  <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} learnedItems={[]} />
                 </p>
                 <p>{s.translation}</p>
               </li>

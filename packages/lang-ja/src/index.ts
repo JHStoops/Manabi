@@ -9,6 +9,7 @@ import { libraryFields, searchKey } from './library';
 import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 import { segment } from './segment';
 import { itemReading, teachingCard } from './teachingCard';
+import { lookupKeys, phrases } from './lookup';
 import { readingOf, tokenize } from './tokenize';
 
 export { annotate } from './annotate';
@@ -45,6 +46,8 @@ export const japanese: LanguagePlugin = {
   checkAnswer,
   convertInput,
   tokenize,
+  lookupKeys,
+  phrases,
   annotate,
   teachingCard,
   // Kana and vocabulary generators (#30), EX-09 (#50), EX-10 (#219) and the kanji ones (#53).

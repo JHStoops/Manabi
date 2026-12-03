@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import type { LanguagePlugin, LibraryItem, LibraryItemDetail } from '@manabi/core';
@@ -149,15 +149,18 @@ describe('KanjiDetailPage', () => {
     const items = await screen.findAllByText(/to eat/);
     expect(items[0]!.textContent).toContain('Stage 4');
     expect(items[1]!.textContent).toContain('Not started');
-    expect(screen.getByRole('link', { name: '食べる' }).getAttribute('href')).toBe(
-      '/library/words/ja%3Aword%3Ab',
-    );
+    // FR-093 (owner decision on #76): a listed word opens its word card.
+    expect(within(items[0]!).getByRole('button', { name: '食べる' })).toBeTruthy();
   });
 
-  it('gives component and word links a 44 px tap target', async () => {
+  it('gives component links and listed words a 44 px tap target', async () => {
     mount(detail);
-    for (const name of ['良', '食べる', '食べない']) {
-      const style = getComputedStyle(await screen.findByRole('link', { name }));
+    const words = await screen.findAllByText(/to eat/);
+    for (const target of [
+      await screen.findByRole('link', { name: '良' }),
+      ...words.map((li) => li.querySelector('[role="button"]')!),
+    ]) {
+      const style = getComputedStyle(target);
       expect(style.minHeight).toBe('44px');
       expect(style.minWidth).toBe('44px');
     }

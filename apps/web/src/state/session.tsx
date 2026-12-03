@@ -65,6 +65,11 @@ export function useSessionDispatch(): Dispatch<SessionAction> {
 const defaultSettings = learnerSettingsSchema.parse({});
 
 /** The signed-in learner's settings, or the defaults when signed out or outside a provider. */
+/** The signed-in user's id, or undefined (also outside a SessionProvider). */
+export function useUserId(): number | undefined {
+  return useContext(SessionContext)?.user?.id;
+}
+
 export function useSettings(): LearnerSettings {
   return useContext(SessionContext)?.user?.settings ?? defaultSettings;
 }

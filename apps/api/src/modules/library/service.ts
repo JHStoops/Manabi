@@ -1,5 +1,8 @@
 import { STAGE_BANDS } from '@manabi/core';
 import type {
+  DefineRequest,
+  DefineResult,
+  Item,
   LibraryItem,
   LibraryItemDetail,
   LibraryItemPage,
@@ -10,6 +13,7 @@ import { AppError } from '../../errors';
 import { languagePlugins } from '../../plugins';
 import type { AuthContext } from '../auth/service';
 import { findCourse } from '../courses/queries';
+import { toItem as toFullItem } from '../lessons/service';
 import * as q from './queries';
 
 // Library: item lists with filters and search, and item detail (FR-075, FR-092, FR-102).
@@ -133,4 +137,42 @@ export async function backfillLibraryFields(db: Queryable): Promise<void> {
   for (const course of await q.listCoursesMissingLibraryFields(db)) {
     await refreshLibraryFields(db, course.id, null, true);
   }
+}
+
+/**
+ * FR-093, DR-12 (#76): what a text's tiles are, for tap-to-define: each tile's linked item, else
+ * the word its `lookupKeys` find; and its phrases, longest first (phrases trump words). One
+ * query per kind, whatever the text's length.
+ */
+export async function define(
+  db: Queryable,
+  auth: AuthContext,
+  { plugin: code, tiles }: DefineRequest,
+): Promise<DefineResult> {
+  if (!languagePlugins.has(code)) throw new AppError('not_found', 'Language not found');
+  const plugin = languagePlugins.get(code);
+  const drafts = auth.user.role === 'admin';
+  // With nothing known yet, `phrases` tries every run, so it names every key to look up.
+  const keys = new Set<string>();
+  plugin.phrases(tiles, (key) => {
+    keys.add(key);
+    return false;
+  });
+  for (const tile of tiles)
+    if (tile.itemId == null) plugin.lookupKeys([tile]).forEach((k) => keys.add(k));
+  const ids = tiles.flatMap((t) => (t.itemId == null ? [] : [t.itemId]));
+  const [byLookup, linked] = await Promise.all([
+    q.findItemsByKeys(db, [...keys], code, drafts),
+    q.listDefinableItems(db, ids, code, drafts),
+  ]);
+  const byKey = new Map(byLookup.map((row) => [row.lookup, toFullItem(row)]));
+  const byId = new Map(linked.map((row) => [row.id, toFullItem(row)]));
+  const lookUp = (run: typeof tiles): Item | null =>
+    plugin.lookupKeys(run).flatMap((key) => byKey.get(key) ?? [])[0] ?? null;
+  return {
+    tiles: tiles.map((t) => (t.itemId == null ? lookUp([t]) : (byId.get(t.itemId) ?? null))),
+    phrases: plugin
+      .phrases(tiles, (key) => byKey.has(key))
+      .map(({ start, end }) => ({ start, end, item: lookUp(tiles.slice(start, end))! })),
+  };
 }

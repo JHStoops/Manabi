@@ -150,7 +150,7 @@ describe('LessonPlayerPage', () => {
     expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['あ', 'い']);
 
     fireEvent.click(button('Start'));
-    expect(screen.getByText('あ').getAttribute('lang')).toBe('ja');
+    expect(screen.getByText('あ').closest('[lang]')?.getAttribute('lang')).toBe('ja');
     expect(screen.getByText('Reading').nextSibling?.textContent).toBe('a');
     expect(screen.queryByText('Meaning')).toBeNull();
   });
@@ -375,7 +375,11 @@ describe('LessonPlayerPage', () => {
     const example = {
       text: '水をください。',
       translation: 'Water, please.',
-      tiles: [{ surface: '水', base: '水', reading: 'みず' }],
+      tiles: [
+        { surface: '水', base: '水', reading: 'みず' },
+        { surface: 'を', base: 'を', reading: 'を' },
+        { surface: 'ください', base: 'くださる', reading: 'ください' },
+      ],
     };
     show(
       jest.fn(() =>
@@ -406,7 +410,9 @@ describe('LessonPlayerPage', () => {
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
     expect(screen.getByText('Example')).toBeTruthy();
-    expect(screen.getByText('水をください。').getAttribute('lang')).toBe('ja');
+    // FR-093: each tile a tappable word, with the stored text's punctuation kept.
+    const sentence = screen.getByText('ください').closest('[lang="ja"]')!;
+    expect(sentence.textContent).toBe('水みずをください。');
     expect(screen.getByText('Water, please.')).toBeTruthy();
     fireEvent.click(button('Next'));
     expect(screen.queryByText('Example')).toBeNull();
@@ -1005,6 +1011,59 @@ describe('LessonPlayerPage drill', () => {
     );
     await startExercises();
     expect(await screen.findByText('Type d0')).toBeTruthy();
+  });
+});
+
+// FR-093 (owner decision on #76): an exercise's answer is not tappable until it is answered.
+describe('LessonPlayerPage answer words', () => {
+  it('shows the answer as tappable words only after the exercise is checked', async () => {
+    const choice = {
+      type: 'choice',
+      payload: {
+        prompt: 'Which word means “water”?',
+        options: [
+          { text: '水', itemId: 1 },
+          { text: '火', itemId: 2 },
+          { text: '木', itemId: 3 },
+          { text: '金', itemId: 4 },
+        ],
+        correct: 0,
+      },
+    };
+    const water = item(1, 'word', {
+      written: '水',
+      reading: 'みず',
+      senses: [{ partsOfSpeech: ['n'], meanings: ['water'] }],
+    });
+    show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/define'
+            ? { tiles: [water], phrases: [] }
+            : { ...session, teachingCards: [], exercises: [choice, ...session.exercises.slice(1)] },
+        ),
+      ),
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await screen.findByText('Which word means “water”?');
+    const words = () => document.querySelectorAll('[lang="ja"] [role="button"]');
+    expect(words()).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: /火/ }));
+    fireEvent.click(button('Check'));
+    // A second try is still unanswered.
+    expect(words()).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: /木/ }));
+    fireEvent.click(button('Check'));
+    expect(screen.getByText('Options:')).toBeTruthy();
+    expect([...words()].map((w) => w.textContent)).toEqual(['水', '火', '木', '金']);
+    // Enter on a word opens its card and does not continue; the card has no library link,
+    // which would leave the lesson.
+    fireEvent.keyDown(words()[0]!, { key: 'Enter' });
+    expect((await screen.findByRole('dialog', { name: 'Word card' })).textContent).toContain(
+      'water',
+    );
+    expect(screen.getByText('Options:')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Open in library' })).toBeNull();
   });
 });
 

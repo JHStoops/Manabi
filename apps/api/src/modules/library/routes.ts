@@ -1,6 +1,8 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
   apiErrorSchema,
+  defineRequestSchema,
+  defineResultSchema,
   emptyQuerySchema,
   libraryItemDetailSchema,
   libraryItemKeyParamsSchema,
@@ -51,5 +53,28 @@ export const libraryRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) => library.getItem(app.db, requireAuth(request), request.params.key),
+  );
+  // FR-093, DR-12 (#76)
+  app.post(
+    '/define',
+    {
+      schema: {
+        summary: 'What the words and phrases of a text are, for tap-to-define',
+        description:
+          "Each tile's item (its linked item, else the word filed under its base form) and the " +
+          "text's phrases, longest first. Items of visible courses of the plugin only; null " +
+          'where none is known. Reads nothing per learner and writes nothing.',
+        tags: ['library'],
+        querystring: emptyQuerySchema,
+        body: defineRequestSchema,
+        response: {
+          200: defineResultSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request) => library.define(app.db, requireAuth(request), request.body),
   );
 };

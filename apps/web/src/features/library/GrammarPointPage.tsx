@@ -17,8 +17,8 @@ import { Markdown } from './Markdown';
 
 // FR-090: pattern header, formation table, explanation, examples with audio and furigana, and
 // related points (Product Spec section 6).
-// shortcut: the matched pattern is not highlighted in examples (sentences store no match span),
-// and word tap cards are not built; add both when sentences carry detection spans.
+// shortcut: the matched pattern is not highlighted in examples (sentences store no match span);
+// add it when sentences carry detection spans.
 
 // IF-03: related point links are 44 px tap targets. Links inside the explanation's running text
 // are exempt, as inline links are under WCAG 2.5.8.
@@ -131,7 +131,7 @@ function GrammarPoint() {
               <li key={s.id}>
                 {plugin ? (
                   // shortcut: no learned-items list here, so furigana "unlearned only" shows all.
-                  <AnnotatedText plugin={plugin} tiles={s.tokens} learnedItems={[]} />
+                  <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} learnedItems={[]} />
                 ) : (
                   s.text
                 )}
