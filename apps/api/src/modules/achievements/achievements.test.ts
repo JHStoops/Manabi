@@ -5,6 +5,7 @@ import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedUser } from '../../test/fixtures';
+import { insertCourse } from '../content/queries';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 import { serverTimeZone } from '../social/service';
@@ -19,11 +20,23 @@ describeWithDb('achievements', () => {
   const sql = <R extends object = { id: number }>(text: string, params: unknown[] = []) =>
     query<R>(pool(), text, params);
 
-  /** Runs the engine for the given families in its own transaction; returns the unlocked keys. */
-  const evaluate = (userId: number, families: MetricFamily[]) =>
-    withTransaction(pool(), (client) => evaluateAchievements(client, userId, families)).then(
-      (unlocked) => unlocked.map((a) => a.key),
-    );
+  /**
+   * Runs the engine for the given families in its own transaction, for progress in `courseId`
+   * (default: the learner's first course); returns the unlocked keys.
+   */
+  const evaluate = (userId: number, families: MetricFamily[], courseId?: number) =>
+    withTransaction(pool(), async (client) => {
+      const course =
+        courseId ??
+        (
+          await query<{ course_id: number }>(
+            client,
+            `SELECT course_id FROM enrollments WHERE user_id = $1 ORDER BY course_id LIMIT 1`,
+            [userId],
+          )
+        )[0]!.course_id;
+      return evaluateAchievements(client, userId, families, course);
+    }).then((unlocked) => unlocked.map((a) => a.key));
 
   async function setup() {
     const user = await seedUser(pool());
@@ -61,13 +74,13 @@ describeWithDb('achievements', () => {
       `SELECT group_key, count(*)::int AS n FROM achievements GROUP BY group_key ORDER BY 1`,
     );
     expect(rows).toEqual([
+      { group_key: 'characters', n: 5 },
       { group_key: 'course', n: 4 },
       { group_key: 'drawing', n: 1 },
       { group_key: 'effort', n: 3 },
       { group_key: 'grammar', n: 3 },
-      { group_key: 'kanji', n: 5 },
       { group_key: 'streak', n: 4 },
-      { group_key: 'vocabulary', n: 4 },
+      { group_key: 'words', n: 4 },
     ]);
     expect(
       await sql(`SELECT key FROM achievements WHERE metric = 'streak_days' ORDER BY threshold`),
@@ -114,7 +127,7 @@ describeWithDb('achievements', () => {
     expect(await evaluate(userId, ['streak_days'])).toEqual(['streak_7']);
   });
 
-  it('familiar_items:kanji: kanji with every facet at stage 4 or above, at 10 and 50', async () => {
+  it('familiar_items:characters: Japanese kanji with every facet at stage 4 or above', async () => {
     const { userId, courseId } = await setup();
     const kanji = await items(courseId, 'kanji', 50);
     await progress(userId, kanji.slice(0, 9), 4, ['meaning', 'reading']);
@@ -126,14 +139,16 @@ describeWithDb('achievements', () => {
     await progress(userId, kanji.slice(9, 10), 4, ['meaning']);
     expect(await evaluate(userId, ['familiar_items'])).toEqual([]);
     await progress(userId, kanji.slice(9, 10), 6, ['reading']);
-    expect(await evaluate(userId, ['familiar_items'])).toEqual(['kanji_10']);
+    expect(await evaluate(userId, ['familiar_items'])).toEqual(['characters_10']);
     await progress(userId, kanji.slice(10, 49), 8);
+    // Kana are not characters for these achievements (owner decision on #272).
+    await progress(userId, await items(courseId, 'kana', 1), 8);
     expect(await evaluate(userId, ['familiar_items'])).toEqual([]);
     await progress(userId, kanji.slice(49), 5);
-    expect(await evaluate(userId, ['familiar_items'])).toEqual(['kanji_50']);
+    expect(await evaluate(userId, ['familiar_items'])).toEqual(['characters_50']);
   });
 
-  it('familiar_items:word: 100 words at Familiar', async () => {
+  it('familiar_items:words: 100 words at Familiar', async () => {
     const { userId, courseId } = await setup();
     const words = await items(courseId, 'word', 100);
     await progress(userId, words.slice(0, 99), 4);
@@ -152,7 +167,7 @@ describeWithDb('achievements', () => {
     expect(await evaluate(userId, ['learned_items'])).toEqual(['grammar_10']);
   });
 
-  it('section_complete:<level>: every published unit of the section finished', async () => {
+  it('sections_completed: sections with every published unit finished', async () => {
     const { userId, courseId } = await setup();
     const [kana] = await sql(
       `INSERT INTO sections (course_id, key, position, title, level_code)
@@ -174,15 +189,28 @@ describeWithDb('achievements', () => {
        VALUES ($1, 'ja-en:n5', 1, 'N5', 'N5')`,
       [courseId],
     );
-    expect(await evaluate(userId, ['section_complete'])).toEqual([]);
+    expect(await evaluate(userId, ['sections_completed'])).toEqual([]);
     await finish(units[0]!.id);
-    expect(await evaluate(userId, ['section_complete'])).toEqual([]);
+    expect(await evaluate(userId, ['sections_completed'])).toEqual([]);
     // The draft unit does not count.
     await finish(units[1]!.id);
-    expect(await evaluate(userId, ['section_complete'])).toEqual(['section_kana']);
+    expect(await evaluate(userId, ['sections_completed'])).toEqual(['sections_1']);
+    // A second finished section reaches the next threshold.
+    const [n4] = await sql(
+      `INSERT INTO sections (course_id, key, position, title, level_code)
+       VALUES ($1, 'ja-en:n4', 2, 'N4', 'N4') RETURNING id`,
+      [courseId],
+    );
+    const [n4Unit] = await sql(
+      `INSERT INTO units (section_id, key, position, title, status)
+       VALUES ($1, 'n4', 0, 'n4', 'published') RETURNING id`,
+      [n4!.id],
+    );
+    await finish(n4Unit!.id);
+    expect(await evaluate(userId, ['sections_completed'])).toEqual(['sections_2']);
   });
 
-  it('section_complete ignores a course that is not published', async () => {
+  it('sections_completed ignores a course that is not published', async () => {
     const { userId, courseId } = await setup();
     await sql(`UPDATE courses SET status = 'draft' WHERE id = $1`, [courseId]);
     const [kana] = await sql(
@@ -199,7 +227,7 @@ describeWithDb('achievements', () => {
       userId,
       unit!.id,
     ]);
-    expect(await evaluate(userId, ['section_complete'])).toEqual([]);
+    expect(await evaluate(userId, ['sections_completed'])).toEqual([]);
   });
 
   it('perfect_lessons: the first lesson completed at 100%', async () => {
@@ -278,7 +306,7 @@ describeWithDb('achievements', () => {
     await sql(`UPDATE items SET archived_at = now() WHERE id = $1`, [kanji[0]]);
     expect(await evaluate(userId, ['familiar_items'])).toEqual([]);
     await sql(`UPDATE items SET archived_at = NULL WHERE id = $1`, [kanji[0]]);
-    expect(await evaluate(userId, ['familiar_items'])).toEqual(['kanji_10']);
+    expect(await evaluate(userId, ['familiar_items'])).toEqual(['characters_10']);
   });
 
   it('characters_drawn: 100 distinct characters drawn from memory', async () => {
@@ -294,6 +322,45 @@ describeWithDb('achievements', () => {
       kanji[99],
     ]);
     expect(await evaluate(userId, ['characters_drawn'])).toEqual(['drawn_100']);
+  });
+
+  it('earns content achievements once per language, account-wide ones once (#272)', async () => {
+    const { userId, courseId: ja } = await setup();
+    const ko = await insertCourse(pool(), {
+      key: 'ko-en',
+      targetLang: 'ko',
+      baseLang: 'en',
+      plugin: 'ja',
+      title: 'Korean',
+    }).then((c) => c.id);
+    await sql(`INSERT INTO enrollments (user_id, course_id) VALUES ($1, $2)`, [userId, ko]);
+    await sql(
+      `INSERT INTO user_stats (user_id, current_streak, longest_streak) VALUES ($1, 7, 7)`,
+      [userId],
+    );
+    await progress(userId, await items(ja, 'word', 100), 4);
+    // Japanese words do not count toward Korean.
+    expect(await evaluate(userId, ['familiar_items', 'streak_days'], ko)).toEqual(['streak_7']);
+    expect(await evaluate(userId, ['familiar_items', 'streak_days'], ja)).toEqual(['words_100']);
+    await progress(userId, await items(ko, 'word', 100, 101), 4);
+    expect(await evaluate(userId, ['familiar_items', 'streak_days'], ko)).toEqual(['words_100']);
+    expect(
+      await sql(
+        `SELECT achievement_key AS key, language FROM user_achievements ORDER BY 1, 2 NULLS FIRST`,
+      ),
+    ).toEqual([
+      { key: 'streak_7', language: null },
+      { key: 'words_100', language: 'ja' },
+      { key: 'words_100', language: 'ko' },
+    ]);
+    // Drawing counts the language's own characters.
+    const kanji = await items(ja, 'kanji', 100);
+    await sql(`INSERT INTO drawn_characters (user_id, item_id) SELECT $1, unnest($2::bigint[])`, [
+      userId,
+      kanji,
+    ]);
+    expect(await evaluate(userId, ['characters_drawn'], ko)).toEqual([]);
+    expect(await evaluate(userId, ['characters_drawn'], ja)).toEqual(['drawn_100']);
   });
 
   it('awards once when two transactions race for the same unlock', async () => {
@@ -349,24 +416,51 @@ describeWithDb('achievements', () => {
         expect(res.statusCode).toBe(200);
         return res.json<AchievementList>().achievements;
       };
+      // Not enrolled anywhere: only the 7 account-wide achievements.
+      expect(await list(aiko)).toHaveLength(7);
+      const courseId = await seedCourse(pool());
+      await sql(`INSERT INTO enrollments (user_id, course_id) VALUES ($1, $2)`, [
+        aiko.userId,
+        courseId,
+      ]);
+      await sql(
+        `INSERT INTO user_achievements (user_id, achievement_key, language)
+         VALUES ($1, 'words_100', 'ja')`,
+        [aiko.userId],
+      );
       const mine = await list(aiko);
+      // Plus the 17 per-language ones for Japanese.
       expect(mine).toHaveLength(24);
+      expect(mine.filter((a) => a.language === 'ja')).toHaveLength(17);
+      expect(mine.find((a) => a.key === 'words_100')).toMatchObject({
+        language: 'ja',
+        group: 'words',
+        earnedAt: expect.any(String),
+      });
       expect(mine.find((a) => a.key === 'streak_7')).toMatchObject({
+        language: null,
         group: 'streak',
         title: '7-day streak',
         threshold: 7,
         earnedAt: expect.any(String),
         seenAt: null,
       });
-      expect(mine.filter((a) => a.earnedAt !== null)).toHaveLength(1);
+      expect(mine.filter((a) => a.earnedAt !== null)).toHaveLength(2);
 
-      const seen = (who: typeof aiko, keys: string[]) =>
+      const seen = (who: typeof aiko, keys: string[], language: string | null = null) =>
         app.inject({
           method: 'POST',
           url: '/api/v1/me/achievements/seen',
           ...who,
-          payload: { keys },
+          payload: { achievements: keys.map((key) => ({ key, language })) },
         });
+      // The wrong language marks nothing; the right one marks it.
+      await seen(aiko, ['words_100'], 'ko');
+      expect((await list(aiko)).find((a) => a.key === 'words_100')!.seenAt).toBeNull();
+      await seen(aiko, ['words_100'], 'ja');
+      expect((await list(aiko)).find((a) => a.key === 'words_100')!.seenAt).toEqual(
+        expect.any(String),
+      );
       const first = await seen(aiko, ['streak_7', 'streak_30']);
       expect(first.statusCode).toBe(200);
       const seenAt = first

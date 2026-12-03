@@ -40,6 +40,8 @@ export const japanese: LanguagePlugin = {
     inputConversion: true,
   },
   itemSchemas,
+  // FR-165 (#272): kana is covered by the first-section achievement; characters count kanji only.
+  achievementItemTypes: { characters: ['kanji'], words: ['word'], grammar: ['grammar'] },
   normalizeAnswer,
   checkAnswer,
   convertInput,

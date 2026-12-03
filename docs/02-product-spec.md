@@ -260,15 +260,17 @@ A booster multiplies every XP award for a short time and starts the moment it is
 
 **Achievements**
 
+One language-neutral set for every language. Characters, words, grammar, course and drawing achievements are earned once per language, so each new language offers them again; streak and effort achievements are earned once per account.
+
 | Group | Examples |
 | --- | --- |
 | Streak | 7, 30, 100, 365 days |
-| Kanji | 10, 50, 100, 300, 650 kanji at Familiar or above |
-| Vocabulary | 100, 500, 1,000, 3,000 words at Familiar or above |
+| Characters | 10, 50, 100, 300, 650 characters at Familiar or above (languages with character study; Japanese counts kanji) |
+| Words | 100, 500, 1,000, 3,000 words at Familiar or above |
 | Grammar | 10, 50, 100 grammar points learned |
-| Course | Kana complete; each section complete |
+| Course | 1, 2, 3, 4 sections complete |
 | Effort | First perfect lesson; 100 reviews in a day; 1,000 XP in a week |
-| Drawing | 100 characters drawn from memory |
+| Drawing | 100 characters drawn from memory (languages with stroke drawing) |
 
 ## 10. Themes and visual direction
 

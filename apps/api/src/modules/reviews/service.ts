@@ -514,6 +514,7 @@ export async function answer(
           (m === 'familiar_items' && next !== null) ||
           ((m === 'streak_days' || m === 'xp_in_week') && xpEarned > 0),
       ),
+      exercise.courseId,
     );
     return { correct, stage, xpEarned, retryIndex, achievements };
   });

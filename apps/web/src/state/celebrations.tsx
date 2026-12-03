@@ -10,6 +10,9 @@ import { useApi } from './session';
  * shown, so a reload never shows it again; `handled` keeps a refetch or a replayed response
  * from queueing it twice within this page load.
  */
+/** #272: an unlock is one achievement in one language (none for an account-wide one). */
+const unlockId = (a: Pick<UnlockedAchievement, 'key' | 'language'>) => `${a.key}/${a.language}`;
+
 export interface CelebrationState {
   queue: UnlockedAchievement[];
   handled: string[];
@@ -30,13 +33,14 @@ export function celebrationReducer(
     case 'unlocked': {
       const fresh = action.achievements.filter(
         (a, i, all) =>
-          !state.handled.includes(a.key) && all.findIndex((b) => b.key === a.key) === i,
+          !state.handled.includes(unlockId(a)) &&
+          all.findIndex((b) => unlockId(b) === unlockId(a)) === i,
       );
       if (fresh.length === 0) return state;
       return {
         ...state,
         queue: [...state.queue, ...fresh],
-        handled: [...state.handled, ...fresh.map((a) => a.key)],
+        handled: [...state.handled, ...fresh.map(unlockId)],
       };
     }
     case 'dismissed':

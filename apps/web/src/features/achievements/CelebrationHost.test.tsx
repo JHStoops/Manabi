@@ -21,14 +21,17 @@ import { CelebrationHost } from './CelebrationHost';
 
 const streak7: UnlockedAchievement = {
   key: 'streak_7',
+  language: null,
   group: 'streak',
   title: '7-day streak',
   threshold: 7,
 };
+// #272: the server's title is only a fallback; the client translates by key.
 const kanji10: UnlockedAchievement = {
-  key: 'kanji_10',
-  group: 'kanji',
-  title: '10 kanji at Familiar',
+  key: 'characters_10',
+  language: 'ja',
+  group: 'characters',
+  title: 'Server title',
   threshold: 10,
 };
 
@@ -69,9 +72,11 @@ function fakeServer(earned: UnlockedAchievement[], settings: object = {}) {
     seenAt: null,
   }));
   const user = { id: 1, role: 'learner', settings: learnerSettingsSchema.parse(settings) } as User;
-  const post = jest.fn((_url: string, { body }: { body: { keys: string[] } }) => {
+  type Seen = { achievements: { key: string; language: string | null }[] };
+  const post = jest.fn((_url: string, { body }: { body: Seen }) => {
     for (const row of rows)
-      if (body.keys.includes(row.key)) row.seenAt ??= new Date().toISOString();
+      if (body.achievements.some((a) => a.key === row.key && a.language === row.language))
+        row.seenAt ??= new Date().toISOString();
     return Promise.resolve({ achievements: rows });
   });
   const api = {
@@ -131,7 +136,7 @@ describe('achievement celebrations', () => {
     expect(dialog.textContent).toContain('Streak milestone');
     await waitFor(() =>
       expect(server.post).toHaveBeenCalledWith('/api/v1/me/achievements/seen', {
-        body: { keys: ['streak_7'] },
+        body: { achievements: [{ key: 'streak_7', language: null }] },
       }),
     );
     // The dismiss button has focus, so Enter or Space dismisses it from the keyboard.
@@ -151,8 +156,10 @@ describe('achievement celebrations', () => {
     const server = fakeServer([]);
     await mount(server.api);
     act(() => celebrate([kanji10, streak7]));
-    expect(await screen.findByRole('dialog', { name: '10 kanji at Familiar' })).not.toBeNull();
+    const card = await screen.findByRole('dialog', { name: '10 characters at Familiar' });
     expect(screen.getByTestId('celebration').getAttribute('data-layout')).toBe('card');
+    // A per-language unlock names its language (#272).
+    expect(card.textContent).toContain('Japanese');
     // A replayed response does not queue them again.
     act(() => celebrate([kanji10]));
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
@@ -160,7 +167,7 @@ describe('achievement celebrations', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(server.post).toHaveBeenCalledWith('/api/v1/me/achievements/seen', {
-      body: { keys: ['kanji_10'] },
+      body: { achievements: [{ key: 'characters_10', language: 'ja' }] },
     });
   });
 
@@ -201,7 +208,7 @@ describe('celebration modality', () => {
     expect(server.post).not.toHaveBeenCalled();
 
     act(() => setHeld(false));
-    await screen.findByRole('dialog', { name: '10 kanji at Familiar' });
+    await screen.findByRole('dialog', { name: '10 characters at Familiar' });
     // The page behind is inert and hidden from assistive technology while it is open.
     const scope = done.closest('[inert]');
     expect(scope).not.toBeNull();
@@ -218,9 +225,23 @@ describe('celebrationReducer', () => {
       { queue: [], handled: [], held: false },
       { type: 'unlocked', achievements: [streak7, streak7, kanji10] },
     );
-    expect(state.queue.map((a) => a.key)).toEqual(['streak_7', 'kanji_10']);
+    expect(state.queue.map((a) => a.key)).toEqual(['streak_7', 'characters_10']);
     state = celebrationReducer(state, { type: 'dismissed' });
     state = celebrationReducer(state, { type: 'unlocked', achievements: [streak7] });
-    expect(state.queue.map((a) => a.key)).toEqual(['kanji_10']);
+    expect(state.queue.map((a) => a.key)).toEqual(['characters_10']);
+    // The same achievement in another language is another unlock (#272).
+    state = celebrationReducer(state, {
+      type: 'unlocked',
+      achievements: [{ ...kanji10, language: 'ko' }],
+    });
+    expect(state.queue.map((a) => `${a.key}/${a.language}`)).toEqual([
+      'characters_10/ja',
+      'characters_10/ko',
+    ]);
+  });
+
+  it('falls back to the server title for a key with no translation', async () => {
+    await mount(fakeServer([{ ...kanji10, key: 'new_one', title: 'Server title' }]).api);
+    expect(await screen.findByRole('dialog', { name: 'Server title' })).not.toBeNull();
   });
 });

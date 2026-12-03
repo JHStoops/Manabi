@@ -204,4 +204,4 @@ export async function dismissAchievements(page: Page, titles: string[]) {
 }
 
 /** The achievements the fixture's first kana lesson unlocks when answered perfectly. */
-export const FIRST_LESSON_ACHIEVEMENTS = ['Kana complete', 'First perfect lesson'];
+export const FIRST_LESSON_ACHIEVEMENTS = ['First section complete', 'First perfect lesson'];

@@ -135,8 +135,8 @@ test('draw kanji by tracing and from memory', async ({ page, isMobile }, testInf
   expect([...mistakesTried].sort()).toEqual(['draw_memory', 'stroke_trace']);
 
   await expect(page.getByText(/^\+\d+ XP$/)).toBeVisible();
-  // FR-165: the fixture's only N5 lesson completes the level.
-  await dismissAchievements(page, ['N5 complete']);
+  // FR-165: the fixture's only N5 lesson completes the learner's second section (#272).
+  await dismissAchievements(page, ['2 sections complete']);
   await page.getByRole('link', { name: 'Done' }).click();
   await expect(page.getByRole('button', { name: /Kanji lesson, completed/ })).toBeVisible();
 });

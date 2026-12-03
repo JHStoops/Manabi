@@ -39,6 +39,7 @@ export const achievementsRoutes: FastifyPluginAsyncZod = async (app) => {
         },
       },
     },
-    async (request) => achievements.markSeen(app.db, scopedUserId(request), request.body.keys),
+    async (request) =>
+      achievements.markSeen(app.db, scopedUserId(request), request.body.achievements),
   );
 };
