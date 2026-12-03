@@ -161,11 +161,11 @@ export async function define(
   for (const tile of tiles)
     if (tile.itemId == null) plugin.lookupKeys([tile]).forEach((k) => keys.add(k));
   const ids = tiles.flatMap((t) => (t.itemId == null ? [] : [t.itemId]));
-  const [byPrefix, linked] = await Promise.all([
-    q.findItemsByKeyPrefix(db, [...keys], code, drafts),
+  const [byLookup, linked] = await Promise.all([
+    q.findItemsByKeys(db, [...keys], code, drafts),
     q.listDefinableItems(db, ids, code, drafts),
   ]);
-  const byKey = new Map(byPrefix.map((row) => [row.prefix, toFullItem(row)]));
+  const byKey = new Map(byLookup.map((row) => [row.lookup, toFullItem(row)]));
   const byId = new Map(linked.map((row) => [row.id, toFullItem(row)]));
   const lookUp = (run: typeof tiles): Item | null =>
     plugin.lookupKeys(run).flatMap((key) => byKey.get(key) ?? [])[0] ?? null;

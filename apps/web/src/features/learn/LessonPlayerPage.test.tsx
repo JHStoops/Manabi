@@ -410,9 +410,9 @@ describe('LessonPlayerPage', () => {
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
     expect(screen.getByText('Example')).toBeTruthy();
-    // FR-093: shown from its tiles, each a tappable word (stored tiles have no punctuation).
+    // FR-093: each tile a tappable word, with the stored text's punctuation kept.
     const sentence = screen.getByText('ください').closest('[lang="ja"]')!;
-    expect(sentence.textContent).toBe('水みずをください');
+    expect(sentence.textContent).toBe('水みずをください。');
     expect(screen.getByText('Water, please.')).toBeTruthy();
     fireEvent.click(button('Next'));
     expect(screen.queryByText('Example')).toBeNull();
@@ -1030,13 +1030,18 @@ describe('LessonPlayerPage answer words', () => {
         correct: 0,
       },
     };
+    const water = item(1, 'word', {
+      written: '水',
+      reading: 'みず',
+      senses: [{ partsOfSpeech: ['n'], meanings: ['water'] }],
+    });
     show(
-      jest.fn(() =>
-        Promise.resolve({
-          ...session,
-          teachingCards: [],
-          exercises: [choice, ...session.exercises.slice(1)],
-        }),
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/define'
+            ? { tiles: [water], phrases: [] }
+            : { ...session, teachingCards: [], exercises: [choice, ...session.exercises.slice(1)] },
+        ),
       ),
     );
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
@@ -1049,8 +1054,16 @@ describe('LessonPlayerPage answer words', () => {
     expect(words()).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: /木/ }));
     fireEvent.click(button('Check'));
-    expect(screen.getByText('Answer:')).toBeTruthy();
-    expect([...words()].map((w) => w.textContent)).toEqual(['水']);
+    expect(screen.getByText('Options:')).toBeTruthy();
+    expect([...words()].map((w) => w.textContent)).toEqual(['水', '火', '木', '金']);
+    // Enter on a word opens its card and does not continue; the card has no library link,
+    // which would leave the lesson.
+    fireEvent.keyDown(words()[0]!, { key: 'Enter' });
+    expect((await screen.findByRole('dialog', { name: 'Word card' })).textContent).toContain(
+      'water',
+    );
+    expect(screen.getByText('Options:')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Open in library' })).toBeNull();
   });
 });
 

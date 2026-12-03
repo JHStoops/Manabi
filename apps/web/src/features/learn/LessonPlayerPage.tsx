@@ -1,5 +1,14 @@
 import type { Dispatch } from 'react';
-import { Suspense, lazy, useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import {
+  Fragment,
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import styled from '@emotion/styled';
 import { Link, useLocation, useParams } from 'react-router-dom';
@@ -38,6 +47,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
 import { AnnotatedText } from '../text/AnnotatedText';
+import { LibraryLinksContext } from '../text/WordCard';
 import { BoosterChip } from './BoosterChip';
 import { LessonResults } from './LessonResults';
 import { ReportAnswerButton } from './ReportAnswerButton';
@@ -325,7 +335,12 @@ function TeachingCard(props: {
               <dd lang={lang}>
                 {example.tiles.length > 0 ? (
                   // shortcut: no learned-items list here, so furigana "unlearned only" shows all.
-                  <AnnotatedText plugin={props.plugin} tiles={example.tiles} learnedItems={[]} />
+                  <AnnotatedText
+                    plugin={props.plugin}
+                    tiles={example.tiles}
+                    text={example.text}
+                    learnedItems={[]}
+                  />
                 ) : (
                   example.text
                 )}
@@ -779,7 +794,16 @@ export default function LessonPlayerPage({
         <h1>
           {t('drill.title')}{' '}
           <span lang={plugin.code}>
-            {plugin.teachingCard(session.item, session.sectionLevel).term}
+            <AnnotatedText
+              plugin={plugin}
+              tiles={[
+                itemTile(
+                  session.item,
+                  plugin.teachingCard(session.item, session.sectionLevel).term,
+                ),
+              ]}
+              learnedItems={[]}
+            />
           </span>
         </h1>
         <p>{t('drill.intro', { count: session.exercises.length })}</p>
@@ -828,7 +852,13 @@ export default function LessonPlayerPage({
             <p>{t('player.intro', { count: items.length })}</p>
             <ul lang={plugin.code}>
               {items.map((item) => (
-                <li key={item.id}>{plugin.teachingCard(item, session.sectionLevel).term}</li>
+                <li key={item.id}>
+                  <AnnotatedText
+                    plugin={plugin}
+                    tiles={[itemTile(item, plugin.teachingCard(item, session.sectionLevel).term)]}
+                    learnedItems={[]}
+                  />
+                </li>
               ))}
             </ul>
           </>
@@ -978,108 +1008,117 @@ export default function LessonPlayerPage({
   const answer = phase === 'feedback' && exercise ? answerText(exercise.payload) : undefined;
   // Some exercise types' `answer` is plain text, with no tiles.
   const answerReading = answer && plugin ? plugin.readingOf(answer.tiles ?? []) : '';
-  // FR-093 (#76): once answered, the answer's words are tappable: its tiles, or a choice's correct
-  // option when that is one item in the course language. Before, nothing of it is.
-  const correctOption =
+  // FR-093 (#76): once answered, the answer's words are tappable: its tiles, or a choice's
+  // options in the course language, each one item. Before, nothing of it is.
+  const choice =
     phase === 'feedback' && exercise?.type === 'choice'
-      ? (exercise.payload as ChoicePayload).options[(exercise.payload as ChoicePayload).correct]
+      ? (exercise.payload as ChoicePayload)
       : undefined;
-  const answerTiles: Tile[] | undefined = answer?.tiles?.length
-    ? answer.tiles
-    : correctOption?.itemId && plugin
-      ? [
-          {
-            surface: correctOption.text,
-            base: correctOption.text,
-            reading: correctOption.text,
-            itemId: correctOption.itemId,
-          },
-        ].filter((tile) => plugin.lookupKeys([tile]).length > 0)
-      : undefined;
+  const optionTiles = (choice?.options ?? []).flatMap(({ text, itemId }) => {
+    const tile = { surface: text, base: text, reading: text, itemId };
+    return itemId && plugin && plugin.lookupKeys([tile]).length > 0 ? [tile] : [];
+  });
 
   return (
     <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
-      <Screen onKeyDown={onKeyDown}>
-        <Top>
-          <Close to={exit} aria-label={t('player.close')}>
-            <span aria-hidden="true">{icons.close}</span>
-          </Close>
-          {session && (
-            <progress
-              aria-label={t('player.progress')}
-              value={total - state.queue.length}
-              max={total}
+      {/* FR-093: a word card's library link would abandon the session. */}
+      <LibraryLinksContext.Provider value={false}>
+        <Screen onKeyDown={onKeyDown}>
+          <Top>
+            <Close to={exit} aria-label={t('player.close')}>
+              <span aria-hidden="true">{icons.close}</span>
+            </Close>
+            {session && (
+              <progress
+                aria-label={t('player.progress')}
+                value={total - state.queue.length}
+                max={total}
+              />
+            )}
+            <BoosterChip booster={booster} />
+          </Top>
+          <Body
+            ref={bodyRef}
+            tabIndex={-1}
+            aria-label={
+              phase === 'answering' || phase === 'feedback' ? t('player.exercise') : undefined
+            }
+          >
+            {content}
+          </Body>
+          {/* IF-03 / SDD section 9: one live region for feedback; NFR-31: icon and text with color. */}
+          <Bar tone={tone} role="status" aria-live="polite">
+            {tone && <span aria-hidden="true">{icons[tone]}</span>}
+            {message}
+          </Bar>
+          {reportable && (
+            <ReportAnswerButton
+              key={state.step}
+              session={{ kind: review ? 'review' : 'lesson', id: session.id }}
+              exercise={exercise}
+              answer={lastAnswer}
+              onSent={() => actionRef.current?.focus()}
             />
           )}
-          <BoosterChip booster={booster} />
-        </Top>
-        <Body
-          ref={bodyRef}
-          tabIndex={-1}
-          aria-label={
-            phase === 'answering' || phase === 'feedback' ? t('player.exercise') : undefined
-          }
-        >
-          {content}
-        </Body>
-        {/* IF-03 / SDD section 9: one live region for feedback; NFR-31: icon and text with color. */}
-        <Bar tone={tone} role="status" aria-live="polite">
-          {tone && <span aria-hidden="true">{icons[tone]}</span>}
-          {message}
-        </Bar>
-        {reportable && (
-          <ReportAnswerButton
-            key={state.step}
-            session={{ kind: review ? 'review' : 'lesson', id: session.id }}
-            exercise={exercise}
-            answer={lastAnswer}
-            onSent={() => actionRef.current?.focus()}
-          />
-        )}
-        {answerTiles && answerTiles.length > 0 && plugin && (
-          <p>
-            {t('player.answerWords')}{' '}
-            <AnnotatedText plugin={plugin} tiles={answerTiles} learnedItems={[]} />
-          </p>
-        )}
-        {answerReading && (
-          <Speakers>
-            {/* FR-130 (#276): the answer's server clip, when one says it. */}
-            <SpeakerButton what="answer" reading={answerReading} owner={exercise?.answerClip} />
-            <SpeakerButton
-              what="answer"
-              reading={answerReading}
-              owner={exercise?.answerClip}
-              slow
+          {answer?.tiles?.length && plugin ? (
+            <p>
+              {t('player.answerWords')}{' '}
+              <AnnotatedText
+                plugin={plugin}
+                tiles={answer.tiles}
+                text={answer.text}
+                learnedItems={[]}
+              />
+            </p>
+          ) : optionTiles.length > 0 && plugin ? (
+            <p>
+              {t('player.optionWords')}{' '}
+              {optionTiles.map((tile) => (
+                <Fragment key={tile.itemId}>
+                  <AnnotatedText plugin={plugin} tiles={[tile]} learnedItems={[]} />{' '}
+                </Fragment>
+              ))}
+            </p>
+          ) : null}
+          {answerReading && (
+            <Speakers>
+              {/* FR-130 (#276): the answer's server clip, when one says it. */}
+              <SpeakerButton what="answer" reading={answerReading} owner={exercise?.answerClip} />
+              <SpeakerButton
+                what="answer"
+                reading={answerReading}
+                owner={exercise?.answerClip}
+                slow
+              />
+            </Speakers>
+          )}
+          {session && (
+            <ListeningGate
+              key={user?.id}
+              dispatch={dispatch}
+              userId={user?.id}
+              offer={
+                phase === 'answering' &&
+                state.attempts.length === 0 &&
+                LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')
+              }
             />
-          </Speakers>
-        )}
-        {session && (
-          <ListeningGate
-            key={user?.id}
-            dispatch={dispatch}
-            userId={user?.id}
-            offer={
-              phase === 'answering' &&
-              state.attempts.length === 0 &&
-              LISTENING_EXERCISE_TYPES.includes(exercise?.type ?? '')
-            }
-          />
-        )}
-        {showAction && (
-          <Action
-            ref={actionRef}
-            type="button"
-            aria-disabled={actionDisabled}
-            onClick={() => !actionDisabled && act()}
-          >
-            {actionLabel}
-          </Action>
-        )}
-        {(phase === 'results' || (review && phase === 'completing')) && (
-          <DoneLink to={exit}>{t('player.done')}</DoneLink>
-        )}
-      </Screen>
+          )}
+          {showAction && (
+            <Action
+              ref={actionRef}
+              type="button"
+              aria-disabled={actionDisabled}
+              onClick={() => !actionDisabled && act()}
+            >
+              {actionLabel}
+            </Action>
+          )}
+          {(phase === 'results' || (review && phase === 'completing')) && (
+            <DoneLink to={exit}>{t('player.done')}</DoneLink>
+          )}
+        </Screen>
+      </LibraryLinksContext.Provider>
     </SpeechProvider>
   );
 }

@@ -245,23 +245,29 @@ export function listDefinableItems(
 }
 
 /**
- * FR-093: per key prefix, the first active item (by id) whose key starts with it.
- * shortcut: starts_with scans the plugin's items per prefix, fine at a few thousand items; add a
- * text_pattern_ops index on items.key if lookups get slow.
+ * FR-093: per lookup key, the first active item (by id) filed under it: the item with that key,
+ * or for a key ending in `:` (a prefix), the items whose keys start with it.
+ * shortcut: a prefix key scans the plugin's items (exact keys use the unique index); plugins
+ * send prefixes for single tiles only. Add a text_pattern_ops index on items.key if it gets slow.
  */
-export function findItemsByKeyPrefix(
+export function findItemsByKeys(
   db: Queryable,
-  prefixes: readonly string[],
+  keys: readonly string[],
   plugin: string,
   drafts: boolean,
-): Promise<(ItemRow & { prefix: string })[]> {
-  return query<ItemRow & { prefix: string }>(
+): Promise<(ItemRow & { lookup: string })[]> {
+  return query<ItemRow & { lookup: string }>(
     db,
-    `SELECT DISTINCT ON (p.prefix) p.prefix, i.*
-       FROM unnest($1::text[]) AS p(prefix)
-       JOIN items i ON starts_with(i.key, p.prefix)
+    `SELECT DISTINCT ON (k.lookup) k.lookup, i.*
+       FROM (SELECT k.lookup, i.id
+               FROM unnest($1::text[]) AS k(lookup) JOIN items i ON i.key = k.lookup
+             UNION ALL
+             SELECT k.lookup, i.id
+               FROM unnest($1::text[]) AS k(lookup)
+               JOIN items i ON right(k.lookup, 1) = ':' AND starts_with(i.key, k.lookup)) k
+       JOIN items i ON i.id = k.id
        ${DEFINABLE}
-      ORDER BY p.prefix, i.id`,
-    [prefixes, plugin, drafts],
+      ORDER BY k.lookup, i.id`,
+    [keys, plugin, drafts],
   );
 }

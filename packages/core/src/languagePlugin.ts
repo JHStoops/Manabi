@@ -204,15 +204,16 @@ export interface LanguagePlugin {
    */
   tokenize(input: TokenizeInput): Tile[];
   /**
-   * FR-093: the item keys a run of consecutive tiles may be filed under, as key prefixes, most
-   * likely first: one tile by its base form, several (a phrase) by their surfaces joined. Empty:
-   * the run is never looked up (not text of this language).
+   * FR-093: the item keys a run of consecutive tiles may be filed under, most likely first: one
+   * tile by its base form, several (a phrase) by their surfaces joined. A key ending in `:` stands
+   * for every key it starts. Empty: the run is never looked up (not text of this language).
    */
   lookupKeys(tiles: readonly Tile[]): string[];
   /**
    * FR-093 (owner decision on #76: phrases trump words): the phrases among the tiles, left to
    * right, each the longest run starting there that one of its `lookupKeys` is `known` for. A
-   * single tile is never a phrase.
+   * single tile is never a phrase. Callers rely on this: when `known` is always false, it is asked
+   * about every key any phrase of the tiles could have.
    */
   phrases(
     tiles: readonly Tile[],

@@ -22,11 +22,8 @@ describe('lookupKeys', () => {
     ]);
   });
 
-  it('looks a phrase up by its surfaces and readings joined', () => {
-    expect(lookupKeys([onegai, shi, masu])).toEqual([
-      'ja:word:お願いします:おねがいします',
-      'ja:word:お願いします:',
-    ]);
+  it('looks a phrase up by its surfaces and readings joined, exactly', () => {
+    expect(lookupKeys([onegai, shi, masu])).toEqual(['ja:word:お願いします:おねがいします']);
   });
 
   it('never looks up text that is not Japanese', () => {
@@ -44,13 +41,17 @@ describe('phrases', () => {
 
   it('finds the longest known run, so a phrase beats its words', () => {
     const tiles = [tile('どうぞ', 'どうぞ'), onegai, shi, masu];
-    const known = knownKeys('ja:word:お願い:', 'ja:word:お願いします:おねがいします');
+    const known = knownKeys('ja:word:お願い:おねがい', 'ja:word:お願いします:おねがいします');
     expect(phrases(tiles, known)).toEqual([{ start: 1, end: 4 }]);
   });
 
   it('prefers the longer of two overlapping phrases and goes on after it', () => {
     const tiles = [tile('いただき', 'いただき', 'いただく'), masu, onegai, shi, masu];
-    const known = knownKeys('ja:word:いただきます:', 'ja:word:お願いし:', 'ja:word:お願いします:');
+    const known = knownKeys(
+      'ja:word:いただきます:いただきます',
+      'ja:word:お願いし:おねがいし',
+      'ja:word:お願いします:おねがいします',
+    );
     expect(phrases(tiles, known)).toEqual([
       { start: 0, end: 2 },
       { start: 2, end: 5 },
@@ -59,8 +60,10 @@ describe('phrases', () => {
 
   it('never makes a phrase of one tile, nor of more than 6', () => {
     const seven = Array.from({ length: 7 }, () => tile('あ', 'あ'));
-    expect(phrases([onegai], knownKeys('ja:word:お願い:'))).toEqual([]);
-    expect(phrases(seven, knownKeys('ja:word:あああああああ:'))).toEqual([]);
-    expect(phrases(seven, knownKeys('ja:word:ああああああ:'))).toEqual([{ start: 0, end: 6 }]);
+    expect(phrases([onegai], knownKeys('ja:word:お願い:おねがい'))).toEqual([]);
+    expect(phrases(seven, knownKeys('ja:word:あああああああ:あああああああ'))).toEqual([]);
+    expect(phrases(seven, knownKeys('ja:word:ああああああ:ああああああ'))).toEqual([
+      { start: 0, end: 6 },
+    ]);
   });
 });

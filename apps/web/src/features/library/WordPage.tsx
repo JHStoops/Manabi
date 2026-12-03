@@ -97,7 +97,12 @@ export default function WordPage() {
           <h2 id="word-example">{t('library.example')}</h2>
           {/* shortcut: no learned-item list yet, so "learned only" furigana shows every reading;
               feed it the learner's stage 4+ items once the library API exposes them. */}
-          <AnnotatedText plugin={plugin} tiles={sentence.tokens} learnedItems={[]} />{' '}
+          <AnnotatedText
+            plugin={plugin}
+            tiles={sentence.tokens}
+            text={sentence.text}
+            learnedItems={[]}
+          />{' '}
           <SpeakerButtons
             reading={plugin.readingOf(sentence.tokens)}
             what="example"

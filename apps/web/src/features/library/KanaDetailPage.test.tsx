@@ -114,9 +114,8 @@ describe('KanaDetailPage', () => {
     await screen.findByRole('heading', { name: 'a', level: 1 });
     screen.getByText('Hiragana · Stage 3');
     expect(requested[0]).toEqual({ params: { path: { key: 'ja:kana:あ' } } });
-    expect(screen.getByRole('link', { name: 'あめ' }).getAttribute('href')).toBe(
-      '/library/words/ja%3Aword%3Aa',
-    );
+    // FR-093 (owner decision on #76): a listed word opens its word card.
+    expect(screen.getByRole('button', { name: 'あめ' })).toBeTruthy();
   });
 
   it("shows the kana's clip speakers with no device voice (#315, FR-130)", async () => {

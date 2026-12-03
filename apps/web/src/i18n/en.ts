@@ -675,6 +675,7 @@ export const en = {
     wrongNoAnswer: 'Not quite. This one comes back at the end.',
     // FR-093: the answer, tappable word by word, after feedback.
     answerWords: 'Answer:',
+    optionWords: 'Options:',
     saving: 'Saving your results…',
     retry: 'Try again',
     accuracy: 'Accuracy {{accuracy}}%',

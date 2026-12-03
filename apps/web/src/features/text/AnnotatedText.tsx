@@ -1,18 +1,24 @@
-import { Fragment, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import styled from '@emotion/styled';
+import { tapTarget } from '../../theme';
 import type { DefineResult, Item, LanguagePlugin, Tile } from '@manabi/core';
 import type { ApiClient } from '@manabi/api-client';
-import { useApi, useSettings } from '../../state/session';
+import { useApi, useSettings, useUserId } from '../../state/session';
 import { WordCard } from './WordCard';
 
 const Text = styled.span<{ large: boolean }>`
   font-size: ${({ large }) => (large ? '1.25em' : '1em')};
 `;
 
-/** FR-093: a tappable word, marked without color by a dotted underline (NFR-31). */
-const Word = styled.span`
+/**
+ * FR-093: a tappable word, marked without color by a dotted underline (NFR-31). A text of one
+ * word (an item in a list) is a 44 px tap target (IF-03); words in running text are exempt.
+ */
+const Word = styled.span<{ single: boolean }>`
+  ${({ single, theme }) => single && tapTarget(theme)};
+  ${({ single }) => single && 'display: inline-flex; align-items: center;'}
   cursor: pointer;
   text-decoration: underline dotted;
   text-underline-offset: 0.25em;
@@ -22,12 +28,11 @@ const Word = styled.span`
 `;
 
 /**
- * FR-093: a text is looked up once, when first tapped, and kept for the page's life (never per
- * tap). Failed lookups are dropped, so the next tap tries again.
+ * FR-093: a text is looked up once per signed-in user, when first tapped, and kept for the page's
+ * life (never per tap). Failed lookups are dropped, so the next tap tries again.
  */
 const lookups = new Map<string, Promise<DefineResult>>();
-function lookUp(api: ApiClient, plugin: string, tiles: readonly Tile[]) {
-  const key = JSON.stringify([plugin, tiles]);
+function lookUp(api: ApiClient, key: string, plugin: string, tiles: readonly Tile[]) {
   let found = lookups.get(key);
   if (!found) {
     found = api.POST('/api/v1/define', { body: { plugin, tiles: [...tiles] } });
@@ -37,71 +42,109 @@ function lookUp(api: ApiClient, plugin: string, tiles: readonly Tile[]) {
   return found;
 }
 
+/** One word card is open at a time: opening another closes it. */
+let closeOpenCard: (() => void) | null = null;
+
+/**
+ * Where each tile sits in `text` (stored tiles leave out punctuation, DR-12), or null when they
+ * are not found in order: then the tiles alone are shown.
+ */
+function place(text: string | undefined, tiles: readonly Tile[]): number[] | null {
+  if (text === undefined) return null;
+  const at: number[] = [];
+  let from = 0;
+  for (const { surface } of tiles) {
+    const found = text.indexOf(surface, from);
+    if (found < 0) return null;
+    at.push(found);
+    from = found + surface.length;
+  }
+  return at;
+}
+
 /**
  * FR-140, SDD section 9: stored tiles as text, with `<ruby>` readings from the plugin's
  * `annotate` in the learner's furigana mode and at the learner's target text size. A plugin
- * without reading annotations (FR-241) gets none. FR-093 (#76): each tile is a button that opens
- * its word card, or its phrase's; `tappable` false (an unanswered exercise's answer) turns that off.
+ * without reading annotations (FR-241) gets none. `text`, when given, is shown around the tiles,
+ * so its punctuation stays. FR-093 (#76): each tile is a button that opens its word card, or its
+ * phrase's.
  */
 export function AnnotatedText({
   plugin,
   tiles,
+  text,
   learnedItems,
-  tappable = true,
 }: {
   plugin: LanguagePlugin;
   tiles: readonly Tile[];
+  /** The stored text the tiles were cut from. */
+  text?: string;
   /** The learner's items at stage 4 or above. */
   learnedItems: Item[];
-  tappable?: boolean;
 }) {
   const { readingAnnotations, targetTextSize } = useSettings();
+  const userId = useUserId();
   const api = useApi();
-  const [open, setOpen] = useState<number | null>(null);
-  const [defined, setDefined] = useState<DefineResult>();
+  const key = JSON.stringify([plugin.code, tiles]);
+  // Card state belongs to the text it was opened on, so a page showing new text starts closed.
+  const [open, setOpen] = useState<{ key: string; index: number } | null>(null);
+  const [defined, setDefined] = useState<{ key: string; result: DefineResult }>();
   const [failed, setFailed] = useState(false);
   const words = useRef<(HTMLSpanElement | null)[]>([]);
 
-  const text = tiles.map((tile) => tile.surface).join('');
+  const joined = tiles.map((tile) => tile.surface).join('');
   const annotations = plugin.features.readingAnnotations
     ? plugin.annotate(tiles, learnedItems, readingAnnotations)
     : [];
 
-  function tap(index: number) {
-    setOpen(index);
-    setFailed(false);
-    lookUp(api, plugin.code, tiles).then(setDefined, () => setFailed(true));
-  }
-  function close() {
-    words.current[open!]?.focus();
+  function close(index: number) {
+    words.current[index]?.focus();
     setOpen(null);
+    closeOpenCard = null;
+  }
+  function tap(index: number) {
+    closeOpenCard?.();
+    closeOpenCard = () => setOpen(null);
+    setOpen({ key, index });
+    setFailed(false);
+    lookUp(api, `${userId}:${key}`, plugin.code, tiles).then(
+      (result) => setDefined({ key, result }),
+      () => setFailed(true),
+    );
   }
 
-  // Annotations lie within one tile (the plugin annotates tile by tile).
-  let offset = 0;
-  const parts = tiles.map((tile, index) => {
+  const placed = place(text, tiles);
+  const parts: ReactNode[] = [];
+  let shown = 0; // how much of `text` is shown
+  let offset = 0; // the tile's start in the tiles joined, where annotations count from
+  tiles.forEach((tile, index) => {
+    if (placed) {
+      if (placed[index]! > shown) parts.push(text!.slice(shown, placed[index]));
+      shown = placed[index]! + tile.surface.length;
+    }
     const start = offset;
     const end = (offset += tile.surface.length);
     const inner: ReactNode[] = [];
     let at = start;
+    // Annotations lie within one tile (the plugin annotates tile by tile).
     for (const a of annotations.filter((a) => a.start >= start && a.end <= end)) {
-      if (a.start > at) inner.push(text.slice(at, a.start));
+      if (a.start > at) inner.push(joined.slice(at, a.start));
       inner.push(
         <ruby key={a.start}>
-          {text.slice(a.start, a.end)}
+          {joined.slice(a.start, a.end)}
           <rt>{a.value}</rt>
         </ruby>,
       );
       at = a.end;
     }
-    inner.push(text.slice(at, end));
-    if (!tappable) return <Fragment key={index}>{inner}</Fragment>;
-    return (
+    inner.push(joined.slice(at, end));
+    parts.push(
       <Word
         key={index}
         ref={(el) => {
           words.current[index] = el;
         }}
+        single={tiles.length === 1}
         role="button"
         tabIndex={0}
         onClick={() => tap(index)}
@@ -114,23 +157,25 @@ export function AnnotatedText({
         }}
       >
         {inner}
-      </Word>
+      </Word>,
     );
   });
+  if (placed) parts.push(text!.slice(shown));
 
+  const card = open?.key === key ? open.index : null;
   return (
     <Text lang={plugin.code} large={targetTextSize === 'large'}>
       {parts}
-      {open !== null &&
+      {card !== null &&
         createPortal(
           <WordCard
-            key={open}
+            key={card}
             plugin={plugin}
             tiles={tiles}
-            index={open}
-            defined={defined}
+            index={card}
+            defined={defined?.key === key ? defined.result : undefined}
             failed={failed}
-            onClose={close}
+            onClose={() => close(card)}
           />,
           document.body,
         )}

@@ -133,6 +133,20 @@ describeWithDb('define API', () => {
     expect((await define(learner, tiles, 'xx')).statusCode).toBe(404);
   });
 
+  it('prefers the exact key to another reading of the same written form', async () => {
+    await seed();
+    const [course] = await sql(`SELECT id FROM courses WHERE key = 'ja-en'`);
+    // ひる (lower id) also starts with ja:word:日:ひ.
+    await sql(
+      `INSERT INTO items (course_id, key, type, data) VALUES
+         ($1, 'ja:word:日:ひる', 'word', $2), ($1, 'ja:word:日:ひ', 'word', $3)`,
+      [course!.id, word('日', 'ひる', 'noon'), word('日', 'ひ', 'day')],
+    );
+    const session = await signIn();
+    expect(keys((await define(session, [tile('日', 'ひ')])).json())).toEqual(['ja:word:日:ひ']);
+    expect((await define({}, [tile('日', 'ひ')])).statusCode).toBe(401);
+  });
+
   it('shows admins the words of draft courses', async () => {
     await seed();
     const admin = await signIn('admin');

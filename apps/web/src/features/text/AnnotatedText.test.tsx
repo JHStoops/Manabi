@@ -104,27 +104,38 @@ describe('AnnotatedText word cards', () => {
     phrases: [{ start: 1, end: 4, item: word(3, 'お願いします', 'おねがいします', 'please') }],
   };
 
-  function mountTappable(text: Tile[], tappable = true) {
+  function mountTappable(text: Tile[], texts: Tile[][] = [text], stored?: string) {
     const post = jest.fn(() => Promise.resolve(result));
     const user = { id: 1, settings: learnerSettingsSchema.parse({}) } as User;
     const api = { GET: () => Promise.resolve(user), POST: post } as unknown as ApiClient;
-    render(
+    const tree = (shown: Tile[][]) => (
       <ApiContext.Provider value={api}>
         <ThemeProvider theme={sakuraLight}>
           <SessionProvider>
             <MemoryRouter>
-              <AnnotatedText plugin={japanese} tiles={text} learnedItems={[]} tappable={tappable} />
+              {shown.map((tiles, i) => (
+                <AnnotatedText
+                  key={i}
+                  plugin={japanese}
+                  tiles={tiles}
+                  text={stored}
+                  learnedItems={[]}
+                />
+              ))}
             </MemoryRouter>
           </SessionProvider>
         </ThemeProvider>
-      </ApiContext.Provider>,
+      </ApiContext.Provider>
     );
-    return post;
+    const view = render(tree(texts));
+    return { post, show: (shown: Tile[][]) => view.rerender(tree(shown)) };
   }
   const card = () => screen.findByRole('dialog', { name: 'Word card' });
 
   it('opens a word card on tap, looking the text up once', async () => {
-    const post = mountTappable(phraseTiles);
+    const { post } = mountTappable(phraseTiles);
+    // The lookup is cached per signed-in user: let GET /me resolve first.
+    await act(() => Promise.resolve());
     fireEvent.click(screen.getByText('水'));
     const shown = await card();
     expect(shown.textContent).toContain('みず');
@@ -165,8 +176,26 @@ describe('AnnotatedText word cards', () => {
     expect(screen.getByRole('dialog').textContent).toContain('Not in the dictionary yet.');
   });
 
-  it('makes nothing tappable when told not to', () => {
-    mountTappable(phraseTiles, false);
-    expect(screen.queryAllByRole('button')).toEqual([]);
+  it("keeps the stored text's punctuation around its words (with furigana)", () => {
+    mountTappable(phraseTiles, undefined, '水、お願いします。');
+    expect(document.querySelector('[lang="ja"]')!.textContent).toBe('水みず、お願ねがいします。');
+    expect(screen.getAllByRole('button')).toHaveLength(4);
+  });
+
+  it('keeps one card open at a time', async () => {
+    mountTappable(phraseTiles, [phraseTiles.slice(0, 1), phraseTiles.slice(1)]);
+    fireEvent.click(screen.getByText('水'));
+    await card();
+    fireEvent.click(screen.getByText('ます'));
+    await screen.findByText('please');
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  });
+
+  it('closes the card when the same place shows another text', async () => {
+    const { show } = mountTappable(phraseTiles);
+    fireEvent.click(screen.getByText('水'));
+    await card();
+    show([[{ surface: '火', base: '火', reading: 'ひ' }]]);
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

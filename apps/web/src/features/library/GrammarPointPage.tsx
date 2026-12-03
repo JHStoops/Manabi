@@ -131,7 +131,7 @@ function GrammarPoint() {
               <li key={s.id}>
                 {plugin ? (
                   // shortcut: no learned-items list here, so furigana "unlearned only" shows all.
-                  <AnnotatedText plugin={plugin} tiles={s.tokens} learnedItems={[]} />
+                  <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} learnedItems={[]} />
                 ) : (
                   s.text
                 )}

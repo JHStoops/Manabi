@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -62,6 +62,12 @@ const LIBRARY_PAGES: Record<string, string> = {
 };
 
 /**
+ * Whether word cards link to the library. The lesson player turns this off: leaving it would
+ * abandon the session's answers.
+ */
+export const LibraryLinksContext = createContext(true);
+
+/**
  * A word card: the item's term, reading and meaning as its plugin shows them, and a link to its
  * library page; for a tile with no known item, its base form and reading. A phrase's card lists
  * its words, each opening its own card (owner decision on #76).
@@ -85,6 +91,15 @@ export function WordCard({
 }) {
   const { t } = useTranslation();
   const closeRef = useRef<HTMLButtonElement>(null);
+  const links = useContext(LibraryLinksContext);
+  // Escape closes the card wherever focus is (the card does not trap it).
+  const latestClose = useRef(onClose);
+  latestClose.current = onClose;
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => event.key === 'Escape' && latestClose.current();
+    document.addEventListener('keydown', escape);
+    return () => document.removeEventListener('keydown', escape);
+  }, []);
   // A word of the phrase, picked from the phrase's card.
   const [word, setWord] = useState<number | null>(null);
   useEffect(() => closeRef.current?.focus(), [word]);
@@ -99,7 +114,7 @@ export function WordCard({
       : tile && tile.reading !== tile.base
         ? tile.reading
         : null;
-    const page = item && LIBRARY_PAGES[item.type];
+    const page = links && item && LIBRARY_PAGES[item.type];
     return (
       <>
         <h2 lang={plugin.code}>{term}</h2>
@@ -139,15 +154,7 @@ export function WordCard({
   }
 
   return (
-    <Panel
-      role="dialog"
-      aria-label={t('wordCard.label')}
-      onKeyDown={(event) => {
-        if (event.key !== 'Escape') return;
-        event.stopPropagation();
-        onClose();
-      }}
-    >
+    <Panel role="dialog" aria-label={t('wordCard.label')}>
       <Close ref={closeRef} type="button" aria-label={t('wordCard.close')} onClick={onClose}>
         <span aria-hidden="true">{CLOSE_ICON}</span>
       </Close>
