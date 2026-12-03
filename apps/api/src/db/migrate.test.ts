@@ -67,11 +67,11 @@ describeWithDb('runMigrations against PostgreSQL', () => {
     expect(applied.map((r) => r.name)).toEqual(first);
   });
 
-  it('0018 keeps existing unlocks: content ones move to Japanese (#272, FR-165)', async () => {
+  it('0019 keeps existing unlocks: content ones move to Japanese (#272, FR-165)', async () => {
     const url = testDatabaseUrl();
-    const before = mkdtempSync(join(tmpdir(), 'manabi-0017-'));
+    const before = mkdtempSync(join(tmpdir(), 'manabi-0018-'));
     try {
-      for (const f of sqlFiles.filter((f) => f < '0018')) {
+      for (const f of sqlFiles.filter((f) => f < '0019')) {
         copyFileSync(join(migrationsDir, f), join(before, f));
       }
       await runMigrations({ databaseUrl: url, schema, dir: before });

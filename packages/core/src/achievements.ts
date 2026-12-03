@@ -4,7 +4,7 @@ import { langCodeSchema, stableKeySchema, timestampSchema } from './primitives';
 
 /**
  * Achievements (FR-165; Product Spec section 9, SDD section 7). A definition is data: a metric
- * and a threshold, seeded by migrations 0015 and 0018. A metric is a family name, optionally
+ * and a threshold, seeded by migrations 0015 and 0019. A metric is a family name, optionally
  * followed by `:` and an argument the family reads as data (a neutral item role), so no
  * language-specific rule lives in code. The server computes the metric values inside progress
  * transactions; this module holds the shared schemas and the pure checks.

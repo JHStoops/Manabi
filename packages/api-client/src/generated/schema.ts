@@ -2852,11 +2852,12 @@ export interface paths {
                   level: number;
                   achievements: {
                     key: string;
+                    language: string | null;
                     /** @enum {string} */
                     group:
                       | 'streak'
-                      | 'kanji'
-                      | 'vocabulary'
+                      | 'characters'
+                      | 'words'
                       | 'grammar'
                       | 'course'
                       | 'effort'

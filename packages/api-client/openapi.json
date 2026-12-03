@@ -4359,12 +4359,17 @@
                             "type": "object",
                             "properties": {
                               "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                              "language": {
+                                "nullable": true,
+                                "type": "string",
+                                "pattern": "^[a-z]{2,3}$"
+                              },
                               "group": {
                                 "type": "string",
                                 "enum": [
                                   "streak",
-                                  "kanji",
-                                  "vocabulary",
+                                  "characters",
+                                  "words",
                                   "grammar",
                                   "course",
                                   "effort",
@@ -4378,7 +4383,7 @@
                                 "maximum": 9007199254740991
                               }
                             },
-                            "required": ["key", "group", "title", "threshold"],
+                            "required": ["key", "language", "group", "title", "threshold"],
                             "additionalProperties": false
                           }
                         },

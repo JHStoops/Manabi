@@ -1367,6 +1367,11 @@ async function completeDrill(
   // FR-169: a drill is not a lesson or a unit; only its XP can reach the daily goal or streak.
   await grantEarnedBoosters(client, userId, xp.xpEarned, []);
   // FR-165: only XP changed; last, so the metrics see the award.
-  const achievements = await evaluateAchievements(client, userId, ['streak_days', 'xp_in_week']);
+  const achievements = await evaluateAchievements(
+    client,
+    userId,
+    ['streak_days', 'xp_in_week'],
+    item.course_id,
+  );
   return { itemKey: item.key, accuracy, ...xp, achievements };
 }

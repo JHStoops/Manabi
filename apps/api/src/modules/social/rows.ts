@@ -45,7 +45,7 @@ export interface AchievementRow {
 export interface UserAchievementRow {
   user_id: number;
   achievement_key: string;
-  /** #272: set for a per-language achievement, null for an account-wide one (migration 0018). */
+  /** #272: set for a per-language achievement, null for an account-wide one (migration 0019). */
   language: string | null;
   earned_at: Date;
   seen_at: Date | null;
