@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { findBlockedWords } from '@manabi/core';
 import type { GrammarPointPatterns, LanguagePlugin } from '@manabi/core';
-import type { LevelWord } from './levelLists';
+import { wordKey, type LevelWord } from './levelLists';
 import { segmentSentence } from './segmentation';
 
 /** One side of a Tatoeba pair (DR-11). */
@@ -78,14 +78,16 @@ const owner = (value: string | undefined): string | null =>
  * and keeps a Japanese sentence only if it has a direct English translation, has no Latin
  * letters, is at most 15 characters excluding spaces and punctuation, its owner declares native
  * Japanese (level 5) in the user languages export, and every tile the plugin counts matches a
- * wanted word by its base form, as written or as read. `levels` orders the levels, easiest first.
+ * wanted word by its base form, as written or as read, or by other forms the plugin gives the
+ * tile and the word (`data`: the word item's merged data, if it has an item). `levels` orders
+ * the levels, easiest first.
  * FR-236: no sentence is dropped for its grammar; each records the `points` detected in it.
  * FR-237: a sentence with a `blocked` word in its tiles is dropped before the coverage check.
  */
 export async function parseTatoeba(
   dir: string,
   plugin: LanguagePlugin,
-  wanted: LevelWord[],
+  wanted: (LevelWord & { data?: unknown })[],
   levels: string[],
   points: readonly LevelledGrammarPoint[],
   blocked: ReadonlySet<string> = new Set(),
@@ -109,11 +111,14 @@ export async function parseTatoeba(
     if (linked.has(id!) && text) english.set(id!, { sourceId: id!, text, owner: owner(user) });
   }
 
-  // A base form matches a word written that way, or a word read that way.
-  const byForm = new Map<string, LevelWord[]>();
+  // A tile's form matches a word written or read that way, or another form the plugin gives the
+  // word (`other`: a spelling such as ご飯 for 御飯, FR-235).
+  const byForm = new Map<string, { word: LevelWord; other: boolean }[]>();
   for (const word of wanted) {
-    for (const form of new Set([word.written, word.reading])) {
-      byForm.set(form, [...(byForm.get(form) ?? []), word]);
+    const forms = plugin.wantedForms?.(word, word.data) ?? [word.written, word.reading];
+    for (const form of new Set(forms)) {
+      const other = form !== word.written && form !== word.reading;
+      byForm.set(form, [...(byForm.get(form) ?? []), { word, other }]);
     }
   }
   const rank = ({ level }: { level: string | null }) => levels.indexOf(level ?? '');
@@ -157,14 +162,21 @@ export async function parseTatoeba(
       const tiles = segmented.tiles.map(({ counted, ...tile }) => {
         if (!counted) return { ...tile, word: null };
         // shortcut: homographs (いる 居る/要る) pick the word whose reading matches the tile, then
-        // the easiest; authors fix the rest in the sentence editor (FR-238).
-        const [word] = [...(byForm.get(tile.base) ?? [])].sort(
-          (a, b) =>
-            +(b.reading === tile.reading) - +(a.reading === tile.reading) || rank(a) - rank(b),
-        );
+        // one written or read as the tile over one it is only another spelling of, then the
+        // easiest; authors fix the rest in the sentence editor (FR-238).
+        const forms = plugin.tileForms?.(tile) ?? [tile.base];
+        const matches = forms.map((form) => byForm.get(form)).find((words) => words) ?? [];
+        const [word] = [...matches]
+          .sort(
+            (a, b) =>
+              +(b.word.reading === tile.reading) - +(a.word.reading === tile.reading) ||
+              +a.other - +b.other ||
+              rank(a.word) - rank(b.word),
+          )
+          .map((m) => m.word);
         if (!word) covered = false;
         else worst = Math.max(worst, rank(word));
-        return { ...tile, word: word ? `ja:word:${word.written}:${word.reading}` : null };
+        return { ...tile, word: word ? wordKey(word) : null };
       });
       if (!covered) result.dropped.unknownWords++;
       else {

@@ -225,6 +225,46 @@ describeWithDb('importTatoeba (FR-226, FR-235, FR-238, DR-11, NFR-62)', () => {
     ]);
   });
 
+  it('links a spelling variant and a potential verb to the listed word (FR-235, #147)', async () => {
+    const courseId = await seedCourse(pool());
+    const words = [
+      { level: 'N5', written: '御飯', reading: 'ごはん' },
+      { level: 'N5', written: 'ある', reading: 'ある' },
+      { level: 'N5', written: '私', reading: 'わたし' },
+      { level: 'N5', written: '英語', reading: 'えいご' },
+      { level: 'N5', written: '話す', reading: 'はなす' },
+      { level: 'N5', written: 'ほか', reading: 'ほか' },
+      { level: 'N4', written: '仕事', reading: 'しごと' },
+      { level: 'N4', written: '探す', reading: 'さがす' },
+    ];
+    await upsertLevelListWords(pool(), { courseId, words });
+    const senses = [{ partsOfSpeech: ['n'], meanings: ['x'] }];
+    for (const { level, written, reading } of words) {
+      await insertItem(pool(), {
+        courseId,
+        key: `ja:word:${written}:${reading}`,
+        type: 'word',
+        levelCode: level,
+        data: { written, reading, senses, ...(written === '御飯' && { spellings: ['ご飯'] }) },
+        source: 'jmdict',
+        datasetVersion: '2026-11-17',
+      });
+    }
+    // An author's override counts too (merged data).
+    await query(pool(), `UPDATE items SET overrides = $1 WHERE key = 'ja:word:ほか:ほか'`, [
+      { spellings: ['他'] },
+    ]);
+    const variants = join(dir, '../tatoeba-variants');
+
+    const summary = await importTatoeba(pool(), { courseKey: 'ja-en', file: variants });
+
+    expect(summary).toMatchObject({ added: 3, dropped: { unknownWords: 0 } });
+    const linked = await links();
+    expect(linked).toContainEqual({ sentence: '10049463', word: 'ja:word:御飯:ごはん' });
+    expect(linked).toContainEqual({ sentence: '158343', word: 'ja:word:話す:はなす' });
+    expect(linked).toContainEqual({ sentence: '10565448', word: 'ja:word:ほか:ほか' });
+  });
+
   it('fails the run when the level lists have not been imported', async () => {
     await seedCourse(pool());
     await expect(importTatoeba(pool(), { courseKey: 'ja-en', file: dir })).rejects.toThrow(

@@ -109,6 +109,19 @@ describe('App shell', () => {
     expect(mockAdminLoaded).toHaveBeenCalled();
   });
 
+  // #243, IF-03: the decorative icon adds nothing to the accessible name.
+  it('gives every tab, admin included, an aria-hidden icon and its label as its only name', async () => {
+    await renderApp('/learn', 'admin');
+    const nav = await screen.findByRole('navigation', { name: 'Main' });
+    const names = ['Learn', 'Review', 'Library', 'Social', 'Profile', 'Admin'];
+    for (const name of names) {
+      const link = screen.getByRole('link', { name });
+      expect(nav.contains(link)).toBe(true);
+      expect(link.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    }
+    expect(nav.querySelectorAll('a')).toHaveLength(names.length);
+  });
+
   it('sends signed-out visitors to sign in', async () => {
     await renderApp('/learn', null);
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy();

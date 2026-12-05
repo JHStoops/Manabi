@@ -84,6 +84,25 @@ describe('parseJmdict (FR-226, DR-02)', () => {
     for (const item of parsed.items) expect(() => wordDataSchema.parse(item.data)).not.toThrow();
   });
 
+  it('keeps the other spellings read the same way and sharing a sense (FR-235, #147)', async () => {
+    const parsed = await parse([
+      ['逢う', 'あう'],
+      ['遭う', 'あう'],
+      ['日', 'か'],
+      ['日', 'ひ'],
+      ['水', 'みず'],
+    ]);
+    // 遭う shares no sense with 逢う; か is read only for 日 (re_restr).
+    expect(parsed.items.map((item) => [item.key, item.data.spellings])).toEqual([
+      ['ja:word:水:みず', undefined],
+      ['ja:word:逢う:あう', ['会う']],
+      ['ja:word:遭う:あう', undefined],
+      ['ja:word:日:か', undefined],
+      ['ja:word:日:ひ', ['陽']],
+    ]);
+    for (const item of parsed.items) expect(() => wordDataSchema.parse(item.data)).not.toThrow();
+  });
+
   it('rejects a file without the creation date', async () => {
     async function* xml() {
       yield '<JMdict></JMdict>';
