@@ -46,6 +46,7 @@ import { Confetti, pressable, primaryLedge, tapTarget, useSound } from '../../th
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
+import { SentenceCredit } from '../library/SentenceCredit';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { LibraryLinksContext } from '../text/WordCard';
 import { BoosterChip } from './BoosterChip';
@@ -344,8 +345,12 @@ function TeachingCard(props: {
                 ) : (
                   example.text
                 )}
+                <SentenceCredit credit={example.credit} side="sentence" />
               </dd>
-              <dd>{example.translation}</dd>
+              <dd>
+                {example.translation}
+                <SentenceCredit credit={example.credit} side="translation" />
+              </dd>
             </div>
           </dl>
           <Speakers>

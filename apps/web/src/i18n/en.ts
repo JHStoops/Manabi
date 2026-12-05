@@ -62,6 +62,25 @@ export const en = {
     save: 'Save settings',
     saved: 'Settings saved.',
   },
+  // FR-230: the About page.
+  about: {
+    title: 'About Manabi',
+    link: 'About and licences',
+    datasets: 'Datasets',
+    dataset: '{{attribution}}, version {{version}}, {{licence}}',
+    noDatasets: 'No datasets imported yet.',
+    software: 'Software and voices',
+    hanziWriter: 'Stroke animations use Hanzi Writer by David Chanin, under the MIT licence:',
+    kokoro:
+      'Generated audio uses the Kokoro-82M voice model by hexgrad, under the Apache 2.0 licence.',
+  },
+  // FR-239: the source credit next to an imported sentence and its translation.
+  credit: {
+    line: '{{source}} #{{id}} by {{owner}} ({{licence}})',
+    contributors: '{{source}} contributors',
+    edited: ', edited by Manabi',
+    sources: { tatoeba: 'Tatoeba' },
+  },
   library: {
     kanji: 'Kanji',
     // FR-076: the private note block of item detail pages.

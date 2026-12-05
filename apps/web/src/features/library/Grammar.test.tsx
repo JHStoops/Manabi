@@ -133,7 +133,7 @@ describe('GrammarPointPage', () => {
         text: '私は学生です。',
         translation: 'I am a student.',
         tokens: [{ surface: '私', base: '私', reading: 'わたし' }],
-        attribution: null,
+        credit: null,
       },
     ],
   };

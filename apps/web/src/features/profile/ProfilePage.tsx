@@ -348,6 +348,9 @@ export default function ProfilePage() {
       <SignOutButton />
       <SessionsList />
       <DataSettings />
+      <p>
+        <Link to="/about">{t('about.link')}</Link>
+      </p>
     </>
   );
 }

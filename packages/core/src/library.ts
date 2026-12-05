@@ -10,7 +10,7 @@ import {
 } from './primitives';
 import { stageSchema } from './progress';
 import { itemLinkKindSchema, itemSchema } from './content';
-import { sentenceAttributionSchema, tileSchema } from './sentence';
+import { sentenceCreditSchema, tileSchema } from './sentence';
 
 /** Library: item lists and item detail (FR-075, FR-092, FR-102; SDD section 8). */
 
@@ -86,7 +86,8 @@ export const libraryItemDetailSchema = libraryItemSchema.extend({
       text: z.string(),
       translation: z.string(),
       tokens: z.array(tileSchema),
-      attribution: sentenceAttributionSchema.nullable(),
+      /** FR-239: null for an authored sentence. */
+      credit: sentenceCreditSchema.nullable(),
     }),
   ),
 });
