@@ -209,6 +209,18 @@ export async function upsertStrokeData(
   return row!;
 }
 
+/** FR-235 (#147): the merged data (overrides applied) of the course's items with these keys. */
+export function findItemData(
+  db: Queryable,
+  i: { courseId: number; keys: string[] },
+): Promise<{ key: string; data: unknown }[]> {
+  return query(
+    db,
+    `SELECT key, data || overrides AS data FROM items WHERE course_id = $1 AND key = ANY($2::text[])`,
+    [i.courseId, i.keys],
+  );
+}
+
 /** The ids of the course's items with these keys. */
 export function findItemIds(
   db: Queryable,

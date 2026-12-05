@@ -2,6 +2,7 @@ import type { LanguagePlugin } from '@manabi/core';
 import { annotate } from './annotate';
 import { checkAnswer, normalizeAnswer } from './answer';
 import { convertInput } from './convertInput';
+import { tileForms, wantedForms } from './coverage';
 import { detectGrammar } from './grammar';
 import { generators } from './generators';
 import { itemSchemas } from './itemSchemas';
@@ -72,6 +73,9 @@ export const japanese: LanguagePlugin = {
   // FR-238: kuromoji 0.1.2 with its IPADIC dictionary, run by the adapter in packages/importers.
   analyzer: 'kuromoji-ipadic',
   segment,
+  // FR-235 (#147): spelling variants and potential verbs in the sentence coverage check.
+  wantedForms,
+  tileForms,
   detectGrammar,
 };
 

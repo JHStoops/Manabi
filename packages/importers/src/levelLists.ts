@@ -17,6 +17,10 @@ export interface LevelWord {
   reading: string;
 }
 
+/** DR-02: a level-list word's item key. */
+export const wordKey = (word: { written: string; reading: string }): string =>
+  `ja:word:${word.written}:${word.reading}`;
+
 export interface LevelLists {
   datasetVersion: string;
   licence: string;
