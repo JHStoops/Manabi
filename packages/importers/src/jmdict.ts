@@ -1,7 +1,7 @@
 import { SaxesParser } from 'saxes';
 import type { WordData } from '@manabi/lang-ja';
 import type { ImportedItem, ParsedDataset } from './kanjidic2';
-import type { LevelWord } from './levelLists';
+import { wordKey, type LevelWord } from './levelLists';
 
 export interface ParsedJmdict extends ParsedDataset<WordData> {
   /** Each imported word's key with its list level. */
@@ -32,7 +32,8 @@ interface Entry {
  * or usually written in kana scores 2; a priority-marked (common) spelling or reading scores 1;
  * ties keep the first in the file. The word keeps every sense allowed for its spelling and reading
  * (`stagk`, `stagr`), in JMdict order, each with its English glosses and part-of-speech codes (a
- * sense without any repeats the last ones given, as JMdict defines).
+ * sense without any repeats the last ones given, as JMdict defines), and the entry's other kanji
+ * spellings that share its reading and one of those senses (FR-235).
  */
 export async function parseJmdict(
   input: AsyncIterable<string>,
@@ -114,14 +115,26 @@ export async function parseJmdict(
       if (allowed.length === 0) continue;
       const usuallyKana = kebs.length === 0 || senses[0]!.misc.includes('uk');
       const score = (kanaOnly && usuallyKana ? 2 : 0) + ((keb ?? reb).pri ? 1 : 0);
-      const key = `ja:word:${word.written}:${word.reading}`;
+      const key = wordKey(word);
       if ((best.get(key)?.score ?? -1) >= score) continue;
+      // FR-235 (#147): the entry's other kanji spellings read the same way and sharing one of the
+      // word's senses (ご飯 for 御飯; not 遭う for 逢う).
+      const spellings = kebs
+        .map((k) => k.text)
+        .filter(
+          (k) =>
+            k !== word.written &&
+            !reb.noKanji &&
+            (reb.restr.length === 0 || reb.restr.includes(k)) &&
+            allowed.some((s) => s.stagk.length === 0 || s.stagk.includes(k)),
+        );
       best.set(key, {
         score,
         level: word.level,
         data: {
           written: word.written,
           reading: word.reading,
+          ...(spellings.length > 0 && { spellings }),
           senses: allowed.map((s) => ({ partsOfSpeech: s.pos, meanings: s.glosses })),
         },
       });
@@ -142,7 +155,7 @@ export async function parseJmdict(
     datasetVersion,
     items,
     levels: [...best].map(([key, { level }]) => ({ key, level })),
-    unmatched: wanted.filter((w) => !best.has(`ja:word:${w.written}:${w.reading}`)),
+    unmatched: wanted.filter((w) => !best.has(wordKey(w))),
     links: items.flatMap(({ key, data }) =>
       [...new Set(data.written)].map((char) => ({ from: key, to: `ja:kanji:${char}` })),
     ),

@@ -13,6 +13,7 @@ import {
   parseTatoeba,
   readLevelLists,
   readLevelOrder,
+  wordKey,
 } from '@manabi/importers';
 import type { DatasetName, ParsedDataset } from '@manabi/importers';
 import type { DatasetList } from '@manabi/core';
@@ -25,6 +26,7 @@ import { findCourseByKey, listBlockedWords } from '../content/queries';
 import {
   archiveBlockedSentences,
   findCharacterItems,
+  findItemData,
   findItemIds,
   findKeysOwnedElsewhere,
   finishImportRun,
@@ -296,10 +298,18 @@ export function importTatoeba(pool: Pool, { courseKey, file }: ImportFile): Prom
   return recordRun(pool, 'tatoeba', async () => {
     const course = await findCourseByKey(pool, courseKey);
     if (!course) throw new Error(`No course ${courseKey}: import its content pack first`);
-    const wanted = await listWantedWords(pool, course.id);
-    if (wanted.length === 0) {
+    const words = await listWantedWords(pool, course.id);
+    if (words.length === 0) {
       throw new Error(`No level-list words for ${courseKey}: run the level-list import first`);
     }
+    // FR-235 (#147): the plugin matches a word by its item's other forms too (ご飯 for 御飯).
+    const data = new Map(
+      (await findItemData(pool, { courseId: course.id, keys: words.map(wordKey) })).map((r) => [
+        r.key,
+        r.data,
+      ]),
+    );
+    const wanted = words.map((w) => ({ ...w, data: data.get(wordKey(w)) }));
     const plugin = languagePlugins.get(course.plugin);
     const points = await listGrammarPoints(pool, course.id);
     const blocked = new Set(await listBlockedWords(pool, course.target_lang));

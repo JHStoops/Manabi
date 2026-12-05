@@ -112,4 +112,37 @@ describe('parseTatoeba (FR-235, FR-238, DR-11)', () => {
   it('fails without a dataset version', async () => {
     await expect(parseTatoeba(__dirname, japanese, wanted, levels, [])).rejects.toThrow();
   });
+
+  // FR-235 (#147): ご飯, 話せる and 他 are forms of the listed 御飯, 話す and ほか.
+  it('matches spelling variants and potential verbs to the listed word', async () => {
+    const variants = path.join(__dirname, '../fixtures/tatoeba-variants');
+    const words = [
+      { level: 'N5', written: '御飯', reading: 'ごはん' },
+      { level: 'N5', written: 'ある', reading: 'ある' },
+      { level: 'N5', written: '私', reading: 'わたし' },
+      { level: 'N5', written: '英語', reading: 'えいご' },
+      { level: 'N5', written: '話す', reading: 'はなす' },
+      { level: 'N5', written: 'ほか', reading: 'ほか' },
+      { level: 'N4', written: '仕事', reading: 'しごと' },
+      { level: 'N4', written: '探す', reading: 'さがす' },
+    ];
+    const senses = [{ partsOfSpeech: ['n'], meanings: ['meal'] }];
+    const data: Record<string, unknown> = {
+      御飯: { written: '御飯', reading: 'ごはん', spellings: ['ご飯'], senses },
+      ほか: { written: 'ほか', reading: 'ほか', spellings: ['他', '外'], senses },
+    };
+    const withData = words.map((w) => ({ ...w, data: data[w.written] }));
+
+    const parsed = await parseTatoeba(variants, japanese, withData, levels, []);
+    const wordsOf = (id: string) =>
+      parsed.sentences.find((s) => s.sentence.sourceId === id)!.tiles.map((t) => t.word);
+    expect(parsed.dropped.unknownWords).toBe(0);
+    expect(wordsOf('10049463')).toEqual(['ja:word:御飯:ごはん', null, 'ja:word:ある:ある', null]);
+    expect(wordsOf('158343')).toContain('ja:word:話す:はなす');
+    expect(wordsOf('10565448')[0]).toBe('ja:word:ほか:ほか');
+
+    // Without the item's spellings, ご飯 and 他 are unknown words.
+    const bare = await parseTatoeba(variants, japanese, words, levels, []);
+    expect(bare.dropped.unknownWords).toBe(2);
+  });
 });
