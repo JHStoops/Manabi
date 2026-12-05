@@ -105,7 +105,6 @@ const Tab = styled(NavLink)`
   align-items: center;
   gap: ${({ theme }) => theme.spacing(2)};
   padding: ${({ theme }) => theme.spacing(2)};
-  white-space: nowrap;
   svg {
     flex: none;
   }
