@@ -97,6 +97,8 @@ export const wordDataSchema = z
   .object({
     written: text,
     reading: z.string().regex(kanaReading),
+    /** FR-235 (#147): the other kanji spellings JMdict gives this word with its reading. */
+    spellings: z.array(text).optional(),
     senses: z
       .array(
         z

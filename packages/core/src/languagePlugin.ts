@@ -303,6 +303,18 @@ export interface LanguagePlugin {
    * whether it counts toward the vocabulary level (FR-235).
    */
   segment(tokens: readonly AnalyzerToken[]): SegmentedTile[];
+  /**
+   * FR-235 (#147): the forms a wanted word is matched by in the sentence coverage check, from its
+   * level-list entry and, when it has an item, the item's merged data (Japanese: also the other
+   * spellings JMdict gives it). Absent: its written form and reading.
+   */
+  wantedForms?(word: { written: string; reading: string }, data?: unknown): string[];
+  /**
+   * FR-235 (#147): the forms a counted tile is looked up by among the wanted words' forms, most
+   * likely first (Japanese: its base form, then a potential verb's dictionary verb). Absent: its
+   * base form.
+   */
+  tileForms?(tile: Tile): string[];
   /** FR-236: keys of the given grammar points whose detection patterns match the tokens. */
   detectGrammar(
     tokens: readonly AnalyzerToken[],
