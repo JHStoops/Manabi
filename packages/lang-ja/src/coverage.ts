@@ -22,14 +22,24 @@ const POTENTIAL: Record<string, string> = {
   れ: 'る',
 };
 
+// Owner decision on #147: ichidan verbs that are words of their own, not potentials of the godan
+// verb they look like (切れる "run out", not "can cut" 切る).
+// shortcut: common pairs only; authors fix rarer ones in the sentence editor, add them here.
+const NOT_POTENTIAL = new Set([
+  ...['切れる', '売れる', '取れる', '知れる', '折れる', '割れる', '破れる', '入れる'],
+  ...['抜ける', '溶ける', '解ける', '焼ける', '欠ける', '砕ける', '裂ける', '開ける', '空ける'],
+  ...['明ける', '向ける', '付ける', '届ける', '続ける', '片付ける', '見付ける', '建てる'],
+  ...['立てる', '育てる', '揃える', '並べる', '浮かべる', '伝える', '間違える', '痛める'],
+  ...['緩める', '休める', '含める', '進める', '沈める', '止める'],
+]);
+
 /**
  * A tile's forms, most likely first: its base form, then, for a verb that may be a godan
  * potential form (kuromoji gives 話せる its own base form), the dictionary verb (話す).
- * shortcut: any e-row + る base is tried as a potential, so an unlisted ichidan verb (焼ける) can
- * count as a listed godan one (焼く); upgrade with a dictionary check if authors report it.
  */
 export function tileForms(tile: Tile): string[] {
   const { base } = tile;
-  const ending = base.endsWith('る') ? POTENTIAL[base.at(-2) ?? ''] : undefined;
+  const ending =
+    base.endsWith('る') && !NOT_POTENTIAL.has(base) ? POTENTIAL[base.at(-2) ?? ''] : undefined;
   return ending && base.length > 2 ? [base, base.slice(0, -2) + ending] : [base];
 }

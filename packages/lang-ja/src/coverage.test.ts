@@ -35,7 +35,7 @@ describe('tileForms (FR-235, #147)', () => {
     expect(tileForms(tile(base))).toEqual([base, verb]);
   });
 
-  it.each(['起きる', '寝る', '見る', 'ご飯', 'する'])(
+  it.each(['起きる', '寝る', '見る', 'ご飯', 'する', '切れる', '開ける'])(
     'looks %s up by its base form only',
     (base) => {
       expect(tileForms(tile(base))).toEqual([base]);

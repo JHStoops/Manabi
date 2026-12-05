@@ -141,6 +141,19 @@ describe('parseTatoeba (FR-235, FR-238, DR-11)', () => {
     expect(wordsOf('158343')).toContain('ja:word:話す:はなす');
     expect(wordsOf('10565448')[0]).toBe('ja:word:ほか:ほか');
 
+    // A word written as the tile beats an easier one the tile only spells, when neither is read
+    // as the tile (kuromoji reads 他 as た); a listed potential beats its dictionary verb.
+    const more = [
+      ...withData,
+      { level: 'N4', written: '他', reading: 'よそ' },
+      { level: 'N4', written: '話せる', reading: 'はなせる' },
+    ];
+    const both = await parseTatoeba(variants, japanese, more, levels, []);
+    const tilesOf = (id: string) =>
+      both.sentences.find((s) => s.sentence.sourceId === id)!.tiles.map((t) => t.word);
+    expect(tilesOf('10565448')[0]).toBe('ja:word:他:よそ');
+    expect(tilesOf('158343')).toContain('ja:word:話せる:はなせる');
+
     // Without the item's spellings, ご飯 and 他 are unknown words.
     const bare = await parseTatoeba(variants, japanese, words, levels, []);
     expect(bare.dropped.unknownWords).toBe(2);
