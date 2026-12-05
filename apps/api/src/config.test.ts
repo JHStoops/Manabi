@@ -20,6 +20,8 @@ describe('loadConfig', () => {
       trustProxy: 1,
       levelCeiling: 'N3',
       datasetsDir: './datasets',
+      dumpsDir: './dumps',
+      appVersion: 'dev',
       srsIntervalHours: [4, 24, 72, 168, 336, 720, 2880],
       lessonCardDensity: { cards: 3, exercises: 5 },
       refresherMaxStage: 4,

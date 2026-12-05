@@ -49,6 +49,10 @@ export interface Config {
   challengeMinSentences: number;
   /** Folder of downloaded open datasets; admin-started imports only read files inside it. */
   datasetsDir: string;
+  /** FR-202: folder of database dumps (nightly and on request); read for the last backup time. */
+  dumpsDir: string;
+  /** FR-202: the release this image was built from (its version tag), or "dev". */
+  appVersion: string;
   /** IF-10: the only way email leaves the server; null when SMTP_HOST is unset (no email). */
   smtp: SmtpConfig | null;
 }
@@ -118,6 +122,8 @@ const envSchema = z
     TRUST_PROXY: trustProxySchema.prefault('1'),
     LEVEL_CEILING: levelCodeSchema.default('N3'),
     DATASETS_DIR: z.string().min(1).default('./datasets'),
+    DUMPS_DIR: z.string().min(1).default('./dumps'),
+    APP_VERSION: z.string().min(1).default('dev'),
     // FR-111: the review ladder's intervals, tunable without code changes.
     SRS_INTERVAL_HOURS: z
       .string()
@@ -206,6 +212,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     trustProxy: e.TRUST_PROXY,
     levelCeiling: e.LEVEL_CEILING,
     datasetsDir: e.DATASETS_DIR,
+    dumpsDir: e.DUMPS_DIR,
+    appVersion: e.APP_VERSION,
     srsIntervalHours: e.SRS_INTERVAL_HOURS,
     lessonCardDensity: e.LESSON_CARDS_PER_EXERCISES,
     refresherMaxStage: e.REFRESHER_MAX_STAGE,

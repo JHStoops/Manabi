@@ -62,9 +62,12 @@ jobs:
         run: |
           npm run build --workspace @manabi/web
           node apps/web/scripts/checkBundleSize.cjs
-      # NFR-07: the audio tests encode and probe real clips.
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      # NFR-07: the audio tests encode and probe real clips. FR-202: the backup test runs pg_dump,
+      # which must match the PostgreSQL 17 service.
+      - name: Install ffmpeg and pg_dump 17
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends ffmpeg postgresql-client-17
       - name: Test with coverage
         run: npm run test:coverage
       # Report only by decision (#119): findings that stay are listed with a reason and review
@@ -162,5 +165,5 @@ jobs:
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           tags=(-t "$IMAGE:${GITHUB_REF_NAME#v}")
           [[ "$GITHUB_REF_NAME" == *-* ]] || tags+=(-t "$IMAGE:latest")
-          docker build -f deploy/Dockerfile "${tags[@]}" .
+          docker build -f deploy/Dockerfile --build-arg "APP_VERSION=${GITHUB_REF_NAME#v}" "${tags[@]}" .
           docker push --all-tags "$IMAGE"

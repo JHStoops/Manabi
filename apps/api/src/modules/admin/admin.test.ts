@@ -1,24 +1,31 @@
+import { spawnSync } from 'node:child_process';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { SMTPServer } from 'smtp-server';
 import { query, queryOne } from '../../db/db';
 import { BOSS_SCHEMA } from '../../jobs/boss';
+import { backupJob } from '../../jobs/backup';
 import { importJmdictJob } from '../../jobs/importJmdict';
 import { startWorker } from '../../jobs/worker';
 import type { RunningWorker } from '../../jobs/worker';
 import type { Logger } from '../../logger';
-import { testApp } from '../../test/app';
+import { DEAD_DATABASE_URL, testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, testDatabaseUrl, useTestDatabase } from '../../test/db';
-import { seedUser, tokenHash } from '../../test/fixtures';
+import { seedCourse, seedItems, seedLesson, seedUser, tokenHash } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 import type { NewUser } from '../auth/queries';
 import type { ScopedUserId } from '../auth/service';
+import { writeDump } from './backup';
 import { updateUser } from './service';
 
-// API tests for the admin console and password resets (issue #23): FR-002, FR-005, FR-200,
-// FR-226, IF-10.
+// API tests for the admin console and password resets (issues #23, #80): FR-002, FR-005, FR-200,
+// FR-201, FR-202, FR-226, IF-10.
 
 const PASSWORD = 'correct horse battery';
 const ORIGIN = 'http://localhost:3000';
@@ -52,6 +59,10 @@ async function startSmtp(): Promise<{ port: number; received: Received[]; stop: 
   const { port } = server.server.address() as AddressInfo;
   return { port, received, stop: () => server.close() };
 }
+
+// The backup test runs pg_dump. CI installs it; a local run without it skips that test.
+const hasPgDump = spawnSync('pg_dump', ['--version']).status === 0;
+const withPgDump = hasPgDump || process.env.CI ? it : it.skip;
 
 async function waitFor(check: () => boolean | Promise<boolean>, timeoutMs = 15_000) {
   const deadline = Date.now() + timeoutMs;
@@ -485,5 +496,152 @@ describeWithDb('admin console API', () => {
       // The file does not exist, so the run is recorded as failed.
       expect(runs[0]).toMatchObject({ importer: 'jmdict', status: 'failed' });
     });
+  });
+
+  describe('activity (FR-201)', () => {
+    it('counts active learners, lessons and reviews per day, and open answer reports', async () => {
+      const app = await start();
+      const as = await asAdmin(app);
+      const hana = await user({ username: 'hana' });
+      const ken = await user({ username: 'ken' });
+      const courseId = await seedCourse(pool());
+      const { lessonId } = await seedLesson(pool(), courseId);
+      const [itemId] = await seedItems(pool(), courseId, 1);
+      const xp = (userId: number, ago: string) =>
+        query(
+          pool(),
+          `INSERT INTO xp_events (user_id, course_id, base_amount, amount, reason, earned_at, local_date)
+           VALUES ($1, $2, 10, 10, 'review_correct', now() - $3::interval, (now() - $3::interval)::date)`,
+          [userId, courseId, ago],
+        );
+      await xp(hana.id, '0 days');
+      await xp(hana.id, '0 days');
+      await xp(ken.id, '0 days');
+      await xp(hana.id, '1 day');
+      await query(
+        pool(),
+        `INSERT INTO lesson_progress (user_id, lesson_id, completed_at, best_accuracy)
+         VALUES ($1, $3, now(), 90), ($2, $3, now() - interval '1 day', 80)`,
+        [hana.id, ken.id, lessonId],
+      );
+      await query(
+        pool(),
+        `INSERT INTO review_log (user_id, item_id, facet, exercise_type, correct, stage_before,
+                                 stage_after, answered_at)
+         SELECT $1, $2, 'meaning', 'typed_answer', true, 1, 2, now() - d
+           FROM unnest(ARRAY['0 days', '0 days', '0 days', '2 days']::interval[]) AS d`,
+        [hana.id, itemId],
+      );
+      await query(
+        pool(),
+        `INSERT INTO answer_reports (item_id, exercise_type, exercise_payload, given_answer, status,
+                                     resolved_at)
+         VALUES ($1, 'typed_answer', '{}', 'a', 'open', NULL),
+                ($1, 'typed_answer', '{}', 'b', 'open', NULL),
+                ($1, 'typed_answer', '{}', 'c', 'dismissed', now())`,
+        [itemId],
+      );
+
+      const response = await as('GET', '/admin/activity');
+      expect(response.statusCode).toBe(200);
+      const body = response.json();
+      const today = (await queryOne<{ d: string }>(pool(), `SELECT current_date::text AS d`))!.d;
+      expect(body.openAnswerReports).toBe(2);
+      expect(body.days).toHaveLength(14);
+      expect(body.days[0]).toEqual({
+        date: today,
+        activeLearners: 2,
+        lessonsCompleted: 1,
+        reviewsCompleted: 3,
+      });
+      expect(body.days[1]).toMatchObject({
+        activeLearners: 1,
+        lessonsCompleted: 1,
+        reviewsCompleted: 0,
+      });
+      expect(body.days[2]).toMatchObject({
+        activeLearners: 0,
+        lessonsCompleted: 0,
+        reviewsCompleted: 1,
+      });
+    });
+  });
+
+  describe('system and backups (FR-202)', () => {
+    let worker: RunningWorker | undefined;
+    let dir: string;
+    const savedEnv = { ...process.env };
+
+    beforeEach(async () => {
+      dir = await mkdtemp(join(tmpdir(), 'manabi-system-'));
+      await query(pool(), `DELETE FROM ${BOSS_SCHEMA}.job`).catch(() => undefined);
+    });
+
+    afterEach(async () => {
+      await worker?.stop();
+      worker = undefined;
+      process.env = { ...savedEnv };
+      await rm(dir, { recursive: true, force: true });
+    });
+
+    it('says when the job queue is down', async () => {
+      const app = await start();
+      const as = await asAdmin(app);
+      expectError(await as('POST', '/admin/backups'), 503, 'service_unavailable');
+    });
+
+    withPgDump('leaves no partial file when the dump fails', async () => {
+      await expect(writeDump(DEAD_DATABASE_URL, dir)).rejects.toThrow(/pg_dump exited/);
+      expect(await readdir(dir)).toEqual([]);
+    });
+
+    withPgDump(
+      'backs up on request and shows the version, storage and last backup time',
+      async () => {
+        const env = {
+          DATABASE_URL: testDatabaseUrl(),
+          MEDIA_DIR: join(dir, 'media'),
+          DUMPS_DIR: join(dir, 'dumps'),
+          APP_VERSION: '1.2.3',
+        };
+        // The worker's job reads its settings from the environment, like in production.
+        Object.assign(process.env, env);
+        await mkdir(join(env.MEDIA_DIR, 'audio'), { recursive: true });
+        await writeFile(join(env.MEDIA_DIR, 'audio', 'clip.opus'), 'abcde');
+        const app = await start(env);
+        const as = await asAdmin(app);
+
+        const before = (await as('GET', '/admin/system')).json();
+        expect(before).toMatchObject({
+          version: '1.2.3',
+          storage: { mediaBytes: 5, backupsBytes: 0 },
+          lastBackupAt: null,
+        });
+        expect(before.storage.databaseBytes).toBeGreaterThan(0);
+
+        const started = await as('POST', '/admin/backups');
+        expect(started.statusCode).toBe(202);
+        worker = await startWorker({
+          databaseUrl: env.DATABASE_URL,
+          jobs: [backupJob],
+          log: quietLog(),
+          pollingIntervalSeconds: 0.5,
+        });
+        let after = before;
+        await waitFor(async () => {
+          after = (await as('GET', '/admin/system')).json();
+          return after.lastBackupAt !== null;
+        }, 30_000);
+        expect(after.storage.backupsBytes).toBeGreaterThan(0);
+
+        const [file, ...others] = await readdir(env.DUMPS_DIR);
+        expect(others).toEqual([]);
+        expect(file).toMatch(/^manabi-\d{8}-\d{6}\.sql\.gz$/);
+        const dump = gunzipSync(await readFile(join(env.DUMPS_DIR, file!))).toString('utf8');
+        expect(dump).toContain('CREATE TABLE public.users');
+        expect(dump).toContain('boss');
+      },
+      40_000,
+    );
   });
 });
