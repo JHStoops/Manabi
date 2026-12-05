@@ -5,7 +5,7 @@ import { useFeatures } from '../../state/plugins';
 import { tapTarget } from '../../theme';
 
 // FR-241, IF-03: the Library landing page. One large tappable entry per area, stacked on phones
-// and in columns from 768 px. The vocabulary list (#77) adds its entry to `areas` later.
+// and in columns from 768 px.
 
 const Entries = styled.ul`
   list-style: none;
@@ -44,6 +44,8 @@ export default function LibraryPage() {
   const { t } = useTranslation();
   const { characterStudy } = useFeatures();
   const areas = [
+    // FR-101: the vocabulary list, for every course.
+    { id: 'words' as const, to: '/library/words' },
     { id: 'grammar' as const, to: '/library/grammar' },
     // FR-241: the Kanji area only for a course whose plugin has character study.
     ...(characterStudy ? [{ id: 'kanji' as const, to: '/library/kanji' }] : []),
@@ -55,10 +57,8 @@ export default function LibraryPage() {
         {areas.map(({ id, to }) => (
           <li key={id}>
             <Entry to={to}>
-              <strong>{id === 'kanji' ? t('library.kanji') : t('library.grammar')}</strong>
-              <span>
-                {id === 'kanji' ? t('library.landing.kanji') : t('library.landing.grammar')}
-              </span>
+              <strong>{t(`library.${id}`)}</strong>
+              <span>{t(`library.landing.${id}`)}</span>
             </Entry>
           </li>
         ))}
