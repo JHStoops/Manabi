@@ -43,6 +43,10 @@ describe('pack lint file checks', () => {
     expect(await lintPack(join(__dirname, '../../../../../content/ja-en'), null)).toEqual([]);
   });
 
+  it("passes the stub Spanish pack: a word's audio text comes from its plugin (FR-240, FR-242)", async () => {
+    expect(await lintPack(join(__dirname, '../../../../web/e2e/fixtures/es-en'), null)).toEqual([]);
+  });
+
   it('reports schema errors with file and line', async () => {
     const dir = await fixture(['units/02-ordering.yaml', 'type: vocabulary', 'type: boss']);
     expect(await lintPack(dir, null)).toEqual([
