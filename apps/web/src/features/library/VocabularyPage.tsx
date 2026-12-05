@@ -1,0 +1,178 @@
+import { useContext, useState } from 'react';
+import styled from '@emotion/styled';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { STAGE_BANDS } from '@manabi/core';
+import type { LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
+import { ActivePluginContext } from '../../state/plugins';
+import { useSettings } from '../../state/session';
+import { tapTarget } from '../../theme';
+import { BackLink } from './BackLink';
+import { ItemTile, bandOf } from './ItemTile';
+import {
+  Controls,
+  PAGE_SIZE,
+  SEARCH_DELAY_MS,
+  useCourseLevels,
+  useDebounced,
+  useItemList,
+} from './itemList';
+import { VirtualGrid } from './VirtualGrid';
+
+// FR-101, FR-102: every word in the course as a row with its reading, first meaning and the
+// learner's stage, searched by the word, its reading or an English meaning and filtered by level
+// and stage. The server searches and filters (GET /items?type=word); the list is windowed.
+
+const Row = styled(Link)`
+  ${({ theme }) => tapTarget(theme)};
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(3)};
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  small {
+    color: ${({ theme }) => theme.colors.textMuted};
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+`;
+
+// One row per line, whatever the width.
+const ROW_HEIGHT = 72;
+const MIN_ROW_WIDTH = 10_000;
+const GAP = 8;
+
+interface Filters {
+  level: string;
+  stage: StageBand | '';
+}
+
+/** The `GET /items` query for the list's filters and search; empty ones are left out. */
+export function wordsQuery(
+  courseId: number,
+  filters: Filters,
+  q: string,
+): Omit<LibraryItemsQuery, 'cursor'> {
+  return {
+    courseId,
+    type: 'word',
+    limit: PAGE_SIZE,
+    level: filters.level || undefined,
+    stage: filters.stage || undefined,
+    q: q.trim() || undefined,
+  };
+}
+
+// The word data a row reads; the imported data is authoritative (see WordPage).
+const wordOf = (item: LibraryItem) =>
+  item.data as unknown as { written: string; reading: string; senses: { meanings: string[] }[] };
+
+export default function VocabularyPage() {
+  const { t } = useTranslation();
+  const { activeCourseId } = useSettings();
+  const plugin = useContext(ActivePluginContext);
+  const [filters, setFilters] = useState<Filters>({ level: '', stage: '' });
+  const [search, setSearch] = useState('');
+  const q = useDebounced(search, SEARCH_DELAY_MS);
+  const levels = useCourseLevels(activeCourseId);
+  const query = activeCourseId === null ? null : wordsQuery(activeCourseId, filters, q);
+  const { list, loadMore, retry } = useItemList(query);
+
+  if (activeCourseId === null) return <p>{t('words.noCourse')}</p>;
+
+  const set = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch });
+  const lang = plugin?.code;
+
+  return (
+    <>
+      <BackLink to="/library">{t('area.library')}</BackLink>
+      <h1>{t('words.title')}</h1>
+      <Controls role="search" onSubmit={(e) => e.preventDefault()}>
+        <label>
+          {t('characters.search')}
+          <input
+            type="search"
+            maxLength={100}
+            value={search}
+            placeholder={t('words.searchHint')}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
+        <label>
+          {t('characters.level')}
+          <select value={filters.level} onChange={(e) => set({ level: e.target.value })}>
+            <option value="">{t('characters.allLevels')}</option>
+            {levels.map((level) => (
+              <option key={level} value={level}>
+                {level}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t('characters.stage')}
+          <select
+            value={filters.stage}
+            onChange={(e) => set({ stage: e.target.value as StageBand | '' })}
+          >
+            <option value="">{t('characters.allStages')}</option>
+            {(Object.keys(STAGE_BANDS) as StageBand[]).map((band) => (
+              <option key={band} value={band}>
+                {t(`stage.${band}`)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </Controls>
+
+      {list.problem && (
+        <p role="alert">
+          {list.problem}{' '}
+          <button type="button" onClick={retry}>
+            {t('characters.retry')}
+          </button>
+        </p>
+      )}
+      {list.generation > 0 && !list.loading && !list.problem && list.items.length === 0 && (
+        <p>{t('words.none')}</p>
+      )}
+      <VirtualGrid
+        items={list.items}
+        itemKey={(item) => item.key}
+        label={t('words.title')}
+        minCellWidth={MIN_ROW_WIDTH}
+        cellHeight={ROW_HEIGHT}
+        gap={GAP}
+        onNearEnd={loadMore}
+        renderItem={(item) => {
+          const { written, reading, senses } = wordOf(item);
+          const meaning = senses[0]?.meanings[0];
+          // A word written only in kana is its own reading.
+          const shownReading = reading === written ? undefined : reading;
+          return (
+            <Row
+              to={`/library/words/${encodeURIComponent(item.key)}`}
+              aria-label={[written, shownReading, meaning, t(`stage.${bandOf(item.stage)}`)]
+                .filter(Boolean)
+                .join(', ')}
+            >
+              <ItemTile label={written} stage={item.stage} lang={lang} />
+              <span>
+                {shownReading && <span lang={lang}>{shownReading}</span>}
+                {meaning && <small>{meaning}</small>}
+              </span>
+            </Row>
+          );
+        }}
+      />
+      {list.generation > 0 && list.loading && <p>{t('app.loading')}</p>}
+    </>
+  );
+}

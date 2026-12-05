@@ -67,6 +67,10 @@ describe('LibraryPage', () => {
     await act(() => Promise.resolve());
     expect(screen.queryByRole('link', { name: /^Kanji/ })).toBeNull();
     screen.getByRole('link', { name: /^Grammar/ });
+    // FR-101: the vocabulary list is there for every course.
+    expect(screen.getByRole('link', { name: /^Words/ }).getAttribute('href')).toBe(
+      '/library/words',
+    );
   });
 
   it('hides the Kanji entry when a stub plugin disables character study', () => {
