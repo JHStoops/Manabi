@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { STAGE_BANDS } from '@manabi/core';
 import type { LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
-import { ActivePluginContext } from '../../state/plugins';
+import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
@@ -71,13 +71,16 @@ export function wordsQuery(
 }
 
 // The word data a row reads; the imported data is authoritative (see WordPage).
+// shortcut: assumes lang-ja's `word` type and data shape, as WordPage does; move the row text
+// behind the LanguagePlugin when a second language with words lands.
 const wordOf = (item: LibraryItem) =>
-  item.data as unknown as { written: string; reading: string; senses: { meanings: string[] }[] };
+  item.data as unknown as { written: string; reading: string; senses?: { meanings: string[] }[] };
 
 export default function VocabularyPage() {
   const { t } = useTranslation();
   const { activeCourseId } = useSettings();
   const plugin = useContext(ActivePluginContext);
+  const pluginStatus = useContext(ActivePluginStatusContext);
   const [filters, setFilters] = useState<Filters>({ level: '', stage: '' });
   const [search, setSearch] = useState('');
   const q = useDebounced(search, SEARCH_DELAY_MS);
@@ -86,6 +89,9 @@ export default function VocabularyPage() {
   const { list, loadMore, retry } = useItemList(query);
 
   if (activeCourseId === null) return <p>{t('words.noCourse')}</p>;
+  // Rows carry the course language (`lang`), so wait for the plugin; a failed load says so.
+  if (pluginStatus === 'error') return <p role="alert">{t('app.courseLoadFailed')}</p>;
+  if (pluginStatus === 'loading') return <p>{t('app.loading')}</p>;
 
   const set = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch });
   const lang = plugin?.code;
@@ -153,7 +159,7 @@ export default function VocabularyPage() {
         onNearEnd={loadMore}
         renderItem={(item) => {
           const { written, reading, senses } = wordOf(item);
-          const meaning = senses[0]?.meanings[0];
+          const meaning = senses?.[0]?.meanings[0];
           // A word written only in kana is its own reading.
           const shownReading = reading === written ? undefined : reading;
           return (

@@ -1,12 +1,12 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
-import { learnerSettingsSchema } from '@manabi/core';
+import { STAGE_BANDS, learnerSettingsSchema } from '@manabi/core';
 import type { LibraryItem, LibraryItemsQuery, User } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
 import '../../i18n';
 import { AppThemeProvider } from '../../theme';
-import { ActivePluginContext } from '../../state/plugins';
+import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { ApiContext, SessionProvider } from '../../state/session';
 import VocabularyPage, { wordsQuery } from './VocabularyPage';
 
@@ -48,14 +48,6 @@ const course = [
   word('海外', 'かいがい', 'overseas', 'N4', 7),
 ];
 
-const bands: Record<string, [number, number]> = {
-  learning: [1, 3],
-  familiar: [4, 5],
-  strong: [6, 6],
-  mastered: [7, 7],
-  retired: [8, 8],
-};
-
 /** The server's search and filters, in memory: enough to show the page sends the right query. */
 function serve(q: LibraryItemsQuery) {
   return course.filter((i) => {
@@ -64,7 +56,7 @@ function serve(q: LibraryItemsQuery) {
     if (q.level && i.levelCode !== q.level) return false;
     if (q.stage === 'not_started' && i.stage !== null) return false;
     if (q.stage && q.stage !== 'not_started') {
-      const [lo, hi] = bands[q.stage]!;
+      const [lo, hi] = STAGE_BANDS[q.stage]!;
       if (i.stage === null || i.stage < lo || i.stage > hi) return false;
     }
     if (q.q) {
@@ -75,7 +67,11 @@ function serve(q: LibraryItemsQuery) {
   });
 }
 
-function mount(me = settings(3)) {
+function mount(
+  me = settings(3),
+  { pageSize = 100, failFirst = false, status = 'ready' as 'ready' | 'error' } = {},
+) {
+  let failures = failFirst ? 1 : 0;
   const queries: LibraryItemsQuery[] = [];
   const api = {
     GET: (url: string, opts?: { params: { query: LibraryItemsQuery } }) => {
@@ -85,20 +81,31 @@ function mount(me = settings(3)) {
       }
       const query = opts!.params.query;
       queries.push(query);
-      return Promise.resolve({ items: serve(query), nextCursor: null });
+      if (failures-- > 0) {
+        return Promise.reject({ error: { code: 'internal', message: 'boom', details: null } });
+      }
+      const matching = serve(query);
+      const start = query.cursor ? Number(query.cursor) : 0;
+      const end = start + Math.min(query.limit, pageSize);
+      return Promise.resolve({
+        items: matching.slice(start, end),
+        nextCursor: end < matching.length ? String(end) : null,
+      });
     },
   } as unknown as ApiClient;
   render(
     <ApiContext.Provider value={api}>
       <SessionProvider>
         <AppThemeProvider>
-          <ActivePluginContext.Provider value={japanese}>
-            <MemoryRouter initialEntries={['/library/words']}>
-              <Routes>
-                <Route path="/library/words" element={<VocabularyPage />} />
-              </Routes>
-            </MemoryRouter>
-          </ActivePluginContext.Provider>
+          <ActivePluginStatusContext.Provider value={status}>
+            <ActivePluginContext.Provider value={status === 'ready' ? japanese : null}>
+              <MemoryRouter initialEntries={['/library/words']}>
+                <Routes>
+                  <Route path="/library/words" element={<VocabularyPage />} />
+                </Routes>
+              </MemoryRouter>
+            </ActivePluginContext.Provider>
+          </ActivePluginStatusContext.Provider>
         </AppThemeProvider>
       </SessionProvider>
     </ApiContext.Provider>,
@@ -176,6 +183,24 @@ describe('VocabularyPage', () => {
     search('water');
     await screen.findByText('No words match.');
     expect(shown()).toEqual([]);
+  });
+
+  it('loads the next page when the list reaches the end of what is loaded', async () => {
+    const queries = mount(settings(3), { pageSize: 2 });
+    await loaded('水', '食べる', 'ありがとう', '海外');
+    expect(queries.map((q) => q.cursor)).toEqual([undefined, '2']);
+  });
+
+  it('shows an API error and retries', async () => {
+    mount(settings(3), { failFirst: true });
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    await loaded('水', '食べる', 'ありがとう', '海外');
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('says so when the course failed to load', async () => {
+    mount(settings(3), { status: 'error' });
+    expect((await screen.findByRole('alert')).textContent).toMatch(/course/i);
   });
 
   it('asks for a course when none is active', async () => {
