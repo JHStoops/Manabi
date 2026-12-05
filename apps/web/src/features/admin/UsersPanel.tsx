@@ -3,7 +3,8 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUser, UpdateUserRequest } from '@manabi/core';
 import { useApi, useSession } from '../../state/session';
-import { Button, Form, Section, Table } from './ui';
+import { Form, Section } from './ui';
+import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** FR-200, FR-005: list users; change role, disable or enable, set a temporary password. */
@@ -71,7 +72,9 @@ export function UsersPanel() {
               onChange={(e) => setTempPassword(e.target.value)}
             />
           </label>
-          <Button type="submit">{t('admin.users.setTempPassword')}</Button>
+          <Button variant="secondary" type="submit">
+            {t('admin.users.setTempPassword')}
+          </Button>
         </Form>
       )}
       <Table>
@@ -99,6 +102,7 @@ export function UsersPanel() {
                 ) : (
                   <>
                     <Button
+                      variant="secondary"
                       onClick={() =>
                         update(user, { role: user.role === 'admin' ? 'learner' : 'admin' })
                       }
@@ -107,10 +111,13 @@ export function UsersPanel() {
                         ? t('admin.users.makeLearner')
                         : t('admin.users.makeAdmin')}
                     </Button>{' '}
-                    <Button onClick={() => update(user, { disabled: !user.disabledAt })}>
+                    <Button
+                      variant="secondary"
+                      onClick={() => update(user, { disabled: !user.disabledAt })}
+                    >
                       {user.disabledAt ? t('admin.users.enable') : t('admin.users.disable')}
                     </Button>{' '}
-                    <Button onClick={() => setTempFor(user)}>
+                    <Button variant="secondary" onClick={() => setTempFor(user)}>
                       {t('admin.users.tempPassword')}
                     </Button>
                   </>

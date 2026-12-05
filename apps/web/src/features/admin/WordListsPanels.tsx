@@ -3,7 +3,8 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BlockedWord, SupplementaryWord } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { Button, Form, Section, Table } from './ui';
+import { Form, Section } from './ui';
+import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** FR-234: the supplementary common words per level; add, edit, remove, filter by level. */
@@ -113,11 +114,11 @@ export function SupplementaryWordsPanel() {
           {t('admin.wordLists.note')}
           <input value={note} onChange={(e) => setNote(e.target.value)} />
         </label>
-        <Button type="submit">
+        <Button variant="secondary" type="submit">
           {editing === null ? t('admin.wordLists.add') : t('admin.wordLists.save')}
         </Button>
         {editing !== null && (
-          <Button type="button" onClick={reset}>
+          <Button variant="secondary" type="button" onClick={reset}>
             {t('admin.wordLists.cancel')}
           </Button>
         )}
@@ -158,12 +159,14 @@ export function SupplementaryWordsPanel() {
                 <td>{w.note ?? ''}</td>
                 <td>
                   <Button
+                    variant="secondary"
                     aria-label={t('admin.wordLists.editWord', { word: w.written })}
                     onClick={() => startEdit(w)}
                   >
                     {t('admin.wordLists.edit')}
                   </Button>{' '}
                   <Button
+                    variant="secondary"
                     aria-label={t('admin.wordLists.removeWord', { word: w.written })}
                     onClick={() => void remove(w)}
                   >
@@ -232,7 +235,9 @@ export function BlockedWordsPanel() {
           {t('admin.wordLists.word')}
           <input required value={word} onChange={(e) => setWord(e.target.value)} />
         </label>
-        <Button type="submit">{t('admin.wordLists.block')}</Button>
+        <Button variant="secondary" type="submit">
+          {t('admin.wordLists.block')}
+        </Button>
       </Form>
       {message && <p role="status">{message}</p>}
       {words.length === 0 ? (
@@ -253,6 +258,7 @@ export function BlockedWordsPanel() {
                 <td>{w.word}</td>
                 <td>
                   <Button
+                    variant="secondary"
                     aria-label={t('admin.wordLists.unblockWord', { word: w.word })}
                     onClick={() => void remove(w)}
                   >

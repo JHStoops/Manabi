@@ -6,7 +6,8 @@ import { ApiRequestError } from '@manabi/api-client';
 import type { AuthoringItem, AuthoringItemSummary, ItemField, JsonObject } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Form, Section } from '../admin/ui';
+import { Form, Section } from '../admin/ui';
+import { Button } from '../../ui';
 import { ItemExercises } from './ItemExercises';
 import { RecordingUpload } from './RecordingUpload';
 
@@ -106,7 +107,9 @@ export function ItemEditor({ courseId }: { courseId: number }) {
           {t('authoring.items.search')}
           <input value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
-        <Button type="submit">{t('authoring.items.find')}</Button>
+        <Button variant="secondary" type="submit">
+          {t('authoring.items.find')}
+        </Button>
       </Form>
       <Form onSubmit={create} aria-label={t('authoring.items.newGrammar')}>
         {(['key', 'level', 'pattern'] as const).map((name) => (
@@ -119,7 +122,9 @@ export function ItemEditor({ courseId }: { courseId: number }) {
             />
           </label>
         ))}
-        <Button type="submit">{t('authoring.items.create')}</Button>
+        <Button variant="secondary" type="submit">
+          {t('authoring.items.create')}
+        </Button>
       </Form>
       {message && <p role="alert">{message}</p>}
       {found && found.length === 0 && <p>{t('authoring.items.none')}</p>}
@@ -127,7 +132,7 @@ export function ItemEditor({ courseId }: { courseId: number }) {
         <ul aria-label={t('authoring.items.results')}>
           {found.map((i) => (
             <li key={i.id}>
-              <Button type="button" onClick={() => open(i.id)}>
+              <Button variant="secondary" type="button" onClick={() => open(i.id)}>
                 {i.key}
                 {i.overridden && ` (${t('authoring.items.edited')})`}
               </Button>
@@ -193,6 +198,7 @@ function AlsoAccepted({
                 <li key={answer}>
                   {answer}{' '}
                   <Button
+                    variant="secondary"
                     type="button"
                     onClick={() =>
                       set(
@@ -223,6 +229,7 @@ function AlsoAccepted({
               />
             </label>
             <Button
+              variant="secondary"
               type="button"
               disabled={!draft || list.includes(draft)}
               onClick={() => {
@@ -375,7 +382,7 @@ function ItemForm({
                   {t('authoring.items.importedValue', {
                     value: toText(field, item.data[field.name]) || '—',
                   })}{' '}
-                  <Button type="button" onClick={() => clear(field.name)}>
+                  <Button variant="secondary" type="button" onClick={() => clear(field.name)}>
                     {t('authoring.items.clear', { field: field.name })}
                   </Button>
                 </p>
@@ -384,7 +391,9 @@ function ItemForm({
           </div>
         );
       })}
-      <Button type="submit">{t('authoring.save')}</Button>
+      <Button variant="secondary" type="submit">
+        {t('authoring.save')}
+      </Button>
     </Fields>
   );
 }

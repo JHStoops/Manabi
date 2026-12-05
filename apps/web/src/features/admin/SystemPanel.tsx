@@ -4,7 +4,8 @@ import type { AdminSystem } from '@manabi/core';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Section } from './ui';
+import { Section } from './ui';
+import { Button } from '../../ui';
 
 const MB = 1024 * 1024;
 
@@ -69,10 +70,10 @@ export function SystemPanel() {
           </dd>
         </dl>
       )}
-      <Button type="button" disabled={started} onClick={() => void backUp()}>
+      <Button variant="secondary" type="button" disabled={started} onClick={() => void backUp()}>
         {t('admin.system.backUpNow')}
       </Button>{' '}
-      <Button type="button" onClick={() => void load()}>
+      <Button variant="secondary" type="button" onClick={() => void load()}>
         {t('admin.imports.refresh')}
       </Button>
       {message && <p role="status">{message}</p>}

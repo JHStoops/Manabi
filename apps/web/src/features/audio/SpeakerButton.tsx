@@ -1,18 +1,8 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import { tapTarget } from '../../theme';
+import { Button } from '../../ui';
 import { clipUrl, useSpeech } from './speech';
 import type { ClipOwner, Utterance } from './speech';
-
-const Button = styled.button`
-  ${({ theme }) => tapTarget(theme)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.small};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  cursor: pointer;
-`;
 
 const Pair = styled.span`
   display: inline-flex;
@@ -39,6 +29,7 @@ export function SpeakerButton({ slow = false, what, owner, ...utterance }: Speak
   if (!canSpeak && !clip) return null;
   return (
     <Button
+      variant="secondary"
       type="button"
       aria-label={t(slow ? 'audio.playSlow' : 'audio.play', { what: t(`audio.what.${what}`) })}
       onClick={() => void speak({ ...utterance, clip, rate: slow ? 0.75 : 1 })}

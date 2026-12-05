@@ -4,7 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ApiRequestError } from '@manabi/api-client';
 import { MIN_PASSWORD_LENGTH, opaqueTokenSchema } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { Card, Field, Form } from './ui';
+import { Card, Form } from './ui';
+import { Field } from '../../ui';
 
 /** FR-005: choose a new password from an emailed link (`/reset-password?token=…`). */
 export default function ResetPasswordPage() {

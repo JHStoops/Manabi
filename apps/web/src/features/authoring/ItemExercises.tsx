@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { EditorExercise, ItemExercises as ItemExerciseList } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Section } from '../admin/ui';
+import { Section } from '../admin/ui';
+import { Button } from '../../ui';
 import { DetachedPin } from './DetachedPin';
 import { ExerciseForm, exerciseSummary as summary } from './ExerciseForm';
 
@@ -73,6 +74,7 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
               <strong>{e.type}</strong> {t(`lessonEditor.origin.${e.origin}`)} {summary(e)}{' '}
               <DetachedPin exercise={e} />
               <Button
+                variant="secondary"
                 type="button"
                 aria-label={t('lessonEditor.editEntry', { title: label(e) })}
                 onClick={() => setEditing(e)}
@@ -80,6 +82,7 @@ export function ItemExercises({ itemId, itemKey }: { itemId: number; itemKey: st
                 {t('lessonEditor.edit')}
               </Button>
               <Button
+                variant="secondary"
                 type="button"
                 aria-label={t('lessonEditor.removeEntry', { label: label(e) })}
                 onClick={() => void remove(e)}

@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import type { ComponentProps, FormEvent, ReactNode } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import styled from '@emotion/styled';
 import { ApiRequestError } from '@manabi/api-client';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { pressable, primaryLedge, tapTarget } from '../../theme';
+import { Button } from '../../ui';
 
 export const Card = styled.main`
   max-width: 420px;
@@ -12,51 +12,10 @@ export const Card = styled.main`
   padding: ${({ theme }) => theme.spacing(10)} ${({ theme }) => theme.spacing(4)};
 `;
 
-const FieldLabel = styled.label`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.spacing(1)};
-  margin-bottom: ${({ theme }) => theme.spacing(3)};
-  font-size: ${({ theme }) => theme.fontSizes.small};
-  color: ${({ theme }) => theme.colors.textMuted};
-`;
-
-const Input = styled.input`
-  ${({ theme }) => tapTarget(theme)};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-`;
-
-export const Button = styled.button`
-  ${({ theme }) => tapTarget(theme)};
-  ${({ theme }) => pressable(primaryLedge(theme))};
-  padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(4)};
-  border: 0;
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.primaryText};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: default;
-  }
-`;
-
 const Problem = styled.p`
   border-left: 4px solid ${({ theme }) => theme.colors.primary};
   padding-left: ${({ theme }) => theme.spacing(2)};
 `;
-
-export function Field({ label, ...input }: ComponentProps<typeof Input> & { label: string }) {
-  return (
-    <FieldLabel>
-      {label}
-      <Input {...input} />
-    </FieldLabel>
-  );
-}
 
 /**
  * The message for a failed request, from the i18n catalog by API error code (FR-243).

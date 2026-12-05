@@ -3,7 +3,8 @@ import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
-import { Card, Field, Form } from './ui';
+import { Card, Form } from './ui';
+import { Field } from '../../ui';
 
 // FR-003
 export default function SignInPage() {
