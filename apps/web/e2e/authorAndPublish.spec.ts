@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './sameOrigin';
 import type { Page } from '@playwright/test';
 import type { LessonSession } from '@manabi/core';
 import {
