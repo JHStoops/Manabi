@@ -37,6 +37,37 @@ const ChangePasswordPage = lazy(() => import('./features/auth/ChangePasswordPage
 
 const tabs = ['learn', 'review', 'library', 'social', 'profile'] as const;
 
+// #243: 24 px outline icons as SVG path data, drawn in currentColor so every theme colors them.
+const tabIcons: Record<(typeof tabs)[number] | 'admin', string> = {
+  learn: 'M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z',
+  review: 'M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5',
+  library: 'M3 4h4v16H3zM9 4h4v16H9zM15 5.5l3.9-1 3.9 15.5-3.9 1z',
+  social:
+    'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a7 7 0 0 1 14 0v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.7',
+  profile: 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM3 22a9 9 0 0 1 18 0',
+  admin: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+};
+
+function TabIcon({ name }: { name: keyof typeof tabIcons }) {
+  // aria-hidden: the visible label stays the link's only accessible name (IF-03).
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={tabIcons[name]} />
+    </svg>
+  );
+}
+
 // IF-01: bottom tab bar below 768 px, side rail above.
 const Shell = styled.div<{ wide: boolean }>`
   display: flex;
@@ -62,9 +93,9 @@ const Nav = styled.nav<{ wide: boolean }>`
       : `bottom: 0;
          padding: ${theme.spacing(1)} ${theme.spacing(1)} max(${theme.spacing(1)}, env(safe-area-inset-bottom));
          border-top: 1px solid ${theme.colors.border};
-         /* Equal shares, so six tabs still fit at 360 px. */
+         /* Equal shares, so six tabs still fit at 360 px; icon over label (#243). */
          gap: 0;
-         > a { flex: 1 1 0; justify-content: center; padding: ${theme.spacing(2)} 2px; font-size: 0.75rem; }`}
+         > a { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 2px; padding: ${theme.spacing(1)} 2px; }`}
 `;
 
 const Tab = styled(NavLink)`
@@ -72,7 +103,12 @@ const Tab = styled(NavLink)`
   min-width: 0;
   display: flex;
   align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)};
   padding: ${({ theme }) => theme.spacing(2)};
+  white-space: nowrap;
+  svg {
+    flex: none;
+  }
   border-radius: ${({ theme }) => theme.radii.small};
   color: ${({ theme }) => theme.colors.textMuted};
   font-size: ${({ theme }) => theme.fontSizes.small};
@@ -135,10 +171,16 @@ function Layout() {
     <Nav wide={wide} aria-label={t('nav.label')} data-layout={wide ? 'rail' : 'tab-bar'}>
       {tabs.map((tab) => (
         <Tab key={tab} to={`/${tab}`}>
+          <TabIcon name={tab} />
           {t(`area.${tab}`)}
         </Tab>
       ))}
-      {user?.role === 'admin' && <Tab to="/admin">{t('area.admin')}</Tab>}
+      {user?.role === 'admin' && (
+        <Tab to="/admin">
+          <TabIcon name="admin" />
+          {t('area.admin')}
+        </Tab>
+      )}
     </Nav>
   );
   // IF-03: DOM order matches visual order, so the rail comes before main and the tab bar after.
