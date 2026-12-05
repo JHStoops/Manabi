@@ -38,6 +38,7 @@ apps/web/           React + Vite frontend
 apps/api/           Fastify API, worker, SQL migrations
 packages/core/      Shared types, Zod schemas, LanguagePlugin interface
 packages/lang-ja/   Japanese language plugin (stub)
+packages/lang-es/   Stub Spanish plugin proving a second language needs no app code
 packages/api-client/ Typed fetch client generated from the OpenAPI document
 packages/importers/ Content importers (KANJIDIC2, JMdict, ...)
 content/ja-en/      Japanese-from-English content pack
@@ -69,7 +70,7 @@ CI (`.github/workflows/ci.yml`) runs these on every pull request and on every pu
 | `npm run format:check`    | Prettier check; fails on unformatted files. Fix them with `npm run format`                                                                 |
 | `npm run typecheck`       | `tsc --noEmit` in strict mode in every workspace                                                                                           |
 | `npm test`                | Jest (ts-jest) in every workspace                                                                                                          |
-| `npm run test:coverage`   | Jest with coverage; fails if `packages/core` or `packages/lang-ja` drop below 85% line coverage (NFR-51)                                   |
+| `npm run test:coverage`   | Jest with coverage; fails if `packages/core` or a `packages/lang-*` plugin drop below 85% line coverage (NFR-51)                           |
 | `npm run generate:client` | Rewrites `packages/api-client/openapi.json` and its generated types from the API routes. CI fails when the committed output is out of date |
 
 Run one workspace with `npm test --workspace @manabi/core` (or `npm run test:coverage --workspace @manabi/lang-ja`).

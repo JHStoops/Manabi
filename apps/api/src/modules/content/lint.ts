@@ -25,8 +25,6 @@ const WORD_TYPE = 'word';
 const sentenceKey = (s: { source: string | null; sourceId: string | null; text: string }) =>
   s.source ? `${s.source}:${s.sourceId}` : s.text;
 
-const hasReading = (data: JsonObject) => typeof data.reading === 'string' && data.reading !== '';
-
 /** An item key the pack links to, and where. */
 interface Link {
   key: string;
@@ -135,7 +133,11 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
 
   const authored = new Map(pack.items.filter((i) => i.data).map((i) => [i.key, i]));
   for (const item of authored.values()) {
-    if (item.type === WORD_TYPE && !hasReading({ ...item.data, ...item.overrides })) {
+    // FR-240: the plugin says what a word's clip speaks (a Japanese word's kana reading).
+    if (
+      item.type === WORD_TYPE &&
+      !plugin.itemReading({ type: item.type, data: item.data ?? {}, overrides: item.overrides })
+    ) {
       const problem = { message: `item ${item.key}: no reading to generate audio from`, at: item };
       problems.push(problem);
       voiceless.set(problem, `item:${item.key}`);
@@ -240,7 +242,7 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
     if (
       type === WORD_TYPE &&
       !authored.has(key) &&
-      !hasReading(data) &&
+      !plugin.itemReading({ type, data, overrides: {} }) &&
       !clipped.has(`item:${key}`)
     )
       problems.push({ message: `item ${key}: no reading to generate audio from`, at, field });

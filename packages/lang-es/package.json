@@ -1,0 +1,17 @@
+{
+  "name": "@manabi/lang-es",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stub Spanish language plugin that proves a second language needs no app code (FR-242).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest --passWithNoTests",
+    "test:coverage": "jest --coverage --passWithNoTests"
+  },
+  "dependencies": {
+    "@manabi/core": "*"
+  }
+}
