@@ -12,6 +12,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { BackLink } from './BackLink';
+import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 import { AnnotatedText } from '../text/AnnotatedText';
@@ -172,6 +173,7 @@ export default function KanjiDetailPage() {
         </div>
       </Header>
       {item.taught && <PracticeLink itemKey={item.key} />}
+      <ItemProgressButtons item={item} onChange={setItem} />
 
       <section aria-labelledby="k-strokes">
         <h2 id="k-strokes">{t('library.strokeOrder')}</h2>

@@ -536,6 +536,14 @@ describeWithDb('admin console API', () => {
            FROM unnest(ARRAY['0 days', '0 days', '0 days', '2 days']::interval[]) AS d`,
         [hana.id, itemId],
       );
+      // A manual reset is not a review answer (#78).
+      await query(
+        pool(),
+        `INSERT INTO review_log (user_id, item_id, facet, exercise_type, correct, stage_before,
+                                 stage_after)
+         VALUES ($1, $2, 'meaning', 'manual_reset', false, 2, 1)`,
+        [hana.id, itemId],
+      );
       await query(
         pool(),
         `INSERT INTO answer_reports (item_id, exercise_type, exercise_payload, given_answer, status,

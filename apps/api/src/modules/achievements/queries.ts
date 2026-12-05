@@ -1,5 +1,6 @@
 import type { Queryable } from '../../db/db';
 import { query, queryOne } from '../../db/db';
+import { MANUAL_LOG_TYPES } from '../reviews/queries';
 
 // Hand-written, parameterized SQL for achievements (FR-165, SDD section 7): the seeded
 // definitions, the learner's unlocks, and one query per metric family. Every metric reads tables
@@ -175,7 +176,9 @@ export function streakDays(db: Queryable, userId: number): Promise<number> {
 
 /**
  * familiar_items:<role>: unarchived items of the role's types (`itemTypes`) in the language's
- * courses with every facet at stage 4 (Familiar) or above.
+ * courses with every facet at stage 4 (Familiar) or above. An item whose last manual move was a
+ * retire from below stage 4 does not count: retiring alone is not knowing it (owner decision on
+ * #78).
  */
 export function familiarItems(
   db: Queryable,
@@ -192,8 +195,14 @@ export function familiarItems(
         WHERE p.user_id = $1 AND co.target_lang = $2 AND i.type = ANY ($3::text[])
           AND i.archived_at IS NULL
         GROUP BY p.item_id
-       HAVING min(p.stage) >= 4) familiar`,
-    [userId, language, itemTypes],
+       HAVING min(p.stage) >= 4
+          AND NOT EXISTS (
+            SELECT 1 FROM (SELECT r.exercise_type, r.stage_before FROM review_log r
+                            WHERE r.user_id = $1 AND r.item_id = p.item_id
+                              AND r.exercise_type = ANY ($4::text[])
+                            ORDER BY r.id DESC LIMIT 1) last
+             WHERE last.exercise_type = 'manual_retire' AND last.stage_before < 4)) familiar`,
+    [userId, language, itemTypes, MANUAL_LOG_TYPES],
   );
 }
 
@@ -251,7 +260,8 @@ export function perfectLessons(db: Queryable, userId: number): Promise<number> {
   );
 }
 
-/** reviews_in_day: review answers on the learner's current local date (users.time_zone). */
+/** reviews_in_day: review answers on the learner's current local date (users.time_zone); manual
+ * resets and retires are not answers (#78). */
 export function reviewsInDay(db: Queryable, userId: number): Promise<number> {
   return valueOf(
     db,
@@ -259,8 +269,9 @@ export function reviewsInDay(db: Queryable, userId: number): Promise<number> {
        JOIN users u ON u.id = r.user_id
       WHERE r.user_id = $1
         AND r.answered_at >= ((now() AT TIME ZONE u.time_zone)::date::timestamp
-                              AT TIME ZONE u.time_zone)`,
-    [userId],
+                              AT TIME ZONE u.time_zone)
+        AND r.exercise_type <> ALL($2::text[])`,
+    [userId, MANUAL_LOG_TYPES],
   );
 }
 

@@ -3,6 +3,7 @@ import { query, queryOne } from '../../db/db';
 import type { Role } from '@manabi/core';
 import type { InviteRow, UserRow } from '../auth/rows';
 import type { ImportRunRow } from './rows';
+import { MANUAL_LOG_TYPES } from '../reviews/queries';
 
 // Hand-written, parameterized SQL for the admin console (FR-002, FR-200, FR-226).
 
@@ -104,7 +105,8 @@ export interface ActivityDayRow {
 
 /**
  * FR-201: the last `days` days on the database's calendar (its TimeZone), newest first, with
- * learners who earned XP, first lesson completions and review answers on each.
+ * learners who earned XP, first lesson completions and review answers on each (manual resets
+ * and retires are not answers, #78).
  * shortcut: review_log and xp_events are scanned by time without an index on it alone; fine for
  * a family server. Add one on answered_at / earned_at if this page ever gets slow.
  */
@@ -117,10 +119,11 @@ export function activityByDay(db: Queryable, days: number): Promise<ActivityDayR
             (SELECT count(*) FROM lesson_progress
               WHERE completed_at >= d.day AND completed_at < d.day + 1)::int AS lessons_completed,
             (SELECT count(*) FROM review_log
-              WHERE answered_at >= d.day AND answered_at < d.day + 1)::int AS reviews_completed
+              WHERE answered_at >= d.day AND answered_at < d.day + 1
+                AND exercise_type <> ALL($2::text[]))::int AS reviews_completed
        FROM (SELECT current_date - n AS day FROM generate_series(0, $1::int - 1) AS n) d
       ORDER BY d.day DESC`,
-    [days],
+    [days, MANUAL_LOG_TYPES],
   );
 }
 

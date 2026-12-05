@@ -13,6 +13,7 @@ import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { BackLink } from './BackLink';
+import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 
@@ -126,6 +127,7 @@ export default function KanaDetailPage() {
         </SpeechProvider>
       </Header>
       {item.taught && <PracticeLink itemKey={item.key} />}
+      <ItemProgressButtons item={item} onChange={setItem} />
 
       {hasCanvas && (
         <section aria-labelledby="a-strokes">

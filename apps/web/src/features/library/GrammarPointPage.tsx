@@ -11,6 +11,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
+import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 import { grammarOf, stageName } from './grammar';
@@ -94,6 +95,7 @@ function GrammarPoint() {
             : t(`grammar.stage.${stageName(item.stage)}`)}
         </p>
         {item.taught && <PracticeLink itemKey={item.key} />}
+        <ItemProgressButtons item={item} onChange={setItem} />
       </header>
       {formation.length > 0 && (
         <section>

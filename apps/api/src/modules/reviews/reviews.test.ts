@@ -491,6 +491,167 @@ describeWithDb('reviews API', () => {
     expect(summary.forecast.map((d) => d.count)).toEqual([0, 0, 1, 0, 0, 0, 0]);
   });
 
+  const summaryOf = async (session: object) =>
+    (
+      await app.inject({ method: 'GET', url: '/api/v1/reviews/summary', ...session })
+    ).json<ReviewSummary>();
+
+  const setSettings = (userId: number, settings: object) =>
+    sql(`UPDATE users SET settings = settings || $2::jsonb WHERE id = $1`, [userId, settings]);
+
+  /** The start of the learner's local day (the fixture user lives in Asia/Tokyo). */
+  const MIDNIGHT = `(now() AT TIME ZONE 'Asia/Tokyo')::date::timestamp AT TIME ZONE 'Asia/Tokyo'`;
+
+  it('caps review sessions by the items reviewed this local day (FR-115)', async () => {
+    const { courseId } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    const words = await sql(
+      `INSERT INTO items (course_id, key, type, level_code)
+       SELECT $1, 'w' || n, 'word', 'N5' FROM generate_series(1, 25) AS n RETURNING id`,
+      [courseId],
+    );
+    const ids = words.map((w) => w.id);
+    await sql(
+      `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+       SELECT $1, i, f, 2, now() - interval '1 hour'
+         FROM unnest($2::bigint[]) AS i, (VALUES ('meaning'), ('reading')) AS f (f)`,
+      [userId, ids],
+    );
+    await sql(
+      `INSERT INTO exercises (item_id, type, payload, origin)
+       SELECT id, 'test_echo', '{"prompt": "p", "answer": "Water"}', 'generated' FROM items`,
+    );
+    // Today: 5 items reviewed (two facets of one count once), and 2 manual changes, which are not
+    // reviews. Yesterday (one minute before local midnight): 3 more, which no longer count.
+    const log = (itemIds: number[], at: string, type = 'test_echo') =>
+      sql(
+        `INSERT INTO review_log
+           (user_id, item_id, facet, exercise_type, correct, stage_before, stage_after, answered_at)
+         SELECT $1, i, 'meaning', $3, true, 2, 3, ${at} FROM unnest($2::bigint[]) AS i`,
+        [userId, itemIds, type],
+      );
+    await log(ids.slice(0, 5), 'now()');
+    await log(ids.slice(0, 1), 'now()');
+    await log(ids.slice(5, 7), 'now()', 'manual_reset');
+    await log(ids.slice(7, 10), `${MIDNIGHT} - interval '1 minute'`);
+
+    await setSettings(userId, { reviewCap: 5 });
+    expect((await summaryOf(session)).reviewsLeftToday).toBe(0);
+    const capped = await startReviews(session);
+    expect(capped.statusCode).toBe(409);
+    expect(capped.json<{ error: { message: string } }>().error.message).toMatch(/limit/);
+
+    await setSettings(userId, { reviewCap: 22 });
+    expect((await summaryOf(session)).reviewsLeftToday).toBe(17);
+    const started = await startReviews(session);
+    expect(started.statusCode).toBe(200);
+    expect(new Set(started.json<ReviewSession>().exercises.map((e) => e.itemId)).size).toBe(17);
+  });
+
+  it('flags the new-item cap and more than 150 due, and lessons still start (FR-115, FR-168)', async () => {
+    const { courseId, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeLesson(lesson.kana!, session);
+    await completeLesson(lesson.kanji!, session);
+    await setSettings(userId, { newItemCap: 2 });
+    expect(await summaryOf(session)).toMatchObject({ newItemCapReached: true, reviewFirst: false });
+    // Items that entered reviews yesterday are not today's; a facet gained today does not make an
+    // old item new.
+    await sql(
+      `UPDATE item_progress SET created_at = ${MIDNIGHT} - interval '1 minute' WHERE user_id = $1`,
+      [userId],
+    );
+    await sql(
+      `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+       SELECT user_id, item_id, 'extra', stage, due_at FROM item_progress
+        WHERE user_id = $1 AND facet = 'reading'`,
+      [userId],
+    );
+    expect((await summaryOf(session)).newItemCapReached).toBe(false);
+
+    // 150 due items do not suggest reviewing first; 151 do.
+    const many = await sql(
+      `INSERT INTO items (course_id, key, type, level_code)
+       SELECT $1, 'm' || n, 'word', 'N5' FROM generate_series(1, 151) AS n RETURNING id`,
+      [courseId],
+    );
+    const due = (ids: number[]) =>
+      sql(
+        `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at, created_at)
+         SELECT $1, i, 'meaning', 2, now() - interval '1 hour', ${MIDNIGHT} - interval '1 minute'
+           FROM unnest($2::bigint[]) AS i`,
+        [userId, ids],
+      );
+    await due(many.slice(0, 150).map((m) => m.id));
+    expect(await summaryOf(session)).toMatchObject({ dueNow: 150, reviewFirst: false });
+    await due([many[150]!.id]);
+    await setSettings(userId, { newItemCap: 0 });
+    expect(await summaryOf(session)).toMatchObject({
+      dueNow: 151,
+      reviewFirst: true,
+      newItemCapReached: true,
+    });
+    // Neither notice blocks: the next lesson starts and completes.
+    await completeLesson(lesson.vocabulary!, session);
+  });
+
+  it('resets or retires every facet of an item and logs the change (FR-116)', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await sql(`UPDATE item_progress SET stage = 6 WHERE user_id = $1 AND item_id = $2`, [
+      userId,
+      item.word,
+    ]);
+    const patch = (key: string, payload: object, as = session) =>
+      app.inject({ method: 'PATCH', url: `/api/v1/items/${key}/progress`, ...as, payload });
+    const logOf = () =>
+      sql<{ facet: string; exercise_type: string; stage_before: number; stage_after: number }>(
+        `SELECT facet, exercise_type, stage_before, stage_after FROM review_log
+          WHERE user_id = $1 AND item_id = $2 ORDER BY id`,
+        [userId, item.word],
+      );
+
+    const before = Date.now();
+    const reset = await patch('word', { action: 'reset' });
+    expect(reset.statusCode).toBe(200);
+    const facets = reset.json<{ facets: { facet: string; stage: number; dueAt: string }[] }>()
+      .facets;
+    expect(facets.map((f) => [f.facet, f.stage])).toEqual([
+      ['meaning', 1],
+      ['reading', 1],
+    ]);
+    expect((new Date(facets[0]!.dueAt).getTime() - before) / HOUR).toBeCloseTo(4, 1);
+    const word = (await progress(userId)).filter((r) => r.item_id === item.word);
+    expect(word.map((r) => r.stage)).toEqual([1, 1]);
+    expect(await logOf()).toEqual([
+      { facet: 'meaning', exercise_type: 'manual_reset', stage_before: 6, stage_after: 1 },
+      { facet: 'reading', exercise_type: 'manual_reset', stage_before: 6, stage_after: 1 },
+    ]);
+
+    expect((await patch('word', { action: 'retire' })).statusCode).toBe(200);
+    const retired = (await progress(userId)).filter((r) => r.item_id === item.word);
+    expect(retired.map((r) => [r.stage, r.due_at])).toEqual([
+      [8, null],
+      [8, null],
+    ]);
+    expect(
+      (await logOf()).slice(2).map((r) => [r.exercise_type, r.stage_before, r.stage_after]),
+    ).toEqual([
+      ['manual_retire', 1, 8],
+      ['manual_retire', 1, 8],
+    ]);
+    // A manual change is not a review: it leaves the daily review cap alone.
+    expect((await summaryOf(session)).reviewsLeftToday).toBe(100);
+
+    // Only items in the learner's own reviews; only the two actions.
+    expect((await patch('nope', { action: 'reset' })).statusCode).toBe(404);
+    const other = await learner('ben', courseId);
+    expect((await patch('word', { action: 'reset' }, other.session)).statusCode).toBe(404);
+    expect((await patch('word', { action: 'delete' })).statusCode).toBe(400);
+    expect((await progress(other.userId)).length).toBe(0);
+  });
+
   it('pages past due items it cannot serve instead of stalling on them (FR-114)', async () => {
     const { courseId } = await seed();
     const { userId, session } = await learner('aiko', courseId);

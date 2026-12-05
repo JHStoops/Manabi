@@ -43,7 +43,7 @@ const Start = styled(Link)`
   text-decoration: none;
 `;
 
-/** FR-113: items due now, a way into the session, and a 7-day forecast. */
+/** FR-113: items due now, a way into the session (FR-115: while the daily cap allows), and a 7-day forecast. */
 export default function ReviewPage() {
   const { t } = useTranslation();
   const api = useApi();
@@ -68,10 +68,12 @@ export default function ReviewPage() {
     <>
       <h1>{t('area.review')}</h1>
       <p>{t('review.dueNow', { count: summary.dueNow })}</p>
-      {summary.dueNow > 0 ? (
-        <Start to="/review/session">{t('review.start')}</Start>
-      ) : (
+      {summary.dueNow === 0 ? (
         <p>{t('review.nothingDue')}</p>
+      ) : summary.reviewsLeftToday === 0 ? (
+        <p>{t('review.capReached')}</p>
+      ) : (
+        <Start to="/review/session">{t('review.start')}</Start>
       )}
       <h2>{t('review.forecast')}</h2>
       {/* NFR-31: each bar carries its count as text. */}
