@@ -18,19 +18,23 @@ const normalizeAnswer = (text: string) => text.trim().toLowerCase();
 
 /**
  * EX-01 both ways: the meaning of the word, then the word for the meaning, among the first 3
- * other taught words. Options are sorted by text, so the session is the same every time.
+ * other taught words with a different word and meaning. Options are sorted by text, so the session is the same every time.
  */
 const choice: ExerciseGenerator = (item, { taughtItems }) => {
   const target = wordOf(item);
-  const others = taughtItems
-    .filter((other) => other.id !== item.id)
-    .flatMap((other) => {
-      const word = wordOf(other);
-      return word ? [{ id: other.id, ...word }] : [];
-    })
-    .slice(0, 3);
-  if (!target || others.length < 3) return [];
-  const options = [{ id: item.id, ...target }, ...others];
+  if (!target) return [];
+  const options = [{ id: item.id, ...target }];
+  for (const other of taughtItems) {
+    const word = wordOf(other);
+    // Option texts must differ both ways (EX-01), so a word sharing a word or meaning is skipped.
+    if (
+      word &&
+      options.length < 4 &&
+      options.every((o) => o.word !== word.word && o.meaning !== word.meaning)
+    )
+      options.push({ id: other.id, ...word });
+  }
+  if (options.length < 4) return [];
   return (['meaning', 'word'] as const).map((asked) => {
     const shown = asked === 'meaning' ? 'word' : 'meaning';
     const sorted = [...options].sort((a, b) => a[asked].localeCompare(b[asked]));

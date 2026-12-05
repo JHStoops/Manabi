@@ -3,8 +3,8 @@ import {
   createLearner,
   dismissAchievements,
   FIRST_LESSON_ACHIEVEMENTS,
+  answer,
   openLesson,
-  playLesson,
   uniqueUsername,
 } from './helpers';
 
@@ -16,12 +16,21 @@ test('stub second language lesson', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: 'Enroll in Spanish for English speakers' }).click();
 
   const session = await openLesson(page, /Vocabulary lesson, available/);
-  await playLesson(page, session);
+  await page.getByRole('button', { name: 'Start' }).click();
+  // The web registry's Spanish plugin draws each teaching card (FR-242), tagged with its code.
+  for (const card of session.teachingCards) {
+    await expect(
+      page.locator('[lang="es"]').getByText(String(card.item.data.word), { exact: true }).first(),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+  }
+  for (const exercise of session.exercises) await answer(page, exercise);
   await expect(page.getByText('Accuracy 100%')).toBeVisible();
   await dismissAchievements(page, FIRST_LESSON_ACHIEVEMENTS);
   await page.getByRole('link', { name: 'Done' }).click();
 
-  // FR-241: no kanji library and no furigana settings for a plugin without them.
+  // FR-241: no kanji library and no furigana settings for a plugin without them. The cards
+  // above show the active plugin resolves to Spanish, so these are its flags, not a missing one.
   const nav = page.getByRole('navigation', { name: 'Main' });
   await nav.getByRole('link', { name: 'Library' }).click();
   await expect(page.getByRole('link', { name: /^Words/ })).toBeVisible();

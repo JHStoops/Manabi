@@ -40,6 +40,15 @@ describe('spanish stub plugin', () => {
     expect(wordFor!.options[wordFor!.correct]).toEqual({ text: 'agua', itemId: 1 });
   });
 
+  it('skips a distractor that shares a meaning, so options stay distinct', () => {
+    const taught = [...items, word(5, 'té', 'tea')];
+    taught[1] = word(2, 'agüita', 'water');
+    for (const e of spanish.generators.choice!(items[0]!, { ...context, taughtItems: taught })) {
+      const payload = choicePayloadSchema.parse(e.payload);
+      expect(payload.options.map((o) => o.itemId)).not.toContain(2);
+    }
+  });
+
   it('makes no choice without 3 distractors', () => {
     expect(
       spanish.generators.choice!(items[0]!, { ...context, taughtItems: items.slice(0, 3) }),
