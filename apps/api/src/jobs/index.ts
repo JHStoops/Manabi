@@ -1,4 +1,5 @@
 import type { AnyJobDefinition } from './define';
+import { backupJob } from './backup';
 import { closeWeekJob } from './closeWeek';
 import { importJmdictJob } from './importJmdict';
 import { importKanjidic2Job } from './importKanjidic2';
@@ -21,4 +22,5 @@ export const allJobs: readonly AnyJobDefinition[] = [
   importJmdictJob,
   importKanjiVgJob,
   importTatoebaJob,
+  backupJob,
 ];

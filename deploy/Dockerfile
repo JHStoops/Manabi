@@ -17,9 +17,17 @@ RUN npm run build
 FROM node:24-slim AS runtime
 # NFR-07: the API trims and transcodes generated clips to Opus with ffmpeg (Debian's has libopus).
 # bzip2: dist/download.js unpacks the Tatoeba exports with bunzip2 and tar -xj.
+# FR-202: "back up now" runs pg_dump in the worker; it must match the server (17), which
+# bookworm lacks, so it comes from the PostgreSQL apt repository.
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg bzip2 \
+    postgresql-common ca-certificates \
+  && /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y \
+  && apt-get install -y --no-install-recommends postgresql-client-17 \
   && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
+# FR-202: the release shown in Admin > System; CI passes the version tag.
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/

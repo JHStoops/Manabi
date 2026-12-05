@@ -55,7 +55,7 @@ The app refuses to start with an invalid `.env` and names each problem (for exam
 
 - Proxmox Backup Server backs up the whole LXC.
 - Backrest (restic) backs up `DUMPS_DIR` (database dumps) and `MEDIA_DIR`.
-- The `backup` service writes `manabi-YYYYMMDD-HHMMSS.sql.gz` to `DUMPS_DIR` every night at 03:00 in `TZ` and deletes dumps older than 14 days. Take one now with `docker compose exec backup /dump.sh`.
+- The `backup` service writes `manabi-YYYYMMDD-HHMMSS.sql.gz` to `DUMPS_DIR` every night at 03:00 in `TZ` and deletes dumps older than 14 days. Take one now from Admin > System > Back up now (the worker writes it to the same folder), or with `docker compose exec backup /dump.sh`.
 - In Backrest, add `DUMPS_DIR` and `MEDIA_DIR` (the host paths from `.env`) to the plan's paths.
 
 ## Restore

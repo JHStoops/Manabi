@@ -93,3 +93,51 @@ export function listImportRuns(db: Queryable): Promise<ImportRunRow[]> {
     `SELECT * FROM import_runs ORDER BY started_at DESC, id DESC LIMIT 50`,
   );
 }
+
+/** FR-201: one day of activity. */
+export interface ActivityDayRow {
+  date: string;
+  active_learners: number;
+  lessons_completed: number;
+  reviews_completed: number;
+}
+
+/**
+ * FR-201: the last `days` days on the database's calendar (its TimeZone), newest first, with
+ * learners who earned XP, first lesson completions and review answers on each.
+ * shortcut: review_log and xp_events are scanned by time without an index on it alone; fine for
+ * a family server. Add one on answered_at / earned_at if this page ever gets slow.
+ */
+export function activityByDay(db: Queryable, days: number): Promise<ActivityDayRow[]> {
+  return query<ActivityDayRow>(
+    db,
+    `SELECT to_char(d.day, 'YYYY-MM-DD') AS date,
+            (SELECT count(DISTINCT user_id) FROM xp_events
+              WHERE earned_at >= d.day AND earned_at < d.day + 1)::int AS active_learners,
+            (SELECT count(*) FROM lesson_progress
+              WHERE completed_at >= d.day AND completed_at < d.day + 1)::int AS lessons_completed,
+            (SELECT count(*) FROM review_log
+              WHERE answered_at >= d.day AND answered_at < d.day + 1)::int AS reviews_completed
+       FROM (SELECT current_date - n AS day FROM generate_series(0, $1::int - 1) AS n) d
+      ORDER BY d.day DESC`,
+    [days],
+  );
+}
+
+/** FR-201 */
+export async function countOpenAnswerReports(db: Queryable): Promise<number> {
+  const row = await queryOne<{ count: number }>(
+    db,
+    `SELECT count(*)::int AS count FROM answer_reports WHERE status = 'open'`,
+  );
+  return row!.count;
+}
+
+/** FR-202: the database's size on disk in bytes. */
+export async function databaseBytes(db: Queryable): Promise<number> {
+  const row = await queryOne<{ bytes: string }>(
+    db,
+    `SELECT pg_database_size(current_database()) AS bytes`,
+  );
+  return Number(row!.bytes);
+}

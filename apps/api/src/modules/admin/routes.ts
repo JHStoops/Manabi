@@ -1,15 +1,19 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
+  adminActivitySchema,
   adminIdParamsSchema,
+  adminSystemSchema,
   adminUserListSchema,
   adminUserSchema,
   apiErrorSchema,
   createInviteRequestSchema,
   createInviteResponseSchema,
+  emptyBodySchema,
   emptyQuerySchema,
   importRunListSchema,
   inviteListSchema,
   startImportRequestSchema,
+  startBackupResponseSchema,
   startImportResponseSchema,
   temporaryPasswordRequestSchema,
   updateUserRequestSchema,
@@ -30,7 +34,7 @@ const errors = {
 };
 
 /**
- * The admin console's users, invites and imports (Product Spec section 11, SDD section 8). The
+ * The admin console's users, invites, imports, activity and system (Product Spec section 11, SDD section 8). The
  * auth guard requires the admin role for everything under /admin.
  */
 export const adminRoutes: FastifyPluginAsyncZod = async (app) => {
@@ -172,6 +176,52 @@ export const adminRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     async (request, reply) => {
       const jobId = await admin.startImport(app.jobs, request.body);
+      return reply.status(202).send({ jobId });
+    },
+  );
+
+  // FR-201
+  app.get(
+    '/admin/activity',
+    {
+      schema: {
+        summary: 'Active learners, lessons and reviews per day for 14 days; open answer reports',
+        tags: ['admin'],
+        querystring: emptyQuerySchema,
+        response: { 200: adminActivitySchema, ...errors },
+      },
+    },
+    async () => admin.getActivity(app.db),
+  );
+
+  // FR-202
+  app.get(
+    '/admin/system',
+    {
+      schema: {
+        summary: 'App version, storage used and the last backup time',
+        tags: ['admin'],
+        querystring: emptyQuerySchema,
+        response: { 200: adminSystemSchema, ...errors },
+      },
+    },
+    async () => admin.getSystem(app.db, app.config),
+  );
+
+  // FR-202
+  app.post(
+    '/admin/backups',
+    {
+      schema: {
+        summary: 'Start a database dump into the dumps folder in the worker',
+        tags: ['admin'],
+        querystring: emptyQuerySchema,
+        body: emptyBodySchema,
+        response: { 202: startBackupResponseSchema, ...errors, 503: apiErrorSchema },
+      },
+    },
+    async (_request, reply) => {
+      const jobId = await admin.startBackup(app.jobs);
       return reply.status(202).send({ jobId });
     },
   );
