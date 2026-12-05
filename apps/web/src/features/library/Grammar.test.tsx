@@ -121,6 +121,7 @@ describe('GrammarPointPage', () => {
       explanation: 'Says what **A** is.\n\n<script>alert(1)</script>Polite.',
     }),
     taught: true,
+    note: null,
     facets: [],
     links: [
       { kind: 'related', direction: 'outgoing', item: items[1] },
@@ -158,6 +159,7 @@ describe('GrammarPointPage', () => {
 const detail0 = () => ({
   ...point('k', 'N4', null, {}),
   taught: false,
+  note: null,
   facets: [],
   links: [],
   sentences: [],

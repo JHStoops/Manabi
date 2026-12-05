@@ -3,6 +3,8 @@ import type {
   DefineRequest,
   DefineResult,
   Item,
+  ItemNote,
+  ItemNoteRequest,
   LibraryItem,
   LibraryItemDetail,
   LibraryItemPage,
@@ -94,6 +96,7 @@ export async function getItem(
   return {
     ...toItem(item),
     taught: item.taught,
+    note: item.note,
     facets: facets.map((f) => ({
       facet: f.facet,
       stage: f.stage,
@@ -102,6 +105,24 @@ export async function getItem(
     links: links.map((l) => ({ kind: l.kind, direction: l.direction, item: toItem(l) })),
     sentences,
   };
+}
+
+/** FR-076, NFR-14: saves or (with a blank body) clears the caller's own note on a visible item. */
+export async function setNote(
+  db: Queryable,
+  auth: AuthContext,
+  key: string,
+  { body }: ItemNoteRequest,
+): Promise<ItemNote> {
+  const item = await q.findItem(db, auth.userId, key);
+  if (!item) throw new AppError('not_found', 'Item not found');
+  await visibleCourse(db, auth, item.course_id, 'Item');
+  if (body === '') {
+    await q.deleteNote(db, auth.userId, item.id);
+    return { note: null };
+  }
+  await q.upsertNote(db, auth.userId, item.id, body);
+  return { note: body };
 }
 
 /**

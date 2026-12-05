@@ -57,10 +57,16 @@ export const en = {
   },
   library: {
     kanji: 'Kanji',
+    // FR-076: the private note block of item detail pages.
+    myNote: 'My note',
+    saveNote: 'Save note',
+    noteSaved: 'Note saved.',
+    noteCleared: 'Note cleared.',
     // FR-070: the kanji detail page.
     notKanji: 'This item is not a kanji.',
     // FR-241: the Library landing page, one entry per area.
     landing: {
+      words: 'Every word in the course with its reading, meaning and stage.',
       grammar: 'Grammar points explained, with examples, grouped by level.',
       kanji: 'Every kanji and kana with its stage, stroke order and practice drawing.',
     },
@@ -106,6 +112,13 @@ export const en = {
     noCourse: 'Choose a course on the Learn tab to see its characters.',
     unavailable: "This course's language has no character study.",
     retry: 'Try again',
+  },
+  // FR-101: the vocabulary list.
+  words: {
+    title: 'Words',
+    searchHint: 'Word, reading or meaning',
+    none: 'No words match.',
+    noCourse: 'Choose a course on the Learn tab to see its words.',
   },
   // FR-113, FR-114: the Review tab and the review session.
   review: {

@@ -75,10 +75,11 @@ export function findItem(
   db: Queryable,
   userId: number,
   key: string,
-): Promise<(LibraryItemRow & { course_id: number; taught: boolean }) | null> {
+): Promise<(LibraryItemRow & { course_id: number; taught: boolean; note: string | null }) | null> {
   return queryOne(
     db,
     `SELECT ${ITEM}, i.course_id,
+            (SELECT n.body FROM user_notes n WHERE n.user_id = $1 AND n.item_id = i.id) AS note,
             EXISTS (SELECT 1 FROM lesson_items li
                       JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published'
                                     AND l.archived_at IS NULL
@@ -270,4 +271,24 @@ export function findItemsByKeys(
       ORDER BY k.lookup, i.id`,
     [keys, plugin, drafts],
   );
+}
+
+/** FR-076: saves the learner's note on the item. */
+export async function upsertNote(
+  db: Queryable,
+  userId: number,
+  itemId: number,
+  body: string,
+): Promise<void> {
+  await query(
+    db,
+    `INSERT INTO user_notes (user_id, item_id, body) VALUES ($1, $2, $3)
+     ON CONFLICT (user_id, item_id) DO UPDATE SET body = EXCLUDED.body, updated_at = now()`,
+    [userId, itemId, body],
+  );
+}
+
+/** FR-076: clears the learner's note on the item. */
+export async function deleteNote(db: Queryable, userId: number, itemId: number): Promise<void> {
+  await query(db, `DELETE FROM user_notes WHERE user_id = $1 AND item_id = $2`, [userId, itemId]);
 }
