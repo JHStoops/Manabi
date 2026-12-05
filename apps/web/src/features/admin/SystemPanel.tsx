@@ -14,6 +14,8 @@ export function SystemPanel() {
   const api = useApi();
   const [system, setSystem] = useState<AdminSystem | null>(null);
   const [message, setMessage] = useState('');
+  // One backup per visit: repeated clicks would only queue more full dumps.
+  const [started, setStarted] = useState(false);
 
   const fail = useCallback(
     (err: unknown) =>
@@ -34,6 +36,7 @@ export function SystemPanel() {
     setMessage('');
     try {
       await api.POST('/api/v1/admin/backups', { body: {} });
+      setStarted(true);
       setMessage(t('admin.system.backupStarted'));
     } catch (err) {
       fail(err);
@@ -66,7 +69,7 @@ export function SystemPanel() {
           </dd>
         </dl>
       )}
-      <Button type="button" onClick={() => void backUp()}>
+      <Button type="button" disabled={started} onClick={() => void backUp()}>
         {t('admin.system.backUpNow')}
       </Button>{' '}
       <Button type="button" onClick={() => void load()}>

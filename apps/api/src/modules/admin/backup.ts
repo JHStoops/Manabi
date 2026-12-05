@@ -32,7 +32,7 @@ export async function writeDump(databaseUrl: string, dir: string): Promise<strin
   const child = spawn('pg_dump', ['--no-owner'], {
     env: {
       ...process.env,
-      PGHOST: decodeURIComponent(url.hostname),
+      PGHOST: decodeURIComponent(url.hostname).replace(/^\[|\]$/g, ''),
       PGPORT: url.port || '5432',
       PGUSER: decodeURIComponent(url.username),
       PGPASSWORD: decodeURIComponent(url.password),
@@ -46,6 +46,8 @@ export async function writeDump(databaseUrl: string, dir: string): Promise<strin
     child.on('error', reject);
     child.on('close', resolve);
   });
+  // Handled at once, so a failed spawn (no pg_dump) cannot crash the worker before it is awaited.
+  exited.catch(() => undefined);
   try {
     await pipeline(child.stdout, createGzip(), createWriteStream(tmp));
     const code = await exited;
@@ -70,7 +72,11 @@ export async function lastDumpAt(dir: string): Promise<Date | null> {
   return latest;
 }
 
-/** FR-202: total size of the files under `dir`; 0 when it does not exist. */
+/**
+ * FR-202: total size of the files under `dir`; 0 when it does not exist.
+ * shortcut: stats every file on each System page load; cache it if the media folder ever holds
+ * enough clips to make the page slow.
+ */
 export async function folderBytes(dir: string): Promise<number> {
   let total = 0;
   for (const entry of await orEmpty(readdir(dir, { recursive: true, withFileTypes: true }))) {

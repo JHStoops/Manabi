@@ -60,8 +60,12 @@ async function startSmtp(): Promise<{ port: number; received: Received[]; stop: 
   return { port, received, stop: () => server.close() };
 }
 
-// The backup test runs pg_dump. CI installs it; a local run without it skips that test.
-const hasPgDump = spawnSync('pg_dump', ['--version']).status === 0;
+// The backup tests run pg_dump 17 or later (the server's version). CI installs it; a local run
+// without it skips those tests.
+const pgDumpMajor = Number(
+  /(\d+)\./.exec(spawnSync('pg_dump', ['--version'], { encoding: 'utf8' }).stdout ?? '')?.[1],
+);
+const hasPgDump = pgDumpMajor >= 17;
 const withPgDump = hasPgDump || process.env.CI ? it : it.skip;
 
 async function waitFor(check: () => boolean | Promise<boolean>, timeoutMs = 15_000) {
@@ -588,6 +592,12 @@ describeWithDb('admin console API', () => {
       const app = await start();
       const as = await asAdmin(app);
       expectError(await as('POST', '/admin/backups'), 503, 'service_unavailable');
+    });
+
+    it('fails the job, without crashing the worker, when pg_dump cannot start', async () => {
+      process.env.PATH = dir;
+      await expect(writeDump(DEAD_DATABASE_URL, dir)).rejects.toThrow(/ENOENT/);
+      expect(await readdir(dir)).toEqual([]);
     });
 
     withPgDump('leaves no partial file when the dump fails', async () => {
