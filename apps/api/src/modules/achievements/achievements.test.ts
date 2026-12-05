@@ -148,6 +148,26 @@ describeWithDb('achievements', () => {
     expect(await evaluate(userId, ['familiar_items'])).toEqual(['characters_50']);
   });
 
+  it('familiar_items: a word retired from below Familiar does not count (#78)', async () => {
+    const { userId, courseId } = await setup();
+    const words = await items(courseId, 'word', 100);
+    await progress(userId, words.slice(0, 99), 4);
+    await progress(userId, words.slice(99), 8);
+    const manual = (type: string, before: number, after: number) =>
+      sql(
+        `INSERT INTO review_log (user_id, item_id, facet, exercise_type, correct, stage_before,
+                                 stage_after)
+         VALUES ($1, $2, 'meaning', $3, true, $4, $5)`,
+        [userId, words[99], type, before, after],
+      );
+    await manual('manual_retire', 2, 8);
+    expect(await evaluate(userId, ['familiar_items'])).toEqual([]);
+    // Reset, then reviewed up and retired from Familiar: it counts.
+    await manual('manual_reset', 8, 1);
+    await manual('manual_retire', 5, 8);
+    expect(await evaluate(userId, ['familiar_items'])).toEqual(['words_100']);
+  });
+
   it('familiar_items:words: 100 words at Familiar', async () => {
     const { userId, courseId } = await setup();
     const words = await items(courseId, 'word', 100);
@@ -272,6 +292,13 @@ describeWithDb('achievements', () => {
       `((now() AT TIME ZONE 'Asia/Tokyo')::date::timestamp AT TIME ZONE 'Asia/Tokyo') - interval '1 minute'`,
     );
     await log(99, 'now()');
+    // Manual resets and retires are not answers (#78).
+    await sql(
+      `INSERT INTO review_log (user_id, item_id, facet, exercise_type, correct, stage_before,
+                               stage_after)
+       VALUES ($1, $2, 'meaning', 'manual_reset', false, 3, 1)`,
+      [userId, item],
+    );
     expect(await evaluate(userId, ['reviews_in_day'])).toEqual([]);
     await log(1, 'now()');
     expect(await evaluate(userId, ['reviews_in_day'])).toEqual(['reviews_100_day']);

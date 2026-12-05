@@ -559,8 +559,9 @@ export async function answer(
  * FR-116: sends every facet of the learner's item back to stage 1 (due after its interval) or
  * retires it (stage 8, never due), in one transaction, with a review_log row per facet showing the
  * move (owner decision on #78). 404 when the item is not in the learner's reviews.
- * shortcut: an open review session keeps the item's exercises, so answering one moves it from its
- * new stage; drop them from the session if learners report a retired item coming back.
+ * shortcut: an open review session keeps the item's exercises, so answering one moves a reset item
+ * on from stage 1 and a right answer on a retired item (which stays at 8) still earns review XP;
+ * drop the item from the open session if that matters.
  */
 export async function setItemProgress(
   db: Pool,

@@ -14,6 +14,7 @@ export function ItemProgressButtons(props: {
   const { t } = useTranslation();
   const api = useApi();
   const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
   const { item } = props;
   if (item.stage === null) return null;
 
@@ -25,6 +26,7 @@ export function ItemProgressButtons(props: {
     )
       return;
     setFailed(false);
+    setBusy(true);
     try {
       const { facets } = await api.PATCH('/api/v1/items/{key}/progress', {
         params: { path: { key: item.key } },
@@ -33,18 +35,20 @@ export function ItemProgressButtons(props: {
       props.onChange({ ...item, facets, stage: action === 'reset' ? 1 : 8 });
     } catch {
       setFailed(true);
+    } finally {
+      setBusy(false);
     }
   }
 
   return (
     <p>
       {item.stage !== 1 && (
-        <button type="button" onClick={() => void change('reset')}>
+        <button type="button" disabled={busy} onClick={() => void change('reset')}>
           {t('itemProgress.reset')}
         </button>
       )}{' '}
       {item.stage !== 8 && (
-        <button type="button" onClick={() => void change('retire')}>
+        <button type="button" disabled={busy} onClick={() => void change('retire')}>
           {t('itemProgress.retire')}
         </button>
       )}

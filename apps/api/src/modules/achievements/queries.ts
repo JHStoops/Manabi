@@ -176,7 +176,9 @@ export function streakDays(db: Queryable, userId: number): Promise<number> {
 
 /**
  * familiar_items:<role>: unarchived items of the role's types (`itemTypes`) in the language's
- * courses with every facet at stage 4 (Familiar) or above.
+ * courses with every facet at stage 4 (Familiar) or above. An item whose last manual move was a
+ * retire from below stage 4 does not count: retiring alone is not knowing it (owner decision on
+ * #78).
  */
 export function familiarItems(
   db: Queryable,
@@ -193,8 +195,14 @@ export function familiarItems(
         WHERE p.user_id = $1 AND co.target_lang = $2 AND i.type = ANY ($3::text[])
           AND i.archived_at IS NULL
         GROUP BY p.item_id
-       HAVING min(p.stage) >= 4) familiar`,
-    [userId, language, itemTypes],
+       HAVING min(p.stage) >= 4
+          AND NOT EXISTS (
+            SELECT 1 FROM (SELECT r.exercise_type, r.stage_before FROM review_log r
+                            WHERE r.user_id = $1 AND r.item_id = p.item_id
+                              AND r.exercise_type = ANY ($4::text[])
+                            ORDER BY r.id DESC LIMIT 1) last
+             WHERE last.exercise_type = 'manual_retire' AND last.stage_before < 4)) familiar`,
+    [userId, language, itemTypes, MANUAL_LOG_TYPES],
   );
 }
 
