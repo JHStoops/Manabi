@@ -17,18 +17,26 @@ import {
 // The lesson sits in a section of its own, at the end of the path, so the other specs' learners
 // (who share the database) never reach it and their section achievements stay as they are.
 
-/** Everything the learner's progress is made of, as one comparable value. */
+/** Every progress table the server writes for a learner (constant names, not input). */
+const PROGRESS_TABLES = [
+  'item_progress',
+  'lesson_progress',
+  'lesson_sessions',
+  'unit_completions',
+  'xp_events',
+  'review_log',
+  'user_stats',
+  'user_achievements',
+];
+
+/** A user's rows in every progress table, as one comparable value. */
 function progressOf(username: string) {
+  const tables = PROGRESS_TABLES.map(
+    (t) => `(SELECT json_agg(r ORDER BY r::text) FROM ${t} r WHERE r.user_id = u.id) AS ${t}`,
+  );
   return withDb(async (db) => {
     const { rows } = await db.query(
-      `SELECT (SELECT json_agg(p ORDER BY p.item_id, p.facet) FROM item_progress p
-                WHERE p.user_id = u.id) AS items,
-              (SELECT json_agg(l ORDER BY l.lesson_id) FROM lesson_progress l
-                WHERE l.user_id = u.id) AS lessons,
-              (SELECT json_agg(c ORDER BY c.unit_id) FROM unit_completions c
-                WHERE c.user_id = u.id) AS units,
-              (SELECT json_agg(x ORDER BY x.id) FROM xp_events x WHERE x.user_id = u.id) AS xp
-         FROM users u WHERE u.username = $1`,
+      `SELECT ${tables.join(', ')} FROM users u WHERE u.username = $1`,
       [username],
     );
     return rows[0] as Record<string, unknown>;
@@ -52,13 +60,18 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   const lesson = `Lesson ${key}`;
   const adminCookies = await page.context().cookies();
 
-  // FR-220: a new section, unit and lesson, the last two as drafts.
+  // FR-220: a new section, unit and lesson; units and lessons start as drafts.
   await page.goto('/authoring');
   await add(page, 'Add section', { Key: key, Title: section, Level: 'kana' });
   await add(page, `Add unit to ${section}`, { Key: key, Title: unit });
   await add(page, `Add lesson to ${unit}`, { Key: key, Title: lesson, Type: 'kana' });
   const lessonRow = page.getByRole('listitem', { name: lesson, exact: true });
   await expect(lessonRow).toContainText('Draft');
+  // FR-225: the unit is published first, so the lesson's own draft state is what hides it.
+  const unitRow = page.getByRole('listitem', { name: unit, exact: true });
+  // The unit's own button comes before its lessons' in the row.
+  await unitRow.getByRole('button', { name: 'Publish', exact: true }).first().click();
+  await expect(unitRow.getByRole('button', { name: 'Unpublish' })).toHaveCount(1);
 
   // FR-223: two of the fixture's kana as its new items.
   await lessonRow.getByRole('link', { name: `Edit ${lesson}` }).click();
@@ -72,6 +85,7 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   }
 
   // FR-224: the preview plays the lesson in the real player and records nothing.
+  const adminBefore = await progressOf('e2eadmin');
   const previewResponse = page.waitForResponse(
     (r) => r.url().endsWith(`/authoring/lessons/${lessonId}/preview`) && r.ok(),
   );
@@ -80,20 +94,9 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   await playLesson(page, preview);
   await expect(page.getByText('Accuracy 100%')).toBeVisible();
   await expect(page.getByText('Preview: nothing is recorded.')).toBeVisible();
-  const recorded = await withDb(async (db) => {
-    const { rows } = await db.query<{ n: number }>(
-      `SELECT (SELECT count(*) FROM lesson_progress WHERE lesson_id = $1)::int
-            + (SELECT count(*) FROM item_progress p JOIN users u ON u.id = p.user_id
-                WHERE u.username = 'e2eadmin')::int
-            + (SELECT count(*) FROM xp_events x JOIN users u ON u.id = x.user_id
-                WHERE u.username = 'e2eadmin')::int AS n`,
-      [lessonId],
-    );
-    return rows[0]!.n;
-  });
-  expect(recorded).toBe(0);
+  expect(await progressOf('e2eadmin')).toEqual(adminBefore);
 
-  // A learner with progress of their own does not see the draft.
+  // A learner with progress of their own does not see the draft lesson in the published unit.
   const username = uniqueUsername('author-learner', testInfo);
   await createLearner(page, username);
   await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
@@ -106,15 +109,12 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   const progressBefore = await progressOf(username);
   const learnerCookies = await page.context().cookies();
 
-  // FR-225: the admin publishes the lesson, then its unit.
+  // FR-225: the admin publishes the lesson.
   await page.context().clearCookies();
   await page.context().addCookies(adminCookies);
   await page.goto('/authoring');
   await lessonRow.getByRole('button', { name: 'Publish', exact: true }).click();
   await expect(lessonRow.getByRole('button', { name: 'Unpublish' })).toBeVisible();
-  const unitRow = page.getByRole('listitem', { name: unit, exact: true });
-  await unitRow.getByRole('button', { name: 'Publish', exact: true }).click();
-  await expect(unitRow.getByRole('button', { name: 'Unpublish' })).toHaveCount(2);
 
   // The learner now sees it at the end of the path (locked behind the N5 section), and their
   // progress is exactly as it was.

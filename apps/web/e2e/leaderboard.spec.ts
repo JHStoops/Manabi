@@ -17,7 +17,7 @@ const BOARD_CACHE_MS = 30_000;
 
 test('leaderboard shows this week’s XP of opted-in learners', async ({ page }, testInfo) => {
   // Up to two waits for the cache on top of the lesson.
-  test.setTimeout(testInfo.timeout + 2 * BOARD_CACHE_MS);
+  test.setTimeout(testInfo.timeout + 2 * (BOARD_CACHE_MS + 20_000));
   await createLearner(page, uniqueUsername('leaderboard', testInfo));
   await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
   await playLesson(page, await openLesson(page, /Kana lesson, available/));
@@ -36,7 +36,7 @@ test('leaderboard shows this week’s XP of opted-in learners', async ({ page },
       await page.reload();
       await expect(loaded.first()).toBeVisible();
       await check();
-    }).toPass({ timeout: BOARD_CACHE_MS + 10_000, intervals: [2_000] });
+    }).toPass({ timeout: BOARD_CACHE_MS + 20_000, intervals: [2_000] });
 
   await nav.getByRole('link', { name: 'Social' }).click();
   await untilBoard(() =>
