@@ -21,6 +21,7 @@ import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { apiErrorMessage, Button, Field } from '../auth/ui';
 import SessionsList from '../auth/SessionsList';
+import DataSettings from './DataSettings';
 import Badges from '../social/Badges';
 import SignOutButton from '../auth/SignOutButton';
 
@@ -327,7 +328,6 @@ function SettingsForm({ user }: { user: User }) {
           />
         </>,
       )}
-      {/* The Data group (export my progress, delete my account) comes with #74. */}
       {problem && <p role="alert">{problem}</p>}
       <p role="status">{saved ? t('profile.saved') : ''}</p>
       <Button type="submit" disabled={busy}>
@@ -347,6 +347,7 @@ export default function ProfilePage() {
       <Badges />
       <SignOutButton />
       <SessionsList />
+      <DataSettings />
     </>
   );
 }

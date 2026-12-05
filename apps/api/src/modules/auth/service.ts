@@ -2,7 +2,9 @@ import type { Pool } from 'pg';
 import { learnerSettingsSchema, newPasswordSchema, usernameSchema } from '@manabi/core';
 import type {
   AcceptInviteRequest,
+  AccountExport,
   ChangePasswordRequest,
+  DeleteMeRequest,
   ClientKind,
   LoginRequest,
   PasswordResetConfirm,
@@ -395,6 +397,69 @@ export async function updateMe(
   });
   if (!row) throw new AppError('unauthenticated', 'Not signed in');
   return toUser(row);
+}
+
+const iso = (d: Date | null) => d?.toISOString() ?? null;
+
+/** FR-008, DR-10, NFR-14: the caller's own data as documented in docs/export-format.md. */
+export async function exportMe(db: Queryable, auth: AuthContext): Promise<AccountExport> {
+  const user = toUser(auth.user);
+  const [courses, lessons, stages, xp, notes] = await Promise.all([
+    q.exportCourses(db, auth.userId),
+    q.exportLessonProgress(db, auth.userId),
+    q.exportItemStages(db, auth.userId),
+    q.exportXpHistory(db, auth.userId),
+    q.exportNotes(db, auth.userId),
+  ]);
+  return {
+    format: 'manabi-export',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    profile: {
+      username: user.username,
+      displayName: user.displayName,
+      email: user.email,
+      role: user.role,
+      timeZone: user.timeZone,
+      createdAt: auth.user.created_at.toISOString(),
+    },
+    settings: user.settings,
+    courses: courses.map((c) => ({ ...c, startedAt: c.startedAt.toISOString() })),
+    lessonProgress: lessons.map((l) => ({ ...l, completedAt: l.completedAt.toISOString() })),
+    itemStages: stages.map((s) => ({
+      ...s,
+      dueAt: iso(s.dueAt),
+      lastReviewedAt: iso(s.lastReviewedAt),
+    })),
+    xpHistory: xp.map((x) => ({ ...x, earnedAt: x.earnedAt.toISOString() })),
+    notes: notes.map((n) => ({ ...n, updatedAt: n.updatedAt.toISOString() })),
+  };
+}
+
+/**
+ * FR-008, DR-07: deletes the caller's account after checking the password. Foreign keys remove
+ * everything that references the user and anonymize their answer reports (see `deleteUser`).
+ * The only admin cannot delete themselves (owner decision on #74).
+ */
+export async function deleteMe(
+  pool: Pool,
+  limiter: AttemptLimiter,
+  ip: string,
+  auth: AuthContext,
+  body: DeleteMeRequest,
+): Promise<void> {
+  limit(limiter, [`password:ip:${ipKey(ip)}`, `password:user:${auth.userId}`]);
+  if (!(await verifyPassword(auth.user.password_hash, body.password))) {
+    throw new AppError('validation_failed', 'The password is wrong', [
+      { location: 'body', path: ['password'], message: 'The password is wrong' },
+    ]);
+  }
+  await withTransaction(pool, async (client) => {
+    if (auth.user.role === 'admin' && !(await q.otherAdminExists(client, auth.userId))) {
+      throw new AppError('conflict', 'Make another admin before deleting the only admin account');
+    }
+    await q.deleteUser(client, auth.userId);
+  });
 }
 
 // Admin operations used by the admin console (#23), which adds their routes. They live here

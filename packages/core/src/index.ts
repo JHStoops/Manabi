@@ -5,6 +5,7 @@
 // with the same Zod instance.
 export { z } from 'zod';
 export * from './account';
+export * from './accountExport';
 export * from './achievements';
 export * from './admin';
 export * from './answerReport';
