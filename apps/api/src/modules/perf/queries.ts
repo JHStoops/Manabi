@@ -129,7 +129,8 @@ export async function insertProgress(db: Queryable, lessons: number): Promise<vo
 }
 
 /**
- * `count` review-log rows spread over the learners' facets and the past year, none today, so
+ * `count` review-log rows spread over the learners' facets and the past year, none today (UTC, the
+ * learners' zone, whatever the database's TZ), so
  * they leave the daily review cap untouched.
  */
 export async function insertReviewLog(db: Queryable, count: number): Promise<void> {
@@ -144,7 +145,8 @@ export async function insertReviewLog(db: Queryable, count: number): Promise<voi
      SELECT p.user_id, p.item_id, p.facet,
             CASE WHEN p.facet = 'meaning' THEN 'choice' ELSE 'listen_choose' END,
             g % 5 <> 0, g % 7 + 1, CASE WHEN g % 5 <> 0 THEN least(g % 7 + 2, 8) ELSE 1 END,
-            date_trunc('day', now()) - interval '1 second' - (g % 31536000) * interval '1 second'
+            date_trunc('day', now(), 'UTC') - interval '1 second'
+              - (g::bigint * 31536000 / $1) * interval '1 second'
        FROM c CROSS JOIN generate_series(0, $1 - 1) AS g
        JOIN p ON p.rn = g % c.n`,
     [count],

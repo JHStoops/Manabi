@@ -37,9 +37,12 @@ describe('load script helpers', () => {
     const fast: Sample[] = [
       ...Array.from({ length: 19 }, () => ({ label: 'GET /x', ms: 10, ok: true })),
       { label: 'POST /reviews/sessions', ms: 900, ok: true },
+      { label: 'POST /lessons/:id/sessions', ms: 50, ok: true },
     ];
     expect(report(fast).passed).toBe(true);
     expect(report(fast).text).toContain('| GET /x | 19 | 0 | 10 | 10 | 10 |');
+    // No review start at all (nothing due, or the cap used up) is a miss, not a pass.
+    expect(report(fast.filter((s) => s.label !== 'POST /reviews/sessions')).passed).toBe(false);
     expect(report([...fast, { label: 'POST /reviews/sessions', ms: 1000, ok: true }]).passed).toBe(
       false,
     );
@@ -71,7 +74,7 @@ describeWithDb('capacity seed and load script', () => {
     expect(await count('review_log')).toBe(1_000);
     const [today] = await query<{ n: number }>(
       pool(),
-      `SELECT count(*)::int AS n FROM review_log WHERE answered_at >= date_trunc('day', now())`,
+      `SELECT count(*)::int AS n FROM review_log WHERE answered_at >= date_trunc('day', now(), 'UTC')`,
     );
     expect(today!.n).toBe(0);
     const [due] = await query<{ n: number }>(
@@ -108,6 +111,9 @@ describeWithDb('capacity seed and load script', () => {
       const labels = new Set(samples.map((s) => s.label));
       for (const label of [
         'POST /auth/login',
+        'GET /courses',
+        'GET /reviews/summary',
+        'GET /items/:key',
         'GET /courses/:id/path',
         'POST /lessons/:id/sessions',
         'POST /lesson-sessions/:id/complete',

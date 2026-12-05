@@ -77,7 +77,10 @@ export function report(samples: readonly Sample[]): { text: string; passed: bool
   );
   const errors = samples.filter((s) => !s.ok).length;
   const requestsOk = samples.length > 0 && p95 < REQUEST_P95_MS;
-  const startsOk = starts.length > 0 && slowestStart < SESSION_START_MS;
+  // Both kinds must have run: a seed that left no review due would otherwise pass on lessons alone.
+  const startsOk =
+    SESSION_STARTS.every((label) => starts.some((s) => s.label === label)) &&
+    slowestStart < SESSION_START_MS;
   const text = [
     '| Request | Count | Errors | p50 ms | p95 ms | max ms |',
     '| --- | ---: | ---: | ---: | ---: | ---: |',
@@ -186,7 +189,7 @@ async function learner(n: number, options: LoadOptions, samples: Sample[]): Prom
     const page = await call<{ items: { key: string }[] }>(
       'GET /items',
       'GET',
-      `/items?courseId=${active}&q=${encodeURIComponent(`meaning ${n * 100 + round}`)}`,
+      `/items?courseId=${active}&q=${encodeURIComponent(`meaning ${n + round}`)}`,
     );
     const key = page.items[0]?.key;
     if (key) await call('GET /items/:key', 'GET', `/items/${encodeURIComponent(key)}`);
