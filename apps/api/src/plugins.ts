@@ -1,5 +1,6 @@
 import { createLanguagePluginRegistry } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
+import { spanish } from '@manabi/lang-es';
 
 /** The language plugins this server ships, by code (SDD section 4); a course row names its plugin. */
-export const languagePlugins = createLanguagePluginRegistry([japanese]);
+export const languagePlugins = createLanguagePluginRegistry([japanese, spanish]);

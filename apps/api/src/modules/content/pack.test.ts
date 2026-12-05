@@ -458,6 +458,39 @@ describeWithDb('content packs', () => {
     expect(await snapshot(pool(), PROGRESS_TABLES)).toEqual(progress);
   });
 
+  it('adds an N2 section by importing content alone, without touching progress (FR-244)', async () => {
+    await importPack(pool(), await readPack(FIXTURE));
+    await seedProgress(pool(), ['ja-en:kana:hiragana:a-i']);
+    const progress = await snapshot(pool(), PROGRESS_TABLES);
+    const sectionsBefore = await query(pool(), 'SELECT id, key FROM sections ORDER BY position');
+
+    // The N2 fixture is the same course plus a section, unit, lesson and word: files only.
+    const dir = await tmp();
+    await cp(FIXTURE, dir, { recursive: true });
+    await cp(join(__dirname, '../../test/fixtures/ja-en-n2'), dir, { recursive: true });
+    await importPack(pool(), await readPack(dir));
+
+    const sections = await query(
+      pool(),
+      'SELECT id, key, level_code FROM sections ORDER BY position',
+    );
+    expect(sections.slice(0, -1)).toEqual(sectionsBefore.map((s) => expect.objectContaining(s)));
+    expect(sections.at(-1)).toEqual(expect.objectContaining({ key: 'ja-en:n2', level_code: 'N2' }));
+    const lesson = await queryOne(
+      pool(),
+      `SELECT l.key, i.key AS item, i.level_code FROM lessons l
+         JOIN units u ON u.id = l.unit_id JOIN sections s ON s.id = u.section_id
+         JOIN lesson_items li ON li.lesson_id = l.id JOIN items i ON i.id = li.item_id
+        WHERE s.key = 'ja-en:n2'`,
+    );
+    expect(lesson).toEqual({
+      key: 'ja-en:n2:abstract:vague',
+      item: 'ja:word:曖昧:あいまい',
+      level_code: 'N2',
+    });
+    expect(await snapshot(pool(), PROGRESS_TABLES)).toEqual(progress);
+  });
+
   it('adding a lesson to a completed unit keeps the unit and its completions', async () => {
     const pack = await readPack(FIXTURE);
     await importPack(pool(), pack);

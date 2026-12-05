@@ -41,6 +41,7 @@ Apps depend on packages; packages never depend on apps; language plugins depend 
 | `apps/api` | Fastify server: routes, services, database access, job handlers; also serves the built web app |
 | `packages/core` | Domain types, Zod schemas, exercise type definitions, SRS scheduler, XP and streak rules, the `LanguagePlugin` interface |
 | `packages/lang-ja` | Japanese plugin: kana and kanji handling, romaji conversion, answer normalization, exercise generators, item field schemas, the segmentation merge rules and grammar detection matcher over analyzer tokens (pure functions) |
+| `packages/lang-es` | Stub Spanish plugin (Latin script, no character study) used with the e2e `es-en` pack to prove a second language needs only its plugin, its registry entry and a pack (FR-242) |
 | `packages/api-client` | Typed client generated from the OpenAPI document; used by web and, later, mobile |
 | `packages/importers` | Dataset parsers and import jobs (KANJIDIC2, JMdict, KanjiVG, Tatoeba, level lists); the committed copy of the level lists; a generic, Node-only analyzer adapter registry (kuromoji with its IPADIC dictionary loading) with no language rules, and the segmentation path that runs a plugin's declared analyzer and then the plugin's own rules |
 | `content/ja-en` | The Japanese course content pack: YAML and Markdown under version control |
