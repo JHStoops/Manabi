@@ -88,6 +88,18 @@ export const sentenceAttributionSchema = z
 export type SentenceAttribution = z.infer<typeof sentenceAttributionSchema>;
 
 /**
+ * FR-239: what a learner sees credited next to an imported sentence and its translation: the
+ * source (`sentences.source`), its DR-11 attribution and whether Manabi edited each side.
+ */
+export const sentenceCreditSchema = z.object({
+  source: nonEmptyTextSchema,
+  attribution: sentenceAttributionSchema,
+  edited: z.boolean(),
+  translationEdited: z.boolean(),
+});
+export type SentenceCredit = z.infer<typeof sentenceCreditSchema>;
+
+/**
  * A sentence (DR-11, DR-12, DR-13). `grammar` lists the keys of grammar points detected at
  * import. `vocabLevelCode` is the highest level among its content words and `grammarLevelCode`
  * the highest among its detected grammar points; either is null when there is none.

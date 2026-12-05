@@ -15,6 +15,7 @@ import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
+import { SentenceCredit } from './SentenceCredit';
 import { AnnotatedText } from '../text/AnnotatedText';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji detail page): one kanji from GET /items/:key.
@@ -266,7 +267,9 @@ export default function KanjiDetailPage() {
                   {/* shortcut: furigana as if nothing were learned; wire the learner's items when #56 loads them. */}
                   <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} learnedItems={[]} />
                 </p>
+                <SentenceCredit credit={s.credit} side="sentence" />
                 <p>{s.translation}</p>
+                <SentenceCredit credit={s.credit} side="translation" />
               </li>
             ))}
           </ul>

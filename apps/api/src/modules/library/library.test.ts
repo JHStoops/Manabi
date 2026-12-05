@@ -258,6 +258,20 @@ describeWithDb('library API', () => {
     const ann = await signIn('ann');
     await progress(ann.userId, id['ja:kanji:水']!, 'reading', 2);
     await progress(ann.userId, id['ja:word:水:みず']!, 'meaning', 5);
+    // FR-239 (#81): an imported sentence whose translation Manabi edited carries its credit.
+    const part = (sourceId: string, owner: string | null) => ({
+      sourceId,
+      owner,
+      url: `https://tatoeba.org/sentences/show/${sourceId}`,
+      licence: 'CC BY 2.0 FR',
+      datasetVersion: '2026-11-09',
+    });
+    const attribution = { sentence: part('1', 'yuki'), translation: part('2', null) };
+    await sql(
+      `UPDATE sentences SET source = 'tatoeba', source_id = '1', attribution = $2,
+              translation_edited = true WHERE id = $1`,
+      [sentences[0], attribution],
+    );
 
     const response = await app.inject({
       method: 'GET',
@@ -277,6 +291,10 @@ describeWithDb('library API', () => {
     ]);
     // Via the word: reviewed first, then shortest; flagged and challenging ones left out.
     expect(detail.sentences.map((s) => s.id)).toEqual([sentences[0], sentences[1]]);
+    expect(detail.sentences.map((s) => s.credit)).toEqual([
+      { source: 'tatoeba', attribution, edited: false, translationEdited: true },
+      null,
+    ]);
 
     const grammar = await app.inject({
       method: 'GET',

@@ -346,3 +346,22 @@ export async function replaceSentenceItems(db: Queryable, sentenceIds: number[])
     [sentenceIds],
   );
 }
+
+export interface DatasetRow {
+  importer: string;
+  dataset_version: string;
+  licence: string;
+  attribution: string;
+  finished_at: Date;
+}
+
+/** FR-230, NFR-62: each importer's latest successful run, with what its summary records. */
+export function listDatasets(db: Queryable): Promise<DatasetRow[]> {
+  return query<DatasetRow>(
+    db,
+    `SELECT DISTINCT ON (importer) importer, summary->>'datasetVersion' AS dataset_version,
+       summary->>'licence' AS licence, summary->>'attribution' AS attribution, finished_at
+       FROM import_runs WHERE status = 'succeeded'
+      ORDER BY importer, finished_at DESC, id DESC`,
+  );
+}

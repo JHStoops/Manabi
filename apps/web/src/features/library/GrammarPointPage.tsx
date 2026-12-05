@@ -14,6 +14,7 @@ import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
+import { SentenceCredit } from './SentenceCredit';
 import { grammarOf, stageName } from './grammar';
 import { Markdown } from './Markdown';
 
@@ -145,8 +146,9 @@ function GrammarPoint() {
                     owner={{ type: 'sentence', id: s.id }}
                   />
                 )}
-                <br />
+                <SentenceCredit credit={s.credit} side="sentence" />
                 {s.translation}
+                <SentenceCredit credit={s.credit} side="translation" />
               </li>
             ))}
           </ul>

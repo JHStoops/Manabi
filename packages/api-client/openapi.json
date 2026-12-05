@@ -4149,9 +4149,81 @@
                                     "required": ["surface", "base", "reading"],
                                     "additionalProperties": false
                                   }
+                                },
+                                "credit": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "source": { "type": "string", "minLength": 1 },
+                                    "attribution": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sentence": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "translation": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "otherTranslationIds": {
+                                          "type": "array",
+                                          "items": { "type": "string", "minLength": 1 }
+                                        }
+                                      },
+                                      "required": ["sentence", "translation"],
+                                      "additionalProperties": false
+                                    },
+                                    "edited": { "type": "boolean" },
+                                    "translationEdited": { "type": "boolean" }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "attribution",
+                                    "edited",
+                                    "translationEdited"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
-                              "required": ["sentenceId", "text", "translation", "tiles"],
+                              "required": ["sentenceId", "text", "translation", "tiles", "credit"],
                               "additionalProperties": false
                             }
                           },
@@ -6443,9 +6515,81 @@
                                     "required": ["surface", "base", "reading"],
                                     "additionalProperties": false
                                   }
+                                },
+                                "credit": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "source": { "type": "string", "minLength": 1 },
+                                    "attribution": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sentence": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "translation": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "otherTranslationIds": {
+                                          "type": "array",
+                                          "items": { "type": "string", "minLength": 1 }
+                                        }
+                                      },
+                                      "required": ["sentence", "translation"],
+                                      "additionalProperties": false
+                                    },
+                                    "edited": { "type": "boolean" },
+                                    "translationEdited": { "type": "boolean" }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "attribution",
+                                    "edited",
+                                    "translationEdited"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
-                              "required": ["sentenceId", "text", "translation", "tiles"],
+                              "required": ["sentenceId", "text", "translation", "tiles", "credit"],
                               "additionalProperties": false
                             }
                           },
@@ -8757,56 +8901,74 @@
                               "additionalProperties": false
                             }
                           },
-                          "attribution": {
+                          "credit": {
                             "nullable": true,
                             "type": "object",
                             "properties": {
-                              "sentence": {
+                              "source": { "type": "string", "minLength": 1 },
+                              "attribution": {
                                 "type": "object",
                                 "properties": {
-                                  "sourceId": { "type": "string", "minLength": 1 },
-                                  "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                  "url": { "type": "string", "format": "uri" },
-                                  "licence": { "type": "string", "minLength": 1 },
-                                  "datasetVersion": { "type": "string", "minLength": 1 }
+                                  "sentence": {
+                                    "type": "object",
+                                    "properties": {
+                                      "sourceId": { "type": "string", "minLength": 1 },
+                                      "owner": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "url": { "type": "string", "format": "uri" },
+                                      "licence": { "type": "string", "minLength": 1 },
+                                      "datasetVersion": { "type": "string", "minLength": 1 }
+                                    },
+                                    "required": [
+                                      "sourceId",
+                                      "owner",
+                                      "url",
+                                      "licence",
+                                      "datasetVersion"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "translation": {
+                                    "type": "object",
+                                    "properties": {
+                                      "sourceId": { "type": "string", "minLength": 1 },
+                                      "owner": {
+                                        "nullable": true,
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "url": { "type": "string", "format": "uri" },
+                                      "licence": { "type": "string", "minLength": 1 },
+                                      "datasetVersion": { "type": "string", "minLength": 1 }
+                                    },
+                                    "required": [
+                                      "sourceId",
+                                      "owner",
+                                      "url",
+                                      "licence",
+                                      "datasetVersion"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "otherTranslationIds": {
+                                    "type": "array",
+                                    "items": { "type": "string", "minLength": 1 }
+                                  }
                                 },
-                                "required": [
-                                  "sourceId",
-                                  "owner",
-                                  "url",
-                                  "licence",
-                                  "datasetVersion"
-                                ],
+                                "required": ["sentence", "translation"],
                                 "additionalProperties": false
                               },
-                              "translation": {
-                                "type": "object",
-                                "properties": {
-                                  "sourceId": { "type": "string", "minLength": 1 },
-                                  "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                  "url": { "type": "string", "format": "uri" },
-                                  "licence": { "type": "string", "minLength": 1 },
-                                  "datasetVersion": { "type": "string", "minLength": 1 }
-                                },
-                                "required": [
-                                  "sourceId",
-                                  "owner",
-                                  "url",
-                                  "licence",
-                                  "datasetVersion"
-                                ],
-                                "additionalProperties": false
-                              },
-                              "otherTranslationIds": {
-                                "type": "array",
-                                "items": { "type": "string", "minLength": 1 }
-                              }
+                              "edited": { "type": "boolean" },
+                              "translationEdited": { "type": "boolean" }
                             },
-                            "required": ["sentence", "translation"],
+                            "required": ["source", "attribution", "edited", "translationEdited"],
                             "additionalProperties": false
                           }
                         },
-                        "required": ["id", "text", "translation", "tokens", "attribution"],
+                        "required": ["id", "text", "translation", "tokens", "credit"],
                         "additionalProperties": false
                       }
                     }
@@ -21669,9 +21831,81 @@
                                     "required": ["surface", "base", "reading"],
                                     "additionalProperties": false
                                   }
+                                },
+                                "credit": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "source": { "type": "string", "minLength": 1 },
+                                    "attribution": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sentence": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "translation": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "otherTranslationIds": {
+                                          "type": "array",
+                                          "items": { "type": "string", "minLength": 1 }
+                                        }
+                                      },
+                                      "required": ["sentence", "translation"],
+                                      "additionalProperties": false
+                                    },
+                                    "edited": { "type": "boolean" },
+                                    "translationEdited": { "type": "boolean" }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "attribution",
+                                    "edited",
+                                    "translationEdited"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
-                              "required": ["sentenceId", "text", "translation", "tiles"],
+                              "required": ["sentenceId", "text", "translation", "tiles", "credit"],
                               "additionalProperties": false
                             }
                           },
@@ -28718,6 +28952,93 @@
             }
           },
           "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets": {
+      "get": {
+        "summary": "Imported datasets with their version, licence and attribution",
+        "tags": ["imports"],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "datasets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "importer": { "type": "string" },
+                          "datasetVersion": { "type": "string" },
+                          "licence": { "type": "string" },
+                          "attribution": { "type": "string" },
+                          "importedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "importer",
+                          "datasetVersion",
+                          "licence",
+                          "attribution",
+                          "importedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["datasets"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
             "description": "Default Response",
             "content": {
               "application/json": {
