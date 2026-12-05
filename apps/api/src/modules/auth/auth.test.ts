@@ -217,7 +217,11 @@ describeWithDb('auth API', () => {
         const r = await accept(app, { token: 'B'.repeat(43), username }, `198.51.100.${i + 10}`);
         expect(r.statusCode).toBe(404);
       }
-      const blocked = await accept(app, { token: 'B'.repeat(43) }, '198.51.100.99');
+      const blocked = await accept(
+        app,
+        { token: 'B'.repeat(43), username: 'hana' },
+        '198.51.100.99',
+      );
       await expectError(blocked, 429, 'rate_limited');
     });
   });

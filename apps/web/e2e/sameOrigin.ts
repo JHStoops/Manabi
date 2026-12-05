@@ -10,7 +10,9 @@ export const test = base.extend<{ sameOriginOnly: void }>({
       const foreign: string[] = [];
       context.on('request', (request) => {
         const url = new URL(request.url());
-        if (url.protocol.startsWith('http') && url.origin !== baseURL) foreign.push(url.href);
+        // Host, not origin, so a same-host WebSocket (ws: vs http:) still counts as our own.
+        const own = url.host === new URL(baseURL!).host;
+        if (/^(http|ws)s?:$/.test(url.protocol) && !own) foreign.push(url.href);
       });
       await use();
       expect(foreign, 'requests to other hosts').toEqual([]);

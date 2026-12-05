@@ -17,7 +17,7 @@ import { seedUser } from './test/fixtures';
  * learner on purpose, and act only on the caller's own rows. A new route fails the first test
  * until it is added here.
  */
-const ID_ROUTES: Record<string, 'probed' | string> = {
+const ID_ROUTES: Record<string, string> = {
   'DELETE /me/sessions/:id': 'probed',
   'POST /review-sessions/:id/answers': 'probed',
   'POST /lesson-sessions/:id/complete': 'probed',
