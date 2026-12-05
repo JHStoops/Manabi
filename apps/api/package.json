@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "jest --passWithNoTests",
     "test:coverage": "jest --coverage --passWithNoTests",
-    "generate:client": "tsx src/generateClient.ts"
+    "generate:client": "tsx src/generateClient.ts",
+    "perf:load": "tsx src/modules/perf/load.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",
