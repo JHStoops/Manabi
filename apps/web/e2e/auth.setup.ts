@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './sameOrigin';
 import { ADMIN_STATE } from '../playwright.config';
 
 // NFR-12: the API allows 10 sign-in attempts per 15 minutes, so the admin signs in once through
