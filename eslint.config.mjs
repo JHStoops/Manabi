@@ -114,6 +114,21 @@ export default tseslint.config(
     },
   },
   {
+    // NFR-60: every end-to-end test runs under the same-origin check in e2e/sameOrigin.ts.
+    files: ['apps/web/e2e/**/*.ts'],
+    ignores: ['apps/web/e2e/sameOrigin.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "ImportDeclaration[source.value='@playwright/test'] ImportSpecifier[imported.name='test']",
+          message: "Import test from './sameOrigin' so the spec fails on third-party requests.",
+        },
+      ],
+    },
+  },
+  {
     files: ['packages/lang-*/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [

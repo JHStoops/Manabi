@@ -1,18 +1,15 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './sameOrigin';
 
 // This spec mocks the session itself, so it does not start from the admin's.
 test.use({ storageState: { cookies: [], origins: [] } });
 
-// NFR-60: the production build requests nothing from other hosts. IF-03: tabs are at least 44 px.
+// NFR-60 (checked for every spec by ./sameOrigin): the app shell stays on its own origin.
+// IF-03: tabs are at least 44 px.
 for (const viewport of [
   { width: 360, height: 740 },
   { width: 1280, height: 800 },
 ]) {
-  test(`app shell at ${viewport.width} px stays on its own origin`, async ({ page, baseURL }) => {
-    const foreign: string[] = [];
-    page.on('request', (request) => {
-      if (new URL(request.url()).origin !== baseURL) foreign.push(request.url());
-    });
+  test(`app shell at ${viewport.width} px stays on its own origin`, async ({ page }) => {
     // No API runs here: answer the session request with a signed-in learner.
     await page.route('**/api/v1/me', (route) =>
       route.fulfill({ json: { role: 'learner', displayName: 'Test' } }),
@@ -35,6 +32,5 @@ for (const viewport of [
       await expect(tab).toBeFocused();
     }
     await expect(page.getByRole('heading', { name: 'Learn' })).toBeVisible();
-    expect(foreign).toEqual([]);
   });
 }
