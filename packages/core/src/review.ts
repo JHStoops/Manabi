@@ -20,11 +20,20 @@ export const REVIEW_SESSION_ITEMS = 20;
 /** Product Spec section 7: items of a kana lesson skip straight to stage 4 (Familiar). */
 export const KANA_LESSON_START_STAGE = 4;
 
+/** Product Spec section 7: above this many items due, the path suggests reviewing first. */
+export const REVIEW_FIRST_DUE = 150;
+
 /** FR-113: `GET /reviews/summary`: items due now and items coming due on each of the next 7 days. */
 export const reviewSummarySchema = z.object({
   dueNow: z.number().int().min(0),
   /** Today first, in the learner's time zone; an item counts on the day its first facet is due. */
   forecast: z.array(z.object({ date: localDateSchema, count: z.number().int().min(0) })).length(7),
+  /** FR-115: items the review cap still allows today (learner's local day). */
+  reviewsLeftToday: z.number().int().min(0),
+  /** FR-115: today's new items reached the new-item cap. A notice only; lessons still start. */
+  newItemCapReached: z.boolean(),
+  /** Product Spec section 7, FR-168: more than 150 due, so suggest reviewing first (never blocks). */
+  reviewFirst: z.boolean(),
 });
 export type ReviewSummary = z.infer<typeof reviewSummarySchema>;
 
@@ -92,3 +101,15 @@ export const reviewAnswerResultSchema = z.object({
   achievements: unlockedAchievementsSchema,
 });
 export type ReviewAnswerResult = z.infer<typeof reviewAnswerResultSchema>;
+
+/** FR-116: `PATCH /items/:key/progress`: send an item back to stage 1, or retire it (stage 8). */
+export const itemProgressRequestSchema = z.object({ action: z.enum(['reset', 'retire']) });
+export type ItemProgressRequest = z.infer<typeof itemProgressRequestSchema>;
+
+/** The item's facets after the change, as the library detail shows them. */
+export const itemProgressResultSchema = z.object({
+  facets: z.array(
+    z.object({ facet: typeIdSchema, stage: stageSchema, dueAt: timestampSchema.nullable() }),
+  ),
+});
+export type ItemProgressResult = z.infer<typeof itemProgressResultSchema>;

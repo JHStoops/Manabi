@@ -25,6 +25,7 @@ x-app: &app
     MEDIA_DIR: /media
     TTS_URL: http://tts:8880
     DATASETS_DIR: /datasets
+    DUMPS_DIR: /dumps
     SMTP_HOST: ${SMTP_HOST:-}
     SMTP_PORT: ${SMTP_PORT:-}
     SMTP_USER: ${SMTP_USER:-}
@@ -35,6 +36,8 @@ x-app: &app
     - ${MEDIA_DIR:-./media}:/media
     # Open datasets fetched with `node dist/download.js /datasets`, read by the import commands.
     - ${DATASETS_DIR:-./datasets}:/datasets
+    # FR-202: the worker writes "back up now" dumps here; the app reads sizes and the last time.
+    - ${DUMPS_DIR:-./dumps}:/dumps
   networks: [default, internal]
   depends_on:
     db:

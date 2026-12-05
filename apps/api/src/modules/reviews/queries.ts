@@ -350,6 +350,58 @@ export async function setItemStage(
   );
 }
 
+/**
+ * FR-116 (owner decision on #78): exercise types of the review_log rows a manual reset or retire
+ * writes. They are not answers, so review counts leave them out.
+ */
+export const MANUAL_LOG_TYPES = ['manual_reset', 'manual_retire'] as const;
+
+/**
+ * FR-115: the learner's settings, and what they did today (their local day at `now`): items
+ * reviewed (manual changes left out) and new items (items whose first entry was made today, so a
+ * facet gained later does not make an old item new).
+ */
+export function findTodaysCounts(
+  db: Queryable,
+  userId: number,
+  now: Date,
+): Promise<{ settings: unknown; reviewed: number; new_items: number } | null> {
+  return queryOne(
+    db,
+    `WITH u AS (
+       SELECT settings,
+              ($2::timestamptz AT TIME ZONE time_zone)::date::timestamp AT TIME ZONE time_zone
+                AS midnight
+         FROM users WHERE id = $1
+     )
+     SELECT u.settings,
+            (SELECT count(DISTINCT r.item_id)::int FROM review_log r
+              WHERE r.user_id = $1 AND r.answered_at >= u.midnight
+                AND r.exercise_type <> ALL($3::text[])) AS reviewed,
+            (SELECT count(*)::int FROM (
+               SELECT 1 FROM item_progress p WHERE p.user_id = $1
+                GROUP BY p.item_id HAVING min(p.created_at) >= u.midnight) n) AS new_items
+       FROM u`,
+    [userId, now, MANUAL_LOG_TYPES],
+  );
+}
+
+/** FR-116: the learner's entries for the item with this key, locked for this transaction. */
+export function lockItemEntries(
+  db: Queryable,
+  userId: number,
+  key: string,
+): Promise<ItemProgressRow[]> {
+  return query<ItemProgressRow>(
+    db,
+    `SELECT p.* FROM item_progress p JOIN items i ON i.id = p.item_id
+      WHERE p.user_id = $1 AND i.key = $2
+      ORDER BY p.facet
+      FOR UPDATE OF p`,
+    [userId, key],
+  );
+}
+
 /** FR-113: the learner's active items with a facet due at `now`. */
 export async function countDueItems(db: Queryable, userId: number, now: Date): Promise<number> {
   const row = await queryOne<{ count: number }>(

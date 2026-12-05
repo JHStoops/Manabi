@@ -17,9 +17,12 @@ beforeEach(() => {
   })) as unknown as typeof window.matchMedia;
 });
 
-const summary = (dueNow: number): ReviewSummary => ({
+const summary = (dueNow: number, reviewsLeftToday = 100): ReviewSummary => ({
   dueNow,
   forecast: Array.from({ length: 7 }, (_, i) => ({ date: `2026-11-${26 + (i % 5)}`, count: i })),
+  reviewsLeftToday,
+  newItemCapReached: false,
+  reviewFirst: false,
 });
 
 function show(body: ReviewSummary | Error) {
@@ -51,6 +54,13 @@ describe('ReviewPage', () => {
   it('offers no start when nothing is due', async () => {
     show(summary(0));
     expect(await screen.findByText('Nothing is due right now.')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Start review' })).toBeNull();
+  });
+
+  // FR-115
+  it('offers no start once the daily review cap is reached', async () => {
+    show(summary(12, 0));
+    expect(await screen.findByText(/today's review limit/)).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Start review' })).toBeNull();
   });
 

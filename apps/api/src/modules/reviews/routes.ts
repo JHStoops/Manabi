@@ -3,6 +3,9 @@ import {
   apiErrorSchema,
   emptyBodySchema,
   emptyQuerySchema,
+  itemProgressRequestSchema,
+  itemProgressResultSchema,
+  libraryItemKeyParamsSchema,
   reviewAnswerRequestSchema,
   reviewAnswerResultSchema,
   reviewSessionIdParamsSchema,
@@ -19,7 +22,10 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
     '/reviews/summary',
     {
       schema: {
-        summary: 'Items due now and a 7-day forecast',
+        summary: 'Items due now, a 7-day forecast and the daily caps',
+        description:
+          'Also what the daily review cap leaves today, whether the new-item cap is reached (a ' +
+          'notice only) and whether more than 150 are due, so the path suggests reviewing first.',
         tags: ['reviews'],
         querystring: emptyQuerySchema,
         response: { 200: reviewSummarySchema, 400: apiErrorSchema, 401: apiErrorSchema },
@@ -34,8 +40,9 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: {
         summary: 'Start a review session, or resume the unexpired one',
         description:
-          'Up to 20 due items, oldest due first, with one exercise per due facet. A session is ' +
-          'kept for 24 hours; starting again within that time returns it. 409 when nothing is due.',
+          'Up to 20 due items, oldest due first, with one exercise per due facet, and no more ' +
+          'than the daily review cap leaves. A session is kept for 24 hours; starting again ' +
+          "within that time returns it. 409 when nothing is due or today's cap is reached.",
         tags: ['reviews'],
         querystring: emptyQuerySchema,
         body: emptyBodySchema,
@@ -79,6 +86,36 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
         app.db,
         scopedUserId(request),
         request.params.id,
+        request.body,
+        app.config.srsIntervalHours,
+      ),
+  );
+  // FR-116
+  app.patch(
+    '/items/:key/progress',
+    {
+      schema: {
+        summary: 'Send an item back to stage 1, or retire it',
+        description:
+          'Moves every facet of the item together and logs the change in the review log. 404 ' +
+          "when the item is not in the learner's reviews.",
+        tags: ['reviews'],
+        querystring: emptyQuerySchema,
+        params: libraryItemKeyParamsSchema,
+        body: itemProgressRequestSchema,
+        response: {
+          200: itemProgressResultSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request) =>
+      reviews.setItemProgress(
+        app.db,
+        scopedUserId(request),
+        request.params.key,
         request.body,
         app.config.srsIntervalHours,
       ),

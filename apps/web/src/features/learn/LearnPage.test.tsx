@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
-import type { CourseListEntry, CoursePath, User, UserStats } from '@manabi/core';
+import type { CourseListEntry, CoursePath, ReviewSummary, User, UserStats } from '@manabi/core';
 import '../../i18n';
 import { ApiContext, SessionProvider, useSettings } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
@@ -84,17 +84,27 @@ const stats: UserStats = {
   booster: null,
 };
 
-function fakeApi(courses: CourseListEntry[], userStats = stats) {
+const quiet: ReviewSummary = {
+  dueNow: 3,
+  forecast: [],
+  reviewsLeftToday: 100,
+  newItemCapReached: false,
+  reviewFirst: false,
+};
+
+function fakeApi(courses: CourseListEntry[], userStats = stats, summary = quiet) {
   return {
     GET: jest.fn((path: string, init?: { params: { path: { id: string } } }) =>
       Promise.resolve(
-        path === '/api/v1/me'
-          ? ({ id: 1, settings: learnerSettingsSchema.parse({}) } as User)
-          : path === '/api/v1/courses'
-            ? { courses }
-            : path === '/api/v1/me/stats'
-              ? userStats
-              : paths[init!.params.path.id],
+        path === '/api/v1/reviews/summary'
+          ? summary
+          : path === '/api/v1/me'
+            ? ({ id: 1, settings: learnerSettingsSchema.parse({}) } as User)
+            : path === '/api/v1/courses'
+              ? { courses }
+              : path === '/api/v1/me/stats'
+                ? userStats
+                : paths[init!.params.path.id],
       ),
     ),
     POST: jest.fn(() => Promise.resolve({ ...spanish, active: true })),
@@ -281,6 +291,32 @@ describe('LearnPage', () => {
       }),
     );
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Spanish');
+  });
+
+  // FR-115, FR-168: the notices suggest, but every open lesson still starts.
+  it('suggests reviewing first above 150 due and notes the new-item cap, without locking lessons', async () => {
+    show(
+      fakeApi([japanese], stats, {
+        ...quiet,
+        dueNow: 151,
+        reviewFirst: true,
+        newItemCapReached: true,
+      }),
+    );
+    expect((await screen.findByText(/151 reviews are due/)).getAttribute('role')).toBe('status');
+    expect(screen.getByRole('link', { name: 'Go to reviews' }).getAttribute('href')).toBe(
+      '/review',
+    );
+    expect(screen.getByText(/today's limit of new items/)).toBeTruthy();
+    fireEvent.click(await screen.findByRole('button', { name: /^Numbers/ }));
+    expect(await screen.findByText('lesson intro')).toBeTruthy();
+  });
+
+  it('shows no notices on a quiet day', async () => {
+    show(fakeApi([japanese]));
+    await screen.findByRole('button', { name: /^Greetings/ });
+    expect(screen.queryByText(/reviews are due/)).toBeNull();
+    expect(screen.queryByText(/limit of new items/)).toBeNull();
   });
 
   it('says so when the learner has no course', async () => {
