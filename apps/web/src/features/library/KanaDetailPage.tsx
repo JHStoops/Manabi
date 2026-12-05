@@ -14,6 +14,7 @@ import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
+import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji library: "The same stroke animation, trace
@@ -174,6 +175,7 @@ export default function KanaDetailPage() {
           </ul>
         </section>
       )}
+      <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
     </Page>
   );
 }

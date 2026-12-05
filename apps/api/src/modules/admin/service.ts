@@ -1,5 +1,7 @@
 import type { Pool } from 'pg';
 import type {
+  AdminActivity,
+  AdminSystem,
   AdminUser,
   CreateInviteResponse,
   ImportRun,
@@ -26,11 +28,13 @@ import {
   toUser,
 } from '../auth/service';
 import { defaultDatasetFile } from '../imports/service';
+import { folderBytes, lastDumpAt } from './backup';
 import * as q from './queries';
 import type { AdminUserRow } from './queries';
 import type { ImportRunRow } from './rows';
 
-// The admin console (Product Spec section 11): users, invites and dataset imports.
+// The admin console (Product Spec section 11): users, invites, dataset imports, activity and
+// system.
 
 function toAdminUser(row: AdminUserRow): AdminUser {
   return {
@@ -174,6 +178,53 @@ export async function startImport(jobs: JobQueue, body: StartImportRequest): Pro
       ? { courseKey }
       : { courseKey, file: body.file ?? defaultDatasetFile(importer) };
   const jobId = await jobs.enqueue(`import-${importer}`, data);
+  if (!jobId) {
+    throw new AppError('service_unavailable', 'The job queue is unavailable; try again later');
+  }
+  return jobId;
+}
+
+/** FR-201: days of activity the console shows. */
+export const ACTIVITY_DAYS = 14;
+
+/** FR-201 */
+export async function getActivity(db: Queryable): Promise<AdminActivity> {
+  const [days, openAnswerReports] = await Promise.all([
+    q.activityByDay(db, ACTIVITY_DAYS),
+    q.countOpenAnswerReports(db),
+  ]);
+  return {
+    days: days.map((d) => ({
+      date: d.date,
+      activeLearners: d.active_learners,
+      lessonsCompleted: d.lessons_completed,
+      reviewsCompleted: d.reviews_completed,
+    })),
+    openAnswerReports,
+  };
+}
+
+/** FR-202: version, storage used and the newest dump. */
+export async function getSystem(
+  db: Queryable,
+  config: { appVersion: string; mediaDir: string; dumpsDir: string },
+): Promise<AdminSystem> {
+  const [databaseBytes, mediaBytes, backupsBytes, last] = await Promise.all([
+    q.databaseBytes(db),
+    folderBytes(config.mediaDir),
+    folderBytes(config.dumpsDir),
+    lastDumpAt(config.dumpsDir),
+  ]);
+  return {
+    version: config.appVersion,
+    storage: { databaseBytes, mediaBytes, backupsBytes },
+    lastBackupAt: last?.toISOString() ?? null,
+  };
+}
+
+/** FR-202: sends the backup job to the worker. */
+export async function startBackup(jobs: JobQueue): Promise<string> {
+  const jobId = await jobs.enqueue('backup');
   if (!jobId) {
     throw new AppError('service_unavailable', 'The job queue is unavailable; try again later');
   }

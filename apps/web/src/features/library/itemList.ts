@@ -1,0 +1,181 @@
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import styled from '@emotion/styled';
+import { useTranslation } from 'react-i18next';
+import type { LibraryItem, LibraryItemsQuery } from '@manabi/core';
+import { useApi } from '../../state/session';
+import { tapTarget } from '../../theme';
+import { apiErrorMessage } from '../auth/ui';
+
+// The paged, server-filtered item lists of the Library (FR-075 kanji and kana grid, FR-101
+// vocabulary list): their search and filter bar, the course's levels, and the GET /items pages.
+
+export const PAGE_SIZE = 100;
+export const SEARCH_DELAY_MS = 300;
+
+export const Controls = styled.form`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme }) => theme.spacing(2)};
+  margin-bottom: ${({ theme }) => theme.spacing(4)};
+  label {
+    display: flex;
+    flex-direction: column;
+    font-size: ${({ theme }) => theme.fontSizes.small};
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+  input,
+  select,
+  button {
+    ${({ theme }) => tapTarget(theme)};
+    box-sizing: border-box;
+    padding: 0 ${({ theme }) => theme.spacing(3)};
+    border-radius: ${({ theme }) => theme.radii.small};
+    border: 1px solid ${({ theme }) => theme.colors.border};
+    background: ${({ theme }) => theme.colors.surface};
+    color: ${({ theme }) => theme.colors.text};
+    font-size: ${({ theme }) => theme.fontSizes.body};
+  }
+  input[type='number'] {
+    width: 6rem;
+  }
+  input[name='radical'] {
+    width: 5rem;
+  }
+`;
+
+interface ListState {
+  /** The query the items belong to, as JSON. */
+  forQuery: string;
+  /**
+   * Counts every 'start'. A response carries the generation it was asked in and is dropped
+   * unless it still matches, even when a later round asked the very same query.
+   */
+  generation: number;
+  items: LibraryItem[];
+  nextCursor: string | null;
+  loading: boolean;
+  problem: string | null;
+}
+
+type ListAction =
+  | { type: 'start'; forQuery: string }
+  | { type: 'more' }
+  | { type: 'page'; generation: number; items: LibraryItem[]; nextCursor: string | null }
+  | { type: 'failed'; generation: number; problem: string };
+
+const initialList: ListState = {
+  forQuery: '',
+  generation: 0,
+  items: [],
+  nextCursor: null,
+  loading: true,
+  problem: null,
+};
+
+function listReducer(state: ListState, action: ListAction): ListState {
+  switch (action.type) {
+    case 'start':
+      return { ...initialList, forQuery: action.forQuery, generation: state.generation + 1 };
+    case 'more':
+      return { ...state, loading: true, problem: null };
+    case 'page':
+      if (action.generation !== state.generation) return state;
+      return {
+        ...state,
+        items: [...state.items, ...action.items],
+        nextCursor: action.nextCursor,
+        loading: false,
+      };
+    case 'failed':
+      if (action.generation !== state.generation) return state;
+      return { ...state, loading: false, problem: action.problem };
+  }
+}
+
+/** Waits until `value` has stopped changing for `ms`, so typing does not fire a search per key. */
+export function useDebounced<T>(value: T, ms: number): T {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), ms);
+    return () => clearTimeout(timer);
+  }, [value, ms]);
+  return settled;
+}
+
+/** The course's levels in section order, for a level filter; empty until (or unless) loaded. */
+export function useCourseLevels(courseId: number | null): string[] {
+  const api = useApi();
+  const [levels, setLevels] = useState<string[]>([]);
+  useEffect(() => {
+    if (courseId === null) return;
+    let current = true;
+    api.GET('/api/v1/courses/{id}/path', { params: { path: { id: String(courseId) } } }).then(
+      (path) => current && setLevels([...new Set(path.sections.map((s) => s.levelCode))]),
+      // Without the path the level filter only offers "all levels"; the list still works.
+      () => current && setLevels([]),
+    );
+    return () => {
+      current = false;
+    };
+  }, [api, courseId]);
+  return levels;
+}
+
+/**
+ * The items for `query` (null: none yet), a page at a time. `loadMore` asks for the next page
+ * once; after a failure it waits for `retry`.
+ */
+export function useItemList(query: Omit<LibraryItemsQuery, 'cursor'> | null) {
+  const { t } = useTranslation();
+  const api = useApi();
+  const [list, dispatch] = useReducer(listReducer, initialList);
+  // The page last asked for, as "generation:cursor", so one page is never requested twice.
+  const requested = useRef('');
+  const queryKey = JSON.stringify(query);
+
+  const fetchPage = useCallback(
+    (forQuery: string, generation: number, cursor: string | undefined) => {
+      const params = { ...(JSON.parse(forQuery) as LibraryItemsQuery), cursor };
+      api.GET('/api/v1/items', { params: { query: params } }).then(
+        (page) => dispatch({ type: 'page', generation, ...page }),
+        (error) => dispatch({ type: 'failed', generation, problem: apiErrorMessage(t, error) }),
+      );
+    },
+    [api, t],
+  );
+
+  // A new query starts a new generation; its first page is fetched once the reducer has it.
+  useEffect(() => {
+    if (queryKey !== 'null') dispatch({ type: 'start', forQuery: queryKey });
+  }, [queryKey]);
+  useEffect(() => {
+    if (list.generation === 0 || list.items.length > 0 || !list.loading) return;
+    const key = `${list.generation}:`;
+    if (requested.current === key) return;
+    requested.current = key;
+    fetchPage(list.forQuery, list.generation, undefined);
+  }, [list.generation, list.forQuery, list.items.length, list.loading, fetchPage]);
+
+  /** The next page, or after a failure the page that failed. */
+  const fetchNext = useCallback(() => {
+    if (list.loading || list.nextCursor === null) return;
+    requested.current = `${list.generation}:${list.nextCursor}`;
+    dispatch({ type: 'more' });
+    fetchPage(list.forQuery, list.generation, list.nextCursor);
+  }, [list.loading, list.nextCursor, list.generation, list.forQuery, fetchPage]);
+
+  const loadMore = useCallback(() => {
+    // A failed page waits for the learner's Retry instead of being asked for in a loop.
+    if (list.problem || requested.current === `${list.generation}:${list.nextCursor}`) return;
+    fetchNext();
+  }, [list.problem, list.generation, list.nextCursor, fetchNext]);
+
+  const retry = () => {
+    if (list.items.length === 0) {
+      // The first page failed: ask for it again in a fresh generation.
+      dispatch({ type: 'start', forQuery: list.forQuery });
+    } else fetchNext();
+  };
+
+  return { list, loadMore, retry };
+}

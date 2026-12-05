@@ -121,6 +121,41 @@ export type ImportRun = z.infer<typeof importRunSchema>;
 
 export const importRunListSchema = z.object({ runs: z.array(importRunSchema) });
 
+/** FR-201: one day of activity on the server's calendar. */
+export const activityDaySchema = z.object({
+  date: localDateSchema,
+  /** Learners who earned XP that day. */
+  activeLearners: z.number().int().nonnegative(),
+  /** First completions of a lesson. */
+  lessonsCompleted: z.number().int().nonnegative(),
+  /** Review answers recorded. */
+  reviewsCompleted: z.number().int().nonnegative(),
+});
+export type ActivityDay = z.infer<typeof activityDaySchema>;
+
+/** FR-201: `GET /admin/activity`, the last 14 days (newest first) and the open answer reports. */
+export const adminActivitySchema = z.object({
+  days: z.array(activityDaySchema),
+  openAnswerReports: z.number().int().nonnegative(),
+});
+export type AdminActivity = z.infer<typeof adminActivitySchema>;
+
+/** FR-202: `GET /admin/system`. */
+export const adminSystemSchema = z.object({
+  version: z.string(),
+  storage: z.object({
+    databaseBytes: z.number().int().nonnegative(),
+    mediaBytes: z.number().int().nonnegative(),
+    backupsBytes: z.number().int().nonnegative(),
+  }),
+  /** The newest dump in the dumps folder (nightly or on request); null when there is none. */
+  lastBackupAt: timestampSchema.nullable(),
+});
+export type AdminSystem = z.infer<typeof adminSystemSchema>;
+
+/** FR-202: `POST /admin/backups`, the worker job that writes the dump. */
+export const startBackupResponseSchema = z.object({ jobId: z.string() });
+
 /** FR-005: `POST /auth/password-reset`, a username or email to send a reset link to. */
 export const passwordResetRequestSchema = z.object({
   identifier: z.string().trim().min(1).max(254),

@@ -4,6 +4,8 @@ import {
   defineRequestSchema,
   defineResultSchema,
   emptyQuerySchema,
+  itemNoteRequestSchema,
+  itemNoteSchema,
   libraryItemDetailSchema,
   libraryItemKeyParamsSchema,
   libraryItemPageSchema,
@@ -53,6 +55,28 @@ export const libraryRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) => library.getItem(app.db, requireAuth(request), request.params.key),
+  );
+  // FR-076, NFR-14
+  app.put(
+    '/items/:key/note',
+    {
+      schema: {
+        summary: "Save the caller's private note on an item",
+        description: 'A blank body clears the note. Only the caller ever reads it back.',
+        tags: ['library'],
+        params: libraryItemKeyParamsSchema,
+        querystring: emptyQuerySchema,
+        body: itemNoteRequestSchema,
+        response: {
+          200: itemNoteSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request) =>
+      library.setNote(app.db, requireAuth(request), request.params.key, request.body),
   );
   // FR-093, DR-12 (#76)
   app.post(

@@ -16,6 +16,7 @@ const item = (stage: number | null) =>
     data: {},
     stage,
     taught: true,
+    note: null,
     facets: [],
     links: [],
     sentences: [],

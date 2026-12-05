@@ -11,6 +11,7 @@ import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plug
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
+import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 import { useApi } from '../../state/session';
 
@@ -127,6 +128,7 @@ export default function WordPage() {
           </KanjiList>
         </section>
       )}
+      <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
     </SpeechProvider>
   );
 }

@@ -20,6 +20,7 @@ const KanaDetailPage = lazy(() => import('./features/library/KanaDetailPage'));
 const GrammarReferencePage = lazy(() => import('./features/library/GrammarReferencePage'));
 const GrammarPointPage = lazy(() => import('./features/library/GrammarPointPage'));
 const WordPage = lazy(() => import('./features/library/WordPage'));
+const VocabularyPage = lazy(() => import('./features/library/VocabularyPage'));
 const SocialPage = lazy(() => import('./features/social/SocialPage'));
 const ProfilePage = lazy(() => import('./features/profile/ProfilePage'));
 const AdminPage = lazy(() => import('./features/admin/AdminPage'));
@@ -214,6 +215,7 @@ export function App() {
             <Route path="/library/kana/:key" element={<KanaDetailPage />} />
             <Route path="/library/grammar" element={<GrammarReferencePage />} />
             <Route path="/library/grammar/:key" element={<GrammarPointPage />} />
+            <Route path="/library/words" element={<VocabularyPage />} />
             <Route path="/library/words/:key" element={<WordPage />} />
             <Route path="/social" element={<SocialPage />} />
             <Route path="/profile" element={<ProfilePage />} />
