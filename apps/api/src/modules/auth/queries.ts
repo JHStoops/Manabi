@@ -318,3 +318,86 @@ export async function markPasswordResetsUsed(db: Queryable, userId: number): Pro
     [userId],
   );
 }
+
+/** FR-008, DR-07: forgets the address of the invites a deleted account accepted. */
+export async function clearInviteEmailsOf(db: Queryable, userId: number): Promise<void> {
+  await query(db, `UPDATE invites SET email = NULL WHERE used_by = $1`, [userId]);
+}
+
+/** DR-10: makes the export's reads one consistent snapshot; the first statement of its transaction. */
+export async function readOnlySnapshot(db: Queryable): Promise<void> {
+  await query(db, `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY`);
+}
+
+// DR-10: the rows of a learner's export, by stable key and oldest first.
+
+export function exportCourses(db: Queryable, userId: number) {
+  return query<{ course: string; startedAt: Date; totalXp: number; level: number }>(
+    db,
+    `SELECT c.key AS course, e.started_at AS "startedAt", e.total_xp AS "totalXp", e.level
+       FROM enrollments e JOIN courses c ON c.id = e.course_id
+      WHERE e.user_id = $1 ORDER BY e.started_at, c.key`,
+    [userId],
+  );
+}
+
+export function exportLessonProgress(db: Queryable, userId: number) {
+  return query<{ lesson: string; completedAt: Date; bestAccuracy: number; timesCompleted: number }>(
+    db,
+    `SELECT l.key AS lesson, p.completed_at AS "completedAt", p.best_accuracy AS "bestAccuracy",
+            p.times_completed AS "timesCompleted"
+       FROM lesson_progress p JOIN lessons l ON l.id = p.lesson_id
+      WHERE p.user_id = $1 ORDER BY p.completed_at, l.key`,
+    [userId],
+  );
+}
+
+export function exportItemStages(db: Queryable, userId: number) {
+  return query<{
+    item: string;
+    facet: string;
+    stage: number;
+    dueAt: Date | null;
+    lastReviewedAt: Date | null;
+    correctCount: number;
+    wrongCount: number;
+  }>(
+    db,
+    `SELECT i.key AS item, p.facet, p.stage, p.due_at AS "dueAt",
+            p.last_reviewed_at AS "lastReviewedAt", p.correct_count AS "correctCount",
+            p.wrong_count AS "wrongCount"
+       FROM item_progress p JOIN items i ON i.id = p.item_id
+      WHERE p.user_id = $1 ORDER BY i.key, p.facet`,
+    [userId],
+  );
+}
+
+export function exportXpHistory(db: Queryable, userId: number) {
+  return query<{
+    course: string;
+    amount: number;
+    baseAmount: number;
+    multiplier: number;
+    reason: string;
+    earnedAt: Date;
+    localDate: string;
+  }>(
+    db,
+    `SELECT c.key AS course, x.amount, x.base_amount AS "baseAmount",
+            x.multiplier::float8 AS multiplier, x.reason, x.earned_at AS "earnedAt",
+            x.local_date::text AS "localDate"
+       FROM xp_events x JOIN courses c ON c.id = x.course_id
+      WHERE x.user_id = $1 ORDER BY x.earned_at, x.id`,
+    [userId],
+  );
+}
+
+export function exportNotes(db: Queryable, userId: number) {
+  return query<{ item: string; body: string; updatedAt: Date }>(
+    db,
+    `SELECT i.key AS item, n.body, n.updated_at AS "updatedAt"
+       FROM user_notes n JOIN items i ON i.id = n.item_id
+      WHERE n.user_id = $1 ORDER BY i.key`,
+    [userId],
+  );
+}

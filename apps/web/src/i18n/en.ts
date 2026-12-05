@@ -30,7 +30,14 @@ export const en = {
       display: 'Display',
       soundMotion: 'Sound and motion',
       social: 'Social',
+      data: 'Data',
     },
+    // FR-008: the Data group.
+    exportData: 'Export my progress',
+    deleteWarning:
+      'Deleting your account removes your progress, notes, follows and history for good. It cannot be undone.',
+    deletePassword: 'Your password',
+    deleteAccount: 'Delete my account',
     avatarColor: 'Avatar color',
     avatarInitial: 'Avatar initial (leave empty to use your name)',
     badInitial: 'Use one character, or leave this empty.',

@@ -1454,7 +1454,202 @@ export interface paths {
     };
     put?: never;
     post?: never;
-    delete?: never;
+    /**
+     * Delete your account and all your data; needs your password
+     * @description Removes your sessions, progress, logs, notes, follows and nudges, and anonymizes your answer reports. 409 for the only admin.
+     */
+    delete: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': {
+            password: string;
+          };
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        429: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
     options?: never;
     head?: never;
     /** Change your display name or settings */
@@ -1649,6 +1844,205 @@ export interface paths {
         };
       };
     };
+    trace?: never;
+  };
+  '/api/v1/me/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Download your data as JSON (docs/export-format.md) */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              /** @enum {string} */
+              format: 'manabi-export';
+              /** @enum {number} */
+              version: 1;
+              /** Format: date-time */
+              exportedAt: string;
+              profile: {
+                username: string;
+                displayName: string;
+                email: string | null;
+                /** @enum {string} */
+                role: 'admin' | 'learner';
+                timeZone: string;
+                /** Format: date-time */
+                createdAt: string;
+              };
+              settings: {
+                /** @default null */
+                avatarColor: string | null;
+                /** @default null */
+                avatarInitial: string | null;
+                /** @default 20 */
+                dailyGoal: 10 | 20 | 30 | 50;
+                /** @default 20 */
+                newItemCap: number;
+                /** @default 100 */
+                reviewCap: number;
+                /** @default true */
+                drawingExercises: boolean;
+                /** @default false */
+                preferWordBank: boolean;
+                /**
+                 * @default sakura
+                 * @enum {string}
+                 */
+                theme: 'sakura' | 'matcha' | 'umi' | 'yuyake' | 'sumi';
+                /**
+                 * @default system
+                 * @enum {string}
+                 */
+                colorMode: 'system' | 'light' | 'dark';
+                /**
+                 * @default unlearned
+                 * @enum {string}
+                 */
+                readingAnnotations: 'always' | 'unlearned' | 'never';
+                /**
+                 * @default normal
+                 * @enum {string}
+                 */
+                targetTextSize: 'normal' | 'large';
+                /** @default true */
+                soundEffects: boolean;
+                /** @default true */
+                audioAutoplay: boolean;
+                /** @default false */
+                reducedMotion: boolean;
+                /** @default true */
+                appearOnLeaderboard: boolean;
+                /** @default true */
+                allowNudges: boolean;
+                /** @default null */
+                activeCourseId: number | null;
+              };
+              courses: {
+                course: string;
+                /** Format: date-time */
+                startedAt: string;
+                totalXp: number;
+                level: number;
+              }[];
+              lessonProgress: {
+                lesson: string;
+                /** Format: date-time */
+                completedAt: string;
+                bestAccuracy: number;
+                timesCompleted: number;
+              }[];
+              itemStages: {
+                item: string;
+                facet: string;
+                stage: number;
+                /** Format: date-time */
+                dueAt: string | null;
+                /** Format: date-time */
+                lastReviewedAt: string | null;
+                correctCount: number;
+                wrongCount: number;
+              }[];
+              xpHistory: {
+                course: string;
+                amount: number;
+                baseAmount: number;
+                multiplier: number;
+                reason: string;
+                /** Format: date-time */
+                earnedAt: string;
+                /** Format: date */
+                localDate: string;
+              }[];
+              notes: {
+                item: string;
+                body: string;
+                /** Format: date-time */
+                updatedAt: string;
+              }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   '/api/v1/me/sessions': {

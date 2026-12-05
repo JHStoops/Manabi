@@ -1,9 +1,11 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
   acceptInviteRequestSchema,
+  accountExportSchema,
   apiErrorSchema,
   authResponseSchema,
   changePasswordRequestSchema,
+  deleteMeRequestSchema,
   emptyBodySchema,
   emptyQuerySchema,
   loginRequestSchema,
@@ -224,6 +226,51 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) => auth.updateMe(app.db, requireAuth(request), request.body),
+  );
+
+  // FR-008, DR-10, NFR-14
+  app.get(
+    '/me/export',
+    {
+      schema: {
+        summary: 'Download your data as JSON (docs/export-format.md)',
+        tags: ['auth'],
+        querystring: emptyQuerySchema,
+        response: { 200: accountExportSchema, 401: apiErrorSchema, 403: apiErrorSchema },
+      },
+    },
+    async (request, reply) => {
+      reply.header('content-disposition', 'attachment; filename="manabi-export.json"');
+      return auth.exportMe(app.db, requireAuth(request));
+    },
+  );
+
+  // FR-008, DR-07, NFR-14
+  app.delete(
+    '/me',
+    {
+      schema: {
+        summary: 'Delete your account and all your data; needs your password',
+        description:
+          'Removes your sessions, progress, logs, notes, follows and nudges, and anonymizes ' +
+          'your answer reports. 409 for the only admin.',
+        tags: ['auth'],
+        querystring: emptyQuerySchema,
+        body: deleteMeRequestSchema,
+        response: { 204: noContent, ...errors },
+      },
+    },
+    async (request, reply) => {
+      await auth.deleteMe(
+        app.db,
+        app.attemptLimiter,
+        request.ip,
+        requireAuth(request),
+        request.body,
+      );
+      clearSessionCookie(request, reply);
+      return reply.status(204).send(null);
+    },
   );
 
   // FR-004

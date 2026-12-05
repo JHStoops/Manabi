@@ -10,3 +10,7 @@ The four planning documents for Manabi, as Markdown copies in this folder. Each 
 The two diagrams (the app map in the Product Spec and the architecture diagram in the Software Design Document) exist only in the live versions.
 
 When documents disagree, the Software Requirements Specification (SRS) is authoritative.
+
+Reference:
+
+- [Learner export format](export-format.md): the JSON that `GET /me/export` returns (FR-008, DR-10).

@@ -104,3 +104,7 @@ export type SessionList = z.infer<typeof sessionListSchema>;
 
 /** `DELETE /me/sessions/:id`. */
 export const sessionParamsSchema = z.object({ id: idParamSchema });
+
+/** FR-008, DR-07: `DELETE /me` asks for the password before deleting the account. */
+export const deleteMeRequestSchema = z.object({ password: passwordAttemptSchema }).strict();
+export type DeleteMeRequest = z.infer<typeof deleteMeRequestSchema>;
