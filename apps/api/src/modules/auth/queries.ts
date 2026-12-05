@@ -319,16 +319,14 @@ export async function markPasswordResetsUsed(db: Queryable, userId: number): Pro
   );
 }
 
-/**
- * FR-008: whether another admin remains, locking every admin row until the transaction ends so
- * two admins deleting themselves at once cannot both pass (owner decision on #74).
- */
-export async function otherAdminExists(db: Queryable, userId: number): Promise<boolean> {
-  const admins = await query<{ id: number }>(
-    db,
-    `SELECT id FROM users WHERE role = 'admin' ORDER BY id FOR UPDATE`,
-  );
-  return admins.some((a) => a.id !== userId);
+/** FR-008, DR-07: forgets the address of the invites a deleted account accepted. */
+export async function clearInviteEmailsOf(db: Queryable, userId: number): Promise<void> {
+  await query(db, `UPDATE invites SET email = NULL WHERE used_by = $1`, [userId]);
+}
+
+/** DR-10: makes the export's reads one consistent snapshot; the first statement of its transaction. */
+export async function readOnlySnapshot(db: Queryable): Promise<void> {
+  await query(db, `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY`);
 }
 
 // DR-10: the rows of a learner's export, by stable key and oldest first.

@@ -30,7 +30,9 @@ export default function DataSettings() {
   return (
     <section aria-labelledby="data-settings">
       <h2 id="data-settings">{t('profile.groups.data')}</h2>
-      {/* The server sends it as an attachment, so the browser saves it instead of navigating. */}
+      {/* The server sends it as an attachment, so the browser saves it instead of navigating.
+          shortcut: a failed export (session expired) is saved as the file too; fetch it and show
+          the error if learners hit that. */}
       <p>
         <a href="/api/v1/me/export" download="manabi-export.json">
           {t('profile.exportData')}

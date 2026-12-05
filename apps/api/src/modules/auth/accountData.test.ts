@@ -170,6 +170,11 @@ describeWithDb('account data API', () => {
        VALUES ($1, 'meaning_choice', '{}', 'generated') RETURNING id`,
       [itemId],
     );
+    await sql(
+      `INSERT INTO invites (token_hash, email, expires_at, used_by, used_at)
+       VALUES (repeat('a', 64), 'ann@example.com', now() + interval '7 days', $1, now())`,
+      [ann.userId],
+    );
     const [report] = await sql<{ id: number }>(
       `INSERT INTO answer_reports (user_id, exercise_id, exercise_type, exercise_payload, given_answer)
        VALUES ($1, $2, 'meaning_choice', '{}', 'aqua') RETURNING id`,
@@ -209,14 +214,24 @@ describeWithDb('account data API', () => {
     expect(await sql(`SELECT user_id FROM answer_reports WHERE id = $1`, [report!.id])).toEqual([
       { user_id: null },
     ]);
+    // FR-008: no personal data stays behind, including the address the invite went to.
+    expect(await sql(`SELECT email FROM invites`)).toEqual([{ email: null }]);
     // Bob keeps his own data.
     expect(await sql(`SELECT 1 FROM xp_events WHERE user_id = $1`, [bob.userId])).toHaveLength(1);
     expect(await sql(`SELECT 1 FROM user_notes WHERE user_id = $1`, [bob.userId])).toHaveLength(1);
   });
 
-  it('refuses to delete the only admin, and allows it once another admin exists', async () => {
+  it('refuses to delete the only enabled admin, and allows it once another exists', async () => {
     const root = await signIn('root', 'admin');
-    expect((await deleteMe(root.session, PASSWORD)).statusCode).toBe(409);
+    const old = await seedUser(pool(), { username: 'old', role: 'admin' });
+    await sql(`UPDATE users SET disabled_at = now() WHERE id = $1`, [old.id]);
+    // A disabled admin cannot sign in, so it does not count (FR-200's rule).
+    const refused = await deleteMe(root.session, PASSWORD);
+    expect(refused.statusCode).toBe(409);
+    expect(await sql(`SELECT 1 FROM users WHERE id = $1`, [root.userId])).toHaveLength(1);
+    expect(
+      (await app.inject({ method: 'GET', url: '/api/v1/me', ...root.session })).statusCode,
+    ).toBe(200);
     await seedUser(pool(), { username: 'second', role: 'admin' });
     expect((await deleteMe(root.session, PASSWORD)).statusCode).toBe(204);
   });

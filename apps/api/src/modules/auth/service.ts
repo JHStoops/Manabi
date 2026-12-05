@@ -28,6 +28,7 @@ import {
   verifyDummyPassword,
   verifyPassword,
 } from './passwords';
+import { lockEnabledAdmins } from '../admin/queries';
 import * as q from './queries';
 import type { InviteRow, SessionRow, UserRow } from './rows';
 import { hashToken, newToken } from './tokens';
@@ -402,15 +403,19 @@ export async function updateMe(
 const iso = (d: Date | null) => d?.toISOString() ?? null;
 
 /** FR-008, DR-10, NFR-14: the caller's own data as documented in docs/export-format.md. */
-export async function exportMe(db: Queryable, auth: AuthContext): Promise<AccountExport> {
+export async function exportMe(pool: Pool, auth: AuthContext): Promise<AccountExport> {
   const user = toUser(auth.user);
-  const [courses, lessons, stages, xp, notes] = await Promise.all([
-    q.exportCourses(db, auth.userId),
-    q.exportLessonProgress(db, auth.userId),
-    q.exportItemStages(db, auth.userId),
-    q.exportXpHistory(db, auth.userId),
-    q.exportNotes(db, auth.userId),
-  ]);
+  // One snapshot, so XP totals match the XP history even while a lesson completes elsewhere.
+  const { courses, lessons, stages, xp, notes } = await withTransaction(pool, async (db) => {
+    await q.readOnlySnapshot(db);
+    return {
+      courses: await q.exportCourses(db, auth.userId),
+      lessons: await q.exportLessonProgress(db, auth.userId),
+      stages: await q.exportItemStages(db, auth.userId),
+      xp: await q.exportXpHistory(db, auth.userId),
+      notes: await q.exportNotes(db, auth.userId),
+    };
+  });
   return {
     format: 'manabi-export',
     version: 1,
@@ -439,7 +444,8 @@ export async function exportMe(db: Queryable, auth: AuthContext): Promise<Accoun
 /**
  * FR-008, DR-07: deletes the caller's account after checking the password. Foreign keys remove
  * everything that references the user and anonymize their answer reports (see `deleteUser`).
- * The only admin cannot delete themselves (owner decision on #74).
+ * The only enabled admin cannot delete themselves (owner decision on #74). FR-008's "all personal
+ * data" also covers the email address on the invite the account accepted.
  */
 export async function deleteMe(
   pool: Pool,
@@ -455,9 +461,14 @@ export async function deleteMe(
     ]);
   }
   await withTransaction(pool, async (client) => {
-    if (auth.user.role === 'admin' && !(await q.otherAdminExists(client, auth.userId))) {
+    // FR-200's rule: a disabled admin cannot sign in, so it does not count.
+    if (
+      auth.user.role === 'admin' &&
+      !(await lockEnabledAdmins(client)).some((id) => id !== auth.userId)
+    ) {
       throw new AppError('conflict', 'Make another admin before deleting the only admin account');
     }
+    await q.clearInviteEmailsOf(client, auth.userId);
     await q.deleteUser(client, auth.userId);
   });
 }

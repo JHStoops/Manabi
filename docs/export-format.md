@@ -132,4 +132,4 @@ The learner settings exactly as `GET /api/v1/me` returns them (`learnerSettingsS
 
 ## Deleting an account
 
-`DELETE /api/v1/me` with `{ "password": "..." }` deletes the account (FR-008, DR-07): its sessions, progress, review log, XP history, notes, follows and nudges go with it, and its answer reports stay without the reporter. The only admin cannot delete their own account (409); make another admin first.
+`DELETE /api/v1/me` with `{ "password": "..." }` deletes the account (FR-008, DR-07): its sessions, progress, review log, XP history, notes, follows and nudges go with it, its answer reports stay without the reporter, and the invite it accepted forgets the email address. The only enabled admin cannot delete their own account (409); make another admin first.
