@@ -47,7 +47,7 @@ const detail = (links: unknown[], stage: number | null = 3) => ({
       text: '日本へ行く',
       translation: 'I go to Japan.',
       tokens: [{ surface: '日本', base: '日本', reading: 'にほん' }],
-      attribution: null,
+      credit: null,
     },
   ],
 });

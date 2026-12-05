@@ -12,6 +12,7 @@ import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
+import { SentenceCredit } from './SentenceCredit';
 import { PracticeLink } from './PracticeLink';
 import { useApi } from '../../state/session';
 
@@ -111,7 +112,9 @@ export default function WordPage() {
             what="example"
             owner={{ type: 'sentence', id: sentence.id }}
           />
+          <SentenceCredit credit={sentence.credit} side="sentence" />
           <p>{sentence.translation}</p>
+          <SentenceCredit credit={sentence.credit} side="translation" />
         </section>
       )}
       {kanji.length > 0 && (

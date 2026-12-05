@@ -6,7 +6,7 @@ import { coursePathSchema } from './coursePath';
 import { completionResponseSchema } from './exerciseRegistry';
 import { DICTATION_TYPE } from './exercises/dictation';
 import { LISTEN_CHOOSE_TYPE } from './exercises/listen_choose';
-import { tileSchema } from './sentence';
+import { sentenceCreditSchema, tileSchema } from './sentence';
 import {
   idParamSchema,
   idSchema,
@@ -144,6 +144,8 @@ export const teachingCardSchema = z.object({
         text: nonEmptyTextSchema,
         translation: nonEmptyTextSchema,
         tiles: z.array(tileSchema),
+        /** FR-239: null for an authored sentence, and in sessions saved before #81. */
+        credit: sentenceCreditSchema.nullable().default(null),
       }),
     )
     .max(2)

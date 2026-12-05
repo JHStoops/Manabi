@@ -1,4 +1,4 @@
-import type { SentenceAttribution, Tile } from '@manabi/core';
+import type { SentenceCredit, Tile } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { query, queryOne } from '../../db/db';
 import type { ItemLinkKind } from '@manabi/core';
@@ -130,7 +130,7 @@ export interface ExampleSentenceRow {
   text: string;
   translation: string;
   tokens: Tile[];
-  attribution: SentenceAttribution | null;
+  credit: SentenceCredit | null;
 }
 
 /**
@@ -157,7 +157,11 @@ export function listExampleSentences(
        UNION SELECT l.from_item_id FROM item_links l JOIN items w ON w.id = l.from_item_id
               WHERE l.to_item_id = $2 AND l.kind = 'contains' AND w.archived_at IS NULL
      )
-     SELECT s.id, s.text, s.translation, s.tokens, s.attribution
+     -- FR-239: the source credit shown with each sentence.
+     SELECT s.id, s.text, s.translation, s.tokens,
+            CASE WHEN s.source IS NOT NULL THEN jsonb_build_object('source', s.source,
+              'attribution', s.attribution, 'edited', s.edited,
+              'translationEdited', s.translation_edited) END AS credit
        FROM sentences s
       WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.review_status <> 'flagged'
         AND (s.grammar ? $3

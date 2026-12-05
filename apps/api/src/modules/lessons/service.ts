@@ -252,7 +252,7 @@ async function lessonInputs(db: Queryable, lesson: q.LessonContextRow) {
         containing.set(link.item_id, [...(containing.get(link.item_id) ?? []), container]);
     }
   }
-  return { plugin, newItems, earlierItems, context, strokeKeys, containing };
+  return { plugin, newItems, earlierItems, context, sentences, strokeKeys, containing };
 }
 
 async function recentFirst(db: Queryable, lessonId: number, items: Item[]): Promise<Item[]> {
@@ -276,10 +276,8 @@ async function buildState(
   drawing: boolean,
   refreshers?: RefresherOptions & { userId?: number },
 ): Promise<LessonSessionState> {
-  const { plugin, newItems, earlierItems, context, strokeKeys, containing } = await lessonInputs(
-    db,
-    lesson,
-  );
+  const { plugin, newItems, earlierItems, context, sentences, strokeKeys, containing } =
+    await lessonInputs(db, lesson);
   const stored = await q.listStoredExercises(db, lesson.id);
   const flow = lessonFlows[lesson.type];
   const flowSession = flow
@@ -311,7 +309,7 @@ async function buildState(
   // FR-041: the first fitting sentence is a new item's example, the first two a grammar point's
   // (Product Spec section 6, sentences where it was detected); none when none fits.
   const examples = (item: Item, max = lesson.type === 'grammar' ? 2 : 1) =>
-    context.sentences
+    sentences
       .filter((s) => s.tokens.some((t) => t.itemId === item.id) || s.grammar.includes(item.key))
       .slice(0, max)
       .map((s) => ({
@@ -319,6 +317,7 @@ async function buildState(
         text: s.text,
         translation: s.translation,
         tiles: s.tokens,
+        credit: s.credit,
       }));
   // Product Spec section 5: a kanji's card shows 1 to 3 words that use it and its strokes.
   const words = (item: Item) => (containing.get(item.id) ?? []).slice(0, TEACHING_CARD_MAX_WORDS);
@@ -1324,7 +1323,13 @@ async function buildDrillState(
   const examples = sentences
     .filter((s) => s.tokens.some((t) => t.itemId === item.id) || s.grammar.includes(item.key))
     .slice(0, lesson.type === 'grammar' ? 2 : 1)
-    .map((s) => ({ sentenceId: s.id, text: s.text, translation: s.translation, tiles: s.tokens }));
+    .map((s) => ({
+      sentenceId: s.id,
+      text: s.text,
+      translation: s.translation,
+      tiles: s.tokens,
+      credit: s.credit,
+    }));
   const teachingCards = beyond
     ? [
         {

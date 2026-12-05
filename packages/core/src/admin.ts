@@ -168,3 +168,20 @@ export const passwordResetConfirmSchema = z.object({
   newPassword: newPasswordSchema,
 });
 export type PasswordResetConfirm = z.infer<typeof passwordResetConfirmSchema>;
+
+/**
+ * FR-230, NFR-62: `GET /datasets`, for the About page: each importer's latest successful run,
+ * with the dataset version, licence and attribution stored in its summary.
+ */
+export const datasetListSchema = z.object({
+  datasets: z.array(
+    z.object({
+      importer: z.string(),
+      datasetVersion: z.string(),
+      licence: z.string(),
+      attribution: z.string(),
+      importedAt: timestampSchema,
+    }),
+  ),
+});
+export type DatasetList = z.infer<typeof datasetListSchema>;

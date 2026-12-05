@@ -2,6 +2,7 @@ import type {
   DrillState,
   LessonSessionState,
   LessonType,
+  SentenceCredit,
   TestOutState,
   UnitChallengeState,
 } from '@manabi/core';
@@ -415,7 +416,11 @@ export function listSentences(
   levelCode: string,
   lessonItemIds: readonly number[],
   taughtItemIds: readonly number[],
-): Promise<Pick<SentenceRow, 'id' | 'text' | 'tokens' | 'translation' | 'grammar'>[]> {
+): Promise<
+  (Pick<SentenceRow, 'id' | 'text' | 'tokens' | 'translation' | 'grammar'> & {
+    credit: SentenceCredit | null;
+  })[]
+> {
   return query(
     db,
     `WITH levels AS (
@@ -427,7 +432,11 @@ export function listSentences(
        SELECT level_code FROM levels
         WHERE rank <= (SELECT rank FROM levels WHERE level_code = $2)
      )
-     SELECT s.id, s.text, s.tokens, s.translation, s.grammar
+     -- FR-239: the source credit teaching cards show with an example.
+     SELECT s.id, s.text, s.tokens, s.translation, s.grammar,
+            CASE WHEN s.source IS NOT NULL THEN jsonb_build_object('source', s.source,
+              'attribution', s.attribution, 'edited', s.edited,
+              'translationEdited', s.translation_edited) END AS credit
        FROM sentences s
       CROSS JOIN LATERAL (SELECT EXISTS (SELECT 1 FROM sentence_items si
                                           WHERE si.sentence_id = s.id
