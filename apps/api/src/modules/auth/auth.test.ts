@@ -209,6 +209,70 @@ describeWithDb('auth API', () => {
       const otherIp = await accept(app, { token: 'B'.repeat(43) }, '198.51.100.2');
       expect(otherIp.statusCode).toBe(404);
     });
+
+    it('allows 10 attempts per 15 minutes per username from many IPs (NFR-12)', async () => {
+      const app = await start();
+      for (let i = 0; i < 10; i++) {
+        const username = i % 2 === 0 ? 'hana' : 'HANA';
+        const r = await accept(app, { token: 'B'.repeat(43), username }, `198.51.100.${i + 10}`);
+        expect(r.statusCode).toBe(404);
+      }
+      const blocked = await accept(
+        app,
+        { token: 'B'.repeat(43), username: 'hana' },
+        '198.51.100.99',
+      );
+      await expectError(blocked, 429, 'rate_limited');
+    });
+  });
+
+  // NFR-12: password-reset requests count per IP and per account name; confirmations per IP.
+  describe('password reset rate limits (NFR-12)', () => {
+    // Unknown accounts get no email, so nothing is sent to this unreachable SMTP server.
+    const SMTP = { SMTP_HOST: '127.0.0.1', SMTP_PORT: '1', SMTP_FROM: 'manabi@example.com' };
+    const request = (app: FastifyInstance, identifier: string, ip: string) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/password-reset',
+        payload: { identifier },
+        headers: { 'x-forwarded-for': ip },
+      });
+    const confirm = (app: FastifyInstance, ip: string) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/password-reset/confirm',
+        payload: { token: 'C'.repeat(43), newPassword: 'a brand new secret' },
+        headers: { 'x-forwarded-for': ip },
+      });
+
+    it('refuses the 11th request within 15 minutes from one IP', async () => {
+      const app = await start(SMTP);
+      for (let i = 0; i < 10; i++) {
+        expect((await request(app, `ghost${i}`, '203.0.113.7')).statusCode).toBe(202);
+      }
+      await expectError(await request(app, 'ghost10', '203.0.113.7'), 429, 'rate_limited');
+      expect((await request(app, 'ghost10', '203.0.113.8')).statusCode).toBe(202);
+    });
+
+    it('refuses the 11th request within 15 minutes for one name from many IPs', async () => {
+      const app = await start(SMTP);
+      for (let i = 0; i < 10; i++) {
+        const name = i % 2 === 0 ? 'ghost' : 'GHOST';
+        expect((await request(app, name, `203.0.113.${i + 10}`)).statusCode).toBe(202);
+      }
+      await expectError(await request(app, 'ghost', '203.0.113.99'), 429, 'rate_limited');
+    });
+
+    it('refuses the 11th confirmation within 15 minutes from one IP', async () => {
+      const app = await start();
+      for (let i = 0; i < 10; i++) {
+        expect((await confirm(app, '203.0.113.7')).statusCode).toBe(404);
+      }
+      const blocked = await confirm(app, '203.0.113.7');
+      await expectError(blocked, 429, 'rate_limited');
+      expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0);
+      expect((await confirm(app, '203.0.113.8')).statusCode).toBe(404);
+    });
   });
 
   describe('POST /auth/login (FR-003)', () => {
