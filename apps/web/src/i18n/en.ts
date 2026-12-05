@@ -57,6 +57,11 @@ export const en = {
   },
   library: {
     kanji: 'Kanji',
+    // FR-076: the private note block of item detail pages.
+    myNote: 'My note',
+    saveNote: 'Save note',
+    noteSaved: 'Note saved.',
+    noteCleared: 'Note cleared.',
     // FR-070: the kanji detail page.
     notKanji: 'This item is not a kanji.',
     // FR-241: the Library landing page, one entry per area.

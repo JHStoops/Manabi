@@ -35,6 +35,7 @@ const kana = (character: string, romaji: string): LibraryItemDetail =>
     stage: 3,
     data: { character, script: 'hiragana', romaji },
     taught: true,
+    note: null,
     facets: [],
     links: [
       {
