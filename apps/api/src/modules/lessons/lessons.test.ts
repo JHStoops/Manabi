@@ -406,7 +406,20 @@ describeWithDb('lesson sessions API', () => {
     await sentence(courseId, [item.w3!], { vocab: 'N5', grammar: 'N5', challenging: true });
     await sentence(courseId, [item.w3!, item.w4!], { vocab: 'N5', grammar: 'N5' });
     const fits = await sentence(courseId, [item.w3!, item.w1!], { vocab: 'N5', grammar: 'N5' });
-    await sql(`UPDATE sentences SET text = 'mizu', translation = 'water' WHERE id = $1`, [fits]);
+    // FR-239 (#81): an imported example carries its source credit.
+    const part = {
+      sourceId: '7',
+      owner: null,
+      url: 'https://tatoeba.org/sentences/show/7',
+      licence: 'CC BY 2.0 FR',
+      datasetVersion: '2026-11-09',
+    };
+    const attribution = { sentence: part, translation: part };
+    await sql(
+      `UPDATE sentences SET text = 'mizu', translation = 'water', source = 'tatoeba',
+              source_id = '7', attribution = $2, edited = true WHERE id = $1`,
+      [fits, attribution],
+    );
 
     const first = (await start(lesson.l1!, session)).json<LessonSession>();
     expect(first.teachingCards.map((c) => c.examples)).toEqual([[], []]);
@@ -414,7 +427,11 @@ describeWithDb('lesson sessions API', () => {
     await complete(userId, lesson.l1!);
     const second = (await start(lesson.l2!, session)).json<LessonSession>();
     expect(second.teachingCards[0]!.examples).toMatchObject([
-      { text: 'mizu', translation: 'water' },
+      {
+        text: 'mizu',
+        translation: 'water',
+        credit: { source: 'tatoeba', attribution, edited: true, translationEdited: false },
+      },
     ]);
     expect(second.teachingCards[0]!.examples[0]!.tiles).toHaveLength(2);
   });

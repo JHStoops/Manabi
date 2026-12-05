@@ -10,6 +10,7 @@ import { wordListsRoutes } from './authoring/wordListsRoutes';
 import { contentRoutes } from './content/routes';
 import { coursesRoutes } from './courses/routes';
 import { healthRoutes } from './health/routes';
+import { importsRoutes } from './imports/routes';
 import { lessonsRoutes } from './lessons/routes';
 import { libraryRoutes } from './library/routes';
 import { mediaRoutes } from './media/routes';
@@ -42,4 +43,5 @@ export const featureModules: readonly FastifyPluginAsyncZod[] = [
   sentencesRoutes,
   mediaRoutes,
   reportsRoutes,
+  importsRoutes,
 ];

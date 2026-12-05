@@ -66,7 +66,7 @@ const detail: LibraryItemDetail = {
       text: '食べる',
       translation: 'I eat.',
       tokens: [{ surface: '食べる', base: '食べる', reading: 'たべる' }],
-      attribution: null,
+      credit: null,
     },
   ],
 };

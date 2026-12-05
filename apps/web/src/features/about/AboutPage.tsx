@@ -1,0 +1,79 @@
+import { useEffect, useState } from 'react';
+import styled from '@emotion/styled';
+import { useTranslation } from 'react-i18next';
+import type { DatasetList } from '@manabi/core';
+import { apiErrorMessage } from '../auth/ui';
+import { useApi } from '../../state/session';
+
+// The MIT licence requires this notice to ship with Hanzi Writer, which is in the bundle.
+const HANZI_WRITER_LICENCE = `The MIT License (MIT)
+
+Copyright (c) 2014 David Chanin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`;
+
+// Wraps on narrow screens instead of scrolling sideways.
+const Licence = styled.pre`
+  white-space: pre-wrap;
+`;
+
+/**
+ * FR-230, NFR-62, PRD section 6: the imported datasets with the version, licence and attribution
+ * stored on their latest import run, then the Hanzi Writer licence and the Kokoro credit.
+ */
+export default function AboutPage() {
+  const { t } = useTranslation();
+  const api = useApi();
+  const [datasets, setDatasets] = useState<DatasetList['datasets'] | null>(null);
+  const [problem, setProblem] = useState('');
+
+  useEffect(() => {
+    api.GET('/api/v1/datasets').then(
+      (body) => setDatasets(body.datasets),
+      (err: unknown) => setProblem(apiErrorMessage(t, err)),
+    );
+  }, [api, t]);
+
+  return (
+    <>
+      <h1>{t('about.title')}</h1>
+      <section aria-labelledby="about-datasets">
+        <h2 id="about-datasets">{t('about.datasets')}</h2>
+        {problem && <p role="alert">{problem}</p>}
+        {datasets?.length === 0 && <p>{t('about.noDatasets')}</p>}
+        <ul>
+          {datasets?.map((d) => (
+            <li key={d.importer}>
+              {t('about.dataset', {
+                attribution: d.attribution,
+                version: d.datasetVersion,
+                licence: d.licence,
+              })}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="about-software">
+        <h2 id="about-software">{t('about.software')}</h2>
+        <p>{t('about.hanziWriter')}</p>
+        <Licence>{HANZI_WRITER_LICENCE}</Licence>
+        <p>{t('about.kokoro')}</p>
+      </section>
+    </>
+  );
+}

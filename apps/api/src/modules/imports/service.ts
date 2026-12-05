@@ -15,6 +15,7 @@ import {
   readLevelOrder,
 } from '@manabi/importers';
 import type { DatasetName, ParsedDataset } from '@manabi/importers';
+import type { DatasetList } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { languagePlugins } from '../../plugins';
@@ -29,6 +30,7 @@ import {
   finishImportRun,
   insertContainsLinks,
   insertImportRun,
+  listDatasets as listDatasetRows,
   listGrammarPoints,
   listWantedWords,
   replaceSentenceItems,
@@ -50,6 +52,17 @@ export interface ImportSummary {
   added: number;
   updated: number;
   skipped: number;
+}
+
+/** FR-230, NFR-62: the latest successful run of each importer, for the About page. */
+export async function listDatasets(db: Queryable): Promise<DatasetList['datasets']> {
+  return (await listDatasetRows(db)).map((row) => ({
+    importer: row.importer,
+    datasetVersion: row.dataset_version,
+    licence: row.licence,
+    attribution: row.attribution,
+    importedAt: row.finished_at.toISOString(),
+  }));
 }
 
 /** Records an import_runs row around `run`: succeeded with its summary, or failed with the error. */
