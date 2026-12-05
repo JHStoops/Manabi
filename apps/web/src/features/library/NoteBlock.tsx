@@ -51,7 +51,10 @@ export function NoteBlock({ itemKey, note }: { itemKey: string; note: string | n
           rows={3}
           maxLength={MAX_NOTE_LENGTH}
           value={body}
-          onChange={(e) => setBody(e.target.value)}
+          onChange={(e) => {
+            setBody(e.target.value);
+            setStatus('');
+          }}
         />
         <Button type="submit" disabled={busy}>
           {t('library.saveNote')}

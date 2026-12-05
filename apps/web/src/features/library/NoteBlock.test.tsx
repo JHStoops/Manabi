@@ -61,7 +61,19 @@ describe('NoteBlock', () => {
     );
     fireEvent.change(box, { target: { value: 'kept' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save note' }));
-    await screen.findByText(/./, { selector: '[role="status"]' });
+    await screen.findByText('Cannot reach the server. Check your connection and try again.');
     expect(box).toHaveProperty('value', 'kept');
+  });
+
+  it('drops a stale "saved" once the text changes again', async () => {
+    const box = mount(
+      null,
+      jest.fn(() => Promise.resolve({ note: 'a' })),
+    );
+    fireEvent.change(box, { target: { value: 'a' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save note' }));
+    await screen.findByText('Note saved.');
+    fireEvent.change(box, { target: { value: 'ab' } });
+    expect(screen.queryByText('Note saved.')).toBeNull();
   });
 });
