@@ -1,5 +1,6 @@
 import type { Queryable } from '../../db/db';
 import { query, queryOne } from '../../db/db';
+import { MANUAL_LOG_TYPES } from '../reviews/queries';
 
 // Hand-written, parameterized SQL for achievements (FR-165, SDD section 7): the seeded
 // definitions, the learner's unlocks, and one query per metric family. Every metric reads tables
@@ -251,7 +252,8 @@ export function perfectLessons(db: Queryable, userId: number): Promise<number> {
   );
 }
 
-/** reviews_in_day: review answers on the learner's current local date (users.time_zone). */
+/** reviews_in_day: review answers on the learner's current local date (users.time_zone); manual
+ * resets and retires are not answers (#78). */
 export function reviewsInDay(db: Queryable, userId: number): Promise<number> {
   return valueOf(
     db,
@@ -259,8 +261,9 @@ export function reviewsInDay(db: Queryable, userId: number): Promise<number> {
        JOIN users u ON u.id = r.user_id
       WHERE r.user_id = $1
         AND r.answered_at >= ((now() AT TIME ZONE u.time_zone)::date::timestamp
-                              AT TIME ZONE u.time_zone)`,
-    [userId],
+                              AT TIME ZONE u.time_zone)
+        AND r.exercise_type <> ALL($2::text[])`,
+    [userId, MANUAL_LOG_TYPES],
   );
 }
 

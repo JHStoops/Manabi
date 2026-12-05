@@ -1,9 +1,10 @@
+import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTheme } from '@emotion/react';
 import type { Theme } from '@emotion/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { CoursePath, LessonState, LessonType } from '@manabi/core';
+import type { CoursePath, LessonState, LessonType, ReviewSummary } from '@manabi/core';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { readableOn, tapTarget } from '../../theme';
 import { apiErrorMessage } from '../auth/ui';
@@ -378,6 +379,39 @@ function DailyStats() {
   );
 }
 
+/**
+ * FR-115, FR-168, Product Spec section 7: notices from the review summary. More than 150 due
+ * suggests reviewing first; today's new-item cap reached says so. Neither blocks a lesson.
+ */
+function DailyNotices() {
+  const { t } = useTranslation();
+  const api = useApi();
+  const [summary, setSummary] = useState<ReviewSummary | null>(null);
+  useEffect(() => {
+    let current = true;
+    // A failure only leaves the notices out; it must not hide the path.
+    api.GET('/api/v1/reviews/summary').then(
+      (loaded) => current && setSummary(loaded),
+      () => {},
+    );
+    return () => {
+      current = false;
+    };
+  }, [api]);
+  if (!summary) return null;
+  return (
+    <>
+      {summary.reviewFirst && (
+        <p role="status">
+          {t('review.reviewFirst', { count: summary.dueNow })}{' '}
+          <Link to="/review">{t('review.goReview')}</Link>
+        </p>
+      )}
+      {summary.newItemCapReached && <p role="status">{t('review.newItemCapReached')}</p>}
+    </>
+  );
+}
+
 function PathScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -431,6 +465,7 @@ function PathScreen() {
     <Path>
       <CourseHeader />
       <DailyStats />
+      <DailyNotices />
       {body}
     </Path>
   );

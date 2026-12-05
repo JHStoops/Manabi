@@ -3,15 +3,19 @@ import {
   FixedLadderScheduler,
   KANA_LESSON_START_STAGE,
   LISTENING_EXERCISE_TYPES,
+  REVIEW_FIRST_DUE,
   REVIEW_SESSION_ITEMS,
   SecondAttemptError,
   gradeResponse,
+  learnerSettingsSchema,
   payloadItemIds,
   reviewSessionStateSchema,
   z,
 } from '@manabi/core';
 import type {
   Item,
+  ItemProgressRequest,
+  ItemProgressResult,
   LanguagePlugin,
   LessonType,
   ReviewAnswerRequest,
@@ -191,15 +195,31 @@ export async function syncEditedItemFacets(
   await syncReviewFacets(db, await q.listItemsInReviews(db, { courseId, keys }));
 }
 
-/** FR-113: items due now and the 7-day forecast in the learner's time zone. */
+/** FR-115: items the learner may still review today, and whether new items reached the cap. */
+async function todaysAllowance(db: Queryable, userId: number, now: Date) {
+  const row = (await q.findTodaysCounts(db, userId, now))!;
+  const settings = learnerSettingsSchema.parse(row.settings ?? {});
+  return {
+    reviewsLeftToday: Math.max(0, settings.reviewCap - row.reviewed),
+    newItemCapReached: row.new_items >= settings.newItemCap,
+  };
+}
+
+/**
+ * FR-113: items due now and the 7-day forecast in the learner's time zone. FR-115: what the
+ * daily caps leave today, and whether to suggest reviewing first (more than 150 due).
+ */
 export async function getSummary(
   db: Pool,
   userId: ScopedUserId,
   now = new Date(),
 ): Promise<ReviewSummary> {
+  const dueNow = await q.countDueItems(db, userId, now);
   return {
-    dueNow: await q.countDueItems(db, userId, now),
+    dueNow,
     forecast: await q.forecastDueItems(db, userId, now),
+    ...(await todaysAllowance(db, userId, now)),
+    reviewFirst: dueNow > REVIEW_FIRST_DUE,
   };
 }
 
@@ -233,7 +253,17 @@ export async function startSession(
     const open = await q.resumeReviewSession(client, userId);
     if (open) return toSession(open, reviewSessionStateSchema.parse(open.state));
 
-    const state = await buildState(client, userId, now);
+    // FR-115: no more items than the daily review cap leaves.
+    const { reviewsLeftToday } = await todaysAllowance(client, userId, now);
+    if (reviewsLeftToday === 0) {
+      throw new AppError('conflict', "Today's review limit is reached");
+    }
+    const state = await buildState(
+      client,
+      userId,
+      now,
+      Math.min(REVIEW_SESSION_ITEMS, reviewsLeftToday),
+    );
     if (state.exercises.length === 0) throw new AppError('conflict', 'No reviews are due');
     return toSession(await q.replaceReviewSession(client, userId, state), state);
   });
@@ -271,11 +301,16 @@ export function pinsByOriginal(rows: readonly ExerciseRow[]): Map<string, Sessio
   return pins;
 }
 
-async function buildState(db: Queryable, userId: number, now: Date): Promise<ReviewSessionState> {
+async function buildState(
+  db: Queryable,
+  userId: number,
+  now: Date,
+  maxItems: number,
+): Promise<ReviewSessionState> {
   const learned = new Map<number, Item[]>();
   const exercises: ReviewSessionState['exercises'] = [];
   let items = 0;
-  for (let offset = 0; items < REVIEW_SESSION_ITEMS; offset += DUE_PAGE_ITEMS) {
+  for (let offset = 0; items < maxItems; offset += DUE_PAGE_ITEMS) {
     const due = await q.listDueItemFacets(db, userId, now, DUE_PAGE_ITEMS, offset);
     if (due.length === 0) break;
     const byItem = new Map<number, q.DueFacetRow[]>();
@@ -283,7 +318,7 @@ async function buildState(db: Queryable, userId: number, now: Date): Promise<Rev
     const stored = await q.listStoredReviewExercises(db, [...byItem.keys()]);
 
     for (const [itemId, facets] of byItem) {
-      if (items === REVIEW_SESSION_ITEMS) break;
+      if (items === maxItems) break;
       const { course_id: courseId, plugin: pluginCode } = facets[0]!;
       const sectionLevel = facets[0]!.section_level ?? facets[0]!.level_code ?? '';
       const plugin = languagePlugins.get(pluginCode);
@@ -517,5 +552,49 @@ export async function answer(
       exercise.courseId,
     );
     return { correct, stage, xpEarned, retryIndex, achievements };
+  });
+}
+
+/**
+ * FR-116: sends every facet of the learner's item back to stage 1 (due after its interval) or
+ * retires it (stage 8, never due), in one transaction, with a review_log row per facet showing the
+ * move (owner decision on #78). 404 when the item is not in the learner's reviews.
+ * shortcut: an open review session keeps the item's exercises, so answering one moves it from its
+ * new stage; drop them from the session if learners report a retired item coming back.
+ */
+export async function setItemProgress(
+  db: Pool,
+  userId: ScopedUserId,
+  key: string,
+  { action }: ItemProgressRequest,
+  intervalHours: readonly number[],
+  now = new Date(),
+): Promise<ItemProgressResult> {
+  return withTransaction(db, async (client) => {
+    const entries = await q.lockItemEntries(client, userId, key);
+    if (entries.length === 0) throw new AppError('not_found', 'Item not in your reviews');
+    const stage: Stage = action === 'reset' ? 1 : 8;
+    const dueAt = action === 'reset' ? new Date(now.getTime() + intervalHours[0]! * HOUR) : null;
+    const itemId = entries[0]!.item_id;
+    await q.setItemStage(client, userId, itemId, stage, dueAt);
+    for (const e of entries) {
+      await q.insertReviewLog(client, {
+        userId,
+        itemId,
+        facet: e.facet,
+        exerciseType: `manual_${action}`,
+        // Not an answer: a reset reads as a miss, a retire as a pass.
+        correct: action === 'retire',
+        stageBefore: e.stage,
+        stageAfter: stage,
+      });
+    }
+    return {
+      facets: entries.map((e) => ({
+        facet: e.facet,
+        stage,
+        dueAt: dueAt?.toISOString() ?? null,
+      })),
+    };
   });
 }

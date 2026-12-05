@@ -117,6 +117,13 @@ export const en = {
     forecastDay: '{{date}}: {{count}} due',
     done: 'Review complete',
     loadFailed: 'The review summary could not be loaded.',
+    // FR-115: the daily review cap (Profile settings).
+    capReached: "You've reached today's review limit. More tomorrow, or raise it in your profile.",
+    // FR-115, Product Spec section 7: notices on the path; neither blocks a lesson.
+    reviewFirst: '{{count}} reviews are due. Consider reviewing before new lessons.',
+    goReview: 'Go to reviews',
+    newItemCapReached:
+      "You've reached today's limit of new items. You can keep going, or review and come back tomorrow.",
   },
   // FR-102, NFR-31: an item's stage is always shown as text as well as a ring.
   stage: {
@@ -658,6 +665,14 @@ export const en = {
     beyond:
       "This is beyond where you are on your path (taught in {{level}}, {{unit}}). Go ahead if you're curious!",
     done: 'Practice complete!',
+  },
+  // FR-116: send an item back to stage 1 or retire it, from its detail page.
+  itemProgress: {
+    reset: 'Reset to stage 1',
+    retire: 'Retire',
+    confirmReset: 'Send this item back to stage 1? It will be reviewed again from the start.',
+    confirmRetire: 'Retire this item? It will no longer be reviewed until you reset it.',
+    failed: 'The change could not be saved.',
   },
   // FR-024: the unit test-out, played by the lesson player.
   testOut: {

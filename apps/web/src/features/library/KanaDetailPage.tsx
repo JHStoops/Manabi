@@ -13,6 +13,7 @@ import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { BackLink } from './BackLink';
+import { ItemProgressButtons } from './ItemProgressButtons';
 import { PracticeLink } from './PracticeLink';
 
 // FR-070, FR-071, FR-241, Product Spec section 5 (Kanji library: "The same stroke animation, trace
@@ -125,6 +126,7 @@ export default function KanaDetailPage() {
         </SpeechProvider>
       </Header>
       {item.taught && <PracticeLink itemKey={item.key} />}
+      <ItemProgressButtons item={item} onChange={setItem} />
 
       {hasCanvas && (
         <section aria-labelledby="a-strokes">
