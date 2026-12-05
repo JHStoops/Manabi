@@ -14,3 +14,4 @@ When documents disagree, the Software Requirements Specification (SRS) is author
 Reference:
 
 - [Learner export format](export-format.md): the JSON that `GET /me/export` returns (FR-008, DR-10).
+- [Load test](perf/README.md): the capacity seed, the load script and its latest results (NFR-01, NFR-02, NFR-06).

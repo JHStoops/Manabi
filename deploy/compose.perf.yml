@@ -1,0 +1,13 @@
+# Load test (#84, docs/perf/README.md): layered on docker-compose.yml, it pins app, worker and db
+# to the same 2 CPUs and caps their memory at 2 GB in all: the minimum server (SRS section 2)
+# less the TTS engine's share, which the load test does not start.
+services:
+  app:
+    cpuset: '0,1'
+    mem_limit: 768m
+  worker:
+    cpuset: '0,1'
+    mem_limit: 256m
+  db:
+    cpuset: '0,1'
+    mem_limit: 1g

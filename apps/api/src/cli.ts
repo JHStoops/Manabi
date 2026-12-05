@@ -11,6 +11,7 @@ import { lintPack } from './modules/content/lint';
 import { readPack, writePack } from './modules/content/packFiles';
 import { rebuildXpTotals } from './modules/courses/service';
 import { exportPack, importPack } from './modules/content/service';
+import { seedCapacity } from './modules/perf/service';
 import {
   importJmdict,
   importKanjidic2,
@@ -28,7 +29,8 @@ const USAGE = `Usage: manabi pack lint <dir>   (database checks too when DATABAS
        manabi import kanjivg <course-key> <file>
        manabi import tatoeba <course-key> <dir>
        manabi create-admin <username>   (asks for the password, or reads it from stdin)
-       manabi rebuild-xp   (recomputes course XP totals and levels from the XP ledger)`;
+       manabi rebuild-xp   (recomputes course XP totals and levels from the XP ledger)
+       manabi perf seed   (empty database only: the load-test dataset; asks for the learners' password)`;
 
 /** Picks the command to run, or null for bad arguments. */
 function command(args: string[]): ((pool: Pool) => Promise<unknown>) | null {
@@ -43,6 +45,9 @@ function command(args: string[]): ((pool: Pool) => Promise<unknown>) | null {
   }
   if (group === 'rebuild-xp' && !name) {
     return async (pool) => `Rebuilt XP for ${await rebuildXpTotals(pool)} enrollments`;
+  }
+  if (group === 'perf' && name === 'seed' && !arg) {
+    return async (pool) => seedCapacity(pool, await readPassword());
   }
   if (!arg) return null;
   // npm scripts run in the workspace folder; INIT_CWD is where the command was typed.
@@ -137,7 +142,8 @@ async function lint(dir: string): Promise<void> {
 
 /**
  * `manabi pack lint` (FR-228), `manabi pack import|export` (FR-227), `manabi import <dataset>` (FR-226) and
- * `manabi create-admin` (FR-009) and `manabi rebuild-xp` (DR-04) on DATABASE_URL.
+ * `manabi create-admin` (FR-009), `manabi rebuild-xp` (DR-04) and `manabi perf seed` (#84, NFR-06)
+ * on DATABASE_URL.
  */
 async function main(args: string[]): Promise<void> {
   const [group, name, dir, extra] = args;
