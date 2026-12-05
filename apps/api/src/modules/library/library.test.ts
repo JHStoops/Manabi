@@ -289,6 +289,38 @@ describeWithDb('library API', () => {
     expect(missing.statusCode).toBe(404);
   });
 
+  it('saves, updates and clears a private note no other learner can read (FR-076, NFR-14)', async () => {
+    await seed();
+    const ann = await signIn('ann');
+    const bob = await signIn('bob');
+    const url = `/api/v1/items/${encodeURIComponent('ja:kanji:水')}`;
+    const put = (session: object, body: object, key = url) =>
+      app.inject({ method: 'PUT', url: `${key}/note`, payload: body, ...session });
+    const note = async (session: object) =>
+      (await app.inject({ method: 'GET', url, ...session })).json<LibraryItemDetail>().note;
+
+    expect(await note(ann.session)).toBeNull();
+    const saved = await put(ann.session, { body: '  a drop with three splashes ' });
+    expect(saved.statusCode).toBe(200);
+    expect(saved.json()).toEqual({ note: 'a drop with three splashes' });
+    expect(await note(ann.session)).toBe('a drop with three splashes');
+    expect(await note(bob.session)).toBeNull();
+
+    expect((await put(ann.session, { body: 'river' })).json()).toEqual({ note: 'river' });
+    expect(await note(ann.session)).toBe('river');
+    // Bob's note is his own and leaves Ann's alone.
+    await put(bob.session, { body: 'bob' });
+    expect(await note(ann.session)).toBe('river');
+
+    expect((await put(ann.session, { body: '   ' })).json()).toEqual({ note: null });
+    expect(await note(ann.session)).toBeNull();
+    expect(await note(bob.session)).toBe('bob');
+
+    expect((await put(ann.session, { body: 'x'.repeat(2001) })).statusCode).toBe(400);
+    expect((await put(ann.session, { body: 'x' }, '/api/v1/items/nope')).statusCode).toBe(404);
+    expect((await put({ headers: ann.session.headers }, { body: 'x' })).statusCode).toBe(401);
+  });
+
   it('searches the merged data after an author override', async () => {
     const { courseId, id } = await seed();
     const { session } = await signIn('ann');

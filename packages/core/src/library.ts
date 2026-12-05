@@ -14,6 +14,9 @@ import { sentenceAttributionSchema, tileSchema } from './sentence';
 
 /** Library: item lists and item detail (FR-075, FR-092, FR-102; SDD section 8). */
 
+/** FR-076: longest private note, in characters. */
+export const MAX_NOTE_LENGTH = 2000;
+
 /** Stage bands of the library's stage filter, named as in the ladder (Product Spec section 7). */
 export const STAGE_BANDS = {
   not_started: null,
@@ -63,6 +66,8 @@ export const libraryItemKeyParamsSchema = z.object({ key: stableKeySchema });
 export const libraryItemDetailSchema = libraryItemSchema.extend({
   /** FR-094: a published lesson teaches the item, so it has a drill. */
   taught: z.boolean(),
+  /** FR-076: the requesting learner's private note; null when none. */
+  note: z.string().nullable(),
   facets: z.array(
     z.object({ facet: typeIdSchema, stage: stageSchema, dueAt: timestampSchema.nullable() }),
   ),
@@ -86,6 +91,16 @@ export const libraryItemDetailSchema = libraryItemSchema.extend({
   ),
 });
 export type LibraryItemDetail = z.infer<typeof libraryItemDetailSchema>;
+
+/** FR-076: `PUT /items/:key/note` body; a blank body clears the note. */
+export const itemNoteRequestSchema = z
+  .object({ body: z.string().trim().max(MAX_NOTE_LENGTH) })
+  .strict();
+export type ItemNoteRequest = z.infer<typeof itemNoteRequestSchema>;
+
+/** FR-076: the note as saved; null once cleared. */
+export const itemNoteSchema = z.object({ note: z.string().nullable() });
+export type ItemNote = z.infer<typeof itemNoteSchema>;
 
 /**
  * FR-093, DR-12: `POST /define` body: a text's tiles (stored, or one tile for a single item) in a

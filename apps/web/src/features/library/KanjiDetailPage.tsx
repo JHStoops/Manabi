@@ -12,6 +12,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { ChoiceButton } from '../exercises/ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { BackLink } from './BackLink';
+import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 import { AnnotatedText } from '../text/AnnotatedText';
 
@@ -269,6 +270,7 @@ export default function KanjiDetailPage() {
           </ul>
         </section>
       )}
+      <NoteBlock key={item.key} itemKey={item.key} note={item.note} />
     </Page>
   );
 }

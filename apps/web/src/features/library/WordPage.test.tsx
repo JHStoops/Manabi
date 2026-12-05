@@ -38,6 +38,7 @@ const detail = (links: unknown[], stage: number | null = 3) => ({
   },
   stage,
   taught: true,
+  note: null,
   facets: [],
   links,
   sentences: [

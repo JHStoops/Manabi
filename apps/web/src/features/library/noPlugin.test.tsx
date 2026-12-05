@@ -39,6 +39,7 @@ const word = {
   data: { written: '水', reading: 'みず', senses: [{ partsOfSpeech: ['n'], meanings: ['water'] }] },
   stage: null,
   taught: true,
+  note: null,
   facets: [],
   links: [],
   sentences: [],
@@ -128,6 +129,7 @@ describe('44 px back links (#263, IF-03)', () => {
       data: { pattern: 'は', meaning: 'topic', formation: [], explanation: '' },
       stage: null,
       taught: true,
+      note: null,
       facets: [],
       links: [
         {
