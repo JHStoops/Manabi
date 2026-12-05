@@ -36,6 +36,12 @@ describeWithDb('GET /datasets', () => {
     await run('jmdict', 'failed', '2026-11-25T00:00:00Z');
     await run('tatoeba', 'succeeded', '2026-11-10T00:00:00Z', '2026-11-09');
     await run('kanjivg', 'failed', '2026-11-10T00:00:00Z');
+    // A succeeded run without the licence fields (say, run by hand) is skipped.
+    await query(
+      pool(),
+      `INSERT INTO import_runs (importer, status, finished_at, summary)
+       VALUES ('tatoeba', 'succeeded', now(), '{"added": 1}')`,
+    );
 
     current = await testApp({ pool: pool() });
     const { app } = current;

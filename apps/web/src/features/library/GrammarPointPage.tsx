@@ -147,7 +147,7 @@ function GrammarPoint() {
                   />
                 )}
                 <SentenceCredit credit={s.credit} side="sentence" />
-                {s.translation}
+                <div>{s.translation}</div>
                 <SentenceCredit credit={s.credit} side="translation" />
               </li>
             ))}
