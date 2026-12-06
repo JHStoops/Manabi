@@ -822,9 +822,9 @@ export default function LessonPlayerPage({
               level: session.beyond.levelCode,
               unit: session.beyond.unitTitle,
             })}{' '}
-            <button type="button" onClick={() => setBeyondDismissed(true)}>
+            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
               {t('topics.dismiss')}
-            </button>
+            </Button>
           </p>
         )}
       </>
