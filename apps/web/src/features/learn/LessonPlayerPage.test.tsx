@@ -1189,6 +1189,35 @@ describe('LessonPlayerPage practice mode', () => {
     expect(screen.queryByRole('note')).toBeNull();
   });
 
+  it('teaches the practice cards as given before the first exercise (FR-041)', async () => {
+    start({
+      ...mode,
+      beyond: { levelCode: 'N5', unitTitle: 'Numbers' },
+      teachingCards: [
+        {
+          term: '本',
+          reading: '1本 いっぽん',
+          meaning: 'long things',
+          spoken: 'いっぽん',
+          before: 0,
+        },
+        { term: '枚', reading: null, meaning: null, spoken: '', before: 0 },
+      ],
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Got it' }));
+    fireEvent.click(button('Start'));
+    expect(await screen.findByRole('heading', { name: 'New item 1 of 2' })).toBeTruthy();
+    screen.getByText('本');
+    screen.getByText('1本 いっぽん');
+    screen.getByText('long things');
+    fireEvent.click(button('Next'));
+    expect(screen.getByRole('heading', { name: 'New item 2 of 2' })).toBeTruthy();
+    screen.getByText('枚');
+    expect(screen.queryByText('Reading')).toBeNull();
+    fireEvent.click(button('Next'));
+    expect(await screen.findByText('Type m0')).toBeTruthy();
+  });
+
   it('shows the API problem when the session cannot start', async () => {
     show(
       jest.fn(() => Promise.reject({ error: { code: 'not_found', message: 'No', details: null } })),
@@ -1315,6 +1344,30 @@ describe('LessonPlayerPage answer reports', () => {
   it('offers no report on exercises without an accept list', async () => {
     show(respond(session));
     await missTwice();
+    expect(screen.getByText(/The answer is: a0/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'My answer should be accepted' })).toBeNull();
+  });
+
+  it('offers no report in a practice mode session, whose exercises are generated', async () => {
+    const practice: PracticeModeSession = {
+      id: 31,
+      practiceMode: true,
+      courseId: 4,
+      modeId: 'counters',
+      modeTitle: 'Counters',
+      expiresAt: '2026-11-24T00:00:00.000Z',
+      plugin: 'ja',
+      beyond: null,
+      teachingCards: [],
+      exercises: Array.from({ length: 10 }, (_, i) => typed(i)),
+    };
+    show(
+      jest.fn(() => Promise.resolve(practice)),
+      '/practice/4/counters',
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await answer('nope');
+    await answer('still nope');
     expect(screen.getByText(/The answer is: a0/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'My answer should be accepted' })).toBeNull();
   });

@@ -29,11 +29,22 @@ jest.mock('../../plugins', () => {
     title: `Mode ${id}`,
     description: `About ${id}`,
     recommendedFrom: { levelCode, unit },
-    generate: (count: number) =>
-      Array.from({ length: count }, (_, n) => ({
-        type: 'test_echo',
-        payload: { prompt: `${id}-${n}`, answer: 'Water' },
-      })),
+    generate: (count: number) => ({
+      exercises: Array.from({ length: count }, (_, n) =>
+        // 'typed' has an accept list, which an answer report needs.
+        id === 'typed'
+          ? {
+              type: 'typed_answer',
+              payload: {
+                prompt: `${id}-${n}`,
+                answerLanguage: 'target',
+                accept: [{ text: 'みず', tiles: [] }],
+              },
+            }
+          : { type: 'test_echo', payload: { prompt: `${id}-${n}`, answer: 'Water' } },
+      ),
+      cards: [{ term: id, reading: null, meaning: `Meaning ${id}`, spoken: id }],
+    }),
   });
   const test: LanguagePlugin = {
     ...japanese,
@@ -44,6 +55,7 @@ jest.mock('../../plugins', () => {
       mode('far', 'N4', 1),
       mode('nowhere', 'N1', 4),
       mode('past-end', 'N5', 9),
+      mode('typed', 'N5', 1),
     ],
   };
   const bare: LanguagePlugin = { ...test, code: 'bare', practiceModes: undefined };
@@ -158,6 +170,7 @@ describeWithDb('practice modes API', () => {
         // A recommended place the path does not have shows no notice.
         { id: 'nowhere', title: 'Mode nowhere', description: 'About nowhere', beyond: null },
         { id: 'past-end', title: 'Mode past-end', description: 'About past-end', beyond: null },
+        { id: 'typed', title: 'Mode typed', description: 'About typed', beyond: null },
       ],
     });
   });
@@ -194,7 +207,6 @@ describeWithDb('practice modes API', () => {
       modeTitle: 'Mode far',
       plugin: 'test',
       practiceMode: true,
-      teachingCards: [],
       beyond: { levelCode: 'N4', unitTitle: 'Travel' },
     });
     expect(body.exercises).toHaveLength(10);
@@ -204,6 +216,39 @@ describeWithDb('practice modes API', () => {
         userId,
       ]),
     ).toEqual([{ course_id: courseId, practice_mode: 'far' }]);
+  });
+
+  it('sends the plugin cards to teach first only when the mode is beyond the path (FR-041)', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const far = (await start(courseId, 'far', session)).json<PracticeModeSession>();
+    expect(far.teachingCards).toEqual([
+      { term: 'far', reading: null, meaning: 'Meaning far', spoken: 'far', before: 0 },
+    ]);
+    const near = (await start(courseId, 'near', session)).json<PracticeModeSession>();
+    expect(near.teachingCards).toEqual([]);
+  });
+
+  it('finds a practice mode session to report from, but cannot file a report on generated exercises', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const started = (await start(courseId, 'typed', session)).json<PracticeModeSession>();
+    const exercise = started.exercises[0]!;
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/answer-reports',
+      cookies: session.cookies,
+      headers: session.headers,
+      payload: {
+        session: { kind: 'lesson', id: started.id },
+        exercise: { type: exercise.type, payload: exercise.payload },
+        answer: 'Aqua',
+      },
+    });
+    // Not 404: the session resolves to its course. Nothing to attach an accepted answer to: 409.
+    expect(res.statusCode).toBe(409);
+    expect(res.json().error.message).toBe('This exercise cannot be reported');
+    expect(await sql(`SELECT 1 FROM answer_reports`)).toEqual([]);
   });
 
   it('answers 404 for an unknown mode, a mode of another course and a course without modes', async () => {

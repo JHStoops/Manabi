@@ -34,11 +34,26 @@ export type PracticeModeList = z.infer<typeof practiceModeListSchema>;
 export const practiceModeParamsSchema = z.object({ id: idParamSchema, mode: practiceModeIdSchema });
 
 /**
+ * FR-041: a teaching card the plugin made (`TeachingCardFields`, shown as given), before the first
+ * exercise. Not an item card: a practice mode teaches no path item.
+ */
+export const practiceModeCardSchema = z.object({
+  term: nonEmptyTextSchema,
+  reading: z.string().nullable(),
+  meaning: z.string().nullable(),
+  spoken: z.string(),
+  before: z.literal(0).default(0),
+});
+export type PracticeModeCard = z.infer<typeof practiceModeCardSchema>;
+
+/**
  * What `lesson_sessions.state` holds for a practice mode session: 10 exercises the plugin made,
- * graded from their payloads alone. `teachingCards` stays empty: no item is taught.
+ * graded from their payloads alone. `teachingCards` are the plugin's cards when `beyond` is set
+ * (FR-041), else empty.
  */
 export const practiceModeStateSchema = lessonSessionStateSchema.extend({
   practiceMode: z.literal(true),
+  teachingCards: z.array(practiceModeCardSchema),
   exercises: z.array(sessionExerciseSchema).length(DRILL_EXERCISES),
   beyond: drillBeyondSchema.nullable(),
 });

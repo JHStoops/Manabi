@@ -80,7 +80,7 @@ describe('counter table', () => {
     expect(writtenOf(byCounter('本'), '3')).toBe('3本');
     expect(writtenOf(byCounter('本'), '何')).toBe('何本');
     expect(writtenOf(byCounter('つ'), '3')).toBe('3つ');
-    expect(writtenOf(byCounter('つ'), '10')).toBe('10');
+    expect(writtenOf(byCounter('つ'), '10')).toBe('十');
     expect(writtenOf(byCounter('つ'), '何')).toBe('いくつ');
   });
 });
@@ -90,7 +90,8 @@ describe('counters practice mode', () => {
     const p = e.payload as Record<string, unknown>;
     return e.type === 'choice' ? p.correct : (p.accept as { text: string }[])[0]!.text;
   };
-  const exercises = countersMode.generate(300);
+  // A session uses 3 counters, so many sessions are needed to see them all.
+  const exercises = Array.from({ length: 150 }, () => countersMode.generate(10).exercises).flat();
 
   it('is listed by the plugin with a recommended place on the path', () => {
     expect(japanese.practiceModes).toEqual([countersMode]);
@@ -99,8 +100,8 @@ describe('counters practice mode', () => {
   });
 
   it('generates the number asked for, valid for their schema and right on their own answer', () => {
-    expect(countersMode.generate(10)).toHaveLength(10);
-    expect(countersMode.generate(0)).toEqual([]);
+    expect(countersMode.generate(10).exercises).toHaveLength(10);
+    expect(countersMode.generate(0)).toEqual({ exercises: [], cards: [] });
     for (const e of exercises) {
       getExerciseType(e.type).payloadSchema.parse(e.payload);
       expect(gradeResponse(e, { attempts: [rightAnswer(e)] }, japanese)).toEqual({
@@ -170,5 +171,51 @@ describe('counters practice mode', () => {
       expect(gradeResponse(e, { attempts: [a] }, japanese)).toEqual({ result: 'correct' });
     }
     expect(gradeResponse(e, { attempts: ['はちぼん'] }, japanese).result).toBe('wrong');
+  });
+
+  it('uses at most 3 counters a session, with one card each', () => {
+    for (let i = 0; i < 50; i++) {
+      const { exercises: ex, cards } = countersMode.generate(10);
+      expect(cards.length).toBeGreaterThan(0);
+      expect(cards.length).toBeLessThanOrEqual(3);
+      expect(new Set(cards.map((c) => c.term)).size).toBe(cards.length);
+      // Every counter a question is about has a card.
+      const terms = new Set(cards.map((c) => c.term));
+      for (const e of ex.filter((x) => x.type === 'choice')) {
+        const p = e.payload as { options: { text: string }[]; correct: number };
+        expect(terms).toContain(p.options[p.correct]!.text);
+      }
+    }
+  });
+
+  it('makes a card of the readings and what the counter counts', () => {
+    const [card] = countersMode.generate(10).cards;
+    expect(card!.reading).toBeTruthy();
+    expect(card!.meaning).toBeTruthy();
+    expect(card!.spoken).toBeTruthy();
+    const all = counters.map((c) => c.counter);
+    expect(all).toContain(card!.term);
+  });
+
+  it('never accepts a bare 10 for つ, which is written 十', () => {
+    for (const x of exercises) {
+      const accept = (x.payload as { accept?: { text: string }[] }).accept ?? [];
+      expect(accept.map((a) => a.text)).not.toContain('10');
+    }
+    const ten = exercises.find((x) =>
+      ((x.payload as { accept?: { text: string }[] }).accept ?? []).some((a) => a.text === '十'),
+    );
+    expect(gradeResponse(ten!, { attempts: ['十'] }, japanese)).toEqual({ result: 'correct' });
+  });
+
+  it('never asks to read つ at 10, and never offers 個 or つ as a wrong choice', () => {
+    for (const e of exercises) {
+      const p = e.payload as { prompt: string; options?: { text: string }[]; correct?: number };
+      expect(p.prompt).not.toBe('Read 十');
+      if (e.type === 'choice') {
+        const wrong = p.options!.filter((_, i) => i !== p.correct).map((o) => o.text);
+        for (const w of wrong) expect(['個', 'つ']).not.toContain(w);
+      }
+    }
   });
 });

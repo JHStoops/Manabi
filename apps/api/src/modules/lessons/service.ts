@@ -1616,6 +1616,7 @@ export async function startPracticeModeSession(
     await getPath(db, userId, courseId, false, challengeMinSentences),
     mode,
   );
+  const { exercises, cards } = mode.generate(DRILL_EXERCISES);
   const row = await withTransaction(db, async (client) => {
     await q.lockPracticeModeSessions(client, userId, courseId, mode.id);
     return (
@@ -1627,8 +1628,9 @@ export async function startPracticeModeSession(
         mode.id,
         practiceModeStateSchema.parse({
           practiceMode: true,
-          teachingCards: [],
-          exercises: mode.generate(DRILL_EXERCISES),
+          // FR-041: not reached on the path yet, so the plugin's cards teach first.
+          teachingCards: beyond ? cards : [],
+          exercises,
           beyond,
         }),
       )

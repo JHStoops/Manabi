@@ -179,8 +179,9 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
   switch (action.type) {
     case 'loaded': {
       // The server sends cards in showing order; a stable sort by position makes sure of it.
+      // A practice mode's cards (FR-246) all come first, so they need none.
       const session =
-        'teachingCards' in action.session
+        'teachingCards' in action.session && !('practiceMode' in action.session)
           ? {
               ...action.session,
               teachingCards: [...action.session.teachingCards].sort((a, b) => a.before - b.before),

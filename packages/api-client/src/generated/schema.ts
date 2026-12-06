@@ -2989,92 +2989,15 @@ export interface paths {
           content: {
             'application/json': {
               teachingCards: {
-                item: {
-                  id: number;
-                  courseId: number;
-                  key: string;
-                  type: string;
-                  levelCode: string | null;
-                  data: {
-                    [key: string]: unknown;
-                  };
-                  overrides: {
-                    [key: string]: unknown;
-                  };
-                  source: string | null;
-                  datasetVersion: string | null;
-                  /** Format: date-time */
-                  archivedAt: string | null;
-                };
-                /** @default [] */
-                examples: {
-                  /** @default null */
-                  sentenceId: number | null;
-                  text: string;
-                  translation: string;
-                  tiles: {
-                    surface: string;
-                    base: string;
-                    reading: string;
-                    itemId?: number | null;
-                    /** @enum {boolean} */
-                    pattern?: true;
-                  }[];
-                  /** @default null */
-                  credit: {
-                    source: string;
-                    attribution: {
-                      sentence: {
-                        sourceId: string;
-                        owner: string | null;
-                        /** Format: uri */
-                        url: string;
-                        licence: string;
-                        datasetVersion: string;
-                      };
-                      translation: {
-                        sourceId: string;
-                        owner: string | null;
-                        /** Format: uri */
-                        url: string;
-                        licence: string;
-                        datasetVersion: string;
-                      };
-                      otherTranslationIds?: string[];
-                    };
-                    edited: boolean;
-                    translationEdited: boolean;
-                  } | null;
-                }[];
-                /** @default [] */
-                words: {
-                  id: number;
-                  courseId: number;
-                  key: string;
-                  type: string;
-                  levelCode: string | null;
-                  data: {
-                    [key: string]: unknown;
-                  };
-                  overrides: {
-                    [key: string]: unknown;
-                  };
-                  source: string | null;
-                  datasetVersion: string | null;
-                  /** Format: date-time */
-                  archivedAt: string | null;
-                }[];
-                /** @default false */
-                strokeAnimation: boolean;
+                term: string;
+                reading: string | null;
+                meaning: string | null;
+                spoken: string;
                 /**
-                 * @default null
-                 * @enum {string|null}
+                 * @default 0
+                 * @enum {number}
                  */
-                facet: 'meaning' | 'reading' | null;
-                /** @default 0 */
-                before: number;
-                /** @default false */
-                refresher: boolean;
+                before: 0;
               }[];
               exercises: {
                 type: string;

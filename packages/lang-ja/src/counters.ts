@@ -1,4 +1,10 @@
-import type { ChoicePayload, Exercise, PracticeMode, TypedAnswerPayload } from '@manabi/core';
+import type {
+  ChoicePayload,
+  Exercise,
+  PracticeMode,
+  TeachingCardFields,
+  TypedAnswerPayload,
+} from '@manabi/core';
 import { shuffled } from './generators';
 
 // #290: counter practice, a Japanese practice mode (FR-240: counters are Japanese knowledge, so
@@ -284,10 +290,13 @@ const GENERAL = ['個', 'つ'];
 export const readingsOf = (c: Counter, count: Count): string[] =>
   c.readings[COUNTS.indexOf(count)]?.split('/') ?? [];
 
-/** How the number and counter are written: 3本, 何本; つ's 10 is just 10 and its 何 is いくつ. */
+/**
+ * How the number and counter are written: 3本, 何本; つ's 10 is 十 (a bare 10 is not Japanese, so
+ * the grader would take it as a non-answer) and its 何 is いくつ.
+ */
 export function writtenOf(c: Counter, count: Count): string {
   if (c.counter !== 'つ') return count + c.counter;
-  return count === '10' ? '10' : count === '何' ? 'いくつ' : count + c.counter;
+  return count === '10' ? '十' : count === '何' ? 'いくつ' : count + c.counter;
 }
 
 const pick = <T>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)]!;
@@ -300,14 +309,16 @@ const typed = (prompt: string, answers: readonly string[]): Exercise => {
   return { type: 'typed_answer', payload };
 };
 
-/** EX-01: "Which counter for 3 pencils?", against three counters that cannot count it. */
+/**
+ * EX-01: "Which counter for 3 pencils?", against three counters that cannot count it. 個 and つ are
+ * never distractors: they can count most small things, so picking one is not plainly wrong.
+ */
 function choose(c: Counter): Exercise {
   const [, plural] = pick(c.nouns);
-  const others = shuffled(
-    counters.filter(
-      (o) => o !== c && !(GENERAL.includes(o.counter) && GENERAL.includes(c.counter)),
-    ),
-  ).slice(0, 3);
+  const others = shuffled(counters.filter((o) => o !== c && !GENERAL.includes(o.counter))).slice(
+    0,
+    3,
+  );
   const options = shuffled([c, ...others]);
   const n = pick(numbers(c).filter((x) => x !== '1'));
   const payload: ChoicePayload = {
@@ -318,9 +329,9 @@ function choose(c: Counter): Exercise {
   return { type: 'choice', payload };
 }
 
-/** EX-04: "Read 3本" → さんぼん. */
+/** EX-04: "Read 3本" → さんぼん. Not つ's 十: read alone it is じゅう, not とお. */
 function read(c: Counter): Exercise {
-  const n = pick(numbers(c));
+  const n = pick(numbers(c).filter((x) => c.counter !== 'つ' || x !== '10'));
   return typed(`Read ${writtenOf(c, n)}`, readingsOf(c, n));
 }
 
@@ -343,6 +354,17 @@ function howMany(c: Counter): Exercise {
   return typed(`Ask "how many?" about ${c.counts} (${c.counter})`, [...answers]);
 }
 
+/** FR-041: a teaching card for the counter: what it counts and every reading, sound changes too. */
+const card = (c: Counter): TeachingCardFields => {
+  const known = COUNTS.filter((n) => readingsOf(c, n).length > 0);
+  return {
+    term: c.counter,
+    reading: known.map((n) => `${writtenOf(c, n)} ${readingsOf(c, n).join('/')}`).join('、'),
+    meaning: `${c.counts} (${c.nouns.map(([, plural]) => plural).join(', ')})`,
+    spoken: known.map((n) => readingsOf(c, n)[0]).join('、'),
+  };
+};
+
 // Reading the number with its sound change is the hard part, so it gets the most questions.
 const KINDS = [choose, read, read, reverse, reverse, howMany];
 
@@ -356,5 +378,13 @@ export const countersMode: PracticeMode = {
   recommendedFrom: { levelCode: 'N5', unit: 3 },
   // shortcut: questions are drawn independently, so a session can repeat one; dedupe if
   // learners notice.
-  generate: (count) => Array.from({ length: count }, () => pick(KINDS)(pick(counters))),
+  generate: (count) => {
+    // FR-041: at most 3 counters a session, so a beyond session shows at most 3 cards.
+    const pool = shuffled(counters).slice(0, 3);
+    const picked = Array.from({ length: count }, () => pick(pool));
+    return {
+      exercises: picked.map((c) => pick(KINDS)(c)),
+      cards: [...new Set(picked)].map(card),
+    };
+  },
 };

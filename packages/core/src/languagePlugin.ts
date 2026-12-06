@@ -200,8 +200,10 @@ export interface PracticeMode {
   /**
    * `count` exercises of registered types (FR-094: a drill is 10), each graded from its payload
    * alone. Random: whoever starts the session stores them, so the server re-grades the same ones.
+   * `cards` teach what the exercises use; FR-041: a learner who has not reached
+   * `recommendedFrom` sees them first, so nothing is quizzed cold.
    */
-  generate(count: number): Exercise[];
+  generate(count: number): { exercises: Exercise[]; cards: TeachingCardFields[] };
 }
 
 /**

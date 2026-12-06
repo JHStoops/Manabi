@@ -932,11 +932,42 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'teaching' && session && 'practiceMode' in session && plugin) {
+    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path, as given.
+    const card = session.teachingCards[state.card]!;
+    content = (
+      <>
+        <h1>{t('player.newItem', { n: state.card + 1, total: session.teachingCards.length })}</h1>
+        <Card>
+          <Term lang={plugin.code}>{card.term}</Term>
+          <dl>
+            {card.reading && (
+              <div>
+                <dt>{t('player.reading')}</dt>
+                <dd lang={plugin.code}>{card.reading}</dd>
+              </div>
+            )}
+            {card.meaning && (
+              <div>
+                <dt>{t('player.meaning')}</dt>
+                <dd>{card.meaning}</dd>
+              </div>
+            )}
+          </dl>
+          {card.spoken && (
+            <Speakers>
+              <SpeakerButton what="word" reading={card.spoken} owner={null} />
+              <SpeakerButton what="word" reading={card.spoken} owner={null} slow />
+            </Speakers>
+          )}
+        </Card>
+      </>
+    );
   } else if (
     phase === 'teaching' &&
     session &&
     'teachingCards' in session &&
-    // A practice mode session (FR-246) has no cards, so no section level either.
+    // A practice mode session (FR-246) has no section level; its cards are handled above.
     'sectionLevel' in session &&
     plugin
   ) {
@@ -1078,7 +1109,9 @@ export default function LessonPlayerPage({
     // A test-out has no lesson to pin into: a generated exercise there needs an item to pin at.
     // shortcut: this also hides authored test-out exercises that name no item; keep each
     // exercise's lesson in the test-out state if those need reports.
-    !('unitId' in session && payloadItemIds(exercise.payload).length === 0);
+    !('unitId' in session && payloadItemIds(exercise.payload).length === 0) &&
+    // A practice mode's exercises are plugin-generated with no stored exercise, item or lesson.
+    !('practiceMode' in session);
 
   // FR-135: hear the answer after feedback; choice exercises have no tiles, so no button yet.
   const answer = phase === 'feedback' && exercise ? answerText(exercise.payload) : undefined;
