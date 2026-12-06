@@ -179,11 +179,11 @@ describeWithDb('sentence pins (#286)', () => {
     const [listed] = (await call(admin, 'GET', '/authoring/reports')).json<AnswerReportPage>()
       .items;
     // The report names the item the challenge made the exercise for (state.itemIds).
-    const [{ item_id: reportedItem }] = await sql<{ item_id: number }>(
+    const [reported] = await sql<{ item_id: number }>(
       `SELECT item_id FROM answer_reports WHERE id = $1`,
       [filed.json().id],
     );
-    expect(reportedItem).toBe(itemId);
+    expect(reported?.item_id).toBe(itemId);
     // A sentence question whose answer is the written form: that sentence only (#303).
     expect(listed!.acceptScopes).toEqual(['exercise']);
     expect(
