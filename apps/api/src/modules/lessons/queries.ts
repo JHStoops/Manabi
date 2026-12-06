@@ -2,6 +2,7 @@ import type {
   DrillState,
   LessonSessionState,
   LessonType,
+  PracticeModeState,
   SentenceCredit,
   TestOutState,
   TopicState,
@@ -333,6 +334,56 @@ export function insertTopicSession(
      VALUES ($1, $2, $3, now() + interval '24 hours')
      RETURNING *`,
     [userId, topicId, state],
+  );
+}
+
+/** Serializes practice mode start-or-resume per learner, course and mode, so two starts make one. */
+export async function lockPracticeModeSessions(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  mode: string,
+) {
+  await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `practice_mode_session:${userId}:${courseId}:${mode}`,
+  ]);
+}
+
+/** FR-246, FR-050: the learner's newest unexpired session on the mode, kept 24 more hours. */
+export function resumeOpenPracticeModeSession(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  mode: string,
+): Promise<LessonSessionRow | null> {
+  return queryOne<LessonSessionRow>(
+    db,
+    `UPDATE lesson_sessions
+        SET expires_at = now() + interval '24 hours', updated_at = now()
+      WHERE id = (SELECT id FROM lesson_sessions
+                   WHERE user_id = $1 AND course_id = $2 AND practice_mode = $3
+                     AND expires_at > now()
+                   ORDER BY id DESC
+                   LIMIT 1)
+      RETURNING *`,
+    [userId, courseId, mode],
+  );
+}
+
+/** FR-246, FR-050: a new practice mode session, resumable for 24 hours. */
+export function insertPracticeModeSession(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  mode: string,
+  state: PracticeModeState,
+): Promise<LessonSessionRow> {
+  return insertReturning<LessonSessionRow>(
+    db,
+    `INSERT INTO lesson_sessions (user_id, course_id, practice_mode, state, expires_at)
+     VALUES ($1, $2, $3, $4, now() + interval '24 hours')
+     RETURNING *`,
+    [userId, courseId, mode, state],
   );
 }
 

@@ -176,6 +176,35 @@ export interface LibraryFields {
 }
 
 /**
+ * #290 (owner decision): where on the path a practice mode is recommended from: the `unit`-th unit
+ * (1-based, path order) of the course's section at `levelCode`. Never a lock: a learner who has not
+ * reached it may still practise; the web only shows a dismissible "beyond your level" notice.
+ */
+export interface PracticeModeRecommendedFrom {
+  levelCode: string;
+  unit: number;
+}
+
+/**
+ * #290, FR-240, FR-242: a language-specific practice mode (Japanese counters, say). core, api and
+ * web never name a mode; they list the ones the course's plugin offers. Its exercises are not tied
+ * to path items: practising adds no review entries and completes no path lessons (owner decision).
+ */
+export interface PracticeMode {
+  /** Stable id, unique within the plugin, no whitespace, e.g. "counters". */
+  id: string;
+  /** Shown as given: plugin text in the base language, like `name` (FR-242: not in the web catalog). */
+  title: string;
+  description: string;
+  recommendedFrom: PracticeModeRecommendedFrom;
+  /**
+   * `count` exercises of registered types (FR-094: a drill is 10), each graded from its payload
+   * alone. Random: whoever starts the session stores them, so the server re-grades the same ones.
+   */
+  generate(count: number): Exercise[];
+}
+
+/**
  * Everything language-specific lives behind this interface (FR-240, FR-242, SDD section 4).
  * Plugins are pure TypeScript: no Node or browser APIs, so they run unchanged on the server and
  * in the browser.
@@ -315,6 +344,8 @@ export interface LanguagePlugin {
    * base form.
    */
   tileForms?(tile: Tile): string[];
+  /** #290: the language's practice modes, in menu order. Absent: none. */
+  practiceModes?: readonly PracticeMode[];
   /** FR-236: keys of the given grammar points whose detection patterns match the tokens. */
   detectGrammar(
     tokens: readonly AnalyzerToken[],

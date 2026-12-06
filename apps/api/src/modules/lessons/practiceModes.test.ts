@@ -1,0 +1,304 @@
+import type { FastifyInstance } from 'fastify';
+import type {
+  LanguagePlugin,
+  PracticeModeCompletion,
+  PracticeModeList,
+  PracticeModeSession,
+} from '@manabi/core';
+import type * as Core from '@manabi/core';
+import type * as LangJa from '@manabi/lang-ja';
+import { query } from '../../db/db';
+import { testApp } from '../../test/app';
+import type { TestApp } from '../../test/app';
+import { describeWithDb, useTestDatabase } from '../../test/db';
+import { seedUser } from '../../test/fixtures';
+import { SESSION_COOKIE } from '../auth/guard';
+import { hashPassword } from '../auth/passwords';
+
+// API tests for language practice modes (#290): FR-246, FR-050, FR-094, NFR-20.
+
+// 'test' offers three modes whose exercises are `test_echo` (answer 'Water'); 'bare' none.
+jest.mock('../../plugins', () => {
+  const core = jest.requireActual<typeof Core>('@manabi/core');
+  const { japanese } = jest.requireActual<typeof LangJa>('@manabi/lang-ja');
+  const { testPlugin } = jest.requireActual<{ testPlugin: LanguagePlugin }>(
+    '@manabi/core/src/testExerciseType',
+  );
+  const mode = (id: string, levelCode: string, unit: number) => ({
+    id,
+    title: `Mode ${id}`,
+    description: `About ${id}`,
+    recommendedFrom: { levelCode, unit },
+    generate: (count: number) =>
+      Array.from({ length: count }, (_, n) => ({
+        type: 'test_echo',
+        payload: { prompt: `${id}-${n}`, answer: 'Water' },
+      })),
+  });
+  const test: LanguagePlugin = {
+    ...japanese,
+    code: 'test',
+    checkAnswer: testPlugin.checkAnswer,
+    practiceModes: [
+      mode('near', 'N5', 1),
+      mode('far', 'N4', 1),
+      mode('nowhere', 'N1', 4),
+      mode('past-end', 'N5', 9),
+    ],
+  };
+  const bare: LanguagePlugin = { ...test, code: 'bare', practiceModes: undefined };
+  return { languagePlugins: core.createLanguagePluginRegistry([japanese, test, bare]) };
+});
+
+const PASSWORD = 'correct horse battery';
+
+describeWithDb('practice modes API', () => {
+  const pool = useTestDatabase();
+  let current: TestApp | undefined;
+  let app: FastifyInstance;
+
+  beforeEach(async () => {
+    current = await testApp({ pool: pool(), env: {} });
+    app = current.app;
+  });
+
+  afterEach(async () => {
+    await current?.close();
+    current = undefined;
+  });
+
+  const sql = <R extends object = { id: number }>(text: string, params: unknown[] = []) =>
+    query<R>(pool(), text, params);
+
+  /**
+   * Courses 'test-en' (plugin test) and 'bare-en' (plugin bare). Test has section N5 / unit
+   * Greetings (lesson available to every learner) and section N4 / unit Travel (locked).
+   */
+  async function seed() {
+    const [course, bare] = await sql(
+      `INSERT INTO courses (key, target_lang, base_lang, plugin, title, status)
+       VALUES ('test-en', 'ja', 'en', 'test', 'Test', 'published'),
+              ('bare-en', 'ja', 'en', 'bare', 'Bare', 'published') RETURNING id`,
+    );
+    const sections = await sql(
+      `INSERT INTO sections (course_id, key, position, title, level_code)
+       VALUES ($1, 's:n5', 0, 'N5', 'N5'), ($1, 's:n4', 1, 'N4', 'N4') RETURNING id`,
+      [course!.id],
+    );
+    const units = await sql(
+      `INSERT INTO units (section_id, key, position, title, status)
+       VALUES ($1, 'u1', 0, 'Greetings', 'published'), ($2, 'u2', 0, 'Travel', 'published')
+       RETURNING id`,
+      [sections[0]!.id, sections[1]!.id],
+    );
+    await sql(
+      `INSERT INTO lessons (unit_id, key, position, type, title, status)
+       VALUES ($1, 'a', 0, 'vocabulary', 'a', 'published'),
+              ($2, 'b', 0, 'vocabulary', 'b', 'published')`,
+      [units[0]!.id, units[1]!.id],
+    );
+    return { courseId: course!.id, bareId: bare!.id };
+  }
+
+  async function learner(username: string, courseIds: number[]) {
+    const user = await seedUser(pool(), { username, passwordHash: await hashPassword(PASSWORD) });
+    for (const courseId of courseIds) {
+      await sql(`INSERT INTO enrollments (user_id, course_id) VALUES ($1, $2)`, [
+        user.id,
+        courseId,
+      ]);
+    }
+    const login = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      payload: { identifier: username, password: PASSWORD },
+    });
+    return {
+      userId: user.id,
+      session: {
+        cookies: { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value },
+        headers: { origin: 'http://localhost:3000' },
+      },
+    };
+  }
+
+  type Session = Awaited<ReturnType<typeof learner>>['session'];
+
+  const list = (courseId: number, session: Session) =>
+    app.inject({ method: 'GET', url: `/api/v1/courses/${courseId}/practice-modes`, ...session });
+  const start = (courseId: number, mode: string, session: Session) =>
+    app.inject({
+      method: 'POST',
+      url: `/api/v1/courses/${courseId}/practice-modes/${mode}/session`,
+      ...session,
+    });
+  const complete = (id: number, session: Session, answer = 'Water', key?: string) =>
+    app.inject({
+      method: 'POST',
+      url: `/api/v1/lesson-sessions/${id}/complete`,
+      cookies: session.cookies,
+      headers: { ...session.headers, ...(key ? { 'idempotency-key': key } : {}) },
+      payload: { responses: Array.from({ length: 10 }, () => ({ attempts: [answer] })) },
+    });
+
+  it("lists the plugin's modes in its order, with beyond only for a unit not yet reached", async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const res = await list(courseId, session);
+    expect(res.statusCode).toBe(200);
+    expect(res.json<PracticeModeList>()).toEqual({
+      modes: [
+        { id: 'near', title: 'Mode near', description: 'About near', beyond: null },
+        {
+          id: 'far',
+          title: 'Mode far',
+          description: 'About far',
+          beyond: { levelCode: 'N4', unitTitle: 'Travel' },
+        },
+        // A recommended place the path does not have shows no notice.
+        { id: 'nowhere', title: 'Mode nowhere', description: 'About nowhere', beyond: null },
+        { id: 'past-end', title: 'Mode past-end', description: 'About past-end', beyond: null },
+      ],
+    });
+  });
+
+  it('lists no modes for a course whose plugin has none', async () => {
+    const { bareId } = await seed();
+    const { session } = await learner('aiko', [bareId]);
+    const res = await list(bareId, session);
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ modes: [] });
+  });
+
+  it('answers 404 to a learner not enrolled, for a missing course, and 401 signed out', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', []);
+    expect((await list(courseId, session)).statusCode).toBe(404);
+    expect((await list(9999, session)).statusCode).toBe(404);
+    expect((await start(courseId, 'near', session)).statusCode).toBe(404);
+    expect(
+      (await app.inject({ method: 'GET', url: `/api/v1/courses/${courseId}/practice-modes` }))
+        .statusCode,
+    ).toBe(401);
+  });
+
+  it('starts a session of 10 plugin exercises, with the mode title and beyond info', async () => {
+    const { courseId } = await seed();
+    const { userId, session } = await learner('aiko', [courseId]);
+    const res = await start(courseId, 'far', session);
+    expect(res.statusCode).toBe(200);
+    const body = res.json<PracticeModeSession>();
+    expect(body).toMatchObject({
+      courseId,
+      modeId: 'far',
+      modeTitle: 'Mode far',
+      plugin: 'test',
+      practiceMode: true,
+      teachingCards: [],
+      beyond: { levelCode: 'N4', unitTitle: 'Travel' },
+    });
+    expect(body.exercises).toHaveLength(10);
+    expect(body.exercises[3]!.payload.prompt).toBe('far-3');
+    expect(
+      await sql(`SELECT course_id, practice_mode FROM lesson_sessions WHERE user_id = $1`, [
+        userId,
+      ]),
+    ).toEqual([{ course_id: courseId, practice_mode: 'far' }]);
+  });
+
+  it('answers 404 for an unknown mode, a mode of another course and a course without modes', async () => {
+    const { courseId, bareId } = await seed();
+    const { session } = await learner('aiko', [courseId, bareId]);
+    expect((await start(courseId, 'nope', session)).statusCode).toBe(404);
+    expect((await start(bareId, 'near', session)).statusCode).toBe(404);
+    expect((await start(courseId, 'bad%20id', session)).statusCode).toBe(400);
+    expect(await sql(`SELECT 1 FROM lesson_sessions`)).toEqual([]);
+  });
+
+  it('resumes the unexpired session for 24 more hours, and starts a new one after expiry (FR-050)', async () => {
+    const { courseId } = await seed();
+    const { userId, session } = await learner('aiko', [courseId]);
+    const first = (await start(courseId, 'near', session)).json<PracticeModeSession>();
+    await sql(`UPDATE lesson_sessions SET expires_at = now() + interval '1 hour'`);
+    const again = (await start(courseId, 'near', session)).json<PracticeModeSession>();
+    expect(again.id).toBe(first.id);
+    expect(Date.parse(again.expiresAt)).toBeGreaterThan(Date.now() + 23 * 3600 * 1000);
+    // Another mode, and another learner, get their own.
+    const other = (await start(courseId, 'far', session)).json<PracticeModeSession>();
+    expect(other.id).not.toBe(first.id);
+    const { session: other2 } = await learner('ben', [courseId]);
+    expect((await start(courseId, 'near', other2)).json<PracticeModeSession>().id).not.toBe(
+      first.id,
+    );
+
+    await sql(
+      `UPDATE lesson_sessions SET created_at = now() - interval '2 days',
+       expires_at = now() - interval '1 minute' WHERE id = $1`,
+      [first.id],
+    );
+    const fresh = (await start(courseId, 'near', session)).json<PracticeModeSession>();
+    expect(fresh.id).not.toBe(first.id);
+    expect(
+      await sql(
+        `SELECT 1 FROM lesson_sessions WHERE user_id = $1 AND practice_mode = 'near' AND expires_at > now()`,
+        [userId],
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('makes one session when two starts race', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const [a, b] = await Promise.all([
+      start(courseId, 'near', session),
+      start(courseId, 'near', session),
+    ]);
+    expect(a.json<PracticeModeSession>().id).toBe(b.json<PracticeModeSession>().id);
+    expect(await sql(`SELECT 1 FROM lesson_sessions`)).toHaveLength(1);
+  });
+
+  it('completes with 5 drill XP and writes no review, item or path progress', async () => {
+    const { courseId } = await seed();
+    const { userId, session } = await learner('aiko', [courseId]);
+    const started = (await start(courseId, 'near', session)).json<PracticeModeSession>();
+    const done = await complete(started.id, session, 'Water', 'key-1');
+    expect(done.statusCode).toBe(200);
+    expect(done.json<PracticeModeCompletion>()).toMatchObject({
+      modeId: 'near',
+      accuracy: 100,
+      xpEarned: 5,
+      totalXp: 5,
+    });
+    expect(done.json()).not.toHaveProperty('lessonId');
+    expect(done.json()).not.toHaveProperty('path');
+    expect(await sql(`SELECT reason, ref_id, amount, course_id FROM xp_events`)).toEqual([
+      { reason: 'drill', ref_id: null, amount: 5, course_id: courseId },
+    ]);
+    for (const table of ['review_log', 'item_progress', 'lesson_progress', 'unit_completions']) {
+      expect(await sql(`SELECT 1 FROM ${table} WHERE user_id = $1`, [userId])).toEqual([]);
+    }
+    // The session is used up; a retry with the same key replays, without a second award.
+    expect(await sql(`SELECT 1 FROM lesson_sessions`)).toEqual([]);
+    expect((await complete(started.id, session, 'Water', 'key-1')).json()).toEqual(done.json());
+    expect(await sql(`SELECT 1 FROM xp_events`)).toHaveLength(1);
+    expect((await complete(started.id, session)).statusCode).toBe(404);
+  });
+
+  it('re-grades on the server: wrong answers give accuracy 0, and the XP is still drill XP', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const started = (await start(courseId, 'near', session)).json<PracticeModeSession>();
+    const done = await complete(started.id, session, 'nope');
+    expect(done.statusCode).toBe(200);
+    expect(done.json<PracticeModeCompletion>()).toMatchObject({ accuracy: 0, xpEarned: 5 });
+  });
+
+  it("does not let another learner complete someone else's session", async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const { session: other } = await learner('ben', [courseId]);
+    const started = (await start(courseId, 'near', session)).json<PracticeModeSession>();
+    expect((await complete(started.id, other)).statusCode).toBe(404);
+    expect(await sql(`SELECT 1 FROM xp_events`)).toEqual([]);
+  });
+});

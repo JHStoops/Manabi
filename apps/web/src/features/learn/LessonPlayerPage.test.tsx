@@ -6,6 +6,7 @@ import type {
   Item,
   LessonSession,
   TestOutSession,
+  PracticeModeSession,
   TopicSession,
   UnitChallengeSession,
 } from '@manabi/core';
@@ -93,6 +94,7 @@ function show(
               <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
               <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
               <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
+              <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
               <Route
                 path="/authoring/lessons/:lessonId/preview"
                 element={<LessonPlayerPage preview />}
@@ -1109,6 +1111,88 @@ describe('LessonPlayerPage topic', () => {
     show(
       jest.fn(() => Promise.reject({ error: { code: 'conflict', message: 'No', details: null } })),
       '/topic/food',
+    );
+    expect((await screen.findByRole('alert')).textContent).toBeTruthy();
+  });
+});
+
+// FR-246: a practice mode session, played by the same player and completed like a drill.
+describe('LessonPlayerPage practice mode', () => {
+  const mode: PracticeModeSession = {
+    id: 31,
+    practiceMode: true,
+    courseId: 4,
+    modeId: 'counters',
+    modeTitle: 'Counters',
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    plugin: 'ja',
+    beyond: null,
+    teachingCards: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type m${i}`, answer: `m${i}` },
+    })),
+  };
+  const result = { modeId: 'counters', accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (session: PracticeModeSession, from?: string) =>
+    show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/courses/{id}/practice-modes/{mode}/session' ? session : result,
+        ),
+      ),
+      from ? { pathname: '/practice/4/counters', state: { from } } : '/practice/4/counters',
+    );
+  const play = async () => {
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    for (let i = 0; i < 10; i++) {
+      await answer(`m${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+  };
+
+  it('names the mode, plays with no teaching cards, completes with XP and goes back', async () => {
+    const api = start(mode, '/library');
+    expect(await screen.findByRole('heading', { name: 'Counters' })).toBeTruthy();
+    screen.getByText('10 exercises. Earn XP.');
+    expect(screen.queryByRole('note')).toBeNull();
+    await play();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/courses/{id}/practice-modes/{mode}/session', {
+      params: { path: { id: '4', mode: 'counters' } },
+      body: {},
+    });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '31' } },
+      body: { responses: mode.exercises.map((_, i) => ({ attempts: [`m${i}`] })) },
+      idempotencyKey: 'lesson-session-31',
+    });
+    expect(screen.getByText('+5 XP')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library');
+  });
+
+  it('goes back to the Library when it was not started from a page', async () => {
+    start(mode);
+    await play();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library');
+  });
+
+  it('shows the beyond note once, dismissible, naming the recommended place', async () => {
+    start({ ...mode, beyond: { levelCode: 'N5', unitTitle: 'Numbers' } });
+    expect((await screen.findByRole('note')).textContent).toBe(
+      "This is beyond where you are on your path (recommended from N5, Numbers). Go ahead if you're curious! Got it",
+    );
+    fireEvent.click(button('Got it'));
+    expect(screen.queryByRole('note')).toBeNull();
+    fireEvent.click(button('Start'));
+    expect(await screen.findByText('Type m0')).toBeTruthy();
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+
+  it('shows the API problem when the session cannot start', async () => {
+    show(
+      jest.fn(() => Promise.reject({ error: { code: 'not_found', message: 'No', details: null } })),
+      '/practice/4/counters',
     );
     expect((await screen.findByRole('alert')).textContent).toBeTruthy();
   });

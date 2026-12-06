@@ -157,6 +157,14 @@ export const en = {
       "Some words here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
   },
+  // FR-246: language-specific practice modes; each mode's title and description come from the API.
+  practiceModes: {
+    heading: 'Practice',
+    intro: '{{count}} exercises. Earn XP.',
+    beyond:
+      "This is beyond where you are on your path (recommended from {{level}}, {{unit}}). Go ahead if you're curious!",
+    dismiss: 'Got it',
+  },
   words: {
     title: 'Words',
     searchHint: 'Word, reading or meaning',

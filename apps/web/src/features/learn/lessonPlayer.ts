@@ -7,6 +7,8 @@ import type {
   LessonCompletion,
   LessonPreview,
   LessonSession,
+  PracticeModeCompletion,
+  PracticeModeSession,
   ReviewExercise,
   ReviewSession,
   TestOutCompletion,
@@ -20,7 +22,8 @@ import type {
 /**
  * FR-024, FR-057: the player also plays a unit test-out or challenge, which have no teaching
  * cards. FR-224: and an author's preview, which has no session id and whose completion is only
- * its accuracy. FR-094: and a drill on one item. FR-245: and a topic session.
+ * its accuracy. FR-094: and a drill on one item. FR-245: and a topic session. FR-246: and a
+ * practice mode session.
  */
 export type PlayerSession =
   | LessonSession
@@ -29,13 +32,15 @@ export type PlayerSession =
   | LessonPreview
   | ReviewSession
   | DrillSession
-  | TopicSession;
+  | TopicSession
+  | PracticeModeSession;
 export type PlayerCompletion =
   | LessonCompletion
   | TestOutCompletion
   | UnitChallengeCompletion
   | DrillCompletion
   | TopicCompletion
+  | PracticeModeCompletion
   | Pick<LessonCompletion, 'accuracy'>;
 
 const teachingCards = (session: PlayerSession | null) =>

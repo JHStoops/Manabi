@@ -25,6 +25,8 @@ import {
   lessonRecipes,
   lessonSessionStateSchema,
   payloadItemIds,
+  practiceModeSessionSchema,
+  practiceModeStateSchema,
   testOutCompletionSchema,
   testOutStateSchema,
   drillStateSchema,
@@ -38,6 +40,7 @@ import {
 import type {
   CardDensity,
   CompletionResponse,
+  CoursePath,
   DrillCompletion,
   DrillSession,
   DrillState,
@@ -51,6 +54,10 @@ import type {
   LessonSession,
   LessonPreview,
   LessonSessionState,
+  PracticeMode,
+  PracticeModeCompletion,
+  PracticeModeList,
+  PracticeModeSession,
   SessionExercise,
   TeachingCardFacet,
   TestOutCompletion,
@@ -921,7 +928,13 @@ export async function completeSession(
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
   challengeMinSentences: number,
-): Promise<LessonCompletion | UnitChallengeCompletion | DrillCompletion | TopicCompletion> {
+): Promise<
+  | LessonCompletion
+  | UnitChallengeCompletion
+  | DrillCompletion
+  | TopicCompletion
+  | PracticeModeCompletion
+> {
   return completeOnce(
     db,
     userId,
@@ -935,6 +948,7 @@ export async function completeSession(
       if (session?.topic_id) {
         return completeTopic(client, userId, session, body, srsIntervalHours);
       }
+      if (session?.course_id) return completePracticeMode(client, userId, session, body);
       if (session && isChallenge(session)) {
         return completeChallenge(
           client,
@@ -1539,4 +1553,125 @@ async function completeTopic(
   // FR-165: answers and stages may change, plus XP; last, so the metrics see the writes.
   const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, topic.course_id);
   return { topicKey: topic.key, accuracy, ...xp, achievements };
+}
+
+/** FR-246: the language plugin of a course the learner is enrolled in; 404 otherwise. */
+async function enrolledCourse(db: Queryable, userId: number, courseId: number) {
+  const course = await findCourse(db, courseId);
+  if (!course || !(await q.isEnrolled(db, userId, courseId))) {
+    throw new AppError('not_found', 'Course not found');
+  }
+  return { course, plugin: languagePlugins.forCourse(course) };
+}
+
+/**
+ * Owner decision on #290: nothing is locked. A mode whose recommended unit the learner has not
+ * reached (every lesson in it still locked) says where the path recommends it.
+ */
+function modeBeyond(path: CoursePath, mode: PracticeMode): DrillState['beyond'] {
+  const { levelCode, unit: n } = mode.recommendedFrom;
+  const unit = path.sections.find((s) => s.levelCode === levelCode)?.units[n - 1];
+  // shortcut: a recommended unit the path does not have (yet) shows no notice; name the section
+  // alone if a plugin ever points past the published path.
+  if (!unit || unit.lessons.some((l) => l.state !== 'locked')) return null;
+  return { levelCode, unitTitle: unit.title };
+}
+
+/** FR-246: the course's practice modes, in the plugin's order; none when the plugin has none. */
+export async function listPracticeModes(
+  db: Pool,
+  userId: ScopedUserId,
+  courseId: number,
+  challengeMinSentences: number,
+): Promise<PracticeModeList> {
+  const { plugin } = await enrolledCourse(db, userId, courseId);
+  const modes = plugin.practiceModes ?? [];
+  if (modes.length === 0) return { modes: [] };
+  const path = await getPath(db, userId, courseId, false, challengeMinSentences);
+  return {
+    modes: modes.map((mode) => ({
+      id: mode.id,
+      title: mode.title,
+      description: mode.description,
+      beyond: modeBeyond(path, mode),
+    })),
+  };
+}
+
+/**
+ * FR-246, FR-050: the learner's unexpired session on the course's practice mode, or a new one of
+ * 10 exercises the plugin generates. They are stored, so completion re-grades the same ones.
+ */
+export async function startPracticeModeSession(
+  db: Pool,
+  userId: ScopedUserId,
+  courseId: number,
+  modeId: string,
+  challengeMinSentences: number,
+): Promise<PracticeModeSession> {
+  const { course, plugin } = await enrolledCourse(db, userId, courseId);
+  const mode = plugin.practiceModes?.find((m) => m.id === modeId);
+  if (!mode) throw new AppError('not_found', 'Practice mode not found');
+  const beyond = modeBeyond(
+    await getPath(db, userId, courseId, false, challengeMinSentences),
+    mode,
+  );
+  const row = await withTransaction(db, async (client) => {
+    await q.lockPracticeModeSessions(client, userId, courseId, mode.id);
+    return (
+      (await q.resumeOpenPracticeModeSession(client, userId, courseId, mode.id)) ??
+      q.insertPracticeModeSession(
+        client,
+        userId,
+        courseId,
+        mode.id,
+        practiceModeStateSchema.parse({
+          practiceMode: true,
+          teachingCards: [],
+          exercises: mode.generate(DRILL_EXERCISES),
+          beyond,
+        }),
+      )
+    );
+  });
+  return practiceModeSessionSchema.parse({
+    ...practiceModeStateSchema.parse(row.state),
+    id: row.id,
+    courseId,
+    modeId: mode.id,
+    modeTitle: mode.title,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: course.plugin,
+  });
+}
+
+/**
+ * FR-246, NFR-20: completes a practice mode session inside `completeSession`'s transaction:
+ * re-graded like a lesson, drill XP (reason `drill`, no ref_id: no item is practised). Owner
+ * decision on #290: no review answers, review entries or path progress.
+ */
+async function completePracticeMode(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+): Promise<PracticeModeCompletion> {
+  const course = await findCourse(client, session.course_id!);
+  if (!course) throw new AppError('not_found', 'Course not found');
+  const { exercises } = practiceModeStateSchema.parse(session.state);
+  const accuracy = accuracyOf(
+    gradeAll(exercises, body.responses, languagePlugins.forCourse(course)),
+  );
+  const xp = await awardXp(client, { userId, courseId: course.id, reason: 'drill', refId: null });
+  await q.deleteSession(client, session.id);
+  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  // FR-165: only XP changed, as for a drill; last, so the metrics see the award.
+  const achievements = await evaluateAchievements(
+    client,
+    userId,
+    ['streak_days', 'xp_in_week'],
+    course.id,
+  );
+  return { modeId: session.practice_mode!, accuracy, ...xp, achievements };
 }

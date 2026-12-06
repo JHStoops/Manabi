@@ -463,6 +463,7 @@ export default function LessonPlayerPage({
   challenge = false,
   drill = false,
   topic = false,
+  practice = false,
 }: {
   preview?: boolean;
   /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
@@ -473,11 +474,20 @@ export default function LessonPlayerPage({
   drill?: boolean;
   /** FR-245: plays a topic session at /topic/:topicKey; leaving goes back where it started. */
   topic?: boolean;
+  /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
+  practice?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
   const { user } = useSession();
-  const { lessonId = '', unitId = '', itemKey = '', topicKey = '' } = useParams();
+  const {
+    lessonId = '',
+    unitId = '',
+    itemKey = '',
+    topicKey = '',
+    courseId = '',
+    modeId = '',
+  } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
@@ -487,7 +497,7 @@ export default function LessonPlayerPage({
   const bodyRef = useRef<HTMLElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
 
-  // FR-245: the topic intro's beyond-the-path note, once dismissed, stays hidden.
+  // FR-245, FR-246: the topic or mode intro's beyond-the-path note, once dismissed, stays hidden.
   const [beyondDismissed, setBeyondDismissed] = useState(false);
   // FR-169: the active booster's countdown; read again on the results, which may have earned one.
   const [booster, setBooster] = useState<ActiveBooster | null>(null);
@@ -516,13 +526,18 @@ export default function LessonPlayerPage({
               params: { path: { key: topicKey } },
               body: {},
             })
-          : preview
-            ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-            : challenge
-              ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-              : unitId
-                ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+          : practice
+            ? api.POST('/api/v1/courses/{id}/practice-modes/{mode}/session', {
+                params: { path: { id: courseId, mode: modeId } },
+                body: {},
+              })
+            : preview
+              ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+              : challenge
+                ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                : unitId
+                  ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                  : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -538,7 +553,21 @@ export default function LessonPlayerPage({
     return () => {
       current = false;
     };
-  }, [api, lessonId, unitId, itemKey, topicKey, preview, review, challenge, drill, topic]);
+  }, [
+    api,
+    lessonId,
+    unitId,
+    itemKey,
+    topicKey,
+    courseId,
+    modeId,
+    preview,
+    review,
+    challenge,
+    drill,
+    topic,
+    practice,
+  ]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
   const { responses } = state;
@@ -830,6 +859,27 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'practiceMode' in session) {
+    // FR-246, owner decision on #290: nothing is locked; once per session, a dismissible note
+    // says when the path recommends the mode further on. The title is the plugin's, as given.
+    content = (
+      <>
+        <h1>{session.modeTitle}</h1>
+        <p>{t('practiceModes.intro', { count: session.exercises.length })}</p>
+        {session.beyond && !beyondDismissed && (
+          <p role="note">
+            {t('practiceModes.beyond', {
+              level: session.beyond.levelCode,
+              unit: session.beyond.unitTitle,
+            })}{' '}
+            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
+              {t('practiceModes.dismiss')}
+            </Button>
+          </p>
+        )}
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'challenge' in session) {
     content = (
       <>
@@ -882,7 +932,14 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
-  } else if (phase === 'teaching' && session && 'teachingCards' in session && plugin) {
+  } else if (
+    phase === 'teaching' &&
+    session &&
+    'teachingCards' in session &&
+    // A practice mode session (FR-246) has no cards, so no section level either.
+    'sectionLevel' in session &&
+    plugin
+  ) {
     const cards = session.teachingCards;
     const card = cards[state.card]!;
     // A reading card comes back to an item already introduced; its heading says so.
@@ -974,7 +1031,7 @@ export default function LessonPlayerPage({
               })
             : 'unitId' in completion
               ? t('challenge.done')
-              : 'itemKey' in completion || 'topicKey' in completion
+              : 'itemKey' in completion || 'topicKey' in completion || 'modeId' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
         </h1>
@@ -997,7 +1054,9 @@ export default function LessonPlayerPage({
         ? (from ?? '/library')
         : topic
           ? (from ?? '/library/topics')
-          : '/learn';
+          : practice
+            ? (from ?? '/library')
+            : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);
