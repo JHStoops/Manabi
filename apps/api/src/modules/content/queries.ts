@@ -669,7 +669,8 @@ export function listPackItems(
      FROM items i
      WHERE i.course_id = $1 AND i.archived_at IS NULL
        AND (i.source IS NULL OR i.overrides <> '{}'::jsonb
-            OR EXISTS (SELECT 1 FROM item_topics it WHERE it.item_id = i.id))
+            OR EXISTS (SELECT 1 FROM item_topics it JOIN topics tp ON tp.id = it.topic_id
+                       WHERE it.item_id = i.id AND tp.archived_at IS NULL))
      ORDER BY i.key`,
     [courseId],
   );

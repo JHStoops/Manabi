@@ -50,7 +50,11 @@ interface Played {
   itemId: number | null;
 }
 
-const sessionStateSchema = z.object({ exercises: z.array(sessionExerciseSchema) });
+// `itemIds` (unit challenge, topic sessions) names the item each exercise was made for.
+const sessionStateSchema = z.object({
+  exercises: z.array(sessionExerciseSchema),
+  itemIds: z.array(idSchema).optional(),
+});
 const reviewStateSchema = z.object({
   exercises: z.array(
     sessionExerciseSchema.extend({ itemId: idSchema, courseId: idSchema, plugin: pluginIdSchema }),
@@ -72,8 +76,10 @@ async function findPlayed(
   if (body.session.kind === 'lesson') {
     const session = await q.findLessonSession(db, userId, body.session.id);
     if (!session) return null;
-    const exercise = sessionStateSchema.parse(session.state).exercises.find(same);
-    if (!exercise) return null;
+    const state = sessionStateSchema.parse(session.state);
+    const index = state.exercises.findIndex(same);
+    if (index < 0) return null;
+    const exercise = state.exercises[index]!;
     return {
       exercise: { type: exercise.type, payload: exercise.payload },
       courseId: session.course_id,
@@ -82,7 +88,8 @@ async function findPlayed(
       lessonId: session.lesson_id,
       // A drill's exercises are all for its item (a choice's first itemId may be a distractor);
       // #286: other generated questions name their item, in a tile or in `itemId`.
-      itemId: session.item_id ?? payloadItemIds(exercise.payload)[0] ?? null,
+      itemId:
+        session.item_id ?? state.itemIds?.[index] ?? payloadItemIds(exercise.payload)[0] ?? null,
     };
   }
   const session = await q.findReviewSession(db, userId, body.session.id);

@@ -74,7 +74,9 @@ names its topics in `topics`, a list of topic keys, in `items/word.yaml`; an imp
 needs no other edit gets an entry with only `key`, `type` and `topics`. A word can belong to
 several topics. Import replaces the tags of every item the pack lists, and leaves the tags of
 items it does not list (set in the item editor, FR-221) alone. A topic dropped from `course.yaml`
-is archived. The lint reports a topic key that `course.yaml` does not list. Tags are content:
+is archived. Listing an imported word in `items/word.yaml`, even only for `topics`, makes the pack
+own its overrides: re-import resets in-app edits to that word (FR-221), so export first and merge
+before importing. The lint reports a topic key that `course.yaml` does not list. Tags are content:
 import never writes progress.
 
 ## Recordings

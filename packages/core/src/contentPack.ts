@@ -128,7 +128,10 @@ export const packGrammarFrontMatterSchema = z
     related: z.array(stableKeySchema).default([]),
     overrides: jsonObjectSchema.default({}),
     /** FR-245: topic keys, as on `items/<type>.yaml` entries. */
-    topics: z.array(stableKeySchema).optional(),
+    topics: z
+      .array(stableKeySchema)
+      .refine((keys) => new Set(keys).size === keys.length, 'Each topic once')
+      .optional(),
   })
   .passthrough();
 export type PackGrammarFrontMatter = z.infer<typeof packGrammarFrontMatterSchema>;
