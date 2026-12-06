@@ -45,6 +45,7 @@ export * from './review';
 export * from './srs';
 export * from './streak';
 export * from './wordLists';
+export * from './topics';
 export * from './tts';
 export * from './unitChallenge';
 export * from './sentence';

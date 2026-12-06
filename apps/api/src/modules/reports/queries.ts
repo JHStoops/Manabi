@@ -38,7 +38,7 @@ export async function lockUserReports(db: Queryable, userId: number): Promise<vo
   ]);
 }
 
-/** A lesson, unit (test-out, challenge) or drill session of the learner, with its lesson (if any) and course. */
+/** A lesson, unit (test-out, challenge), drill or topic session of the learner, with its lesson (if any) and course. */
 export function findLessonSession(
   db: Queryable,
   userId: number,
@@ -58,7 +58,8 @@ export function findLessonSession(
        LEFT JOIN units u ON u.id = coalesce(l.unit_id, ls.unit_id)
        LEFT JOIN sections s ON s.id = u.section_id
        LEFT JOIN items i ON i.id = ls.item_id
-       JOIN courses c ON c.id = coalesce(s.course_id, i.course_id)
+       LEFT JOIN topics tp ON tp.id = ls.topic_id
+       JOIN courses c ON c.id = coalesce(s.course_id, i.course_id, tp.course_id)
       WHERE ls.id = $1 AND ls.user_id = $2`,
     [sessionId, userId],
   );

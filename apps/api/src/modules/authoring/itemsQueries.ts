@@ -1,5 +1,6 @@
 import type { Queryable } from '../../db/db';
 import { query, queryOne } from '../../db/db';
+import { ITEM_TOPIC_KEYS } from '../content/queries';
 import type { JsonObject } from '../content/rows';
 
 // FR-221: hand-written SQL for the item editor. Overrides are written by setItemOverrides in
@@ -18,12 +19,15 @@ export interface AuthoringItemRow {
   /** The course's language plugin, whose item schemas validate the data (DR-06). */
   plugin: string;
   related: string[];
+  /** FR-245: the item's topic keys. */
+  topics: string[];
 }
 
 const ITEM = `SELECT i.id, i.key, i.type, i.level_code, i.source, i.dataset_version, i.data,
     i.overrides, i.course_id, c.plugin,
     array(SELECT t.key FROM item_links l JOIN items t ON t.id = l.to_item_id
-          WHERE l.from_item_id = i.id AND l.kind = 'related' ORDER BY t.key)::text[] AS related
+          WHERE l.from_item_id = i.id AND l.kind = 'related' ORDER BY t.key)::text[] AS related,
+    ${ITEM_TOPIC_KEYS} AS topics
   FROM items i JOIN courses c ON c.id = i.course_id`;
 
 export function findItem(db: Queryable, id: number): Promise<AuthoringItemRow | null> {

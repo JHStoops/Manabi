@@ -5,9 +5,11 @@
 - key: ja:word:あお:あお
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [blue, green] }] }
+  topics: [ja-en:topic:colors]
 - key: ja:word:あか:あか
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [red] }] }
+  topics: [ja-en:topic:colors]
 - key: ja:word:いえ:いえ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [house, home] }] }
@@ -17,15 +19,18 @@
 - key: ja:word:えき:えき
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [station] }] }
+  topics: [ja-en:topic:travel]
 - key: ja:word:あさ:あさ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [morning] }] }
+  topics: [ja-en:topic:time]
 - key: ja:word:かさ:かさ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [umbrella] }] }
 - key: ja:word:しお:しお
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [salt] }] }
+  topics: [ja-en:topic:food]
 - key: ja:word:いぬ:いぬ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [dog] }] }
@@ -35,9 +40,11 @@
 - key: ja:word:くち:くち
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [mouth] }] }
+  topics: [ja-en:topic:body]
 - key: ja:word:て:て
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [hand] }] }
+  topics: [ja-en:topic:body]
 - key: ja:word:した:した
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [below, under] }] }
@@ -53,27 +60,34 @@
 - key: ja:word:あし:あし
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [foot, leg] }] }
+  topics: [ja-en:topic:body]
 - key: ja:word:みみ:みみ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [ear] }] }
+  topics: [ja-en:topic:body]
 - key: ja:word:め:め
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [eye] }] }
+  topics: [ja-en:topic:body]
 - key: ja:word:はる:はる
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [spring] }] }
+  topics: [ja-en:topic:time]
 - key: ja:word:あめ:あめ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [rain] }] }
+  topics: [ja-en:topic:weather]
 - key: ja:word:やま:やま
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [mountain] }] }
 - key: ja:word:ゆき:ゆき
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [snow] }] }
+  topics: [ja-en:topic:weather]
 - key: ja:word:よる:よる
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [night] }] }
+  topics: [ja-en:topic:time]
 - key: ja:word:ほん:ほん
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [book] }] }
@@ -83,9 +97,11 @@
 - key: ja:word:かぜ:かぜ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [wind] }] }
+  topics: [ja-en:topic:weather]
 - key: ja:word:きょう:きょう
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [today] }] }
+  topics: [ja-en:topic:time]
 - key: ja:word:じしょ:じしょ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [dictionary] }] }
@@ -95,6 +111,7 @@
 - key: ja:word:ソース:ソース
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [sauce] }] }
+  topics: [ja-en:topic:food]
 - key: ja:word:むし:むし
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [insect, bug] }] }
@@ -113,6 +130,7 @@
 - key: ja:word:きっぷ:きっぷ
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [ticket] }] }
+  topics: [ja-en:topic:travel]
 - key: ja:word:がくせい:がくせい
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [student] }] }
@@ -122,3 +140,119 @@
 - key: ja:word:コート:コート
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [coat] }] }
+  topics: [ja-en:topic:shopping]
+# FR-245 (#288): topic tags for imported words that need no other edit.
+- key: ja:word:ゼロ:ゼロ
+  type: word
+  topics: [ja-en:topic:numbers]
+- key: ja:word:ひゃく:ひゃく
+  type: word
+  topics: [ja-en:topic:numbers]
+- key: ja:word:かお:かお
+  type: word
+  topics: [ja-en:topic:body]
+- key: ja:word:アイス:アイス
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:おちゃ:おちゃ
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ぎゅうにゅう:ぎゅうにゅう
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ケーキ:ケーキ
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ココア:ココア
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ごはん:ごはん
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ジュース:ジュース
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:すし:すし
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:チョコレート:チョコレート
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:てんぷら:てんぷら
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:トマト:トマト
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:パン:パン
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ミルク:ミルク
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:メロン:メロン
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ラーメン:ラーメン
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:ワイン:ワイン
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:みず:みず
+  type: word
+  topics: [ja-en:topic:food]
+- key: ja:word:デパート:デパート
+  type: word
+  topics: [ja-en:topic:shopping]
+- key: ja:word:きって:きって
+  type: word
+  topics: [ja-en:topic:shopping]
+- key: ja:word:かばん:かばん
+  type: word
+  topics: [ja-en:topic:shopping]
+- key: ja:word:シャツ:シャツ
+  type: word
+  topics: [ja-en:topic:shopping]
+- key: ja:word:ネクタイ:ネクタイ
+  type: word
+  topics: [ja-en:topic:shopping]
+- key: ja:word:ハンカチ:ハンカチ
+  type: word
+  topics: [ja-en:topic:shopping]
+- key: ja:word:タクシー:タクシー
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:でんしゃ:でんしゃ
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:バス:バス
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:ひこうき:ひこうき
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:ふね:ふね
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:ホテル:ホテル
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:りょこう:りょこう
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:くるま:くるま
+  type: word
+  topics: [ja-en:topic:travel]
+- key: ja:word:おかあさん:おかあさん
+  type: word
+  topics: [ja-en:topic:family]
+- key: ja:word:おとうさん:おとうさん
+  type: word
+  topics: [ja-en:topic:family]
+- key: ja:word:なつ:なつ
+  type: word
+  topics: [ja-en:topic:time]
+- key: ja:word:ふゆ:ふゆ
+  type: word
+  topics: [ja-en:topic:time]

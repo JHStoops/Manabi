@@ -32,6 +32,15 @@ export const packCourseSchema = z
         .object({ key: stableKeySchema, title: nonEmptyTextSchema, level: levelCodeSchema })
         .strict(),
     ),
+    /** FR-245: the course's topics, in grid order; word items name them in `topics`. */
+    topics: z
+      .array(
+        z
+          .object({ key: stableKeySchema, title: nonEmptyTextSchema, icon: nonEmptyTextSchema })
+          .strict(),
+      )
+      // Optional, so exports leave it out of courses that have none.
+      .optional(),
   })
   .strict();
 export type PackCourse = z.infer<typeof packCourseSchema>;
@@ -92,6 +101,11 @@ export const packItemSchema = z
     level: levelCodeSchema.nullable().default(null),
     data: jsonObjectSchema.optional(),
     overrides: jsonObjectSchema.default({}),
+    /** FR-245: keys of the course topics the item belongs to (course.yaml `topics`). */
+    topics: z
+      .array(stableKeySchema)
+      .refine((keys) => new Set(keys).size === keys.length, 'Each topic once')
+      .optional(),
   })
   .strict()
   .refine((item) => item.data !== undefined || item.level === null, {
@@ -113,6 +127,11 @@ export const packGrammarFrontMatterSchema = z
     /** Keys of related grammar points (`item_links` of kind `related`). */
     related: z.array(stableKeySchema).default([]),
     overrides: jsonObjectSchema.default({}),
+    /** FR-245: topic keys, as on `items/<type>.yaml` entries. */
+    topics: z
+      .array(stableKeySchema)
+      .refine((keys) => new Set(keys).size === keys.length, 'Each topic once')
+      .optional(),
   })
   .passthrough();
 export type PackGrammarFrontMatter = z.infer<typeof packGrammarFrontMatterSchema>;

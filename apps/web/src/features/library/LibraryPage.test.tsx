@@ -59,6 +59,10 @@ describe('LibraryPage', () => {
     expect(screen.getByRole('link', { name: /^Grammar/ }).getAttribute('href')).toBe(
       '/library/grammar',
     );
+    // FR-245: the topics entry.
+    expect(screen.getByRole('link', { name: /^Study by topic/ }).getAttribute('href')).toBe(
+      '/library/topics',
+    );
   });
 
   it('hides the Kanji entry for a course with an unknown plugin', async () => {
@@ -88,5 +92,6 @@ describe('LibraryPage', () => {
     screen.getByRole('heading', { name: 'Library' });
     expect(screen.queryByRole('link', { name: /^Kanji/ })).toBeNull();
     screen.getByRole('link', { name: /^Grammar/ });
+    screen.getByRole('link', { name: /^Study by topic/ });
   });
 });

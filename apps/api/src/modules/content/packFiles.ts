@@ -131,11 +131,19 @@ export async function readPack(dir: string): Promise<ContentPack> {
     }
     const front = check(file, match[1]!, packGrammarFrontMatterSchema, 2);
     if (!front) continue;
-    const { key, level, related, overrides, ...data } = front;
+    const { key, level, related, overrides, topics, ...data } = front;
     const body = match[2]!.trim();
     // The Markdown body is the point's explanation; a stub has none.
     const withBody = body ? { ...data, explanation: body } : data;
-    const item = { key, type: GRAMMAR_TYPE, level, related, overrides, data: withBody };
+    const item = {
+      key,
+      type: GRAMMAR_TYPE,
+      level,
+      related,
+      overrides,
+      data: withBody,
+      ...(topics && { topics }),
+    };
     origins.set(item, origins.get(front)!);
     pack.items.push(item);
   }
@@ -185,8 +193,11 @@ export async function writePack(dir: string, pack: ContentPack): Promise<void> {
 
   const byType = new Map<string, unknown[]>();
   const grammarFiles = new Set<string>();
-  for (const { key, type, level, data, overrides, related } of pack.items) {
-    const extra = Object.keys(overrides).length > 0 ? { overrides } : {};
+  for (const { key, type, level, data, overrides, related, topics } of pack.items) {
+    const extra = {
+      ...(Object.keys(overrides).length > 0 && { overrides }),
+      ...(topics?.length && { topics }),
+    };
     if (data && type === GRAMMAR_TYPE) {
       const { explanation, ...rest } = data;
       const file = `grammar/${slug(key)}.md`;

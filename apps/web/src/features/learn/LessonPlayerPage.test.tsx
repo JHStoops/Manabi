@@ -6,6 +6,7 @@ import type {
   Item,
   LessonSession,
   TestOutSession,
+  TopicSession,
   UnitChallengeSession,
 } from '@manabi/core';
 import { TEST_EXERCISE_TYPE } from '@manabi/core/src/testExerciseType';
@@ -91,6 +92,7 @@ function show(
               <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
               <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
               <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
+              <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
               <Route
                 path="/authoring/lessons/:lessonId/preview"
                 element={<LessonPlayerPage preview />}
@@ -1011,6 +1013,104 @@ describe('LessonPlayerPage drill', () => {
     );
     await startExercises();
     expect(await screen.findByText('Type d0')).toBeTruthy();
+  });
+});
+
+// FR-245: a topic session, played by the same player and completed like a drill.
+describe('LessonPlayerPage topic', () => {
+  const card = {
+    item: kana,
+    examples: [],
+    words: [],
+    strokeAnimation: false,
+    facet: null,
+    before: 0,
+    refresher: false,
+  };
+  const topic: TopicSession = {
+    id: 21,
+    topic: true,
+    topicKey: 'food',
+    topicTitle: 'Food',
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    sectionLevel: 'kana',
+    plugin: 'ja',
+    beyond: null,
+    teachingCards: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type t${i}`, answer: `t${i}` },
+    })),
+  };
+  const result = { topicKey: 'food', accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (session: TopicSession, from?: string) =>
+    show(
+      jest.fn((path: string) =>
+        Promise.resolve(path === '/api/v1/topics/{key}/session' ? session : result),
+      ),
+      from ? { pathname: '/topic/food', state: { from } } : '/topic/food',
+    );
+
+  it('names the topic, completes as a lesson session, shows its XP and goes back', async () => {
+    const api = start(topic, '/library/topics/food');
+    expect(await screen.findByRole('heading', { name: 'Practise: Food' })).toBeTruthy();
+    screen.getByText('10 exercises on this topic. Earn XP.');
+    expect(screen.queryByRole('note')).toBeNull();
+    fireEvent.click(button('Start'));
+    for (let i = 0; i < 10; i++) {
+      await answer(`t${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/topics/{key}/session', {
+      params: { path: { key: 'food' } },
+      body: {},
+    });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '21' } },
+      body: { responses: topic.exercises.map((_, i) => ({ attempts: [`t${i}`] })) },
+      idempotencyKey: 'lesson-session-21',
+    });
+    expect(screen.getByText('+5 XP')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe(
+      '/library/topics/food',
+    );
+  });
+
+  it('goes back to the topic grid when it was not started from a page', async () => {
+    start(topic);
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    for (let i = 0; i < 10; i++) {
+      await answer(`t${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library/topics');
+  });
+
+  it('shows the beyond note once, dismissible, then teaches the new word first', async () => {
+    start({
+      ...topic,
+      beyond: { levelCode: 'N4', unitTitle: 'Travel' },
+      teachingCards: [card],
+    });
+    expect((await screen.findByRole('note')).textContent).toBe(
+      "Some words here are beyond where you are on your path (the first is taught in N4, Travel). Go ahead if you're curious! Got it",
+    );
+    fireEvent.click(button('Got it'));
+    expect(screen.queryByRole('note')).toBeNull();
+    await startExercises();
+    expect(await screen.findByText('Type t0')).toBeTruthy();
+    // After the first exercise the note is not back.
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+
+  it('shows the API problem when the session cannot start', async () => {
+    show(
+      jest.fn(() => Promise.reject({ error: { code: 'conflict', message: 'No', details: null } })),
+      '/topic/food',
+    );
+    expect((await screen.findByRole('alert')).textContent).toBeTruthy();
   });
 });
 

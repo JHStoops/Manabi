@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../ui';
 
-const Practice = styled(Button.withComponent(Link))`
+/** The primary "practice" link style, shared with the topic page (FR-245). */
+export const Practice = styled(Button.withComponent(Link))`
   margin: ${({ theme }) => theme.spacing(2)} 0;
 `;
 

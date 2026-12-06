@@ -13,7 +13,13 @@ import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import type { ValidationIssue } from '../../errors';
 import { languagePlugins } from '../../plugins';
-import { insertItem, replaceRelatedLinks, setItemOverrides } from '../content/queries';
+import {
+  insertItem,
+  listActiveTopics,
+  replaceItemTopics,
+  replaceRelatedLinks,
+  setItemOverrides,
+} from '../content/queries';
 import { findItemIds } from '../imports/queries';
 import { refreshGrammarLevelsOf } from './sentencesQueries';
 import { refreshLibraryFields } from '../library/service';
@@ -40,6 +46,7 @@ function view(row: q.AuthoringItemRow): AuthoringItem {
     effective: { ...row.data, ...row.overrides },
     fields: schema ? itemFields(schema) : [],
     related: row.related,
+    topics: row.topics,
   };
 }
 
@@ -105,6 +112,20 @@ async function relatedIds(
   return keys.map((k) => found.get(k)!);
 }
 
+/** FR-245: topic keys to the ids of the course's active topics; an unknown key is a validation error. */
+async function topicIds(db: Queryable, courseId: number, keys: string[]): Promise<number[]> {
+  const found = new Map((await listActiveTopics(db, courseId)).map((t) => [t.key, t.id]));
+  const missing = [...new Set(keys)].filter((k) => !found.has(k));
+  if (missing.length > 0) {
+    throw new AppError(
+      'validation_failed',
+      'Topics not found in this course',
+      missing.map((key) => ({ location: 'body', path: ['topics'], message: `No topic ${key}` })),
+    );
+  }
+  return [...new Set(keys)].map((k) => found.get(k)!);
+}
+
 /**
  * DR-06: the imported data with these overrides applied must pass the plugin's item schema.
  * FR-222: an authored item's level and related items can change too; an imported item's level
@@ -118,7 +139,7 @@ export async function updateItemOverrides(
   return withTransaction(pool, async (db) => {
     const row = await q.lockItem(db, id);
     if (!row) throw new AppError('not_found', 'Item not found');
-    const { overrides, level, related } = body;
+    const { overrides, level, related, topics } = body;
     if (row.source !== null && (level !== undefined || related !== undefined)) {
       throw new AppError(
         'conflict',
@@ -133,6 +154,10 @@ export async function updateItemOverrides(
     }
     if (related !== undefined) {
       await replaceRelatedLinks(db, id, await relatedIds(db, row.course_id, row.key, related));
+    }
+    // FR-245: any item's tags can change; they are not part of an import's data.
+    if (topics !== undefined) {
+      await replaceItemTopics(db, id, await topicIds(db, row.course_id, topics));
     }
     await refreshLibraryFields(db, row.course_id, [row.key]);
     await syncEditedItemFacets(db, row.course_id, [row.key]);

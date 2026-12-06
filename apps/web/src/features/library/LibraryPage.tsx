@@ -47,6 +47,8 @@ export default function LibraryPage() {
     // FR-101: the vocabulary list, for every course.
     { id: 'words' as const, to: '/library/words' },
     { id: 'grammar' as const, to: '/library/grammar' },
+    // FR-245: study by topic, for every course.
+    { id: 'topics' as const, to: '/library/topics' },
     // FR-241: the Kanji area only for a course whose plugin has character study.
     ...(characterStudy ? [{ id: 'kanji' as const, to: '/library/kanji' }] : []),
   ];

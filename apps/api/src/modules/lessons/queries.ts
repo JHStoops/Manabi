@@ -4,6 +4,7 @@ import type {
   LessonType,
   SentenceCredit,
   TestOutState,
+  TopicState,
   UnitChallengeState,
 } from '@manabi/core';
 import type { Queryable } from '../../db/db';
@@ -225,6 +226,113 @@ export function insertItemSession(
      VALUES ($1, $2, $3, now() + interval '24 hours')
      RETURNING *`,
     [userId, itemId, state],
+  );
+}
+
+/** FR-245: an active topic, with its course's language plugin. */
+export interface TopicContextRow {
+  id: number;
+  key: string;
+  title: string;
+  course_id: number;
+  plugin: string;
+}
+
+const TOPIC = `SELECT t.id, t.key, t.title, t.course_id, c.plugin
+       FROM topics t JOIN courses c ON c.id = t.course_id`;
+
+export function findTopic(db: Queryable, key: string): Promise<TopicContextRow | null> {
+  return queryOne(db, `${TOPIC} WHERE t.key = $1 AND t.archived_at IS NULL`, [key]);
+}
+
+/** A topic session's topic, archived or not (the session may outlive it). */
+export function findTopicById(db: Queryable, id: number): Promise<TopicContextRow | null> {
+  return queryOne(db, `${TOPIC} WHERE t.id = $1`, [id]);
+}
+
+/**
+ * FR-245: the topic's active words that a published lesson teaches, in path order of that lesson
+ * (the first in path order, as for a drill), with its unit title and section level, whether the
+ * learner has learned the word (has review entries) and whether a facet of it is due now.
+ */
+export function listTopicPracticeWords(
+  db: Queryable,
+  userId: number,
+  topicId: number,
+): Promise<
+  (ItemRow & {
+    lesson_id: number;
+    unit_title: string;
+    section_level: string;
+    learned: boolean;
+    due: boolean;
+  })[]
+> {
+  return query(
+    db,
+    `SELECT i.*, t.lesson_id, t.unit_title, t.section_level,
+            EXISTS (SELECT 1 FROM item_progress p
+                     WHERE p.user_id = $1 AND p.item_id = i.id) AS learned,
+            EXISTS (SELECT 1 FROM item_progress p
+                     WHERE p.user_id = $1 AND p.item_id = i.id AND p.due_at <= now()) AS due
+       FROM item_topics it
+       JOIN items i ON i.id = it.item_id AND i.archived_at IS NULL
+       JOIN LATERAL (
+         SELECT l.id AS lesson_id, u.title AS unit_title, s.level_code AS section_level,
+                s.position AS s_pos, u.position AS u_pos, l.position AS l_pos
+           FROM lesson_items li
+           JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published'
+                         AND l.archived_at IS NULL
+           JOIN units u ON u.id = l.unit_id AND u.status = 'published' AND u.archived_at IS NULL
+           JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+          WHERE li.item_id = i.id
+          ORDER BY s.position, u.position, l.position
+          LIMIT 1) t ON true
+      WHERE it.topic_id = $2
+      ORDER BY t.s_pos, t.u_pos, t.l_pos, i.id`,
+    [userId, topicId],
+  );
+}
+
+/** Serializes topic session start-or-resume per learner and topic, so two starts make one. */
+export async function lockTopicSessions(db: Queryable, userId: number, topicId: number) {
+  await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `topic_session:${userId}:${topicId}`,
+  ]);
+}
+
+/** FR-245, FR-050: the learner's newest unexpired session on the topic, kept 24 more hours. */
+export function resumeOpenTopicSession(
+  db: Queryable,
+  userId: number,
+  topicId: number,
+): Promise<LessonSessionRow | null> {
+  return queryOne<LessonSessionRow>(
+    db,
+    `UPDATE lesson_sessions
+        SET expires_at = now() + interval '24 hours', updated_at = now()
+      WHERE id = (SELECT id FROM lesson_sessions
+                   WHERE user_id = $1 AND topic_id = $2 AND expires_at > now()
+                   ORDER BY id DESC
+                   LIMIT 1)
+      RETURNING *`,
+    [userId, topicId],
+  );
+}
+
+/** FR-245, FR-050: a new topic session, resumable for 24 hours. */
+export function insertTopicSession(
+  db: Queryable,
+  userId: number,
+  topicId: number,
+  state: TopicState,
+): Promise<LessonSessionRow> {
+  return insertReturning<LessonSessionRow>(
+    db,
+    `INSERT INTO lesson_sessions (user_id, topic_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
+     RETURNING *`,
+    [userId, topicId, state],
   );
 }
 

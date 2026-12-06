@@ -119,6 +119,8 @@ export const authoringItemSchema = z.object({
   fields: z.array(itemFieldSchema),
   /** Keys of the related items (`item_links` of kind `related`), such as related grammar points. */
   related: z.array(stableKeySchema),
+  /** FR-245: keys of the course topics the item is tagged with. */
+  topics: z.array(stableKeySchema),
 });
 export type AuthoringItem = z.infer<typeof authoringItemSchema>;
 
@@ -131,6 +133,8 @@ export const updateItemOverridesRequestSchema = z.object({
   /** FR-222: an authored item's level and related keys; an imported item's come from its import. */
   level: levelCodeSchema.nullable().optional(),
   related: z.array(stableKeySchema).max(50).optional(),
+  /** FR-245: the item's topic keys, for any item (tags are not part of an import's data). */
+  topics: z.array(stableKeySchema).max(50).optional(),
 });
 export type UpdateItemOverridesRequest = z.infer<typeof updateItemOverridesRequestSchema>;
 
