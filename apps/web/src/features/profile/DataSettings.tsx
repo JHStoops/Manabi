@@ -2,7 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApi, useSessionDispatch } from '../../state/session';
-import { apiErrorMessage, Button, Field } from '../auth/ui';
+import { apiErrorMessage } from '../auth/ui';
+import { Button, Field } from '../../ui';
 
 // FR-008, Product Spec section 11 (Data): export my progress (DR-10, docs/export-format.md) and
 // delete my account (DR-07), confirmed with the password.

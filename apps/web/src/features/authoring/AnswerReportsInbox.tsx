@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { AcceptScope, AnswerReport } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Section } from '../admin/ui';
+import { Section } from '../admin/ui';
+import { Button } from '../../ui';
 
 // FR-229, Product Spec section 11: the answer reports inbox. Open reports, oldest first; accept
 // adds the reported answer to the exercise's accept list (pinning a generated exercise first) or,
@@ -126,6 +127,7 @@ export function AnswerReportsInbox() {
                   report.exerciseId === null && <p>{t('authoring.reports.generated')}</p>
                 )}
                 <Button
+                  variant="secondary"
                   type="button"
                   aria-label={t('authoring.reports.accept', { answer: report.givenAnswer })}
                   aria-disabled={busy !== null}
@@ -134,6 +136,7 @@ export function AnswerReportsInbox() {
                   {t('authoring.reports.acceptShort')}
                 </Button>{' '}
                 <Button
+                  variant="secondary"
                   type="button"
                   aria-label={t('authoring.reports.dismiss', { answer: report.givenAnswer })}
                   aria-disabled={busy !== null}
@@ -147,7 +150,12 @@ export function AnswerReportsInbox() {
         </ul>
       )}
       {nextCursor && (
-        <Button type="button" aria-disabled={loading} onClick={() => void load(nextCursor)}>
+        <Button
+          variant="secondary"
+          type="button"
+          aria-disabled={loading}
+          onClick={() => void load(nextCursor)}
+        >
           {t('authoring.reports.more')}
         </Button>
       )}

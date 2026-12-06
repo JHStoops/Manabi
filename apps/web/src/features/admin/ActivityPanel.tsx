@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { AdminActivity } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Section, Table } from './ui';
+import { Section } from './ui';
+import { Table } from '../../ui';
 
 /** FR-201: active learners, lessons and reviews per day, and open answer reports. */
 export function ActivityPanel() {

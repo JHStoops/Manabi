@@ -3,7 +3,8 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CreateInviteResponse, Invite, Role } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { Button, Form, Section, Table } from './ui';
+import { Form, Section } from './ui';
+import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** FR-002, IF-10: create an invite (its link shown to copy, emailed when possible), list, revoke. */
@@ -85,7 +86,9 @@ export function InvitesPanel() {
             onChange={(e) => setDays(Number(e.target.value))}
           />
         </label>
-        <Button type="submit">{t('admin.invites.create')}</Button>
+        <Button variant="secondary" type="submit">
+          {t('admin.invites.create')}
+        </Button>
       </Form>
       {message && <p role="status">{message}</p>}
       {created && (
@@ -94,7 +97,7 @@ export function InvitesPanel() {
             {t('admin.invites.link')}
             <input readOnly value={created.link} onFocus={(e) => e.target.select()} size={60} />
           </label>{' '}
-          <Button onClick={() => void copy(created.link)}>
+          <Button variant="secondary" onClick={() => void copy(created.link)}>
             {copied ? t('admin.invites.copied') : t('admin.invites.copy')}
           </Button>
           <p>{created.emailed ? t('admin.invites.emailed') : t('admin.invites.notEmailed')}</p>
@@ -122,7 +125,9 @@ export function InvitesPanel() {
                 <td>{t(`admin.invites.statuses.${invite.status}`)}</td>
                 <td>
                   {invite.status === 'pending' && (
-                    <Button onClick={() => void revoke(invite)}>{t('admin.invites.revoke')}</Button>
+                    <Button variant="secondary" onClick={() => void revoke(invite)}>
+                      {t('admin.invites.revoke')}
+                    </Button>
                   )}
                 </td>
               </tr>

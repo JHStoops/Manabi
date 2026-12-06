@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { CoursePath, LessonState, LessonType, ReviewSummary } from '@manabi/core';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { readableOn, tapTarget } from '../../theme';
+import { Button } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { BoosterChip } from './BoosterChip';
 import { CoursePathProvider, useCoursePath, useCoursePathDispatch } from './coursePath';
@@ -132,20 +133,11 @@ const Band = styled.section<{ bandColor: string }>`
 `;
 
 // FR-024: the unit's test-out, under its title.
-const TestOut = styled(Link)`
-  ${({ theme }) => tapTarget(theme)};
-  display: flex;
-  align-items: center;
-  justify-content: center;
+const TestOut = styled(Button.withComponent(Link))`
   width: fit-content;
   margin: 0 auto ${({ theme }) => theme.spacing(3)};
   padding: 0 ${({ theme }) => theme.spacing(3)};
-  border-radius: ${({ theme }) => theme.radii.small};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
   font-size: ${({ theme }) => theme.fontSizes.small};
-  text-decoration: none;
 `;
 
 const Node = styled.button<{ nodeColor: string; windOffset: number; lessonState: LessonState }>`
@@ -434,7 +426,7 @@ function PathScreen() {
                 <section key={unit.id} aria-labelledby={`unit-${unit.id}`}>
                   <h3 id={`unit-${unit.id}`}>{unit.title}</h3>
                   {unit.testOutAvailable && (
-                    <TestOut to={`/unit/${unit.id}/test-out`}>
+                    <TestOut variant="secondary" to={`/unit/${unit.id}/test-out`}>
                       {t('learn.testOut', { title: unit.title })}
                     </TestOut>
                   )}

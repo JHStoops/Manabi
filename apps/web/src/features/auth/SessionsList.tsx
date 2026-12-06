@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Session } from '@manabi/core';
 import { useApi, useSessionDispatch } from '../../state/session';
-import { apiErrorMessage, Button } from './ui';
+import { apiErrorMessage } from './ui';
+import { Button } from '../../ui';
 
 // FR-004: the signed-in user's active sessions, each revocable.
 export default function SessionsList() {

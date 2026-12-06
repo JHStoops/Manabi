@@ -42,7 +42,8 @@ import { audioOwner } from '../exercises/Heard';
 import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
 import { plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
-import { Confetti, pressable, primaryLedge, tapTarget, useSound } from '../../theme';
+import { Confetti, tapTarget, useSound } from '../../theme';
+import { Button } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
@@ -117,26 +118,9 @@ const Bar = styled.div<{ tone: Exclude<keyof typeof icons, 'close'> | null }>`
   }
 `;
 
-const Action = styled.button`
-  ${({ theme }) => tapTarget(theme)};
-  ${({ theme }) => pressable(primaryLedge(theme))};
+const Action = styled(Button)`
   width: 100%;
   padding: ${({ theme }) => theme.spacing(3)};
-  border: none;
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.primaryText};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  font-weight: bold;
-  text-align: center;
-  text-decoration: none;
-  box-sizing: border-box;
-  display: block;
-  cursor: pointer;
-  &[aria-disabled='true'] {
-    cursor: default;
-    opacity: 0.5;
-  }
 `;
 
 const DoneLink = Action.withComponent(Link);
@@ -180,15 +164,9 @@ const Speakers = styled.div`
   margin-top: ${({ theme }) => theme.spacing(3)};
 `;
 
-const SkipButton = styled.button`
-  ${({ theme }) => tapTarget(theme)};
+const SkipButton = styled(Button)`
   align-self: center;
-  border: none;
-  background: none;
   color: ${({ theme }) => theme.colors.textMuted};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  text-decoration: underline;
-  cursor: pointer;
 `;
 
 const Term = styled.p`
@@ -412,6 +390,7 @@ function ListeningGate({
   if (!offer) return null;
   return (
     <SkipButton
+      variant="quiet"
       type="button"
       onClick={() => {
         const next = Date.now() + LISTENING_SKIP_MS;

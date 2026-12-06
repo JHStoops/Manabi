@@ -9,7 +9,8 @@ import {
   useCelebrations,
 } from '../../state/celebrations';
 import { useApi } from '../../state/session';
-import { Confetti, pressable, primaryLedge, tapTarget, useMotion, useSound } from '../../theme';
+import { Confetti, useMotion, useSound } from '../../theme';
+import { Button } from '../../ui';
 
 // FR-165, FR-167: the one-time achievement celebration. Streak milestones fill the screen
 // (Product Spec section 9); other unlocks show a centered card. Confetti and the grow-in follow
@@ -61,19 +62,10 @@ const Icon = styled.span<{ full: boolean }>`
   line-height: 1;
 `;
 
-const Dismiss = styled.button`
-  ${({ theme }) => tapTarget(theme)};
-  ${({ theme }) => pressable(primaryLedge(theme))};
+const Dismiss = styled(Button)`
   width: 100%;
   margin-top: ${({ theme }) => theme.spacing(4)};
   padding: ${({ theme }) => theme.spacing(3)};
-  border: none;
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.primaryText};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  font-weight: bold;
-  cursor: pointer;
 `;
 
 /** Shows the head of the celebration queue, records it as seen, and moves on when dismissed. */

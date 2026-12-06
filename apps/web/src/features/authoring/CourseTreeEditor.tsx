@@ -7,7 +7,8 @@ import { lessonTypeSchema } from '@manabi/core';
 import type { CourseTree, LessonType, PublishStatus } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Form, Section } from '../admin/ui';
+import { Form, Section } from '../admin/ui';
+import { Button } from '../../ui';
 
 // FR-220, FR-225, Product Spec section 11 (Content editor): the course tree. Sections, units and
 // lessons can be added, renamed, published, deleted and reordered by drag or with the move
@@ -220,8 +221,10 @@ function Node(props: {
               {t('authoring.title')}
               <input required value={newTitle} onChange={(e) => setNewTitle(e.target.value)} />
             </label>
-            <Button type="submit">{t('authoring.save')}</Button>
-            <Button type="button" onClick={() => setRenaming(false)}>
+            <Button variant="secondary" type="submit">
+              {t('authoring.save')}
+            </Button>
+            <Button variant="secondary" type="button" onClick={() => setRenaming(false)}>
               {t('authoring.cancel')}
             </Button>
           </Form>
@@ -232,12 +235,14 @@ function Node(props: {
         {status && <span>{t(`authoring.status.${status}`)}</span>}
         {status && (
           <Button
+            variant="secondary"
             onClick={() => patch(kind, id, { status: status === 'draft' ? 'published' : 'draft' })}
           >
             {t(status === 'draft' ? 'authoring.publish' : 'authoring.unpublish')}
           </Button>
         )}
         <Button
+          variant="secondary"
           aria-label={t('authoring.moveUp', { title })}
           disabled={index === 0}
           onClick={() => patch(kind, id, { position: index - 1 })}
@@ -245,6 +250,7 @@ function Node(props: {
           {t('authoring.up')}
         </Button>
         <Button
+          variant="secondary"
           aria-label={t('authoring.moveDown', { title })}
           disabled={index === count - 1}
           onClick={() => patch(kind, id, { position: index + 1 })}
@@ -256,10 +262,15 @@ function Node(props: {
             {t('authoring.editShort')}
           </Link>
         )}
-        <Button aria-label={t('authoring.rename', { title })} onClick={() => setRenaming(true)}>
+        <Button
+          variant="secondary"
+          aria-label={t('authoring.rename', { title })}
+          onClick={() => setRenaming(true)}
+        >
           {t('authoring.renameShort')}
         </Button>
         <Button
+          variant="secondary"
           aria-label={t('authoring.delete', { title })}
           onClick={() => remove(kind, id, title)}
         >
@@ -324,7 +335,9 @@ function AddForm(props: {
           <input required value={extra} onChange={(e) => setExtra(e.target.value)} />
         </label>
       )}
-      <Button type="submit">{props.label}</Button>
+      <Button variant="secondary" type="submit">
+        {props.label}
+      </Button>
     </Form>
   );
 }

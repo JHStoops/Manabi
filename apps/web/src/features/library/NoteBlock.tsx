@@ -4,17 +4,16 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { MAX_NOTE_LENGTH } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { apiErrorMessage, Button } from '../auth/ui';
+import { apiErrorMessage } from '../auth/ui';
+import { Button, Textarea } from '../../ui';
 
 // FR-076: the "My note" block of the item detail pages (Product Spec section 5); private to the
 // learner (NFR-14). A blank note clears it.
-const NoteText = styled.textarea`
+const NoteText = styled(Textarea)`
   display: block;
   width: 100%;
   max-width: 40rem;
-  min-height: 44px;
   margin-bottom: ${({ theme }) => theme.spacing(2)};
-  font: inherit;
 `;
 
 export function NoteBlock({ itemKey, note }: { itemKey: string; note: string | null }) {

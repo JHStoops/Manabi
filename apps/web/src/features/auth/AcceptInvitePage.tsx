@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { ApiRequestError } from '@manabi/api-client';
 import { MIN_PASSWORD_LENGTH, opaqueTokenSchema, usernameSchema } from '@manabi/core';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
-import { Card, Field, Form } from './ui';
+import { Card, Form } from './ui';
+import { Field } from '../../ui';
 
 const GOALS = [10, 20, 30, 50] as const;
 

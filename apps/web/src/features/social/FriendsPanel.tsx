@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NudgeKind, PublicProfile } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { Button, Section, Table } from '../admin/ui';
+import { Section } from '../admin/ui';
+import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** FR-182, FR-183: followed learners with their stats, unfollow and the two nudge buttons. */
@@ -73,6 +74,7 @@ export function FriendsPanel() {
                     ? t('social.friends.nudgeSent')
                     : (['nice_work', 'keep_going'] as const).map((kind) => (
                         <Button
+                          variant="secondary"
                           key={kind}
                           onClick={() => nudge(f, kind)}
                           aria-label={t('social.friends.forFriend', {
@@ -84,6 +86,7 @@ export function FriendsPanel() {
                         </Button>
                       ))}
                   <Button
+                    variant="secondary"
                     onClick={() => unfollow(f)}
                     aria-label={t('social.friends.forFriend', {
                       action: t('social.friends.unfollow'),

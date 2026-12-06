@@ -19,7 +19,8 @@ import type { User, z } from '@manabi/core';
 import { useFeatures } from '../../state/plugins';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { tapTarget } from '../../theme';
-import { apiErrorMessage, Button, Field } from '../auth/ui';
+import { apiErrorMessage } from '../auth/ui';
+import { Button, Field, Select } from '../../ui';
 import SessionsList from '../auth/SessionsList';
 import DataSettings from './DataSettings';
 import Badges from '../social/Badges';
@@ -54,15 +55,6 @@ const Label = styled.label`
   align-items: center;
   gap: ${({ theme }) => theme.spacing(2)};
   margin-bottom: ${({ theme }) => theme.spacing(2)};
-`;
-
-const Select = styled.select`
-  ${({ theme }) => tapTarget(theme)};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.small};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.fontSizes.body};
 `;
 
 function Toggle(props: { label: string; checked: boolean; onChange: (on: boolean) => void }) {

@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import type { AuthoringItemSummary, Item, LanguagePlugin } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Form } from '../admin/ui';
+import { Form } from '../admin/ui';
+import { Button } from '../../ui';
 
 // Product Spec section 11: choose the lesson's new items, or its refresher items (#270). Search
 // the course's items by key, add them, and order or remove the chosen ones; `onChange` gets the
@@ -65,6 +66,7 @@ export function ItemPicker(props: {
             <li key={item.id}>
               {name(item)}{' '}
               <Button
+                variant="secondary"
                 aria-label={t('authoring.moveUp', { title: item.key })}
                 disabled={i === 0}
                 onClick={() => move(i, i - 1)}
@@ -72,6 +74,7 @@ export function ItemPicker(props: {
                 {t('authoring.up')}
               </Button>
               <Button
+                variant="secondary"
                 aria-label={t('authoring.moveDown', { title: item.key })}
                 disabled={i === ids.length - 1}
                 onClick={() => move(i, i + 1)}
@@ -79,6 +82,7 @@ export function ItemPicker(props: {
                 {t('authoring.down')}
               </Button>
               <Button
+                variant="secondary"
                 aria-label={t('lessonEditor.removeEntry', { label: item.key })}
                 onClick={() => props.onChange(ids.filter((id) => id !== item.id))}
               >
@@ -93,7 +97,9 @@ export function ItemPicker(props: {
           {t('lessonEditor.searchItems')}
           <input value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
-        <Button type="submit">{t('lessonEditor.search')}</Button>
+        <Button variant="secondary" type="submit">
+          {t('lessonEditor.search')}
+        </Button>
       </Form>
       {message && <p role="alert">{message}</p>}
       {found && (
@@ -103,6 +109,7 @@ export function ItemPicker(props: {
             <li key={item.id}>
               {item.key}{' '}
               <Button
+                variant="secondary"
                 aria-label={t('lessonEditor.addItem', { key: item.key })}
                 disabled={ids.includes(item.id)}
                 onClick={() => props.onChange([...ids, item.id])}

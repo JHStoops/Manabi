@@ -11,7 +11,8 @@ import type {
 } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Form, Section } from '../admin/ui';
+import { Form, Section } from '../admin/ui';
+import { Button } from '../../ui';
 import { RecordingUpload } from './RecordingUpload';
 
 // FR-059, FR-236, FR-237, FR-238, DR-11, Product Spec section 11 (Content editor): find a
@@ -137,7 +138,9 @@ export function SentenceEditor({ courseId }: { courseId: number }) {
             ))}
           </select>
         </label>
-        <Button type="submit">{t('authoring.sentences.find')}</Button>
+        <Button variant="secondary" type="submit">
+          {t('authoring.sentences.find')}
+        </Button>
       </Form>
       <Form onSubmit={create} aria-label={t('authoring.sentences.create')}>
         <label>
@@ -156,7 +159,9 @@ export function SentenceEditor({ courseId }: { courseId: number }) {
             onChange={(e) => setDraft({ ...draft, translation: e.target.value })}
           />
         </label>
-        <Button type="submit">{t('authoring.sentences.create')}</Button>
+        <Button variant="secondary" type="submit">
+          {t('authoring.sentences.create')}
+        </Button>
       </Form>
       {message && <p role="alert">{message}</p>}
       {found && found.length === 0 && <p>{t('authoring.sentences.none')}</p>}
@@ -164,7 +169,7 @@ export function SentenceEditor({ courseId }: { courseId: number }) {
         <ul aria-label={t('authoring.sentences.results')}>
           {found.map((s) => (
             <li key={s.id}>
-              <Button type="button" onClick={() => show(s.id)}>
+              <Button variant="secondary" type="button" onClick={() => show(s.id)}>
                 {s.text}
               </Button>{' '}
               {t('authoring.sentences.summary', {
@@ -374,6 +379,7 @@ function SentenceForm({
             )}{' '}
             {i < tiles.length - 1 && (
               <Button
+                variant="secondary"
                 type="button"
                 aria-label={t('authoring.sentences.merge', { n: i + 1, surface: tile.surface })}
                 onClick={() => setTiles((ts) => mergeTiles(ts, i))}
@@ -384,8 +390,11 @@ function SentenceForm({
           </li>
         ))}
       </TileList>
-      <Button type="submit">{t('authoring.save')}</Button>{' '}
+      <Button variant="secondary" type="submit">
+        {t('authoring.save')}
+      </Button>{' '}
       <Button
+        variant="secondary"
         type="button"
         onClick={() => window.confirm(t('authoring.sentences.confirmResegment')) && void save(true)}
       >

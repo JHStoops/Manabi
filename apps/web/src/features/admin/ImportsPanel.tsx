@@ -5,7 +5,8 @@ import { importerSchema } from '@manabi/core';
 import type { ImportRun, Importer } from '@manabi/core';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
-import { Button, Form, Section, Table } from './ui';
+import { Form, Section } from './ui';
+import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
 /** The counts or the error of a finished run, in one short line. */
@@ -78,8 +79,10 @@ export function ImportsPanel() {
             <input value={file} onChange={(e) => setFile(e.target.value)} />
           </label>
         )}
-        <Button type="submit">{t('admin.imports.run')}</Button>
-        <Button type="button" onClick={() => void load()}>
+        <Button variant="secondary" type="submit">
+          {t('admin.imports.run')}
+        </Button>
+        <Button variant="secondary" type="button" onClick={() => void load()}>
           {t('admin.imports.refresh')}
         </Button>
       </Form>
