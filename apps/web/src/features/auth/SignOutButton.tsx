@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi, useSessionDispatch } from '../../state/session';
-import { apiErrorMessage, Button } from './ui';
+import { apiErrorMessage } from './ui';
+import { Button } from '../../ui';
 
 // FR-004
 export default function SignOutButton() {

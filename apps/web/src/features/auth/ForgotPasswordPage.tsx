@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
-import { Card, Field, Form } from './ui';
+import { Card, Form } from './ui';
+import { Field } from '../../ui';
 
 /** FR-005, IF-10: ask for a password-reset email. Works only when the server has SMTP. */
 export default function ForgotPasswordPage() {

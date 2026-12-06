@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { PinToReview } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Section } from '../admin/ui';
+import { Section } from '../admin/ui';
+import { Button } from '../../ui';
 
 // FR-229 (#305): report pins that moved to item-level answers but were kept, because an author
 // also edited more than their accepted answers. An admin keeps each one or removes it.
@@ -82,6 +83,7 @@ export function PinsToReview() {
               {pin.reason !== 'no_sentence' && (
                 <>
                   <Button
+                    variant="secondary"
                     type="button"
                     aria-label={t('authoring.pinsToReview.keep', { label })}
                     aria-disabled={busy}
@@ -92,6 +94,7 @@ export function PinsToReview() {
                 </>
               )}
               <Button
+                variant="secondary"
                 type="button"
                 aria-label={t('authoring.pinsToReview.remove', { label })}
                 aria-disabled={busy}

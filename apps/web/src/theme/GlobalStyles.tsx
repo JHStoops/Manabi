@@ -107,7 +107,7 @@ const styles = (theme: Theme) => css`
     min-height: 44px;
     max-width: 100%;
     padding: ${theme.spacing(2)} ${theme.spacing(3)};
-    border: 1px solid ${theme.colors.textMuted};
+    border: 2px solid ${theme.colors.textMuted};
     border-radius: ${theme.radii.small};
     background: ${theme.colors.surface};
     color: ${theme.colors.text};
@@ -116,7 +116,7 @@ const styles = (theme: Theme) => css`
     min-width: 44px;
     min-height: 44px;
     padding: 2px;
-    border: 1px solid ${theme.colors.textMuted};
+    border: 2px solid ${theme.colors.textMuted};
     border-radius: ${theme.radii.small};
     background: ${theme.colors.surface};
   }

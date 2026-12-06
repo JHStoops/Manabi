@@ -3,24 +3,14 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { SessionExercise } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { Button } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
-const Report = styled.button`
-  ${({ theme }) => tapTarget(theme)};
+const Report = styled(Button)`
   align-self: flex-start;
   margin-bottom: ${({ theme }) => theme.spacing(3)};
   padding: ${({ theme }) => theme.spacing(2)} 0;
-  border: none;
-  background: none;
-  color: ${({ theme }) => theme.colors.primary};
   font-size: ${({ theme }) => theme.fontSizes.small};
-  text-decoration: underline;
-  cursor: pointer;
-  &[aria-disabled='true'] {
-    cursor: default;
-    opacity: 0.5;
-  }
 `;
 
 const Note = styled.p`
@@ -72,7 +62,12 @@ export function ReportAnswerButton(props: {
   return (
     <>
       {state !== 'sent' && (
-        <Report type="button" aria-disabled={state === 'sending'} onClick={() => void send()}>
+        <Report
+          variant="quiet"
+          type="button"
+          aria-disabled={state === 'sending'}
+          onClick={() => void send()}
+        >
           {t('player.reportAnswer')}
         </Report>
       )}

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { ReviewSummary } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { tapTarget } from '../../theme';
+import { Button } from '../../ui';
 
 const Bars = styled.ul`
   display: flex;
@@ -31,17 +31,7 @@ const Day = styled.li`
   }
 `;
 
-const Start = styled(Link)`
-  ${({ theme }) => tapTarget(theme)};
-  display: inline-flex;
-  align-items: center;
-  padding: 0 ${({ theme }) => theme.spacing(4)};
-  border-radius: ${({ theme }) => theme.radii.medium};
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.primaryText};
-  font-weight: bold;
-  text-decoration: none;
-`;
+const Start = Button.withComponent(Link);
 
 /** FR-113: items due now, a way into the session (FR-115: while the daily cap allows), and a 7-day forecast. */
 export default function ReviewPage() {

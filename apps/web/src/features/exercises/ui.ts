@@ -1,7 +1,5 @@
-import { css } from '@emotion/react';
-import type { Theme } from '@emotion/react';
 import styled from '@emotion/styled';
-import { tapTarget } from '../../theme';
+import { buttonStyle, fieldStyle, Input } from '../../ui';
 import { KanaInput } from './KanaInput';
 
 // Shared pieces of the exercise renderers. IF-03: every control is a native button (keyboard
@@ -14,40 +12,23 @@ export const Prompt = styled.p`
 `;
 
 export const ChoiceButton = styled.button`
-  ${({ theme }) => tapTarget(theme)};
-  padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(3)};
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.small};
-  background: ${({ theme }) => theme.colors.surface};
-  color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  cursor: pointer;
+  ${({ theme }) => buttonStyle(theme, 'secondary')};
+  display: inline-block;
   &[aria-pressed='true'] {
     border-color: ${({ theme }) => theme.colors.primary};
     font-weight: bold;
   }
-  /* aria-disabled rather than disabled, so a used control keeps keyboard focus. */
-  &[aria-disabled='true'] {
-    cursor: default;
-    opacity: 0.5;
-  }
 `;
 
-const field = ({ theme }: { theme: Theme }) => css`
-  ${tapTarget(theme)};
-  width: 100%;
-  padding: ${theme.spacing(2)};
-  /* NFR-30: the field edge needs 3:1 against the page. */
-  border: 2px solid ${theme.colors.textMuted};
-  border-radius: ${theme.radii.small};
-  background: ${theme.colors.surface};
-  color: ${theme.colors.text};
-  font-size: ${theme.fontSizes.body};
-`;
 /** A typed-answer text field. */
-export const Field = styled.input(field);
+export const Field = styled(Input)`
+  width: 100%;
+`;
 /** A typed-answer field with romaji-to-kana input (FR-142). */
-export const KanaField = styled(KanaInput)(field);
+export const KanaField = styled(KanaInput)`
+  ${({ theme }) => fieldStyle(theme)};
+  width: 100%;
+`;
 
 /** A copy of `items` in random order (Fisher-Yates). */
 export function shuffled<T>(items: readonly T[]): T[] {

@@ -6,7 +6,8 @@ import type { LessonEditor, SessionExercise } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Form, Section } from '../admin/ui';
+import { Form, Section } from '../admin/ui';
+import { Button } from '../../ui';
 import { DetachedPin } from './DetachedPin';
 import { ExerciseForm, exerciseSummary as summary } from './ExerciseForm';
 import { ItemPicker } from './ItemPicker';
@@ -121,12 +122,14 @@ export default function LessonEditorPage() {
               <strong>{e.type}</strong> {t(`lessonEditor.origin.${e.origin}`)} {summary(e)}{' '}
               <DetachedPin exercise={e} />
               <Button
+                variant="secondary"
                 aria-label={t('lessonEditor.editEntry', { title: summary(e) })}
                 onClick={() => open(e)}
               >
                 {t('lessonEditor.edit')}
               </Button>
               <Button
+                variant="secondary"
                 aria-label={t('authoring.delete', { title: summary(e) })}
                 onClick={() =>
                   window.confirm(t('lessonEditor.confirmRemove')) &&
@@ -173,7 +176,9 @@ export default function LessonEditorPage() {
                 ))}
               </select>
             </label>
-            <Button type="submit">{t('lessonEditor.write')}</Button>
+            <Button variant="secondary" type="submit">
+              {t('lessonEditor.write')}
+            </Button>
           </Form>
         )}
       </Section>
@@ -181,7 +186,9 @@ export default function LessonEditorPage() {
       <Section aria-labelledby="lesson-generated">
         <h2 id="lesson-generated">{t('lessonEditor.generated')}</h2>
         <p>{t('lessonEditor.generatedHint')}</p>
-        <Button onClick={() => void generate()}>{t('lessonEditor.generate')}</Button>
+        <Button variant="secondary" onClick={() => void generate()}>
+          {t('lessonEditor.generate')}
+        </Button>
         {generated && generated.length === 0 && <p>{t('lessonEditor.noneGenerated')}</p>}
         {generated && (
           <ol>
@@ -189,6 +196,7 @@ export default function LessonEditorPage() {
               <li key={i}>
                 <strong>{e.type}</strong> {summary(e)}{' '}
                 <Button
+                  variant="secondary"
                   aria-label={t('lessonEditor.pinEntry', { n: i + 1 })}
                   onClick={() =>
                     open({

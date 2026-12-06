@@ -9,7 +9,7 @@ import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plug
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { SpeechProvider } from '../audio/speech';
 import { apiErrorMessage } from '../auth/ui';
-import { ChoiceButton } from '../exercises/ui';
+import { Button } from '../../ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
@@ -183,9 +183,9 @@ export default function KanjiDetailPage() {
           character={kanji.character}
           mode={practice ? 'trace' : 'animate'}
         />
-        <ChoiceButton type="button" onClick={() => setPractice(!practice)}>
+        <Button variant="secondary" type="button" onClick={() => setPractice(!practice)}>
           {t(practice ? 'library.watchAnimation' : 'library.practiceDrawing')}
-        </ChoiceButton>
+        </Button>
       </section>
 
       <section aria-labelledby="k-meanings">

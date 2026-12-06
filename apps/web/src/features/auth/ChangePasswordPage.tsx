@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MIN_PASSWORD_LENGTH } from '@manabi/core';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
-import { Card, Field, Form } from './ui';
+import { Card, Form } from './ui';
+import { Field } from '../../ui';
 import SignOutButton from './SignOutButton';
 
 // FR-005: a session on a temporary password lands here and can reach nothing else.

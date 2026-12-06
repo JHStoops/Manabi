@@ -4,24 +4,16 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { WORD_BANK_TYPE } from '@manabi/core';
 import type { LanguagePlugin } from '@manabi/core';
-import { tapTarget, useMediaQuery } from '../../theme';
+import { useMediaQuery } from '../../theme';
+import { Button } from '../../ui';
 import { getExerciseRenderer } from './registry';
 import { answerFromTiles, toWordBankPayload } from './wordBankAlternative';
 
 // FR-144, Product Spec section 8: below 768 px a typed exercise offers a word bank instead. The
 // answer still goes to the player as the typed exercise's own answer, so grading is unchanged.
 
-const Toggle = styled.button`
-  ${({ theme }) => tapTarget(theme)};
+const Toggle = styled(Button)`
   margin-top: ${({ theme }) => theme.spacing(4)};
-  padding: ${({ theme }) => theme.spacing(2)} ${({ theme }) => theme.spacing(3)};
-  border: none;
-  background: none;
-  box-shadow: none;
-  color: ${({ theme }) => theme.colors.primary};
-  font-size: ${({ theme }) => theme.fontSizes.body};
-  text-decoration: underline;
-  cursor: pointer;
 `;
 
 export function WordBankAlternative({
@@ -59,6 +51,7 @@ export function WordBankAlternative({
         children
       )}
       <Toggle
+        variant="quiet"
         type="button"
         onClick={() => {
           setOn(!on);

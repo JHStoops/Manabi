@@ -7,7 +7,8 @@ import { AUDIO_UPLOAD_MAX_BYTES, AUDIO_UPLOAD_TYPES } from '@manabi/core';
 import type { AuthoringAudioStatus } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button, Form } from '../admin/ui';
+import { Form } from '../admin/ui';
+import { Button } from '../../ui';
 import { clipUrl } from '../audio/speech';
 
 // FR-132, SDD section 11 (Uploads): an author's recording replaces the generated clip of an item
@@ -162,11 +163,11 @@ export function RecordingUpload({ ownerType, ownerId }: Owner) {
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />
         </label>
-        <Button type="submit" disabled={!file || busy}>
+        <Button variant="secondary" type="submit" disabled={!file || busy}>
           {t('authoring.recording.upload')}
         </Button>
         {status?.uploaded && (
-          <Button type="button" onClick={remove} disabled={busy}>
+          <Button variant="secondary" type="button" onClick={remove} disabled={busy}>
             {t('authoring.recording.remove')}
           </Button>
         )}

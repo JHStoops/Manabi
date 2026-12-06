@@ -7,7 +7,7 @@ import { getExerciseType, z } from '@manabi/core';
 import type { ExerciseWrite } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Button } from '../admin/ui';
+import { Button } from '../../ui';
 
 // FR-223, FR-238, FR-237: the exercise form. Its fields come from the exercise type's payload
 // schema in the registry (as JSON Schema), so every type gets its form, tiles included, and the
@@ -140,6 +140,7 @@ function Field(props: {
               onChange={(v) => set(list.map((old, j) => (j === i ? v : old)))}
             />
             <Button
+              variant="secondary"
               type="button"
               aria-label={t('lessonEditor.removeEntry', { label: `${label} ${i + 1}` })}
               onClick={() => set(list.filter((_, j) => j !== i))}
@@ -149,6 +150,7 @@ function Field(props: {
           </div>
         ))}
         <Button
+          variant="secondary"
           type="button"
           aria-label={t('lessonEditor.addEntry', { label })}
           onClick={() => set([...list, emptyValue(s.items!)])}
@@ -310,13 +312,13 @@ export function ExerciseForm(props: {
       {blocked.length > 0 && (
         <p role="status">{t('lessonEditor.blockedWords', { words: blocked.join(', ') })}</p>
       )}
-      <Button type="submit" disabled={busy}>
+      <Button variant="secondary" type="submit" disabled={busy}>
         {t('authoring.save')}
       </Button>
-      <Button type="button" disabled={busy} onClick={() => void save(true)}>
+      <Button variant="secondary" type="button" disabled={busy} onClick={() => void save(true)}>
         {t('lessonEditor.resegment')}
       </Button>
-      <Button type="button" onClick={props.onCancel}>
+      <Button variant="secondary" type="button" onClick={props.onCancel}>
         {t('authoring.cancel')}
       </Button>
     </form>
