@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import HanziWriter from 'hanzi-writer';
 import { STROKE_LENIENCY } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { ChoiceButton } from '../exercises/ui';
+import { Button } from '../../ui';
 
 // The stroke canvas (SDD section 9; Product Spec section 5): Hanzi Writer (MIT, bundled) fed our
 // KanjiVG-derived data from GET /media/strokes/:itemKey, never its CDN or bundled data (FR-077).
@@ -189,15 +189,15 @@ export function StrokeCanvas({ itemKey, character, mode, onComplete }: StrokeCan
       />
       {mode === 'animate' && (
         <Controls>
-          <ChoiceButton type="button" onClick={playing ? pause : play}>
+          <Button variant="secondary" type="button" onClick={playing ? pause : play}>
             {t(playing ? 'strokes.pause' : 'strokes.play')}
-          </ChoiceButton>
-          <ChoiceButton type="button" onClick={step}>
+          </Button>
+          <Button variant="secondary" type="button" onClick={step}>
             {t('strokes.step')}
-          </ChoiceButton>
-          <ChoiceButton type="button" onClick={replay}>
+          </Button>
+          <Button variant="secondary" type="button" onClick={replay}>
             {t('strokes.replay')}
-          </ChoiceButton>
+          </Button>
         </Controls>
       )}
       <Status role="status">

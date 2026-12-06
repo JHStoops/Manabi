@@ -19,4 +19,7 @@ export const Form = styled.form`
     flex-direction: column;
     font-size: ${({ theme }) => theme.fontSizes.small};
   }
+  input[type='file'] {
+    min-height: 44px;
+  }
 `;

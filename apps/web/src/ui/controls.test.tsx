@@ -47,6 +47,11 @@ describe('Button', () => {
     expect(
       getComputedStyle(screen.getByRole('button', { name: 'quiet' })).textDecoration,
     ).toContain('underline');
+    // Quiet opts out of the ledge that secondary keeps.
+    const shadow = (name: string) =>
+      getComputedStyle(screen.getByRole('button', { name })).boxShadow;
+    expect(shadow('quiet')).toBe('none');
+    expect(shadow('secondary')).not.toBe('none');
   });
 
   it('renders as a link through withComponent without a variant attribute', () => {

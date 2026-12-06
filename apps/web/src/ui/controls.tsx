@@ -46,6 +46,7 @@ export const buttonStyle = (theme: Theme, variant: ButtonVariant = 'primary') =>
     css`
       border: 0;
       background: none;
+      box-shadow: none;
       color: ${theme.colors.primary};
       text-decoration: underline;
     `

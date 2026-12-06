@@ -119,7 +119,6 @@ const Bar = styled.div<{ tone: Exclude<keyof typeof icons, 'close'> | null }>`
 `;
 
 const Action = styled(Button)`
-  display: flex;
   width: 100%;
   padding: ${({ theme }) => theme.spacing(3)};
 `;

@@ -13,7 +13,7 @@ export const Prompt = styled.p`
 
 export const ChoiceButton = styled.button`
   ${({ theme }) => buttonStyle(theme, 'secondary')};
-  font-weight: 400;
+  display: inline-block;
   &[aria-pressed='true'] {
     border-color: ${({ theme }) => theme.colors.primary};
     font-weight: bold;
