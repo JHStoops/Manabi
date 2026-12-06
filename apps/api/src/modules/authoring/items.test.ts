@@ -216,4 +216,49 @@ describeWithDb('item editor API', () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+
+  it("replaces any item's topic tags, rejects unknown keys, and exports them (FR-245, FR-221)", async () => {
+    const { waterId } = await seed();
+    const admin = await as('admin');
+    const tags = async () =>
+      (await admin('GET', `/${waterId}`)).json<{ topics: string[] }>().topics;
+    expect(await tags()).toEqual([]);
+
+    // An imported item may be tagged; duplicate keys collapse.
+    const saved = await admin('PATCH', `/${waterId}`, {
+      overrides: {},
+      topics: ['water-things', 'water-things'],
+    });
+    expect(saved.statusCode).toBe(200);
+    expect(saved.json().topics).toEqual(['water-things']);
+
+    // Omitting `topics` leaves the tags alone.
+    expect((await admin('PATCH', `/${waterId}`, { overrides: {} })).json().topics).toEqual([
+      'water-things',
+    ]);
+
+    // An unknown key is a 400 naming the key; nothing changes.
+    const bad = await admin('PATCH', `/${waterId}`, {
+      overrides: {},
+      topics: ['empty', 'no-such-topic'],
+    });
+    expect(bad.statusCode).toBe(400);
+    expect(bad.json().error.code).toBe('validation_failed');
+    expect(bad.json().error.details).toEqual([
+      { location: 'body', path: ['topics'], message: 'No topic no-such-topic' },
+    ]);
+    expect(await tags()).toEqual(['water-things']);
+
+    // The tag alone (no overrides) puts the imported item in the export.
+    const exported = (await exportPack(pool(), 'ja-en')).items.find((i) => i.key === 'ja:kanji:水');
+    expect(exported).toMatchObject({ topics: ['water-things'] });
+
+    // An empty list clears the tags, and the item leaves the export.
+    expect(
+      (await admin('PATCH', `/${waterId}`, { overrides: {}, topics: [] })).json().topics,
+    ).toEqual([]);
+    expect((await exportPack(pool(), 'ja-en')).items.map((i) => i.key)).not.toContain(
+      'ja:kanji:水',
+    );
+  });
 });

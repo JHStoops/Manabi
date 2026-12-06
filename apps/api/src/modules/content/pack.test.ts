@@ -32,6 +32,8 @@ const CONTENT_TABLES: Record<string, string> = {
   exercises: 'id',
   blocked_words: 'id',
   supplementary_words: 'id',
+  topics: 'id',
+  item_topics: 'item_id, topic_id',
 };
 
 const PROGRESS_TABLES: Record<string, string> = {
@@ -114,6 +116,7 @@ function otherCourse(pack: ContentPack, keep: 'unit' | 'lesson'): ContentPack {
     course: {
       ...pack.course,
       key: 'ja-xx',
+      topics: undefined,
       sections: pack.course.sections.map((s) => ({ ...s, key: rekey(s.key) })),
     },
     units: pack.units.map((u) => ({
@@ -235,6 +238,148 @@ describeWithDb('content packs', () => {
     expect(await readFile(join(dir, list), 'utf8')).toBe(
       await readFile(join(FIXTURE, list), 'utf8'),
     );
+  });
+
+  it('imports, exports and re-reads topics and their tags (FR-245)', async () => {
+    await importPack(pool(), await readPack(FIXTURE));
+    expect(
+      await query(pool(), `SELECT key, position, title, icon FROM topics ORDER BY position`),
+    ).toEqual([
+      { key: 'water-things', position: 0, title: 'Water things', icon: '💧' },
+      { key: 'empty', position: 1, title: 'Empty topic', icon: '🫙' },
+    ]);
+    expect(
+      await query(
+        pool(),
+        `SELECT i.key AS item, t.key AS topic FROM item_topics it
+           JOIN items i ON i.id = it.item_id JOIN topics t ON t.id = it.topic_id ORDER BY i.key`,
+      ),
+    ).toEqual([
+      { item: 'ja:grammar:te-kudasai', topic: 'water-things' },
+      { item: 'ja:word:水:みず', topic: 'water-things' },
+    ]);
+
+    const exported = await exportPack(pool(), 'ja-en');
+    expect(exported.course.topics).toEqual([
+      { key: 'water-things', title: 'Water things', icon: '💧' },
+      { key: 'empty', title: 'Empty topic', icon: '🫙' },
+    ]);
+    expect(exported.items.filter((i) => i.topics).map((i) => [i.key, i.topics])).toEqual([
+      ['ja:grammar:te-kudasai', ['water-things']],
+      ['ja:word:水:みず', ['water-things']],
+    ]);
+    // Items without tags carry no `topics` key at all.
+    expect(exported.items.find((i) => i.key === 'ja:kana:あ')).not.toHaveProperty('topics');
+
+    const dir = await tmp();
+    await writePack(dir, exported);
+    expect(await readFile(join(dir, 'items/word.yaml'), 'utf8')).toContain('water-things');
+    expect(await readFile(join(dir, 'grammar/te-kudasai.md'), 'utf8')).toContain('water-things');
+    const reread = await readPack(dir);
+    expect(reread.course.topics).toEqual(exported.course.topics);
+    expect(
+      reread.items
+        .filter((i) => i.topics)
+        .map((i) => i.key)
+        .sort(),
+    ).toEqual(['ja:grammar:te-kudasai', 'ja:word:水:みず']);
+  });
+
+  it('archives a topic dropped from the pack and clears the tags of the items it lists (FR-245)', async () => {
+    const pack = await readPack(FIXTURE);
+    await importPack(pool(), pack);
+    const [water] = await query<{ id: number }>(
+      pool(),
+      `SELECT id FROM topics WHERE key = 'water-things'`,
+    );
+
+    // Dropped topic: archived, not deleted, and gone from the export; the word listed without it
+    // loses the tag, the grammar point that still names no topic loses it too.
+    pack.course.topics = [pack.course.topics![1]!];
+    for (const item of pack.items) delete item.topics;
+    await importPack(pool(), pack);
+    expect(
+      await query(
+        pool(),
+        `SELECT key, archived_at IS NOT NULL AS archived FROM topics ORDER BY id`,
+      ),
+    ).toEqual([
+      { key: 'water-things', archived: true },
+      { key: 'empty', archived: false },
+    ]);
+    expect(
+      await query(pool(), `SELECT 1 FROM item_topics WHERE topic_id = $1`, [water!.id]),
+    ).toEqual([]);
+    expect((await exportPack(pool(), 'ja-en')).course.topics).toEqual([
+      { key: 'empty', title: 'Empty topic', icon: '🫙' },
+    ]);
+
+    // Listing the topic again brings it back (same row) and re-tags.
+    await importPack(pool(), await readPack(FIXTURE));
+    expect(
+      await query(pool(), `SELECT archived_at IS NULL AS active FROM topics WHERE id = $1`, [
+        water!.id,
+      ]),
+    ).toEqual([{ active: true }]);
+  });
+
+  it('leaves the tags of items the pack does not list alone (FR-245, FR-221)', async () => {
+    const pack = await readPack(FIXTURE);
+    await importPack(pool(), pack);
+    // The editor tags a kana item the pack lists without topics; the next import resets that
+    // one (the pack decides for items it lists)...
+    const tag = (key: string) =>
+      query(
+        pool(),
+        `INSERT INTO item_topics (item_id, topic_id)
+         SELECT i.id, t.id FROM items i, topics t WHERE i.key = $1 AND t.key = 'empty'`,
+        [key],
+      );
+    await tag('ja:kana:あ');
+    await importPack(pool(), pack);
+    expect(
+      await query(
+        pool(),
+        `SELECT 1 FROM item_topics it JOIN topics t ON t.id = it.topic_id WHERE t.key = 'empty'`,
+      ),
+    ).toEqual([]);
+
+    // ...but an item the pack leaves out keeps its tags.
+    await tag('ja:kana:あ');
+    pack.items = pack.items.filter((i) => i.key !== 'ja:kana:あ');
+    pack.units.forEach((u) =>
+      u.lessons.forEach((l) => (l.items = l.items.filter((k) => k !== 'ja:kana:あ'))),
+    );
+    await importPack(pool(), pack);
+    expect(
+      await query(
+        pool(),
+        `SELECT 1 FROM item_topics it JOIN topics t ON t.id = it.topic_id WHERE t.key = 'empty'`,
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('rejects unknown and duplicate topics, and a topic key of another course (FR-245)', async () => {
+    const unknown = await readPack(FIXTURE);
+    unknown.items[0]!.topics = ['nope'];
+    await expect(importPack(pool(), unknown)).rejects.toMatchObject({
+      problems: [`item ${unknown.items[0]!.key}: unknown topic nope`],
+    });
+
+    const dup = await readPack(FIXTURE);
+    dup.course.topics!.push(dup.course.topics![0]!);
+    await expect(importPack(pool(), dup)).rejects.toMatchObject({
+      problems: ['duplicate topic water-things'],
+    });
+
+    // Topic keys are global: a second course cannot take a key another course owns.
+    await importPack(pool(), await readPack(FIXTURE));
+    const other = otherCourse(await readPack(FIXTURE), 'unit');
+    other.course.topics = [{ key: 'water-things', title: 'Mine', icon: 'x' }];
+    other.units = [];
+    await expect(importPack(pool(), other)).rejects.toMatchObject({
+      problems: ['topic water-things belongs to another course'],
+    });
   });
 
   describe('authored exercises (DR-12, FR-238)', () => {

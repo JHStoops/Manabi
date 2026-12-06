@@ -33,6 +33,8 @@ const ID_ROUTES: Record<string, string> = {
   'POST /units/:id/test-out': 'course content; starts a session for the caller',
   'POST /units/:id/challenge': 'course content; starts a session for the caller',
   'POST /items/:key/drill': 'course content; starts a session for the caller',
+  'GET /topics/:key': "FR-245: course topic; counts and stages are the caller's own",
+  'POST /topics/:key/session': 'FR-245: course topic; starts a session for the caller',
   'PUT /follows/:userId': "FR-182: names another learner; writes the caller's own follow",
   'DELETE /follows/:userId': "FR-182: names another learner; removes the caller's own follow",
   'GET /users/:userId/profile': 'FR-182: public profile, without email, username or settings',

@@ -39,6 +39,7 @@ function water(overrides: Record<string, unknown> = {}): AuthoringItem {
       { name: 'alsoAccepted', kind: 'textLists', optional: true, keys: ['meaning', 'reading'] },
     ],
     related: [],
+    topics: [],
   };
 }
 
@@ -106,7 +107,7 @@ describe('ItemEditor', () => {
     await screen.findByText('Overridden. Imported value: water');
     expect(api.PATCH).toHaveBeenCalledWith('/api/v1/authoring/items/{id}', {
       params: { path: { id: '3' } },
-      body: { overrides: { meanings: ['water', 'aqua'] } },
+      body: { overrides: { meanings: ['water', 'aqua'] }, topics: [] },
     });
     expect(screen.getByLabelText(/^meanings/)).toHaveProperty('value', 'water\naqua');
   });
@@ -131,7 +132,7 @@ describe('ItemEditor', () => {
     await waitFor(() => expect(api.PATCH).toHaveBeenCalledTimes(1));
     expect(api.PATCH).toHaveBeenCalledWith('/api/v1/authoring/items/{id}', {
       params: { path: { id: '3' } },
-      body: { overrides: { alsoAccepted: saved } },
+      body: { overrides: { alsoAccepted: saved }, topics: [] },
     });
 
     // Removing the last entry saves an empty map, replacing the stored override.
@@ -142,8 +143,37 @@ describe('ItemEditor', () => {
     await waitFor(() => expect(api.PATCH).toHaveBeenCalledTimes(2));
     expect(api.PATCH).toHaveBeenLastCalledWith('/api/v1/authoring/items/{id}', {
       params: { path: { id: '3' } },
-      body: { overrides: { alsoAccepted: {} } },
+      body: { overrides: { alsoAccepted: {} }, topics: [] },
     });
+  });
+
+  it("saves the topic keys, one per line, replacing the item's tags (FR-245)", async () => {
+    const api = await open({ ...water(), topics: ['ja:topic:food'] });
+    const field = screen.getByLabelText('Topic keys (one per line)');
+    expect(field).toHaveProperty('value', 'ja:topic:food');
+    api.PATCH.mockResolvedValueOnce({ ...water(), topics: ['travel', 'weather'] });
+    fireEvent.change(field, { target: { value: ' travel \n\nweather\n' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() =>
+      expect(api.PATCH).toHaveBeenCalledWith('/api/v1/authoring/items/{id}', {
+        params: { path: { id: '3' } },
+        body: { overrides: {}, topics: ['travel', 'weather'] },
+      }),
+    );
+  });
+
+  it('shows an unknown topic key as the API reports it (FR-245)', async () => {
+    const api = await open(water());
+    api.PATCH.mockRejectedValueOnce(
+      new ApiRequestError(400, 'validation_failed', 'Topics not found in this course', [
+        { location: 'body', path: ['topics'], message: 'No topic nope' },
+      ]),
+    );
+    fireEvent.change(screen.getByLabelText('Topic keys (one per line)'), {
+      target: { value: 'nope' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Topics not found in this course')).toBeTruthy();
   });
 
   it('clears an override, bringing back the imported value', async () => {
@@ -177,7 +207,7 @@ describe('ItemEditor', () => {
     expect(screen.getByLabelText('strokeCount').getAttribute('aria-invalid')).toBe('true');
     expect(api.PATCH).toHaveBeenCalledWith('/api/v1/authoring/items/{id}', {
       params: { path: { id: '3' } },
-      body: { overrides: { strokeCount: 0 } },
+      body: { overrides: { strokeCount: 0 }, topics: [] },
     });
   });
 
@@ -198,6 +228,7 @@ describe('ItemEditor', () => {
         { name: 'explanation', kind: 'longText', optional: true },
       ],
       related: [],
+      topics: [],
     };
     const api = {
       GET: jest.fn().mockResolvedValue({ exercises: [] }),
@@ -244,6 +275,7 @@ describe('ItemEditor', () => {
           overrides: { meaning: "let's ~" },
           level: 'N4',
           related: ['ja:grammar:te-kudasai'],
+          topics: [],
         },
       }),
     );
