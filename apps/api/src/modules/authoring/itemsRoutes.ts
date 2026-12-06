@@ -61,7 +61,7 @@ export const itemsRoutes: FastifyPluginAsyncZod = async (app) => {
     {
       schema: {
         summary:
-          "Replace an item's overrides (and an authored item's level and related items); the merged data must pass the language schema",
+          "Replace an item's overrides (and an authored item's level and related items, and any item's topic tags); the merged data must pass the language schema",
         tags,
         querystring: emptyQuerySchema,
         params: authoringItemIdParamsSchema,

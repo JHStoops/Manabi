@@ -483,6 +483,7 @@ export default function LessonPlayerPage({
   review = false,
   challenge = false,
   drill = false,
+  topic = false,
 }: {
   preview?: boolean;
   /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
@@ -491,11 +492,13 @@ export default function LessonPlayerPage({
   challenge?: boolean;
   /** FR-094: plays a drill on the item at /drill/:itemKey; leaving goes back where it started. */
   drill?: boolean;
+  /** FR-245: plays a topic session at /topic/:topicKey; leaving goes back where it started. */
+  topic?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
   const { user } = useSession();
-  const { lessonId = '', unitId = '', itemKey = '' } = useParams();
+  const { lessonId = '', unitId = '', itemKey = '', topicKey = '' } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
@@ -505,6 +508,8 @@ export default function LessonPlayerPage({
   const bodyRef = useRef<HTMLElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
 
+  // FR-245: the topic intro's beyond-the-path note, once dismissed, stays hidden.
+  const [beyondDismissed, setBeyondDismissed] = useState(false);
   // FR-169: the active booster's countdown; read again on the results, which may have earned one.
   const [booster, setBooster] = useState<ActiveBooster | null>(null);
   const atResults = phase === 'results';
@@ -527,13 +532,18 @@ export default function LessonPlayerPage({
       ? api.POST('/api/v1/reviews/sessions', { body: {} })
       : drill
         ? api.POST('/api/v1/items/{key}/drill', { params: { path: { key: itemKey } }, body: {} })
-        : preview
-          ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-          : challenge
-            ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-            : unitId
-              ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-              : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+        : topic
+          ? api.POST('/api/v1/topics/{key}/session', {
+              params: { path: { key: topicKey } },
+              body: {},
+            })
+          : preview
+            ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+            : challenge
+              ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+              : unitId
+                ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -549,7 +559,7 @@ export default function LessonPlayerPage({
     return () => {
       current = false;
     };
-  }, [api, lessonId, unitId, itemKey, preview, review, challenge, drill]);
+  }, [api, lessonId, unitId, itemKey, topicKey, preview, review, challenge, drill, topic]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
   const { responses } = state;
@@ -820,6 +830,27 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'topic' in session) {
+    // Owner decision on #288: nothing is locked; once per session, a dismissible note says
+    // when the session has words beyond the learner's path. Their teaching cards come first.
+    content = (
+      <>
+        <h1>{t('topics.sessionTitle', { topic: session.topicTitle })}</h1>
+        <p>{t('topics.intro', { count: session.exercises.length })}</p>
+        {session.beyond && !beyondDismissed && (
+          <p role="note">
+            {t('topics.beyond', {
+              level: session.beyond.levelCode,
+              unit: session.beyond.unitTitle,
+            })}{' '}
+            <button type="button" onClick={() => setBeyondDismissed(true)}>
+              {t('topics.dismiss')}
+            </button>
+          </p>
+        )}
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'challenge' in session) {
     content = (
       <>
@@ -964,7 +995,7 @@ export default function LessonPlayerPage({
               })
             : 'unitId' in completion
               ? t('challenge.done')
-              : 'itemKey' in completion
+              : 'itemKey' in completion || 'topicKey' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
         </h1>
@@ -985,7 +1016,9 @@ export default function LessonPlayerPage({
       ? `/authoring/lessons/${lessonId}`
       : drill
         ? (from ?? '/library')
-        : '/learn';
+        : topic
+          ? (from ?? '/library/topics')
+          : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

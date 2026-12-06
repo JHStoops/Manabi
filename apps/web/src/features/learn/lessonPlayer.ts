@@ -11,6 +11,8 @@ import type {
   ReviewSession,
   TestOutCompletion,
   TestOutSession,
+  TopicCompletion,
+  TopicSession,
   UnitChallengeCompletion,
   UnitChallengeSession,
 } from '@manabi/core';
@@ -18,7 +20,7 @@ import type {
 /**
  * FR-024, FR-057: the player also plays a unit test-out or challenge, which have no teaching
  * cards. FR-224: and an author's preview, which has no session id and whose completion is only
- * its accuracy. FR-094: and a drill on one item.
+ * its accuracy. FR-094: and a drill on one item. FR-245: and a topic session.
  */
 export type PlayerSession =
   | LessonSession
@@ -26,12 +28,14 @@ export type PlayerSession =
   | UnitChallengeSession
   | LessonPreview
   | ReviewSession
-  | DrillSession;
+  | DrillSession
+  | TopicSession;
 export type PlayerCompletion =
   | LessonCompletion
   | TestOutCompletion
   | UnitChallengeCompletion
   | DrillCompletion
+  | TopicCompletion
   | Pick<LessonCompletion, 'accuracy'>;
 
 const teachingCards = (session: PlayerSession | null) =>

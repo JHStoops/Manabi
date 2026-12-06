@@ -28,6 +28,7 @@ import {
   archiveAuthoredSentencesExcept,
   archiveLessonsExcept,
   archiveSectionsExcept,
+  archiveTopicsExcept,
   archiveUnitsExcept,
   deferPositionChecks,
   findCourseByKey,
@@ -37,6 +38,7 @@ import {
   listAuthoredExercisePayloads,
   listActiveLessons,
   listActiveSections,
+  listActiveTopics,
   listPackSentences,
   listActiveUnits,
   listBlockedWords,
@@ -45,6 +47,7 @@ import {
   listSupplementaryWords,
   replaceLessonItems,
   replaceLessonRefreshers,
+  replaceItemTopics,
   replaceRelatedLinks,
   replaceSentenceItems,
   replaceSupplementaryWords,
@@ -56,6 +59,7 @@ import {
   upsertCourse,
   upsertLesson,
   upsertSection,
+  upsertTopic,
   upsertUnit,
 } from './queries';
 import type { JsonObject } from './rows';
@@ -317,6 +321,10 @@ export function packProblems(pack: ContentPack): PackProblem[] {
       'item',
       pack.items.map((i) => [i.key, i]),
     ),
+    ...duplicates(
+      'topic',
+      (course.topics ?? []).map((t) => [t.key, t]),
+    ),
     // Authored sentences are matched by text, imported ones by source id (findSentenceId).
     ...duplicates(
       'sentence',
@@ -337,6 +345,14 @@ export function packProblems(pack: ContentPack): PackProblem[] {
       const message = `supplementary word ${w.written}:${w.reading}: no section has level ${w.level}`;
       problems.push({ message, at: w, field: 'level' });
     }
+  }
+  // FR-245: an item names only topics course.yaml lists.
+  const topics = new Set((course.topics ?? []).map((t) => t.key));
+  for (const item of pack.items) {
+    item.topics?.forEach((key, i, at) => {
+      if (!topics.has(key))
+        problems.push({ message: `item ${item.key}: unknown topic ${key}`, at, field: i });
+    });
   }
   const sections = new Set(course.sections.map((s) => s.key));
   for (const unit of pack.units) {
@@ -396,6 +412,14 @@ export async function importPack(
       sectionIds.set(s.key, id ?? fail(`section ${s.key} belongs to another course`));
     }
     await archiveSectionsExcept(db, courseId, [...sectionIds.keys()]);
+
+    // FR-245: topics are content; tags are written with the items below.
+    const topicIds = new Map<string, number>();
+    for (const [position, t] of (course.topics ?? []).entries()) {
+      const id = await upsertTopic(db, { courseId, position, ...t });
+      topicIds.set(t.key, id ?? fail(`topic ${t.key} belongs to another course`));
+    }
+    await archiveTopicsExcept(db, courseId, [...topicIds.keys()]);
 
     // shortcut: the blocklist is per language, so the last imported pack of a language sets it
     // for every course in that language; fine while each language has one course (FR-237).
@@ -464,6 +488,13 @@ export async function importPack(
         const ids = item.related.map((key) => idOf(key, `item ${item.key} related`));
         await replaceRelatedLinks(db, idOf(item.key, 'item'), ids);
       }
+      // FR-245: the pack lists the item, so the pack decides its tags; items it leaves out keep
+      // theirs (set in the item editor).
+      await replaceItemTopics(
+        db,
+        idOf(item.key, 'item'),
+        (item.topics ?? []).map((key) => topicIds.get(key)!),
+      );
     }
 
     const unitsPerSection = new Map<string, number>();
@@ -571,6 +602,7 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
   const supplementaryWords = await listSupplementaryWords(db, course.id);
   const keyOf = new Map((await listActiveItemKeys(db, course.id)).map((r) => [r.id, r.key]));
   const blockedWords = await listBlockedWords(db, course.target_lang);
+  const topics = await listActiveTopics(db, course.id);
 
   return {
     course: {
@@ -581,6 +613,9 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
       title: course.title,
       status: course.status,
       sections: sections.map((s) => ({ key: s.key, title: s.title, level: s.level_code })),
+      ...(topics.length > 0 && {
+        topics: topics.map(({ key, title, icon }) => ({ key, title, icon })),
+      }),
     },
     units: units.map((u) => ({
       key: u.key,
@@ -605,8 +640,8 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
           })),
         })),
     })),
-    items: items.map((i) =>
-      i.source === null
+    items: items.map((i) => ({
+      ...(i.source === null
         ? {
             key: i.key,
             type: i.type,
@@ -615,8 +650,9 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
             overrides: i.overrides,
             related: i.related,
           }
-        : { key: i.key, type: i.type, level: null, overrides: i.overrides },
-    ),
+        : { key: i.key, type: i.type, level: null, overrides: i.overrides }),
+      ...(i.topics.length > 0 && { topics: i.topics }),
+    })),
     sentences: sentences.map((s): PackSentence => ({
       text: s.text,
       translation: s.translation,

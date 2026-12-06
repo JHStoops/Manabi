@@ -652,22 +652,90 @@ export function listActiveLessons(
   );
 }
 
-/** Authored items, and imported items that carry author overrides, with related keys. */
+/**
+ * Authored items, and imported items that carry author overrides or topic tags (FR-245), with
+ * related keys and topic keys.
+ */
 export function listPackItems(
   db: Queryable,
   courseId: number,
-): Promise<(ItemRow & { related: string[] })[]> {
+): Promise<(ItemRow & { related: string[]; topics: string[] })[]> {
   return query(
     db,
     `SELECT i.*,
        array(SELECT t.key FROM item_links l JOIN items t ON t.id = l.to_item_id
-             WHERE l.from_item_id = i.id AND l.kind = 'related' ORDER BY t.key)::text[] AS related
+             WHERE l.from_item_id = i.id AND l.kind = 'related' ORDER BY t.key)::text[] AS related,
+       ${ITEM_TOPIC_KEYS} AS topics
      FROM items i
      WHERE i.course_id = $1 AND i.archived_at IS NULL
-       AND (i.source IS NULL OR i.overrides <> '{}'::jsonb)
+       AND (i.source IS NULL OR i.overrides <> '{}'::jsonb
+            OR EXISTS (SELECT 1 FROM item_topics it WHERE it.item_id = i.id))
      ORDER BY i.key`,
     [courseId],
   );
+}
+
+/** FR-245: the active topic keys of item `i`, in topic order. */
+export const ITEM_TOPIC_KEYS = `array(SELECT tp.key FROM item_topics it JOIN topics tp ON tp.id = it.topic_id
+             WHERE it.item_id = i.id AND tp.archived_at IS NULL ORDER BY tp.position)::text[]`;
+
+/** FR-245: a course topic from the pack. Null when the key belongs to another course's topic. */
+export async function upsertTopic(
+  db: Queryable,
+  t: { courseId: number; key: string; position: number; title: string; icon: string },
+): Promise<number | null> {
+  const row = await queryOne<{ id: number }>(
+    db,
+    `INSERT INTO topics (course_id, key, position, title, icon)
+     VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (key) DO UPDATE SET position = EXCLUDED.position, title = EXCLUDED.title,
+       icon = EXCLUDED.icon, archived_at = NULL, updated_at = now()
+     WHERE topics.course_id = EXCLUDED.course_id
+     RETURNING id`,
+    [t.courseId, t.key, t.position, t.title, t.icon],
+  );
+  return row?.id ?? null;
+}
+
+/** FR-245: topics dropped from the pack are archived, as units and lessons are. */
+export async function archiveTopicsExcept(
+  db: Queryable,
+  courseId: number,
+  keys: string[],
+): Promise<void> {
+  await query(
+    db,
+    `UPDATE topics SET archived_at = now(), updated_at = now()
+      WHERE course_id = $1 AND archived_at IS NULL AND NOT (key = ANY ($2::text[]))`,
+    [courseId, keys],
+  );
+}
+
+/** FR-245: the course's active topics, in grid order. */
+export function listActiveTopics(
+  db: Queryable,
+  courseId: number,
+): Promise<{ id: number; key: string; title: string; icon: string }[]> {
+  return query(
+    db,
+    `SELECT id, key, title, icon FROM topics
+      WHERE course_id = $1 AND archived_at IS NULL
+      ORDER BY position`,
+    [courseId],
+  );
+}
+
+/** FR-245: replaces an item's topic tags. */
+export async function replaceItemTopics(
+  db: Queryable,
+  itemId: number,
+  topicIds: number[],
+): Promise<void> {
+  await query(db, `DELETE FROM item_topics WHERE item_id = $1`, [itemId]);
+  await query(db, `INSERT INTO item_topics (item_id, topic_id) SELECT $1, unnest($2::bigint[])`, [
+    itemId,
+    topicIds,
+  ]);
 }
 
 /** Authored sentences, and imported ones an author has touched (like items' overrides). */

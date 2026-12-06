@@ -122,6 +122,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-100 | Provide a page per word with reading, meanings, part of speech, audio, example sentence and links to its kanji | PR-30, PR-31 | M2 |
 | FR-101 | Provide a vocabulary list searchable by Japanese, reading and English, filterable by level and stage | PR-32 | v1.0 |
 | FR-102 | Show each item's stage wherever the item appears as a tile | PR-42 | M2 |
+| FR-245 | Let a learner study words by topic: a grid of the course's topics (from the content pack, with each topic's learned and total words), a topic page with its words and their stages, and a 10-exercise practice session on the topic's words; words not yet learned are not locked, but get a teaching card first and a dismissible note says where the path teaches them; the session earns drill XP, moves a word's review stage only when it is due, and adds no review entries or path progress | PR-30 | v1.0 |
 
 ### 3.7 Reviews
 
@@ -350,6 +351,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-22 | Grammar reference | FR-092 |
 | PR-23 | Tap-to-define words | FR-093, FR-238, DR-12 |
 | PR-30, PR-31 | Word entries and kanji links | FR-100 |
+| PR-30 | Words in themed sets: study by topic | FR-245 |
 | PR-32 | Vocabulary dictionary | FR-101 |
 | PR-40 | Items enter reviews | FR-051, FR-110 |
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |

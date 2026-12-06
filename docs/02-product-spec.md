@@ -48,6 +48,10 @@ A course is a path of sections, units and lessons built from reusable learning i
 - A completed unit offers an optional **Challenge**: one extra lesson-style session built from the unit's challenge sentences, with the same exercises and feedback, 50% more XP than a lesson (replay XP after the first time), and answers counting toward due reviews. It is not offered when the unit has fewer than 5 challenge sentences, and nothing waits on it.
 - Every exercise uses only items already taught in this or an earlier lesson, plus the lesson's new items.
 
+**Study by topic** (PR-30)
+
+The path stays the main way through a course. Alongside it, the Library tab has "Study by topic": a grid of the course's topics (colors, numbers, body parts, food, shopping, travel, family, weather, time and dates, and so on), each with its icon and how many of its words the learner has learned. A topic's page lists its words with their stages and a "Practise" button that starts a 10-exercise session on up to five of the topic's words, due ones first. Nothing is locked: words the path has not reached yet are practised too, each after its teaching card, and the session starts with a short, friendly note the learner can dismiss, such as "Some words here are beyond where you are on your path (the first is taught in N4, Shopping). Go ahead if you're curious!" The session earns drill XP. A word's review stage moves only when that word is due, as in a unit challenge; practising a word the learner has not learned never adds it to reviews and never completes a path lesson. Topics come from the content pack: it lists the topics, and authors tag words with them (a word can be in several). The item editor can change the tags.
+
 ## 4. Lesson flow and exercise types
 
 A lesson teaches its items on teaching cards, drills them, repeats whatever was missed, and ends on a results screen (PR-3, PR-4). Lessons do not always teach new items: repetition matters, so a lesson can also bring back cards for items taught earlier.
@@ -220,7 +224,7 @@ XP is the single currency: it feeds the daily goal, the level, the weekly leader
 | Complete a unit review | 20 |
 | Pass a unit test-out | 30 |
 | Complete a unit challenge (first time / replay) | 15 (+8 accuracy bonus) / 8 |
-| Reference-page practice drill | 5 |
+| Reference-page practice drill, or a topic session | 5 |
 
 **XP boosters** (PR-67)
 

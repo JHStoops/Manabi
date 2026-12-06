@@ -18,6 +18,7 @@ import { reportsRoutes } from './reports/routes';
 import { reviewsRoutes } from './reviews/routes';
 import { socialRoutes } from './social/routes';
 import { statsRoutes } from './stats/routes';
+import { topicsRoutes } from './topics/routes';
 
 /**
  * Every feature module's routes, registered under /api/v1 by `buildApp`. Each module folder has
@@ -33,6 +34,7 @@ export const featureModules: readonly FastifyPluginAsyncZod[] = [
   achievementsRoutes,
   reviewsRoutes,
   libraryRoutes,
+  topicsRoutes,
   socialRoutes,
   adminRoutes,
   contentRoutes,

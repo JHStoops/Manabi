@@ -28,6 +28,9 @@ import {
   testOutCompletionSchema,
   testOutStateSchema,
   drillStateSchema,
+  teachingCardSchema,
+  topicSessionSchema,
+  topicStateSchema,
   unitChallengeStateSchema,
   lessonOrChallengeCompletionSchema,
   z,
@@ -54,6 +57,9 @@ import type {
   TestOutCompletionRequest,
   TestOutSession,
   TestOutState,
+  TopicCompletion,
+  TopicSession,
+  TopicState,
   UnitChallengeCompletion,
   UnitChallengeSession,
   UnitChallengeState,
@@ -915,7 +921,7 @@ export async function completeSession(
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
   challengeMinSentences: number,
-): Promise<LessonCompletion | UnitChallengeCompletion | DrillCompletion> {
+): Promise<LessonCompletion | UnitChallengeCompletion | DrillCompletion | TopicCompletion> {
   return completeOnce(
     db,
     userId,
@@ -926,6 +932,9 @@ export async function completeSession(
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
       if (session?.item_id) return completeDrill(client, userId, session, body);
+      if (session?.topic_id) {
+        return completeTopic(client, userId, session, body, srsIntervalHours);
+      }
       if (session && isChallenge(session)) {
         return completeChallenge(
           client,
@@ -1273,15 +1282,16 @@ export async function startDrill(
  * FR-094, SDD section 6: a drill's exercises are built like its teaching lesson's, for the item
  * alone: its item-level exercises (those reviews use), then the generators of the lesson type's
  * recipe and of the item's review facets, asked for each facet, with the items taught by the end
- * of that lesson as distractors (FR-048). Too few distinct exercises are repeated in turn up to 10.
+ * of that lesson as distractors (FR-048). Also the item's teaching card (FR-041), with its
+ * examples as a lesson would show them. Shared by drills and topic sessions (FR-245).
  */
-async function buildDrillState(
+async function itemPractice(
   db: Queryable,
   item: Item,
   lesson: q.LessonContextRow,
-  beyond: DrillState['beyond'],
   drawing: boolean,
-): Promise<DrillState> {
+  max: number,
+): Promise<{ made: SessionExercise[]; card: LessonSessionState['teachingCards'][number] }> {
   const plugin = languagePlugins.get(lesson.plugin);
   const taughtItems = (await q.listTaughtItems(db, lesson.id)).map(toItem);
   const sentences = await q.listSentences(
@@ -1309,17 +1319,11 @@ async function buildDrillState(
     [item],
     await listStoredReviewExercises(db, [item.id]),
     [...new Set([...lessonRecipes[lesson.type], ...Object.values(facets).flat()])],
-    DRILL_EXERCISES,
-    DRILL_EXERCISES,
+    max,
+    max,
     drawing,
     strokeKeys,
   );
-  if (made.length === 0) {
-    throw new AppError('conflict', 'This item has no exercises for a drill yet');
-  }
-  const exercises = Array.from({ length: DRILL_EXERCISES }, (_, i) => made[i % made.length]!);
-  // FR-041: a teaching card first when the learner has not learned the item, with its examples
-  // as a lesson would show them.
   const examples = sentences
     .filter((s) => s.tokens.some((t) => t.itemId === item.id) || s.grammar.includes(item.key))
     .slice(0, lesson.type === 'grammar' ? 2 : 1)
@@ -1330,16 +1334,32 @@ async function buildDrillState(
       tiles: s.tokens,
       credit: s.credit,
     }));
-  const teachingCards = beyond
-    ? [
-        {
-          item,
-          examples,
-          strokeAnimation:
-            lesson.type === 'kanji' && plugin.features.strokeDrawing && strokeKeys.has(item.key),
-        },
-      ]
-    : [];
+  const card = teachingCardSchema.parse({
+    item,
+    examples,
+    strokeAnimation:
+      lesson.type === 'kanji' && plugin.features.strokeDrawing && strokeKeys.has(item.key),
+  });
+  return { made, card };
+}
+
+/**
+ * FR-094: 10 exercises on the item (`itemPractice`); too few distinct exercises are repeated in
+ * turn up to 10. A teaching card first when the learner has not learned the item (FR-041).
+ */
+async function buildDrillState(
+  db: Queryable,
+  item: Item,
+  lesson: q.LessonContextRow,
+  beyond: DrillState['beyond'],
+  drawing: boolean,
+): Promise<DrillState> {
+  const { made, card } = await itemPractice(db, item, lesson, drawing, DRILL_EXERCISES);
+  if (made.length === 0) {
+    throw new AppError('conflict', 'This item has no exercises for a drill yet');
+  }
+  const exercises = Array.from({ length: DRILL_EXERCISES }, (_, i) => made[i % made.length]!);
+  const teachingCards = beyond ? [card] : [];
   return drillStateSchema.parse({ drill: true, teachingCards, exercises, beyond });
 }
 
@@ -1379,4 +1399,144 @@ async function completeDrill(
     item.course_id,
   );
   return { itemKey: item.key, accuracy, ...xp, achievements };
+}
+
+/** FR-245: the most words one topic session practises. */
+const TOPIC_SESSION_WORDS = 5;
+
+/**
+ * FR-245, FR-050: the learner's unexpired session on the topic, or a new one of 10 exercises.
+ * Nothing is locked (owner decision on #288): words the learner has not learned yet are
+ * practised too, each after its teaching card, and the session says where the path teaches the
+ * first of them. Only topics of a course the learner is enrolled in can be practised.
+ */
+export async function startTopicSession(
+  db: Pool,
+  userId: ScopedUserId,
+  key: string,
+): Promise<TopicSession> {
+  const topic = await q.findTopic(db, key);
+  if (!topic) throw new AppError('not_found', 'Topic not found');
+  if (!(await q.isEnrolled(db, userId, topic.course_id))) {
+    throw new AppError('conflict', 'Not enrolled in this course');
+  }
+  const row = await withTransaction(db, async (client) => {
+    await q.lockTopicSessions(client, userId, topic.id);
+    return (
+      (await q.resumeOpenTopicSession(client, userId, topic.id)) ??
+      q.insertTopicSession(
+        client,
+        userId,
+        topic.id,
+        await buildTopicState(client, userId, topic.id, await drawingOn(client, userId)),
+      )
+    );
+  });
+  // Parsing drops `itemIds`, which only completion needs.
+  return topicSessionSchema.parse({
+    ...topicStateSchema.parse(row.state),
+    id: row.id,
+    topicKey: topic.key,
+    topicTitle: topic.title,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: topic.plugin,
+  });
+}
+
+/**
+ * FR-245, SDD section 6: up to 5 of the topic's taught words, due ones first (so the session
+ * helps reviews), the rest at random. Each word's exercises are built as a drill's
+ * (`itemPractice`); the session takes one per word in turn, repeating in turn, up to 10. A word
+ * the learner has not learned gets its teaching card first (FR-041).
+ */
+async function buildTopicState(
+  db: Queryable,
+  userId: number,
+  topicId: number,
+  drawing: boolean,
+): Promise<TopicState> {
+  const words = await q.listTopicPracticeWords(db, userId, topicId);
+  const order = words
+    .map((word) => ({ word, rank: Math.random() }))
+    .sort((a, b) => Number(b.word.due) - Number(a.word.due) || a.rank - b.rank)
+    .map(({ word }) => word);
+  const picked: {
+    word: (typeof words)[number];
+    level: string;
+    made: SessionExercise[];
+    card: LessonSessionState['teachingCards'][number];
+  }[] = [];
+  for (const word of order) {
+    if (picked.length >= TOPIC_SESSION_WORDS) break;
+    const lesson = (await q.findLesson(db, word.lesson_id))!;
+    const { made, card } = await itemPractice(db, toItem(word), lesson, drawing, DRILL_EXERCISES);
+    if (made.length > 0) picked.push({ word, level: lesson.level_code, made, card });
+  }
+  if (picked.length === 0) {
+    throw new AppError('conflict', 'This topic has no words to practise yet');
+  }
+  const exercises: SessionExercise[] = [];
+  const itemIds: number[] = [];
+  for (let i = 0; exercises.length < DRILL_EXERCISES; i++) {
+    const { word, made } = picked[i % picked.length]!;
+    exercises.push(made[Math.floor(i / picked.length) % made.length]!);
+    itemIds.push(word.id);
+  }
+  // Owner decision on #288: the notice names the earliest place on the path among the new words.
+  const unlearned = picked.filter((p) => !p.word.learned);
+  const first = unlearned.map((p) => p.word).sort((a, b) => words.indexOf(a) - words.indexOf(b))[0];
+  return topicStateSchema.parse({
+    topic: true,
+    teachingCards: unlearned.map((p) => p.card),
+    exercises,
+    itemIds,
+    beyond: first ? { levelCode: first.section_level, unitTitle: first.unit_title } : null,
+    sectionLevel: picked[0]!.level,
+  });
+}
+
+/**
+ * FR-245, NFR-20: completes a topic session inside `completeSession`'s transaction: re-graded
+ * like a lesson, drill XP (reason `drill`, no ref_id: a drill's ref_id is an item), and answers
+ * on the learner's due items applied as review answers (FR-058). Words without review entries are
+ * never staged, and no path progress is written (owner decisions on #288).
+ */
+async function completeTopic(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+  srsIntervalHours: readonly number[],
+): Promise<TopicCompletion> {
+  const topic = await q.findTopicById(client, session.topic_id!);
+  if (!topic) throw new AppError('not_found', 'Topic not found');
+  const { exercises, itemIds } = topicStateSchema.parse(session.state);
+  const plugin = languagePlugins.get(topic.plugin);
+  const graded = gradeAll(exercises, body.responses, plugin);
+  const accuracy = accuracyOf(graded);
+  const xp = await awardXp(client, {
+    userId,
+    courseId: topic.course_id,
+    reason: 'drill',
+    refId: null,
+  });
+  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
+  // Only due facets count (`applyReviewAnswers`), so a word with no review entries is untouched.
+  await applyReviewAnswers(
+    client,
+    userId,
+    exercises.flatMap((exercise, i) => {
+      const item = items.get(itemIds[i]!);
+      const correct = graded[i]!;
+      return item && correct !== null ? [{ item, exercise, correct }] : [];
+    }),
+    plugin,
+    srsIntervalHours,
+  );
+  await q.deleteSession(client, session.id);
+  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  // FR-165: answers and stages may change, plus XP; last, so the metrics see the writes.
+  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, topic.course_id);
+  return { topicKey: topic.key, accuracy, ...xp, achievements };
 }

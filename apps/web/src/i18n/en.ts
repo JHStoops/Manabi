@@ -95,6 +95,7 @@ export const en = {
       words: 'Every word in the course with its reading, meaning and stage.',
       grammar: 'Grammar points explained, with examples, grouped by level.',
       kanji: 'Every kanji and kana with its stage, stroke order and practice drawing.',
+      topics: 'Words grouped by topic, such as food or travel, to practise together.',
     },
     // The kana detail page (#238).
     notKana: 'This item is not a kana.',
@@ -115,6 +116,7 @@ export const en = {
     components: 'Radical and components',
     radical: 'radical',
     words: 'Words',
+    topics: 'Study by topic',
     sentences: 'Example sentences',
     example: 'Example',
     notAWord: 'This item is not a word.',
@@ -140,6 +142,21 @@ export const en = {
     retry: 'Try again',
   },
   // FR-101: the vocabulary list.
+  // FR-245: study by topic (Library), the topic page and the topic session's intro.
+  topics: {
+    title: 'Study by topic',
+    none: 'This course has no topics yet.',
+    noCourse: 'Choose a course on the Learn tab to see its topics.',
+    learned: '{{learned}} of {{total}} words learned',
+    words: 'Words in this topic',
+    practise: 'Practise',
+    nothingTaught: 'No lesson teaches these words yet, so there is nothing to practise.',
+    sessionTitle: 'Practise: {{topic}}',
+    intro: '{{count}} exercises on this topic. Earn XP.',
+    beyond:
+      "Some words here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
+    dismiss: 'Got it',
+  },
   words: {
     title: 'Words',
     searchHint: 'Word, reading or meaning',
@@ -410,6 +427,8 @@ export const en = {
       grammar: { key: 'Grammar point key', level: 'Grammar point level', pattern: 'Pattern' },
       create: 'Create grammar point',
       related: 'Related item keys (one per line)',
+      // FR-245: topic tags, for any item.
+      topics: 'Topic keys (one per line)',
       // #241: item-level exercises, such as review exercises pinned from answer reports.
       exercises: 'Item-level exercises of {{key}}',
       exercisesHint:

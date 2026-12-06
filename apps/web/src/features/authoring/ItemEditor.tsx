@@ -49,6 +49,8 @@ function fromText(field: ItemField, text: string): unknown {
 }
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+/** One key per non-blank line. */
+const lines = (text: string) => text.split('\n').flatMap((line) => line.trim() || []);
 
 export function ItemEditor({ courseId }: { courseId: number }) {
   const { t } = useTranslation();
@@ -257,19 +259,23 @@ function ItemForm({
   const authored = item.source === null;
   const [level, setLevel] = useState(item.levelCode ?? '');
   const [related, setRelated] = useState(item.related.join('\n'));
+  // FR-245: any item's topic tags.
+  const [topics, setTopics] = useState(item.topics.join('\n'));
 
-  async function save(overrides: JsonObject, withLinks = false) {
+  async function save(overrides: JsonObject, withLinks = false, tagged = false) {
     setMessage('');
     setFieldErrors({});
     const links = {
       level: level.trim() || null,
-      related: related.split('\n').flatMap((line) => line.trim() || []),
+      related: lines(related),
     };
     try {
       onSaved(
         await api.PATCH('/api/v1/authoring/items/{id}', {
           params: { path: { id: String(item.id) } },
-          body: withLinks ? { overrides, ...links } : { overrides },
+          body: withLinks
+            ? { overrides, ...links, topics: lines(topics) }
+            : { overrides, ...(tagged && { topics: lines(topics) }) },
         }),
       );
     } catch (err) {
@@ -303,7 +309,7 @@ function ItemForm({
         same(value, {});
       if (value !== undefined && !same(value, imported) && !unedited) overrides[field.name] = value;
     }
-    void save(overrides, authored);
+    void save(overrides, authored, true);
   }
 
   function clear(name: string) {
@@ -334,6 +340,10 @@ function ItemForm({
           </label>
         </>
       )}
+      <label>
+        {t('authoring.items.topics')}
+        <textarea rows={2} value={topics} onChange={(e) => setTopics(e.target.value)} />
+      </label>
       {item.fields.map((field) => {
         const id = `item-field-${field.name}`;
         const overridden = Object.hasOwn(item.overrides, field.name);
