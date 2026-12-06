@@ -18,14 +18,17 @@ export interface LessonSessionRow {
   id: number;
   user_id: number;
   /**
-   * Exactly one of lesson_id, unit_id, item_id and topic_id is set: unit_id for a unit test-out
-   * or challenge (FR-024, FR-057), item_id for a drill (FR-094), topic_id for a topic session
-   * (FR-245).
+   * Exactly one of lesson_id, unit_id, item_id, topic_id and course_id is set: unit_id for a
+   * unit test-out or challenge (FR-024, FR-057), item_id for a drill (FR-094), topic_id for a
+   * topic session (FR-245), course_id (with practice_mode) for a practice mode session (FR-246).
    */
   lesson_id: number | null;
   unit_id: number | null;
   item_id: number | null;
   topic_id: number | null;
+  course_id: number | null;
+  /** FR-246: the plugin's mode id, set with course_id. */
+  practice_mode: string | null;
   state: { [key: string]: unknown };
   created_at: Date;
   updated_at: Date;

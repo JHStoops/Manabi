@@ -68,7 +68,8 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
           'one transaction. A unit challenge session completes here too: 1.5 times lesson XP, ' +
           'and answers on due items count as review answers (FR-058). A drill completes here ' +
           'too, with drill XP only (FR-094), and a topic session with drill XP and due-item ' +
-          'review answers (FR-245). A retry with the same ' +
+          'review answers (FR-245), and a practice mode session with drill XP only (FR-246). ' +
+          'A retry with the same ' +
           'Idempotency-Key returns the first response.',
         tags: ['lessons'],
         querystring: emptyQuerySchema,

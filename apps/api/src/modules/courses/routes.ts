@@ -8,9 +8,13 @@ import {
   coursePathSchema,
   emptyBodySchema,
   emptyQuerySchema,
+  practiceModeListSchema,
+  practiceModeParamsSchema,
+  practiceModeSessionSchema,
 } from '@manabi/core';
 import { AppError } from '../../errors';
 import { requireAuth, scopedUserId } from '../auth/guard';
+import { listPracticeModes, startPracticeModeSession } from '../lessons/service';
 import * as courses from './service';
 
 const errors = {
@@ -81,5 +85,57 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         app.config.challengeMinSentences,
       );
     },
+  );
+
+  // FR-246
+  app.get(
+    '/courses/:id/practice-modes',
+    {
+      schema: {
+        summary: "The practice modes the course's language plugin offers",
+        description:
+          "In the plugin's order; empty when the plugin has none. `beyond` says where the path " +
+          'recommends a mode the caller has not reached; nothing is locked. 404 when the caller ' +
+          'is not enrolled in the course.',
+        tags: ['courses'],
+        querystring: emptyQuerySchema,
+        params: courseIdParamsSchema,
+        response: { 200: practiceModeListSchema, ...errors },
+      },
+    },
+    async (request) =>
+      listPracticeModes(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        app.config.challengeMinSentences,
+      ),
+  );
+  // FR-246, FR-050
+  app.post(
+    '/courses/:id/practice-modes/:mode/session',
+    {
+      schema: {
+        summary: 'Start a 10-exercise practice mode session, or resume the unexpired one',
+        description:
+          "Exercises the course's language plugin generates for the mode. Completed through " +
+          'POST /lesson-sessions/:id/complete with drill XP; no review answers or path ' +
+          'progress. A session is kept for 24 hours; starting again within that time returns ' +
+          'it. 404 for an unknown mode or a course the caller is not enrolled in.',
+        tags: ['courses'],
+        params: practiceModeParamsSchema,
+        querystring: emptyQuerySchema,
+        body: emptyBodySchema,
+        response: { 200: practiceModeSessionSchema, ...errors },
+      },
+    },
+    async (request) =>
+      startPracticeModeSession(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        request.params.mode,
+        app.config.challengeMinSentences,
+      ),
   );
 };

@@ -2,7 +2,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
-import type { CourseListEntry, User } from '@manabi/core';
+import type { CourseListEntry, PracticeModeEntry, User } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
 import '../../i18n';
 import { ActivePluginContext, ActivePluginProvider } from '../../state/plugins';
@@ -30,9 +30,17 @@ const user = {
 const course = (id: number, plugin: string) =>
   ({ id, plugin, enrolled: true, active: id === 3 }) as CourseListEntry;
 
-function mount(courses: CourseListEntry[]) {
+function mount(courses: CourseListEntry[], modes: PracticeModeEntry[] = []) {
   const api = {
-    GET: (url: string) => Promise.resolve(url === '/api/v1/me' ? user : { courses }),
+    GET: jest.fn((url: string) =>
+      Promise.resolve(
+        url === '/api/v1/me'
+          ? user
+          : url === '/api/v1/courses/{id}/practice-modes'
+            ? { modes }
+            : { courses },
+      ),
+    ),
   } as unknown as ApiClient;
   render(
     <ApiContext.Provider value={api}>
@@ -47,6 +55,7 @@ function mount(courses: CourseListEntry[]) {
       </SessionProvider>
     </ApiContext.Provider>,
   );
+  return api;
 }
 
 describe('LibraryPage', () => {
@@ -93,5 +102,37 @@ describe('LibraryPage', () => {
     expect(screen.queryByRole('link', { name: /^Kanji/ })).toBeNull();
     screen.getByRole('link', { name: /^Grammar/ });
     screen.getByRole('link', { name: /^Study by topic/ });
+  });
+
+  // FR-246: the plugin's practice modes, one entry each.
+  const counters: PracticeModeEntry = {
+    id: 'counters',
+    title: 'Counters',
+    description: 'Pick the right counter.',
+    beyond: null,
+  };
+
+  it('lists one Practice entry per mode, linking to the mode for the active course', async () => {
+    const api = mount(
+      [course(3, 'ja')],
+      [counters, { ...counters, id: 'dates', title: 'Dates', description: 'Say dates.' }],
+    );
+    await screen.findByRole('heading', { name: 'Practice' });
+    const entries = screen.getAllByRole('link', { name: /^(Counters|Dates)/ });
+    expect(entries.map((e) => e.getAttribute('href'))).toEqual([
+      '/practice/3/counters',
+      '/practice/3/dates',
+    ]);
+    expect(entries[0]!.textContent).toBe('CountersPick the right counter.');
+    expect(api.GET).toHaveBeenCalledWith('/api/v1/courses/{id}/practice-modes', {
+      params: { path: { id: '3' } },
+    });
+  });
+
+  it('shows no Practice heading when the plugin has no modes', async () => {
+    mount([course(3, 'ja')], []);
+    await screen.findByRole('link', { name: /^Kanji/ });
+    await act(() => Promise.resolve());
+    expect(screen.queryByRole('heading', { name: 'Practice' })).toBeNull();
   });
 });

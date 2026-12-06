@@ -154,6 +154,19 @@ Tapping any word in an example opens a small card with its reading and meaning, 
 
 A list of all grammar points grouped by level and by theme (particles, verb forms, adjectives, connecting sentences, and so on), searchable by pattern or English meaning. Points not yet reached are readable but marked "not yet learned". A "practice this" button starts a 10-exercise drill on any point (word, kanji and kana pages have one too). A point not yet reached is not locked: the drill says where the path teaches it and starts with its teaching card.
 
+**Counter practice**
+
+Japanese counts things with counters chosen by the kind of object: 本 for long, thin things, 枚 for flat ones, 匹 for small animals, 人 for people, 冊 for books, 杯 for cups and glasses, 台 for machines, 個 for small objects, 回 for times, and the native つ series. The reading of a number with its counter changes in ways learners have to memorize: いっぽん, さんぼん, ろっぽん; ひとり, ふたり; いっぴき, さんびき. Under the Library areas, a "Practice" heading lists the practice modes of the active course's language; for Japanese that is "Counters" (FR-246). A course whose language has no practice modes shows neither the heading nor any entry.
+
+A counters session has 10 exercises drawn at random from a counter table (each counter, what it counts with example nouns, and its readings for 1 to 10, 100, 1000 and 何 "how many", sound changes and irregulars included):
+
+- choose the counter for a number of things ("Which counter for 3 pencils?" → 本);
+- type the reading of a number with its counter ("Read 3本" → さんぼん);
+- type a count from English ("six cups" → ろっぱい or 6杯);
+- ask "how many?" with a counter (何本 → なんぼん; for つ, いくつ).
+
+Nouns are given in English, so a learner can practise counters before meeting the words. Nothing is locked: counters are recommended from a unit of the N5 path, and a learner who has not reached it sees a short, friendly note they can dismiss ("This is beyond where you are on your path (recommended from N5, ...). Go ahead if you're curious!"). The session earns drill XP. It is not tied to path items, so it never adds review entries, moves review stages or completes path lessons.
+
 ## 7. Reviews
 
 Every item taught in a lesson enters a fixed-interval spaced-repetition ladder; answering correctly moves it up a stage, answering wrongly moves it down (PR-40 to PR-43).
@@ -224,7 +237,7 @@ XP is the single currency: it feeds the daily goal, the level, the weekly leader
 | Complete a unit review | 20 |
 | Pass a unit test-out | 30 |
 | Complete a unit challenge (first time / replay) | 15 (+8 accuracy bonus) / 8 |
-| Reference-page practice drill, or a topic session | 5 |
+| Reference-page practice drill, a topic session or a practice mode session | 5 |
 
 **XP boosters** (PR-67)
 

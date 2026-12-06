@@ -35,6 +35,9 @@ const ID_ROUTES: Record<string, string> = {
   'POST /items/:key/drill': 'course content; starts a session for the caller',
   'GET /topics/:key': "FR-245: course topic; counts and stages are the caller's own",
   'POST /topics/:key/session': 'FR-245: course topic; starts a session for the caller',
+  'GET /courses/:id/practice-modes': 'FR-246: a course; 404 unless the caller is enrolled',
+  'POST /courses/:id/practice-modes/:mode/session':
+    'FR-246: a course; starts a session for the caller, 404 unless enrolled',
   'PUT /follows/:userId': "FR-182: names another learner; writes the caller's own follow",
   'DELETE /follows/:userId': "FR-182: names another learner; removes the caller's own follow",
   'GET /users/:userId/profile': 'FR-182: public profile, without email, username or settings',

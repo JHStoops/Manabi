@@ -241,6 +241,7 @@ export function App() {
           <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
           <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
           <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
+          <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
           {/* FR-114: the review session runs in the same player, full screen. */}
           <Route path="/review/session" element={<LessonPlayerPage review />} />
           {/* FR-224: the lesson preview runs the real player, full screen. */}

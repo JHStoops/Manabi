@@ -7,6 +7,8 @@ import type {
   LessonCompletion,
   LessonPreview,
   LessonSession,
+  PracticeModeCompletion,
+  PracticeModeSession,
   ReviewExercise,
   ReviewSession,
   TestOutCompletion,
@@ -20,7 +22,8 @@ import type {
 /**
  * FR-024, FR-057: the player also plays a unit test-out or challenge, which have no teaching
  * cards. FR-224: and an author's preview, which has no session id and whose completion is only
- * its accuracy. FR-094: and a drill on one item. FR-245: and a topic session.
+ * its accuracy. FR-094: and a drill on one item. FR-245: and a topic session. FR-246: and a
+ * practice mode session.
  */
 export type PlayerSession =
   | LessonSession
@@ -29,13 +32,15 @@ export type PlayerSession =
   | LessonPreview
   | ReviewSession
   | DrillSession
-  | TopicSession;
+  | TopicSession
+  | PracticeModeSession;
 export type PlayerCompletion =
   | LessonCompletion
   | TestOutCompletion
   | UnitChallengeCompletion
   | DrillCompletion
   | TopicCompletion
+  | PracticeModeCompletion
   | Pick<LessonCompletion, 'accuracy'>;
 
 const teachingCards = (session: PlayerSession | null) =>
@@ -174,8 +179,9 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
   switch (action.type) {
     case 'loaded': {
       // The server sends cards in showing order; a stable sort by position makes sure of it.
+      // A practice mode's cards (FR-246) all come first, so they need none.
       const session =
-        'teachingCards' in action.session
+        'teachingCards' in action.session && !('practiceMode' in action.session)
           ? {
               ...action.session,
               teachingCards: [...action.session.teachingCards].sort((a, b) => a.before - b.before),

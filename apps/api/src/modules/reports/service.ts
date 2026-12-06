@@ -161,7 +161,8 @@ export async function fileReport(
       exercise.payload,
     );
     if (exerciseId === null && played.itemId === null && played.lessonId === null) {
-      // A test-out's generated exercise answered in English names no item, and has no lesson.
+      // A test-out's or practice mode's generated exercise names no item (a test-out's, answered in
+      // English), and has no lesson.
       throw new AppError('conflict', 'This exercise cannot be reported');
     }
     const row = await q.insertReport(db, {

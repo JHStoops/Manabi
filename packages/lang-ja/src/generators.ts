@@ -56,7 +56,7 @@ const looksAlike = (a: string, b: string) =>
   LOOK_ALIKES.some((group) => group.includes(a) && group.includes(b));
 
 /** A copy of `items` in random order (Fisher-Yates). */
-function shuffled<T>(items: readonly T[]): T[] {
+export function shuffled<T>(items: readonly T[]): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

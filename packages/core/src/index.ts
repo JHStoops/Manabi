@@ -39,6 +39,7 @@ export * from './library';
 export * from './lessonEditor';
 export * from './lessonSession';
 export * from './pagination';
+export * from './practiceModes';
 export * from './primitives';
 export * from './progress';
 export * from './review';
