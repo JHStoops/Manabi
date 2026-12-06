@@ -323,6 +323,21 @@ describeWithDb('content packs', () => {
     ).toEqual([{ active: true }]);
   });
 
+  it('does not export an imported item tagged only with an archived topic (FR-245)', async () => {
+    await importPack(pool(), await readPack(FIXTURE));
+    // An imported item (it has a source) with no overrides, tagged in the editor.
+    await query(pool(), `UPDATE items SET source = 'kanjidic2' WHERE key = 'ja:kana:あ'`);
+    await query(
+      pool(),
+      `INSERT INTO item_topics (item_id, topic_id)
+       SELECT i.id, t.id FROM items i, topics t WHERE i.key = 'ja:kana:あ' AND t.key = 'empty'`,
+    );
+    const keys = async () => (await exportPack(pool(), 'ja-en')).items.map((i) => i.key);
+    expect(await keys()).toContain('ja:kana:あ');
+    await query(pool(), `UPDATE topics SET archived_at = now() WHERE key = 'empty'`);
+    expect(await keys()).not.toContain('ja:kana:あ');
+  });
+
   it('leaves the tags of items the pack does not list alone (FR-245, FR-221)', async () => {
     const pack = await readPack(FIXTURE);
     await importPack(pool(), pack);

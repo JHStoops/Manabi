@@ -112,6 +112,17 @@ describe('pack lint file checks', () => {
     ]);
   });
 
+  it('reports a repeated topic in grammar front matter (FR-245)', async () => {
+    const dir = await fixture([
+      'grammar/te-kudasai.md',
+      'topics: [water-things]',
+      'topics: [water-things, water-things]',
+    ]);
+    expect(await lintPack(dir, null)).toEqual([
+      expect.stringMatching(/^grammar\/te-kudasai\.md:\d+: .*Each topic once/),
+    ]);
+  });
+
   it("reports bad also-accepted answers in an item's data or overrides (#303)", async () => {
     const field = (alsoAccepted: string) =>
       fixture([

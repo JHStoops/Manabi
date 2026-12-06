@@ -198,6 +198,43 @@ describeWithDb('answer reports API', () => {
     expect(row).toEqual({ given_answer: 'H2O', exercise_payload: exercise.payload });
   });
 
+  it('files a report from a topic session on the item its exercise was made for (FR-054, FR-245)', async () => {
+    const admin = await signIn('admin', 'admin');
+    const learner = await signIn('learner');
+    const items = await sql<{ id: number; key: string }>(`SELECT id, key FROM items ORDER BY key`);
+    const [topic] = await sql(
+      `INSERT INTO topics (course_id, key, position, title, icon)
+       SELECT course_id, 'food', 0, 'Food', 'F' FROM items LIMIT 1 RETURNING id`,
+    );
+    // Neither question names its item in its payload: only `itemIds` does (yama is the second).
+    const exercises = items.map((i) => ({
+      type: 'typed_answer',
+      payload: {
+        prompt: `Meaning of ${i.key}`,
+        answerLanguage: 'base',
+        accept: [{ text: 'water', tiles: [] }],
+      },
+    }));
+    const [row] = await sql(
+      `INSERT INTO lesson_sessions (user_id, topic_id, state, expires_at)
+       SELECT u.id, $1, $2, now() + interval '24 hours' FROM users u WHERE username = 'learner'
+       RETURNING id`,
+      [topic!.id, { topic: true, exercises, itemIds: items.map((i) => i.id) }],
+    );
+
+    const filed = await report(learner, row!.id, exercises[1] as SessionExercise, 'H2O');
+    expect(filed.statusCode).toBe(201);
+    expect(await reportRows()).toEqual([
+      { exercise_id: null, item_id: items[1]!.id, lesson_id: null },
+    ]);
+    // Accepting pins it for that item, not for a lesson.
+    const accepted = await call(admin, 'POST', `/authoring/reports/${filed.json().id}/accept`, {});
+    expect(accepted.statusCode).toBe(200);
+    expect(
+      await sql(`SELECT item_id, lesson_id, origin FROM exercises WHERE origin = 'pinned'`),
+    ).toEqual([{ item_id: items[1]!.id, lesson_id: null, origin: 'pinned' }]);
+  });
+
   it('links a report on a stored exercise to it', async () => {
     const learner = await signIn('learner');
     const session = await startLesson(learner);
