@@ -348,6 +348,11 @@ export interface LanguagePlugin {
   tileForms?(tile: Tile): string[];
   /** #290: the language's practice modes, in menu order. Absent: none. */
   practiceModes?: readonly PracticeMode[];
+  /**
+   * FR-247: a character component's (a `libraryFields` radical's) name and meaning, shown as
+   * given, e.g. { name: 'さんずい', meaning: 'water' }. Absent or undefined: the component alone.
+   */
+  componentInfo?(component: string): { name: string; meaning: string } | undefined;
   /** FR-236: keys of the given grammar points whose detection patterns match the tokens. */
   detectGrammar(
     tokens: readonly AnalyzerToken[],

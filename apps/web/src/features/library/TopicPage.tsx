@@ -13,7 +13,8 @@ import { Practice } from './PracticeLink';
 // FR-245: a topic's words with the learner's stages, and "Practise" to start a topic session.
 // Words not learned yet can be practised too (owner decision on #288): the session teaches them.
 
-const Words = styled.ul`
+// Shared with the component page (FR-247).
+export const Words = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;

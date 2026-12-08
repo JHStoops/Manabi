@@ -209,7 +209,14 @@ export default function KanjiDetailPage() {
               const radical = i === 0 && kanji.components[0] === c;
               return (
                 <li key={c} lang="ja">
-                  {part ? <Link to={`/library/kanji/${part.key}`}>{c}</Link> : c}
+                  {/* FR-247: the radical opens its component page, with its family. */}
+                  {radical ? (
+                    <Link to={`/library/components/${encodeURIComponent(c)}`}>{c}</Link>
+                  ) : part ? (
+                    <Link to={`/library/kanji/${part.key}`}>{c}</Link>
+                  ) : (
+                    c
+                  )}
                   {radical && <span lang="en">{` (${t('library.radical')})`}</span>}
                 </li>
               );

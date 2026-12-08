@@ -96,6 +96,7 @@ export const en = {
       grammar: 'Grammar points explained, with examples, grouped by level.',
       kanji: 'Every kanji and kana with its stage, stroke order and practice drawing.',
       topics: 'Words grouped by topic, such as food or travel, to practise together.',
+      byComponent: 'Kanji grouped by a shared component, such as 水 (water), to tell apart.',
     },
     // The kana detail page (#238).
     notKana: 'This item is not a kana.',
@@ -117,6 +118,7 @@ export const en = {
     radical: 'radical',
     words: 'Words',
     topics: 'Study by topic',
+    byComponent: 'Study by component',
     sentences: 'Example sentences',
     example: 'Example',
     notAWord: 'This item is not a word.',
@@ -155,6 +157,23 @@ export const en = {
     intro: '{{count}} exercises on this topic. Earn XP.',
     beyond:
       "Some words here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
+    dismiss: 'Got it',
+  },
+  // FR-247: study kanji by component (Library), the component page and the session's intro.
+  components: {
+    title: 'Study by component',
+    none: 'This course has no components shared by two or more kanji yet.',
+    noCourse: 'Choose a course on the Learn tab to see its components.',
+    named: '{{name}}: {{meaning}}',
+    learned: '{{learned}} of {{total}} kanji learned',
+    members: 'Kanji with this component',
+    practise: 'Practise',
+    nothingTaught: 'No lesson teaches these kanji yet, so there is nothing to practise.',
+    studyLink: 'Study the {{component}} component',
+    sessionTitle: 'Practise: {{component}}',
+    intro: '{{count}} exercises on kanji that share this component. Earn XP.',
+    beyond:
+      "Some kanji here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
   },
   // FR-246: language-specific practice modes; each mode's title and description come from the API.

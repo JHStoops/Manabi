@@ -1,4 +1,5 @@
 import type {
+  ComponentState,
   DrillState,
   LessonSessionState,
   LessonType,
@@ -252,33 +253,24 @@ export function findTopicById(db: Queryable, id: number): Promise<TopicContextRo
 }
 
 /**
- * FR-245: the topic's active words that a published lesson teaches, in path order of that lesson
- * (the first in path order, as for a drill), with its unit title and section level, whether the
- * learner has learned the word (has review entries) and whether a facet of it is due now.
+ * FR-245, FR-247: a practice item with the first published lesson that teaches it in path order
+ * (as for a drill), that lesson's unit title and section level, whether the learner has learned
+ * the item (has review entries) and whether a facet of it is due now.
  */
-export function listTopicPracticeWords(
-  db: Queryable,
-  userId: number,
-  topicId: number,
-): Promise<
-  (ItemRow & {
-    lesson_id: number;
-    unit_title: string;
-    section_level: string;
-    learned: boolean;
-    due: boolean;
-  })[]
-> {
-  return query(
-    db,
-    `SELECT i.*, t.lesson_id, t.unit_title, t.section_level,
+export type PracticeItemRow = ItemRow & {
+  lesson_id: number;
+  unit_title: string;
+  section_level: string;
+  learned: boolean;
+  due: boolean;
+};
+
+const PRACTICE_ITEM = `SELECT i.*, t.lesson_id, t.unit_title, t.section_level,
             EXISTS (SELECT 1 FROM item_progress p
                      WHERE p.user_id = $1 AND p.item_id = i.id) AS learned,
             EXISTS (SELECT 1 FROM item_progress p
-                     WHERE p.user_id = $1 AND p.item_id = i.id AND p.due_at <= now()) AS due
-       FROM item_topics it
-       JOIN items i ON i.id = it.item_id AND i.archived_at IS NULL
-       JOIN LATERAL (
+                     WHERE p.user_id = $1 AND p.item_id = i.id AND p.due_at <= now()) AS due`;
+const FIRST_LESSON = `JOIN LATERAL (
          SELECT l.id AS lesson_id, u.title AS unit_title, s.level_code AS section_level,
                 s.position AS s_pos, u.position AS u_pos, l.position AS l_pos
            FROM lesson_items li
@@ -288,10 +280,44 @@ export function listTopicPracticeWords(
            JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
           WHERE li.item_id = i.id
           ORDER BY s.position, u.position, l.position
-          LIMIT 1) t ON true
+          LIMIT 1) t ON true`;
+
+/** FR-245: the topic's active words that a published lesson teaches, in path order. */
+export function listTopicPracticeWords(
+  db: Queryable,
+  userId: number,
+  topicId: number,
+): Promise<PracticeItemRow[]> {
+  return query(
+    db,
+    `${PRACTICE_ITEM}
+       FROM item_topics it
+       JOIN items i ON i.id = it.item_id AND i.archived_at IS NULL
+       ${FIRST_LESSON}
       WHERE it.topic_id = $2
       ORDER BY t.s_pos, t.u_pos, t.l_pos, i.id`,
     [userId, topicId],
+  );
+}
+
+/**
+ * FR-247: the course's active items with this component (`items.radical`) that a published
+ * lesson teaches, in path order.
+ */
+export function listComponentPracticeItems(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  component: string,
+): Promise<PracticeItemRow[]> {
+  return query(
+    db,
+    `${PRACTICE_ITEM}
+       FROM items i
+       ${FIRST_LESSON}
+      WHERE i.course_id = $2 AND i.radical = $3 AND i.archived_at IS NULL
+      ORDER BY t.s_pos, t.u_pos, t.l_pos, i.id`,
+    [userId, courseId, component],
   );
 }
 
@@ -376,7 +402,8 @@ export function insertPracticeModeSession(
   userId: number,
   courseId: number,
   mode: string,
-  state: PracticeModeState,
+  // FR-247: a component session is stored as a mode `component:<component>` (see lessons service).
+  state: PracticeModeState | ComponentState,
 ): Promise<LessonSessionRow> {
   return insertReturning<LessonSessionRow>(
     db,
