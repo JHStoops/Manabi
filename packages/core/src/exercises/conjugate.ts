@@ -16,6 +16,10 @@ export const conjugatePayloadSchema = answerCheckPayloadSchema
     prompt: nonEmptyTextSchema,
     /** The word to conjugate, in its dictionary form. */
     word: nonEmptyTextSchema,
+    /** FR-249: the word's meaning, shown when the learner has not learned it; absent otherwise. */
+    meaning: nonEmptyTextSchema.optional(),
+    /** FR-249, FR-090: the formation rule (e.g. "う-verb: う → って"), shown after a wrong answer. */
+    rule: nonEmptyTextSchema.optional(),
   })
   .strict();
 export type ConjugatePayload = z.infer<typeof conjugatePayloadSchema>;
@@ -26,6 +30,8 @@ registerExerciseType({
   answerSchema: typedAnswerAnswerSchema,
   grade: (payload, answer, plugin) => {
     const check = plugin.checkAnswer(answer, payload.accept, payload.testsKanji ?? false);
-    return check.result === 'wrong' ? { ...check, feedback: payload.accept[0]!.text } : check;
+    if (check.result !== 'wrong') return check;
+    const correct = payload.accept[0]!.text;
+    return { ...check, feedback: payload.rule ? `${correct} (${payload.rule})` : correct };
   },
 });

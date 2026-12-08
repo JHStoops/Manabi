@@ -11,7 +11,7 @@ import {
 } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import styled from '@emotion/styled';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   LISTENING_EXERCISE_TYPES,
@@ -34,6 +34,7 @@ import type {
   ReviewExercise,
   ReviewSession,
   TeachingCard as TeachingCardData,
+  TeachingCardFields,
 } from '@manabi/core';
 import { SpeakerButton } from '../audio/SpeakerButton';
 import type { ClipOwner } from '../audio/speech';
@@ -205,6 +206,33 @@ const newItems = (cards: readonly TeachingCardData[]) => [
   ...new Map(cards.filter((c) => !c.refresher).map((c) => [c.item.id, c.item])).values(),
 ];
 
+/** Product Spec section 6, FR-090: a teaching card's formation table; nothing when it has none. */
+function Formation({ rows, lang }: { rows: TeachingCardFields['formation']; lang: string }) {
+  const { t } = useTranslation();
+  if (!rows || rows.length === 0) return null;
+  return (
+    <table>
+      <caption>{t('player.formation')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t('player.wordType')}</th>
+          <th scope="col">{t('player.form')}</th>
+          <th scope="col">{t('player.example')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr key={i}>
+            <th scope="row">{row.wordType}</th>
+            <td lang={lang}>{row.form}</td>
+            <td lang={lang}>{row.example}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** Product Spec sections 4 and 6: one new item, as the course's plugin shows it (FR-141). */
 function TeachingCard(props: {
   card: TeachingCardData;
@@ -256,27 +284,7 @@ function TeachingCard(props: {
           </div>
         )}
       </dl>
-      {formation && formation.length > 0 && (
-        <table>
-          <caption>{t('player.formation')}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{t('player.wordType')}</th>
-              <th scope="col">{t('player.form')}</th>
-              <th scope="col">{t('player.example')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {formation.map((row, i) => (
-              <tr key={i}>
-                <th scope="row">{row.wordType}</th>
-                <td lang={lang}>{row.form}</td>
-                <td lang={lang}>{row.example}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      <Formation rows={formation} lang={lang} />
       {props.card.words.length > 0 && (
         <section aria-labelledby={`words-${props.card.item.id}-${props.card.facet}`}>
           <h3 id={`words-${props.card.item.id}-${props.card.facet}`}>
@@ -497,6 +505,8 @@ export default function LessonPlayerPage({
     componentKey = '',
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
+  // FR-249: the options picked on the Library page, for a practice mode with a picker.
+  const pickedOptions = useSearchParams()[0].get('options');
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
   const celebrate = useCelebrate();
@@ -537,7 +547,7 @@ export default function LessonPlayerPage({
           : practice
             ? api.POST('/api/v1/courses/{id}/practice-modes/{mode}/session', {
                 params: { path: { id: courseId, mode: modeId } },
-                body: {},
+                body: pickedOptions ? { options: pickedOptions.split(',') } : {},
               })
             : studyList
               ? api.POST('/api/v1/study-lists/{id}/practice', {
@@ -580,6 +590,7 @@ export default function LessonPlayerPage({
     courseId,
     modeId,
     listId,
+    pickedOptions,
     componentKey,
     preview,
     review,
@@ -984,7 +995,8 @@ export default function LessonPlayerPage({
     );
     actionLabel = t('player.start');
   } else if (phase === 'teaching' && session && 'practiceMode' in session && plugin) {
-    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path, as given.
+    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path (FR-249: or for
+    // a picked option not learned yet), as given.
     const card = session.teachingCards[state.card]!;
     content = (
       <>
@@ -1005,6 +1017,8 @@ export default function LessonPlayerPage({
               </div>
             )}
           </dl>
+          {/* FR-249: a conjugation form's rules. */}
+          <Formation rows={card.formation} lang={plugin.code} />
           {card.spoken && (
             <Speakers>
               <SpeakerButton what="word" reading={card.spoken} owner={null} />

@@ -367,6 +367,16 @@ describe('EX-10 conjugate grader', () => {
     expect(checkAnswer).toHaveBeenLastCalledWith('たべて', accept, true);
   });
 
+  it('adds the formation rule to the feedback of a wrong answer only (FR-090)', () => {
+    const rule = 'る-verb: る → て';
+    expect(conjugate({ ...payload, rule }, 'x')).toEqual({
+      result: 'wrong',
+      feedback: `食べて (${rule})`,
+    });
+    expect(conjugate({ ...payload, rule }, '食べて')).toEqual({ result: 'correct' });
+    expect(() => conjugate({ ...payload, rule: '', meaning: '' }, '食べて')).toThrow();
+  });
+
   it('rejects malformed payloads and answers', () => {
     expect(() => conjugate({ ...payload, accept: [] }, '食べて')).toThrow();
     expect(() => conjugate({ ...payload, word: '' }, '食べて')).toThrow();

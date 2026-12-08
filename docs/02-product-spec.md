@@ -187,6 +187,12 @@ A session has 10 exercises from three sub-skills drawn at random (numbers, price
 
 Like counters, nothing is locked: the mode is recommended from an early unit of the N5 path, a learner who has not reached it sees the dismissible note, and the session earns drill XP without review entries or path progress.
 
+**Conjugation practice**
+
+"Conjugation" is the third Japanese entry under "Practice" (FR-249). Its entry lists the conjugation forms as checkboxes (polite ます, ません and ました; te-form; plain past た; plain negative ない and なかった) with a Start button. Forms whose grammar point the learner has learned are ticked by default; any other form can be ticked too and is marked "not yet learned". Nothing is locked. A session has 10 exercises, each an EX-10 conjugate exercise in the forward direction only: a verb or adjective and a form, and the learner types the conjugation (食べる, te-form → 食べて). The picked forms take turns. Words come from the learner's learned verbs and adjectives; when there are too few, words not learned yet (path order) and then a built-in set (one per verb class, with する, 来る and 行く) fill in, shown with their meaning. A wrong answer shows the correct form and its rule ("う-verb: む → んで").
+
+Each picked form not learned yet starts the session with its formation table as a teaching card (one row per verb and adjective class, with an example), and the intro shows the dismissible "beyond where you are on your path" note when the path teaches the form further on. The session earns drill XP and, like counters, never adds review entries, moves review stages or completes path lessons. Starting again within 24 hours with the same forms resumes the session; a different pick starts a new one.
+
 ## 7. Reviews
 
 Every item taught in a lesson enters a fixed-interval spaced-repetition ladder; answering correctly moves it up a stage, answering wrongly moves it down (PR-40 to PR-43).
