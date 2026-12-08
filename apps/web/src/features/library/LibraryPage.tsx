@@ -203,6 +203,8 @@ export default function LibraryPage() {
     { id: 'topics' as const, to: '/library/topics' },
     // FR-241: the Kanji area only for a course whose plugin has character study.
     ...(characterStudy ? [{ id: 'kanji' as const, to: '/library/kanji' }] : []),
+    // FR-248: study kanji by component, also only with character study.
+    ...(characterStudy ? [{ id: 'byComponent' as const, to: '/library/components' }] : []),
   ];
   return (
     <>

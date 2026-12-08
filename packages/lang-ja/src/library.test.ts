@@ -1,4 +1,4 @@
-import { libraryFields, searchKey } from './library';
+import { componentInfo, libraryFields, searchKey } from './library';
 
 describe('searchKey', () => {
   it('folds width, case, katakana and reading punctuation', () => {
@@ -45,5 +45,19 @@ describe('libraryFields', () => {
   it('gives invalid data and unknown types no terms', () => {
     expect(libraryFields({ type: 'kanji', data: { character: '水' } }).terms).toEqual([]);
     expect(libraryFields({ type: 'radical', data: {} }).terms).toEqual([]);
+  });
+});
+
+describe('componentInfo', () => {
+  it('names a common radical and gives its meaning', () => {
+    expect(componentInfo('水')).toEqual({ name: 'さんずい', meaning: 'water' });
+    expect(componentInfo('言')).toEqual({ name: 'ごんべん', meaning: 'words' });
+  });
+
+  it('gives nothing for an unknown component, a sequence or an Object.prototype key', () => {
+    expect(componentInfo('龘')).toBeUndefined();
+    expect(componentInfo('水水')).toBeUndefined();
+    expect(componentInfo('')).toBeUndefined();
+    expect(componentInfo('toString')).toBeUndefined();
   });
 });

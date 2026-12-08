@@ -202,6 +202,14 @@ export default function CharacterLibraryPage() {
           </select>
         </label>
       </Controls>
+      {/* FR-248: a radical filter leads to that component's page and practice. */}
+      {query?.radical && (
+        <p>
+          <Link to={`/library/components/${encodeURIComponent(query.radical)}`}>
+            {t('components.studyLink', { component: query.radical })}
+          </Link>
+        </p>
+      )}
 
       {list.problem && (
         <p role="alert">

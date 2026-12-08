@@ -11,7 +11,8 @@ import { BackLink } from './BackLink';
 // FR-245: study by topic. The active course's topics as a grid, each with its icon and how many
 // of its words the learner has learned; two columns on phones, more as the screen widens.
 
-const Grid = styled.ul`
+// Shared with the component list (FR-248).
+export const Grid = styled.ul`
   list-style: none;
   margin: 0;
   padding: 0;
@@ -20,7 +21,7 @@ const Grid = styled.ul`
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
 `;
 
-const Card = styled(Link)`
+export const Card = styled(Link)`
   ${({ theme }) => tapTarget(theme)};
   display: flex;
   flex-direction: column;
