@@ -3686,6 +3686,28 @@ export interface paths {
                     threshold: number;
                   }[];
                   modeId: string;
+                }
+              | {
+                  accuracy: number;
+                  xpEarned: number;
+                  totalXp: number;
+                  level: number;
+                  achievements: {
+                    key: string;
+                    language: string | null;
+                    /** @enum {string} */
+                    group:
+                      | 'streak'
+                      | 'characters'
+                      | 'words'
+                      | 'grammar'
+                      | 'course'
+                      | 'effort'
+                      | 'drawing';
+                    title: string;
+                    threshold: number;
+                  }[];
+                  component: string;
                 };
           };
         };
@@ -6927,6 +6949,562 @@ export interface paths {
               id: number;
               topicKey: string;
               topicTitle: string;
+              /** Format: date-time */
+              expiresAt: string;
+              plugin: string;
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/courses/{id}/components': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * The course's character components with at least 2 kanji, and learned counts
+     * @description Largest family first, each with the plugin's name and meaning. Empty when the course's plugin has no character study. 404 when the caller is not enrolled.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              components: {
+                component: string;
+                name: string | null;
+                meaning: string | null;
+                learned: number;
+                total: number;
+              }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/courses/{id}/components/{component}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * A component's family: the course's active kanji with it, with the caller's stages
+     * @description Archived items and kanji of other courses are left out. 404 when the caller is not enrolled, the plugin has no character study, or no kanji of the course has the component.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+          component: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              component: string;
+              name: string | null;
+              meaning: string | null;
+              learned: number;
+              total: number;
+              members: {
+                item: {
+                  id: number;
+                  courseId: number;
+                  key: string;
+                  type: string;
+                  levelCode: string | null;
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  overrides: {
+                    [key: string]: unknown;
+                  };
+                  source: string | null;
+                  datasetVersion: string | null;
+                  /** Format: date-time */
+                  archivedAt: string | null;
+                };
+                stage: number | null;
+                taught: boolean;
+              }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/courses/{id}/components/{component}/session': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start a 10-exercise session on a component's family, or resume the unexpired one
+     * @description Exercises on up to 5 taught kanji of the family, due ones first, with other members as choice distractors. Kanji the caller has not learned are not locked: each gets its teaching card first, and `beyond` says where the path teaches the first of them. Completed through POST /lesson-sessions/:id/complete with drill XP; answers on due items count as review answers. Kept for 24 hours. 404 as for the family; 409 when no lesson teaches a kanji of the family.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+          component: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': Record<string, never> | null;
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              teachingCards: {
+                item: {
+                  id: number;
+                  courseId: number;
+                  key: string;
+                  type: string;
+                  levelCode: string | null;
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  overrides: {
+                    [key: string]: unknown;
+                  };
+                  source: string | null;
+                  datasetVersion: string | null;
+                  /** Format: date-time */
+                  archivedAt: string | null;
+                };
+                /** @default [] */
+                examples: {
+                  /** @default null */
+                  sentenceId: number | null;
+                  text: string;
+                  translation: string;
+                  tiles: {
+                    surface: string;
+                    base: string;
+                    reading: string;
+                    itemId?: number | null;
+                    /** @enum {boolean} */
+                    pattern?: true;
+                  }[];
+                  /** @default null */
+                  credit: {
+                    source: string;
+                    attribution: {
+                      sentence: {
+                        sourceId: string;
+                        owner: string | null;
+                        /** Format: uri */
+                        url: string;
+                        licence: string;
+                        datasetVersion: string;
+                      };
+                      translation: {
+                        sourceId: string;
+                        owner: string | null;
+                        /** Format: uri */
+                        url: string;
+                        licence: string;
+                        datasetVersion: string;
+                      };
+                      otherTranslationIds?: string[];
+                    };
+                    edited: boolean;
+                    translationEdited: boolean;
+                  } | null;
+                }[];
+                /** @default [] */
+                words: {
+                  id: number;
+                  courseId: number;
+                  key: string;
+                  type: string;
+                  levelCode: string | null;
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  overrides: {
+                    [key: string]: unknown;
+                  };
+                  source: string | null;
+                  datasetVersion: string | null;
+                  /** Format: date-time */
+                  archivedAt: string | null;
+                }[];
+                /** @default false */
+                strokeAnimation: boolean;
+                /**
+                 * @default null
+                 * @enum {string|null}
+                 */
+                facet: 'meaning' | 'reading' | null;
+                /** @default 0 */
+                before: number;
+                /** @default false */
+                refresher: boolean;
+              }[];
+              exercises: {
+                type: string;
+                payload: {
+                  [key: string]: unknown;
+                };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
+                };
+              }[];
+              beyond: {
+                levelCode: string;
+                unitTitle: string;
+              } | null;
+              sectionLevel: string;
+              component: string;
+              id: number;
+              courseId: number;
+              name: string | null;
               /** Format: date-time */
               expiresAt: string;
               plugin: string;

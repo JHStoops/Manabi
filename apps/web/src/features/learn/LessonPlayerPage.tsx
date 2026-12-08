@@ -464,6 +464,7 @@ export default function LessonPlayerPage({
   drill = false,
   topic = false,
   practice = false,
+  component = false,
 }: {
   preview?: boolean;
   /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
@@ -476,6 +477,8 @@ export default function LessonPlayerPage({
   topic?: boolean;
   /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
   practice?: boolean;
+  /** FR-248: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
+  component?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
@@ -487,6 +490,7 @@ export default function LessonPlayerPage({
     topicKey = '',
     courseId = '',
     modeId = '',
+    componentKey = '',
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
@@ -531,13 +535,18 @@ export default function LessonPlayerPage({
                 params: { path: { id: courseId, mode: modeId } },
                 body: {},
               })
-            : preview
-              ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-              : challenge
-                ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                : unitId
-                  ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                  : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+            : component
+              ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
+                  params: { path: { id: courseId, component: componentKey } },
+                  body: {},
+                })
+              : preview
+                ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+                : challenge
+                  ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                  : unitId
+                    ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                    : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -561,12 +570,14 @@ export default function LessonPlayerPage({
     topicKey,
     courseId,
     modeId,
+    componentKey,
     preview,
     review,
     challenge,
     drill,
     topic,
     practice,
+    component,
   ]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
@@ -859,6 +870,26 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'component' in session) {
+    // FR-248, owner decision on #294: as a topic session's intro, for a component's family.
+    content = (
+      <>
+        <h1>{t('components.sessionTitle', { component: session.component })}</h1>
+        <p>{t('components.intro', { count: session.exercises.length })}</p>
+        {session.beyond && !beyondDismissed && (
+          <p role="note">
+            {t('components.beyond', {
+              level: session.beyond.levelCode,
+              unit: session.beyond.unitTitle,
+            })}{' '}
+            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
+              {t('components.dismiss')}
+            </Button>
+          </p>
+        )}
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'practiceMode' in session) {
     // FR-246, owner decision on #290: nothing is locked; once per session, a dismissible note
     // says when the path recommends the mode further on. The title is the plugin's, as given.
@@ -1062,7 +1093,10 @@ export default function LessonPlayerPage({
               })
             : 'unitId' in completion
               ? t('challenge.done')
-              : 'itemKey' in completion || 'topicKey' in completion || 'modeId' in completion
+              : 'itemKey' in completion ||
+                  'topicKey' in completion ||
+                  'modeId' in completion ||
+                  'component' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
         </h1>
@@ -1087,7 +1121,9 @@ export default function LessonPlayerPage({
           ? (from ?? '/library/topics')
           : practice
             ? (from ?? '/library')
-            : '/learn';
+            : component
+              ? (from ?? '/library/components')
+              : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

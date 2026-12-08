@@ -2,6 +2,7 @@ import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { achievementsRoutes } from './achievements/routes';
 import { adminRoutes } from './admin/routes';
 import { authRoutes } from './auth/routes';
+import { componentsRoutes } from './components/routes';
 import { lessonEditorRoutes } from './authoring/lessonEditorRoutes';
 import { authoringRoutes } from './authoring/routes';
 import { itemsRoutes } from './authoring/itemsRoutes';
@@ -35,6 +36,7 @@ export const featureModules: readonly FastifyPluginAsyncZod[] = [
   reviewsRoutes,
   libraryRoutes,
   topicsRoutes,
+  componentsRoutes,
   socialRoutes,
   adminRoutes,
   contentRoutes,

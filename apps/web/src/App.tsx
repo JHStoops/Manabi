@@ -24,6 +24,8 @@ const AboutPage = lazy(() => import('./features/about/AboutPage'));
 const VocabularyPage = lazy(() => import('./features/library/VocabularyPage'));
 const TopicsPage = lazy(() => import('./features/library/TopicsPage'));
 const TopicPage = lazy(() => import('./features/library/TopicPage'));
+const ComponentsPage = lazy(() => import('./features/library/ComponentsPage'));
+const ComponentPage = lazy(() => import('./features/library/ComponentPage'));
 const SocialPage = lazy(() => import('./features/social/SocialPage'));
 const ProfilePage = lazy(() => import('./features/profile/ProfilePage'));
 const AdminPage = lazy(() => import('./features/admin/AdminPage'));
@@ -242,6 +244,10 @@ export function App() {
           <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
           <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
           <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
+          <Route
+            path="/component/:courseId/:componentKey"
+            element={<LessonPlayerPage component />}
+          />
           {/* FR-114: the review session runs in the same player, full screen. */}
           <Route path="/review/session" element={<LessonPlayerPage review />} />
           {/* FR-224: the lesson preview runs the real player, full screen. */}
@@ -265,6 +271,9 @@ export function App() {
             {/* FR-245: study by topic. */}
             <Route path="/library/topics" element={<TopicsPage />} />
             <Route path="/library/topics/:key" element={<TopicPage />} />
+            {/* FR-248: study kanji by component. */}
+            <Route path="/library/components" element={<ComponentsPage />} />
+            <Route path="/library/components/:component" element={<ComponentPage />} />
             <Route path="/library/words/:key" element={<WordPage />} />
             <Route path="/social" element={<SocialPage />} />
             <Route path="/profile" element={<ProfilePage />} />

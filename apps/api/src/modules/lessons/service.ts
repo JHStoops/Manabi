@@ -3,6 +3,8 @@ import type { Pool } from 'pg';
 import {
   CHALLENGE_RECIPE,
   CHOICE_TYPE,
+  componentSessionSchema,
+  componentStateSchema,
   DRILL_EXERCISES,
   DRAWING_EXERCISE_TYPES,
   DRAW_MEMORY_TYPE,
@@ -39,6 +41,8 @@ import {
 } from '@manabi/core';
 import type {
   CardDensity,
+  ComponentCompletion,
+  ComponentSession,
   CompletionResponse,
   CoursePath,
   DrillCompletion,
@@ -934,6 +938,7 @@ export async function completeSession(
   | DrillCompletion
   | TopicCompletion
   | PracticeModeCompletion
+  | ComponentCompletion
 > {
   return completeOnce(
     db,
@@ -947,6 +952,9 @@ export async function completeSession(
       if (session?.item_id) return completeDrill(client, userId, session, body);
       if (session?.topic_id) {
         return completeTopic(client, userId, session, body, srsIntervalHours);
+      }
+      if (session?.practice_mode?.startsWith(COMPONENT_MODE)) {
+        return completeComponent(client, userId, session, body, srsIntervalHours);
       }
       if (session?.course_id) return completePracticeMode(client, userId, session, body);
       if (session && isChallenge(session)) {
@@ -1305,9 +1313,20 @@ async function itemPractice(
   lesson: q.LessonContextRow,
   drawing: boolean,
   max: number,
+  family: readonly Item[] = [],
 ): Promise<{ made: SessionExercise[]; card: LessonSessionState['teachingCards'][number] }> {
   const plugin = languagePlugins.get(lesson.plugin);
-  const taughtItems = (await q.listTaughtItems(db, lesson.id)).map(toItem);
+  // FR-248: a component's family are distractors too, at the item's level so the plugin takes
+  // them whatever level teaches them (look-alikes, taught or not).
+  const kin = family
+    .filter((f) => f.id !== item.id)
+    .map((f) => ({ ...f, levelCode: item.levelCode }));
+  const taughtItems = [
+    ...kin,
+    ...(await q.listTaughtItems(db, lesson.id))
+      .map(toItem)
+      .filter((t) => !kin.some((f) => f.id === t.id)),
+  ];
   const sentences = await q.listSentences(
     db,
     lesson.course_id,
@@ -1457,12 +1476,6 @@ export async function startTopicSession(
   });
 }
 
-/**
- * FR-245, SDD section 6: up to 5 of the topic's taught words, due ones first (so the session
- * helps reviews), the rest at random. Each word's exercises are built as a drill's
- * (`itemPractice`); the session takes one per word in turn, repeating in turn, up to 10. A word
- * the learner has not learned gets its teaching card first (FR-041).
- */
 async function buildTopicState(
   db: Queryable,
   userId: number,
@@ -1470,6 +1483,26 @@ async function buildTopicState(
   drawing: boolean,
 ): Promise<TopicState> {
   const words = await q.listTopicPracticeWords(db, userId, topicId);
+  return topicStateSchema.parse({
+    topic: true,
+    ...(await buildItemSetState(db, words, drawing, 'This topic has no words to practise yet')),
+  });
+}
+
+/**
+ * FR-245, FR-248, SDD section 6: up to 5 of the taught words (a topic's, a component's family),
+ * due ones first (so the session helps reviews), the rest at random. Each word's exercises are
+ * built as a drill's (`itemPractice`, with `family` as distractors); the session takes one per
+ * word in turn, repeating in turn, up to 10. A word the learner has not learned gets its teaching
+ * card first (FR-041).
+ */
+async function buildItemSetState(
+  db: Queryable,
+  words: q.PracticeItemRow[],
+  drawing: boolean,
+  none: string,
+  family: readonly Item[] = [],
+): Promise<Omit<TopicState, 'topic'>> {
   const order = words
     .map((word) => ({ word, rank: Math.random() }))
     .sort((a, b) => Number(b.word.due) - Number(a.word.due) || a.rank - b.rank)
@@ -1483,12 +1516,17 @@ async function buildTopicState(
   for (const word of order) {
     if (picked.length >= TOPIC_SESSION_WORDS) break;
     const lesson = (await q.findLesson(db, word.lesson_id))!;
-    const { made, card } = await itemPractice(db, toItem(word), lesson, drawing, DRILL_EXERCISES);
+    const { made, card } = await itemPractice(
+      db,
+      toItem(word),
+      lesson,
+      drawing,
+      DRILL_EXERCISES,
+      family,
+    );
     if (made.length > 0) picked.push({ word, level: lesson.level_code, made, card });
   }
-  if (picked.length === 0) {
-    throw new AppError('conflict', 'This topic has no words to practise yet');
-  }
+  if (picked.length === 0) throw new AppError('conflict', none);
   const exercises: SessionExercise[] = [];
   const itemIds: number[] = [];
   for (let i = 0; exercises.length < DRILL_EXERCISES; i++) {
@@ -1499,14 +1537,13 @@ async function buildTopicState(
   // Owner decision on #288: the notice names the earliest place on the path among the new words.
   const unlearned = picked.filter((p) => !p.word.learned);
   const first = unlearned.map((p) => p.word).sort((a, b) => words.indexOf(a) - words.indexOf(b))[0];
-  return topicStateSchema.parse({
-    topic: true,
+  return {
     teachingCards: unlearned.map((p) => p.card),
     exercises,
     itemIds,
     beyond: first ? { levelCode: first.section_level, unitTitle: first.unit_title } : null,
     sectionLevel: picked[0]!.level,
-  });
+  };
 }
 
 /**
@@ -1524,16 +1561,33 @@ async function completeTopic(
 ): Promise<TopicCompletion> {
   const topic = await q.findTopicById(client, session.topic_id!);
   if (!topic) throw new AppError('not_found', 'Topic not found');
-  const { exercises, itemIds } = topicStateSchema.parse(session.state);
-  const plugin = languagePlugins.get(topic.plugin);
+  const done = await completeItemSet(
+    client,
+    userId,
+    session,
+    body,
+    srsIntervalHours,
+    topic.course_id,
+    languagePlugins.get(topic.plugin),
+    topicStateSchema.parse(session.state),
+  );
+  return { topicKey: topic.key, ...done };
+}
+
+/** FR-245, FR-248: completes a topic or component session (see `completeTopic`). */
+async function completeItemSet(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+  srsIntervalHours: readonly number[],
+  courseId: number,
+  plugin: LanguagePlugin,
+  { exercises, itemIds }: Pick<TopicState, 'exercises' | 'itemIds'>,
+): Promise<Omit<TopicCompletion, 'topicKey'>> {
   const graded = gradeAll(exercises, body.responses, plugin);
   const accuracy = accuracyOf(graded);
-  const xp = await awardXp(client, {
-    userId,
-    courseId: topic.course_id,
-    reason: 'drill',
-    refId: null,
-  });
+  const xp = await awardXp(client, { userId, courseId, reason: 'drill', refId: null });
   const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
   // Only due facets count (`applyReviewAnswers`), so a word with no review entries is untouched.
   await applyReviewAnswers(
@@ -1551,12 +1605,12 @@ async function completeTopic(
   // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
   await grantEarnedBoosters(client, userId, xp.xpEarned, []);
   // FR-165: answers and stages may change, plus XP; last, so the metrics see the writes.
-  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, topic.course_id);
-  return { topicKey: topic.key, accuracy, ...xp, achievements };
+  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, courseId);
+  return { accuracy, ...xp, achievements };
 }
 
 /** FR-246: the language plugin of a course the learner is enrolled in; 404 otherwise. */
-async function enrolledCourse(db: Queryable, userId: number, courseId: number) {
+export async function enrolledCourse(db: Queryable, userId: number, courseId: number) {
   const course = await findCourse(db, courseId);
   if (!course || !(await q.isEnrolled(db, userId, courseId))) {
     throw new AppError('not_found', 'Course not found');
@@ -1676,4 +1730,80 @@ async function completePracticeMode(
     course.id,
   );
   return { modeId: session.practice_mode!, accuracy, ...xp, achievements };
+}
+
+/**
+ * FR-248: a component session is stored as a practice mode session whose mode is this prefix and
+ * the component (no migration); a plugin's mode id never has a colon (`practiceModeIdSchema`).
+ */
+const COMPONENT_MODE = 'component:';
+
+/**
+ * FR-248, FR-050: the learner's unexpired session on the component's family in the course, or a
+ * new one of 10 exercises built as a topic session's, with the family as choice distractors.
+ * Nothing is locked (owner decision on #294): kanji not learned yet get their teaching card
+ * first. 404 unless the course's plugin has character study (FR-241).
+ */
+export async function startComponentSession(
+  db: Pool,
+  userId: ScopedUserId,
+  courseId: number,
+  component: string,
+): Promise<ComponentSession> {
+  const { course, plugin } = await enrolledCourse(db, userId, courseId);
+  if (!plugin.features.characterStudy) throw new AppError('not_found', 'Component not found');
+  const mode = COMPONENT_MODE + component;
+  const row = await withTransaction(db, async (client) => {
+    await q.lockPracticeModeSessions(client, userId, courseId, mode);
+    const open = await q.resumeOpenPracticeModeSession(client, userId, courseId, mode);
+    if (open) return open;
+    const family = await q.listComponentPracticeItems(client, userId, courseId, component);
+    if (family.length === 0) throw new AppError('not_found', 'Component not found');
+    const state = await buildItemSetState(
+      client,
+      family,
+      await drawingOn(client, userId),
+      'No lesson teaches a kanji with this component yet',
+      family.map(toItem),
+    );
+    return q.insertPracticeModeSession(
+      client,
+      userId,
+      courseId,
+      mode,
+      componentStateSchema.parse({ ...state, component }),
+    );
+  });
+  return componentSessionSchema.parse({
+    ...componentStateSchema.parse(row.state),
+    id: row.id,
+    courseId,
+    name: plugin.componentInfo?.(component)?.name ?? null,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: course.plugin,
+  });
+}
+
+/** FR-248: completes a component session as a topic session (`completeItemSet`). */
+async function completeComponent(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+  srsIntervalHours: readonly number[],
+): Promise<ComponentCompletion> {
+  const course = await findCourse(client, session.course_id!);
+  if (!course) throw new AppError('not_found', 'Course not found');
+  const state = componentStateSchema.parse(session.state);
+  const done = await completeItemSet(
+    client,
+    userId,
+    session,
+    body,
+    srsIntervalHours,
+    course.id,
+    languagePlugins.forCourse(course),
+    state,
+  );
+  return { component: state.component, ...done };
 }
