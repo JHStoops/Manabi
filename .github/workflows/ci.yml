@@ -137,6 +137,8 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium
         if: steps.changes.outputs.run == 'true'
+        # Usually under a minute; a slow apt mirror fails the job fast instead of eating its budget.
+        timeout-minutes: 2
         run: npx playwright install --with-deps chromium
       - name: End-to-end tests
         if: steps.changes.outputs.run == 'true'
