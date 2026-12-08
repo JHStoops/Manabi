@@ -1,0 +1,196 @@
+# N5 particle mini-lessons (#291, FR-091): a short grammar lesson per particle point, its
+# authored exercises plus the plugin's generated particle exercises over the tagged sentences.
+# Each point's two fill_blank exercises are what reviews ask (FR-110: its usage facet takes
+# fill_blank or reorder, and reviews get no sentences to generate from).
+# shortcut: reviews prefer authored exercises, so a point is reviewed by these two only;
+# upgrade by passing reviews the point's tagged sentences if reviews feel repetitive.
+key: ja-en:n5:particles-1
+section: ja-en:n5
+title: 'Particles: の を に で へ'
+status: published
+lessons:
+  - key: ja-en:n5:particles-1:no
+    type: grammar
+    title: の
+    status: published
+    items: [ja:grammar:no]
+    exercises:
+      - key: pick-my-book
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my book.”?
+          options:
+            - { text: これはわたしのほんです。 }
+            - { text: これはわたしがほんです。 }
+            - { text: これはわたしをほんです。 }
+            - { text: これはわたしへほんです。 }
+          correct: 0
+      - key: pick-friends-house
+        type: choice
+        payload:
+          prompt: What does ともだちのいえ mean?
+          options:
+            - { text: my friend and a house }
+            - { text: my friend's house }
+            - { text: to my friend's house }
+            - { text: a friend at home }
+          correct: 1
+      - key: type-teachers-book
+        type: fill_blank
+        payload:
+          prompt: That is the teacher's book.
+          before: それはせんせい
+          after: ほんです。
+          accept: [{ text: の, tiles: [{ surface: の, base: の, reading: の }] }]
+      - key: type-my-car
+        type: fill_blank
+        payload:
+          prompt: That is my car.
+          before: あれはわたし
+          after: くるまです。
+          accept: [{ text: の, tiles: [{ surface: の, base: の, reading: の }] }]
+  - key: ja-en:n5:particles-1:verbs-1
+    type: vocabulary
+    title: Verbs 1
+    status: published
+    items:
+      - ja:word:食べる:たべる
+      - ja:word:飲む:のむ
+      - ja:word:読む:よむ
+      - ja:word:見る:みる
+      - ja:word:行く:いく
+      - ja:word:来る:くる
+  - key: ja-en:n5:particles-1:wo
+    type: grammar
+    title: を
+    status: published
+    items: [ja:grammar:wo]
+    exercises:
+      - key: pick-eat-bread
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat bread.”?
+          options:
+            - { text: わたしはパンへ食べます。 }
+            - { text: わたしはパンの食べます。 }
+            - { text: わたしはパンを食べます。 }
+            - { text: わたしはパンが食べます。 }
+          correct: 2
+      - key: pick-wo-reading
+        type: choice
+        payload:
+          prompt: How is the particle を read?
+          options:
+            - { text: o }
+            - { text: ha }
+            - { text: e }
+            - { text: wa }
+          correct: 0
+      - key: type-drink-tea
+        type: fill_blank
+        payload:
+          prompt: The teacher drinks tea.
+          before: せんせいはおちゃ
+          after: 飲みます。
+          accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
+      - key: type-watch-tv
+        type: fill_blank
+        payload:
+          prompt: My friend watches TV.
+          before: ともだちはテレビ
+          after: 見ます。
+          accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
+  - key: ja-en:n5:particles-1:verbs-2
+    type: vocabulary
+    title: Verbs 2
+    status: published
+    items:
+      - ja:word:帰る:かえる
+      - ja:word:歩く:あるく
+      - ja:word:ある:ある
+      - ja:word:居る:いる
+      - ja:word:好き:すき
+  - key: ja-en:n5:particles-1:ni-vs-de
+    type: grammar
+    title: に or で
+    status: published
+    items: [ja:grammar:ni-vs-de]
+    exercises:
+      - key: pick-eat-at-restaurant
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat at a restaurant.”?
+          options:
+            - { text: わたしはレストランに食べます。 }
+            - { text: わたしはレストランで食べます。 }
+            - { text: わたしはレストランを食べます。 }
+            - { text: わたしはレストランへ食べます。 }
+          correct: 1
+      - key: pick-dog-at-home
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog is at home.”?
+          options:
+            - { text: いぬはいえでいます。 }
+            - { text: いぬはいえをいます。 }
+            - { text: いぬはいえにいます。 }
+            - { text: いぬはいえのいます。 }
+          correct: 2
+      - key: type-cat-in-bag
+        type: fill_blank
+        payload:
+          prompt: The cat is in the bag.
+          before: ねこはかばん
+          after: います。
+          accept: [{ text: に, tiles: [{ surface: に, base: に, reading: に }] }]
+      - key: type-eat-at-home
+        type: fill_blank
+        payload:
+          prompt: I eat bread at home.
+          before: わたしはいえ
+          after: パンを食べます。
+          accept: [{ text: で, tiles: [{ surface: で, base: で, reading: で }] }]
+  - key: ja-en:n5:particles-1:he-vs-ni
+    type: grammar
+    title: へ or に
+    status: published
+    items: [ja:grammar:he-vs-ni]
+    exercises:
+      - key: pick-go-to-school
+        type: choice
+        payload:
+          prompt: Which particle can take the place of へ in わたしはがっこうへ行きます。?
+          options:
+            - { text: を }
+            - { text: で }
+            - { text: の }
+            - { text: に }
+          correct: 3
+      - key: pick-cat-at-home
+        type: choice
+        payload:
+          prompt: Which sentence means “The cat is at home.”?
+          options:
+            - { text: ねこはいえへいます。 }
+            - { text: ねこはいえにいます。 }
+            - { text: ねこはいえをいます。 }
+            - { text: ねこはいえのいます。 }
+          correct: 1
+      - key: type-go-home
+        type: fill_blank
+        payload:
+          prompt: My friend goes home.
+          before: ともだちはいえ
+          after: 帰ります。
+          accept:
+            [
+              { text: へ, tiles: [{ surface: へ, base: へ, reading: へ }] },
+              { text: に, tiles: [{ surface: に, base: に, reading: に }] },
+            ]
+      - key: type-at-station
+        type: fill_blank
+        payload:
+          prompt: I am at the station.
+          before: わたしはえき
+          after: います。
+          accept: [{ text: に, tiles: [{ surface: に, base: に, reading: に }] }]

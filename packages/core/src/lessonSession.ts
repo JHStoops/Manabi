@@ -24,9 +24,11 @@ export const LESSON_MAX_EXERCISES = 15;
 
 /**
  * SDD section 6: the exercise types generators fill a lesson with, in turn, per lesson type.
- * FR-049: only kana, vocabulary, kanji and listening lessons are generated; grammar and unit
- * review lessons use their stored exercises. Types the course's plugin has no generator for are
- * skipped. The ids are the exercise registry's type ids (EX-01 to EX-04, issues #32 to #34).
+ * FR-049: kana, vocabulary, kanji and listening lessons are generated; unit review lessons use
+ * their stored exercises. FR-091 (#291): a grammar lesson's stored exercises come first; the
+ * plugin may add recognition (EX-01) and fill the blank (EX-05) for its grammar points (Japanese:
+ * particle points only). Types the course's plugin has no generator for are skipped. The ids are
+ * the exercise registry's type ids (EX-01 to EX-04, issues #32 to #34).
  */
 export const lessonRecipes: Readonly<Record<LessonType, readonly string[]>> = {
   kana: ['choice', 'typed_answer', 'match_pairs'],
@@ -41,7 +43,7 @@ export const lessonRecipes: Readonly<Record<LessonType, readonly string[]>> = {
   ],
   // FR-040, FR-045: audio only, over taught words (owner decision on #68).
   listening: [LISTEN_CHOOSE_TYPE, DICTATION_TYPE],
-  grammar: [],
+  grammar: ['choice', 'fill_blank'],
   unit_review: [],
 };
 

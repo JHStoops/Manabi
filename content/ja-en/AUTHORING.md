@@ -66,6 +66,34 @@ files within each section, then lessons, and an earlier lesson counts only once 
 published. Any word from `lists/blocked-words.yaml` in an exercise's tiles or text (prompts,
 options, answer text) is reported too, with the text segmented as import does (FR-237).
 
+## Particle grammar points
+
+A grammar point in `grammar/<slug>.md` may name the particles it drills under `particles` in its
+front matter (FR-091). Its grammar lesson then gets generated exercises on top of the authored
+ones: a choice among particles (EX-01) or fill the blank (EX-05), alternating over the blanks in
+the sentences of `sentences.yaml` tagged with the point (`grammar`), so each blank is asked once.
+Reviews generate none, so author fill the blank exercises in the lesson for reviews to ask
+(FR-110). A blank is a tile with no
+`item` whose surface is in `blank`. The choice offers the blanked particle, the point's other
+`blank` particles, then its `distractors`, 4 in all, so list at least 4 particles between the two
+lists. A distractor must be wrong in every tagged sentence. List under `ambiguous` the text of
+each tagged sentence where another offered particle would also fit its translation; it is never
+blanked, but still shows as an example. A point without `particles` gets authored exercises only.
+
+```yaml
+key: ja:grammar:he-vs-ni
+level: N5
+pattern: Place へ／に 行きます
+themes: [particles]
+particles:
+  blank: [へ, に]
+  distractors: [を, の]
+  ambiguous: [わたしはがっこうへ行きます。]
+```
+
+A lesson session needs 10 exercises, so give each particle lesson enough tagged sentences whose
+items are all taught by then: every blank makes two exercises.
+
 ## Topics
 
 `course.yaml` lists the course's topics under `topics`, in the order the topic grid shows them

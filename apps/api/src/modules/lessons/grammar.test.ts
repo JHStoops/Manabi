@@ -264,4 +264,114 @@ describeWithDb('grammar lessons API', () => {
     expect(prompts.at(-1)).toBe('listen 1');
     expect(prompts.filter((p) => String(p).startsWith('listen'))).toEqual(['listen 1']);
   });
+
+  describe('particle points (FR-091, #291)', () => {
+    const tile = (surface: string) => ({ surface, base: surface, reading: surface });
+    const PARTICLES = { blank: ['を', 'が'], distractors: ['に', 'で'], ambiguous: ['犬が見る。'] };
+
+    async function sentences(courseId: number, rows: [text: string, grammar: string[]][]) {
+      for (const [text, grammar] of rows) {
+        const tokens = [tile('犬'), tile(text[1]!), tile('見る')];
+        await sql(
+          `INSERT INTO sentences (course_id, text, tokens, translation, grammar, vocab_level_code)
+           VALUES ($1, $2, $3, $4, $5, 'N5')`,
+          [courseId, text, JSON.stringify(tokens), `${text} (en)`, JSON.stringify(grammar)],
+        );
+      }
+    }
+    const rows: [string, string[]][] = [
+      ['犬を見る。', [KEY]], // first blank: a choice
+      ['犬を見る！', [KEY]], // second blank: a fill the blank
+      ['犬が見る。', [KEY]], // ambiguous: never blanked
+      ['犬に見る。', [KEY]], // に is not a blank particle
+      ['犬を見る？', []], // not tagged with the point
+    ];
+
+    it('adds generated particle exercises after the authored ones, from tagged sentences only', async () => {
+      const { courseId, lessonId, pointId } = await seed();
+      const { session } = await learner(courseId);
+      await sql(`UPDATE items SET data = data || $2 WHERE id = $1`, [
+        pointId,
+        { particles: PARTICLES },
+      ]);
+      // 8 authored fill the lesson to 8 of 10; the 2 generated turns are one choice, one fill_blank.
+      await exercises(
+        lessonId,
+        Array.from(
+          { length: 8 },
+          (_, i) => ['choice', choice(`authored ${i}`)] as [string, object],
+        ),
+      );
+      await sentences(courseId, rows);
+
+      const out = (await start(lessonId, session)).json<LessonSession>().exercises;
+      expect(out.slice(0, 8).map((e) => e.payload.prompt)).toEqual(
+        Array.from({ length: 8 }, (_, i) => `authored ${i}`),
+      );
+      const generated = out.slice(8);
+      expect(generated).toHaveLength(2);
+      expect(new Set(generated.map((e) => e.type))).toEqual(new Set(['fill_blank', 'choice']));
+      for (const e of generated) {
+        const p = e.payload as { before?: string; after?: string; prompt: string };
+        if (e.type === 'fill_blank') {
+          // Alternating: the second blank, so the choice's blank is not asked again.
+          expect([p.before, p.after]).toEqual(['犬', '見る！']);
+          expect(p.prompt).toBe('犬を見る！ (en)');
+        } else {
+          expect(p.prompt).toContain('犬＿＿見る。');
+        }
+      }
+    });
+
+    it('can be reviewed once its lesson is completed: the usage entry serves an authored fill_blank', async () => {
+      const { courseId, lessonId, pointId } = await seed();
+      const { userId, session } = await learner(courseId);
+      await sql(`UPDATE items SET data = data || $2 WHERE id = $1`, [
+        pointId,
+        { particles: PARTICLES },
+      ]);
+      await exercises(lessonId, [
+        ['fill_blank', fillBlank('authored blank 1')],
+        ['fill_blank', fillBlank('authored blank 2')],
+        ...Array.from({ length: 6 }, (_, i) => ['choice', choice(`c${i}`)] as [string, object]),
+      ]);
+      await sentences(courseId, rows);
+      const started = (await start(lessonId, session)).json<LessonSession>();
+      const completed = await app.inject({
+        method: 'POST',
+        url: `/api/v1/lesson-sessions/${started.id}/complete`,
+        ...session,
+        payload: {
+          responses: started.exercises.map((e) => ({
+            attempts: [e.type === 'choice' ? (e.payload as { correct: number }).correct : 'を'],
+          })),
+        },
+      });
+      expect(completed.statusCode).toBe(200);
+
+      await sql(`UPDATE item_progress SET due_at = now() - interval '1 hour' WHERE user_id = $1`, [
+        userId,
+      ]);
+      const reviews = await app.inject({
+        method: 'POST',
+        url: '/api/v1/reviews/sessions',
+        ...session,
+      });
+      expect(reviews.statusCode).toBe(200);
+      expect(reviews.json<ReviewSession>().exercises).toMatchObject([
+        { itemId: pointId, facet: 'usage', type: 'fill_blank' },
+      ]);
+      expect(reviews.json<ReviewSession>().exercises[0]!.payload.prompt).toMatch(/^authored blank/);
+    });
+
+    it('is unchanged for a point without particles: authored exercises only', async () => {
+      const { courseId, lessonId } = await seed();
+      const { session } = await learner(courseId);
+      await exercises(lessonId, [['choice', choice('authored')]]);
+      await sentences(courseId, rows);
+
+      const response = await start(lessonId, session);
+      expect(response.statusCode).toBe(409);
+    });
+  });
 });

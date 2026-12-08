@@ -157,6 +157,20 @@ export const grammarDataSchema = z
     explanation: text.describe(LONG_TEXT).optional(),
     /** FR-236: the point is detected in a sentence when any one pattern matches. */
     detection: z.array(detectionPatternSchema).default([]),
+    /**
+     * FR-091 (#291): a particle point's generated exercises (EX-01, EX-05) over the sentences
+     * tagged with it. `blank`: the particles blanked (tiles with no item); `distractors`: wrong
+     * particles EX-01 offers too; `ambiguous`: the texts of its sentences where another of these
+     * particles would also be right, which are never blanked. Absent: authored exercises only.
+     */
+    particles: z
+      .object({
+        blank: z.array(text).min(1),
+        distractors: z.array(text).default([]),
+        ambiguous: z.array(text).default([]),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 export type GrammarData = z.infer<typeof grammarDataSchema>;
