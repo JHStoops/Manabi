@@ -115,7 +115,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-093 | Open a word card with reading and meaning when any Japanese word or phrase shown with tiles, or text that is exactly one item, is tapped; the longest known phrase wins, and an unanswered exercise's answer is not tappable | PR-23 | v1.0 |
 | FR-094 | Start a 10-exercise drill on any grammar point or other item from its page; an item not yet learned is not locked, but says where the path teaches it and starts with its teaching card | PR-21 | v1.0 |
 | FR-246 | Offer the practice modes the active course's language plugin defines (Japanese counters, for example), each as a Library entry with the plugin's title and description, and none for a course whose plugin defines none; a mode starts a 10-exercise session of exercises the plugin generates, is never locked, and a dismissible note says where the path recommends it when the learner has not reached that unit; the session earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
-| FR-247 | Offer conjugation practice as a Japanese practice mode with a form picker: the plugin lists the forms (each with its label, the grammar point that teaches it and the item types it applies to); the picker ticks the forms whose grammar point the learner has learned and lets any other form be ticked; a 10-exercise session asks forward EX-10 exercises (verb or adjective and form, type the conjugation) on the learner's learned verbs and adjectives, topped up with unlearned ones shown with their meaning; each picked form not learned yet is taught first by its formation table, with the beyond-the-path note; a wrong answer shows the rule; the session resumes only for the same pick, earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
+| FR-249 | Offer conjugation practice as a Japanese practice mode with a form picker: the plugin lists the forms (each with its label, the grammar point that teaches it and the item types it applies to); the picker ticks the forms whose grammar point the learner has learned and lets any other form be ticked; a 10-exercise session asks forward EX-10 exercises (verb or adjective and form, type the conjugation) on the learner's learned verbs and adjectives, topped up with unlearned ones shown with their meaning; each picked form not learned yet is taught first by its formation table, with the beyond-the-path note; a wrong answer shows the rule; the session resumes only for the same pick, earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
 
 ### 3.6 Vocabulary and library
 
@@ -349,7 +349,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-14 | Kanji dictionary | FR-075 |
 | PR-15 | Personal notes | FR-076 |
 | PR-20 | Grammar explanations | FR-090 |
-| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-247 |
+| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-249 |
 | PR-22 | Grammar reference | FR-092 |
 | PR-23 | Tap-to-define words | FR-093, FR-238, DR-12 |
 | PR-30, PR-31 | Word entries and kanji links | FR-100 |

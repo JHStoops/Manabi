@@ -164,7 +164,7 @@ export const en = {
     beyond:
       "This is beyond where you are on your path (recommended from {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
-    // FR-247: a mode's picker; option labels come from the API.
+    // FR-249: a mode's picker; option labels come from the API.
     pick: 'Choose what to practise',
     notLearned: '(not learned yet)',
     start: 'Start',

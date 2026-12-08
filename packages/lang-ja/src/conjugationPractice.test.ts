@@ -4,7 +4,7 @@ import { CONJUGATION_FORMS, FORM_LABELS } from './conjugate';
 import { conjugationMode } from './conjugationPractice';
 import japanese from './index';
 
-// FR-247 (#289), FR-043, FR-090: Japanese conjugation practice.
+// FR-249 (#289), FR-043, FR-090: Japanese conjugation practice.
 
 const wordItem = (
   id: number,

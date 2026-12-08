@@ -79,7 +79,7 @@ export const japanese: LanguagePlugin = {
   wantedForms,
   tileForms,
   detectGrammar,
-  // #290: counter practice; FR-247 (#289): conjugation practice.
+  // #290: counter practice; FR-249 (#289): conjugation practice.
   practiceModes: [countersMode, conjugationMode],
 };
 

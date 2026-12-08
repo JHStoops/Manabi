@@ -1610,7 +1610,7 @@ export async function listPracticeModes(
 }
 
 /**
- * FR-247 (owner decision on #289): the ids of the mode's options whose teaching item (a grammar
+ * FR-249 (owner decision on #289): the ids of the mode's options whose teaching item (a grammar
  * point) the learner has learned, which the picker ticks by default. Nothing is locked.
  */
 async function learnedOptions(
@@ -1630,7 +1630,7 @@ async function learnedOptions(
   );
 }
 
-/** FR-247: the most candidate items a mode with options is given (learned ones first). */
+/** FR-249: the most candidate items a mode with options is given (learned ones first). */
 const PRACTICE_CANDIDATES = 1000;
 
 /**
@@ -1648,7 +1648,7 @@ export async function startPracticeModeSession(
   const { course, plugin } = await enrolledCourse(db, userId, courseId);
   const mode = plugin.practiceModes?.find((m) => m.id === modeId);
   if (!mode) throw new AppError('not_found', 'Practice mode not found');
-  // FR-247: a mode with options needs a pick of known ones; a mode without takes none.
+  // FR-249: a mode with options needs a pick of known ones; a mode without takes none.
   const options = mode.options ?? [];
   const ids = body?.options;
   if (options.length === 0 && ids) {
@@ -1701,7 +1701,7 @@ export async function startPracticeModeSession(
         practiceModeStateSchema.parse({
           practiceMode: true,
           // FR-041: not reached on the path yet, so the plugin's cards teach first. A mode with
-          // options (FR-247) only has cards for picked options not learned, always shown.
+          // options (FR-249) only has cards for picked options not learned, always shown.
           teachingCards: beyond || context ? cards : [],
           exercises,
           beyond,

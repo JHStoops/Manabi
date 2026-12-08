@@ -88,7 +88,7 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
     },
   );
 
-  // FR-246, FR-247
+  // FR-246, FR-249
   app.get(
     '/courses/:id/practice-modes',
     {
@@ -96,7 +96,7 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         summary: "The practice modes the course's language plugin offers",
         description:
           "In the plugin's order; empty when the plugin has none. `beyond` says where the path " +
-          'recommends a mode the caller has not reached; nothing is locked. `options` (FR-247) ' +
+          'recommends a mode the caller has not reached; nothing is locked. `options` (FR-249) ' +
           'are what the caller may pick before starting, each `learned` when the caller has ' +
           'learned what teaches it. 404 when the caller is not enrolled in the course.',
         tags: ['courses'],
@@ -113,7 +113,7 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         app.config.challengeMinSentences,
       ),
   );
-  // FR-246, FR-247, FR-050
+  // FR-246, FR-249, FR-050
   app.post(
     '/courses/:id/practice-modes/:mode/session',
     {
@@ -123,7 +123,7 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
           "Exercises the course's language plugin generates for the mode. Completed through " +
           'POST /lesson-sessions/:id/complete with drill XP; no review answers or path ' +
           'progress. A session is kept for 24 hours; starting again within that time with the ' +
-          'same `options` returns it. A mode with options (FR-247) needs `options`, the picked ' +
+          'same `options` returns it. A mode with options (FR-249) needs `options`, the picked ' +
           'option ids; a mode without takes none (400 otherwise, and for unknown ids). 404 for ' +
           'an unknown mode or a course the caller is not enrolled in.',
         tags: ['courses'],

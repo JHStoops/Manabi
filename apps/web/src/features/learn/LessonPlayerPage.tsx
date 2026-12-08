@@ -497,7 +497,7 @@ export default function LessonPlayerPage({
     modeId = '',
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
-  // FR-247: the options picked on the Library page, for a practice mode with a picker.
+  // FR-249: the options picked on the Library page, for a practice mode with a picker.
   const pickedOptions = useSearchParams()[0].get('options');
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
@@ -944,7 +944,7 @@ export default function LessonPlayerPage({
     );
     actionLabel = t('player.start');
   } else if (phase === 'teaching' && session && 'practiceMode' in session && plugin) {
-    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path (FR-247: or for
+    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path (FR-249: or for
     // a picked option not learned yet), as given.
     const card = session.teachingCards[state.card]!;
     content = (
@@ -966,7 +966,7 @@ export default function LessonPlayerPage({
               </div>
             )}
           </dl>
-          {/* FR-247: a conjugation form's rules. */}
+          {/* FR-249: a conjugation form's rules. */}
           <Formation rows={card.formation} lang={plugin.code} />
           {card.spoken && (
             <Speakers>

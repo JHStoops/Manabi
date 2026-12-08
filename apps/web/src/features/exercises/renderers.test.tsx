@@ -436,7 +436,7 @@ describe('EX-10 conjugate renderer', () => {
     expect(getComputedStyle(input).minHeight).toBe('44px');
   });
 
-  it('shows an unlearned word meaning under the word, named by the field; none otherwise (FR-247)', async () => {
+  it('shows an unlearned word meaning under the word, named by the field; none otherwise (FR-249)', async () => {
     renderExercise({
       type: CONJUGATE_TYPE,
       payload: { ...(conjugate.payload as object), meaning: 'to eat' },

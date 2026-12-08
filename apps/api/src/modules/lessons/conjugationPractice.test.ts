@@ -13,7 +13,7 @@ import { seedUser } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 
-// API tests for conjugation practice (#289): FR-247, FR-043, FR-090, FR-094, FR-246. Real ja plugin.
+// API tests for conjugation practice (#289): FR-249, FR-043, FR-090, FR-094, FR-246. Real ja plugin.
 
 const PASSWORD = 'correct horse battery';
 const TE_KEY = 'ja:grammar:te-form';

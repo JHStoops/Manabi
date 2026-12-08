@@ -16,9 +16,9 @@ export const conjugatePayloadSchema = answerCheckPayloadSchema
     prompt: nonEmptyTextSchema,
     /** The word to conjugate, in its dictionary form. */
     word: nonEmptyTextSchema,
-    /** FR-247: the word's meaning, shown when the learner has not learned it; absent otherwise. */
+    /** FR-249: the word's meaning, shown when the learner has not learned it; absent otherwise. */
     meaning: nonEmptyTextSchema.optional(),
-    /** FR-247, FR-090: the formation rule (e.g. "う-verb: う → って"), shown after a wrong answer. */
+    /** FR-249, FR-090: the formation rule (e.g. "う-verb: う → って"), shown after a wrong answer. */
     rule: nonEmptyTextSchema.optional(),
   })
   .strict();

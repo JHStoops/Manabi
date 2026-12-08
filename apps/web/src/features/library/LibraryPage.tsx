@@ -51,7 +51,7 @@ const PracticeModes = styled.section`
   margin-top: ${({ theme }) => theme.spacing(6)};
 `;
 
-// FR-247: a mode with a picker is a panel, not a link: it starts from its Start button.
+// FR-249: a mode with a picker is a panel, not a link: it starts from its Start button.
 const Panel = styled.div(({ theme }) => entryStyle(theme));
 
 const Picks = styled.fieldset`
@@ -76,7 +76,7 @@ const Pick = styled.label`
 `;
 
 /**
- * FR-247 (owner decision on #289): a mode's options as checkboxes, the learned ones ticked; any
+ * FR-249 (owner decision on #289): a mode's options as checkboxes, the learned ones ticked; any
  * may be ticked (nothing is locked). Start plays the session with the ticked options.
  */
 function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; courseId: number }) {

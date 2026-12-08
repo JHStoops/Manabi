@@ -146,7 +146,7 @@ describe('LibraryPage', () => {
     expect(screen.queryByRole('heading', { name: 'Practice' })).toBeNull();
   });
 
-  // FR-247: a mode with options is a picker, not a link.
+  // FR-249: a mode with options is a picker, not a link.
   const conjugation: PracticeModeEntry = {
     id: 'conjugation',
     title: 'Conjugation',

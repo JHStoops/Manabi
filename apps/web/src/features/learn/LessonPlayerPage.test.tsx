@@ -1219,7 +1219,7 @@ describe('LessonPlayerPage practice mode', () => {
     expect(await screen.findByText('Type m0')).toBeTruthy();
   });
 
-  // FR-247: the options picked on the Library page ride in the query and start the session.
+  // FR-249: the options picked on the Library page ride in the query and start the session.
   it('starts a session with the picked option ids from the URL', async () => {
     const api = show(
       jest.fn(() => Promise.resolve(mode)),

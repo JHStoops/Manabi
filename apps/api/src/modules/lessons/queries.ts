@@ -351,7 +351,7 @@ export async function lockPracticeModeSessions(
 
 /**
  * FR-246, FR-050: the learner's newest unexpired session on the mode with the same picked options
- * (FR-247; none for a mode without options), kept 24 more hours. Another pick starts a new one.
+ * (FR-249; none for a mode without options), kept 24 more hours. Another pick starts a new one.
  */
 export function resumeOpenPracticeModeSession(
   db: Queryable,
@@ -375,7 +375,7 @@ export function resumeOpenPracticeModeSession(
   );
 }
 
-/** FR-247: which of these course items the learner has learned (has review entries for). */
+/** FR-249: which of these course items the learner has learned (has review entries for). */
 export function listLearnedItemKeys(
   db: Queryable,
   userId: number,
@@ -392,7 +392,7 @@ export function listLearnedItemKeys(
 }
 
 /**
- * FR-247: where the path first teaches any of these course items (published lessons, path
+ * FR-249: where the path first teaches any of these course items (published lessons, path
  * order), or null when no lesson teaches one.
  */
 export function findFirstPathPlace(
@@ -416,7 +416,7 @@ export function findFirstPathPlace(
 }
 
 /**
- * FR-247: up to `limit` active course items of these types for a practice mode to draw on, with
+ * FR-249: up to `limit` active course items of these types for a practice mode to draw on, with
  * whether the learner has learned each (has review entries): learned first, then in path order
  * of their level's section (items of no section's level last), at random within each.
  */

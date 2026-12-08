@@ -13,7 +13,7 @@ const Word = styled.p`
   color: ${({ theme }) => theme.colors.text};
 `;
 
-// FR-247: an unlearned word's meaning, under it.
+// FR-249: an unlearned word's meaning, under it.
 const Meaning = styled.p`
   margin: -${({ theme }) => theme.spacing(3)} 0 ${({ theme }) => theme.spacing(4)};
   color: ${({ theme }) => theme.colors.textMuted};

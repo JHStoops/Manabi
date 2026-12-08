@@ -2798,7 +2798,7 @@ export interface paths {
     };
     /**
      * The practice modes the course's language plugin offers
-     * @description In the plugin's order; empty when the plugin has none. `beyond` says where the path recommends a mode the caller has not reached; nothing is locked. `options` (FR-247) are what the caller may pick before starting, each `learned` when the caller has learned what teaches it. 404 when the caller is not enrolled in the course.
+     * @description In the plugin's order; empty when the plugin has none. `beyond` says where the path recommends a mode the caller has not reached; nothing is locked. `options` (FR-249) are what the caller may pick before starting, each `learned` when the caller has learned what teaches it. 404 when the caller is not enrolled in the course.
      */
     get: {
       parameters: {
@@ -2968,7 +2968,7 @@ export interface paths {
     put?: never;
     /**
      * Start a 10-exercise practice mode session, or resume the unexpired one
-     * @description Exercises the course's language plugin generates for the mode. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time with the same `options` returns it. A mode with options (FR-247) needs `options`, the picked option ids; a mode without takes none (400 otherwise, and for unknown ids). 404 for an unknown mode or a course the caller is not enrolled in.
+     * @description Exercises the course's language plugin generates for the mode. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time with the same `options` returns it. A mode with options (FR-249) needs `options`, the picked option ids; a mode without takes none (400 otherwise, and for unknown ids). 404 for an unknown mode or a course the caller is not enrolled in.
      */
     post: {
       parameters: {

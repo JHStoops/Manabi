@@ -198,7 +198,7 @@ export interface PracticeMode {
   description: string;
   recommendedFrom: PracticeModeRecommendedFrom;
   /**
-   * FR-247 (#289): what the learner picks before starting (conjugation forms, say), in menu order.
+   * FR-249 (#289): what the learner picks before starting (conjugation forms, say), in menu order.
    * Absent or empty: the mode has no picker and `generate` gets no context.
    */
   options?: readonly PracticeModeOption[];
@@ -216,7 +216,7 @@ export interface PracticeMode {
   ): { exercises: Exercise[]; cards: TeachingCardFields[] };
 }
 
-/** FR-247 (#289): one thing a learner may pick for a practice mode, e.g. a conjugation form. */
+/** FR-249 (#289): one thing a learner may pick for a practice mode, e.g. a conjugation form. */
 export interface PracticeModeOption {
   /** Stable id, unique within the mode, no whitespace, e.g. "te". */
   id: string;
@@ -231,7 +231,7 @@ export interface PracticeModeOption {
   itemTypes: readonly string[];
 }
 
-/** FR-247 (#289): what a mode with `options` generates from. */
+/** FR-249 (#289): what a mode with `options` generates from. */
 export interface PracticeModeContext {
   /** The picked options (at least one), in the mode's order, each with whether it is learned. */
   options: readonly { id: string; learned: boolean }[];

@@ -16,7 +16,7 @@ import {
 import { effective, shuffled } from './generators';
 import { wordDataSchema } from './itemSchemas';
 
-// FR-247 (#289): conjugation practice, a Japanese practice mode. The learner picks forms; each
+// FR-249 (#289): conjugation practice, a Japanese practice mode. The learner picks forms; each
 // exercise is EX-10 (FR-043), forward only (owner decision 2026-12-05): word + form, type it.
 
 /** A word to conjugate; `meaning` only when the learner has not learned it. */
@@ -145,7 +145,7 @@ const isForm = (id: string): id is ConjugationForm =>
   (CONJUGATION_FORMS as readonly string[]).includes(id);
 const pick = <T>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)]!;
 
-/** FR-247 (#289): Japanese conjugation, a practice mode with a form picker. */
+/** FR-249 (#289): Japanese conjugation, a practice mode with a form picker. */
 export const conjugationMode: PracticeMode = {
   id: 'conjugation',
   title: 'Conjugation',
