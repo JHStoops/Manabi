@@ -27,10 +27,15 @@ jest.mock('../../plugins', () => {
   const { testPlugin } = jest.requireActual<{ testPlugin: LanguagePlugin }>(
     '@manabi/core/src/testExerciseType',
   );
-  const three: ExerciseGenerator = (item, { facet }) =>
+  const three: ExerciseGenerator = (item, { facet, taughtItems }) =>
     (facet ? [facet] : ['1', '2', '3']).map((n) => ({
       type: 'test_echo',
-      payload: { prompt: `${item.key}-${n}`, answer: 'Water' },
+      // `options`: the distractor pool the plugin was given, so tests can see who it holds.
+      payload: {
+        prompt: `${item.key}-${n}`,
+        answer: 'Water',
+        options: taughtItems.map((t) => t.key),
+      },
     }));
   const test: LanguagePlugin = {
     ...japanese,
@@ -335,15 +340,25 @@ describeWithDb('components API', () => {
     expect(body.beyond).toEqual({ levelCode: 'N4', unitTitle: 'Travel' });
   });
 
-  it('answers 409 when no lesson teaches a kanji of the family', async () => {
+  it('answers 404 when no taught kanji has the component at all (FR-248)', async () => {
     const { courseId } = await seed();
     const { session } = await learner('aiko', [courseId]);
+    expect((await start(courseId, encodeURIComponent('金'), session)).statusCode).toBe(404);
+    // The family is only the taught kanji: with none taught, 木 is empty too.
     await sql(
       `DELETE FROM lesson_items WHERE item_id IN (SELECT id FROM items WHERE key IN ('k6', 'k7'))`,
     );
-    expect((await start(courseId, TREE, session)).statusCode).toBe(409);
-    // No kanji has this component at all.
-    expect((await start(courseId, encodeURIComponent('金'), session)).statusCode).toBe(409);
+    expect((await start(courseId, TREE, session)).statusCode).toBe(404);
+  });
+
+  it('offers family kanji taught later as distractors of a kanji (FR-248)', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const body = (await start(courseId, WATER, session)).json<ComponentSession>();
+    // k5 is taught in lesson b, after k1's lesson a, so only the family can bring it in.
+    const ofK1 = body.exercises.filter((e) => String(e.payload.prompt).startsWith('k1-'));
+    expect(ofK1.length).toBeGreaterThan(0);
+    for (const e of ofK1) expect(e.payload.options).toContain('k5');
   });
 
   it('resumes the unexpired session per component, and starts a new one after it expired (FR-050)', async () => {

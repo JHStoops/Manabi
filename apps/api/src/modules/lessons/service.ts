@@ -1758,6 +1758,7 @@ export async function startComponentSession(
     const open = await q.resumeOpenPracticeModeSession(client, userId, courseId, mode);
     if (open) return open;
     const family = await q.listComponentPracticeItems(client, userId, courseId, component);
+    if (family.length === 0) throw new AppError('not_found', 'Component not found');
     const state = await buildItemSetState(
       client,
       family,
