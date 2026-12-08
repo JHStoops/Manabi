@@ -65,6 +65,28 @@ export function shuffled<T>(items: readonly T[]): T[] {
   return result;
 }
 
+/**
+ * `count` draws, each redrawn up to 10 times while its key was already drawn, so a session does
+ * not repeat a question. A pool smaller than `count` still returns, repeating once tries run out.
+ */
+export function drawDistinct<T>(count: number, draw: (i: number) => T, key: (t: T) => string): T[] {
+  const seen = new Set<string>();
+  return Array.from({ length: count }, (_, i) => {
+    let t = draw(i);
+    for (let tries = 0; tries < 10 && seen.has(key(t)); tries++) t = draw(i);
+    seen.add(key(t));
+    return t;
+  });
+}
+
+/** What makes an exercise "the same question": prompt and right option, not shuffled distractors. */
+export const questionKey = (e: Exercise): string => {
+  const p = e.payload as { prompt?: string; options?: { text: string }[]; correct?: number };
+  return p.options === undefined
+    ? JSON.stringify(e.payload)
+    : `${e.type}|${p.prompt}|${p.options?.[p.correct ?? -1]?.text ?? ''}`;
+};
+
 /** DR-09: an item's data with the author's overrides applied, field by field. */
 export const effective = (item: Pick<Item, 'data' | 'overrides'>) => ({
   ...item.data,

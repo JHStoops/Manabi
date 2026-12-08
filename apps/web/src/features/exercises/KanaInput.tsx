@@ -39,15 +39,21 @@ export function KanaInput({ plugin, onChange, ...rest }: KanaInputProps) {
       }}
       onChange={(event) => {
         const text = event.target.value;
-        // shortcut: converting the whole value moves the caret to the end when editing mid-text;
-        // upgrade if learners edit inside long answers.
-        update(
+        if (
           !plugin.features.inputConversion ||
-            composing.current ||
-            (event.nativeEvent as InputEvent).isComposing
-            ? text
-            : plugin.convertInput(text, 'romaji'),
-        );
+          composing.current ||
+          (event.nativeEvent as InputEvent).isComposing
+        )
+          return update(text);
+        // Write the converted text and caret into the field now, so React's own value sync
+        // (which would put the caret at the end) finds nothing to change. A conversion can span
+        // the caret, so keep its distance from the end.
+        const converted = plugin.convertInput(text, 'romaji');
+        const input = event.target;
+        const caret = Math.max(0, converted.length - (text.length - (input.selectionStart ?? 0)));
+        input.value = converted;
+        input.setSelectionRange(caret, caret);
+        update(converted);
       }}
     />
   );

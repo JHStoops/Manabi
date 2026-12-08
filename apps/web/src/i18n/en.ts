@@ -344,6 +344,10 @@ export const en = {
     passwordTooShort: 'Use a password of at least {{min}} characters.',
     passwordMismatch: 'The two passwords do not match.',
   },
+  session: {
+    unreachable: 'Cannot reach the server.',
+    retry: 'Try again',
+  },
   signIn: {
     identifier: 'Username or email',
     required: 'Enter your username or email and your password.',

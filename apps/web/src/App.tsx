@@ -6,7 +6,7 @@ import './i18n';
 import { CelebrationHost } from './features/achievements/CelebrationHost';
 import { CelebrationProvider, CelebrationScope } from './state/celebrations';
 import { ActivePluginProvider } from './state/plugins';
-import { useSession } from './state/session';
+import { useSession, useSessionDispatch } from './state/session';
 import { tapTarget, useMediaQuery } from './theme';
 
 // SDD section 9: one lazy chunk per area. Admin and authoring chunks load only behind RequireAdmin.
@@ -207,8 +207,20 @@ function Layout() {
 
 function RequireSignedIn() {
   const { status, user } = useSession();
+  const dispatch = useSessionDispatch();
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   if (status === 'loading') return <Loading />;
+  if (status === 'unreachable') {
+    return (
+      <Main>
+        <p role="alert">{t('session.unreachable')}</p>
+        <button type="button" onClick={() => dispatch({ type: 'retry' })}>
+          {t('session.retry')}
+        </button>
+      </Main>
+    );
+  }
   if (status !== 'signedIn') return <Navigate to="/sign-in" replace />;
   // FR-005: a temporary password must be changed before anything else.
   if (user.mustChangePassword && pathname !== '/change-password') {

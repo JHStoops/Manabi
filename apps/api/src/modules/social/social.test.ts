@@ -135,6 +135,106 @@ describeWithDb('social API', () => {
     ]);
   });
 
+  it('shows the last section with a published unit once every published unit is completed', async () => {
+    const hana = await as('hana');
+    const ken = await as('ken');
+    const [course] = await query<{ id: number }>(
+      pool(),
+      `INSERT INTO courses (key, target_lang, base_lang, plugin, title, status)
+       VALUES ('c', 'ja', 'en', 'ja', 'C', 'published') RETURNING id`,
+    );
+    // Sections: first (published unit), last-with-units (published unit), draft-only (no
+    // published unit), and an empty one after it.
+    const sections = [
+      ['first', 0, 'published'],
+      ['last', 1, 'published'],
+      ['draftonly', 2, 'draft'],
+    ] as const;
+    const unitIds: number[] = [];
+    for (const [key, position, status] of sections) {
+      const [unit] = await query<{ id: number }>(
+        pool(),
+        `WITH s AS (INSERT INTO sections (course_id, key, position, title, level_code)
+                    VALUES ($1, $2::text, $3, $2::text, 'N5') RETURNING id)
+         INSERT INTO units (section_id, key, position, title, status)
+         SELECT id, $2::text || ':u', 0, 'U', $4 FROM s RETURNING id`,
+        [course!.id, key, position, status],
+      );
+      if (status === 'published') unitIds.push(unit!.id);
+    }
+    await query(
+      pool(),
+      `INSERT INTO sections (course_id, key, position, title, level_code)
+                         VALUES ($1, 'empty', 3, 'empty', 'N5')`,
+      [course!.id],
+    );
+    await query(pool(), `UPDATE users SET settings = settings || $2::jsonb WHERE id = $1`, [
+      ken.id,
+      JSON.stringify({ activeCourseId: course!.id }),
+    ]);
+    const section = async () =>
+      (await send(hana, 'GET', `/users/${ken.id}/profile`)).json().section;
+
+    expect(await section()).toBe('first');
+    await query(pool(), `INSERT INTO unit_completions (user_id, unit_id) VALUES ($1, $2)`, [
+      ken.id,
+      unitIds[0],
+    ]);
+    expect(await section()).toBe('last');
+    await query(pool(), `INSERT INTO unit_completions (user_id, unit_id) VALUES ($1, $2)`, [
+      ken.id,
+      unitIds[1],
+    ]);
+    // Path finished: the last section with a published unit, not the draft-only or empty ones.
+    expect(await section()).toBe('last');
+  });
+
+  it('skips archived sections and units when picking the profile section', async () => {
+    const hana = await as('hana');
+    const ken = await as('ken');
+    const [course] = await query<{ id: number }>(
+      pool(),
+      `INSERT INTO courses (key, target_lang, base_lang, plugin, title, status)
+       VALUES ('c', 'ja', 'en', 'ja', 'C', 'published') RETURNING id`,
+    );
+    // key, position, section archived, unit archived. Only 'live' is a real choice.
+    const rows = [
+      ['gone', 0, true, false],
+      ['hollow', 1, false, true],
+      ['live', 2, false, false],
+      ['gonelast', 3, true, false],
+      ['hollowlast', 4, false, true],
+    ] as const;
+    let liveUnit = 0;
+    for (const [key, position, secArchived, unitArchived] of rows) {
+      const [unit] = await query<{ id: number }>(
+        pool(),
+        `WITH s AS (INSERT INTO sections (course_id, key, position, title, level_code, archived_at)
+                    VALUES ($1, $2::text, $3, $2::text, 'N5', CASE WHEN $4::boolean THEN now() END)
+                    RETURNING id)
+         INSERT INTO units (section_id, key, position, title, status, archived_at)
+         SELECT id, $2::text || ':u', 0, 'U', 'published', CASE WHEN $5::boolean THEN now() END
+           FROM s RETURNING id`,
+        [course!.id, key, position, secArchived, unitArchived],
+      );
+      if (key === 'live') liveUnit = unit!.id;
+    }
+    await query(pool(), `UPDATE users SET settings = settings || $2::jsonb WHERE id = $1`, [
+      ken.id,
+      JSON.stringify({ activeCourseId: course!.id }),
+    ]);
+    const section = async () =>
+      (await send(hana, 'GET', `/users/${ken.id}/profile`)).json().section;
+
+    expect(await section()).toBe('live');
+    await query(pool(), `INSERT INTO unit_completions (user_id, unit_id) VALUES ($1, $2)`, [
+      ken.id,
+      liveUnit,
+    ]);
+    // Finished everything that is live: the last live section, not the archived ones after it.
+    expect(await section()).toBe('live');
+  });
+
   it('exposes only public fields on a profile', async () => {
     const hana = await as('hana');
     const ken = await as('ken', { email: 'secret@example.com' });

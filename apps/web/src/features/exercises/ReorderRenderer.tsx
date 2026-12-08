@@ -59,6 +59,9 @@ export default function ReorderRenderer({
   const root = useRef<HTMLDivElement>(null);
   // A moved chunk button is re-rendered in its new place; keep keyboard focus on it.
   const focusChunk = useRef<number | null>(null);
+  // The chunk just swapped with; ignored until the pointer leaves it, so differing widths or
+  // wrapped rows cannot make the dragged chunk swap back and forth under a still pointer.
+  const swapped = useRef<number | null>(null);
 
   useEffect(() => onAnswer(order), [order, onAnswer]);
 
@@ -90,16 +93,22 @@ export default function ReorderRenderer({
       .elementFromPoint(event.clientX, event.clientY)
       ?.closest<HTMLElement>('[data-chunk]');
     const index = Number(over?.dataset.chunk);
+    if (index === swapped.current) return;
+    swapped.current = null;
     if (!over || !root.current?.contains(over) || index === dragging) return;
     const to = order.indexOf(index);
     // Move only once past the target's middle in the direction of travel, so a wider target
     // still under the pointer after the move does not swap straight back.
-    // shortcut: compares x only, so a drag onto another wrapped line uses horizontal position;
-    // upgrade if long sentences wrap and dragging between lines feels wrong.
     const rect = over.getBoundingClientRect();
-    const middle = rect.left + rect.width / 2;
     const forward = to > order.indexOf(dragging);
-    if (forward ? event.clientX <= middle : event.clientX >= middle) return;
+    // On another wrapped row the pointer being over the tile is enough; on the same row compare x.
+    const dragRect = root.current
+      .querySelector<HTMLElement>(`[data-chunk="${dragging}"]`)
+      ?.getBoundingClientRect();
+    const otherRow = dragRect !== undefined && Math.abs(dragRect.top - rect.top) >= rect.height / 2;
+    const middle = rect.left + rect.width / 2;
+    if (!otherRow && (forward ? event.clientX <= middle : event.clientX >= middle)) return;
+    swapped.current = index;
     moveTo(dragging, to);
   };
 
@@ -130,6 +139,7 @@ export default function ReorderRenderer({
               if (event.button !== 0) return;
               // Captured, so the moves keep coming to this chunk while it passes over others.
               event.currentTarget.setPointerCapture(event.pointerId);
+              swapped.current = null;
               setDragging(index);
             }}
             onPointerMove={onPointerMove}

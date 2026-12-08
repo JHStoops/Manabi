@@ -1,5 +1,6 @@
 import type { Exercise } from '@manabi/core';
 import { getExerciseType, gradeResponse } from '@manabi/core';
+import { questionKey } from './generators';
 import { COUNTS, counters, countersMode, readingsOf, writtenOf } from './counters';
 import japanese from './index';
 
@@ -216,6 +217,15 @@ describe('counters practice mode', () => {
         const wrong = p.options!.filter((_, i) => i !== p.correct).map((o) => o.text);
         for (const w of wrong) expect(['個', 'つ']).not.toContain(w);
       }
+    }
+  });
+});
+
+describe('counters session repeats (FR-246)', () => {
+  it('does not repeat a question in a session', () => {
+    for (let i = 0; i < 100; i++) {
+      const keys = countersMode.generate(5).exercises.map(questionKey);
+      expect(new Set(keys).size).toBe(keys.length);
     }
   });
 });

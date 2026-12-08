@@ -13,7 +13,7 @@ import {
   formsFor,
   type ConjugationForm,
 } from './conjugate';
-import { effective, shuffled } from './generators';
+import { drawDistinct, effective, questionKey, shuffled } from './generators';
 import { wordDataSchema } from './itemSchemas';
 
 // FR-249 (#289): conjugation practice, a Japanese practice mode. The learner picks forms; each
@@ -173,7 +173,6 @@ export const conjugationMode: PracticeMode = {
     teachingItemKey: TEACHING_KEYS[form],
     itemTypes: ['word'],
   })),
-  // shortcut: a session can repeat a word and form; dedupe if learners notice.
   generate: (count, context) => {
     const picked = (
       context?.options ?? CONJUGATION_FORMS.map((id) => ({ id, learned: false }))
@@ -192,15 +191,19 @@ export const conjugationMode: PracticeMode = {
       learned.length >= POOL
         ? learned
         : [...own, ...shuffled(EXAMPLES).filter((v) => !seen.has(key(v)))].slice(0, POOL);
-    const exercises = Array.from({ length: count }, (_, i) => {
-      const form = forms[i % forms.length]!;
-      const fit = pool.filter((v) => conjugated(v, form));
-      // An adjective-only pool has no ます form; the example verbs have every form.
-      return exercise(
-        pick(fit.length > 0 ? fit : EXAMPLES.filter((v) => conjugated(v, form))),
-        form,
-      );
-    });
+    const exercises = drawDistinct(
+      count,
+      (i) => {
+        const form = forms[i % forms.length]!;
+        const fit = pool.filter((v) => conjugated(v, form));
+        // An adjective-only pool has no ます form; the example verbs have every form.
+        return exercise(
+          pick(fit.length > 0 ? fit : EXAMPLES.filter((v) => conjugated(v, form))),
+          form,
+        );
+      },
+      questionKey,
+    );
     return {
       exercises: shuffled(exercises),
       // FR-041: the formation table of each picked form the learner has not learned.

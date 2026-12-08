@@ -377,6 +377,98 @@ describe('EX-06 reorder renderer', () => {
     fireEvent.lostPointerCapture(dragged, { pointerId: 1 });
     expect(dragged.getAttribute('data-dragging')).toBe('false');
   });
+
+  it('moves a dragged chunk over a tile on another wrapped row without the middle check', async () => {
+    renderExercise(reorder);
+    await screen.findByRole('group', { name: 'Sentence pieces' });
+    window.PointerEvent ??= class extends MouseEvent {
+      pointerId: number;
+      constructor(type: string, init: PointerEventInit = {}) {
+        super(type, init);
+        this.pointerId = init.pointerId ?? 0;
+      }
+    } as unknown as typeof PointerEvent;
+    Element.prototype.setPointerCapture = jest.fn();
+    // Two rows of 100 x 40 tiles: 毎朝 コーヒーを on top, 飲みます 私は below.
+    const at: Record<string, [number, number]> = {
+      毎朝: [0, 0],
+      コーヒーを: [100, 0],
+      飲みます: [0, 40],
+      私は: [100, 40],
+    };
+    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      const [left, top] = at[this.textContent ?? ''] ?? [0, 0];
+      return { left, top, width: 100, height: 40 } as DOMRect;
+    });
+    let under = '毎朝';
+    document.elementFromPoint = () => chunk(under);
+    const dragged = chunk('私は');
+    fireEvent.pointerDown(dragged, { pointerId: 1, button: 0 });
+
+    // 毎朝 is on the row above: the pointer near its right edge (past the middle going back)
+    // still moves it; on the same row that would not move.
+    fireEvent.pointerMove(dragged, { pointerId: 1, clientX: 90, clientY: 10 });
+    expect(chunks()).toEqual(['私は', '毎朝', 'コーヒーを', '飲みます']);
+
+    // A tile on the dragged tile's own row still needs the middle check.
+    under = '飲みます';
+    at['私は'] = [100, 40];
+    at['飲みます'] = [0, 40];
+    fireEvent.pointerMove(dragged, { pointerId: 1, clientX: 30, clientY: 50 });
+    expect(chunks()).toEqual(['私は', '毎朝', 'コーヒーを', '飲みます']);
+  });
+
+  it('ignores the tile just swapped with until the pointer is over another tile', async () => {
+    renderExercise(reorder);
+    await screen.findByRole('group', { name: 'Sentence pieces' });
+    window.PointerEvent ??= class extends MouseEvent {
+      pointerId: number;
+      constructor(type: string, init: PointerEventInit = {}) {
+        super(type, init);
+        this.pointerId = init.pointerId ?? 0;
+      }
+    } as unknown as typeof PointerEvent;
+    Element.prototype.setPointerCapture = jest.fn();
+    // One row of 100 px tiles, laid out by DOM position. Pointer positions below always lie
+    // past the middle of the tile they name, so only the swapped guard can stop a move.
+    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      let left = 0;
+      for (let el = this.previousElementSibling; el; el = el.previousElementSibling) left += 100;
+      return { left, top: 0, width: 100, height: 40 } as DOMRect;
+    });
+    let under = '飲みます';
+    document.elementFromPoint = () => chunk(under);
+    const dragged = chunk('私は');
+    const move = (clientX: number) =>
+      fireEvent.pointerMove(dragged, { pointerId: 1, clientX, clientY: 10 });
+    fireEvent.pointerDown(dragged, { pointerId: 1, button: 0 });
+
+    // Start: 毎朝 コーヒーを 飲みます 私は. Over 飲みます (200 to 300), going back, left of its
+    // middle: swap.
+    move(230);
+    expect(chunks()).toEqual(['毎朝', 'コーヒーを', '私は', '飲みます']);
+    // 飲みます is now at 300 to 400 and still under the pointer; x 380 is past its middle going
+    // forward, so without the guard it would swap straight back.
+    move(380);
+    move(380);
+    expect(chunks()).toEqual(['毎朝', 'コーヒーを', '私は', '飲みます']);
+    // Over another tile re-enables moves: コーヒーを swaps, then 飲みます may swap again.
+    under = 'コーヒーを';
+    move(110);
+    expect(chunks()).toEqual(['毎朝', '私は', 'コーヒーを', '飲みます']);
+    under = '飲みます';
+    move(380);
+    expect(chunks()).toEqual(['毎朝', 'コーヒーを', '飲みます', '私は']);
+    // A new drag clears the guard: 飲みます (200 to 300) swaps again at once.
+    fireEvent.pointerUp(dragged, { pointerId: 1 });
+    fireEvent.pointerDown(dragged, { pointerId: 1, button: 0 });
+    move(230);
+    expect(chunks()).toEqual(['毎朝', 'コーヒーを', '私は', '飲みます']);
+  });
 });
 
 const readingInContext: Exercise = {

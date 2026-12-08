@@ -80,4 +80,41 @@ describe('KanaInput (FR-142)', () => {
     expect(input.value).toBe('ka');
     expect(onChange).toHaveBeenLastCalledWith('ka');
   });
+
+  describe('caret', () => {
+    // Types `text` as the browser would: the value changes and the caret sits at `caret`.
+    const typeAt = (input: HTMLInputElement, text: string, caret: number) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, text);
+      input.setSelectionRange(caret, caret);
+      fireEvent.change(input);
+    };
+
+    it('stays after the converted text when editing mid-text', () => {
+      render(<KanaInput plugin={japanese} aria-label="answer" onChange={jest.fn()} />);
+      const input = screen.getByLabelText('answer') as HTMLInputElement;
+      type(input, 'かnさ');
+      typeAt(input, 'かnaさ', 3);
+      expect(input.value).toBe('かなさ');
+      expect([input.selectionStart, input.selectionEnd]).toEqual([2, 2]);
+    });
+
+    it('follows a conversion that shortens the text before the caret', () => {
+      render(<KanaInput plugin={japanese} aria-label="answer" onChange={jest.fn()} />);
+      const input = screen.getByLabelText('answer') as HTMLInputElement;
+      type(input, 'かnさ');
+      typeAt(input, 'かnnさ', 3);
+      expect(input.value).toBe('かんさ');
+      expect(input.selectionStart).toBe(2);
+    });
+
+    it('leaves the caret alone while composing', () => {
+      render(<KanaInput plugin={japanese} aria-label="answer" onChange={jest.fn()} />);
+      const input = screen.getByLabelText('answer') as HTMLInputElement;
+      type(input, 'かさ');
+      fireEvent.compositionStart(input);
+      typeAt(input, 'かkさ', 2);
+      expect(input.value).toBe('かkさ');
+      expect(input.selectionStart).toBe(2);
+    });
+  });
 });

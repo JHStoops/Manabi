@@ -5,7 +5,7 @@ import type {
   TeachingCardFields,
   TypedAnswerPayload,
 } from '@manabi/core';
-import { shuffled } from './generators';
+import { drawDistinct, questionKey, shuffled } from './generators';
 
 // #290: counter practice, a Japanese practice mode (FR-240: counters are Japanese knowledge, so
 // the table and its exercises live here, not in core, api or web).
@@ -376,15 +376,20 @@ export const countersMode: PracticeMode = {
   // shortcut: placed by judgment, as the pack has no counters unit yet; point it at that unit
   // once the N5 path teaches counters.
   recommendedFrom: { levelCode: 'N5', unit: 3 },
-  // shortcut: questions are drawn independently, so a session can repeat one; dedupe if
-  // learners notice.
   generate: (count) => {
     // FR-041: at most 3 counters a session, so a beyond session shows at most 3 cards.
     const pool = shuffled(counters).slice(0, 3);
-    const picked = Array.from({ length: count }, () => pick(pool));
+    const drawn = drawDistinct(
+      count,
+      () => {
+        const c = pick(pool);
+        return { c, exercise: pick(KINDS)(c) };
+      },
+      (d) => questionKey(d.exercise),
+    );
     return {
-      exercises: picked.map((c) => pick(KINDS)(c)),
-      cards: [...new Set(picked)].map(card),
+      exercises: drawn.map((d) => d.exercise),
+      cards: [...new Set(drawn.map((d) => d.c))].map(card),
     };
   },
 };
