@@ -569,7 +569,8 @@ const listenChoose: ExerciseGenerator = (item, context) => {
  * kana spellings are accepted too, through the tiles (FR-143).
  */
 // shortcut: a sentence typed partly in kanji and partly as kana for a katakana word matches
-// neither accepted entry; upgrade by giving each tile its own kana alternative in checkAnswer.
+// neither accepted entry; if learners report such answers marked wrong, upgrade by giving
+// each tile its own kana alternative in checkAnswer.
 const dictation: ExerciseGenerator = (item, context) => {
   const word = wordOf(item);
   if (!word) return [];

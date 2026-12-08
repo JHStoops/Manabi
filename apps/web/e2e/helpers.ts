@@ -69,7 +69,8 @@ export async function answer(page: Page, exercise: AnswerableExercise) {
     await expect(page.getByRole('group', { name: payload.prompt })).toBeVisible();
     await page.keyboard.press(String(payload.correct! + 1));
   } else if (exercise.type === 'typed_answer') {
-    // shortcut: types the first accepted answer as is; a kana-field exercise would need romaji.
+    // shortcut: types the first accepted answer as is, which a kana-field exercise would reject;
+    // type its romaji instead once an e2e flow reaches one.
     await page.getByRole('textbox').fill(payload.accept![0]!.text);
   } else if (exercise.type === 'match_pairs') {
     for (const { term, match } of payload.pairs!) {

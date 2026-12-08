@@ -24,7 +24,8 @@ const POTENTIAL: Record<string, string> = {
 
 // Owner decision on #147: ichidan verbs that are words of their own, not potentials of the godan
 // verb they look like (切れる "run out", not "can cut" 切る).
-// shortcut: common pairs only; authors fix rarer ones in the sentence editor, add them here.
+// shortcut: common pairs only, authors fix rarer ones in the sentence editor; add a pair here
+// once authors report fixing it.
 const NOT_POTENTIAL = new Set([
   ...['切れる', '売れる', '取れる', '知れる', '折れる', '割れる', '破れる', '入れる'],
   ...['抜ける', '溶ける', '解ける', '焼ける', '欠ける', '砕ける', '裂ける', '開ける', '空ける'],

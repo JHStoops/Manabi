@@ -164,6 +164,7 @@ export async function parseTatoeba(
         // shortcut: homographs (いる 居る/要る) pick the word whose reading matches the tile, then
         // one written or read as the tile over one it is only another spelling of, then the
         // easiest; authors fix the rest in the sentence editor (FR-238).
+        // Upgrade the ranking if authors report many wrong homograph links after an import.
         const forms = plugin.tileForms?.(tile) ?? [tile.base];
         const matches = forms.map((form) => byForm.get(form)).find((words) => words) ?? [];
         const [word] = [...matches]

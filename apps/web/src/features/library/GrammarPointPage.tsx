@@ -136,7 +136,8 @@ function GrammarPoint() {
             {item.sentences.map((s) => (
               <li key={s.id}>
                 {plugin ? (
-                  // shortcut: no learned-items list here, so furigana "unlearned only" shows all.
+                  // shortcut: no learned-items list here, so furigana "unlearned only" shows all;
+                  // pass the learner's items once #403 exposes them.
                   <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} learnedItems={[]} />
                 ) : (
                   s.text

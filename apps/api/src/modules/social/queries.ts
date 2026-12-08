@@ -17,7 +17,8 @@ export interface ProfileRow {
 
 // The level and section are those of the learner's active course; the section is the first one
 // with a published unit they have not completed. The week starts Monday in the database's zone.
-// shortcut: a learner who finished every unit shows no section, revisit when courses can end.
+// shortcut: a learner who finished every published unit shows no section; show the last section
+// if learners who finish the path ask why theirs is blank.
 const PROFILE_SELECT = `
   SELECT u.id, u.display_name, COALESCE(s.current_streak, 0) AS current_streak, e.level,
          COALESCE((SELECT sum(x.amount) FROM xp_events x

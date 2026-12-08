@@ -63,7 +63,8 @@ export interface InviteWithExpiry extends InviteRow {
   expired: boolean;
 }
 
-// shortcut: no pagination; the nightly purge deletes expired invites (DR-08), so the list stays short.
+// shortcut: no pagination; the nightly purge deletes expired invites (DR-08), so the list
+// stays short. Page it if admins keep more than a few dozen open invites.
 export function listInvites(db: Queryable): Promise<InviteWithExpiry[]> {
   return query<InviteWithExpiry>(
     db,
