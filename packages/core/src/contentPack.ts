@@ -196,6 +196,66 @@ export const packSupplementaryWordSchema = z
 export type PackSupplementaryWord = z.infer<typeof packSupplementaryWordSchema>;
 export const packSupplementaryWordsFileSchema = z.array(packSupplementaryWordSchema);
 
+/** FR-253: the most comprehension questions a story has (they make one session). */
+export const STORY_MAX_QUESTIONS = 5;
+
+/** FR-253: one sentence of a story file: tiles as in `sentences.yaml` (DR-12), authored only. */
+export const packStorySentenceSchema = z
+  .object({
+    text: nonEmptyTextSchema,
+    translation: nonEmptyTextSchema,
+    tiles: z.array(packTileSchema).min(1),
+    grammar: z.array(stableKeySchema).default([]),
+  })
+  .strict();
+export type PackStorySentence = z.infer<typeof packStorySentenceSchema>;
+
+/**
+ * FR-253: a comprehension question: the right answer and 3 wrong ones, which a story session
+ * shuffles into a choice exercise (EX-01).
+ */
+export const packStoryQuestionSchema = z
+  .object({
+    prompt: nonEmptyTextSchema,
+    answer: nonEmptyTextSchema,
+    wrong: z.array(nonEmptyTextSchema).length(3),
+  })
+  .strict()
+  .refine((q) => new Set([q.answer, ...q.wrong]).size === 4, {
+    message: 'The answer and the wrong options must be distinct',
+    path: ['wrong'],
+  });
+export type PackStoryQuestion = z.infer<typeof packStoryQuestionSchema>;
+
+/** FR-253, FR-230: where a story comes from and its licence, for the About page. */
+export const storyCreditSchema = z
+  .object({
+    source: nonEmptyTextSchema,
+    licence: nonEmptyTextSchema,
+    url: z.string().url().optional(),
+  })
+  .strict();
+export type StoryCredit = z.infer<typeof storyCreditSchema>;
+
+/**
+ * FR-253: `stories/<slug>.yaml`, one graded story. Nothing is locked: `recommendedFrom` is the
+ * key of the unit after which the story fits, used for the beyond notice, the story's level (its
+ * section's) and list order. `paragraphs` are lists of sentences, in reading order.
+ */
+export const packStorySchema = z
+  .object({
+    key: stableKeySchema,
+    title: nonEmptyTextSchema,
+    /** Shown beside the title (an emoji in the ja-en pack). */
+    icon: nonEmptyTextSchema.optional(),
+    recommendedFrom: stableKeySchema,
+    credit: storyCreditSchema,
+    paragraphs: z.array(z.array(packStorySentenceSchema).min(1)).min(1),
+    questions: z.array(packStoryQuestionSchema).max(STORY_MAX_QUESTIONS).default([]),
+  })
+  .strict();
+export type PackStory = z.infer<typeof packStorySchema>;
+
 /** A whole pack in memory, as read from (or written to) a pack directory. */
 export interface ContentPack {
   course: PackCourse;
@@ -207,6 +267,8 @@ export interface ContentPack {
   /** FR-237: `lists/blocked-words.yaml`; empty when the file is missing. */
   blockedWords: string[];
   supplementaryWords: PackSupplementaryWord[];
+  /** FR-253: `stories/*.yaml`, in file order; absent or empty when the pack has none. */
+  stories?: PackStory[];
 }
 
 /** A pack that cannot be read or imported. Each problem names its file or key, and a path. */

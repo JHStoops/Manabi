@@ -44,6 +44,7 @@ export * from './primitives';
 export * from './progress';
 export * from './review';
 export * from './srs';
+export * from './stories';
 export * from './streak';
 export * from './studyLists';
 export * from './wordLists';
