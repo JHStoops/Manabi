@@ -171,7 +171,7 @@ Nouns are given in English, so a learner can practise counters before meeting th
 
 Japanese numbers group by 万 (ten thousand), not by thousands, and many readings change: さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, はっせん; 4円 is よえん. Clock times read 4時 よじ, 7時 しちじ, 9時 くじ, and 分 is ふん or ぷん by the number (いっぷん, にふん, さんぷん, ろっぷん, じゅっぷん). Months read 4月 しがつ, 7月 しちがつ, 9月 くがつ, and the days of the month 1 to 10, 14, 20 and 24 are irregular (ついたち, ふつか, よっか, ようか, はつか). The Library's "Practice" list offers "Numbers, prices, times and dates" for Japanese (FR-247).
 
-A session has 10 exercises from three sub-skills drawn at random (numbers, prices, clock times, dates, days of the week), each introduced by a short teaching card of its rules:
+A session has 10 exercises from three sub-skills drawn at random (numbers, prices, clock times, dates, days of the week), each with a short teaching card of its rules, shown when the learner has not yet reached the recommended point (a learner beyond it gets the exercises without cards):
 
 - read a number, price, time, date or weekday in kana ("Read ¥1,280" → せんにひゃくはちじゅうえん; "Read 午後3時半" → ごごさんじはん);
 - say an English time, date or weekday in Japanese ("3:30 pm" → 午後3時半, 午後3時30分 or the kana; "April 8" → 4月8日 or しがつようか);

@@ -77,11 +77,13 @@ describe('times', () => {
     expect(minuteReadings(1)).toEqual(['いっぷん']);
     expect(minuteReadings(2)).toEqual(['にふん']);
     expect(minuteReadings(3)).toEqual(['さんぷん']);
-    expect(minuteReadings(4)).toEqual(['よんぷん']);
+    expect(minuteReadings(4)).toEqual(['よんぷん', 'よんふん']);
     expect(minuteReadings(6)).toEqual(['ろっぷん']);
+    expect(minuteReadings(7)).toEqual(['ななふん', 'しちふん']);
     expect(minuteReadings(8)).toEqual(['はっぷん', 'はちふん']);
     expect(minuteReadings(10)).toEqual(['じゅっぷん', 'じっぷん']);
     expect(minuteReadings(20)).toEqual(['にじゅっぷん', 'にじっぷん']);
+    expect(minuteReadings(14)).toEqual(['じゅうよんぷん', 'じゅうよんふん']);
     expect(minuteReadings(23)).toEqual(['にじゅうさんぷん']);
     expect(minuteReadings(11)).toEqual(['じゅういっぷん']);
     expect(minuteReadings(59)).toEqual(['ごじゅうきゅうふん']);
@@ -100,6 +102,7 @@ describe('times', () => {
     );
     expect(timeReadings(4, 15, false)).toEqual(['ごぜんよじじゅうごふん']);
     expect(timeReadings(7, 6, true)).toEqual(['ごごしちじろっぷん', 'ごごななじろっぷん']);
+    expect(timeReadings(7, 7, true)).toContain('ごごしちじしちふん');
   });
 });
 
@@ -276,6 +279,99 @@ describe('numbers practice mode', () => {
         expect(c.spoken).toBeTruthy();
       }
     }
+  });
+
+  const acceptOf = (e: Exercise) => (e.payload as Pay).accept!.map((a) => a.text);
+  const typedFor = (re: RegExp) => exercises.filter((e) => re.test((e.payload as Pay).prompt));
+  const parseNum = (prompt: string) => Number(/[\d,]+/.exec(prompt)![0].replaceAll(',', ''));
+
+  it('draws numbers up to 99,990,000 with more than 2 significant digits', () => {
+    const ns = typedFor(/^Read [\d,]+$/).map((e) => parseNum((e.payload as Pay).prompt));
+    expect(ns.length).toBeGreaterThan(0);
+    for (const n of ns) {
+      expect(n).toBeGreaterThanOrEqual(1);
+      expect(n).toBeLessThanOrEqual(99_990_000);
+    }
+    expect(ns.some((n) => /^\d{3}/.test(String(n).replace(/0+$/, '')))).toBe(true);
+    expect(ns.some((n) => n > 1_000_000)).toBe(true);
+  });
+
+  it('draws prices from 1 to 999,900 with more than 2 significant digits', () => {
+    const ps = typedFor(/^Read ¥/).map((e) => parseNum((e.payload as Pay).prompt));
+    expect(ps.length).toBeGreaterThan(0);
+    for (const n of ps) {
+      expect(n).toBeGreaterThanOrEqual(1);
+      expect(n).toBeLessThanOrEqual(999_900);
+    }
+    expect(ps.some((n) => /^\d{3}/.test(String(n).replace(/0+$/, '')))).toBe(true);
+    expect(ps.some((n) => n > 99_999)).toBe(true);
+  });
+
+  it('accepts いっせんまん and せんまん for 1000万, and checks the number it asks', () => {
+    for (const e of typedFor(/^Read [\d,]+$/)) {
+      const n = parseNum((e.payload as Pay).prompt);
+      expect(acceptOf(e)[0]).toBe(readNumber(n));
+      if (
+        n % 10_000 === 0 &&
+        Math.floor(n / 10_000) % 10_000 >= 1000 &&
+        Math.floor(n / 10_000) < 2000
+      )
+        expect(acceptOf(e)).toContain(readNumber(n).replace(/^いっせん/, 'せん'));
+    }
+    const ten = typedFor(/^Read [\d,]+$/).find(
+      (e) => (e.payload as Pay).prompt === 'Read 10,000,000',
+    );
+    if (ten) expect(acceptOf(ten)).toEqual(['いっせんまん', 'せんまん']);
+    const e: Exercise = {
+      type: 'typed_answer',
+      payload: {
+        prompt: 'Read 10,000,000',
+        answerLanguage: 'target',
+        accept: ['いっせんまん', 'せんまん'].map((text) => ({ text, tiles: [] })),
+      },
+    };
+    expect(gradeResponse(e, { attempts: ['せんまん'] }, japanese).result).toBe('correct');
+  });
+
+  it('rejects wrong typed answers', () => {
+    const wrongFor = (re: RegExp, wrong: (accept: string[], prompt: string) => string) => {
+      const es = typedFor(re);
+      expect(es.length).toBeGreaterThan(0);
+      for (const e of es) {
+        const w = wrong(acceptOf(e), (e.payload as Pay).prompt);
+        expect(acceptOf(e)).not.toContain(w);
+        expect(gradeResponse(e, { attempts: [w] }, japanese).result).toBe('wrong');
+      }
+    };
+    wrongFor(/^Read ¥/, (a) => a[0]!.replace('えん', 'ええん'));
+    wrongFor(/^Read ¥/, () => 'ごひゃくえん'.replace('ご', 'ろく') + 'x');
+    wrongFor(/^Read [\d,]+$/, (a) => a[0]! + 'まん');
+    wrongFor(/^Read \d+月/, () => 'ようか');
+    wrongFor(/^Read 午/, () => 'ごごよっか');
+    wrongFor(/^Say "[A-Z][a-z]+ \d+"/, () => 'よっか');
+    // The exact distractors a learner might type for 6分 and 8日.
+    expect(minuteReadings(6)).not.toContain('ろくふん');
+    expect(dayReadings(8)).not.toContain('よっか');
+    const six: Exercise = {
+      type: 'typed_answer',
+      payload: {
+        prompt: 'Read 6分',
+        answerLanguage: 'target',
+        accept: minuteReadings(6).map((text) => ({ text, tiles: [] })),
+      },
+    };
+    expect(gradeResponse(six, { attempts: ['ろくふん'] }, japanese).result).toBe('wrong');
+    const eight: Exercise = {
+      type: 'typed_answer',
+      payload: {
+        prompt: 'Read 8日',
+        answerLanguage: 'target',
+        accept: dayReadings(8).map((text) => ({ text, tiles: [] })),
+      },
+    };
+    expect(gradeResponse(eight, { attempts: ['よっか'] }, japanese).result).toBe('wrong');
+    expect(gradeResponse(eight, { attempts: ['ようか'] }, japanese).result).toBe('correct');
+    expect(priceReading(1280)).not.toBe(priceReading(1230));
   });
 
   it('teaches the sound changes on the cards', () => {

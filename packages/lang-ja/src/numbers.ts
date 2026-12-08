@@ -85,10 +85,10 @@ const MINUTE_ONES = [
   'いっぷん',
   'にふん',
   'さんぷん',
-  'よんぷん',
+  'よんぷん/よんふん',
   'ごふん',
   'ろっぷん',
-  'ななふん',
+  'ななふん/しちふん',
   'はっぷん/はちふん',
   'きゅうふん',
 ];
@@ -201,10 +201,10 @@ const choice = (prompt: string, correct: string, wrong: readonly string[]): Exer
   return { type: 'choice', payload };
 };
 
-// Value ranges: 1 to 99 times a power of ten keeps numbers sayable (3,600, 80,000, 47,000,000)
-// while hitting the sound changes; prices run from ¥1 to ¥99,900 (¥1,280).
-const number = () => randInt(1, 99) * 10 ** randInt(0, 6);
-const price = () => randInt(1, 999) * pick([1, 10, 100]);
+// Value ranges: up to 4 significant digits (3,680, 12,500, 47,000,000) hit the sound changes and
+// stay within 99,999,999; prices run from ¥1 to ¥999,900 (¥1,280).
+const number = () => randInt(1, 9999) * 10 ** randInt(0, 4);
+const price = () => randInt(1, 9999) * pick([1, 10, 100]);
 // 12 is left out: whether noon is 午前12時 or 午後0時 confuses even native speakers.
 const time = () => ({
   hour: randInt(1, 11),
@@ -224,7 +224,9 @@ const timeWritten = (hour: number, minute: number, pm: boolean) => {
 /** EX-04: "Read 3,600" → さんぜんろっぴゃく. */
 function readNumberEx(): Exercise {
   const n = number();
-  return typed(`Read ${grouped(n)}`, [readNumber(n)]);
+  const reading = readNumber(n);
+  // 1000万 and the like: いっせん or せん before まん.
+  return typed(`Read ${grouped(n)}`, [reading, reading.replace(/^いっせん/, 'せん')]);
 }
 
 /** EX-04: "Read ¥1,280" → せんにひゃくはちじゅうえん. */
