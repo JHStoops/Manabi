@@ -160,17 +160,30 @@ describeWithDb('practice modes API', () => {
     expect(res.statusCode).toBe(200);
     expect(res.json<PracticeModeList>()).toEqual({
       modes: [
-        { id: 'near', title: 'Mode near', description: 'About near', beyond: null },
+        { id: 'near', title: 'Mode near', description: 'About near', beyond: null, options: [] },
         {
           id: 'far',
           title: 'Mode far',
           description: 'About far',
           beyond: { levelCode: 'N4', unitTitle: 'Travel' },
+          options: [],
         },
         // A recommended place the path does not have shows no notice.
-        { id: 'nowhere', title: 'Mode nowhere', description: 'About nowhere', beyond: null },
-        { id: 'past-end', title: 'Mode past-end', description: 'About past-end', beyond: null },
-        { id: 'typed', title: 'Mode typed', description: 'About typed', beyond: null },
+        {
+          id: 'nowhere',
+          title: 'Mode nowhere',
+          description: 'About nowhere',
+          beyond: null,
+          options: [],
+        },
+        {
+          id: 'past-end',
+          title: 'Mode past-end',
+          description: 'About past-end',
+          beyond: null,
+          options: [],
+        },
+        { id: 'typed', title: 'Mode typed', description: 'About typed', beyond: null, options: [] },
       ],
     });
   });

@@ -1,5 +1,5 @@
-import { MemoryRouter } from 'react-router-dom';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
 import type { CourseListEntry, PracticeModeEntry, User } from '@manabi/core';
@@ -30,6 +30,12 @@ const user = {
 const course = (id: number, plugin: string) =>
   ({ id, plugin, enrolled: true, active: id === 3 }) as CourseListEntry;
 
+/** The page a Start navigates to, shown as its URL and the state it carries. */
+function Where() {
+  const { pathname, search, state } = useLocation();
+  return <p>{`${pathname}${search} from ${(state as { from: string }).from}`}</p>;
+}
+
 function mount(courses: CourseListEntry[], modes: PracticeModeEntry[] = []) {
   const api = {
     GET: jest.fn((url: string) =>
@@ -48,7 +54,10 @@ function mount(courses: CourseListEntry[], modes: PracticeModeEntry[] = []) {
         <ActivePluginProvider>
           <AppThemeProvider>
             <MemoryRouter>
-              <LibraryPage />
+              <Routes>
+                <Route path="/" element={<LibraryPage />} />
+                <Route path="/practice/:courseId/:modeId" element={<Where />} />
+              </Routes>
             </MemoryRouter>
           </AppThemeProvider>
         </ActivePluginProvider>
@@ -116,6 +125,7 @@ describe('LibraryPage', () => {
     title: 'Counters',
     description: 'Pick the right counter.',
     beyond: null,
+    options: [],
   };
 
   it('lists one Practice entry per mode, linking to the mode for the active course', async () => {
@@ -140,5 +150,54 @@ describe('LibraryPage', () => {
     await screen.findByRole('link', { name: /^Kanji/ });
     await act(() => Promise.resolve());
     expect(screen.queryByRole('heading', { name: 'Practice' })).toBeNull();
+  });
+
+  // FR-249: a mode with options is a picker, not a link.
+  const conjugation: PracticeModeEntry = {
+    id: 'conjugation',
+    title: 'Conjugation',
+    description: 'Pick forms.',
+    beyond: null,
+    options: [
+      { id: 'masu', label: 'Polite', learned: true },
+      { id: 'te', label: 'Te-form', learned: false },
+      { id: 'ta', label: 'Plain past', learned: true },
+    ],
+  };
+  const box = (name: string) => screen.getByRole('checkbox', { name: new RegExp(`^${name}`) });
+
+  it('ticks the learned options, marks the others, and starts with the ticked ones in order', async () => {
+    mount([course(3, 'ja')], [counters, conjugation]);
+    await screen.findByRole('group', { name: 'Choose what to practise' });
+    // The plain mode stays a link.
+    screen.getByRole('link', { name: /^Counters/ });
+    expect(screen.queryByRole('link', { name: /^Conjugation/ })).toBeNull();
+    expect(
+      [box('Polite'), box('Te-form'), box('Plain past')].map(
+        (b) => (b as HTMLInputElement).checked,
+      ),
+    ).toEqual([true, false, true]);
+    expect(screen.getAllByText('(not learned yet)')).toHaveLength(1);
+    expect(box('Te-form').closest('label')!.textContent).toContain('(not learned yet)');
+    // An unlearned option may be ticked: nothing is locked.
+    fireEvent.click(box('Te-form'));
+    fireEvent.click(box('Polite'));
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect((await screen.findByText(/^\/practice/)).textContent).toBe(
+      '/practice/3/conjugation?options=te%2Cta from /',
+    );
+  });
+
+  it('cannot start with nothing ticked', async () => {
+    mount(
+      [course(3, 'ja')],
+      [{ ...conjugation, options: conjugation.options.map((o) => ({ ...o, learned: false })) }],
+    );
+    const startButton = await screen.findByRole('button', { name: 'Start' });
+    expect((startButton as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(box('Polite'));
+    expect((startButton as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(box('Polite'));
+    expect((startButton as HTMLButtonElement).disabled).toBe(true);
   });
 });
