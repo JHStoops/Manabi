@@ -106,6 +106,14 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   await expect(page.getByRole('button', { name: /Kana lesson, completed/ })).toBeVisible();
   const lessonNode = page.getByRole('button', { name: new RegExp(`^${lesson}, `) });
   await expect(lessonNode).toHaveCount(0);
+  // The player records an achievement as seen without waiting, so let those writes land first.
+  await expect
+    .poll(async () =>
+      ((await progressOf(username)).user_achievements as { seen_at: string | null }[]).every(
+        (a) => a.seen_at !== null,
+      ),
+    )
+    .toBe(true);
   const progressBefore = await progressOf(username);
   const learnerCookies = await page.context().cookies();
 
