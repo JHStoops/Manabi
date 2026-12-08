@@ -70,8 +70,10 @@ options, answer text) is reported too, with the text segmented as import does (F
 
 A grammar point in `grammar/<slug>.md` may name the particles it drills under `particles` in its
 front matter (FR-091). Its grammar lesson then gets generated exercises on top of the authored
-ones: fill the blank (EX-05) and a choice among particles (EX-01), one of each for every blank in
-the sentences of `sentences.yaml` tagged with the point (`grammar`). A blank is a tile with no
+ones: a choice among particles (EX-01) or fill the blank (EX-05), alternating over the blanks in
+the sentences of `sentences.yaml` tagged with the point (`grammar`), so each blank is asked once.
+Reviews generate none, so author fill the blank exercises in the lesson for reviews to ask
+(FR-110). A blank is a tile with no
 `item` whose surface is in `blank`. The choice offers the blanked particle, the point's other
 `blank` particles, then its `distractors`, 4 in all, so list at least 4 particles between the two
 lists. A distractor must be wrong in every tagged sentence. List under `ambiguous` the text of

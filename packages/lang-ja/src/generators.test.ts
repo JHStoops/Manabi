@@ -724,20 +724,35 @@ describe('particle grammar points (FR-091, #291)', () => {
   ];
   const ctx = { ...context('N5', [wo, ...words]), sentences };
 
-  it('blanks only the particle tiles with no item, in tagged, unambiguous sentences', () => {
+  const fillParts = (e: Exercise) => {
+    const p = e.payload as { before: string; after: string; accept: { text: string }[] };
+    return [p.before, p.accept[0]!.text, p.after];
+  };
+
+  it('blanks only particle tiles with no item, in tagged, unambiguous sentences, alternating', () => {
+    // Blanks in sentence order: sentence 1 (choice), sentence 2's second を (fill the blank).
     const out = generators.fill_blank!(wo, ctx);
-    const parts = out.map((e) => {
-      const p = e.payload as { before: string; after: string; accept: { text: string }[] };
-      return [p.before, p.accept[0]!.text, p.after];
-    });
-    expect(parts.sort()).toEqual(
-      [
-        ['を', 'を', '見る。'],
-        ['犬', 'を', '見る。'],
-      ].sort(),
+    expect(out.map(fillParts)).toEqual([['を', 'を', '見る。']]);
+    expect(out[0]!.payload).toMatchObject({ itemId: wo.id, sentenceId: 2 });
+    const prompts = generators.choice!(wo, ctx).map(
+      (e) => (e.payload as { prompt: string }).prompt,
     );
-    expect(out.every((e) => e.type === 'fill_blank')).toBe(true);
-    expect(out[0]!.payload).toMatchObject({ itemId: wo.id });
+    expect(prompts).toEqual(['犬＿＿見る。 (en 1)']);
+  });
+
+  it('never asks one blank as both a choice and a fill the blank', () => {
+    const many = Array.from({ length: 5 }, (_, i) =>
+      tagged(10 + i, '犬を見る。', [tile('犬'), tile('を'), tile('見る')], [wo.key]),
+    );
+    const c = { ...ctx, sentences: many };
+    const asked = generators.choice!(wo, c).map((e) =>
+      Number((e.payload as { prompt: string }).prompt.match(/en (\d+)/)![1]),
+    );
+    const filled = generators.fill_blank!(wo, c).map(
+      (e) => (e.payload as { sentenceId: number }).sentenceId,
+    );
+    expect([asked.length, filled.length]).toEqual([3, 2]);
+    expect(asked.filter((id) => filled.includes(id))).toEqual([]);
   });
 
   it('makes nothing for a grammar point without particles, or a non-matching tag', () => {
@@ -765,7 +780,10 @@ describe('particle grammar points (FR-091, #291)', () => {
 
   it('makes no choice with fewer than 4 candidates', () => {
     const few = point({ blank: ['を'], distractors: ['に', 'で'] });
-    const ctxFew = { ...ctx, sentences: [{ ...sentences[0]!, grammar: [few.key] }] };
+    const ctxFew = {
+      ...ctx,
+      sentences: [sentences[0]!, sentences[1]!].map((s) => ({ ...s, grammar: [few.key] })),
+    };
     expect(generators.fill_blank!(few, ctxFew)).toHaveLength(1);
     expect(generators.choice!(few, ctxFew)).toEqual([]);
   });

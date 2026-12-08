@@ -9,6 +9,11 @@ related: [ja:grammar:wa-desu]
 particles:
   blank: [は, が]
   distractors: [で, へ]
+  # が also fits the subject ("it is me who...") and は the object ("cats, I do like").
+  ambiguous:
+    - わたしはパンを食べます。
+    - わたしはねこが好きです。
+    - ともだちはいぬが好きです。
 ---
 
 は marks the topic, what the whole sentence is about. が marks the thing that exists with います

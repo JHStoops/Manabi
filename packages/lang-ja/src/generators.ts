@@ -227,23 +227,26 @@ const choice: ExerciseGenerator = (item, context) => {
 };
 
 /**
- * FR-091 (#291): EX-01 for each blank of a particle grammar point (`particleBlanks`): its particle
- * among the point's other particles, then its distractors, 4 in all; none with fewer than 4.
+ * FR-091 (#291): EX-01 for each of a particle grammar point's choice blanks (`particleBlanks`):
+ * its particle among the point's other particles, then its distractors, 4 in all; none with fewer
+ * than 4.
  */
 function particleChoices(item: Item, { sentences }: GeneratorContext): Exercise[] {
-  return particleBlanks(item, sentences).flatMap(({ sentence, tile, before, after, particles }) => {
-    const others = [...new Set([...particles.blank, ...shuffled(particles.distractors)])]
-      .filter((p) => p !== tile.surface)
-      .slice(0, 3);
-    if (others.length < 3) return [];
-    const options = shuffled([tile.surface, ...others]);
-    const payload: ChoicePayload = {
-      prompt: `${before}＿＿${after} (${sentence.translation})`,
-      options: options.map((text) => ({ text })),
-      correct: options.indexOf(tile.surface),
-    };
-    return [{ type: CHOICE_TYPE, payload }];
-  });
+  return particleBlanks(item, sentences, 0).flatMap(
+    ({ sentence, tile, before, after, particles }) => {
+      const others = [...new Set([...particles.blank, ...shuffled(particles.distractors)])]
+        .filter((p) => p !== tile.surface)
+        .slice(0, 3);
+      if (others.length < 3) return [];
+      const options = shuffled([tile.surface, ...others]);
+      const payload: ChoicePayload = {
+        prompt: `${before}＿＿${after} (${sentence.translation})`,
+        options: options.map((text) => ({ text })),
+        correct: options.indexOf(tile.surface),
+      };
+      return [{ type: CHOICE_TYPE, payload }];
+    },
+  );
 }
 
 /** EX-02: the item and 4 distractors, each term paired with its gloss. */
@@ -309,11 +312,13 @@ function blanks(sentence: { text: string }, tiles: readonly Tile[], pick: (tile:
 }
 
 /**
- * FR-091 (#291): every blank of a particle grammar point, in random order: a tile with no item
+ * FR-091 (#291): the blanks of a particle grammar point, in random order: a tile with no item
  * that is one of its `particles.blank`, in a sentence tagged with the point and not flagged
- * ambiguous for it. None for a point without `particles`.
+ * ambiguous for it. None for a point without `particles`. The blanks alternate, in sentence
+ * order, between choice (`half` 0) and fill the blank (`half` 1), so a lesson never asks one
+ * blank twice.
  */
-function particleBlanks(item: Item, sentences: GeneratorContext['sentences']) {
+function particleBlanks(item: Item, sentences: GeneratorContext['sentences'], half: 0 | 1) {
   const particles =
     item.type === 'grammar'
       ? grammarDataSchema.safeParse(effective(item)).data?.particles
@@ -328,17 +333,18 @@ function particleBlanks(item: Item, sentences: GeneratorContext['sentences']) {
           tokenize({ text: sentence.text, tiles: sentence.tokens }),
           (t) => t.itemId == null && particles.blank.includes(t.surface),
         ).map((blank) => ({ sentence, ...blank })),
-      ),
+      )
+      .filter((_, i) => i % 2 === half),
   ).map((blank) => ({ ...blank, particles }));
 }
 
 /**
  * EX-05 (FR-057): a sentence of the word with the word's tile blanked, typed in. FR-091 (#291):
- * for a particle grammar point, every blank of its sentences (`particleBlanks`).
+ * for a particle grammar point, each of its fill the blank blanks (`particleBlanks`).
  */
 const fillBlank: ExerciseGenerator = (item, { sentences }) => {
   if (item.type === 'grammar') {
-    return particleBlanks(item, sentences).map(({ sentence, tile, before, after }) => {
+    return particleBlanks(item, sentences, 1).map(({ sentence, tile, before, after }) => {
       const payload: FillBlankPayload = {
         prompt: sentence.translation,
         before,

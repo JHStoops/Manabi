@@ -1,4 +1,8 @@
 # N5 particle mini-lessons (#291, FR-091), continued: contrasts and sentence endings.
+# Each point's two fill_blank exercises are what reviews ask (FR-110: its usage facet takes
+# fill_blank or reorder, and reviews get no sentences to generate from).
+# shortcut: reviews prefer authored exercises, so a point is reviewed by these two only;
+# upgrade by passing reviews the point's tagged sentences if reviews feel repetitive.
 key: ja-en:n5:particles-2
 section: ja-en:n5
 title: 'Particles: は が と や も から まで よ ね か'
@@ -30,6 +34,20 @@ lessons:
             - { text: かばんにほんがあります。 }
             - { text: かばんへほんであります。 }
           correct: 2
+      - key: type-at-restaurant
+        type: fill_blank
+        payload:
+          prompt: At the restaurant, I drink tea.
+          before: レストランで
+          after: おちゃを飲みます。
+          accept: [{ text: は, tiles: [{ surface: は, base: は, reading: は }] }]
+      - key: type-teacher-at-school
+        type: fill_blank
+        payload:
+          prompt: There is a teacher at the school.
+          before: がっこうにせんせい
+          after: います。
+          accept: [{ text: が, tiles: [{ surface: が, base: が, reading: が }] }]
   - key: ja-en:n5:particles-2:to-ya-mo
     type: grammar
     title: と, や and も
@@ -56,6 +74,20 @@ lessons:
             - { text: や }
             - { text: を }
           correct: 2
+      - key: type-friend-too
+        type: fill_blank
+        payload:
+          prompt: My friend is a student too.
+          before: ともだち
+          after: がくせいです。
+          accept: [{ text: も, tiles: [{ surface: も, base: も, reading: も }] }]
+      - key: type-with-teacher
+        type: fill_blank
+        payload:
+          prompt: I go to the station with the teacher.
+          before: わたしはせんせい
+          after: えきへ行きます。
+          accept: [{ text: と, tiles: [{ surface: と, base: と, reading: と }] }]
   - key: ja-en:n5:particles-2:kara-made
     type: grammar
     title: から and まで
@@ -82,6 +114,20 @@ lessons:
             - { text: from America }
             - { text: America's }
           correct: 2
+      - key: type-from-school
+        type: fill_blank
+        payload:
+          prompt: I walk from school to home.
+          before: がっこう
+          after: いえまで歩きます。
+          accept: [{ text: から, tiles: [{ surface: から, base: から, reading: から }] }]
+      - key: type-to-home
+        type: fill_blank
+        payload:
+          prompt: I walk home from the station.
+          before: えきからいえ
+          after: 歩きます。
+          accept: [{ text: まで, tiles: [{ surface: まで, base: まで, reading: まで }] }]
   - key: ja-en:n5:particles-2:yo-ne-ka
     type: grammar
     title: よ, ね and か
@@ -108,3 +154,17 @@ lessons:
             - { text: か }
             - { text: を }
           correct: 0
+      - key: type-teachers-bag
+        type: fill_blank
+        payload:
+          prompt: Is that the teacher's bag?
+          before: それはせんせいのかばんです
+          after: 。
+          accept: [{ text: か, tiles: [{ surface: か, base: か, reading: か }] }]
+      - key: type-my-car-you-know
+        type: fill_blank
+        payload:
+          prompt: That is my car, you know.
+          before: あれはわたしのくるまです
+          after: 。
+          accept: [{ text: よ, tiles: [{ surface: よ, base: よ, reading: よ }] }]

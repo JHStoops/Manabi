@@ -9,6 +9,10 @@ themes: [particles]
 particles:
   blank: [と, や, も]
   distractors: [を]
+  # や also fits a list the translation gives without "and so on".
+  ambiguous:
+    - わたしはパンとケーキを食べます。
+    - いえにいぬとねこがいます。
 ---
 
 と joins nouns into a complete list, "A and B", and also means "with" a person. や joins
