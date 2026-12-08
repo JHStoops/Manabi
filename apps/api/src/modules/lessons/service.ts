@@ -3,6 +3,9 @@ import type { Pool } from 'pg';
 import {
   CHALLENGE_RECIPE,
   CHOICE_TYPE,
+  CHARACTER_PRACTICE_MIN,
+  characterPracticeStateSchema,
+  characterPracticeSessionSchema,
   componentSessionSchema,
   componentStateSchema,
   DRILL_EXERCISES,
@@ -43,6 +46,10 @@ import {
 } from '@manabi/core';
 import type {
   CardDensity,
+  CharacterPracticeCompletion,
+  CharacterPracticeScript,
+  CharacterPracticeList,
+  CharacterPracticeSession,
   ComponentCompletion,
   ComponentSession,
   CompletionResponse,
@@ -946,6 +953,7 @@ export async function completeSession(
   | PracticeModeCompletion
   | StudyListCompletion
   | ComponentCompletion
+  | CharacterPracticeCompletion
 > {
   return completeOnce(
     db,
@@ -962,6 +970,9 @@ export async function completeSession(
       }
       if (session?.practice_mode?.startsWith(COMPONENT_MODE)) {
         return completeComponent(client, userId, session, body, srsIntervalHours);
+      }
+      if (session?.practice_mode?.startsWith(CHARACTER_MODE)) {
+        return completeCharacterPractice(client, userId, session, body);
       }
       if (session?.course_id) return completePracticeMode(client, userId, session, body);
       if (session?.study_list_id) {
@@ -2017,4 +2028,119 @@ async function completeComponent(
     state,
   );
   return { component: state.component, ...done };
+}
+
+/**
+ * FR-252: a character practice session is stored as a practice mode session whose mode is this
+ * prefix and the script id (no migration); a plugin's mode id never has a colon.
+ */
+const CHARACTER_MODE = 'characters:';
+
+/** FR-252: the learned active characters of the plugin's script in the course. */
+async function learnedCharacters(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  script: CharacterPracticeScript,
+): Promise<q.PracticeItemRow[]> {
+  return (await q.listLearnedPracticeItems(db, userId, courseId, script.itemType)).filter((row) =>
+    script.includes(toItem(row)),
+  );
+}
+
+/** FR-252: the course plugin's character practice scripts with learned counts; none if it has none. */
+export async function listCharacterPractice(
+  db: Pool,
+  userId: ScopedUserId,
+  courseId: number,
+): Promise<CharacterPracticeList> {
+  const { plugin } = await enrolledCourse(db, userId, courseId);
+  return {
+    scripts: await Promise.all(
+      (plugin.characterPractice ?? []).map(async (script) => ({
+        id: script.id,
+        title: script.title,
+        learned: (await learnedCharacters(db, userId, courseId, script)).length,
+      })),
+    ),
+  };
+}
+
+/**
+ * FR-252, FR-050: the learner's unexpired character practice session on the script, or a new one
+ * of 10 exercises on a random set of learned characters, with the learned set as choice
+ * distractors. 404 for a script the plugin does not list; 409 below CHARACTER_PRACTICE_MIN.
+ */
+export async function startCharacterPracticeSession(
+  db: Pool,
+  userId: ScopedUserId,
+  courseId: number,
+  scriptId: string,
+): Promise<CharacterPracticeSession> {
+  const { course, plugin } = await enrolledCourse(db, userId, courseId);
+  const script = plugin.characterPractice?.find((s) => s.id === scriptId);
+  if (!script) throw new AppError('not_found', 'Script not found');
+  const mode = CHARACTER_MODE + script.id;
+  const row = await withTransaction(db, async (client) => {
+    await q.lockPracticeModeSessions(client, userId, courseId, mode);
+    const open = await q.resumeOpenPracticeModeSession(client, userId, courseId, mode, []);
+    if (open) return open;
+    const learned = await learnedCharacters(client, userId, courseId, script);
+    if (learned.length < CHARACTER_PRACTICE_MIN) {
+      throw new AppError(
+        'conflict',
+        `Learn at least ${CHARACTER_PRACTICE_MIN} ${script.title} characters to practise them`,
+      );
+    }
+    const state = await buildItemSetState(
+      client,
+      learned,
+      await drawingOn(client, userId),
+      'No lesson teaches these characters yet',
+      learned.map(toItem),
+    );
+    return q.insertPracticeModeSession(
+      client,
+      userId,
+      courseId,
+      mode,
+      characterPracticeStateSchema.parse({ ...state, script: script.id }),
+    );
+  });
+  return characterPracticeSessionSchema.parse({
+    ...characterPracticeStateSchema.parse(row.state),
+    id: row.id,
+    courseId,
+    title: script.title,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: course.plugin,
+  });
+}
+
+/**
+ * FR-252: completes a character practice session: re-graded, drill XP, and (as for a practice
+ * mode, #290) no review answers, review entries or path progress: practice never moves a stage.
+ */
+async function completeCharacterPractice(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+): Promise<CharacterPracticeCompletion> {
+  const course = await findCourse(client, session.course_id!);
+  if (!course) throw new AppError('not_found', 'Course not found');
+  const { exercises, script } = characterPracticeStateSchema.parse(session.state);
+  const accuracy = accuracyOf(
+    gradeAll(exercises, body.responses, languagePlugins.forCourse(course)),
+  );
+  const xp = await awardXp(client, { userId, courseId: course.id, reason: 'drill', refId: null });
+  await q.deleteSession(client, session.id);
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  const achievements = await evaluateAchievements(
+    client,
+    userId,
+    ['streak_days', 'xp_in_week'],
+    course.id,
+  );
+  return { script, accuracy, ...xp, achievements };
 }

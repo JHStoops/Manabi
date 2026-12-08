@@ -5931,6 +5931,63 @@
                         "component"
                       ],
                       "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "accuracy": { "type": "integer", "minimum": 0, "maximum": 100 },
+                        "xpEarned": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "totalXp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "level": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+                        "achievements": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                              "language": {
+                                "nullable": true,
+                                "type": "string",
+                                "pattern": "^[a-z]{2,3}$"
+                              },
+                              "group": {
+                                "type": "string",
+                                "enum": [
+                                  "streak",
+                                  "characters",
+                                  "words",
+                                  "grammar",
+                                  "course",
+                                  "effort",
+                                  "drawing"
+                                ]
+                              },
+                              "title": { "type": "string", "minLength": 1 },
+                              "threshold": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["key", "language", "group", "title", "threshold"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "script": { "type": "string", "pattern": "^[^\\s:]+$" }
+                      },
+                      "required": [
+                        "accuracy",
+                        "xpEarned",
+                        "totalXp",
+                        "level",
+                        "achievements",
+                        "script"
+                      ],
+                      "additionalProperties": false
                     }
                   ]
                 }
@@ -14355,6 +14412,706 @@
                     "id",
                     "courseId",
                     "name",
+                    "expiresAt",
+                    "plugin"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courses/{id}/character-practice": {
+      "get": {
+        "summary": "The course plugin's character practice scripts, with learned counts",
+        "tags": ["library"],
+        "description": "Each script has the number of its characters the caller has learned; practice needs at least 3. Empty when the plugin has none. 404 when the caller is not enrolled.",
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "scripts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string", "pattern": "^[^\\s:]+$" },
+                          "title": { "type": "string" },
+                          "learned": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": ["id", "title", "learned"],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["scripts"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/courses/{id}/character-practice/{script}/session": {
+      "post": {
+        "summary": "Start a 10-exercise session on random learned characters of a script, or resume it",
+        "tags": ["library"],
+        "description": "Exercises on up to 5 learned characters of the script, with the learned set as distractors; no teaching cards. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers, review entries or path progress. Kept for 24 hours. 404 for a script the plugin does not list; 409 until 3 characters are learned.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "nullable": true, "type": "object", "properties": {} }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": { "type": "string", "pattern": "^[^\\s:]+$" },
+            "in": "path",
+            "name": "script",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "teachingCards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              },
+                              "courseId": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              },
+                              "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "levelCode": {
+                                "nullable": true,
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                              },
+                              "data": { "type": "object", "additionalProperties": {} },
+                              "overrides": { "type": "object", "additionalProperties": {} },
+                              "source": { "nullable": true, "type": "string", "minLength": 1 },
+                              "datasetVersion": {
+                                "nullable": true,
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "archivedAt": {
+                                "nullable": true,
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "courseId",
+                              "key",
+                              "type",
+                              "levelCode",
+                              "data",
+                              "overrides",
+                              "source",
+                              "datasetVersion",
+                              "archivedAt"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "examples": {
+                            "default": [],
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "sentenceId": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "text": { "type": "string", "minLength": 1 },
+                                "translation": { "type": "string", "minLength": 1 },
+                                "tiles": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "surface": { "type": "string", "minLength": 1 },
+                                      "base": { "type": "string", "minLength": 1 },
+                                      "reading": { "type": "string", "minLength": 1 },
+                                      "itemId": {
+                                        "nullable": true,
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": true,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "pattern": { "type": "boolean", "enum": [true] }
+                                    },
+                                    "required": ["surface", "base", "reading"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "credit": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "source": { "type": "string", "minLength": 1 },
+                                    "attribution": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sentence": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "translation": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "otherTranslationIds": {
+                                          "type": "array",
+                                          "items": { "type": "string", "minLength": 1 }
+                                        }
+                                      },
+                                      "required": ["sentence", "translation"],
+                                      "additionalProperties": false
+                                    },
+                                    "edited": { "type": "boolean" },
+                                    "translationEdited": { "type": "boolean" }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "attribution",
+                                    "edited",
+                                    "translationEdited"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["sentenceId", "text", "translation", "tiles", "credit"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "words": {
+                            "default": [],
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "courseId": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "levelCode": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                                },
+                                "data": { "type": "object", "additionalProperties": {} },
+                                "overrides": { "type": "object", "additionalProperties": {} },
+                                "source": { "nullable": true, "type": "string", "minLength": 1 },
+                                "datasetVersion": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "archivedAt": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "courseId",
+                                "key",
+                                "type",
+                                "levelCode",
+                                "data",
+                                "overrides",
+                                "source",
+                                "datasetVersion",
+                                "archivedAt"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "strokeAnimation": { "default": false, "type": "boolean" },
+                          "facet": {
+                            "default": null,
+                            "nullable": true,
+                            "type": "string",
+                            "enum": ["meaning", "reading"]
+                          },
+                          "before": {
+                            "default": 0,
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "refresher": { "default": false, "type": "boolean" }
+                        },
+                        "required": [
+                          "item",
+                          "examples",
+                          "words",
+                          "strokeAnimation",
+                          "facet",
+                          "before",
+                          "refresher"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "exercises": {
+                      "minItems": 10,
+                      "maxItems": 10,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": ["type", "payload"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "beyond": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "levelCode": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                        },
+                        "unitTitle": { "type": "string" }
+                      },
+                      "required": ["levelCode", "unitTitle"],
+                      "additionalProperties": false
+                    },
+                    "sectionLevel": { "type": "string" },
+                    "script": { "type": "string", "pattern": "^[^\\s:]+$" },
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    },
+                    "courseId": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    },
+                    "title": { "type": "string" },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "plugin": { "type": "string" }
+                  },
+                  "required": [
+                    "teachingCards",
+                    "exercises",
+                    "beyond",
+                    "sectionLevel",
+                    "script",
+                    "id",
+                    "courseId",
+                    "title",
                     "expiresAt",
                     "plugin"
                   ],
