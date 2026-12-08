@@ -311,11 +311,17 @@ export async function knownTimeZone(db: Queryable, header: unknown): Promise<str
 }
 
 // Header values the database rejected, so a device sending one costs a lookup only once.
+// The set is cleared after an hour so a zone Postgres gains later is not rejected until restart.
 const rejectedZones = new Set<string>();
+let rejectedZonesSince = Date.now();
 
 /** FR-163: keeps the learner's stored zone in step with the device they use. */
 export async function followDeviceTimeZone(db: Queryable, auth: AuthContext, header: unknown) {
   if (header === auth.user.time_zone) return;
+  if (Date.now() - rejectedZonesSince > 3_600_000) {
+    rejectedZones.clear();
+    rejectedZonesSince = Date.now();
+  }
   if (typeof header === 'string' && rejectedZones.has(header)) return;
   const zone = await knownTimeZone(db, header);
   if (!zone) {

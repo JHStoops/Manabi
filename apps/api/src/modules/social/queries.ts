@@ -26,14 +26,17 @@ const PROFILE_SELECT = `
          COALESCE(
            (SELECT sec.title FROM sections sec JOIN units un ON un.section_id = sec.id
              WHERE sec.course_id = (u.settings->>'activeCourseId')::bigint
+               AND sec.archived_at IS NULL AND un.archived_at IS NULL
                AND un.status = 'published'
                AND NOT EXISTS (SELECT 1 FROM unit_completions uc
                                 WHERE uc.user_id = u.id AND uc.unit_id = un.id)
              ORDER BY sec.position, un.position LIMIT 1),
            (SELECT sec.title FROM sections sec
              WHERE sec.course_id = (u.settings->>'activeCourseId')::bigint
+               AND sec.archived_at IS NULL
                AND EXISTS (SELECT 1 FROM units un
-                            WHERE un.section_id = sec.id AND un.status = 'published')
+                            WHERE un.section_id = sec.id AND un.status = 'published'
+                              AND un.archived_at IS NULL)
              ORDER BY sec.position DESC LIMIT 1)) AS section,
          EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = $1 AND f.followee_id = u.id)
            AS following

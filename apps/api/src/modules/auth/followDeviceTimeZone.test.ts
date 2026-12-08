@@ -51,4 +51,18 @@ describe('followDeviceTimeZone', () => {
     await followDeviceTimeZone(db, auth(), 'Fake/Zone0');
     expect(known).toHaveBeenCalledTimes(1002);
   });
+
+  it('looks a rejected zone up again after an hour', async () => {
+    const now = jest.spyOn(Date, 'now');
+    // A day on: the first call clears whatever earlier tests left and restarts the hour.
+    const start = Date.now() + 86_400_000;
+    now.mockReturnValue(start);
+    await followDeviceTimeZone(db, auth(), 'Hour/Test');
+    now.mockReturnValue(start + 3_600_000);
+    await followDeviceTimeZone(db, auth(), 'Hour/Test');
+    expect(known).toHaveBeenCalledTimes(1);
+    now.mockReturnValue(start + 3_600_001 + 3_600_000);
+    await followDeviceTimeZone(db, auth(), 'Hour/Test');
+    expect(known).toHaveBeenCalledTimes(2);
+  });
 });
