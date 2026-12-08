@@ -74,7 +74,9 @@ async function change(pool: Pool, fn: (db: PoolClient) => Promise<number>): Prom
     const courseId = await withTransaction(pool, fn);
     return await getTree(pool, courseId);
   } catch (err) {
-    if ((err as { code?: string }).code === '23505') {
+    const { code, constraint } = err as { code?: string; constraint?: string };
+    // Only the key constraints (sections_key_key, ...) mean a slug clash; position clashes propagate.
+    if (code === '23505' && /^(sections|units|lessons)_key_key$/.test(constraint ?? '')) {
       throw new AppError('conflict', 'That key is already used', { field: 'slug' });
     }
     throw err;
