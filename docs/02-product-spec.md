@@ -169,6 +169,18 @@ A counters session has 10 exercises drawn at random from a counter table (each c
 
 Nouns are given in English, so a learner can practise counters before meeting the words. Nothing is locked: counters are recommended from a unit of the N5 path, and a learner who has not reached it sees a short, friendly note they can dismiss ("This is beyond where you are on your path (recommended from N5, ...). Go ahead if you're curious!"). The session earns drill XP. It is not tied to path items, so it never adds review entries, moves review stages or completes path lessons.
 
+**Numbers, prices, times and dates practice**
+
+Japanese numbers group by 万 (ten thousand), not by thousands, and many readings change: さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, はっせん; 4円 is よえん. Clock times read 4時 よじ, 7時 しちじ, 9時 くじ, and 分 is ふん or ぷん by the number (いっぷん, にふん, さんぷん, ろっぷん, じゅっぷん). Months read 4月 しがつ, 7月 しちがつ, 9月 くがつ, and the days of the month 1 to 10, 14, 20 and 24 are irregular (ついたち, ふつか, よっか, ようか, はつか). The Library's "Practice" list offers "Numbers, prices, times and dates" for Japanese (FR-247).
+
+A session has 10 exercises from three sub-skills drawn at random (numbers, prices, clock times, dates, days of the week), each with a short teaching card of its rules, shown when the learner has not yet reached the recommended point (a learner beyond it gets the exercises without cards):
+
+- read a number, price, time, date or weekday in kana ("Read ¥1,280" → せんにひゃくはちじゅうえん; "Read 午後3時半" → ごごさんじはん);
+- say an English time, date or weekday in Japanese ("3:30 pm" → 午後3時半, 午後3時30分 or the kana; "April 8" → 4月8日 or しがつようか);
+- choose a reading against near-misses ("How do you read 8日?" ようか, not よっか or はちにち; "6分" ろっぷん, not ろくふん).
+
+Like counters, nothing is locked: the mode is recommended from an early unit of the N5 path, a learner who has not reached it sees the dismissible note, and the session earns drill XP without review entries or path progress.
+
 ## 7. Reviews
 
 Every item taught in a lesson enters a fixed-interval spaced-repetition ladder; answering correctly moves it up a stage, answering wrongly moves it down (PR-40 to PR-43).
