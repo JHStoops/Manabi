@@ -2094,9 +2094,10 @@ export async function startCharacterPracticeSession(
     }
     const state = await buildItemSetState(
       client,
-      learned,
+      // FR-252: a random set, not due ones first (practice never answers reviews).
+      learned.map((row) => ({ ...row, due: false })),
       await drawingOn(client, userId),
-      'No lesson teaches these characters yet',
+      'These characters have no practice exercises yet',
       learned.map(toItem),
     );
     return q.insertPracticeModeSession(
