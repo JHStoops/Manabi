@@ -124,6 +124,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-101 | Provide a vocabulary list searchable by Japanese, reading and English, filterable by level and stage | PR-32 | v1.0 |
 | FR-102 | Show each item's stage wherever the item appears as a tile | PR-42 | M2 |
 | FR-245 | Let a learner study words by topic: a grid of the course's topics (from the content pack, with each topic's learned and total words), a topic page with its words and their stages, and a 10-exercise practice session on the topic's words; words not yet learned are not locked, but get a teaching card first and a dismissible note says where the path teaches them; the session earns drill XP, moves a word's review stage only when it is due, and adds no review entries or path progress | PR-30 | v1.0 |
+| FR-251 | Let a learner keep private study lists per course (up to 50 per course, each named and holding up to 2,000 of the course's words, kanji, kana or grammar points), add and remove items, rename and delete lists, see each list's items with their stages (an item not yet learned shows where the path teaches it), and practise a list in a 10-exercise session on its learned items only; the session shows no teaching cards, earns drill XP, moves an item's review stage only when it is due, and adds no review entries or path progress | PR-32 | v1.0 |
 
 ### 3.7 Reviews
 
@@ -293,10 +294,10 @@ Performance targets assume the minimum server in section 2 and 10 learners activ
 | DR-04 | The XP ledger and review log shall be append-only; cached totals shall be rebuildable from them |
 | DR-05 | Timestamps shall be stored in UTC; each XP event shall also store the learner's local calendar date |
 | DR-06 | Language-specific item fields shall be stored as JSON validated against the plugin's schema on every write |
-| DR-07 | Deleting an account shall remove the user's sessions, progress, logs, notes, follows and nudges, and anonymize their answer reports |
+| DR-07 | Deleting an account shall remove the user's sessions, progress, logs, notes, study lists, follows and nudges, and anonymize their answer reports |
 | DR-08 | Expired sessions, invites, reset tokens and lesson sessions shall be purged by a scheduled job |
 | DR-09 | Imported data shall keep its source and dataset version; author overrides shall be stored separately from imported values |
-| DR-10 | A learner's export shall include profile, settings, lesson progress, item stages, XP history and notes in documented JSON |
+| DR-10 | A learner's export shall include profile, settings, lesson progress, item stages, XP history, notes and study lists in documented JSON |
 | DR-11 | Each imported sentence and its translation shall store, separately, the source sentence id, the owner's username (or none), the source URL, the licence, the dataset version and whether Manabi has edited it; an author edit to the text or translation shall set that flag |
 | DR-12 | A sentence's tiles shall be stored with it, each with surface text, base form, reading and linked item id where known, together with a review status (unreviewed, flagged or reviewed) and any grammar points detected at import. Authored exercise answer text shall store its tiles, in the same tile shape, in the exercise payload |
 | DR-13 | Each sentence shall store its vocabulary level (`vocab_level_code`: the highest level among its content words, set at import by the FR-235 coverage check and recomputed when its tiles change), its grammar level (`grammar_level_code`: the highest level among its detected grammar points, none when none is detected) and an optional author override of its challenge status (`challenge_override`: none means the status is derived by comparing `vocab_level_code` and `grammar_level_code`) |
@@ -354,6 +355,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-30, PR-31 | Word entries and kanji links | FR-100 |
 | PR-30 | Words in themed sets: study by topic | FR-245 |
 | PR-32 | Vocabulary dictionary | FR-101 |
+| PR-32 | Personal study lists | FR-251 |
 | PR-40 | Items enter reviews | FR-051, FR-110 |
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |
 | PR-42 | Strength and forecast | FR-102, FR-113, FR-116 |

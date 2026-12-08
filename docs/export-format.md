@@ -9,7 +9,7 @@ Rows name courses, lessons and items by their stable keys (`ja-en`, `ja-en:n5:u1
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `format` | `"manabi-export"` | Marks the file |
-| `version` | `1` | Format version |
+| `version` | `2` | Format version (2 added `studyLists`) |
 | `exportedAt` | timestamp | When the export was made |
 | `profile` | object | The account |
 | `settings` | object | Learner settings |
@@ -18,6 +18,7 @@ Rows name courses, lessons and items by their stable keys (`ja-en`, `ja-en:n5:u1
 | `itemStages` | array | Review stage of each item facet |
 | `xpHistory` | array | Every XP award |
 | `notes` | array | Private notes on items |
+| `studyLists` | array | The learner's study lists |
 
 ## `profile`
 
@@ -84,12 +85,21 @@ The learner settings exactly as `GET /api/v1/me` returns them (`learnerSettingsS
 | `body` | string | The note |
 | `updatedAt` | timestamp | Last change |
 
+## `studyLists[]`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `course` | key | The course the list belongs to |
+| `name` | string | The list's name |
+| `createdAt` | timestamp | When the list was made |
+| `items` | array of keys | The list's items, oldest added first |
+
 ## Example
 
 ```json
 {
   "format": "manabi-export",
-  "version": 1,
+  "version": 2,
   "exportedAt": "2026-12-04T09:30:00.000Z",
   "profile": {
     "username": "ann",
@@ -126,10 +136,13 @@ The learner settings exactly as `GET /api/v1/me` returns them (`learnerSettingsS
       "localDate": "2026-11-20"
     }
   ],
-  "notes": [{ "item": "ja:kanji:水", "body": "Three drops into a river", "updatedAt": "2026-11-20T08:25:00.000Z" }]
+  "notes": [{ "item": "ja:kanji:水", "body": "Three drops into a river", "updatedAt": "2026-11-20T08:25:00.000Z" }],
+  "studyLists": [
+    { "course": "ja-en", "name": "Tricky kanji", "createdAt": "2026-11-21T10:00:00.000Z", "items": ["ja:kanji:水"] }
+  ]
 }
 ```
 
 ## Deleting an account
 
-`DELETE /api/v1/me` with `{ "password": "..." }` deletes the account (FR-008, DR-07): its sessions, progress, review log, XP history, notes, follows and nudges go with it, its answer reports stay without the reporter, and the invite it accepted forgets the email address. The only enabled admin cannot delete their own account (409); make another admin first.
+`DELETE /api/v1/me` with `{ "password": "..." }` deletes the account (FR-008, DR-07): its sessions, progress, review log, XP history, notes, study lists, follows and nudges go with it, its answer reports stay without the reporter, and the invite it accepted forgets the email address. The only enabled admin cannot delete their own account (409); make another admin first.

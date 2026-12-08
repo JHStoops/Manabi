@@ -29,7 +29,7 @@ export function insertUser(db: Queryable, u: NewUser): Promise<UserRow> {
 
 /**
  * DR-07: deletes the account. Foreign keys remove the user's sessions, progress, logs, notes,
- * follows and nudges (ON DELETE CASCADE) and anonymize their answer reports (SET NULL).
+ * study lists, follows and nudges (ON DELETE CASCADE) and anonymize their answer reports (SET NULL).
  * Returns whether a row was deleted.
  */
 export async function deleteUser(db: Queryable, id: number): Promise<boolean> {
@@ -398,6 +398,20 @@ export function exportNotes(db: Queryable, userId: number) {
     `SELECT i.key AS item, n.body, n.updated_at AS "updatedAt"
        FROM user_notes n JOIN items i ON i.id = n.item_id
       WHERE n.user_id = $1 ORDER BY i.key`,
+    [userId],
+  );
+}
+
+/** FR-251: the learner's study lists with their item keys, oldest list first. */
+export function exportStudyLists(db: Queryable, userId: number) {
+  return query<{ course: string; name: string; createdAt: Date; items: string[] }>(
+    db,
+    `SELECT c.key AS course, l.name, l.created_at AS "createdAt",
+            -- text[]: pg returns an array of the stable_key domain as an unparsed string.
+            ARRAY(SELECT i.key::text FROM study_list_items li JOIN items i ON i.id = li.item_id
+                   WHERE li.list_id = l.id ORDER BY li.added_at, i.key) AS items
+       FROM study_lists l JOIN courses c ON c.id = l.course_id
+      WHERE l.user_id = $1 ORDER BY l.created_at, l.id`,
     [userId],
   );
 }

@@ -4,6 +4,7 @@ import type {
   LessonType,
   PracticeModeState,
   SentenceCredit,
+  StudyListState,
   TestOutState,
   TopicState,
   UnitChallengeState,
@@ -334,6 +335,106 @@ export function insertTopicSession(
      VALUES ($1, $2, $3, now() + interval '24 hours')
      RETURNING *`,
     [userId, topicId, state],
+  );
+}
+
+/** FR-251: the learner's own study list, with its course's language plugin. */
+export interface StudyListContextRow {
+  id: number;
+  name: string;
+  course_id: number;
+  plugin: string;
+}
+
+/** FR-251, NFR-14: the learner's own list; null for anyone else's. */
+export function findStudyList(
+  db: Queryable,
+  userId: number,
+  listId: number,
+): Promise<StudyListContextRow | null> {
+  return queryOne(
+    db,
+    `SELECT l.id, l.name, l.course_id, c.plugin
+       FROM study_lists l JOIN courses c ON c.id = l.course_id
+      WHERE l.id = $2 AND l.user_id = $1`,
+    [userId, listId],
+  );
+}
+
+/**
+ * FR-251: the list's active items the learner has learned (has review entries for) and a
+ * published lesson teaches, with that lesson (the first in path order, as for a drill) and
+ * whether a facet is due now. Owner decision on #293 (2026-12-07): unlearned items are never
+ * practised.
+ */
+export function listStudyListPracticeItems(
+  db: Queryable,
+  userId: number,
+  listId: number,
+): Promise<(ItemRow & { lesson_id: number; due: boolean })[]> {
+  return query(
+    db,
+    `SELECT i.*, t.lesson_id,
+            EXISTS (SELECT 1 FROM item_progress p
+                     WHERE p.user_id = $1 AND p.item_id = i.id AND p.due_at <= now()) AS due
+       FROM study_list_items sli
+       JOIN items i ON i.id = sli.item_id AND i.archived_at IS NULL
+       JOIN LATERAL (
+         SELECT l.id AS lesson_id
+           FROM lesson_items li
+           JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published'
+                         AND l.archived_at IS NULL
+           JOIN units u ON u.id = l.unit_id AND u.status = 'published' AND u.archived_at IS NULL
+           JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+          WHERE li.item_id = i.id
+          ORDER BY s.position, u.position, l.position
+          LIMIT 1) t ON true
+      WHERE sli.list_id = $2
+        AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)
+      ORDER BY sli.added_at, i.id`,
+    [userId, listId],
+  );
+}
+
+/** Serializes list session start-or-resume per learner and list, so two starts make one. */
+export async function lockStudyListSessions(db: Queryable, userId: number, listId: number) {
+  await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `study_list_session:${userId}:${listId}`,
+  ]);
+}
+
+/** FR-251, FR-050: the learner's newest unexpired session on the list, kept 24 more hours. */
+export function resumeOpenStudyListSession(
+  db: Queryable,
+  userId: number,
+  listId: number,
+): Promise<LessonSessionRow | null> {
+  return queryOne<LessonSessionRow>(
+    db,
+    `UPDATE lesson_sessions
+        SET expires_at = now() + interval '24 hours', updated_at = now()
+      WHERE id = (SELECT id FROM lesson_sessions
+                   WHERE user_id = $1 AND study_list_id = $2 AND expires_at > now()
+                   ORDER BY id DESC
+                   LIMIT 1)
+      RETURNING *`,
+    [userId, listId],
+  );
+}
+
+/** FR-251, FR-050: a new list practice session, resumable for 24 hours. */
+export function insertStudyListSession(
+  db: Queryable,
+  userId: number,
+  listId: number,
+  state: StudyListState,
+): Promise<LessonSessionRow> {
+  return insertReturning<LessonSessionRow>(
+    db,
+    `INSERT INTO lesson_sessions (user_id, study_list_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
+     RETURNING *`,
+    [userId, listId, state],
   );
 }
 
