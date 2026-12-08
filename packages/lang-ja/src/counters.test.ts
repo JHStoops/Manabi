@@ -94,7 +94,7 @@ describe('counters practice mode', () => {
   const exercises = Array.from({ length: 150 }, () => countersMode.generate(10).exercises).flat();
 
   it('is listed by the plugin with a recommended place on the path', () => {
-    expect(japanese.practiceModes).toEqual([countersMode]);
+    expect(japanese.practiceModes).toContain(countersMode);
     expect(countersMode.id).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(countersMode.recommendedFrom).toEqual({ levelCode: 'N5', unit: 3 });
   });

@@ -349,12 +349,16 @@ export async function lockPracticeModeSessions(
   ]);
 }
 
-/** FR-246, FR-050: the learner's newest unexpired session on the mode, kept 24 more hours. */
+/**
+ * FR-246, FR-050: the learner's newest unexpired session on the mode with the same picked options
+ * (FR-247; none for a mode without options), kept 24 more hours. Another pick starts a new one.
+ */
 export function resumeOpenPracticeModeSession(
   db: Queryable,
   userId: number,
   courseId: number,
   mode: string,
+  options: readonly string[],
 ): Promise<LessonSessionRow | null> {
   return queryOne<LessonSessionRow>(
     db,
@@ -362,11 +366,82 @@ export function resumeOpenPracticeModeSession(
         SET expires_at = now() + interval '24 hours', updated_at = now()
       WHERE id = (SELECT id FROM lesson_sessions
                    WHERE user_id = $1 AND course_id = $2 AND practice_mode = $3
+                     AND COALESCE(state->'options', '[]'::jsonb) = $4::jsonb
                      AND expires_at > now()
                    ORDER BY id DESC
                    LIMIT 1)
       RETURNING *`,
-    [userId, courseId, mode],
+    [userId, courseId, mode, JSON.stringify(options)],
+  );
+}
+
+/** FR-247: which of these course items the learner has learned (has review entries for). */
+export function listLearnedItemKeys(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  keys: readonly string[],
+): Promise<{ key: string }[]> {
+  return query(
+    db,
+    `SELECT i.key FROM items i
+      WHERE i.course_id = $2 AND i.key = ANY($3::text[])
+        AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)`,
+    [userId, courseId, keys],
+  );
+}
+
+/**
+ * FR-247: where the path first teaches any of these course items (published lessons, path
+ * order), or null when no lesson teaches one.
+ */
+export function findFirstPathPlace(
+  db: Queryable,
+  courseId: number,
+  keys: readonly string[],
+): Promise<{ level_code: string; unit_title: string } | null> {
+  return queryOne(
+    db,
+    `SELECT s.level_code, u.title AS unit_title
+       FROM items i
+       JOIN lesson_items li ON li.item_id = i.id
+       JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published' AND l.archived_at IS NULL
+       JOIN units u ON u.id = l.unit_id AND u.status = 'published' AND u.archived_at IS NULL
+       JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+      WHERE i.course_id = $1 AND i.key = ANY($2::text[])
+      ORDER BY s.position, u.position, l.position
+      LIMIT 1`,
+    [courseId, keys],
+  );
+}
+
+/**
+ * FR-247: up to `limit` active course items of these types for a practice mode to draw on, with
+ * whether the learner has learned each (has review entries): learned first, then in path order
+ * of their level's section (items of no section's level last), at random within each.
+ */
+// shortcut: a learner with more learned items than `limit` gets a random subset; page through
+// them if a mode ever needs every one.
+export function listPracticeCandidates(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  types: readonly string[],
+  limit: number,
+): Promise<(ItemRow & { learned: boolean })[]> {
+  return query(
+    db,
+    `SELECT i.*,
+            EXISTS (SELECT 1 FROM item_progress p
+                     WHERE p.user_id = $1 AND p.item_id = i.id) AS learned,
+            (SELECT min(s.position) FROM sections s
+              WHERE s.course_id = i.course_id AND s.level_code = i.level_code
+                AND s.archived_at IS NULL) AS level_position
+       FROM items i
+      WHERE i.course_id = $2 AND i.type = ANY($3::text[]) AND i.archived_at IS NULL
+      ORDER BY learned DESC, level_position NULLS LAST, random()
+      LIMIT $4`,
+    [userId, courseId, types, limit],
   );
 }
 

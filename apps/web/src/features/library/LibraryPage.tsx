@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
+import { css, type Theme } from '@emotion/react';
 import styled from '@emotion/styled';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { PracticeModeEntry } from '@manabi/core';
 import { useFeatures } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
+import { Button } from '../../ui';
 
 // FR-241, IF-03: the Library landing page. One large tappable entry per area, stacked on phones
 // and in columns from 768 px.
@@ -22,30 +24,106 @@ const Entries = styled.ul`
   }
 `;
 
-const Entry = styled(Link)`
-  ${({ theme }) => tapTarget(theme)};
+const entryStyle = (theme: Theme) => css`
+  ${tapTarget(theme)};
   display: block;
   box-sizing: border-box;
   height: 100%;
-  padding: ${({ theme }) => theme.spacing(4)};
-  color: ${({ theme }) => theme.colors.text};
+  padding: ${theme.spacing(4)};
+  color: ${theme.colors.text};
   text-decoration: none;
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.medium};
+  background: ${theme.colors.surface};
+  border: 1px solid ${theme.colors.border};
+  border-radius: ${theme.radii.medium};
   strong {
     display: block;
-    font-size: ${({ theme }) => theme.fontSizes.body};
+    font-size: ${theme.fontSizes.body};
   }
   span {
-    color: ${({ theme }) => theme.colors.textMuted};
-    font-size: ${({ theme }) => theme.fontSizes.small};
+    color: ${theme.colors.textMuted};
+    font-size: ${theme.fontSizes.small};
   }
 `;
+
+const Entry = styled(Link)(({ theme }) => entryStyle(theme));
 
 const PracticeModes = styled.section`
   margin-top: ${({ theme }) => theme.spacing(6)};
 `;
+
+// FR-247: a mode with a picker is a panel, not a link: it starts from its Start button.
+const Panel = styled.div(({ theme }) => entryStyle(theme));
+
+const Picks = styled.fieldset`
+  border: 0;
+  margin: ${({ theme }) => theme.spacing(3)} 0;
+  padding: 0;
+  legend {
+    padding: 0;
+    margin-bottom: ${({ theme }) => theme.spacing(2)};
+  }
+`;
+
+const Pick = styled.label`
+  ${({ theme }) => tapTarget(theme)};
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)};
+  color: ${({ theme }) => theme.colors.text};
+  span {
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+`;
+
+/**
+ * FR-247 (owner decision on #289): a mode's options as checkboxes, the learned ones ticked; any
+ * may be ticked (nothing is locked). Start plays the session with the ticked options.
+ */
+function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; courseId: number }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [picked, setPicked] = useState(
+    () => new Set(mode.options.filter((o) => o.learned).map((o) => o.id)),
+  );
+  const toggle = (id: string, on: boolean) =>
+    setPicked((old) => {
+      const next = new Set(old);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  const start = () => {
+    const ids = mode.options.filter((o) => picked.has(o.id)).map((o) => o.id);
+    const search = new URLSearchParams({ options: ids.join(',') });
+    navigate(`/practice/${courseId}/${encodeURIComponent(mode.id)}?${search}`, {
+      state: { from: pathname },
+    });
+  };
+  return (
+    <Panel>
+      <strong>{mode.title}</strong>
+      <span>{mode.description}</span>
+      <Picks>
+        <legend>{t('practiceModes.pick')}</legend>
+        {mode.options.map((option) => (
+          <Pick key={option.id}>
+            <input
+              type="checkbox"
+              checked={picked.has(option.id)}
+              onChange={(e) => toggle(option.id, e.target.checked)}
+            />
+            {option.label}
+            {!option.learned && <span>{t('practiceModes.notLearned')}</span>}
+          </Pick>
+        ))}
+      </Picks>
+      <Button type="button" disabled={picked.size === 0} onClick={start}>
+        {t('practiceModes.start')}
+      </Button>
+    </Panel>
+  );
+}
 
 /**
  * FR-246: one entry per practice mode the active course's plugin offers; none (and no heading)
@@ -81,13 +159,17 @@ function PracticeModeEntries() {
       <Entries>
         {modes.map((mode) => (
           <li key={mode.id}>
-            <Entry
-              to={`/practice/${activeCourseId}/${encodeURIComponent(mode.id)}`}
-              state={{ from: pathname }}
-            >
-              <strong>{mode.title}</strong>
-              <span>{mode.description}</span>
-            </Entry>
+            {mode.options.length > 0 ? (
+              <PracticeModePicker mode={mode} courseId={activeCourseId!} />
+            ) : (
+              <Entry
+                to={`/practice/${activeCourseId}/${encodeURIComponent(mode.id)}`}
+                state={{ from: pathname }}
+              >
+                <strong>{mode.title}</strong>
+                <span>{mode.description}</span>
+              </Entry>
+            )}
           </li>
         ))}
       </Entries>

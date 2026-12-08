@@ -4031,7 +4031,7 @@
       "get": {
         "summary": "The practice modes the course's language plugin offers",
         "tags": ["courses"],
-        "description": "In the plugin's order; empty when the plugin has none. `beyond` says where the path recommends a mode the caller has not reached; nothing is locked. 404 when the caller is not enrolled in the course.",
+        "description": "In the plugin's order; empty when the plugin has none. `beyond` says where the path recommends a mode the caller has not reached; nothing is locked. `options` (FR-247) are what the caller may pick before starting, each `learned` when the caller has learned what teaches it. 404 when the caller is not enrolled in the course.",
         "parameters": [
           {
             "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
@@ -4068,9 +4068,22 @@
                             },
                             "required": ["levelCode", "unitTitle"],
                             "additionalProperties": false
+                          },
+                          "options": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+                                "label": { "type": "string", "minLength": 1 },
+                                "learned": { "type": "boolean" }
+                              },
+                              "required": ["id", "label", "learned"],
+                              "additionalProperties": false
+                            }
                           }
                         },
-                        "required": ["id", "title", "description", "beyond"],
+                        "required": ["id", "title", "description", "beyond", "options"],
                         "additionalProperties": false
                       }
                     }
@@ -4248,12 +4261,24 @@
       "post": {
         "summary": "Start a 10-exercise practice mode session, or resume the unexpired one",
         "tags": ["courses"],
-        "description": "Exercises the course's language plugin generates for the mode. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time returns it. 404 for an unknown mode or a course the caller is not enrolled in.",
+        "description": "Exercises the course's language plugin generates for the mode. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time with the same `options` returns it. A mode with options (FR-247) needs `options`, the picked option ids; a mode without takes none (400 otherwise, and for unknown ids). 404 for an unknown mode or a course the caller is not enrolled in.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "nullable": true, "type": "object", "properties": {} }
+              "schema": {
+                "nullable": true,
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "type": "array",
+                    "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+                  }
+                },
+                "additionalProperties": false
+              }
             }
           }
         },
@@ -4288,6 +4313,19 @@
                           "reading": { "nullable": true, "type": "string" },
                           "meaning": { "nullable": true, "type": "string" },
                           "spoken": { "type": "string" },
+                          "formation": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "wordType": { "type": "string" },
+                                "form": { "type": "string" },
+                                "example": { "type": "string" }
+                              },
+                              "required": ["wordType", "form", "example"],
+                              "additionalProperties": false
+                            }
+                          },
                           "before": { "default": 0, "type": "number", "enum": [0] }
                         },
                         "required": ["term", "reading", "meaning", "spoken", "before"],
@@ -4336,6 +4374,11 @@
                       "required": ["levelCode", "unitTitle"],
                       "additionalProperties": false
                     },
+                    "options": {
+                      "default": [],
+                      "type": "array",
+                      "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+                    },
                     "id": {
                       "type": "integer",
                       "minimum": 0,
@@ -4362,6 +4405,7 @@
                     "exercises",
                     "practiceMode",
                     "beyond",
+                    "options",
                     "id",
                     "courseId",
                     "modeId",

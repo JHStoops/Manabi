@@ -58,6 +58,7 @@ import type {
   PracticeModeCompletion,
   PracticeModeList,
   PracticeModeSession,
+  PracticeModeStart,
   SessionExercise,
   TeachingCardFacet,
   TestOutCompletion,
@@ -1589,14 +1590,48 @@ export async function listPracticeModes(
   if (modes.length === 0) return { modes: [] };
   const path = await getPath(db, userId, courseId, false, challengeMinSentences);
   return {
-    modes: modes.map((mode) => ({
-      id: mode.id,
-      title: mode.title,
-      description: mode.description,
-      beyond: modeBeyond(path, mode),
-    })),
+    modes: await Promise.all(
+      modes.map(async (mode) => {
+        const learned = await learnedOptions(db, userId, courseId, mode);
+        return {
+          id: mode.id,
+          title: mode.title,
+          description: mode.description,
+          beyond: modeBeyond(path, mode),
+          options: (mode.options ?? []).map((o) => ({
+            id: o.id,
+            label: o.label,
+            learned: learned.has(o.id),
+          })),
+        };
+      }),
+    ),
   };
 }
+
+/**
+ * FR-247 (owner decision on #289): the ids of the mode's options whose teaching item (a grammar
+ * point) the learner has learned, which the picker ticks by default. Nothing is locked.
+ */
+async function learnedOptions(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  mode: PracticeMode,
+): Promise<Set<string>> {
+  const options = mode.options ?? [];
+  const keys = options.flatMap((o) => o.teachingItemKey ?? []);
+  if (keys.length === 0) return new Set();
+  const learned = new Set(
+    (await q.listLearnedItemKeys(db, userId, courseId, keys)).map((r) => r.key),
+  );
+  return new Set(
+    options.filter((o) => o.teachingItemKey && learned.has(o.teachingItemKey)).map((o) => o.id),
+  );
+}
+
+/** FR-247: the most candidate items a mode with options is given (learned ones first). */
+const PRACTICE_CANDIDATES = 1000;
 
 /**
  * FR-246, FR-050: the learner's unexpired session on the course's practice mode, or a new one of
@@ -1607,20 +1642,57 @@ export async function startPracticeModeSession(
   userId: ScopedUserId,
   courseId: number,
   modeId: string,
+  body: PracticeModeStart,
   challengeMinSentences: number,
 ): Promise<PracticeModeSession> {
   const { course, plugin } = await enrolledCourse(db, userId, courseId);
   const mode = plugin.practiceModes?.find((m) => m.id === modeId);
   if (!mode) throw new AppError('not_found', 'Practice mode not found');
-  const beyond = modeBeyond(
-    await getPath(db, userId, courseId, false, challengeMinSentences),
-    mode,
-  );
-  const { exercises, cards } = mode.generate(DRILL_EXERCISES);
+  // FR-247: a mode with options needs a pick of known ones; a mode without takes none.
+  const options = mode.options ?? [];
+  const ids = body?.options;
+  if (options.length === 0 && ids) {
+    throw new AppError('bad_request', 'This practice mode takes no options');
+  }
+  if (options.length > 0 && !ids) throw new AppError('bad_request', 'Pick at least one option');
+  const unknown = ids?.filter((id) => !options.some((o) => o.id === id)) ?? [];
+  if (unknown.length > 0) {
+    throw new AppError('bad_request', 'Unknown practice mode options', { unknown });
+  }
+  // In the mode's order, so the same pick in any order resumes the same session.
+  const picked = options.filter((o) => ids?.includes(o.id));
+  const learned = await learnedOptions(db, userId, courseId, mode);
+  const unlearned = picked.filter((o) => !learned.has(o.id));
+  let beyond = modeBeyond(await getPath(db, userId, courseId, false, challengeMinSentences), mode);
+  // Owner decision on #289: a picked option not learned yet says where the path teaches it.
+  // shortcut: an option whose teaching item no published lesson teaches shows no notice (its
+  // card still teaches it); name the section alone if that turns out confusing.
+  if (!beyond && unlearned.length > 0) {
+    const keys = unlearned.flatMap((o) => o.teachingItemKey ?? []);
+    const place = keys.length > 0 ? await q.findFirstPathPlace(db, courseId, keys) : null;
+    beyond = place && { levelCode: place.level_code, unitTitle: place.unit_title };
+  }
+  const context =
+    picked.length > 0
+      ? {
+          options: picked.map((o) => ({ id: o.id, learned: learned.has(o.id) })),
+          items: (
+            await q.listPracticeCandidates(
+              db,
+              userId,
+              courseId,
+              [...new Set(picked.flatMap((o) => o.itemTypes))],
+              PRACTICE_CANDIDATES,
+            )
+          ).map((r) => ({ item: toItem(r), learned: r.learned })),
+        }
+      : undefined;
+  const { exercises, cards } = mode.generate(DRILL_EXERCISES, context);
+  const pickedIds = picked.map((o) => o.id);
   const row = await withTransaction(db, async (client) => {
     await q.lockPracticeModeSessions(client, userId, courseId, mode.id);
     return (
-      (await q.resumeOpenPracticeModeSession(client, userId, courseId, mode.id)) ??
+      (await q.resumeOpenPracticeModeSession(client, userId, courseId, mode.id, pickedIds)) ??
       q.insertPracticeModeSession(
         client,
         userId,
@@ -1628,10 +1700,12 @@ export async function startPracticeModeSession(
         mode.id,
         practiceModeStateSchema.parse({
           practiceMode: true,
-          // FR-041: not reached on the path yet, so the plugin's cards teach first.
-          teachingCards: beyond ? cards : [],
+          // FR-041: not reached on the path yet, so the plugin's cards teach first. A mode with
+          // options (FR-247) only has cards for picked options not learned, always shown.
+          teachingCards: beyond || context ? cards : [],
           exercises,
           beyond,
+          options: pickedIds,
         }),
       )
     );

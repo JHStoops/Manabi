@@ -2,6 +2,7 @@ import type { LanguagePlugin } from '@manabi/core';
 import { annotate } from './annotate';
 import { checkAnswer, normalizeAnswer } from './answer';
 import { convertInput } from './convertInput';
+import { conjugationMode } from './conjugationPractice';
 import { countersMode } from './counters';
 import { tileForms, wantedForms } from './coverage';
 import { detectGrammar } from './grammar';
@@ -78,8 +79,8 @@ export const japanese: LanguagePlugin = {
   wantedForms,
   tileForms,
   detectGrammar,
-  // #290: counter practice.
-  practiceModes: [countersMode],
+  // #290: counter practice; FR-247 (#289): conjugation practice.
+  practiceModes: [countersMode, conjugationMode],
 };
 
 export default japanese;

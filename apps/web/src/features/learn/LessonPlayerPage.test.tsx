@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import type {
@@ -1127,6 +1127,7 @@ describe('LessonPlayerPage practice mode', () => {
     expiresAt: '2026-11-24T00:00:00.000Z',
     plugin: 'ja',
     beyond: null,
+    options: [],
     teachingCards: [],
     exercises: Array.from({ length: 10 }, (_, i) => ({
       type: TEST_EXERCISE_TYPE,
@@ -1216,6 +1217,60 @@ describe('LessonPlayerPage practice mode', () => {
     expect(screen.queryByText('Reading')).toBeNull();
     fireEvent.click(button('Next'));
     expect(await screen.findByText('Type m0')).toBeTruthy();
+  });
+
+  // FR-247: the options picked on the Library page ride in the query and start the session.
+  it('starts a session with the picked option ids from the URL', async () => {
+    const api = show(
+      jest.fn(() => Promise.resolve(mode)),
+      '/practice/4/conjugation?options=te,ta',
+    );
+    await screen.findByRole('heading', { name: 'Counters' });
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/courses/{id}/practice-modes/{mode}/session', {
+      params: { path: { id: '4', mode: 'conjugation' } },
+      body: { options: ['te', 'ta'] },
+    });
+  });
+
+  it('shows the formation table of an unlearned form, with its note, before the exercises', async () => {
+    start({
+      ...mode,
+      beyond: { levelCode: 'N5', unitTitle: 'Verbs' },
+      options: ['te'],
+      teachingCards: [
+        {
+          term: 'Te-form',
+          reading: null,
+          meaning: null,
+          spoken: '',
+          before: 0,
+          formation: [
+            { wordType: 'る-verb', form: 'る → て', example: '食べる → 食べて (たべて)' },
+            { wordType: 'irregular', form: 'く → って', example: '行く → 行って (いって)' },
+          ],
+        },
+      ],
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Got it' }));
+    fireEvent.click(button('Start'));
+    expect(await screen.findByRole('heading', { name: 'New item 1 of 1' })).toBeTruthy();
+    const table = screen.getByRole('table');
+    expect(within(table).getAllByRole('row')).toHaveLength(3);
+    expect(within(table).getByRole('rowheader', { name: 'irregular' })).toBeTruthy();
+    expect(within(table).getByText('行く → 行って (いって)').getAttribute('lang')).toBe('ja');
+    fireEvent.click(button('Next'));
+    expect(await screen.findByText('Type m0')).toBeTruthy();
+  });
+
+  it('shows the formation cards with no note when the pick has no unit beyond (always shown)', async () => {
+    start({
+      ...mode,
+      options: ['te'],
+      teachingCards: [{ term: 'Te-form', reading: null, meaning: null, spoken: '', before: 0 }],
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    expect(await screen.findByRole('heading', { name: 'New item 1 of 1' })).toBeTruthy();
+    expect(screen.queryByRole('table')).toBeNull();
   });
 
   it('shows the API problem when the session cannot start', async () => {
@@ -1358,6 +1413,7 @@ describe('LessonPlayerPage answer reports', () => {
       expiresAt: '2026-11-24T00:00:00.000Z',
       plugin: 'ja',
       beyond: null,
+      options: [],
       teachingCards: [],
       exercises: Array.from({ length: 10 }, (_, i) => typed(i)),
     };

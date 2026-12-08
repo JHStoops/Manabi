@@ -198,12 +198,48 @@ export interface PracticeMode {
   description: string;
   recommendedFrom: PracticeModeRecommendedFrom;
   /**
+   * FR-247 (#289): what the learner picks before starting (conjugation forms, say), in menu order.
+   * Absent or empty: the mode has no picker and `generate` gets no context.
+   */
+  options?: readonly PracticeModeOption[];
+  /**
    * `count` exercises of registered types (FR-094: a drill is 10), each graded from its payload
    * alone. Random: whoever starts the session stores them, so the server re-grades the same ones.
    * `cards` teach what the exercises use; FR-041: a learner who has not reached
-   * `recommendedFrom` sees them first, so nothing is quizzed cold.
+   * `recommendedFrom` sees them first, so nothing is quizzed cold. A mode with `options` gets the
+   * learner's pick in `context` and returns cards only for what the learner has not learned; they
+   * are always shown.
    */
-  generate(count: number): { exercises: Exercise[]; cards: TeachingCardFields[] };
+  generate(
+    count: number,
+    context?: PracticeModeContext,
+  ): { exercises: Exercise[]; cards: TeachingCardFields[] };
+}
+
+/** FR-247 (#289): one thing a learner may pick for a practice mode, e.g. a conjugation form. */
+export interface PracticeModeOption {
+  /** Stable id, unique within the mode, no whitespace, e.g. "te". */
+  id: string;
+  /** Shown as given (plugin text in the base language), e.g. "Te-form". */
+  label: string;
+  /**
+   * Stable key of the item (a grammar point) that teaches the option; the learner has learned the
+   * option once that item has review entries. Null: nothing teaches it, so it is never learned.
+   */
+  teachingItemKey: string | null;
+  /** Item types the option applies to, e.g. ["word"]: the server loads these as candidates. */
+  itemTypes: readonly string[];
+}
+
+/** FR-247 (#289): what a mode with `options` generates from. */
+export interface PracticeModeContext {
+  /** The picked options (at least one), in the mode's order, each with whether it is learned. */
+  options: readonly { id: string; learned: boolean }[];
+  /**
+   * Active items of the picked options' item types, learned ones (with review entries) first.
+   * Not every one fits (a noun has no te-form): the plugin keeps the ones it can use.
+   */
+  items: readonly { item: Item; learned: boolean }[];
 }
 
 /**

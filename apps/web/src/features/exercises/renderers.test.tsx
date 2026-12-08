@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
@@ -434,6 +434,19 @@ describe('EX-10 conjugate renderer', () => {
     fireEvent.change(input, { target: { value: 'tabeta' } });
     expect(result()).toEqual({ result: 'wrong', feedback: '食べて' });
     expect(getComputedStyle(input).minHeight).toBe('44px');
+  });
+
+  it('shows an unlearned word meaning under the word, named by the field; none otherwise (FR-247)', async () => {
+    renderExercise({
+      type: CONJUGATE_TYPE,
+      payload: { ...(conjugate.payload as object), meaning: 'to eat' },
+    });
+    expect(await screen.findByText('to eat')).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Te-form 食べる to eat' })).toBeTruthy();
+    cleanup();
+    renderExercise(conjugate);
+    await screen.findByRole('textbox', { name: 'Te-form 食べる' });
+    expect(screen.queryByText('to eat')).toBeNull();
   });
 });
 
