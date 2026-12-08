@@ -4,6 +4,7 @@ import { checkAnswer, normalizeAnswer } from './answer';
 import { convertInput } from './convertInput';
 import { conjugationMode } from './conjugationPractice';
 import { countersMode } from './counters';
+import { numbersMode } from './numbers';
 import { tileForms, wantedForms } from './coverage';
 import { detectGrammar } from './grammar';
 import { generators } from './generators';
@@ -79,8 +80,9 @@ export const japanese: LanguagePlugin = {
   wantedForms,
   tileForms,
   detectGrammar,
-  // #290: counter practice; FR-249 (#289): conjugation practice.
-  practiceModes: [countersMode, conjugationMode],
+  // #290: counter practice; #292: numbers, prices, times and dates; FR-249 (#289): conjugation
+  // practice.
+  practiceModes: [countersMode, numbersMode, conjugationMode],
 };
 
 export default japanese;

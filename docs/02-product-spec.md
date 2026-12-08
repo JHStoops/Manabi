@@ -167,9 +167,21 @@ A counters session has 10 exercises drawn at random from a counter table (each c
 
 Nouns are given in English, so a learner can practise counters before meeting the words. Nothing is locked: counters are recommended from a unit of the N5 path, and a learner who has not reached it sees a short, friendly note they can dismiss ("This is beyond where you are on your path (recommended from N5, ...). Go ahead if you're curious!"). The session earns drill XP. It is not tied to path items, so it never adds review entries, moves review stages or completes path lessons.
 
+**Numbers, prices, times and dates practice**
+
+Japanese numbers group by 万 (ten thousand), not by thousands, and many readings change: さんびゃく, ろっぴゃく, はっぴゃく, さんぜん, はっせん; 4円 is よえん. Clock times read 4時 よじ, 7時 しちじ, 9時 くじ, and 分 is ふん or ぷん by the number (いっぷん, にふん, さんぷん, ろっぷん, じゅっぷん). Months read 4月 しがつ, 7月 しちがつ, 9月 くがつ, and the days of the month 1 to 10, 14, 20 and 24 are irregular (ついたち, ふつか, よっか, ようか, はつか). The Library's "Practice" list offers "Numbers, prices, times and dates" for Japanese (FR-247).
+
+A session has 10 exercises from three sub-skills drawn at random (numbers, prices, clock times, dates, days of the week), each with a short teaching card of its rules, shown when the learner has not yet reached the recommended point (a learner beyond it gets the exercises without cards):
+
+- read a number, price, time, date or weekday in kana ("Read ¥1,280" → せんにひゃくはちじゅうえん; "Read 午後3時半" → ごごさんじはん);
+- say an English time, date or weekday in Japanese ("3:30 pm" → 午後3時半, 午後3時30分 or the kana; "April 8" → 4月8日 or しがつようか);
+- choose a reading against near-misses ("How do you read 8日?" ようか, not よっか or はちにち; "6分" ろっぷん, not ろくふん).
+
+Like counters, nothing is locked: the mode is recommended from an early unit of the N5 path, a learner who has not reached it sees the dismissible note, and the session earns drill XP without review entries or path progress.
+
 **Conjugation practice**
 
-"Conjugation" is the second Japanese entry under "Practice" (FR-249). Its entry lists the conjugation forms as checkboxes (polite ます, ません and ました; te-form; plain past た; plain negative ない and なかった) with a Start button. Forms whose grammar point the learner has learned are ticked by default; any other form can be ticked too and is marked "not yet learned". Nothing is locked. A session has 10 exercises, each an EX-10 conjugate exercise in the forward direction only: a verb or adjective and a form, and the learner types the conjugation (食べる, te-form → 食べて). The picked forms take turns. Words come from the learner's learned verbs and adjectives; when there are too few, words not learned yet (path order) and then a built-in set (one per verb class, with する, 来る and 行く) fill in, shown with their meaning. A wrong answer shows the correct form and its rule ("う-verb: む → んで").
+"Conjugation" is the third Japanese entry under "Practice" (FR-249). Its entry lists the conjugation forms as checkboxes (polite ます, ません and ました; te-form; plain past た; plain negative ない and なかった) with a Start button. Forms whose grammar point the learner has learned are ticked by default; any other form can be ticked too and is marked "not yet learned". Nothing is locked. A session has 10 exercises, each an EX-10 conjugate exercise in the forward direction only: a verb or adjective and a form, and the learner types the conjugation (食べる, te-form → 食べて). The picked forms take turns. Words come from the learner's learned verbs and adjectives; when there are too few, words not learned yet (path order) and then a built-in set (one per verb class, with する, 来る and 行く) fill in, shown with their meaning. A wrong answer shows the correct form and its rule ("う-verb: む → んで").
 
 Each picked form not learned yet starts the session with its formation table as a teaching card (one row per verb and adjective class, with an example), and the intro shows the dismissible "beyond where you are on your path" note when the path teaches the form further on. The session earns drill XP and, like counters, never adds review entries, moves review stages or completes path lessons. Starting again within 24 hours with the same forms resumes the session; a different pick starts a new one.
 
