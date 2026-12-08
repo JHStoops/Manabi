@@ -235,6 +235,36 @@ describeWithDb('answer reports API', () => {
     ).toEqual([{ item_id: items[1]!.id, lesson_id: null, origin: 'pinned' }]);
   });
 
+  it('files a report from a study list session on the item its exercise was made for (FR-250)', async () => {
+    const learner = await signIn('learner');
+    const items = await sql<{ id: number; key: string }>(`SELECT id, key FROM items ORDER BY key`);
+    const [list] = await sql(
+      `INSERT INTO study_lists (user_id, course_id, name)
+       SELECT u.id, i.course_id, 'Mine' FROM users u, items i WHERE u.username = 'learner' LIMIT 1
+       RETURNING id`,
+    );
+    const exercises = items.map((i) => ({
+      type: 'typed_answer',
+      payload: {
+        prompt: `Meaning of ${i.key}`,
+        answerLanguage: 'base',
+        accept: [{ text: 'water', tiles: [] }],
+      },
+    }));
+    const [row] = await sql(
+      `INSERT INTO lesson_sessions (user_id, study_list_id, state, expires_at)
+       SELECT u.id, $1, $2, now() + interval '24 hours' FROM users u WHERE username = 'learner'
+       RETURNING id`,
+      [list!.id, { studyList: true, exercises, itemIds: items.map((i) => i.id) }],
+    );
+
+    const filed = await report(learner, row!.id, exercises[1] as SessionExercise, 'H2O');
+    expect(filed.statusCode).toBe(201);
+    expect(await reportRows()).toEqual([
+      { exercise_id: null, item_id: items[1]!.id, lesson_id: null },
+    ]);
+  });
+
   it('links a report on a stored exercise to it', async () => {
     const learner = await signIn('learner');
     const session = await startLesson(learner);

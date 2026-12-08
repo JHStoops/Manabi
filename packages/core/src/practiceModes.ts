@@ -23,6 +23,13 @@ export const practiceModeSchema = z.object({
   description: z.string(),
   /** Where the path recommends the mode, when the learner has not reached it; null otherwise. */
   beyond: drillBeyondSchema.nullable(),
+  /**
+   * FR-249 (#289): what the learner picks before starting, in the plugin's order; empty for a
+   * mode without a picker. `learned`: the learner has learned what teaches it (ticked by default).
+   */
+  options: z.array(
+    z.object({ id: practiceModeIdSchema, label: nonEmptyTextSchema, learned: z.boolean() }),
+  ),
 });
 export type PracticeModeEntry = z.infer<typeof practiceModeSchema>;
 
@@ -34,6 +41,16 @@ export type PracticeModeList = z.infer<typeof practiceModeListSchema>;
 export const practiceModeParamsSchema = z.object({ id: idParamSchema, mode: practiceModeIdSchema });
 
 /**
+ * FR-249 (#289): the start body. A mode with options needs `options`, the picked option ids (any
+ * of them, learned or not: nothing is locked); a mode without options takes none.
+ */
+export const practiceModeStartSchema = z
+  .object({ options: z.array(practiceModeIdSchema).min(1).max(64).optional() })
+  .strict()
+  .nullish();
+export type PracticeModeStart = z.infer<typeof practiceModeStartSchema>;
+
+/**
  * FR-041: a teaching card the plugin made (`TeachingCardFields`, shown as given), before the first
  * exercise. Not an item card: a practice mode teaches no path item.
  */
@@ -42,6 +59,10 @@ export const practiceModeCardSchema = z.object({
   reading: z.string().nullable(),
   meaning: z.string().nullable(),
   spoken: z.string(),
+  /** FR-090, FR-249: a formation table (a conjugation form's rules); absent for other cards. */
+  formation: z
+    .array(z.object({ wordType: z.string(), form: z.string(), example: z.string() }))
+    .optional(),
   before: z.literal(0).default(0),
 });
 export type PracticeModeCard = z.infer<typeof practiceModeCardSchema>;
@@ -49,13 +70,16 @@ export type PracticeModeCard = z.infer<typeof practiceModeCardSchema>;
 /**
  * What `lesson_sessions.state` holds for a practice mode session: 10 exercises the plugin made,
  * graded from their payloads alone. `teachingCards` are the plugin's cards when `beyond` is set
- * (FR-041), else empty.
+ * (FR-041), else empty; a mode with options always shows its cards (FR-249: they teach only the
+ * picked options the learner has not learned).
  */
 export const practiceModeStateSchema = lessonSessionStateSchema.extend({
   practiceMode: z.literal(true),
   teachingCards: z.array(practiceModeCardSchema),
   exercises: z.array(sessionExerciseSchema).length(DRILL_EXERCISES),
   beyond: drillBeyondSchema.nullable(),
+  /** FR-249: the picked option ids, in the mode's order; part of the resume key. */
+  options: z.array(practiceModeIdSchema).default([]),
 });
 export type PracticeModeState = z.infer<typeof practiceModeStateSchema>;
 

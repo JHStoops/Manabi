@@ -5,6 +5,7 @@ import type {
   LessonType,
   PracticeModeState,
   SentenceCredit,
+  StudyListState,
   TestOutState,
   TopicState,
   UnitChallengeState,
@@ -363,6 +364,106 @@ export function insertTopicSession(
   );
 }
 
+/** FR-250: the learner's own study list, with its course's language plugin. */
+export interface StudyListContextRow {
+  id: number;
+  name: string;
+  course_id: number;
+  plugin: string;
+}
+
+/** FR-250, NFR-14: the learner's own list; null for anyone else's. */
+export function findStudyList(
+  db: Queryable,
+  userId: number,
+  listId: number,
+): Promise<StudyListContextRow | null> {
+  return queryOne(
+    db,
+    `SELECT l.id, l.name, l.course_id, c.plugin
+       FROM study_lists l JOIN courses c ON c.id = l.course_id
+      WHERE l.id = $2 AND l.user_id = $1`,
+    [userId, listId],
+  );
+}
+
+/**
+ * FR-250: the list's active items the learner has learned (has review entries for) and a
+ * published lesson teaches, with that lesson (the first in path order, as for a drill) and
+ * whether a facet is due now. Owner decision on #293 (2026-12-07): unlearned items are never
+ * practised.
+ */
+export function listStudyListPracticeItems(
+  db: Queryable,
+  userId: number,
+  listId: number,
+): Promise<(ItemRow & { lesson_id: number; due: boolean })[]> {
+  return query(
+    db,
+    `SELECT i.*, t.lesson_id,
+            EXISTS (SELECT 1 FROM item_progress p
+                     WHERE p.user_id = $1 AND p.item_id = i.id AND p.due_at <= now()) AS due
+       FROM study_list_items sli
+       JOIN items i ON i.id = sli.item_id AND i.archived_at IS NULL
+       JOIN LATERAL (
+         SELECT l.id AS lesson_id
+           FROM lesson_items li
+           JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published'
+                         AND l.archived_at IS NULL
+           JOIN units u ON u.id = l.unit_id AND u.status = 'published' AND u.archived_at IS NULL
+           JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+          WHERE li.item_id = i.id
+          ORDER BY s.position, u.position, l.position
+          LIMIT 1) t ON true
+      WHERE sli.list_id = $2
+        AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)
+      ORDER BY sli.added_at, i.id`,
+    [userId, listId],
+  );
+}
+
+/** Serializes list session start-or-resume per learner and list, so two starts make one. */
+export async function lockStudyListSessions(db: Queryable, userId: number, listId: number) {
+  await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `study_list_session:${userId}:${listId}`,
+  ]);
+}
+
+/** FR-250, FR-050: the learner's newest unexpired session on the list, kept 24 more hours. */
+export function resumeOpenStudyListSession(
+  db: Queryable,
+  userId: number,
+  listId: number,
+): Promise<LessonSessionRow | null> {
+  return queryOne<LessonSessionRow>(
+    db,
+    `UPDATE lesson_sessions
+        SET expires_at = now() + interval '24 hours', updated_at = now()
+      WHERE id = (SELECT id FROM lesson_sessions
+                   WHERE user_id = $1 AND study_list_id = $2 AND expires_at > now()
+                   ORDER BY id DESC
+                   LIMIT 1)
+      RETURNING *`,
+    [userId, listId],
+  );
+}
+
+/** FR-250, FR-050: a new list practice session, resumable for 24 hours. */
+export function insertStudyListSession(
+  db: Queryable,
+  userId: number,
+  listId: number,
+  state: StudyListState,
+): Promise<LessonSessionRow> {
+  return insertReturning<LessonSessionRow>(
+    db,
+    `INSERT INTO lesson_sessions (user_id, study_list_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
+     RETURNING *`,
+    [userId, listId, state],
+  );
+}
+
 /** Serializes practice mode start-or-resume per learner, course and mode, so two starts make one. */
 export async function lockPracticeModeSessions(
   db: Queryable,
@@ -375,12 +476,16 @@ export async function lockPracticeModeSessions(
   ]);
 }
 
-/** FR-246, FR-050: the learner's newest unexpired session on the mode, kept 24 more hours. */
+/**
+ * FR-246, FR-050: the learner's newest unexpired session on the mode with the same picked options
+ * (FR-249; none for a mode without options), kept 24 more hours. Another pick starts a new one.
+ */
 export function resumeOpenPracticeModeSession(
   db: Queryable,
   userId: number,
   courseId: number,
   mode: string,
+  options: readonly string[],
 ): Promise<LessonSessionRow | null> {
   return queryOne<LessonSessionRow>(
     db,
@@ -388,11 +493,82 @@ export function resumeOpenPracticeModeSession(
         SET expires_at = now() + interval '24 hours', updated_at = now()
       WHERE id = (SELECT id FROM lesson_sessions
                    WHERE user_id = $1 AND course_id = $2 AND practice_mode = $3
+                     AND COALESCE(state->'options', '[]'::jsonb) = $4::jsonb
                      AND expires_at > now()
                    ORDER BY id DESC
                    LIMIT 1)
       RETURNING *`,
-    [userId, courseId, mode],
+    [userId, courseId, mode, JSON.stringify(options)],
+  );
+}
+
+/** FR-249: which of these course items the learner has learned (has review entries for). */
+export function listLearnedItemKeys(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  keys: readonly string[],
+): Promise<{ key: string }[]> {
+  return query(
+    db,
+    `SELECT i.key FROM items i
+      WHERE i.course_id = $2 AND i.key = ANY($3::text[])
+        AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)`,
+    [userId, courseId, keys],
+  );
+}
+
+/**
+ * FR-249: where the path first teaches any of these course items (published lessons, path
+ * order), or null when no lesson teaches one.
+ */
+export function findFirstPathPlace(
+  db: Queryable,
+  courseId: number,
+  keys: readonly string[],
+): Promise<{ level_code: string; unit_title: string } | null> {
+  return queryOne(
+    db,
+    `SELECT s.level_code, u.title AS unit_title
+       FROM items i
+       JOIN lesson_items li ON li.item_id = i.id
+       JOIN lessons l ON l.id = li.lesson_id AND l.status = 'published' AND l.archived_at IS NULL
+       JOIN units u ON u.id = l.unit_id AND u.status = 'published' AND u.archived_at IS NULL
+       JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+      WHERE i.course_id = $1 AND i.key = ANY($2::text[])
+      ORDER BY s.position, u.position, l.position
+      LIMIT 1`,
+    [courseId, keys],
+  );
+}
+
+/**
+ * FR-249: up to `limit` active course items of these types for a practice mode to draw on, with
+ * whether the learner has learned each (has review entries): learned first, then in path order
+ * of their level's section (items of no section's level last), at random within each.
+ */
+// shortcut: a learner with more learned items than `limit` gets a random subset; page through
+// them if a mode ever needs every one.
+export function listPracticeCandidates(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  types: readonly string[],
+  limit: number,
+): Promise<(ItemRow & { learned: boolean })[]> {
+  return query(
+    db,
+    `SELECT i.*,
+            EXISTS (SELECT 1 FROM item_progress p
+                     WHERE p.user_id = $1 AND p.item_id = i.id) AS learned,
+            (SELECT min(s.position) FROM sections s
+              WHERE s.course_id = i.course_id AND s.level_code = i.level_code
+                AND s.archived_at IS NULL) AS level_position
+       FROM items i
+      WHERE i.course_id = $2 AND i.type = ANY($3::text[]) AND i.archived_at IS NULL
+      ORDER BY learned DESC, level_position NULLS LAST, random()
+      LIMIT $4`,
+    [userId, courseId, types, limit],
   );
 }
 

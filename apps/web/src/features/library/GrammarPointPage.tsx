@@ -10,6 +10,7 @@ import { SpeakerButtons } from '../audio/SpeakerButton';
 import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { tapTarget } from '../../theme';
+import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
@@ -96,6 +97,7 @@ function GrammarPoint() {
             : t(`grammar.stage.${stageName(item.stage)}`)}
         </p>
         {item.taught && <PracticeLink itemKey={item.key} />}
+        <AddToList itemKey={item.key} />
         <ItemProgressButtons item={item} onChange={setItem} />
       </header>
       {formation.length > 0 && (

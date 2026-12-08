@@ -11,7 +11,7 @@ import {
 } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import styled from '@emotion/styled';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   LISTENING_EXERCISE_TYPES,
@@ -34,6 +34,7 @@ import type {
   ReviewExercise,
   ReviewSession,
   TeachingCard as TeachingCardData,
+  TeachingCardFields,
 } from '@manabi/core';
 import { SpeakerButton } from '../audio/SpeakerButton';
 import type { ClipOwner } from '../audio/speech';
@@ -205,6 +206,33 @@ const newItems = (cards: readonly TeachingCardData[]) => [
   ...new Map(cards.filter((c) => !c.refresher).map((c) => [c.item.id, c.item])).values(),
 ];
 
+/** Product Spec section 6, FR-090: a teaching card's formation table; nothing when it has none. */
+function Formation({ rows, lang }: { rows: TeachingCardFields['formation']; lang: string }) {
+  const { t } = useTranslation();
+  if (!rows || rows.length === 0) return null;
+  return (
+    <table>
+      <caption>{t('player.formation')}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{t('player.wordType')}</th>
+          <th scope="col">{t('player.form')}</th>
+          <th scope="col">{t('player.example')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr key={i}>
+            <th scope="row">{row.wordType}</th>
+            <td lang={lang}>{row.form}</td>
+            <td lang={lang}>{row.example}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** Product Spec sections 4 and 6: one new item, as the course's plugin shows it (FR-141). */
 function TeachingCard(props: {
   card: TeachingCardData;
@@ -256,27 +284,7 @@ function TeachingCard(props: {
           </div>
         )}
       </dl>
-      {formation && formation.length > 0 && (
-        <table>
-          <caption>{t('player.formation')}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{t('player.wordType')}</th>
-              <th scope="col">{t('player.form')}</th>
-              <th scope="col">{t('player.example')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {formation.map((row, i) => (
-              <tr key={i}>
-                <th scope="row">{row.wordType}</th>
-                <td lang={lang}>{row.form}</td>
-                <td lang={lang}>{row.example}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      <Formation rows={formation} lang={lang} />
       {props.card.words.length > 0 && (
         <section aria-labelledby={`words-${props.card.item.id}-${props.card.facet}`}>
           <h3 id={`words-${props.card.item.id}-${props.card.facet}`}>
@@ -464,6 +472,7 @@ export default function LessonPlayerPage({
   drill = false,
   topic = false,
   practice = false,
+  studyList = false,
   component = false,
 }: {
   preview?: boolean;
@@ -477,6 +486,8 @@ export default function LessonPlayerPage({
   topic?: boolean;
   /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
   practice?: boolean;
+  /** FR-250: plays a study list session at /study-list/:listId; leaving goes back. */
+  studyList?: boolean;
   /** FR-248: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
   component?: boolean;
 }) {
@@ -490,9 +501,12 @@ export default function LessonPlayerPage({
     topicKey = '',
     courseId = '',
     modeId = '',
+    listId = '',
     componentKey = '',
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
+  // FR-249: the options picked on the Library page, for a practice mode with a picker.
+  const pickedOptions = useSearchParams()[0].get('options');
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
   const celebrate = useCelebrate();
@@ -533,20 +547,25 @@ export default function LessonPlayerPage({
           : practice
             ? api.POST('/api/v1/courses/{id}/practice-modes/{mode}/session', {
                 params: { path: { id: courseId, mode: modeId } },
-                body: {},
+                body: pickedOptions ? { options: pickedOptions.split(',') } : {},
               })
-            : component
-              ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
-                  params: { path: { id: courseId, component: componentKey } },
+            : studyList
+              ? api.POST('/api/v1/study-lists/{id}/practice', {
+                  params: { path: { id: listId } },
                   body: {},
                 })
-              : preview
-                ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-                : challenge
-                  ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                  : unitId
-                    ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                    : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+              : component
+                ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
+                    params: { path: { id: courseId, component: componentKey } },
+                    body: {},
+                  })
+                : preview
+                  ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+                  : challenge
+                    ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                    : unitId
+                      ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                      : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -570,6 +589,8 @@ export default function LessonPlayerPage({
     topicKey,
     courseId,
     modeId,
+    listId,
+    pickedOptions,
     componentKey,
     preview,
     review,
@@ -577,6 +598,7 @@ export default function LessonPlayerPage({
     drill,
     topic,
     practice,
+    studyList,
     component,
   ]);
 
@@ -870,6 +892,15 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'studyList' in session) {
+    // FR-250, owner decision on #293: only learned items, so no teaching cards and no note.
+    content = (
+      <>
+        <h1>{t('studyLists.sessionTitle', { name: session.studyListName })}</h1>
+        <p>{t('studyLists.intro', { count: session.exercises.length })}</p>
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'component' in session) {
     // FR-248, owner decision on #294: as a topic session's intro, for a component's family.
     content = (
@@ -964,7 +995,8 @@ export default function LessonPlayerPage({
     );
     actionLabel = t('player.start');
   } else if (phase === 'teaching' && session && 'practiceMode' in session && plugin) {
-    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path, as given.
+    // FR-246, FR-041: a card the plugin made for a mode beyond the learner's path (FR-249: or for
+    // a picked option not learned yet), as given.
     const card = session.teachingCards[state.card]!;
     content = (
       <>
@@ -985,6 +1017,8 @@ export default function LessonPlayerPage({
               </div>
             )}
           </dl>
+          {/* FR-249: a conjugation form's rules. */}
+          <Formation rows={card.formation} lang={plugin.code} />
           {card.spoken && (
             <Speakers>
               <SpeakerButton what="word" reading={card.spoken} owner={null} />
@@ -1096,13 +1130,27 @@ export default function LessonPlayerPage({
               : 'itemKey' in completion ||
                   'topicKey' in completion ||
                   'modeId' in completion ||
+                  'studyListId' in completion ||
                   'component' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
         </h1>
         <p>{t('player.accuracy', { accuracy: completion.accuracy })}</p>
         {'xpEarned' in completion ? (
-          <LessonResults xpEarned={completion.xpEarned} totalXp={completion.totalXp} />
+          <LessonResults
+            xpEarned={completion.xpEarned}
+            totalXp={completion.totalXp}
+            // FR-250: a lesson's taught items, each with "Add to list".
+            taught={
+              session && 'lessonTitle' in session && plugin
+                ? newItems(session.teachingCards).map((item) => ({
+                    key: item.key,
+                    term: plugin.teachingCard(item, session.sectionLevel).term,
+                  }))
+                : []
+            }
+            lang={plugin?.code}
+          />
         ) : (
           <p>{t('lessonEditor.previewNote')}</p>
         )}
@@ -1121,9 +1169,11 @@ export default function LessonPlayerPage({
           ? (from ?? '/library/topics')
           : practice
             ? (from ?? '/library')
-            : component
-              ? (from ?? '/library/components')
-              : '/learn';
+            : studyList
+              ? (from ?? '/library/lists')
+              : component
+                ? (from ?? '/library/components')
+                : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

@@ -117,6 +117,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-094 | Start a 10-exercise drill on any grammar point or other item from its page; an item not yet learned is not locked, but says where the path teaches it and starts with its teaching card | PR-21 | v1.0 |
 | FR-246 | Offer the practice modes the active course's language plugin defines (Japanese counters, for example), each as a Library entry with the plugin's title and description, and none for a course whose plugin defines none; a mode starts a 10-exercise session of exercises the plugin generates, is never locked, and a dismissible note says where the path recommends it when the learner has not reached that unit; the session earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
 | FR-247 | Offer Japanese a practice mode for numbers, prices, clock times and dates: reading numbers up to 99,999,999 grouped by 万, prices in yen, times with 午前/午後, 時, 半 and 分, months, days of the month and days of the week, with their sound changes and irregular readings; exercises read a written value in kana, say an English time, date or weekday in Japanese (kanji and numeral forms or kana), and choose a reading against near-misses, with a teaching card per sub-skill | PR-21 | v1.0 |
+| FR-249 | Offer conjugation practice as a Japanese practice mode with a form picker: the plugin lists the forms (each with its label, the grammar point that teaches it and the item types it applies to); the picker ticks the forms whose grammar point the learner has learned and lets any other form be ticked; a 10-exercise session asks forward EX-10 exercises (verb or adjective and form, type the conjugation) on the learner's learned verbs and adjectives, topped up with unlearned ones shown with their meaning; each picked form not learned yet is taught first by its formation table, with the beyond-the-path note; a wrong answer shows the rule; the session resumes only for the same pick, earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
 
 ### 3.6 Vocabulary and library
 
@@ -126,6 +127,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-101 | Provide a vocabulary list searchable by Japanese, reading and English, filterable by level and stage | PR-32 | v1.0 |
 | FR-102 | Show each item's stage wherever the item appears as a tile | PR-42 | M2 |
 | FR-245 | Let a learner study words by topic: a grid of the course's topics (from the content pack, with each topic's learned and total words), a topic page with its words and their stages, and a 10-exercise practice session on the topic's words; words not yet learned are not locked, but get a teaching card first and a dismissible note says where the path teaches them; the session earns drill XP, moves a word's review stage only when it is due, and adds no review entries or path progress | PR-30 | v1.0 |
+| FR-250 | Let a learner keep private study lists per course (up to 50 per course, each named and holding up to 2,000 of the course's words, kanji, kana or grammar points), add and remove items, rename and delete lists, see each list's items with their stages (an item not yet learned shows where the path teaches it), and practise a list in a 10-exercise session on its learned items only; the session shows no teaching cards, earns drill XP, moves an item's review stage only when it is due, and adds no review entries or path progress | PR-32 | v1.0 |
 
 ### 3.7 Reviews
 
@@ -295,10 +297,10 @@ Performance targets assume the minimum server in section 2 and 10 learners activ
 | DR-04 | The XP ledger and review log shall be append-only; cached totals shall be rebuildable from them |
 | DR-05 | Timestamps shall be stored in UTC; each XP event shall also store the learner's local calendar date |
 | DR-06 | Language-specific item fields shall be stored as JSON validated against the plugin's schema on every write |
-| DR-07 | Deleting an account shall remove the user's sessions, progress, logs, notes, follows and nudges, and anonymize their answer reports |
+| DR-07 | Deleting an account shall remove the user's sessions, progress, logs, notes, study lists, follows and nudges, and anonymize their answer reports |
 | DR-08 | Expired sessions, invites, reset tokens and lesson sessions shall be purged by a scheduled job |
 | DR-09 | Imported data shall keep its source and dataset version; author overrides shall be stored separately from imported values |
-| DR-10 | A learner's export shall include profile, settings, lesson progress, item stages, XP history and notes in documented JSON |
+| DR-10 | A learner's export shall include profile, settings, lesson progress, item stages, XP history, notes and study lists in documented JSON |
 | DR-11 | Each imported sentence and its translation shall store, separately, the source sentence id, the owner's username (or none), the source URL, the licence, the dataset version and whether Manabi has edited it; an author edit to the text or translation shall set that flag |
 | DR-12 | A sentence's tiles shall be stored with it, each with surface text, base form, reading and linked item id where known, together with a review status (unreviewed, flagged or reviewed) and any grammar points detected at import. Authored exercise answer text shall store its tiles, in the same tile shape, in the exercise payload |
 | DR-13 | Each sentence shall store its vocabulary level (`vocab_level_code`: the highest level among its content words, set at import by the FR-235 coverage check and recomputed when its tiles change), its grammar level (`grammar_level_code`: the highest level among its detected grammar points, none when none is detected) and an optional author override of its challenge status (`challenge_override`: none means the status is derived by comparing `vocab_level_code` and `grammar_level_code`) |
@@ -350,12 +352,13 @@ Every PRD requirement maps to at least one requirement here.
 | PR-14 | Kanji dictionary | FR-075, FR-248 |
 | PR-15 | Personal notes | FR-076 |
 | PR-20 | Grammar explanations | FR-090 |
-| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-247 |
+| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-247, FR-249 |
 | PR-22 | Grammar reference | FR-092 |
 | PR-23 | Tap-to-define words | FR-093, FR-238, DR-12 |
 | PR-30, PR-31 | Word entries and kanji links | FR-100 |
 | PR-30 | Words in themed sets: study by topic | FR-245 |
 | PR-32 | Vocabulary dictionary | FR-101 |
+| PR-32 | Personal study lists | FR-250 |
 | PR-40 | Items enter reviews | FR-051, FR-110 |
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |
 | PR-42 | Strength and forecast | FR-102, FR-113, FR-116 |

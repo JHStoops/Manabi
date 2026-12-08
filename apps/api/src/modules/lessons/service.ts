@@ -29,6 +29,8 @@ import {
   payloadItemIds,
   practiceModeSessionSchema,
   practiceModeStateSchema,
+  studyListSessionSchema,
+  studyListStateSchema,
   testOutCompletionSchema,
   testOutStateSchema,
   drillStateSchema,
@@ -62,7 +64,11 @@ import type {
   PracticeModeCompletion,
   PracticeModeList,
   PracticeModeSession,
+  PracticeModeStart,
   SessionExercise,
+  StudyListCompletion,
+  StudyListSession,
+  StudyListState,
   TeachingCardFacet,
   TestOutCompletion,
   TestOutCompletionRequest,
@@ -938,6 +944,7 @@ export async function completeSession(
   | DrillCompletion
   | TopicCompletion
   | PracticeModeCompletion
+  | StudyListCompletion
   | ComponentCompletion
 > {
   return completeOnce(
@@ -957,6 +964,9 @@ export async function completeSession(
         return completeComponent(client, userId, session, body, srsIntervalHours);
       }
       if (session?.course_id) return completePracticeMode(client, userId, session, body);
+      if (session?.study_list_id) {
+        return completeStudyList(client, userId, session, body, srsIntervalHours);
+      }
       if (session && isChallenge(session)) {
         return completeChallenge(
           client,
@@ -1609,6 +1619,128 @@ async function completeItemSet(
   return { accuracy, ...xp, achievements };
 }
 
+/** FR-250: the most items one list practice session uses, as for a topic. */
+const STUDY_LIST_SESSION_ITEMS = 5;
+
+/**
+ * FR-250, FR-050: the learner's unexpired session on their list, or a new one of 10 exercises on
+ * its learned items. Owner decision on #293 (2026-12-07): unlearned items are never practised, so
+ * there are no teaching cards and no beyond notice. Another learner's list is not found.
+ */
+export async function startStudyListSession(
+  db: Pool,
+  userId: ScopedUserId,
+  listId: number,
+): Promise<StudyListSession> {
+  const list = await q.findStudyList(db, userId, listId);
+  if (!list) throw new AppError('not_found', 'Study list not found');
+  const row = await withTransaction(db, async (client) => {
+    await q.lockStudyListSessions(client, userId, list.id);
+    return (
+      (await q.resumeOpenStudyListSession(client, userId, list.id)) ??
+      q.insertStudyListSession(
+        client,
+        userId,
+        list.id,
+        await buildStudyListState(client, userId, list.id, await drawingOn(client, userId)),
+      )
+    );
+  });
+  // Parsing drops `itemIds`, which only completion needs.
+  return studyListSessionSchema.parse({
+    ...studyListStateSchema.parse(row.state),
+    id: row.id,
+    studyListId: list.id,
+    studyListName: list.name,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: list.plugin,
+  });
+}
+
+/**
+ * FR-250, SDD section 6: up to 5 of the list's learned items, due ones first, the rest at random,
+ * each built as a drill (`itemPractice`); one exercise per item in turn, repeating, up to 10.
+ */
+async function buildStudyListState(
+  db: Queryable,
+  userId: number,
+  listId: number,
+  drawing: boolean,
+): Promise<StudyListState> {
+  const items = (await q.listStudyListPracticeItems(db, userId, listId))
+    .map((item) => ({ item, rank: Math.random() }))
+    .sort((a, b) => Number(b.item.due) - Number(a.item.due) || a.rank - b.rank)
+    .map(({ item }) => item);
+  const picked: { id: number; level: string; made: SessionExercise[] }[] = [];
+  for (const item of items) {
+    if (picked.length >= STUDY_LIST_SESSION_ITEMS) break;
+    const lesson = (await q.findLesson(db, item.lesson_id))!;
+    const { made } = await itemPractice(db, toItem(item), lesson, drawing, DRILL_EXERCISES);
+    if (made.length > 0) picked.push({ id: item.id, level: lesson.level_code, made });
+  }
+  if (picked.length === 0) {
+    throw new AppError('conflict', 'This list has no learned items to practise yet');
+  }
+  const exercises: SessionExercise[] = [];
+  const itemIds: number[] = [];
+  for (let i = 0; exercises.length < DRILL_EXERCISES; i++) {
+    const { id, made } = picked[i % picked.length]!;
+    exercises.push(made[Math.floor(i / picked.length) % made.length]!);
+    itemIds.push(id);
+  }
+  return studyListStateSchema.parse({
+    studyList: true,
+    teachingCards: [],
+    exercises,
+    itemIds,
+    sectionLevel: picked[0]!.level,
+  });
+}
+
+/**
+ * FR-250, NFR-20: completes a list session inside `completeSession`'s transaction, as a topic
+ * session: re-graded, drill XP (reason `drill`, no ref_id), answers on due items applied as review
+ * answers (FR-058). No review entries or path progress (owner decision on #293).
+ */
+async function completeStudyList(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+  srsIntervalHours: readonly number[],
+): Promise<StudyListCompletion> {
+  // The session is the learner's own, and deleting the list deletes its session.
+  const list = (await q.findStudyList(client, userId, session.study_list_id!))!;
+  const { exercises, itemIds } = studyListStateSchema.parse(session.state);
+  const plugin = languagePlugins.get(list.plugin);
+  const graded = gradeAll(exercises, body.responses, plugin);
+  const accuracy = accuracyOf(graded);
+  const xp = await awardXp(client, {
+    userId,
+    courseId: list.course_id,
+    reason: 'drill',
+    refId: null,
+  });
+  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
+  await applyReviewAnswers(
+    client,
+    userId,
+    exercises.flatMap((exercise, i) => {
+      const item = items.get(itemIds[i]!);
+      const correct = graded[i]!;
+      return item && correct !== null ? [{ item, exercise, correct }] : [];
+    }),
+    plugin,
+    srsIntervalHours,
+  );
+  await q.deleteSession(client, session.id);
+  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  // FR-165: last, so the metrics see the writes.
+  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, list.course_id);
+  return { studyListId: list.id, accuracy, ...xp, achievements };
+}
+
 /** FR-246: the language plugin of a course the learner is enrolled in; 404 otherwise. */
 export async function enrolledCourse(db: Queryable, userId: number, courseId: number) {
   const course = await findCourse(db, courseId);
@@ -1643,14 +1775,48 @@ export async function listPracticeModes(
   if (modes.length === 0) return { modes: [] };
   const path = await getPath(db, userId, courseId, false, challengeMinSentences);
   return {
-    modes: modes.map((mode) => ({
-      id: mode.id,
-      title: mode.title,
-      description: mode.description,
-      beyond: modeBeyond(path, mode),
-    })),
+    modes: await Promise.all(
+      modes.map(async (mode) => {
+        const learned = await learnedOptions(db, userId, courseId, mode);
+        return {
+          id: mode.id,
+          title: mode.title,
+          description: mode.description,
+          beyond: modeBeyond(path, mode),
+          options: (mode.options ?? []).map((o) => ({
+            id: o.id,
+            label: o.label,
+            learned: learned.has(o.id),
+          })),
+        };
+      }),
+    ),
   };
 }
+
+/**
+ * FR-249 (owner decision on #289): the ids of the mode's options whose teaching item (a grammar
+ * point) the learner has learned, which the picker ticks by default. Nothing is locked.
+ */
+async function learnedOptions(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  mode: PracticeMode,
+): Promise<Set<string>> {
+  const options = mode.options ?? [];
+  const keys = options.flatMap((o) => o.teachingItemKey ?? []);
+  if (keys.length === 0) return new Set();
+  const learned = new Set(
+    (await q.listLearnedItemKeys(db, userId, courseId, keys)).map((r) => r.key),
+  );
+  return new Set(
+    options.filter((o) => o.teachingItemKey && learned.has(o.teachingItemKey)).map((o) => o.id),
+  );
+}
+
+/** FR-249: the most candidate items a mode with options is given (learned ones first). */
+const PRACTICE_CANDIDATES = 1000;
 
 /**
  * FR-246, FR-050: the learner's unexpired session on the course's practice mode, or a new one of
@@ -1661,33 +1827,78 @@ export async function startPracticeModeSession(
   userId: ScopedUserId,
   courseId: number,
   modeId: string,
+  body: PracticeModeStart,
   challengeMinSentences: number,
 ): Promise<PracticeModeSession> {
   const { course, plugin } = await enrolledCourse(db, userId, courseId);
   const mode = plugin.practiceModes?.find((m) => m.id === modeId);
   if (!mode) throw new AppError('not_found', 'Practice mode not found');
-  const beyond = modeBeyond(
-    await getPath(db, userId, courseId, false, challengeMinSentences),
-    mode,
-  );
-  const { exercises, cards } = mode.generate(DRILL_EXERCISES);
+  // FR-249: a mode with options needs a pick of known ones; a mode without takes none.
+  const options = mode.options ?? [];
+  const ids = body?.options;
+  if (options.length === 0 && ids) {
+    throw new AppError('bad_request', 'This practice mode takes no options');
+  }
+  if (options.length > 0 && !ids) throw new AppError('bad_request', 'Pick at least one option');
+  const unknown = ids?.filter((id) => !options.some((o) => o.id === id)) ?? [];
+  if (unknown.length > 0) {
+    throw new AppError('bad_request', 'Unknown practice mode options', { unknown });
+  }
+  // In the mode's order, so the same pick in any order resumes the same session.
+  const picked = options.filter((o) => ids?.includes(o.id));
+  const learned = await learnedOptions(db, userId, courseId, mode);
+  const unlearned = picked.filter((o) => !learned.has(o.id));
+  let beyond = modeBeyond(await getPath(db, userId, courseId, false, challengeMinSentences), mode);
+  // Owner decision on #289: a picked option not learned yet says where the path teaches it.
+  // shortcut: an option whose teaching item no published lesson teaches shows no notice (its
+  // card still teaches it); name the section alone if that turns out confusing.
+  if (!beyond && unlearned.length > 0) {
+    const keys = unlearned.flatMap((o) => o.teachingItemKey ?? []);
+    const place = keys.length > 0 ? await q.findFirstPathPlace(db, courseId, keys) : null;
+    beyond = place && { levelCode: place.level_code, unitTitle: place.unit_title };
+  }
+  const pickedIds = picked.map((o) => o.id);
   const row = await withTransaction(db, async (client) => {
     await q.lockPracticeModeSessions(client, userId, courseId, mode.id);
-    return (
-      (await q.resumeOpenPracticeModeSession(client, userId, courseId, mode.id)) ??
-      q.insertPracticeModeSession(
-        client,
-        userId,
-        courseId,
-        mode.id,
-        practiceModeStateSchema.parse({
-          practiceMode: true,
-          // FR-041: not reached on the path yet, so the plugin's cards teach first.
-          teachingCards: beyond ? cards : [],
-          exercises,
-          beyond,
-        }),
-      )
+    const resumed = await q.resumeOpenPracticeModeSession(
+      client,
+      userId,
+      courseId,
+      mode.id,
+      pickedIds,
+    );
+    if (resumed) return resumed;
+    // Only a new session loads candidates and generates.
+    const context =
+      picked.length > 0
+        ? {
+            options: picked.map((o) => ({ id: o.id, learned: learned.has(o.id) })),
+            items: (
+              await q.listPracticeCandidates(
+                client,
+                userId,
+                courseId,
+                [...new Set(picked.flatMap((o) => o.itemTypes))],
+                PRACTICE_CANDIDATES,
+              )
+            ).map((r) => ({ item: toItem(r), learned: r.learned })),
+          }
+        : undefined;
+    const { exercises, cards } = mode.generate(DRILL_EXERCISES, context);
+    return q.insertPracticeModeSession(
+      client,
+      userId,
+      courseId,
+      mode.id,
+      practiceModeStateSchema.parse({
+        practiceMode: true,
+        // FR-041: not reached on the path yet, so the plugin's cards teach first. A mode with
+        // options (FR-249) only has cards for picked options not learned, always shown.
+        teachingCards: beyond || context ? cards : [],
+        exercises,
+        beyond,
+        options: pickedIds,
+      }),
     );
   });
   return practiceModeSessionSchema.parse({
@@ -1755,7 +1966,7 @@ export async function startComponentSession(
   const mode = COMPONENT_MODE + component;
   const row = await withTransaction(db, async (client) => {
     await q.lockPracticeModeSessions(client, userId, courseId, mode);
-    const open = await q.resumeOpenPracticeModeSession(client, userId, courseId, mode);
+    const open = await q.resumeOpenPracticeModeSession(client, userId, courseId, mode, []);
     if (open) return open;
     const family = await q.listComponentPracticeItems(client, userId, courseId, component);
     if (family.length === 0) throw new AppError('not_found', 'Component not found');

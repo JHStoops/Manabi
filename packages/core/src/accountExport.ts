@@ -18,7 +18,7 @@ import { learnerSettingsSchema } from './settings';
 export const accountExportSchema = z
   .object({
     format: z.literal('manabi-export'),
-    version: z.literal(1),
+    version: z.literal(2),
     exportedAt: timestampSchema,
     profile: z
       .object({
@@ -79,6 +79,17 @@ export const accountExportSchema = z
     ),
     notes: z.array(
       z.object({ item: stableKeySchema, body: z.string(), updatedAt: timestampSchema }).strict(),
+    ),
+    /** FR-250 (version 2): the learner's study lists and the keys of their items. */
+    studyLists: z.array(
+      z
+        .object({
+          course: stableKeySchema,
+          name: nonEmptyTextSchema,
+          createdAt: timestampSchema,
+          items: z.array(stableKeySchema),
+        })
+        .strict(),
     ),
   })
   .strict();

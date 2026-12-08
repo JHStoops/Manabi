@@ -21,7 +21,11 @@ beforeAll(() => {
 });
 afterEach(cleanup);
 
-const user = { id: 1, role: 'learner', settings: learnerSettingsSchema.parse({}) } as User;
+const user = {
+  id: 1,
+  role: 'learner',
+  settings: learnerSettingsSchema.parse({ activeCourseId: 3 }),
+} as User;
 const kanjiLink = (character: string) => ({
   kind: 'contains',
   direction: 'outgoing',
@@ -112,6 +116,11 @@ describe('WordPage', () => {
     mount(detail([kanjiLink('日')]));
     expectTapTarget(await screen.findByRole('link', { name: 'Library' }));
     expectTapTarget(screen.getByRole('link', { name: '日' }));
+  });
+
+  it('offers Add to list for the word (FR-250)', async () => {
+    mount(detail([]));
+    await screen.findByRole('button', { name: 'Add to list' });
   });
 
   it('omits the kanji section for a kana word and says when not started', async () => {

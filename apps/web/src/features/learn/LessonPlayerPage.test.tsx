@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import type {
@@ -8,6 +8,7 @@ import type {
   LessonSession,
   TestOutSession,
   PracticeModeSession,
+  StudyListSession,
   TopicSession,
   UnitChallengeSession,
 } from '@manabi/core';
@@ -96,6 +97,7 @@ function show(
               <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
               <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
               <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
+              <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
               <Route
                 path="/component/:courseId/:componentKey"
                 element={<LessonPlayerPage component />}
@@ -1227,6 +1229,7 @@ describe('LessonPlayerPage practice mode', () => {
     expiresAt: '2026-11-24T00:00:00.000Z',
     plugin: 'ja',
     beyond: null,
+    options: [],
     teachingCards: [],
     exercises: Array.from({ length: 10 }, (_, i) => ({
       type: TEST_EXERCISE_TYPE,
@@ -1316,6 +1319,60 @@ describe('LessonPlayerPage practice mode', () => {
     expect(screen.queryByText('Reading')).toBeNull();
     fireEvent.click(button('Next'));
     expect(await screen.findByText('Type m0')).toBeTruthy();
+  });
+
+  // FR-249: the options picked on the Library page ride in the query and start the session.
+  it('starts a session with the picked option ids from the URL', async () => {
+    const api = show(
+      jest.fn(() => Promise.resolve(mode)),
+      '/practice/4/conjugation?options=te,ta',
+    );
+    await screen.findByRole('heading', { name: 'Counters' });
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/courses/{id}/practice-modes/{mode}/session', {
+      params: { path: { id: '4', mode: 'conjugation' } },
+      body: { options: ['te', 'ta'] },
+    });
+  });
+
+  it('shows the formation table of an unlearned form, with its note, before the exercises', async () => {
+    start({
+      ...mode,
+      beyond: { levelCode: 'N5', unitTitle: 'Verbs' },
+      options: ['te'],
+      teachingCards: [
+        {
+          term: 'Te-form',
+          reading: null,
+          meaning: null,
+          spoken: '',
+          before: 0,
+          formation: [
+            { wordType: 'る-verb', form: 'る → て', example: '食べる → 食べて (たべて)' },
+            { wordType: 'irregular', form: 'く → って', example: '行く → 行って (いって)' },
+          ],
+        },
+      ],
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Got it' }));
+    fireEvent.click(button('Start'));
+    expect(await screen.findByRole('heading', { name: 'New item 1 of 1' })).toBeTruthy();
+    const table = screen.getByRole('table');
+    expect(within(table).getAllByRole('row')).toHaveLength(3);
+    expect(within(table).getByRole('rowheader', { name: 'irregular' })).toBeTruthy();
+    expect(within(table).getByText('行く → 行って (いって)').getAttribute('lang')).toBe('ja');
+    fireEvent.click(button('Next'));
+    expect(await screen.findByText('Type m0')).toBeTruthy();
+  });
+
+  it('shows the formation cards with no note when the pick has no unit beyond (always shown)', async () => {
+    start({
+      ...mode,
+      options: ['te'],
+      teachingCards: [{ term: 'Te-form', reading: null, meaning: null, spoken: '', before: 0 }],
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    expect(await screen.findByRole('heading', { name: 'New item 1 of 1' })).toBeTruthy();
+    expect(screen.queryByRole('table')).toBeNull();
   });
 
   it('shows the API problem when the session cannot start', async () => {
@@ -1458,6 +1515,7 @@ describe('LessonPlayerPage answer reports', () => {
       expiresAt: '2026-11-24T00:00:00.000Z',
       plugin: 'ja',
       beyond: null,
+      options: [],
       teachingCards: [],
       exercises: Array.from({ length: 10 }, (_, i) => typed(i)),
     };
@@ -1479,5 +1537,107 @@ describe('LessonPlayerPage answer reports', () => {
     await missTwice();
     expect(screen.getByText(/The answer is: a0/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'My answer should be accepted' })).toBeNull();
+  });
+});
+
+// FR-250: a study list session: learned items only, no teaching cards, completed like a drill.
+describe('LessonPlayerPage study list', () => {
+  const listSession: StudyListSession = {
+    id: 31,
+    studyList: true,
+    studyListId: 4,
+    studyListName: 'Food',
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    sectionLevel: 'N5',
+    plugin: 'ja',
+    teachingCards: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type l${i}`, answer: `l${i}` },
+    })),
+  };
+  const result = { studyListId: 4, accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (from?: string) =>
+    show(
+      jest.fn((path: string) =>
+        Promise.resolve(path === '/api/v1/study-lists/{id}/practice' ? listSession : result),
+      ),
+      from ? { pathname: '/study-list/4', state: { from } } : '/study-list/4',
+    );
+  async function finish() {
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    for (let i = 0; i < 10; i++) {
+      await answer(`l${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+  }
+
+  it('names the list, goes straight to the exercises, shows XP and goes back to the list', async () => {
+    const api = start('/library/lists/4');
+    expect(await screen.findByRole('heading', { name: 'Practise: Food' })).toBeTruthy();
+    screen.getByText('10 exercises on the items you have learned. Earn XP.');
+    await finish();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/study-lists/{id}/practice', {
+      params: { path: { id: '4' } },
+      body: {},
+    });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '31' } },
+      body: { responses: listSession.exercises.map((_, i) => ({ attempts: [`l${i}`] })) },
+      idempotencyKey: 'lesson-session-31',
+    });
+    screen.getByText('+5 XP');
+    // A list session teaches nothing, so the results offer no "Add to list".
+    expect(screen.queryByRole('heading', { name: 'Taught in this lesson' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe(
+      '/library/lists/4',
+    );
+  });
+
+  it('goes back to the lists when it was not started from a page', async () => {
+    start();
+    await finish();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library/lists');
+  });
+
+  it('shows the API problem when the session cannot start', async () => {
+    show(
+      jest.fn(() => Promise.reject({ error: { code: 'conflict', message: 'No', details: null } })),
+      '/study-list/4',
+    );
+    expect((await screen.findByRole('alert')).textContent).toBeTruthy();
+  });
+
+  // FR-250: a lesson's results list the items it taught, each with "Add to list".
+  it('offers Add to list for the items a finished lesson taught', async () => {
+    const api = {
+      POST: jest.fn((path: string) =>
+        Promise.resolve(path === '/api/v1/lessons/{id}/sessions' ? session : completion),
+      ),
+      GET: jest.fn(() =>
+        Promise.resolve({ settings: { activeCourseId: 3 }, id: 1, role: 'learner' }),
+      ),
+    };
+    render(
+      <ApiContext.Provider value={api as unknown as ApiClient}>
+        <AppThemeProvider>
+          <SessionProvider>
+            <MemoryRouter initialEntries={['/lesson/3']}>
+              <Routes>
+                <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
+              </Routes>
+            </MemoryRouter>
+          </SessionProvider>
+        </AppThemeProvider>
+      </ApiContext.Provider>,
+    );
+    await startExercises();
+    for (let i = 0; i < 10; i++) {
+      await answer(`a${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Taught in this lesson' });
+    await screen.findByRole('button', { name: 'Add to list: あ' });
   });
 });

@@ -89,6 +89,15 @@ describeWithDb('account data API', () => {
       userId,
       itemId,
     ]);
+    // FR-250: a study list with one item.
+    const [list] = await sql<{ id: number }>(
+      `INSERT INTO study_lists (user_id, course_id, name) VALUES ($1, $2, 'My list') RETURNING id`,
+      [userId, courseId],
+    );
+    await sql(`INSERT INTO study_list_items (list_id, item_id) VALUES ($1, $2)`, [
+      list!.id,
+      itemId,
+    ]);
   }
 
   async function seedContent() {
@@ -133,6 +142,10 @@ describeWithDb('account data API', () => {
     expect(data.notes).toEqual([
       expect.objectContaining({ item: 'ja:word:1', body: 'a mnemonic' }),
     ]);
+    expect(data.version).toBe(2);
+    expect(data.studyLists).toEqual([
+      { course: 'ja-en', name: 'My list', createdAt: expect.any(String), items: ['ja:word:1'] },
+    ]);
 
     // NFR-14: Bob's export holds none of Ann's rows.
     const other = accountExportSchema.parse(
@@ -145,6 +158,7 @@ describeWithDb('account data API', () => {
       'itemStages',
       'xpHistory',
       'notes',
+      'studyLists',
     ] as const) {
       expect(other[section]).toEqual([]);
     }
@@ -219,6 +233,9 @@ describeWithDb('account data API', () => {
     // Bob keeps his own data.
     expect(await sql(`SELECT 1 FROM xp_events WHERE user_id = $1`, [bob.userId])).toHaveLength(1);
     expect(await sql(`SELECT 1 FROM user_notes WHERE user_id = $1`, [bob.userId])).toHaveLength(1);
+    // FR-250: Ann's lists and their items are gone; Bob's stay.
+    expect(await sql(`SELECT user_id FROM study_lists`)).toEqual([{ user_id: bob.userId }]);
+    expect(await sql(`SELECT 1 FROM study_list_items`)).toHaveLength(1);
   });
 
   it('refuses to delete the only enabled admin, and allows it once another exists', async () => {

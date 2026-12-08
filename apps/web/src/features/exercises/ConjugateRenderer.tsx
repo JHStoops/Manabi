@@ -13,6 +13,12 @@ const Word = styled.p`
   color: ${({ theme }) => theme.colors.text};
 `;
 
+// FR-249: an unlearned word's meaning, under it.
+const Meaning = styled.p`
+  margin: -${({ theme }) => theme.spacing(3)} 0 ${({ theme }) => theme.spacing(4)};
+  color: ${({ theme }) => theme.colors.textMuted};
+`;
+
 export default function ConjugateRenderer({
   payload,
   plugin,
@@ -20,13 +26,19 @@ export default function ConjugateRenderer({
 }: ExerciseRendererProps<ConjugatePayload, string>) {
   const promptId = useId();
   const wordId = useId();
+  const meaningId = useId();
   return (
     <div>
       <Prompt id={promptId}>{payload.prompt}</Prompt>
       <Word id={wordId} lang={plugin.code}>
         {payload.word}
       </Word>
-      <KanaField aria-labelledby={`${promptId} ${wordId}`} plugin={plugin} onChange={onAnswer} />
+      {payload.meaning && <Meaning id={meaningId}>{payload.meaning}</Meaning>}
+      <KanaField
+        aria-labelledby={[promptId, wordId, payload.meaning && meaningId].filter(Boolean).join(' ')}
+        plugin={plugin}
+        onChange={onAnswer}
+      />
     </div>
   );
 }

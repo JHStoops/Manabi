@@ -12,6 +12,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { Button } from '../../ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AnnotatedText } from '../text/AnnotatedText';
+import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
@@ -56,6 +57,13 @@ const Header = styled.header`
   p {
     margin: 0;
   }
+`;
+
+const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)};
 `;
 
 type Kana = { character: string; script: 'hiragana' | 'katakana'; romaji: string };
@@ -126,7 +134,10 @@ export default function KanaDetailPage() {
           />
         </SpeechProvider>
       </Header>
-      {item.taught && <PracticeLink itemKey={item.key} />}
+      <Actions>
+        {item.taught && <PracticeLink itemKey={item.key} />}
+        <AddToList itemKey={item.key} />
+      </Actions>
       <ItemProgressButtons item={item} onChange={setItem} />
 
       {hasCanvas && (

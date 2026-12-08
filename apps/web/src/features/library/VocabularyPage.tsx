@@ -7,6 +7,7 @@ import type { LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
+import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { ItemTile, bandOf } from './ItemTile';
 import {
@@ -23,8 +24,18 @@ import { VirtualGrid } from './VirtualGrid';
 // learner's stage, searched by the word, its reading or an English meaning and filtered by level
 // and stage. The server searches and filters (GET /items?type=word); the list is windowed.
 
+// FR-250: the row's link and its "Add to list" sit side by side.
+const Cell = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)};
+  height: 100%;
+`;
+
 const Row = styled(Link)`
   ${({ theme }) => tapTarget(theme)};
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing(3)};
@@ -163,18 +174,21 @@ export default function VocabularyPage() {
           // A word written only in kana is its own reading.
           const shownReading = reading === written ? undefined : reading;
           return (
-            <Row
-              to={`/library/words/${encodeURIComponent(item.key)}`}
-              aria-label={[written, shownReading, meaning, t(`stage.${bandOf(item.stage)}`)]
-                .filter(Boolean)
-                .join(', ')}
-            >
-              <ItemTile label={written} stage={item.stage} lang={lang} />
-              <span>
-                {shownReading && <span lang={lang}>{shownReading}</span>}
-                {meaning && <small>{meaning}</small>}
-              </span>
-            </Row>
+            <Cell>
+              <Row
+                to={`/library/words/${encodeURIComponent(item.key)}`}
+                aria-label={[written, shownReading, meaning, t(`stage.${bandOf(item.stage)}`)]
+                  .filter(Boolean)
+                  .join(', ')}
+              >
+                <ItemTile label={written} stage={item.stage} lang={lang} />
+                <span>
+                  {shownReading && <span lang={lang}>{shownReading}</span>}
+                  {meaning && <small>{meaning}</small>}
+                </span>
+              </Row>
+              <AddToList itemKey={item.key} label={written} />
+            </Cell>
           );
         }}
       />
