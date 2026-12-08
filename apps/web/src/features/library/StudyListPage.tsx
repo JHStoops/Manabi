@@ -1,0 +1,127 @@
+import { useContext, useEffect, useState } from 'react';
+import styled from '@emotion/styled';
+import { useLocation, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { StudyListDetail } from '@manabi/core';
+import { apiErrorMessage } from '../auth/ui';
+import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
+import { useApi } from '../../state/session';
+import { Button } from '../../ui';
+import { BackLink } from './BackLink';
+import { ItemTile } from './ItemTile';
+import { Practice } from './PracticeLink';
+
+// FR-251: a study list's items with the learner's stages, and "Practise" to start a list session.
+// Owner decision on #293 (2026-12-07): practice uses learned items only, so an item not learned
+// yet says where the path teaches it.
+
+const Items = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: ${({ theme }) => theme.spacing(2)};
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: ${({ theme }) => theme.spacing(1)};
+  }
+  small {
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+`;
+
+export default function StudyListPage() {
+  const { t } = useTranslation();
+  const api = useApi();
+  const plugin = useContext(ActivePluginContext);
+  const pluginStatus = useContext(ActivePluginStatusContext);
+  const { id = '' } = useParams();
+  const { pathname } = useLocation();
+  const [list, setList] = useState<StudyListDetail | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+
+  useEffect(() => {
+    let current = true;
+    setList(null);
+    setProblem(null);
+    api.GET('/api/v1/study-lists/{id}', { params: { path: { id } } }).then(
+      (found) => current && setList(found),
+      (err) => current && setProblem(apiErrorMessage(t, err)),
+    );
+    return () => {
+      current = false;
+    };
+  }, [api, id, t]);
+
+  if (!list) return problem ? <p role="alert">{problem}</p> : <p>{t('app.loading')}</p>;
+  if (pluginStatus === 'error') return <p role="alert">{t('app.courseLoadFailed')}</p>;
+  if (!plugin) return <p>{t('app.loading')}</p>;
+
+  const remove = (itemKey: string) => {
+    setProblem(null);
+    api
+      .DELETE('/api/v1/study-lists/{id}/items/{itemKey}', { params: { path: { id, itemKey } } })
+      .then(
+        () => setList({ ...list, items: list.items.filter((i) => i.item.key !== itemKey) }),
+        (err) => setProblem(apiErrorMessage(t, err)),
+      );
+  };
+  const learned = list.items.filter((i) => i.learned).length;
+
+  return (
+    <>
+      <BackLink to="/library/lists">{t('studyLists.title')}</BackLink>
+      <h1>{list.name}</h1>
+      <p>{t('studyLists.counts', { count: list.items.length, learned })}</p>
+      {learned > 0 ? (
+        <Practice to={`/study-list/${list.id}`} state={{ from: pathname }}>
+          {t('studyLists.practise')}
+        </Practice>
+      ) : (
+        <p>
+          <Button type="button" disabled aria-describedby="nothing-learned">
+            {t('studyLists.practise')}
+          </Button>{' '}
+          <span id="nothing-learned">{t('studyLists.nothingLearned')}</span>
+        </p>
+      )}
+      {problem && <p role="alert">{problem}</p>}
+      {list.items.length === 0 && <p>{t('studyLists.empty')}</p>}
+      <Items aria-label={t('studyLists.items')}>
+        {list.items.map(({ item, stage, learned: isLearned, taughtIn }) => {
+          // The plugin says how the item reads (FR-141), so this page stays language-neutral.
+          const card = plugin.teachingCard(item, item.levelCode ?? '');
+          return (
+            <li key={item.key}>
+              <ItemTile label={card.term} stage={stage} lang={plugin.code} />
+              {card.meaning && <small>{card.meaning}</small>}
+              {!isLearned && (
+                <small>
+                  <strong>{t('studyLists.notLearned')}</strong>{' '}
+                  {taughtIn
+                    ? t('studyLists.taughtIn', {
+                        level: taughtIn.levelCode,
+                        unit: taughtIn.unitTitle,
+                        lesson: taughtIn.lessonTitle,
+                      })
+                    : t('studyLists.notTaught')}
+                </small>
+              )}
+              <Button
+                type="button"
+                variant="quiet"
+                aria-label={t('studyLists.removeItem', { item: card.term })}
+                onClick={() => remove(item.key)}
+              >
+                {t('studyLists.remove')}
+              </Button>
+            </li>
+          );
+        })}
+      </Items>
+    </>
+  );
+}

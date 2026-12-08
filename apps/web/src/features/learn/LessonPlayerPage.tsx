@@ -464,6 +464,7 @@ export default function LessonPlayerPage({
   drill = false,
   topic = false,
   practice = false,
+  studyList = false,
 }: {
   preview?: boolean;
   /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
@@ -476,6 +477,8 @@ export default function LessonPlayerPage({
   topic?: boolean;
   /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
   practice?: boolean;
+  /** FR-251: plays a study list session at /study-list/:listId; leaving goes back. */
+  studyList?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
@@ -487,6 +490,7 @@ export default function LessonPlayerPage({
     topicKey = '',
     courseId = '',
     modeId = '',
+    listId = '',
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
@@ -531,13 +535,18 @@ export default function LessonPlayerPage({
                 params: { path: { id: courseId, mode: modeId } },
                 body: {},
               })
-            : preview
-              ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-              : challenge
-                ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                : unitId
-                  ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                  : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+            : studyList
+              ? api.POST('/api/v1/study-lists/{id}/practice', {
+                  params: { path: { id: listId } },
+                  body: {},
+                })
+              : preview
+                ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+                : challenge
+                  ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                  : unitId
+                    ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                    : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -561,12 +570,14 @@ export default function LessonPlayerPage({
     topicKey,
     courseId,
     modeId,
+    listId,
     preview,
     review,
     challenge,
     drill,
     topic,
     practice,
+    studyList,
   ]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
@@ -859,6 +870,15 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'studyList' in session) {
+    // FR-251, owner decision on #293: only learned items, so no teaching cards and no note.
+    content = (
+      <>
+        <h1>{t('studyLists.sessionTitle', { name: session.studyListName })}</h1>
+        <p>{t('studyLists.intro', { count: session.exercises.length })}</p>
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'practiceMode' in session) {
     // FR-246, owner decision on #290: nothing is locked; once per session, a dismissible note
     // says when the path recommends the mode further on. The title is the plugin's, as given.
@@ -1062,13 +1082,29 @@ export default function LessonPlayerPage({
               })
             : 'unitId' in completion
               ? t('challenge.done')
-              : 'itemKey' in completion || 'topicKey' in completion || 'modeId' in completion
+              : 'itemKey' in completion ||
+                  'topicKey' in completion ||
+                  'modeId' in completion ||
+                  'studyListId' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
         </h1>
         <p>{t('player.accuracy', { accuracy: completion.accuracy })}</p>
         {'xpEarned' in completion ? (
-          <LessonResults xpEarned={completion.xpEarned} totalXp={completion.totalXp} />
+          <LessonResults
+            xpEarned={completion.xpEarned}
+            totalXp={completion.totalXp}
+            // FR-251: a lesson's taught items, each with "Add to list".
+            taught={
+              session && 'lessonTitle' in session && plugin
+                ? newItems(session.teachingCards).map((item) => ({
+                    key: item.key,
+                    term: plugin.teachingCard(item, session.sectionLevel).term,
+                  }))
+                : []
+            }
+            lang={plugin?.code}
+          />
         ) : (
           <p>{t('lessonEditor.previewNote')}</p>
         )}
@@ -1087,7 +1123,9 @@ export default function LessonPlayerPage({
           ? (from ?? '/library/topics')
           : practice
             ? (from ?? '/library')
-            : '/learn';
+            : studyList
+              ? (from ?? '/library/lists')
+              : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

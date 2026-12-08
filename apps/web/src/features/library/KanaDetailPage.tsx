@@ -12,6 +12,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { Button } from '../../ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AnnotatedText } from '../text/AnnotatedText';
+import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
@@ -127,6 +128,7 @@ export default function KanaDetailPage() {
         </SpeechProvider>
       </Header>
       {item.taught && <PracticeLink itemKey={item.key} />}
+      <AddToList itemKey={item.key} />
       <ItemProgressButtons item={item} onChange={setItem} />
 
       {hasCanvas && (

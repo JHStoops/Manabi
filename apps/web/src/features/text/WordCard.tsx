@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { DefineResult, Item, LanguagePlugin, Tile } from '@manabi/core';
 import { tapTarget } from '../../theme';
+import { AddToList } from '../library/AddToList';
 
 // FR-093 (#76): the card a tapped word or phrase opens, over the bottom of the screen.
 
@@ -120,11 +121,15 @@ export function WordCard({
         <h2 lang={plugin.code}>{term}</h2>
         {reading && reading !== term && <p lang={plugin.code}>{reading}</p>}
         <p>{fields?.meaning ?? t('wordCard.unknown')}</p>
-        {page && (
+        {item && (
           <Row>
-            <Link to={`/library/${page}/${encodeURIComponent(item.key)}`}>
-              {t('wordCard.open')}
-            </Link>
+            {page && (
+              <Link to={`/library/${page}/${encodeURIComponent(item.key)}`}>
+                {t('wordCard.open')}
+              </Link>
+            )}
+            {/* FR-251: the card sits at the bottom of the screen, so the menu opens upward. */}
+            <AddToList itemKey={item.key} label={term} up />
           </Row>
         )}
       </>

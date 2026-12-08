@@ -1,11 +1,23 @@
 import { useTranslation } from 'react-i18next';
 import { levelProgress } from '@manabi/core';
+import { AddToList } from '../library/AddToList';
 
 /**
  * FR-160, FR-162: the XP part of the lesson results screen: XP earned and progress within the
  * course level, from the completion response. The lesson player (#31) shows it on its results step.
  */
-export function LessonResults({ xpEarned, totalXp }: { xpEarned: number; totalXp: number }) {
+export function LessonResults({
+  xpEarned,
+  totalXp,
+  taught = [],
+  lang,
+}: {
+  xpEarned: number;
+  totalXp: number;
+  /** FR-251: the items the lesson taught, each offered for a study list. */
+  taught?: { key: string; term: string }[];
+  lang?: string;
+}) {
   const { t } = useTranslation();
   const { level, xpIntoLevel, xpForNextLevel } = levelProgress(totalXp);
   const next = level + 1;
@@ -19,6 +31,18 @@ export function LessonResults({ xpEarned, totalXp }: { xpEarned: number; totalXp
         max={xpForNextLevel}
       />
       <p>{t('results.toNextLevel', { into: xpIntoLevel, span: xpForNextLevel, next })}</p>
+      {taught.length > 0 && (
+        <>
+          <h2>{t('studyLists.taught')}</h2>
+          <ul>
+            {taught.map(({ key, term }) => (
+              <li key={key}>
+                <span lang={lang}>{term}</span> <AddToList itemKey={key} label={term} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }
