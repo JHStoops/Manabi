@@ -59,6 +59,7 @@ export default function GrammarReferencePage() {
     let current = true;
     setProblem(null);
     // shortcut: no debounce and every page fetched in turn; fine for a few hundred points.
+    // Debounce and search on the server if a course passes 500 points or typing feels slow.
     (async () => {
       const all: LibraryItem[] = [];
       let cursor: string | undefined;

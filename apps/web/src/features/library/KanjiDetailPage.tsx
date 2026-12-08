@@ -273,7 +273,8 @@ export default function KanjiDetailPage() {
             {item.sentences.map((s) => (
               <li key={s.id}>
                 <p>
-                  {/* shortcut: furigana as if nothing were learned; wire the learner's items when #56 loads them. */}
+                  {/* shortcut: furigana as if nothing were learned; wire the learner's items
+                      once #403 exposes them. */}
                   <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} learnedItems={[]} />
                 </p>
                 <SentenceCredit credit={s.credit} side="sentence" />

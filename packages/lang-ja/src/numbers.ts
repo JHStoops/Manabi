@@ -391,8 +391,9 @@ export const numbersMode: PracticeMode = {
   title: 'Numbers, prices, times and dates',
   description:
     'Read and say numbers, prices, clock times and dates: さんびゃく, よじ, ろっぷん, ようか and more.',
-  // shortcut: placed by judgment, as the pack has no N5 units yet; numbers and time come before
-  // counters (N5 unit 3). Point it at the unit that teaches numbers, 時, 分 and 日 once it exists.
+  // shortcut: placed by judgment, as the pack has no numbers unit yet; numbers and time come
+  // before counters (N5 unit 3). Point it at the unit that teaches numbers, 時, 分 and 日 once
+  // it exists.
   recommendedFrom: { levelCode: 'N5', unit: 2 },
   // shortcut: questions are drawn independently, so a session can repeat one; dedupe if
   // learners notice.

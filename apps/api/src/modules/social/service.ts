@@ -92,7 +92,8 @@ export const markNudgesSeen = q.markNudgesSeen;
 export const serverTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 const CACHE_MS = 30_000;
-// shortcut: per-process cache, so each API instance may differ for up to 30 s; fine for one server.
+// shortcut: per-process cache, so each API instance may differ for up to 30 s; fine for one
+// server. Move the cache to the database if the API ever runs more than one instance.
 let cache: { at: number; weekStart: string; board: Leaderboard } | null = null;
 
 /** Tests only: forgets the cached board. */

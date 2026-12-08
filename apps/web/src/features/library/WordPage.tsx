@@ -102,7 +102,7 @@ export default function WordPage() {
         <section aria-labelledby="word-example">
           <h2 id="word-example">{t('library.example')}</h2>
           {/* shortcut: no learned-item list yet, so "learned only" furigana shows every reading;
-              feed it the learner's stage 4+ items once the library API exposes them. */}
+              feed it the learner's stage 4+ items once #403 exposes them. */}
           <AnnotatedText
             plugin={plugin}
             tiles={sentence.tokens}

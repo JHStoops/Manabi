@@ -321,7 +321,8 @@ function TeachingCard(props: {
               <dt>{t('player.example')}</dt>
               <dd lang={lang}>
                 {example.tiles.length > 0 ? (
-                  // shortcut: no learned-items list here, so furigana "unlearned only" shows all.
+                  // shortcut: no learned-items list here, so furigana "unlearned only" shows all;
+                  // pass the learner's items once #403 exposes them.
                   <AnnotatedText
                     plugin={props.plugin}
                     tiles={example.tiles}
