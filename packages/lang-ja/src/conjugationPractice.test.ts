@@ -81,6 +81,23 @@ describe('conjugation practice mode', () => {
     expect(answer('買う', 'te')).toEqual(['買って', 'かって']);
   });
 
+  it('names a word class irregular only for the forms that break its regular class', () => {
+    // 8 learned copies fill the pool, so no example words are mixed in.
+    const rule = (item: Item, form: (typeof CONJUGATION_FORMS)[number]) =>
+      payloads(
+        ctx(
+          Array.from({ length: 8 }, () => owned(item)),
+          [{ id: form, learned: true }],
+        ),
+        1,
+      )[0]!.rule;
+    const go = wordItem(1, '行く', 'いく', 'v5k-s', 'to go');
+    expect(rule(go, 'masu')).toMatch(/^う-verb: /);
+    expect(rule(go, 'te')).toMatch(/^irregular: /);
+    const come = wordItem(2, '来る', 'くる', 'vk', 'to come');
+    for (const form of CONJUGATION_FORMS) expect(rule(come, form)).toMatch(/^irregular: /);
+  });
+
   it('gives adjectives no polite form: only verbs when ます is the only form picked', () => {
     const only = ctx([], [{ id: 'masu', learned: true }]);
     for (let n = 0; n < 30; n++) {

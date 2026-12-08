@@ -69,11 +69,25 @@ const EXAMPLES: readonly Verb[] = (
 /** Words in the session: the learner's own up to this many, topped up from the rest. */
 const POOL = 8;
 
-const IRREGULAR = new Set(['vk', 'v5k-s', 'v5r-i', 'v5u-s', 'adj-ix']);
+/** Irregular codes, each with the regular class it mostly follows (none: irregular in every form). */
+const IRREGULAR = new Map<string, string | undefined>([
+  ['vk', undefined],
+  ['adj-ix', undefined],
+  ['v5k-s', 'v5k'],
+  ['v5u-s', 'v5u'],
+  ['v5r-i', 'v5r'],
+]);
 
-/** The word class a rule names, as a learner knows it. */
-function classOf(pos: string): string {
-  if (IRREGULAR.has(pos)) return 'irregular';
+/** The word class a rule names, as a learner knows it; irregular only where `form` breaks the rule. */
+function classOf(v: Verb, form: ConjugationForm): string {
+  const { pos } = v;
+  if (IRREGULAR.has(pos)) {
+    const regular = IRREGULAR.get(pos);
+    if (!regular || conjugate(v.reading, pos, form) !== conjugate(v.reading, regular, form)) {
+      return 'irregular';
+    }
+    return classOf({ ...v, pos: regular }, form);
+  }
   if (pos === 'v1' || pos === 'v1-s') return 'る-verb';
   if (pos.startsWith('vs')) return 'する-verb';
   if (pos === 'adj-i') return 'い-adjective';
@@ -104,7 +118,7 @@ function formCard(form: ConjugationForm): TeachingCardFields {
     // A rule an earlier word showed (行く's ない form is 書く's) is not repeated.
     if (rows.has(rule)) continue;
     const example = `${v.written} → ${to.written}${to.written === to.reading ? '' : ` (${to.reading})`}`;
-    rows.set(rule, { wordType: classOf(v.pos), form: rule, example });
+    rows.set(rule, { wordType: classOf(v, form), form: rule, example });
   }
   return {
     term: FORM_LABELS[form],
@@ -132,7 +146,7 @@ function exercise(v: Verb, form: ConjugationForm): Exercise {
     prompt: FORM_LABELS[form],
     word: v.written,
     ...(v.meaning && { meaning: v.meaning }),
-    rule: `${classOf(v.pos)}: ${change(v.reading, to.reading)}`,
+    rule: `${classOf(v, form)}: ${change(v.reading, to.reading)}`,
     accept: [...new Set([to.written, to.reading])].map((text) => ({
       text,
       tiles: [{ surface: text, base: v.written, reading: to.reading, itemId: v.itemId }],

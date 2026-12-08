@@ -1672,42 +1672,48 @@ export async function startPracticeModeSession(
     const place = keys.length > 0 ? await q.findFirstPathPlace(db, courseId, keys) : null;
     beyond = place && { levelCode: place.level_code, unitTitle: place.unit_title };
   }
-  const context =
-    picked.length > 0
-      ? {
-          options: picked.map((o) => ({ id: o.id, learned: learned.has(o.id) })),
-          items: (
-            await q.listPracticeCandidates(
-              db,
-              userId,
-              courseId,
-              [...new Set(picked.flatMap((o) => o.itemTypes))],
-              PRACTICE_CANDIDATES,
-            )
-          ).map((r) => ({ item: toItem(r), learned: r.learned })),
-        }
-      : undefined;
-  const { exercises, cards } = mode.generate(DRILL_EXERCISES, context);
   const pickedIds = picked.map((o) => o.id);
   const row = await withTransaction(db, async (client) => {
     await q.lockPracticeModeSessions(client, userId, courseId, mode.id);
-    return (
-      (await q.resumeOpenPracticeModeSession(client, userId, courseId, mode.id, pickedIds)) ??
-      q.insertPracticeModeSession(
-        client,
-        userId,
-        courseId,
-        mode.id,
-        practiceModeStateSchema.parse({
-          practiceMode: true,
-          // FR-041: not reached on the path yet, so the plugin's cards teach first. A mode with
-          // options (FR-249) only has cards for picked options not learned, always shown.
-          teachingCards: beyond || context ? cards : [],
-          exercises,
-          beyond,
-          options: pickedIds,
-        }),
-      )
+    const resumed = await q.resumeOpenPracticeModeSession(
+      client,
+      userId,
+      courseId,
+      mode.id,
+      pickedIds,
+    );
+    if (resumed) return resumed;
+    // Only a new session loads candidates and generates.
+    const context =
+      picked.length > 0
+        ? {
+            options: picked.map((o) => ({ id: o.id, learned: learned.has(o.id) })),
+            items: (
+              await q.listPracticeCandidates(
+                client,
+                userId,
+                courseId,
+                [...new Set(picked.flatMap((o) => o.itemTypes))],
+                PRACTICE_CANDIDATES,
+              )
+            ).map((r) => ({ item: toItem(r), learned: r.learned })),
+          }
+        : undefined;
+    const { exercises, cards } = mode.generate(DRILL_EXERCISES, context);
+    return q.insertPracticeModeSession(
+      client,
+      userId,
+      courseId,
+      mode.id,
+      practiceModeStateSchema.parse({
+        practiceMode: true,
+        // FR-041: not reached on the path yet, so the plugin's cards teach first. A mode with
+        // options (FR-249) only has cards for picked options not learned, always shown.
+        teachingCards: beyond || context ? cards : [],
+        exercises,
+        beyond,
+        options: pickedIds,
+      }),
     );
   });
   return practiceModeSessionSchema.parse({
