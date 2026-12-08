@@ -17,20 +17,20 @@ import {
 import { stageSchema } from './progress';
 
 /**
- * A learner's own study lists (FR-251, Product Spec section 3, #293): private, per course, holding
+ * A learner's own study lists (FR-250, Product Spec section 3, #293): private, per course, holding
  * any items of the course. Practising a list uses only its learned items (owner decision
  * 2026-12-07): no teaching cards, no new review entries, no path progress.
  */
 
-/** FR-251: the most lists a learner keeps per course, and the most items one list holds. */
+/** FR-250: the most lists a learner keeps per course, and the most items one list holds. */
 export const STUDY_LISTS_MAX = 50;
 export const STUDY_LIST_ITEMS_MAX = 2000;
-/** FR-251: the longest list name, as the database checks it. */
+/** FR-250: the longest list name, as the database checks it. */
 export const STUDY_LIST_NAME_MAX = 60;
 
 export const studyListNameSchema = z.string().trim().min(1).max(STUDY_LIST_NAME_MAX);
 
-/** FR-251: a list as the lists page shows it. Counts are over the list's active items. */
+/** FR-250: a list as the lists page shows it. Counts are over the list's active items. */
 export const studyListSummarySchema = z.object({
   id: idSchema,
   name: studyListNameSchema,
@@ -97,7 +97,7 @@ export const studyListStateSchema = lessonSessionStateSchema.extend({
 });
 export type StudyListState = z.infer<typeof studyListStateSchema>;
 
-/** FR-251, FR-050: `POST /study-lists/:id/practice`, a started or resumed session. */
+/** FR-250, FR-050: `POST /study-lists/:id/practice`, a started or resumed session. */
 export const studyListSessionSchema = studyListStateSchema.omit({ itemIds: true }).extend({
   id: idSchema,
   studyListId: idSchema,
@@ -108,7 +108,7 @@ export const studyListSessionSchema = studyListStateSchema.omit({ itemIds: true 
 export type StudyListSession = z.infer<typeof studyListSessionSchema>;
 
 /**
- * FR-251: the result of a list practice session, completed through
+ * FR-250: the result of a list practice session, completed through
  * `POST /lesson-sessions/:id/complete`: drill XP, and answers on due items applied as review
  * answers (FR-058). No path progress.
  */

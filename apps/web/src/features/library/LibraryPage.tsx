@@ -119,7 +119,7 @@ export default function LibraryPage() {
             </Entry>
           </li>
         ))}
-        {/* FR-251: the learner's study lists, for every course. */}
+        {/* FR-250: the learner's study lists, for every course. */}
         <li>
           <Entry to="/library/lists">
             <strong>{t('studyLists.title')}</strong>

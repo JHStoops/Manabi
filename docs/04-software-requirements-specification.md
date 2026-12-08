@@ -124,7 +124,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-101 | Provide a vocabulary list searchable by Japanese, reading and English, filterable by level and stage | PR-32 | v1.0 |
 | FR-102 | Show each item's stage wherever the item appears as a tile | PR-42 | M2 |
 | FR-245 | Let a learner study words by topic: a grid of the course's topics (from the content pack, with each topic's learned and total words), a topic page with its words and their stages, and a 10-exercise practice session on the topic's words; words not yet learned are not locked, but get a teaching card first and a dismissible note says where the path teaches them; the session earns drill XP, moves a word's review stage only when it is due, and adds no review entries or path progress | PR-30 | v1.0 |
-| FR-251 | Let a learner keep private study lists per course (up to 50 per course, each named and holding up to 2,000 of the course's words, kanji, kana or grammar points), add and remove items, rename and delete lists, see each list's items with their stages (an item not yet learned shows where the path teaches it), and practise a list in a 10-exercise session on its learned items only; the session shows no teaching cards, earns drill XP, moves an item's review stage only when it is due, and adds no review entries or path progress | PR-32 | v1.0 |
+| FR-250 | Let a learner keep private study lists per course (up to 50 per course, each named and holding up to 2,000 of the course's words, kanji, kana or grammar points), add and remove items, rename and delete lists, see each list's items with their stages (an item not yet learned shows where the path teaches it), and practise a list in a 10-exercise session on its learned items only; the session shows no teaching cards, earns drill XP, moves an item's review stage only when it is due, and adds no review entries or path progress | PR-32 | v1.0 |
 
 ### 3.7 Reviews
 
@@ -355,7 +355,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-30, PR-31 | Word entries and kanji links | FR-100 |
 | PR-30 | Words in themed sets: study by topic | FR-245 |
 | PR-32 | Vocabulary dictionary | FR-101 |
-| PR-32 | Personal study lists | FR-251 |
+| PR-32 | Personal study lists | FR-250 |
 | PR-40 | Items enter reviews | FR-051, FR-110 |
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |
 | PR-42 | Strength and forecast | FR-102, FR-113, FR-116 |

@@ -143,7 +143,7 @@ describe('VocabularyPage', () => {
     );
   });
 
-  it('offers Add to list on each row, named for its word (FR-251)', async () => {
+  it('offers Add to list on each row, named for its word (FR-250)', async () => {
     mount();
     await loaded('水', '食べる', 'ありがとう', '海外');
     await screen.findByRole('button', { name: 'Add to list: 水' });

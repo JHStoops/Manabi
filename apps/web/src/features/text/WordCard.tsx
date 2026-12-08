@@ -128,7 +128,7 @@ export function WordCard({
                 {t('wordCard.open')}
               </Link>
             )}
-            {/* FR-251: the card sits at the bottom of the screen, so the menu opens upward. */}
+            {/* FR-250: the card sits at the bottom of the screen, so the menu opens upward. */}
             <AddToList itemKey={item.key} label={term} up />
           </Row>
         )}

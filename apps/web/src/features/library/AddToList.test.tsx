@@ -8,7 +8,7 @@ import { AppThemeProvider } from '../../theme';
 import { ApiContext, SessionProvider } from '../../state/session';
 import { AddToList } from './AddToList';
 
-// FR-251: "Add to list": a keyboard-operable menu of the active course's lists plus "New list…".
+// FR-250: "Add to list": a keyboard-operable menu of the active course's lists plus "New list…".
 
 beforeAll(() => {
   window.matchMedia = (() => ({

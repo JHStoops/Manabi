@@ -338,7 +338,7 @@ export function insertTopicSession(
   );
 }
 
-/** FR-251: the learner's own study list, with its course's language plugin. */
+/** FR-250: the learner's own study list, with its course's language plugin. */
 export interface StudyListContextRow {
   id: number;
   name: string;
@@ -346,7 +346,7 @@ export interface StudyListContextRow {
   plugin: string;
 }
 
-/** FR-251, NFR-14: the learner's own list; null for anyone else's. */
+/** FR-250, NFR-14: the learner's own list; null for anyone else's. */
 export function findStudyList(
   db: Queryable,
   userId: number,
@@ -362,7 +362,7 @@ export function findStudyList(
 }
 
 /**
- * FR-251: the list's active items the learner has learned (has review entries for) and a
+ * FR-250: the list's active items the learner has learned (has review entries for) and a
  * published lesson teaches, with that lesson (the first in path order, as for a drill) and
  * whether a facet is due now. Owner decision on #293 (2026-12-07): unlearned items are never
  * practised.
@@ -403,7 +403,7 @@ export async function lockStudyListSessions(db: Queryable, userId: number, listI
   ]);
 }
 
-/** FR-251, FR-050: the learner's newest unexpired session on the list, kept 24 more hours. */
+/** FR-250, FR-050: the learner's newest unexpired session on the list, kept 24 more hours. */
 export function resumeOpenStudyListSession(
   db: Queryable,
   userId: number,
@@ -422,7 +422,7 @@ export function resumeOpenStudyListSession(
   );
 }
 
-/** FR-251, FR-050: a new list practice session, resumable for 24 hours. */
+/** FR-250, FR-050: a new list practice session, resumable for 24 hours. */
 export function insertStudyListSession(
   db: Queryable,
   userId: number,

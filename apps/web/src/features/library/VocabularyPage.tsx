@@ -24,7 +24,7 @@ import { VirtualGrid } from './VirtualGrid';
 // learner's stage, searched by the word, its reading or an English meaning and filtered by level
 // and stage. The server searches and filters (GET /items?type=word); the list is windowed.
 
-// FR-251: the row's link and its "Add to list" sit side by side.
+// FR-250: the row's link and its "Add to list" sit side by side.
 const Cell = styled.div`
   display: flex;
   align-items: center;

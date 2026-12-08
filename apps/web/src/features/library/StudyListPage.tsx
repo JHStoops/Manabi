@@ -11,7 +11,7 @@ import { BackLink } from './BackLink';
 import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
 
-// FR-251: a study list's items with the learner's stages, and "Practise" to start a list session.
+// FR-250: a study list's items with the learner's stages, and "Practise" to start a list session.
 // Owner decision on #293 (2026-12-07): practice uses learned items only, so an item not learned
 // yet says where the path teaches it.
 

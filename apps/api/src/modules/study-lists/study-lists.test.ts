@@ -19,7 +19,7 @@ import { seedUser } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 
-// API tests for study lists (#293): FR-251, FR-050, FR-058, NFR-14.
+// API tests for study lists (#293): FR-250, FR-050, FR-058, NFR-14.
 
 // A test language as in topics.test.ts: `test_echo` exercises (answer 'Water'), three per word.
 jest.mock('../../plugins', () => {
@@ -347,7 +347,7 @@ describeWithDb('study lists API', () => {
     });
   });
 
-  it('practises only learned, taught items, with no teaching cards (FR-251)', async () => {
+  it('practises only learned, taught items, with no teaching cards (FR-250)', async () => {
     const { courseId, item } = await seed();
     const { userId, session } = await learner('aiko', courseId);
     // w1, w2 learned and taught; w3 unlearned; w5 learned but taught nowhere.

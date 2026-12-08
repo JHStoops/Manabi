@@ -2,7 +2,7 @@ import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
 import type { ItemRow } from '../content/rows';
 
-// Hand-written SQL for study lists (FR-251, SDD section 8). Every statement is scoped to the
+// Hand-written SQL for study lists (FR-250, SDD section 8). Every statement is scoped to the
 // learner's own lists (NFR-14). List practice sessions live in the lessons module.
 
 export interface StudyListRow {
@@ -23,7 +23,7 @@ const LIST = `SELECT l.id, l.course_id, l.name,
     LEFT JOIN items i ON i.id = li.item_id AND i.archived_at IS NULL
    WHERE l.user_id = $1`;
 
-/** FR-251: the learner's lists for a course, by name, with active and learned item counts. */
+/** FR-250: the learner's lists for a course, by name, with active and learned item counts. */
 export function listStudyLists(
   db: Queryable,
   userId: number,
@@ -35,7 +35,7 @@ export function listStudyLists(
   ]);
 }
 
-/** FR-251: one of the learner's lists, counted as in listStudyLists; null for anyone else's. */
+/** FR-250: one of the learner's lists, counted as in listStudyLists; null for anyone else's. */
 export function findStudyList(
   db: Queryable,
   userId: number,
@@ -60,7 +60,7 @@ export async function countStudyLists(db: Queryable, userId: number, courseId: n
   return row!.n;
 }
 
-/** FR-251: a new list; a duplicate name for the learner and course raises 23505. */
+/** FR-250: a new list; a duplicate name for the learner and course raises 23505. */
 export function insertStudyList(
   db: Queryable,
   userId: number,
@@ -74,7 +74,7 @@ export function insertStudyList(
   );
 }
 
-/** FR-251: renames the learner's list; null when it is not theirs. A duplicate raises 23505. */
+/** FR-250: renames the learner's list; null when it is not theirs. A duplicate raises 23505. */
 export function renameStudyList(
   db: Queryable,
   userId: number,
@@ -89,7 +89,7 @@ export function renameStudyList(
   );
 }
 
-/** FR-251: deletes the learner's list, its items and its open session; whether it was theirs. */
+/** FR-250: deletes the learner's list, its items and its open session; whether it was theirs. */
 export async function deleteStudyList(db: Queryable, userId: number, listId: number) {
   const rows = await query(
     db,
@@ -119,7 +119,7 @@ export function lockStudyList(
   );
 }
 
-/** FR-251: an active item of the course, by key. */
+/** FR-250: an active item of the course, by key. */
 export function findCourseItem(
   db: Queryable,
   courseId: number,
@@ -142,7 +142,7 @@ export async function hasStudyListItem(db: Queryable, listId: number, itemId: nu
   return row !== null;
 }
 
-/** FR-251: adds the item to the list; adding it again changes nothing. */
+/** FR-250: adds the item to the list; adding it again changes nothing. */
 export async function insertStudyListItem(db: Queryable, listId: number, itemId: number) {
   await query(
     db,
@@ -151,7 +151,7 @@ export async function insertStudyListItem(db: Queryable, listId: number, itemId:
   );
 }
 
-/** FR-251: removes the item (by key) from the list; removing one not there changes nothing. */
+/** FR-250: removes the item (by key) from the list; removing one not there changes nothing. */
 export async function deleteStudyListItem(db: Queryable, listId: number, itemKey: string) {
   await query(
     db,
@@ -162,7 +162,7 @@ export async function deleteStudyListItem(db: Queryable, listId: number, itemKey
 }
 
 /**
- * FR-251: the list's active items, oldest added first, with the learner's lowest facet stage and
+ * FR-250: the list's active items, oldest added first, with the learner's lowest facet stage and
  * the first published lesson in path order that teaches each (null when none does).
  */
 export function listStudyListItems(

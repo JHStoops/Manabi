@@ -9,7 +9,7 @@ import { AppThemeProvider } from '../../theme';
 import { ApiContext, SessionProvider } from '../../state/session';
 import StudyListsPage from './StudyListsPage';
 
-// FR-251: the learner's lists: counts, create, rename and delete (with confirmation).
+// FR-250: the learner's lists: counts, create, rename and delete (with confirmation).
 
 beforeAll(() => {
   window.matchMedia = (() => ({

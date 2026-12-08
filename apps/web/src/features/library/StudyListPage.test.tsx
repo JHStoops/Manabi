@@ -10,7 +10,7 @@ import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plug
 import { ApiContext, SessionProvider } from '../../state/session';
 import StudyListPage from './StudyListPage';
 
-// FR-251: a list's items with stages, where unlearned ones are taught, remove and Practise.
+// FR-250: a list's items with stages, where unlearned ones are taught, remove and Practise.
 
 beforeAll(() => {
   window.matchMedia = (() => ({

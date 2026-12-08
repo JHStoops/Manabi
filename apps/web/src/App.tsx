@@ -268,7 +268,7 @@ export function App() {
             {/* FR-245: study by topic. */}
             <Route path="/library/topics" element={<TopicsPage />} />
             <Route path="/library/topics/:key" element={<TopicPage />} />
-            {/* FR-251: the learner's study lists. */}
+            {/* FR-250: the learner's study lists. */}
             <Route path="/library/lists" element={<StudyListsPage />} />
             <Route path="/library/lists/:id" element={<StudyListPage />} />
             <Route path="/library/words/:key" element={<WordPage />} />

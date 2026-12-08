@@ -8,7 +8,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { useApi, useSettings } from '../../state/session';
 import { Button, Field } from '../../ui';
 
-// FR-251: "Add to list" on an item, wherever it is shown: a menu of the learner's lists in the
+// FR-250: "Add to list" on an item, wherever it is shown: a menu of the learner's lists in the
 // active course plus "New list…", which names a list, creates it and adds the item.
 
 const Wrap = styled.span`

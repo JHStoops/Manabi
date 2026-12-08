@@ -13,7 +13,7 @@ import { isEnrolled } from '../lessons/queries';
 import { toItem } from '../lessons/service';
 import * as q from './queries';
 
-// A learner's own study lists (FR-251): private, per course. Another learner's list is not found.
+// A learner's own study lists (FR-250): private, per course. Another learner's list is not found.
 
 const NOT_FOUND = 'Study list not found';
 const DUPLICATE_NAME = 'You already have a list with this name';
@@ -49,7 +49,7 @@ export async function listStudyLists(
   return { lists: (await q.listStudyLists(db, userId, courseId)).map(toSummary) };
 }
 
-/** FR-251: a new list in an enrolled course, up to STUDY_LISTS_MAX per learner and course. */
+/** FR-250: a new list in an enrolled course, up to STUDY_LISTS_MAX per learner and course. */
 export async function createStudyList(
   db: Pool,
   userId: number,
@@ -87,7 +87,7 @@ export async function deleteStudyList(db: Pool, userId: number, listId: number):
   if (!(await q.deleteStudyList(db, userId, listId))) throw new AppError('not_found', NOT_FOUND);
 }
 
-/** FR-251: the list with its items; an unlearned item says where the path teaches it. */
+/** FR-250: the list with its items; an unlearned item says where the path teaches it. */
 export async function getStudyList(
   db: Pool,
   userId: number,
@@ -115,7 +115,7 @@ export async function getStudyList(
 }
 
 /**
- * FR-251: adds an active item of the list's course; adding it again changes nothing. The list row
+ * FR-250: adds an active item of the list's course; adding it again changes nothing. The list row
  * is locked, so STUDY_LIST_ITEMS_MAX holds under concurrent adds.
  */
 export async function addStudyListItem(
@@ -140,7 +140,7 @@ export async function addStudyListItem(
   });
 }
 
-/** FR-251: removes the item from the list; removing one that is not there changes nothing. */
+/** FR-250: removes the item from the list; removing one that is not there changes nothing. */
 export async function removeStudyListItem(
   db: Pool,
   userId: number,

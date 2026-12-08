@@ -10,7 +10,7 @@ import { AppThemeProvider } from '../../theme';
 import { ApiContext, SessionProvider } from '../../state/session';
 import { WordCard } from './WordCard';
 
-// FR-251: "Add to list" on a word card, which sits at the bottom of the screen.
+// FR-250: "Add to list" on a word card, which sits at the bottom of the screen.
 
 beforeAll(() => {
   window.matchMedia = (() => ({

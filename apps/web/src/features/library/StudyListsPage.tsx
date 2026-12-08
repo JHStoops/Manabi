@@ -11,7 +11,7 @@ import { tapTarget } from '../../theme';
 import { Button, Field } from '../../ui';
 import { BackLink } from './BackLink';
 
-// FR-251: the learner's study lists in the active course, with item and learned counts; create,
+// FR-250: the learner's study lists in the active course, with item and learned counts; create,
 // rename and delete them here.
 
 const Lists = styled.ul`

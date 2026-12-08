@@ -477,7 +477,7 @@ export default function LessonPlayerPage({
   topic?: boolean;
   /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
   practice?: boolean;
-  /** FR-251: plays a study list session at /study-list/:listId; leaving goes back. */
+  /** FR-250: plays a study list session at /study-list/:listId; leaving goes back. */
   studyList?: boolean;
 }) {
   const { t } = useTranslation();
@@ -871,7 +871,7 @@ export default function LessonPlayerPage({
     );
     actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'studyList' in session) {
-    // FR-251, owner decision on #293: only learned items, so no teaching cards and no note.
+    // FR-250, owner decision on #293: only learned items, so no teaching cards and no note.
     content = (
       <>
         <h1>{t('studyLists.sessionTitle', { name: session.studyListName })}</h1>
@@ -1094,7 +1094,7 @@ export default function LessonPlayerPage({
           <LessonResults
             xpEarned={completion.xpEarned}
             totalXp={completion.totalXp}
-            // FR-251: a lesson's taught items, each with "Add to list".
+            // FR-250: a lesson's taught items, each with "Add to list".
             taught={
               session && 'lessonTitle' in session && plugin
                 ? newItems(session.teachingCards).map((item) => ({

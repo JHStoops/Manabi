@@ -14,7 +14,7 @@ export function LessonResults({
 }: {
   xpEarned: number;
   totalXp: number;
-  /** FR-251: the items the lesson taught, each offered for a study list. */
+  /** FR-250: the items the lesson taught, each offered for a study list. */
   taught?: { key: string; term: string }[];
   lang?: string;
 }) {

@@ -21,7 +21,7 @@ export interface LessonSessionRow {
    * Exactly one of lesson_id, unit_id, item_id, topic_id, course_id and study_list_id is set:
    * unit_id for a unit test-out or challenge (FR-024, FR-057), item_id for a drill (FR-094),
    * topic_id for a topic session (FR-245), course_id (with practice_mode) for a practice mode
-   * session (FR-246), study_list_id for a study list session (FR-251).
+   * session (FR-246), study_list_id for a study list session (FR-250).
    */
   lesson_id: number | null;
   unit_id: number | null;

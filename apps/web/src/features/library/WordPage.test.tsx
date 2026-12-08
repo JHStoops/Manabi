@@ -118,7 +118,7 @@ describe('WordPage', () => {
     expectTapTarget(screen.getByRole('link', { name: '日' }));
   });
 
-  it('offers Add to list for the word (FR-251)', async () => {
+  it('offers Add to list for the word (FR-250)', async () => {
     mount(detail([]));
     await screen.findByRole('button', { name: 'Add to list' });
   });

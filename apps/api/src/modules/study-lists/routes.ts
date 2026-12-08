@@ -27,7 +27,7 @@ const errors = {
   409: apiErrorSchema,
 };
 
-// A learner's own study lists (FR-251, SDD section 8). Another learner's list is 404 (NFR-14).
+// A learner's own study lists (FR-250, SDD section 8). Another learner's list is 404 (NFR-14).
 export const studyListsRoutes: FastifyPluginAsyncZod = async (app) => {
   const tags = ['library'];
 
@@ -152,7 +152,7 @@ export const studyListsRoutes: FastifyPluginAsyncZod = async (app) => {
     },
   );
 
-  // FR-251, FR-050
+  // FR-250, FR-050
   app.post(
     '/study-lists/:id/practice',
     {

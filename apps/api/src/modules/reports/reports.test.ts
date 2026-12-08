@@ -235,7 +235,7 @@ describeWithDb('answer reports API', () => {
     ).toEqual([{ item_id: items[1]!.id, lesson_id: null, origin: 'pinned' }]);
   });
 
-  it('files a report from a study list session on the item its exercise was made for (FR-251)', async () => {
+  it('files a report from a study list session on the item its exercise was made for (FR-250)', async () => {
     const learner = await signIn('learner');
     const items = await sql<{ id: number; key: string }>(`SELECT id, key FROM items ORDER BY key`);
     const [list] = await sql(

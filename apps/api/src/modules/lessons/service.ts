@@ -1564,11 +1564,11 @@ async function completeTopic(
   return { topicKey: topic.key, accuracy, ...xp, achievements };
 }
 
-/** FR-251: the most items one list practice session uses, as for a topic. */
+/** FR-250: the most items one list practice session uses, as for a topic. */
 const STUDY_LIST_SESSION_ITEMS = 5;
 
 /**
- * FR-251, FR-050: the learner's unexpired session on their list, or a new one of 10 exercises on
+ * FR-250, FR-050: the learner's unexpired session on their list, or a new one of 10 exercises on
  * its learned items. Owner decision on #293 (2026-12-07): unlearned items are never practised, so
  * there are no teaching cards and no beyond notice. Another learner's list is not found.
  */
@@ -1603,7 +1603,7 @@ export async function startStudyListSession(
 }
 
 /**
- * FR-251, SDD section 6: up to 5 of the list's learned items, due ones first, the rest at random,
+ * FR-250, SDD section 6: up to 5 of the list's learned items, due ones first, the rest at random,
  * each built as a drill (`itemPractice`); one exercise per item in turn, repeating, up to 10.
  */
 async function buildStudyListState(
@@ -1643,7 +1643,7 @@ async function buildStudyListState(
 }
 
 /**
- * FR-251, NFR-20: completes a list session inside `completeSession`'s transaction, as a topic
+ * FR-250, NFR-20: completes a list session inside `completeSession`'s transaction, as a topic
  * session: re-graded, drill XP (reason `drill`, no ref_id), answers on due items applied as review
  * answers (FR-058). No review entries or path progress (owner decision on #293).
  */

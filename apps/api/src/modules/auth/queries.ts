@@ -402,7 +402,7 @@ export function exportNotes(db: Queryable, userId: number) {
   );
 }
 
-/** FR-251: the learner's study lists with their item keys, oldest list first. */
+/** FR-250: the learner's study lists with their item keys, oldest list first. */
 export function exportStudyLists(db: Queryable, userId: number) {
   return query<{ course: string; name: string; createdAt: Date; items: string[] }>(
     db,

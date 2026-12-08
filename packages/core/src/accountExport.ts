@@ -80,7 +80,7 @@ export const accountExportSchema = z
     notes: z.array(
       z.object({ item: stableKeySchema, body: z.string(), updatedAt: timestampSchema }).strict(),
     ),
-    /** FR-251 (version 2): the learner's study lists and the keys of their items. */
+    /** FR-250 (version 2): the learner's study lists and the keys of their items. */
     studyLists: z.array(
       z
         .object({

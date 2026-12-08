@@ -38,7 +38,7 @@ export async function lockUserReports(db: Queryable, userId: number): Promise<vo
   ]);
 }
 
-/** A lesson, unit (test-out, challenge), drill, topic, practice mode or study list (FR-251) session of the learner, with its lesson (if any) and course. */
+/** A lesson, unit (test-out, challenge), drill, topic, practice mode or study list (FR-250) session of the learner, with its lesson (if any) and course. */
 export function findLessonSession(
   db: Queryable,
   userId: number,

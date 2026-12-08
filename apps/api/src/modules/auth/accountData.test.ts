@@ -89,7 +89,7 @@ describeWithDb('account data API', () => {
       userId,
       itemId,
     ]);
-    // FR-251: a study list with one item.
+    // FR-250: a study list with one item.
     const [list] = await sql<{ id: number }>(
       `INSERT INTO study_lists (user_id, course_id, name) VALUES ($1, $2, 'My list') RETURNING id`,
       [userId, courseId],
@@ -233,7 +233,7 @@ describeWithDb('account data API', () => {
     // Bob keeps his own data.
     expect(await sql(`SELECT 1 FROM xp_events WHERE user_id = $1`, [bob.userId])).toHaveLength(1);
     expect(await sql(`SELECT 1 FROM user_notes WHERE user_id = $1`, [bob.userId])).toHaveLength(1);
-    // FR-251: Ann's lists and their items are gone; Bob's stay.
+    // FR-250: Ann's lists and their items are gone; Bob's stay.
     expect(await sql(`SELECT user_id FROM study_lists`)).toEqual([{ user_id: bob.userId }]);
     expect(await sql(`SELECT 1 FROM study_list_items`)).toHaveLength(1);
   });

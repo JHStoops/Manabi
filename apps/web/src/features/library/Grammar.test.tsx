@@ -149,7 +149,7 @@ describe('GrammarPointPage', () => {
     screen.getByText('I am a student.');
     expect(screen.getAllByRole('link', { name: 'Verb + はず' })).toHaveLength(1);
     expect(document.querySelector('script')).toBeNull();
-    // FR-251: the point can be added to a list.
+    // FR-250: the point can be added to a list.
     screen.getByRole('button', { name: 'Add to list' });
     // FR-094: "practice this" starts a drill on the point.
     expect(screen.getByRole('link', { name: 'Practice this' }).getAttribute('href')).toBe(

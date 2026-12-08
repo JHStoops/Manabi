@@ -27,7 +27,7 @@ describe('LessonResults', () => {
     expect(screen.getByText('50 / 300 XP to level 4')).toBeTruthy();
   });
 
-  // FR-251: the items the lesson taught, each with its own "Add to list".
+  // FR-250: the items the lesson taught, each with its own "Add to list".
   it('lists the taught items with Add to list, and nothing when none were taught', async () => {
     const user = { id: 1, settings: learnerSettingsSchema.parse({ activeCourseId: 3 }) } as User;
     const api = { GET: jest.fn(() => Promise.resolve(user)) } as unknown as ApiClient;

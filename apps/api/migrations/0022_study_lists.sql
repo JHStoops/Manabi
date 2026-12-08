@@ -1,5 +1,5 @@
 -- Up Migration
--- FR-251 (#293): a learner's own study lists, private and per course. They hold any items of the
+-- FR-250 (#293): a learner's own study lists, private and per course. They hold any items of the
 -- list's course (words, kanji, kana, grammar). Learner data: deleting the account deletes them.
 -- NFR-52: forward-only. This file has no Down Migration section on purpose.
 CREATE TABLE study_lists (
@@ -19,7 +19,7 @@ CREATE TABLE study_list_items (
   PRIMARY KEY (list_id, item_id)
 );
 
--- FR-251: a list practice session is a lesson_sessions row for the list (study_list_id set, no
+-- FR-250: a list practice session is a lesson_sessions row for the list (study_list_id set, no
 -- lesson, unit, item, topic or course). Deleting the list drops its open session.
 ALTER TABLE lesson_sessions
   ADD COLUMN study_list_id bigint REFERENCES study_lists (id) ON DELETE CASCADE,

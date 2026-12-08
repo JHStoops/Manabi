@@ -1384,7 +1384,7 @@ describe('LessonPlayerPage answer reports', () => {
   });
 });
 
-// FR-251: a study list session: learned items only, no teaching cards, completed like a drill.
+// FR-250: a study list session: learned items only, no teaching cards, completed like a drill.
 describe('LessonPlayerPage study list', () => {
   const listSession: StudyListSession = {
     id: 31,
@@ -1453,7 +1453,7 @@ describe('LessonPlayerPage study list', () => {
     expect((await screen.findByRole('alert')).textContent).toBeTruthy();
   });
 
-  // FR-251: a lesson's results list the items it taught, each with "Add to list".
+  // FR-250: a lesson's results list the items it taught, each with "Add to list".
   it('offers Add to list for the items a finished lesson taught', async () => {
     const api = {
       POST: jest.fn((path: string) =>
