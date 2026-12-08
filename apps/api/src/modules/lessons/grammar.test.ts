@@ -293,13 +293,22 @@ describeWithDb('grammar lessons API', () => {
         pointId,
         { particles: PARTICLES },
       ]);
-      await exercises(lessonId, [['choice', choice('authored')]]);
+      // 8 authored fill the lesson to 8 of 10; the 2 generated turns are one choice, one fill_blank.
+      await exercises(
+        lessonId,
+        Array.from(
+          { length: 8 },
+          (_, i) => ['choice', choice(`authored ${i}`)] as [string, object],
+        ),
+      );
       await sentences(courseId, rows);
 
       const out = (await start(lessonId, session)).json<LessonSession>().exercises;
-      expect(out[0]!.payload.prompt).toBe('authored');
-      const generated = out.slice(1);
-      expect(generated.length).toBeGreaterThan(0);
+      expect(out.slice(0, 8).map((e) => e.payload.prompt)).toEqual(
+        Array.from({ length: 8 }, (_, i) => `authored ${i}`),
+      );
+      const generated = out.slice(8);
+      expect(generated).toHaveLength(2);
       expect(new Set(generated.map((e) => e.type))).toEqual(new Set(['fill_blank', 'choice']));
       for (const e of generated) {
         const p = e.payload as { before?: string; after?: string; prompt: string };
