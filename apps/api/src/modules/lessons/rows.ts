@@ -28,7 +28,7 @@ export interface LessonSessionRow {
   item_id: number | null;
   topic_id: number | null;
   course_id: number | null;
-  /** FR-246: the plugin's mode id, set with course_id. */
+  /** FR-246: the plugin's mode id, set with course_id; FR-248: `component:<component>`. */
   practice_mode: string | null;
   study_list_id: number | null;
   state: { [key: string]: unknown };
