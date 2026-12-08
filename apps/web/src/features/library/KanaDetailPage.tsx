@@ -59,6 +59,13 @@ const Header = styled.header`
   }
 `;
 
+const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing(2)};
+`;
+
 type Kana = { character: string; script: 'hiragana' | 'katakana'; romaji: string };
 
 // The imported data is authoritative; the page only reads the fields it shows.
@@ -127,8 +134,10 @@ export default function KanaDetailPage() {
           />
         </SpeechProvider>
       </Header>
-      {item.taught && <PracticeLink itemKey={item.key} />}
-      <AddToList itemKey={item.key} />
+      <Actions>
+        {item.taught && <PracticeLink itemKey={item.key} />}
+        <AddToList itemKey={item.key} />
+      </Actions>
       <ItemProgressButtons item={item} onChange={setItem} />
 
       {hasCanvas && (

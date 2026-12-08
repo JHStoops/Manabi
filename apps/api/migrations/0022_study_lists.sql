@@ -8,9 +8,10 @@ CREATE TABLE study_lists (
   course_id  bigint NOT NULL REFERENCES courses (id),
   name       text NOT NULL CHECK (name <> '' AND char_length(name) <= 60),
   created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (user_id, course_id, name)
+  updated_at timestamptz NOT NULL DEFAULT now()
 );
+-- A list name is unique per learner and course, ignoring case.
+CREATE UNIQUE INDEX study_lists_name_idx ON study_lists (user_id, course_id, lower(name));
 
 CREATE TABLE study_list_items (
   list_id  bigint NOT NULL REFERENCES study_lists (id) ON DELETE CASCADE,

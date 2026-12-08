@@ -25,8 +25,12 @@ const Items = styled.ul`
   li {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: ${({ theme }) => theme.spacing(1)};
+  }
+  /* Remove sits at the bottom of every cell, so the buttons line up across a row. */
+  li > button {
+    margin-top: auto;
+    align-self: flex-start;
   }
   small {
     color: ${({ theme }) => theme.colors.textMuted};
@@ -36,6 +40,8 @@ const Items = styled.ul`
 export default function StudyListPage() {
   const { t } = useTranslation();
   const api = useApi();
+  // shortcut: the active course's plugin renders the items, not the list's course's; only one
+  // language exists today, look the plugin up from list.courseId when a second one ships.
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const { id = '' } = useParams();
@@ -64,12 +70,12 @@ export default function StudyListPage() {
     setProblem(null);
     api
       .DELETE('/api/v1/study-lists/{id}/items/{itemKey}', { params: { path: { id, itemKey } } })
-      .then(
-        () => setList({ ...list, items: list.items.filter((i) => i.item.key !== itemKey) }),
-        (err) => setProblem(apiErrorMessage(t, err)),
-      );
+      // Refetched, so the counts follow what practice can use.
+      .then(() => api.GET('/api/v1/study-lists/{id}', { params: { path: { id } } }))
+      .then(setList, (err) => setProblem(apiErrorMessage(t, err)));
   };
-  const learned = list.items.filter((i) => i.learned).length;
+  // Practice needs a lesson that teaches the item, so the server's count is the one to trust.
+  const learned = list.learnedCount;
 
   return (
     <>
@@ -82,7 +88,7 @@ export default function StudyListPage() {
         </Practice>
       ) : (
         <p>
-          <Button type="button" disabled aria-describedby="nothing-learned">
+          <Button type="button" variant="secondary" disabled aria-describedby="nothing-learned">
             {t('studyLists.practise')}
           </Button>{' '}
           <span id="nothing-learned">{t('studyLists.nothingLearned')}</span>

@@ -25,7 +25,7 @@ const toSummary = (row: q.StudyListRow): StudyListSummary => ({
   learnedCount: row.learned_count,
 });
 
-/** A duplicate name (the unique (user, course, name) key) is a conflict with a clear message. */
+/** A duplicate name (the unique (user, course, lower(name)) index) is a conflict with a clear message. */
 async function uniqueName<T>(write: Promise<T>): Promise<T> {
   try {
     return await write;

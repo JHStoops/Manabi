@@ -15,15 +15,24 @@ export interface StudyListRow {
 
 const LIST = `SELECT l.id, l.course_id, l.name,
          count(i.id)::int AS item_count,
-         count(i.id) FILTER (WHERE EXISTS (SELECT 1 FROM item_progress p
-                                            WHERE p.user_id = $1 AND p.item_id = i.id))::int
-           AS learned_count
+         count(i.id) FILTER (
+           WHERE EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)
+             AND EXISTS (SELECT 1 FROM lesson_items x
+                           JOIN lessons ls ON ls.id = x.lesson_id AND ls.status = 'published'
+                                          AND ls.archived_at IS NULL
+                           JOIN units u ON u.id = ls.unit_id AND u.status = 'published'
+                                       AND u.archived_at IS NULL
+                           JOIN sections s ON s.id = u.section_id AND s.archived_at IS NULL
+                          WHERE x.item_id = i.id))::int AS learned_count
     FROM study_lists l
     LEFT JOIN study_list_items li ON li.list_id = l.id
     LEFT JOIN items i ON i.id = li.item_id AND i.archived_at IS NULL
    WHERE l.user_id = $1`;
 
-/** FR-250: the learner's lists for a course, by name, with active and learned item counts. */
+/**
+ * FR-250: the learner's lists for a course, by name, with active item counts and the count of
+ * learned items practice can use (a published lesson teaches them, as in listStudyListPracticeItems).
+ */
 export function listStudyLists(
   db: Queryable,
   userId: number,
@@ -111,7 +120,9 @@ export function lockStudyList(
   return queryOne(
     db,
     `SELECT l.id, l.course_id,
-            (SELECT count(*)::int FROM study_list_items li WHERE li.list_id = l.id) AS items
+            (SELECT count(*)::int FROM study_list_items li
+               JOIN items i ON i.id = li.item_id AND i.archived_at IS NULL
+              WHERE li.list_id = l.id) AS items
        FROM study_lists l
       WHERE l.id = $2 AND l.user_id = $1
       FOR UPDATE`,

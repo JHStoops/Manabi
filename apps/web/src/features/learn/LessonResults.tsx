@@ -1,6 +1,15 @@
+import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { levelProgress } from '@manabi/core';
 import { AddToList } from '../library/AddToList';
+
+// Each taught item's "Add to list" sits apart from the next row's.
+const Taught = styled.ul`
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: ${({ theme }) => theme.spacing(2)};
+`;
 
 /**
  * FR-160, FR-162: the XP part of the lesson results screen: XP earned and progress within the
@@ -34,13 +43,13 @@ export function LessonResults({
       {taught.length > 0 && (
         <>
           <h2>{t('studyLists.taught')}</h2>
-          <ul>
+          <Taught>
             {taught.map(({ key, term }) => (
               <li key={key}>
                 <span lang={lang}>{term}</span> <AddToList itemKey={key} label={term} />
               </li>
             ))}
-          </ul>
+          </Taught>
         </>
       )}
     </section>
