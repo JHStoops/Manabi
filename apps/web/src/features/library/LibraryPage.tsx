@@ -52,7 +52,14 @@ const PracticeModes = styled.section`
 `;
 
 // FR-249: a mode with a picker is a panel, not a link: it starts from its Start button.
-const Panel = styled.div(({ theme }) => entryStyle(theme));
+// It takes its own height rather than its grid row's, so a short panel leaves no empty box.
+const Panel = styled.div(
+  ({ theme }) => css`
+    ${entryStyle(theme)};
+    height: auto;
+    align-self: start;
+  `,
+);
 
 const Picks = styled.fieldset`
   border: 0;
@@ -67,11 +74,17 @@ const Picks = styled.fieldset`
 const Pick = styled.label`
   ${({ theme }) => tapTarget(theme)};
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: ${({ theme }) => theme.spacing(2)};
   color: ${({ theme }) => theme.colors.text};
-  span {
+  input {
+    flex: none;
+    margin: ${({ theme }) => theme.spacing(1)} 0;
+  }
+  small {
+    display: block;
     color: ${({ theme }) => theme.colors.textMuted};
+    font-size: ${({ theme }) => theme.fontSizes.small};
   }
 `;
 
@@ -113,8 +126,10 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
               checked={picked.has(option.id)}
               onChange={(e) => toggle(option.id, e.target.checked)}
             />
-            {option.label}
-            {!option.learned && <span>{t('practiceModes.notLearned')}</span>}
+            <div>
+              {option.label}
+              {!option.learned && <small>{t('practiceModes.notLearned')}</small>}
+            </div>
           </Pick>
         ))}
       </Picks>

@@ -170,10 +170,14 @@ export const conjugationMode: PracticeMode = {
     // Learned words first; too few, and unlearned ones (server order: path first) then the
     // examples fill in, shown with their meaning.
     const learned = shuffled(words.filter((v) => !v.meaning));
+    const own = [...learned, ...words.filter((v) => v.meaning)];
+    // An example the learner already has (same spelling and reading) is not added twice.
+    const key = (v: Verb) => `${v.written}|${v.reading}`;
+    const seen = new Set(own.map(key));
     const pool =
       learned.length >= POOL
         ? learned
-        : [...learned, ...words.filter((v) => v.meaning), ...shuffled(EXAMPLES)].slice(0, POOL);
+        : [...own, ...shuffled(EXAMPLES).filter((v) => !seen.has(key(v)))].slice(0, POOL);
     const exercises = Array.from({ length: count }, (_, i) => {
       const form = forms[i % forms.length]!;
       const fit = pool.filter((v) => conjugated(v, form));
