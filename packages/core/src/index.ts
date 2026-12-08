@@ -49,6 +49,7 @@ export * from './studyLists';
 export * from './wordLists';
 export * from './topics';
 export * from './components';
+export * from './listening';
 export * from './tts';
 export * from './unitChallenge';
 export * from './sentence';

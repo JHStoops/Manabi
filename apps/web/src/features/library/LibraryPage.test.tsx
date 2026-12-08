@@ -19,7 +19,21 @@ beforeEach(() => {
     removeEventListener() {},
   })) as unknown as typeof window.matchMedia;
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  Object.assign(globalThis, { speechSynthesis: undefined });
+});
+
+/** A device with a Japanese voice. */
+function withVoice() {
+  Object.assign(globalThis, {
+    speechSynthesis: {
+      getVoices: () => [{ lang: 'ja-JP' }],
+      addEventListener() {},
+      removeEventListener() {},
+    },
+  });
+}
 
 const user = {
   id: 1,
@@ -36,7 +50,11 @@ function Where() {
   return <p>{`${pathname}${search} from ${(state as { from: string }).from}`}</p>;
 }
 
-function mount(courses: CourseListEntry[], modes: PracticeModeEntry[] = []) {
+function mount(
+  courses: CourseListEntry[],
+  modes: PracticeModeEntry[] = [],
+  path: { sections: unknown[] } = { sections: [] },
+) {
   const api = {
     GET: jest.fn((url: string) =>
       Promise.resolve(
@@ -44,7 +62,9 @@ function mount(courses: CourseListEntry[], modes: PracticeModeEntry[] = []) {
           ? user
           : url === '/api/v1/courses/{id}/practice-modes'
             ? { modes }
-            : { courses },
+            : url === '/api/v1/courses/{id}/path'
+              ? path
+              : { courses },
       ),
     ),
   } as unknown as ApiClient;
@@ -57,6 +77,7 @@ function mount(courses: CourseListEntry[], modes: PracticeModeEntry[] = []) {
               <Routes>
                 <Route path="/" element={<LibraryPage />} />
                 <Route path="/practice/:courseId/:modeId" element={<Where />} />
+                <Route path="/listening/:courseId" element={<Where />} />
               </Routes>
             </MemoryRouter>
           </AppThemeProvider>
@@ -203,5 +224,81 @@ describe('LibraryPage', () => {
     expect((startButton as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(box('Polite'));
     expect((startButton as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  // FR-254, FR-135: listening practice, with a level picker.
+  const section = (levelCode: string, states: string[]) => ({
+    levelCode,
+    units: [{ lessons: states.map((state) => ({ state })) }],
+  });
+  const levelsPath = {
+    sections: [
+      section('N5', ['completed', 'completed']),
+      section('N4', ['completed', 'available']),
+      section('N3', ['locked']),
+    ],
+  };
+  const level = (name: string) => screen.getByRole('checkbox', { name }) as HTMLInputElement;
+
+  it('shows the listening picker under Practice even with no modes, the current level ticked', async () => {
+    withVoice();
+    mount([course(3, 'ja')], [], levelsPath);
+    await screen.findByRole('heading', { name: 'Practice' });
+    await screen.findAllByRole('checkbox'); // the path has loaded
+    expect(['N5', 'N4', 'N3'].map((l) => level(l).checked)).toEqual([false, true, false]);
+  });
+
+  it('starts listening on the ticked levels in path order, any level allowed, and not with none ticked', async () => {
+    withVoice();
+    mount([course(3, 'ja')], [], levelsPath);
+    await screen.findAllByRole('checkbox'); // the path has loaded
+    const startButton = screen.getByRole('button', { name: 'Start' }) as HTMLButtonElement;
+    fireEvent.click(level('N4'));
+    expect(startButton.disabled).toBe(true);
+    fireEvent.click(level('N3'));
+    fireEvent.click(level('N5'));
+    expect(startButton.disabled).toBe(false);
+    fireEvent.click(startButton);
+    expect((await screen.findByText(/^\/listening/)).textContent).toBe(
+      '/listening/3?levels=N5%2CN3 from /',
+    );
+  });
+
+  it('ticks the last level when the whole path is done', async () => {
+    withVoice();
+    mount([course(3, 'ja')], [], {
+      sections: [section('N5', ['completed']), section('N4', ['completed'])],
+    });
+    await screen.findAllByRole('checkbox'); // the path has loaded
+    expect(['N5', 'N4'].map((l) => level(l).checked)).toEqual([false, true]);
+  });
+
+  it('hides listening practice when the device has no voice, and when the plugin makes no listening exercises', async () => {
+    mount([course(3, 'ja')], [counters], levelsPath);
+    await screen.findByRole('link', { name: /^Counters/ });
+    expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
+    cleanup();
+
+    withVoice();
+    mount([course(3, 'xx')], [], levelsPath);
+    await screen.findByRole('heading', { name: 'Library' });
+    await act(() => Promise.resolve());
+    expect(screen.queryByRole('heading', { name: 'Practice' })).toBeNull();
+  });
+
+  it('keeps the Library when the path fails to load', async () => {
+    withVoice();
+    const api = mount([course(3, 'ja')], [counters], levelsPath);
+    (api.GET as jest.Mock).mockImplementation((url: string) =>
+      url === '/api/v1/me'
+        ? Promise.resolve(user)
+        : url === '/api/v1/courses/{id}/practice-modes'
+          ? Promise.resolve({ modes: [counters] })
+          : url === '/api/v1/courses/{id}/path'
+            ? Promise.reject(new Error('down'))
+            : Promise.resolve({ courses: [course(3, 'ja')] }),
+    );
+    await screen.findByRole('link', { name: /^Kanji/ });
+    expect(screen.queryByRole('checkbox')).toBeNull();
   });
 });

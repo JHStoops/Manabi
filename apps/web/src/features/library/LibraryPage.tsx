@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { css, type Theme } from '@emotion/react';
 import styled from '@emotion/styled';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { PracticeModeEntry } from '@manabi/core';
-import { useFeatures } from '../../state/plugins';
+import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
+import type { CoursePath, PracticeModeEntry } from '@manabi/core';
+import { SpeechProvider, useSpeech } from '../audio/speech';
+import { ActivePluginContext, useFeatures } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { Button } from '../../ui';
@@ -141,6 +143,68 @@ function PracticeModePicker({ mode, courseId }: { mode: PracticeModeEntry; cours
 }
 
 /**
+ * FR-254 (owner decision on #295): the section levels as checkboxes, the learner's current one
+ * ticked; any may be ticked (nothing is locked). Start plays the session on the ticked levels.
+ */
+function ListeningPicker({ courseId }: { courseId: number }) {
+  const { t } = useTranslation();
+  const api = useApi();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [path, setPath] = useState<CoursePath | null>(null);
+  const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
+  useEffect(() => {
+    let current = true;
+    // A failure only leaves the picker empty; it must not hide the Library.
+    api.GET('/api/v1/courses/{id}/path', { params: { path: { id: String(courseId) } } }).then(
+      (loaded) => current && setPath(loaded),
+      () => {},
+    );
+    return () => {
+      current = false;
+    };
+  }, [api, courseId]);
+  const levels = [...new Set(path?.sections.map((s) => s.levelCode))];
+  // The first level with a lesson not completed yet; the last one when all are.
+  const here =
+    path?.sections.find((s) => s.units.some((u) => u.lessons.some((l) => l.state !== 'completed')))
+      ?.levelCode ?? levels.at(-1);
+  const ticked = picked ?? new Set(here ? [here] : []);
+  const toggle = (level: string, on: boolean) => {
+    const next = new Set(ticked);
+    if (on) next.add(level);
+    else next.delete(level);
+    setPicked(next);
+  };
+  const start = () => {
+    const search = new URLSearchParams({ levels: levels.filter((l) => ticked.has(l)).join(',') });
+    navigate(`/listening/${courseId}?${search}`, { state: { from: pathname } });
+  };
+  return (
+    <Panel>
+      <strong>{t('listening.title')}</strong>
+      <span>{t('listening.description')}</span>
+      <Picks>
+        <legend>{t('listening.pick')}</legend>
+        {levels.map((level) => (
+          <Pick key={level}>
+            <input
+              type="checkbox"
+              checked={ticked.has(level)}
+              onChange={(e) => toggle(level, e.target.checked)}
+            />
+            <div>{level}</div>
+          </Pick>
+        ))}
+      </Picks>
+      <Button type="button" disabled={ticked.size === 0} onClick={start}>
+        {t('listening.start')}
+      </Button>
+    </Panel>
+  );
+}
+
+/**
  * FR-246: one entry per practice mode the active course's plugin offers; none (and no heading)
  * when it offers none. Title and description are the plugin's, as the API gives them.
  */
@@ -150,6 +214,17 @@ function PracticeModeEntries() {
   const { activeCourseId } = useSettings();
   const { pathname } = useLocation();
   const [modes, setModes] = useState<PracticeModeEntry[]>([]);
+  // FR-254, FR-135: listening practice needs a device voice and a plugin that makes listening
+  // exercises.
+  // shortcut: a device with server clips but no voice does not see the entry (the library has no
+  // clip to probe); upgrade with a server flag for "clips served" if learners report it.
+  const plugin = useContext(ActivePluginContext);
+  const { canSpeak } = useSpeech();
+  const listening =
+    canSpeak &&
+    activeCourseId !== null &&
+    !!plugin &&
+    LISTENING_EXERCISE_TYPES.some((type) => Object.hasOwn(plugin.generators, type));
   useEffect(() => {
     setModes([]);
     if (activeCourseId === null) return;
@@ -167,7 +242,7 @@ function PracticeModeEntries() {
       current = false;
     };
   }, [api, activeCourseId]);
-  if (modes.length === 0) return null;
+  if (modes.length === 0 && !listening) return null;
   return (
     <PracticeModes aria-labelledby="practice-modes">
       <h2 id="practice-modes">{t('practiceModes.heading')}</h2>
@@ -187,6 +262,11 @@ function PracticeModeEntries() {
             )}
           </li>
         ))}
+        {listening && (
+          <li>
+            <ListeningPicker courseId={activeCourseId} />
+          </li>
+        )}
       </Entries>
     </PracticeModes>
   );
@@ -195,6 +275,7 @@ function PracticeModeEntries() {
 export default function LibraryPage() {
   const { t } = useTranslation();
   const { characterStudy } = useFeatures();
+  const plugin = useContext(ActivePluginContext);
   const areas = [
     // FR-101: the vocabulary list, for every course.
     { id: 'words' as const, to: '/library/words' },
@@ -226,7 +307,9 @@ export default function LibraryPage() {
           </Entry>
         </li>
       </Entries>
-      <PracticeModeEntries />
+      <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
+        <PracticeModeEntries />
+      </SpeechProvider>
     </>
   );
 }

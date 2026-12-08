@@ -2,6 +2,7 @@ import type {
   ComponentState,
   DrillState,
   LessonSessionState,
+  ListeningState,
   LessonType,
   PracticeModeState,
   SentenceCredit,
@@ -322,6 +323,40 @@ export function listComponentPracticeItems(
   );
 }
 
+/** FR-254: the level codes of the course's sections, to check a listening session's levels. */
+export async function listCourseLevels(db: Queryable, courseId: number): Promise<string[]> {
+  const rows = await query<{ level_code: string }>(
+    db,
+    `SELECT DISTINCT level_code FROM sections WHERE course_id = $1 AND archived_at IS NULL`,
+    [courseId],
+  );
+  return rows.map((r) => r.level_code);
+}
+
+/**
+ * FR-254: up to `limit` of the course's active words that a published lesson first teaches in
+ * one of these section levels, the learner's learned ones first, at random within each.
+ */
+export function listListeningItems(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  levels: readonly string[],
+  limit: number,
+): Promise<PracticeItemRow[]> {
+  return query(
+    db,
+    `${PRACTICE_ITEM}
+       FROM items i
+       ${FIRST_LESSON}
+      WHERE i.course_id = $2 AND i.type = 'word' AND i.archived_at IS NULL
+        AND t.section_level = ANY($3::text[])
+      ORDER BY learned DESC, random()
+      LIMIT $4`,
+    [userId, courseId, levels, limit],
+  );
+}
+
 /** Serializes topic session start-or-resume per learner and topic, so two starts make one. */
 export async function lockTopicSessions(db: Queryable, userId: number, topicId: number) {
   await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
@@ -578,8 +613,9 @@ export function insertPracticeModeSession(
   userId: number,
   courseId: number,
   mode: string,
-  // FR-248: a component session is stored as a mode `component:<component>` (see lessons service).
-  state: PracticeModeState | ComponentState,
+  // FR-248, FR-254: a component or listening session is stored as a mode `component:<component>`
+  // or `listening:<levels>` (see lessons service).
+  state: PracticeModeState | ComponentState | ListeningState,
 ): Promise<LessonSessionRow> {
   return insertReturning<LessonSessionRow>(
     db,
