@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
-import type { LibraryItem, LibraryItemsQuery, User } from '@manabi/core';
+import type { CharacterScriptEntry, LibraryItem, LibraryItemsQuery, User } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
 import '../../i18n';
 import { AppThemeProvider } from '../../theme';
@@ -106,6 +106,8 @@ interface MountOptions {
   fail?: (query: LibraryItemsQuery) => boolean;
   plugin?: typeof japanese | null;
   me?: User;
+  /** FR-252: the character practice scripts the API lists; 'fail' rejects the request. */
+  scripts?: CharacterScriptEntry[] | 'fail';
 }
 
 /** Held responses, oldest first; calling one delivers it. */
@@ -121,11 +123,17 @@ function mount(items = course, options: MountOptions | number = {}) {
     fail = () => false,
     plugin = japanese,
     me = user,
+    scripts = [],
   } = typeof options === 'number' ? { pageSize: options } : options;
   const queries: LibraryItemsQuery[] = [];
   const api = {
     GET: (url: string, opts?: { params: { query: LibraryItemsQuery } }) => {
       if (url === '/api/v1/me') return Promise.resolve(me);
+      if (url === '/api/v1/courses/{id}/character-practice') {
+        return scripts === 'fail'
+          ? Promise.reject(new Error('boom'))
+          : Promise.resolve({ scripts });
+      }
       if (url === '/api/v1/courses/{id}/path') {
         return Promise.resolve({
           sections: [{ levelCode: 'N5' }, { levelCode: 'N5' }, { levelCode: 'N4' }],
@@ -419,5 +427,39 @@ describe('itemsQuery', () => {
       expect(itemsQuery(3, 'kanji', { ...none, strokeCount }, '').strokeCount).toBeUndefined();
     }
     expect(itemsQuery(3, 'kanji', { ...none, strokeCount: '100' }, '').strokeCount).toBe(100);
+  });
+});
+
+// FR-252: practice entries per script, from the plugin's list with learned counts.
+describe('CharacterLibraryPage character practice', () => {
+  const entry = (id: string, title: string, learned: number): CharacterScriptEntry => ({
+    id,
+    title,
+    learned,
+  });
+
+  it('disables a script with fewer than 3 learned, with the reason, and links the others', async () => {
+    mount(course, {
+      scripts: [entry('hiragana', 'Hiragana', 2), entry('katakana', 'Katakana', 3)],
+    });
+    await screen.findByRole('heading', { name: 'Practice' });
+    expect((screen.getByRole('button', { name: 'Hiragana' }) as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+    screen.getByText('Learn at least 3 characters to practise');
+    expect(screen.queryByRole('link', { name: 'Hiragana' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Katakana' }).getAttribute('href')).toBe(
+      '/characters/3/katakana',
+    );
+  });
+
+  it('shows no practice section when the request fails or lists no script', async () => {
+    mount(course, { scripts: 'fail' });
+    await loaded('水', '火', '木', '海');
+    expect(screen.queryByRole('heading', { name: 'Practice' })).toBeNull();
+    cleanup();
+    mount(course, { scripts: [] });
+    await loaded('水', '火', '木', '海');
+    expect(screen.queryByRole('heading', { name: 'Practice' })).toBeNull();
   });
 });
