@@ -415,3 +415,14 @@ export function exportStudyLists(db: Queryable, userId: number) {
     [userId],
   );
 }
+
+/** FR-253: how far the learner has read each story, by story key. */
+export function exportStoryProgress(db: Queryable, userId: number) {
+  return query<{ story: string; position: number; updatedAt: Date }>(
+    db,
+    `SELECT st.key AS story, p.position, p.updated_at AS "updatedAt"
+       FROM story_progress p JOIN stories st ON st.id = p.story_id
+      WHERE p.user_id = $1 ORDER BY st.key`,
+    [userId],
+  );
+}

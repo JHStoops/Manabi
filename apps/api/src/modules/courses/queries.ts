@@ -341,7 +341,7 @@ export function listChallengeSentences(
        FROM sentences s
        LEFT JOIN levels v ON v.level_code = s.vocab_level_code
        LEFT JOIN levels g ON g.level_code = s.grammar_level_code
-      WHERE s.course_id = $1 AND s.archived_at IS NULL
+      WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
         AND (s.challenge_override
              OR (s.challenge_override IS NULL AND g.rank > COALESCE(v.rank, -1)))
       ORDER BY s.id`,

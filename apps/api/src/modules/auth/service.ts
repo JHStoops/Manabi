@@ -421,20 +421,24 @@ const iso = (d: Date | null) => d?.toISOString() ?? null;
 export async function exportMe(pool: Pool, auth: AuthContext): Promise<AccountExport> {
   const user = toUser(auth.user);
   // One snapshot, so XP totals match the XP history even while a lesson completes elsewhere.
-  const { courses, lessons, stages, xp, notes, lists } = await withTransaction(pool, async (db) => {
-    await q.readOnlySnapshot(db);
-    return {
-      courses: await q.exportCourses(db, auth.userId),
-      lessons: await q.exportLessonProgress(db, auth.userId),
-      stages: await q.exportItemStages(db, auth.userId),
-      xp: await q.exportXpHistory(db, auth.userId),
-      notes: await q.exportNotes(db, auth.userId),
-      lists: await q.exportStudyLists(db, auth.userId),
-    };
-  });
+  const { courses, lessons, stages, xp, notes, lists, stories } = await withTransaction(
+    pool,
+    async (db) => {
+      await q.readOnlySnapshot(db);
+      return {
+        courses: await q.exportCourses(db, auth.userId),
+        lessons: await q.exportLessonProgress(db, auth.userId),
+        stages: await q.exportItemStages(db, auth.userId),
+        xp: await q.exportXpHistory(db, auth.userId),
+        notes: await q.exportNotes(db, auth.userId),
+        lists: await q.exportStudyLists(db, auth.userId),
+        stories: await q.exportStoryProgress(db, auth.userId),
+      };
+    },
+  );
   return {
     format: 'manabi-export',
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     profile: {
       username: user.username,
@@ -455,6 +459,7 @@ export async function exportMe(pool: Pool, auth: AuthContext): Promise<AccountEx
     xpHistory: xp.map((x) => ({ ...x, earnedAt: x.earnedAt.toISOString() })),
     notes: notes.map((n) => ({ ...n, updatedAt: n.updatedAt.toISOString() })),
     studyLists: lists.map((l) => ({ ...l, createdAt: l.createdAt.toISOString() })),
+    storyProgress: stories.map((p) => ({ ...p, updatedAt: p.updatedAt.toISOString() })),
   };
 }
 

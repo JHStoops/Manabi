@@ -13,6 +13,7 @@ import type {
   PackExercise,
   PackItem,
   PackSentence,
+  PackStory,
   PackTile,
   Tile,
 } from '@manabi/core';
@@ -27,19 +28,25 @@ import {
   archiveAuthoredItemsExcept,
   archiveAuthoredSentencesExcept,
   archiveLessonsExcept,
+  archiveStoriesExcept,
+  archiveStorySentencesExcept,
   archiveSectionsExcept,
   archiveTopicsExcept,
   archiveUnitsExcept,
   deferPositionChecks,
   findCourseByKey,
   findSentenceId,
+  findStorySentenceId,
   insertPackSentence,
   listActiveItemKeys,
   listAuthoredExercisePayloads,
   listActiveLessons,
   listActiveSections,
+  listActiveStories,
   listActiveTopics,
   listPackSentences,
+  listStorySentences,
+  placeStorySentence,
   listActiveUnits,
   listBlockedWords,
   listPackItems,
@@ -57,12 +64,13 @@ import {
   upsertAuthoredExercise,
   upsertAuthoredItem,
   upsertCourse,
+  upsertStory,
   upsertLesson,
   upsertSection,
   upsertTopic,
   upsertUnit,
 } from './queries';
-import type { JsonObject } from './rows';
+import type { JsonObject, SentenceRow } from './rows';
 
 // Content pack import and export (FR-227, SDD section 4), used by the `manabi pack` CLI and by
 // the authoring routes. Import never writes to a progress table (FR-232): rows are upserted by
@@ -296,6 +304,7 @@ export function packProblems(pack: ContentPack): PackProblem[] {
   if (!languagePlugins.has(course.plugin))
     return [{ message: `course.yaml: plugin: unknown plugin ${course.plugin}` }];
   const plugin = languagePlugins.get(course.plugin);
+  const stories = pack.stories ?? [];
   const problems = [
     ...duplicates(
       'section',
@@ -330,6 +339,17 @@ export function packProblems(pack: ContentPack): PackProblem[] {
       'sentence',
       pack.sentences.map((s) => [s.source ? `${s.source}:${s.sourceId}` : s.text, s]),
     ),
+    // FR-253: a story's sentences are matched by text within the story.
+    ...duplicates(
+      'story',
+      stories.map((s) => [s.key, s]),
+    ),
+    ...stories.flatMap((s) =>
+      duplicates(
+        `sentence in story ${s.key}`,
+        s.paragraphs.flat().map((x) => [x.text, x]),
+      ),
+    ),
     ...duplicates(
       'blocked word',
       pack.blockedWords.map((w, i) => [w, pack.blockedWords, i]),
@@ -353,6 +373,13 @@ export function packProblems(pack: ContentPack): PackProblem[] {
       if (!topics.has(key))
         problems.push({ message: `item ${item.key}: unknown topic ${key}`, at, field: i });
     });
+  }
+  const unitKeys = new Set(pack.units.map((u) => u.key));
+  for (const story of stories) {
+    if (!unitKeys.has(story.recommendedFrom)) {
+      const message = `story ${story.key}: unknown unit ${story.recommendedFrom}`;
+      problems.push({ message, at: story, field: 'recommendedFrom' });
+    }
   }
   const sections = new Set(course.sections.map((s) => s.key));
   for (const unit of pack.units) {
@@ -497,6 +524,7 @@ export async function importPack(
       );
     }
 
+    const unitIds = new Map<string, number>();
     const unitsPerSection = new Map<string, number>();
     for (const unit of pack.units) {
       const sectionId =
@@ -506,6 +534,7 @@ export async function importPack(
       const unitId =
         (await upsertUnit(db, { sectionId, position, ...unit })) ??
         fail(`unit ${unit.key} belongs to another course`);
+      unitIds.set(unit.key, unitId);
       for (const [lessonPosition, lesson] of unit.lessons.entries()) {
         const lessonId =
           (await upsertLesson(db, { unitId, ...lesson, position: lessonPosition })) ??
@@ -571,9 +600,7 @@ export async function importPack(
     for (const s of pack.sentences) {
       const values = {
         ...s,
-        tokens: s.tiles.map(({ item, ...tile }): Tile =>
-          item === undefined ? tile : { ...tile, itemId: idOf(item, `sentence "${s.text}" tile`) },
-        ),
+        tokens: storedTokens(s.tiles, (key) => idOf(key, `sentence "${s.text}" tile`)),
         vocabLevelCode: s.vocabLevel,
         grammarLevelCode: s.grammarLevel,
       };
@@ -587,8 +614,67 @@ export async function importPack(
       await replaceSentenceItems(db, stored.id, linked);
     }
     await archiveAuthoredSentencesExcept(db, courseId, sentenceIds);
+
+    // FR-253: stories. Their sentences are authored rows tied to the story; never progress rows.
+    const storyKeys: string[] = [];
+    for (const story of pack.stories ?? []) {
+      const storyId =
+        (await upsertStory(db, {
+          courseId,
+          ...story,
+          recommendedUnitId:
+            unitIds.get(story.recommendedFrom) ??
+            fail(`story ${story.key}: unknown unit ${story.recommendedFrom}`),
+        })) ?? fail(`story ${story.key} belongs to another course`);
+      storyKeys.push(story.key);
+      const kept: number[] = [];
+      let position = 0;
+      for (const [paragraph, sentences] of story.paragraphs.entries()) {
+        for (const s of sentences) {
+          const values = {
+            text: s.text,
+            translation: s.translation,
+            tokens: storedTokens(s.tiles, (key) =>
+              idOf(key, `story ${story.key} sentence "${s.text}" tile`),
+            ),
+            source: null,
+            sourceId: null,
+            attribution: null,
+            reviewStatus: 'unreviewed' as const,
+            grammar: s.grammar,
+            vocabLevelCode: null,
+            grammarLevelCode: null,
+            challengeOverride: null,
+            edited: false,
+            translationEdited: false,
+            tokensEdited: false,
+          };
+          const existing = await findStorySentenceId(db, storyId, s.text);
+          const stored =
+            existing === null
+              ? await insertPackSentence(db, courseId, values)
+              : await updatePackSentence(db, existing, values);
+          await placeStorySentence(db, stored.id, storyId, paragraph, position++);
+          await replaceSentenceItems(
+            db,
+            stored.id,
+            stored.tokens.flatMap((t) => (t.itemId ? [t.itemId] : [])),
+          );
+          kept.push(stored.id);
+        }
+      }
+      await archiveStorySentencesExcept(db, storyId, kept);
+    }
+    await archiveStoriesExcept(db, courseId, storyKeys);
   });
   return summary;
+}
+
+/** Pack tiles in stored form: each tile's `item` key becomes `itemId`. */
+function storedTokens(tiles: PackTile[], idOf: (key: string) => number): Tile[] {
+  return tiles.map(({ item, ...tile }): Tile =>
+    item === undefined ? tile : { ...tile, itemId: idOf(item) },
+  );
 }
 
 /** Reads a course's active content back into pack form (the reverse of importPack). */
@@ -603,6 +689,8 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
   const keyOf = new Map((await listActiveItemKeys(db, course.id)).map((r) => [r.id, r.key]));
   const blockedWords = await listBlockedWords(db, course.target_lang);
   const topics = await listActiveTopics(db, course.id);
+  const stories = await listActiveStories(db, course.id);
+  const storySentences = await listStorySentences(db, course.id);
 
   return {
     course: {
@@ -675,7 +763,39 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
       translationEdited: s.translation_edited,
       tokensEdited: s.tokens_edited,
     })),
+    stories: stories.map((st): PackStory => ({
+      key: st.key,
+      title: st.title,
+      ...(st.icon && { icon: st.icon }),
+      recommendedFrom: st.recommended_unit_key,
+      credit: { source: st.source, licence: st.licence, ...(st.url && { url: st.url }) },
+      paragraphs: groupParagraphs(
+        storySentences.filter((s) => s.story_id === st.id),
+        keyOf,
+      ),
+      questions: st.questions,
+    })),
     blockedWords,
     supplementaryWords: supplementaryWords.map(({ note, ...w }) => (note ? { ...w, note } : w)),
   };
+}
+
+/** A story's sentences (in reading order) grouped by paragraph, tiles back to item keys. */
+function groupParagraphs(rows: SentenceRow[], keyOf: Map<number, string>): PackStory['paragraphs'] {
+  const paragraphs: PackStory['paragraphs'] = [];
+  for (const s of rows) {
+    (paragraphs[s.story_paragraph!] ??= []).push({
+      text: s.text,
+      translation: s.translation,
+      tiles: s.tokens.map(({ itemId, ...tile }): PackTile => {
+        if (!itemId) return tile;
+        return {
+          ...tile,
+          item: keyOf.get(itemId) ?? fail(`sentence ${s.id}: tile item ${itemId} is archived`),
+        };
+      }),
+      grammar: s.grammar,
+    });
+  }
+  return paragraphs.filter(Boolean);
 }

@@ -9,6 +9,7 @@ import type {
   ExerciseOrigin,
   ItemLinkKind,
   LessonType,
+  PackStoryQuestion,
   PublishStatus,
   ReviewStatus,
   SentenceAttribution,
@@ -119,6 +120,27 @@ export interface SentenceRow {
   edited: boolean;
   translation_edited: boolean;
   tokens_edited: boolean;
+  /** FR-253: set on a story's sentences only (all three, or none). */
+  story_id: number | null;
+  story_paragraph: number | null;
+  story_position: number | null;
+  archived_at: Date | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
+/** FR-253: a pack story (migration 0023); `questions` are as in the pack file. */
+export interface StoryRow {
+  id: number;
+  course_id: number;
+  key: string;
+  title: string;
+  icon: string | null;
+  recommended_unit_id: number;
+  source: string;
+  licence: string;
+  url: string | null;
+  questions: PackStoryQuestion[];
   archived_at: Date | null;
   created_at: Date;
   updated_at: Date;

@@ -22,7 +22,7 @@ const WORD_TYPE = 'word';
  * shortcut: authored sentences with equal text share a key, so one clip voices both; add a unique
  * key if authors repeat a sentence.
  */
-const sentenceKey = (s: { source: string | null; sourceId: string | null; text: string }) =>
+const sentenceKey = (s: { source?: string | null; sourceId?: string | null; text: string }) =>
   s.source ? `${s.source}:${s.sourceId}` : s.text;
 
 /** An item key the pack links to, and where. */
@@ -69,10 +69,12 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
   const plugin = languagePlugins.get(pack.course.plugin);
 
   // FR-237: imported sentences with a blocked word are skipped at import; authored ones are reported.
+  // FR-253: a story's sentences are checked like authored ones.
+  const storySentences = (pack.stories ?? []).flatMap((st) => st.paragraphs.flat());
   const blocked = new Set(pack.blockedWords);
-  for (const s of pack.sentences) {
+  for (const s of [...pack.sentences, ...storySentences]) {
     const at = { at: s, field: 'tiles' };
-    if (s.source === null) {
+    if (!('source' in s) || s.source === null) {
       for (const word of findBlockedWords(s.tiles, blocked))
         problems.push({ message: `sentence "${s.text}": blocked word ${word}`, ...at });
     }
@@ -152,7 +154,7 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
       links.push({ key, label: `${label} refresher`, at, field: i }),
     );
   }
-  for (const s of pack.sentences) {
+  for (const s of [...pack.sentences, ...storySentences]) {
     for (const tile of s.tiles) {
       if (tile.item)
         links.push({ key: tile.item, label: `sentence "${s.text}" tile`, at: tile, field: 'item' });
@@ -248,4 +250,46 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
       problems.push({ message: `item ${key}: no reading to generate audio from`, at, field });
   }
   return problems.map(format);
+}
+
+/**
+ * FR-253: level warnings, which `pack lint` prints but does not count. A story's tile items and
+ * grammar should be taught by a published lesson of a published unit up to its recommended unit
+ * (path order, as the FR-048 check). Empty when the pack cannot be read: lintPack reports that.
+ */
+export async function lintWarnings(dir: string): Promise<string[]> {
+  let pack: ContentPack;
+  try {
+    pack = await readPack(dir);
+  } catch (err) {
+    if (err instanceof ContentPackError) return [];
+    throw err;
+  }
+  const sectionOrder = new Map(pack.course.sections.map((s, i) => [s.key, i]));
+  const units = [...pack.units].sort(
+    (a, b) => (sectionOrder.get(a.section) ?? 0) - (sectionOrder.get(b.section) ?? 0),
+  );
+  const warnings: PackProblem[] = [];
+  for (const story of pack.stories ?? []) {
+    const taught = new Set<string>();
+    const upTo = units.findIndex((u) => u.key === story.recommendedFrom);
+    // An unknown unit is a problem lintPack reports.
+    if (upTo < 0) continue;
+    for (const unit of units.slice(0, upTo + 1)) {
+      if (unit.status !== 'published') continue;
+      for (const lesson of unit.lessons) {
+        if (lesson.status === 'published') lesson.items.forEach((key) => taught.add(key));
+      }
+    }
+    for (const s of story.paragraphs.flat()) {
+      const warn = (key: string, at: object, field: string | number) => {
+        if (taught.has(key)) return;
+        const message = `story ${story.key} sentence "${s.text}": ${key} is not taught by ${story.recommendedFrom}`;
+        warnings.push({ message, at, field });
+      };
+      for (const tile of s.tiles) if (tile.item) warn(tile.item, tile, 'item');
+      s.grammar.forEach((key, i) => warn(key, s.grammar, i));
+    }
+  }
+  return warnings.map((w) => `warning: ${format(w)}`);
 }

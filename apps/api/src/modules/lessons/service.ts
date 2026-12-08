@@ -35,6 +35,8 @@ import {
   testOutStateSchema,
   drillStateSchema,
   teachingCardSchema,
+  storySessionSchema,
+  storyStateSchema,
   topicSessionSchema,
   topicStateSchema,
   unitChallengeStateSchema,
@@ -74,6 +76,9 @@ import type {
   TestOutCompletionRequest,
   TestOutSession,
   TestOutState,
+  StoryCompletion,
+  StorySession,
+  StoryState,
   TopicCompletion,
   TopicSession,
   TopicState,
@@ -943,6 +948,7 @@ export async function completeSession(
   | UnitChallengeCompletion
   | DrillCompletion
   | TopicCompletion
+  | StoryCompletion
   | PracticeModeCompletion
   | StudyListCompletion
   | ComponentCompletion
@@ -957,6 +963,7 @@ export async function completeSession(
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
       if (session?.item_id) return completeDrill(client, userId, session, body);
+      if (session?.story_id) return completeStory(client, userId, session, body);
       if (session?.topic_id) {
         return completeTopic(client, userId, session, body, srsIntervalHours);
       }
@@ -1617,6 +1624,90 @@ async function completeItemSet(
   // FR-165: answers and stages may change, plus XP; last, so the metrics see the writes.
   const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, courseId);
   return { accuracy, ...xp, achievements };
+}
+
+/**
+ * FR-253, FR-050: the learner's unexpired question session on the story, or a new one: a choice
+ * exercise (EX-01) per question, options shuffled. 409 when the story has no questions.
+ */
+export async function startStorySession(
+  db: Pool,
+  userId: ScopedUserId,
+  key: string,
+): Promise<StorySession> {
+  const story = await q.findStory(db, key);
+  if (!story || !(await q.isEnrolled(db, userId, story.course_id))) {
+    throw new AppError('not_found', 'Story not found');
+  }
+  if (story.questions.length === 0) throw new AppError('conflict', 'This story has no questions');
+  const row = await withTransaction(db, async (client) => {
+    await q.lockStorySessions(client, userId, story.id);
+    return (
+      (await q.resumeOpenStorySession(client, userId, story.id)) ??
+      q.insertStorySession(client, userId, story.id, buildStoryState(story.questions))
+    );
+  });
+  return storySessionSchema.parse({
+    ...storyStateSchema.parse(row.state),
+    id: row.id,
+    storyKey: story.key,
+    storyTitle: story.title,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: story.plugin,
+  });
+}
+
+function buildStoryState(questions: q.StoryContextRow['questions']): StoryState {
+  return storyStateSchema.parse({
+    story: true,
+    teachingCards: [],
+    exercises: questions.map(({ prompt, answer, wrong }) => {
+      const options = [answer, ...wrong]
+        .map((text) => ({ text, rank: Math.random() }))
+        .sort((a, b) => a.rank - b.rank)
+        .map(({ text }) => ({ text }));
+      return {
+        type: CHOICE_TYPE,
+        payload: { prompt, options, correct: options.findIndex((o) => o.text === answer) },
+      };
+    }),
+  });
+}
+
+/**
+ * FR-253, NFR-20: completes a story's questions inside `completeSession`'s transaction: re-graded
+ * like a lesson, drill XP (reason `drill`, no ref_id). No review answers, review entries or path
+ * progress are written.
+ */
+async function completeStory(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+): Promise<StoryCompletion> {
+  const story = await q.findStoryById(client, session.story_id!);
+  if (!story) throw new AppError('not_found', 'Story not found');
+  const { exercises } = storyStateSchema.parse(session.state);
+  const accuracy = accuracyOf(
+    gradeAll(exercises, body.responses, languagePlugins.get(story.plugin)),
+  );
+  const xp = await awardXp(client, {
+    userId,
+    courseId: story.course_id,
+    reason: 'drill',
+    refId: null,
+  });
+  await q.deleteSession(client, session.id);
+  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  // FR-165: only XP changed; last, so the metrics see the award.
+  const achievements = await evaluateAchievements(
+    client,
+    userId,
+    ['streak_days', 'xp_in_week'],
+    story.course_id,
+  );
+  return { storyKey: story.key, accuracy, ...xp, achievements };
 }
 
 /** FR-250: the most items one list practice session uses, as for a topic. */

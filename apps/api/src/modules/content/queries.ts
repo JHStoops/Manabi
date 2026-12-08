@@ -7,10 +7,12 @@ import type {
   LessonRow,
   SectionRow,
   SentenceRow,
+  StoryRow,
   UnitRow,
 } from './rows';
 import type {
   LessonType,
+  PackStoryQuestion,
   PublishStatus,
   ReviewStatus,
   SentenceAttribution,
@@ -451,7 +453,7 @@ export async function findSentenceId(
   const row = await queryOne<{ id: number }>(
     db,
     `SELECT id FROM sentences
-     WHERE course_id = $1
+     WHERE course_id = $1 AND story_id IS NULL
        AND CASE WHEN $2::text IS NULL THEN source IS NULL AND text = $4
                 ELSE source = $2 AND source_id = $3 END
      ORDER BY id LIMIT 1`,
@@ -562,7 +564,7 @@ export async function archiveAuthoredSentencesExcept(
   await query(
     db,
     `UPDATE sentences SET archived_at = now()
-     WHERE course_id = $1 AND source IS NULL AND archived_at IS NULL
+     WHERE course_id = $1 AND source IS NULL AND story_id IS NULL AND archived_at IS NULL
        AND NOT (id = ANY ($2::bigint[]))`,
     [courseId, ids],
   );
@@ -744,7 +746,7 @@ export function listPackSentences(db: Queryable, courseId: number): Promise<Sent
   return query<SentenceRow>(
     db,
     `SELECT * FROM sentences
-     WHERE course_id = $1 AND archived_at IS NULL
+     WHERE course_id = $1 AND archived_at IS NULL AND story_id IS NULL
        AND (source IS NULL OR review_status <> 'unreviewed' OR edited OR translation_edited
             OR tokens_edited OR challenge_override IS NOT NULL)
      ORDER BY id`,
@@ -834,6 +836,133 @@ export function findUploadedClipOwners(
      LEFT JOIN sentences s ON a.owner_type = 'sentence' AND s.id = a.owner_id
        AND s.course_id = $1 AND s.archived_at IS NULL
      WHERE a.origin = 'uploaded' AND (i.id IS NOT NULL OR s.id IS NOT NULL)`,
+    [courseId],
+  );
+}
+
+// FR-253: stories from `stories/*.yaml`. Their sentences are authored sentences rows with a
+// story_id; the pack-sentence queries above leave them out.
+
+/** A course story from the pack. Null when the key belongs to another course's story. */
+export async function upsertStory(
+  db: Queryable,
+  s: {
+    courseId: number;
+    key: string;
+    title: string;
+    icon?: string;
+    recommendedUnitId: number;
+    credit: { source: string; licence: string; url?: string };
+    questions: PackStoryQuestion[];
+  },
+): Promise<number | null> {
+  const row = await queryOne<{ id: number }>(
+    db,
+    `INSERT INTO stories (course_id, key, title, icon, recommended_unit_id, source, licence, url,
+                          questions)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, icon = EXCLUDED.icon,
+       recommended_unit_id = EXCLUDED.recommended_unit_id, source = EXCLUDED.source,
+       licence = EXCLUDED.licence, url = EXCLUDED.url, questions = EXCLUDED.questions,
+       archived_at = NULL, updated_at = now()
+     WHERE stories.course_id = EXCLUDED.course_id
+     RETURNING id`,
+    [
+      s.courseId,
+      s.key,
+      s.title,
+      s.icon ?? null,
+      s.recommendedUnitId,
+      s.credit.source,
+      s.credit.licence,
+      s.credit.url ?? null,
+      JSON.stringify(s.questions),
+    ],
+  );
+  return row?.id ?? null;
+}
+
+/** A story's sentences are matched by text on re-import (archived ones too: they come back). */
+export async function findStorySentenceId(
+  db: Queryable,
+  storyId: number,
+  text: string,
+): Promise<number | null> {
+  const row = await queryOne<{ id: number }>(
+    db,
+    `SELECT id FROM sentences WHERE story_id = $1 AND text = $2 ORDER BY id LIMIT 1`,
+    [storyId, text],
+  );
+  return row?.id ?? null;
+}
+
+/** Puts a sentence in a story at its place (the three columns are set together, or not at all). */
+export async function placeStorySentence(
+  db: Queryable,
+  sentenceId: number,
+  storyId: number,
+  paragraph: number,
+  position: number,
+): Promise<void> {
+  await query(
+    db,
+    `UPDATE sentences SET story_id = $2, story_paragraph = $3, story_position = $4 WHERE id = $1`,
+    [sentenceId, storyId, paragraph, position],
+  );
+}
+
+export async function archiveStorySentencesExcept(
+  db: Queryable,
+  storyId: number,
+  ids: number[],
+): Promise<void> {
+  await query(
+    db,
+    `UPDATE sentences SET archived_at = now()
+     WHERE story_id = $1 AND archived_at IS NULL AND NOT (id = ANY ($2::bigint[]))`,
+    [storyId, ids],
+  );
+}
+
+/** Stories dropped from the pack are archived with their sentences, as topics are. */
+export async function archiveStoriesExcept(
+  db: Queryable,
+  courseId: number,
+  keys: string[],
+): Promise<void> {
+  await query(
+    db,
+    `WITH gone AS (
+       UPDATE stories SET archived_at = now(), updated_at = now()
+        WHERE course_id = $1 AND archived_at IS NULL AND NOT (key = ANY ($2::text[]))
+        RETURNING id)
+     UPDATE sentences SET archived_at = now()
+      WHERE story_id IN (SELECT id FROM gone) AND archived_at IS NULL`,
+    [courseId, keys],
+  );
+}
+
+export function listActiveStories(
+  db: Queryable,
+  courseId: number,
+): Promise<(StoryRow & { recommended_unit_key: string })[]> {
+  return query(
+    db,
+    `SELECT st.*, u.key AS recommended_unit_key
+     FROM stories st JOIN units u ON u.id = st.recommended_unit_id
+     WHERE st.course_id = $1 AND st.archived_at IS NULL
+     ORDER BY st.key`,
+    [courseId],
+  );
+}
+
+/** The active sentences of the course's active stories, in reading order. */
+export function listStorySentences(db: Queryable, courseId: number): Promise<SentenceRow[]> {
+  return query<SentenceRow>(
+    db,
+    `SELECT s.* FROM sentences s JOIN stories st ON st.id = s.story_id
+     WHERE st.course_id = $1 AND st.archived_at IS NULL AND s.archived_at IS NULL
+     ORDER BY s.story_id, s.story_position`,
     [courseId],
   );
 }
