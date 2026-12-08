@@ -59,10 +59,15 @@ function mount(
   {
     status = 'ready' as 'ready' | 'error' | 'loading',
     remove = jest.fn(() => Promise.resolve({})),
+    refetched = undefined as StudyListDetail | undefined,
   } = {},
 ) {
+  const first = () => (result instanceof Promise ? result : Promise.resolve(result));
   const api = {
-    GET: jest.fn(() => (result instanceof Promise ? result : Promise.resolve(result))),
+    GET: jest
+      .fn()
+      .mockImplementationOnce(first)
+      .mockImplementation(() => (refetched ? Promise.resolve(refetched) : first())),
     DELETE: remove,
   };
   render(
@@ -132,10 +137,17 @@ describe('StudyListPage', () => {
   });
 
   it('removes an item and keeps the rest', async () => {
-    const api = mount(detail([true, true]));
+    // The server's refetched counts win: the rest of the list has nothing practicable.
+    const after = { ...detail([false, true]), itemCount: 1, learnedCount: 0 };
+    after.items = [after.items[1]!];
+    const api = mount(detail([true, true]), { refetched: after });
     await screen.findByRole('heading', { name: 'Food' });
     fireEvent.click(screen.getByRole('button', { name: 'Remove 水' }));
-    await screen.findByText('1 item, 1 learned');
+    await screen.findByText('1 item, 0 learned');
+    expect(api.GET.mock.calls.filter(([path]) => path === '/api/v1/study-lists/{id}')).toHaveLength(
+      2,
+    );
+    screen.getByRole('button', { name: 'Practise' });
     expect(api.DELETE).toHaveBeenCalledWith('/api/v1/study-lists/{id}/items/{itemKey}', {
       params: { path: { id: '4', itemKey: 'ja:word:水' } },
     });

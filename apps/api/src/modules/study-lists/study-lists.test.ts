@@ -229,6 +229,11 @@ describeWithDb('study lists API', () => {
       200,
     );
     expect((await create(session, awayId, 'Alpha')).statusCode).toBe(409);
+    // Names differ only by case: still a duplicate.
+    expect((await create(session, courseId, 'alpha')).statusCode).toBe(409);
+    expect((await call('PATCH', `/study-lists/${a}`, session, { name: 'BETA' })).statusCode).toBe(
+      409,
+    );
     // Another learner may use the same name.
     const ben = await learner('ben', courseId);
     expect((await create(ben.session, courseId, 'Alpha')).statusCode).toBe(201);
@@ -267,6 +272,42 @@ describeWithDb('study lists API', () => {
     expect((await add(session, id, 'bulk1')).statusCode).toBe(204);
     await call('DELETE', `/study-lists/${id}/items/bulk1`, session);
     expect((await add(session, id, 'w1')).statusCode).toBe(204);
+  });
+
+  it('does not count archived items against the 2,000-item cap', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', courseId);
+    const id = await makeList(session, courseId, 'Full', []);
+    await sql(
+      `INSERT INTO items (course_id, key, type, level_code, data, archived_at)
+       SELECT $1, 'bulk' || n, 'word', 'N5', '{"written": "水", "reading": "みず", "meanings": ["water"]}',
+              CASE WHEN n = 1 THEN now() END
+         FROM generate_series(1, $2::int) n`,
+      [courseId, STUDY_LIST_ITEMS_MAX],
+    );
+    await sql(
+      `INSERT INTO study_list_items (list_id, item_id) SELECT $1, id FROM items WHERE key LIKE 'bulk%'`,
+      [id],
+    );
+    // 1,999 active items plus one archived: there is room for one more.
+    expect((await add(session, id, 'w1')).statusCode).toBe(204);
+    expect((await add(session, id, 'w2')).statusCode).toBe(409);
+  });
+
+  it('counts a learned item only when a published, unarchived lesson teaches it', async () => {
+    const { courseId, item } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    const id = await makeList(session, courseId, 'Alpha', ['w1', 'w2', 'w3', 'w4']);
+    for (const w of ['w1', 'w2', 'w3', 'w4']) await learn(userId, item[w]!);
+    const learned = async () =>
+      (await call('GET', `/study-lists/${id}`, session)).json<{ learnedCount: number }>()
+        .learnedCount;
+    expect(await learned()).toBe(4);
+    // w4 only in lesson b: archive it. w1-w3 only in lesson a: unpublish it.
+    await sql(`UPDATE lessons SET archived_at = now() WHERE key = 'b'`);
+    expect(await learned()).toBe(3);
+    await sql(`UPDATE lessons SET status = 'draft' WHERE key = 'a'`);
+    expect(await learned()).toBe(0);
   });
 
   it('adds items idempotently, rejects other-course, archived and unknown items, and removes quietly', async () => {
