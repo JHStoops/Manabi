@@ -71,7 +71,7 @@ describe('WordCard add to list', () => {
     expect(api.PUT).toHaveBeenCalledWith('/api/v1/study-lists/{id}/items/{itemKey}', {
       params: { path: { id: '7', itemKey: 'ja:word:水:みず' } },
       body: {},
-      });
+    });
   });
 
   it('shows the API error (list full, duplicate) on the card', async () => {
