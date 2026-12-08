@@ -1,6 +1,9 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import {
   apiErrorSchema,
+  characterPracticeListSchema,
+  characterPracticeParamsSchema,
+  characterPracticeSessionSchema,
   componentDetailSchema,
   componentListSchema,
   componentParamsSchema,
@@ -10,7 +13,11 @@ import {
   emptyQuerySchema,
 } from '@manabi/core';
 import { scopedUserId } from '../auth/guard';
-import { startComponentSession } from '../lessons/service';
+import {
+  listCharacterPractice,
+  startCharacterPracticeSession,
+  startComponentSession,
+} from '../lessons/service';
 import * as components from './service';
 
 const errors = { 400: apiErrorSchema, 401: apiErrorSchema, 404: apiErrorSchema };
@@ -82,6 +89,49 @@ export const componentsRoutes: FastifyPluginAsyncZod = async (app) => {
         scopedUserId(request),
         request.params.id,
         request.params.component,
+      ),
+  );
+  // FR-252 (#316)
+  app.get(
+    '/courses/:id/character-practice',
+    {
+      schema: {
+        summary: "The course plugin's character practice scripts, with learned counts",
+        description:
+          'Each script has the number of its characters the caller has learned; practice needs ' +
+          'at least 3. Empty when the plugin has none. 404 when the caller is not enrolled.',
+        tags: ['library'],
+        params: courseIdParamsSchema,
+        querystring: emptyQuerySchema,
+        response: { 200: characterPracticeListSchema, ...errors },
+      },
+    },
+    async (request) => listCharacterPractice(app.db, scopedUserId(request), request.params.id),
+  );
+  app.post(
+    '/courses/:id/character-practice/:script/session',
+    {
+      schema: {
+        summary:
+          'Start a 10-exercise session on random learned characters of a script, or resume it',
+        description:
+          'Exercises on up to 5 learned characters of the script, with the learned set as ' +
+          'distractors; no teaching cards. Completed through POST /lesson-sessions/:id/complete ' +
+          'with drill XP; no review answers, review entries or path progress. Kept for 24 hours. ' +
+          '404 for a script the plugin does not list; 409 until 3 characters are learned.',
+        tags: ['library'],
+        params: characterPracticeParamsSchema,
+        querystring: emptyQuerySchema,
+        body: emptyBodySchema,
+        response: { 200: characterPracticeSessionSchema, ...errors, 409: apiErrorSchema },
+      },
+    },
+    async (request) =>
+      startCharacterPracticeSession(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        request.params.script,
       ),
   );
 };

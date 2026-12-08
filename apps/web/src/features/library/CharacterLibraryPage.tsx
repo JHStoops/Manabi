@@ -1,13 +1,14 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { STAGE_BANDS } from '@manabi/core';
-import type { LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
+import { CHARACTER_PRACTICE_MIN, STAGE_BANDS } from '@manabi/core';
+import type { CharacterScriptEntry, LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
-import { useSettings } from '../../state/session';
+import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { BackLink } from './BackLink';
+import { Practice } from './PracticeLink';
 import { ItemTile, bandOf } from './ItemTile';
 import {
   Controls,
@@ -96,7 +97,27 @@ const characterOf = (item: LibraryItem) =>
 
 export default function CharacterLibraryPage() {
   const { t } = useTranslation();
+  const api = useApi();
+  const { pathname } = useLocation();
   const { activeCourseId } = useSettings();
+  // FR-252: the plugin's scripts to practise; a failed load shows no section.
+  const [scripts, setScripts] = useState<CharacterScriptEntry[]>([]);
+  useEffect(() => {
+    setScripts([]);
+    if (activeCourseId === null) return;
+    let current = true;
+    api
+      .GET('/api/v1/courses/{id}/character-practice', {
+        params: { path: { id: String(activeCourseId) } },
+      })
+      .then(
+        (list) => current && setScripts(list.scripts),
+        () => undefined,
+      );
+    return () => {
+      current = false;
+    };
+  }, [api, activeCourseId]);
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const [kind, setKind] = useState<Kind>('kanji');
@@ -202,6 +223,30 @@ export default function CharacterLibraryPage() {
           </select>
         </label>
       </Controls>
+      {/* FR-252: practise a script's learned characters; the title is the plugin's, as given. */}
+      {scripts.length > 0 && (
+        <section aria-labelledby="character-practice">
+          <h2 id="character-practice">{t('characterPractice.heading')}</h2>
+          {scripts.map((script) =>
+            script.learned < CHARACTER_PRACTICE_MIN ? (
+              <p key={script.id}>
+                <button type="button" disabled>
+                  {script.title}
+                </button>{' '}
+                {t('characterPractice.needMore', { min: CHARACTER_PRACTICE_MIN })}
+              </p>
+            ) : (
+              <Practice
+                key={script.id}
+                to={`/characters/${activeCourseId}/${encodeURIComponent(script.id)}`}
+                state={{ from: pathname }}
+              >
+                {script.title}
+              </Practice>
+            ),
+          )}
+        </section>
+      )}
       {/* FR-248: a radical filter leads to that component's page and practice. */}
       {query?.radical && (
         <p>

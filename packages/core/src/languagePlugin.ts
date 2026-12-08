@@ -185,6 +185,18 @@ export interface PracticeModeRecommendedFrom {
   unit: number;
 }
 
+/** FR-252 (#316): a script of the language that character practice draws learned characters from. */
+export interface CharacterPracticeScript {
+  /** Stable id, unique within the plugin, no whitespace or colon, e.g. "hiragana". */
+  id: string;
+  /** Shown as given, like `PracticeMode.title`. */
+  title: string;
+  /** The item type practised, e.g. "kana". */
+  itemType: string;
+  /** Pure: whether an item of `itemType` belongs to the script. */
+  includes(item: Item): boolean;
+}
+
 /**
  * #290, FR-240, FR-242: a language-specific practice mode (Japanese counters, say). core, api and
  * web never name a mode; they list the ones the course's plugin offers. Its exercises are not tied
@@ -384,6 +396,8 @@ export interface LanguagePlugin {
   tileForms?(tile: Tile): string[];
   /** #290: the language's practice modes, in menu order. Absent: none. */
   practiceModes?: readonly PracticeMode[];
+  /** FR-252 (#316): the scripts the language offers character practice on, in menu order. Absent: none. */
+  characterPractice?: readonly CharacterPracticeScript[];
   /**
    * FR-248: a character component's (a `libraryFields` radical's) name and meaning, shown as
    * given, e.g. { name: 'さんずい', meaning: 'water' }. Absent or undefined: the component alone.

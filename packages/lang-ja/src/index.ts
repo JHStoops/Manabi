@@ -1,6 +1,7 @@
 import type { LanguagePlugin } from '@manabi/core';
 import { annotate } from './annotate';
 import { checkAnswer, normalizeAnswer } from './answer';
+import { characterPractice } from './characterPractice';
 import { convertInput } from './convertInput';
 import { conjugationMode } from './conjugationPractice';
 import { countersMode } from './counters';
@@ -83,6 +84,7 @@ export const japanese: LanguagePlugin = {
   // #290: counter practice; #292: numbers, prices, times and dates; FR-249 (#289): conjugation
   // practice.
   practiceModes: [countersMode, numbersMode, conjugationMode],
+  characterPractice,
   // FR-248: radical names and meanings for study by component.
   componentInfo,
 };
