@@ -16,20 +16,25 @@ export interface ProfileRow {
 }
 
 // The level and section are those of the learner's active course; the section is the first one
-// with a published unit they have not completed. The week starts Monday in the database's zone.
-// shortcut: a learner who finished every published unit shows no section; show the last section
-// if learners who finish the path ask why theirs is blank.
+// with a published unit they have not completed, else (path finished) the last one with a
+// published unit. The week starts Monday in the database's zone.
 const PROFILE_SELECT = `
   SELECT u.id, u.display_name, COALESCE(s.current_streak, 0) AS current_streak, e.level,
          COALESCE((SELECT sum(x.amount) FROM xp_events x
                     WHERE x.user_id = u.id AND x.earned_at >= date_trunc('week', now())), 0)::int
            AS weekly_xp,
-         (SELECT sec.title FROM sections sec JOIN units un ON un.section_id = sec.id
-           WHERE sec.course_id = (u.settings->>'activeCourseId')::bigint
-             AND un.status = 'published'
-             AND NOT EXISTS (SELECT 1 FROM unit_completions uc
-                              WHERE uc.user_id = u.id AND uc.unit_id = un.id)
-           ORDER BY sec.position, un.position LIMIT 1) AS section,
+         COALESCE(
+           (SELECT sec.title FROM sections sec JOIN units un ON un.section_id = sec.id
+             WHERE sec.course_id = (u.settings->>'activeCourseId')::bigint
+               AND un.status = 'published'
+               AND NOT EXISTS (SELECT 1 FROM unit_completions uc
+                                WHERE uc.user_id = u.id AND uc.unit_id = un.id)
+             ORDER BY sec.position, un.position LIMIT 1),
+           (SELECT sec.title FROM sections sec
+             WHERE sec.course_id = (u.settings->>'activeCourseId')::bigint
+               AND EXISTS (SELECT 1 FROM units un
+                            WHERE un.section_id = sec.id AND un.status = 'published')
+             ORDER BY sec.position DESC LIMIT 1)) AS section,
          EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = $1 AND f.followee_id = u.id)
            AS following
     FROM users u

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
@@ -108,7 +108,30 @@ describe('GrammarReferencePage', () => {
     await screen.findByRole('heading', { name: 'N5' });
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'はず' } });
     await screen.findByText('should be');
-    expect(screen.queryByText('A is B')).toBeNull();
+    await waitFor(() => expect(screen.queryByText('A is B')).toBeNull());
+  });
+
+  it('fetches once, 300 ms after typing stops', async () => {
+    const get = jest.fn(list);
+    mount(<GrammarReferencePage />, get, '/library/grammar');
+    await screen.findByRole('heading', { name: 'N5' });
+    const queries = () =>
+      get.mock.calls.map(([, o]) => (o as { params: { query: { q?: string } } }).params.query.q);
+    expect(queries()).toEqual([undefined]);
+
+    jest.useFakeTimers();
+    try {
+      const box = screen.getByRole('searchbox');
+      fireEvent.change(box, { target: { value: 'は' } });
+      act(() => void jest.advanceTimersByTime(200));
+      fireEvent.change(box, { target: { value: 'はず' } });
+      act(() => void jest.advanceTimersByTime(200));
+      expect(queries()).toEqual([undefined]);
+      act(() => void jest.advanceTimersByTime(100));
+    } finally {
+      jest.useRealTimers();
+    }
+    await waitFor(() => expect(queries()).toEqual([undefined, 'はず']));
   });
 });
 

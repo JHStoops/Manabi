@@ -50,16 +50,23 @@ export default function GrammarReferencePage() {
   const api = useApi();
   const { activeCourseId } = useSettings();
   const [q, setQ] = useState('');
+  const [debouncedQ, setDebouncedQ] = useState('');
   const [grouping, setGrouping] = useState<Grouping>('level');
   const [items, setItems] = useState<LibraryItem[] | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+
+  // Fetch ~300 ms after typing stops.
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedQ(q), 300);
+    return () => clearTimeout(timer);
+  }, [q]);
 
   useEffect(() => {
     if (activeCourseId === null) return;
     let current = true;
     setProblem(null);
-    // shortcut: no debounce and every page fetched in turn; fine for a few hundred points.
-    // Debounce and search on the server if a course passes 500 points or typing feels slow.
+    // shortcut: every page fetched in turn; fine for a few hundred points. Search on the
+    // server if a course passes 500 points.
     (async () => {
       const all: LibraryItem[] = [];
       let cursor: string | undefined;
@@ -68,7 +75,7 @@ export default function GrammarReferencePage() {
           courseId: activeCourseId,
           type: 'grammar',
           limit: 100,
-          q: q.trim() || undefined,
+          q: debouncedQ.trim() || undefined,
           cursor,
         };
         const page = await api.GET('/api/v1/items', { params: { query } });
@@ -84,7 +91,7 @@ export default function GrammarReferencePage() {
     return () => {
       current = false;
     };
-  }, [api, activeCourseId, q, t]);
+  }, [api, activeCourseId, debouncedQ, t]);
 
   const groups = new Map<string, LibraryItem[]>();
   for (const item of items ?? []) {

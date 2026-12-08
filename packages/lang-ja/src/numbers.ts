@@ -5,7 +5,7 @@ import type {
   TeachingCardFields,
   TypedAnswerPayload,
 } from '@manabi/core';
-import { shuffled } from './generators';
+import { drawDistinct, questionKey, shuffled } from './generators';
 
 // #292, FR-247: numbers, prices, times and dates, a Japanese practice mode (FR-246). Readings are
 // Japanese knowledge, so they live here, not in core, api or web. Readings with variants list the
@@ -395,15 +395,20 @@ export const numbersMode: PracticeMode = {
   // before counters (N5 unit 3). Point it at the unit that teaches numbers, 時, 分 and 日 once
   // it exists.
   recommendedFrom: { levelCode: 'N5', unit: 2 },
-  // shortcut: questions are drawn independently, so a session can repeat one; dedupe if
-  // learners notice.
   generate: (count) => {
     // FR-041: at most 3 sub-skills a session, so a beyond session shows at most 3 cards.
     const pool = shuffled(TOPICS).slice(0, 3);
-    const picked = Array.from({ length: count }, () => pick(pool));
+    const drawn = drawDistinct(
+      count,
+      () => {
+        const t = pick(pool);
+        return { t, exercise: pick(t.exercises)() };
+      },
+      (d) => questionKey(d.exercise),
+    );
     return {
-      exercises: picked.map((t) => pick(t.exercises)()),
-      cards: [...new Set(picked)].map((t) => t.card),
+      exercises: drawn.map((d) => d.exercise),
+      cards: [...new Set(drawn.map((d) => d.t))].map((t) => t.card),
     };
   },
 };

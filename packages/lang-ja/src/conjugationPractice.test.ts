@@ -2,6 +2,7 @@ import type { ConjugatePayload, Item, PracticeModeContext } from '@manabi/core';
 import { getExerciseType, gradeResponse } from '@manabi/core';
 import { CONJUGATION_FORMS, FORM_LABELS } from './conjugate';
 import { conjugationMode } from './conjugationPractice';
+import { questionKey } from './generators';
 import japanese from './index';
 
 // FR-249 (#289), FR-043, FR-090: Japanese conjugation practice.
@@ -261,5 +262,25 @@ describe('conjugation practice mode', () => {
       true,
     );
     expect(cards).toHaveLength(1);
+  });
+});
+
+describe('conjugation session repeats (FR-246)', () => {
+  it('does not repeat a word and form in a session when the pool allows', () => {
+    for (let i = 0; i < 100; i++) {
+      const keys = conjugationMode
+        .generate(
+          6,
+          ctx(
+            [],
+            [
+              { id: 'te', learned: true },
+              { id: 'masu', learned: true },
+            ],
+          ),
+        )
+        .exercises.map(questionKey);
+      expect(new Set(keys).size).toBe(keys.length);
+    }
   });
 });

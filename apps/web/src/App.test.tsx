@@ -1,6 +1,6 @@
 import type { ApiClient } from '@manabi/api-client';
 import type { User } from '@manabi/core';
-import type { Screen } from '@testing-library/react/pure';
+import type { Screen, fireEvent as FireEvent } from '@testing-library/react/pure';
 
 // Records whether the admin chunk was loaded in the current test.
 const mockAdminLoaded = jest.fn();
@@ -10,6 +10,7 @@ jest.mock('./features/admin/AdminPage', () => {
 });
 
 let cleanup = () => {};
+let fireEvent: typeof FireEvent;
 let screen: Screen;
 beforeEach(() => {
   // Fresh modules per test, so App's lazy chunks start unloaded and tests do not depend on order.
@@ -23,14 +24,19 @@ async function renderApp(
   role: User['role'] | null,
   wide = false,
   mustChangePassword = false,
+  // While `down.current` holds, GET /me fails like a network error instead of with a 401.
+  down = { current: false },
 ) {
   const rtl = await import('@testing-library/react/pure');
   const { MemoryRouter } = await import('react-router-dom');
   const { App } = await import('./App');
   const { ApiContext, SessionProvider } = await import('./state/session');
+  // After resetModules, so it is the class the session module checks against.
+  const { ApiRequestError } = await import('@manabi/api-client');
   const { AppThemeProvider } = await import('./theme');
   cleanup = rtl.cleanup;
   screen = rtl.screen;
+  fireEvent = rtl.fireEvent;
 
   window.matchMedia = ((query: string) => ({
     matches: query === '(min-width: 768px)' && wide,
@@ -39,13 +45,15 @@ async function renderApp(
   })) as unknown as typeof window.matchMedia;
   const api = {
     GET: (url: string) =>
-      !role
-        ? Promise.reject(new Error('401'))
-        : url === '/api/v1/courses'
-          ? Promise.resolve({ courses: [] })
-          : url === '/api/v1/me/achievements'
-            ? Promise.resolve({ achievements: [] })
-            : Promise.resolve({ role, mustChangePassword } as User),
+      down.current && url === '/api/v1/me'
+        ? Promise.reject(new TypeError('Failed to fetch'))
+        : !role
+          ? Promise.reject(new ApiRequestError(401, 'unauthenticated', 'Sign in'))
+          : url === '/api/v1/courses'
+            ? Promise.resolve({ courses: [] })
+            : url === '/api/v1/me/achievements'
+              ? Promise.resolve({ achievements: [] })
+              : Promise.resolve({ role, mustChangePassword } as User),
   } as unknown as ApiClient;
   rtl.render(
     <ApiContext.Provider value={api}>
@@ -126,6 +134,36 @@ describe('App shell', () => {
     await renderApp('/learn', null);
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy();
     expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('says the server cannot be reached, not signed out, then retries', async () => {
+    const down = { current: true };
+    await renderApp('/learn', 'learner', false, false, down);
+    expect((await screen.findByRole('alert')).textContent).toBe('Cannot reach the server.');
+    expect(screen.queryByRole('heading', { name: 'Sign in' })).toBeNull();
+    down.current = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('navigation', { name: 'Main' })).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('treats a 5xx from /me as unreachable, not signed out', async () => {
+    const rtl = await import('@testing-library/react/pure');
+    const { ApiRequestError } = await import('@manabi/api-client');
+    const { ApiContext, SessionProvider, useSession } = await import('./state/session');
+    cleanup = rtl.cleanup;
+    const api = {
+      GET: () => Promise.reject(new ApiRequestError(503, 'internal_error', 'Down')),
+    } as unknown as ApiClient;
+    const Status = () => <p>{useSession().status}</p>;
+    rtl.render(
+      <ApiContext.Provider value={api}>
+        <SessionProvider>
+          <Status />
+        </SessionProvider>
+      </ApiContext.Provider>,
+    );
+    expect(await rtl.screen.findByText('unreachable')).toBeTruthy();
   });
 
   // FR-005

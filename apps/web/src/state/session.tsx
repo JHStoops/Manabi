@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useReducer } from 'react';
 import type { Dispatch, ReactNode } from 'react';
 import { createApiClient } from '@manabi/api-client';
+import { ApiRequestError } from '@manabi/api-client';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
 import type { LearnerSettings, User } from '@manabi/core';
@@ -12,14 +13,26 @@ export const useApi = () => useContext(ApiContext);
 export type SessionState =
   | { status: 'loading'; user: null }
   | { status: 'signedOut'; user: null }
+  | { status: 'unreachable'; user: null }
   | { status: 'signedIn'; user: User };
 
-export type SessionAction = { type: 'signedIn'; user: User } | { type: 'signedOut' };
+export type SessionAction =
+  | { type: 'signedIn'; user: User }
+  | { type: 'signedOut' }
+  | { type: 'unreachable' }
+  | { type: 'retry' };
 
 export function sessionReducer(_state: SessionState, action: SessionAction): SessionState {
-  return action.type === 'signedIn'
-    ? { status: 'signedIn', user: action.user }
-    : { status: 'signedOut', user: null };
+  switch (action.type) {
+    case 'signedIn':
+      return { status: 'signedIn', user: action.user };
+    case 'unreachable':
+      return { status: 'unreachable', user: null };
+    case 'retry':
+      return { status: 'loading', user: null };
+    default:
+      return { status: 'signedOut', user: null };
+  }
 }
 
 const SessionContext = createContext<SessionState | null>(null);
@@ -31,17 +44,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(sessionReducer, { status: 'loading', user: null });
 
   useEffect(() => {
+    if (state.status !== 'loading') return;
     let current = true;
     api.GET('/api/v1/me').then(
       (user) => current && dispatch({ type: 'signedIn', user }),
-      // shortcut: any failure (401, server down) counts as signed out; show a distinct
-      // "cannot reach the server" state when the sign-in screen needs it.
-      () => current && dispatch({ type: 'signedOut' }),
+      // Only a 401 means signed out; a network failure or 5xx is "cannot reach the server".
+      (err) =>
+        current &&
+        dispatch({
+          type: err instanceof ApiRequestError && err.status === 401 ? 'signedOut' : 'unreachable',
+        }),
     );
     return () => {
       current = false;
     };
-  }, [api]);
+  }, [api, state.status === 'loading']);
 
   return (
     <SessionContext.Provider value={state}>

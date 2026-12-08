@@ -377,6 +377,48 @@ describe('EX-06 reorder renderer', () => {
     fireEvent.lostPointerCapture(dragged, { pointerId: 1 });
     expect(dragged.getAttribute('data-dragging')).toBe('false');
   });
+
+  it('moves a dragged chunk over a tile on another wrapped row without the middle check', async () => {
+    renderExercise(reorder);
+    await screen.findByRole('group', { name: 'Sentence pieces' });
+    window.PointerEvent ??= class extends MouseEvent {
+      pointerId: number;
+      constructor(type: string, init: PointerEventInit = {}) {
+        super(type, init);
+        this.pointerId = init.pointerId ?? 0;
+      }
+    } as unknown as typeof PointerEvent;
+    Element.prototype.setPointerCapture = jest.fn();
+    // Two rows of 100 x 40 tiles: 毎朝 コーヒーを on top, 飲みます 私は below.
+    const at: Record<string, [number, number]> = {
+      毎朝: [0, 0],
+      コーヒーを: [100, 0],
+      飲みます: [0, 40],
+      私は: [100, 40],
+    };
+    jest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      const [left, top] = at[this.textContent ?? ''] ?? [0, 0];
+      return { left, top, width: 100, height: 40 } as DOMRect;
+    });
+    let under = '毎朝';
+    document.elementFromPoint = () => chunk(under);
+    const dragged = chunk('私は');
+    fireEvent.pointerDown(dragged, { pointerId: 1, button: 0 });
+
+    // 毎朝 is on the row above: the pointer near its right edge (past the middle going back)
+    // still moves it; on the same row that would not move.
+    fireEvent.pointerMove(dragged, { pointerId: 1, clientX: 90, clientY: 10 });
+    expect(chunks()).toEqual(['私は', '毎朝', 'コーヒーを', '飲みます']);
+
+    // A tile on the dragged tile's own row still needs the middle check.
+    under = '飲みます';
+    at['私は'] = [100, 40];
+    at['飲みます'] = [0, 40];
+    fireEvent.pointerMove(dragged, { pointerId: 1, clientX: 30, clientY: 50 });
+    expect(chunks()).toEqual(['私は', '毎朝', 'コーヒーを', '飲みます']);
+  });
 });
 
 const readingInContext: Exercise = {

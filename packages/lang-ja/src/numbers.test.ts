@@ -1,6 +1,7 @@
 import type { TeachingCardFields } from '@manabi/core';
 import type { Exercise } from '@manabi/core';
 import { getExerciseType, gradeResponse } from '@manabi/core';
+import { questionKey } from './generators';
 import japanese from './index';
 import {
   dateReadings,
@@ -384,5 +385,14 @@ describe('numbers practice mode', () => {
     expect(terms.get('百・千・万')!.reading).toContain('300 さんびゃく');
     expect(terms.get('円')!.reading).toContain('¥4 よえん');
     expect(terms.get('月・日')!.reading).toContain('8日 ようか');
+  });
+});
+
+describe('numbers session repeats (FR-246)', () => {
+  it('does not repeat a question in a session', () => {
+    for (let i = 0; i < 100; i++) {
+      const keys = numbersMode.generate(5).exercises.map(questionKey);
+      expect(new Set(keys).size).toBe(keys.length);
+    }
   });
 });

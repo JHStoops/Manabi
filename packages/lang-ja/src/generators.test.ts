@@ -1,6 +1,12 @@
 import type { Exercise, GeneratorContext, GeneratorSentence, Item } from '@manabi/core';
 import { getExerciseType, gradeResponse, payloadItemIds } from '@manabi/core';
-import { generators, KANA_SECTION_LEVEL, readingInWord } from './generators';
+import {
+  drawDistinct,
+  generators,
+  KANA_SECTION_LEVEL,
+  questionKey,
+  readingInWord,
+} from './generators';
 import type { KanjiData } from './itemSchemas';
 import japanese from './index';
 import { courseKana } from './kana';
@@ -786,5 +792,60 @@ describe('particle grammar points (FR-091, #291)', () => {
     };
     expect(generators.fill_blank!(few, ctxFew)).toHaveLength(1);
     expect(generators.choice!(few, ctxFew)).toEqual([]);
+  });
+});
+
+describe('drawDistinct and questionKey (FR-246)', () => {
+  const choice = (prompt: string, texts: string[], correct: number): Exercise => ({
+    type: 'choice',
+    payload: { prompt, options: texts.map((text) => ({ text })), correct },
+  });
+
+  it('redraws a repeated key while the pool has others', () => {
+    // The first draw repeats "a" once; the redraw gives "b".
+    const queue = ['a', 'a', 'b'];
+    expect(
+      drawDistinct(
+        2,
+        () => queue.shift()!,
+        (x) => x,
+      ),
+    ).toEqual(['a', 'b']);
+  });
+
+  it('still returns count draws once the pool has run out', () => {
+    const out = drawDistinct(
+      4,
+      () => 'a',
+      (x) => x,
+    );
+    expect(out).toEqual(['a', 'a', 'a', 'a']);
+    expect(
+      drawDistinct(
+        0,
+        () => 'a',
+        (x) => x,
+      ),
+    ).toEqual([]);
+  });
+
+  it('gives the same key to the same prompt and right option, whatever the distractors', () => {
+    const a = choice('Q', ['x', 'y', 'z'], 1);
+    expect(questionKey(a)).toBe(questionKey(choice('Q', ['z', 'y', 'w'], 1)));
+    expect(questionKey(a)).not.toBe(questionKey(choice('Q', ['x', 'y', 'z'], 0)));
+    expect(questionKey(a)).not.toBe(questionKey(choice('Q2', ['x', 'y', 'z'], 1)));
+    expect(questionKey(a)).not.toBe(questionKey({ ...a, type: 'typed_answer' }));
+  });
+
+  it('keys a payload without a prompt by its whole content', () => {
+    const e = (n: number): Exercise => ({ type: 'matching', payload: { pairs: [n] } });
+    expect(questionKey(e(1))).toBe(questionKey(e(1)));
+    expect(questionKey(e(1))).not.toBe(questionKey(e(2)));
+  });
+
+  it('keys a prompt without options by its whole payload, so another word is another question', () => {
+    const e = (word: string): Exercise => ({ type: 'conjugate', payload: { prompt: 'P', word } });
+    expect(questionKey(e('食べる'))).not.toBe(questionKey(e('書く')));
+    expect(questionKey(e('食べる'))).toBe(questionKey(e('食べる')));
   });
 });

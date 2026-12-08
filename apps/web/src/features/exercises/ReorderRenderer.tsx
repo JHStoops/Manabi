@@ -94,12 +94,15 @@ export default function ReorderRenderer({
     const to = order.indexOf(index);
     // Move only once past the target's middle in the direction of travel, so a wider target
     // still under the pointer after the move does not swap straight back.
-    // shortcut: compares x only, so a drag onto another wrapped line uses horizontal position;
-    // upgrade if long sentences wrap and dragging between lines feels wrong.
     const rect = over.getBoundingClientRect();
-    const middle = rect.left + rect.width / 2;
     const forward = to > order.indexOf(dragging);
-    if (forward ? event.clientX <= middle : event.clientX >= middle) return;
+    // On another wrapped row the pointer being over the tile is enough; on the same row compare x.
+    const dragRect = root.current
+      .querySelector<HTMLElement>(`[data-chunk="${dragging}"]`)
+      ?.getBoundingClientRect();
+    const otherRow = dragRect !== undefined && Math.abs(dragRect.top - rect.top) >= rect.height / 2;
+    const middle = rect.left + rect.width / 2;
+    if (!otherRow && (forward ? event.clientX <= middle : event.clientX >= middle)) return;
     moveTo(dragging, to);
   };
 
