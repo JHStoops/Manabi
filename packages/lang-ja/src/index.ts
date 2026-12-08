@@ -8,7 +8,7 @@ import { tileForms, wantedForms } from './coverage';
 import { detectGrammar } from './grammar';
 import { generators } from './generators';
 import { itemSchemas } from './itemSchemas';
-import { libraryFields, searchKey } from './library';
+import { componentInfo, libraryFields, searchKey } from './library';
 import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 import { segment } from './segment';
 import { itemReading, teachingCard } from './teachingCard';
@@ -81,6 +81,8 @@ export const japanese: LanguagePlugin = {
   detectGrammar,
   // #290: counter practice; #292: numbers, prices, times and dates.
   practiceModes: [countersMode, numbersMode],
+  // FR-248: radical names and meanings for study by component.
+  componentInfo,
 };
 
 export default japanese;

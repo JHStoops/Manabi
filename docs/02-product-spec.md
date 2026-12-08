@@ -100,7 +100,7 @@ Kanji get their own lessons, their own reference pages and two review facets eac
 | Stroke order | Animation with play, step and replay; a "practice drawing" button |
 | Meanings | All English meanings, primary first |
 | Readings | On readings and kun readings (with okurigana marked); the reading taught first is highlighted |
-| Components | Radical and component parts, each linking to kanji that share it |
+| Components | Radical and component parts; the radical opens its component page (Study by component), a part that is a course kanji opens that kanji |
 | Words | Course words using this kanji, with reading, meaning, audio and the learner's stage; taught words first |
 | Sentences | Up to 5 example sentences containing those words |
 | My note | Free-text mnemonic or note, private to the learner |
@@ -124,7 +124,11 @@ Kanji get their own lessons, their own reference pages and two review facets eac
 
 **Kanji library**
 
-A grid of every kanji in the course, colored by the learner's stage. Filters: level, stroke count, radical, stage (not started, learning, strong, mastered). Search by kanji, meaning or reading. The same stroke animation, trace and draw features apply to kana.
+A grid of every kanji in the course, colored by the learner's stage. Filters: level, stroke count, radical, stage (not started, learning, strong, mastered). Search by kanji, meaning or reading. The same stroke animation, trace and draw features apply to kana. With a radical filter set, a link opens that component's page.
+
+**Study by component** (PR-14)
+
+Kanji that share a component look alike and often share a meaning: 海, 池, 泳 and 決 all carry 氵 (water); 林, 森 and 校 carry 木 (tree). Knowing the family helps a learner tell its members apart and guess new meanings. The Library has "Study by component": a grid of the course's components shared by at least two of its kanji, largest family first, each shown with its name and meaning ("水 さんずい: water") and how many of its kanji the learner has learned. A component's page lists its family (the course's kanji with that component; archived kanji left out) with each kanji's meaning, level and stage, and a "Practise" button. Practice is a 10-exercise session on up to five of the family's kanji, due ones first, with exercises that contrast look-alikes: choice exercises take the other members as distractors ("Which kanji means 'pond'?" with 池, 海, 泳). Nothing is locked: kanji the learner has not learned get their teaching card first, and a short note they can dismiss says where the path teaches them. The session earns drill XP; a kanji's review stage moves only when it is due, and practising never adds review entries or completes path lessons. The component page is reached from the kanji detail page's radical and from the kanji library's radical filter. Components come from the imported radical data (KANJIDIC2), and their names and meanings from the language plugin, so the feature exists only for languages with character study.
 
 ## 6. Grammar experience
 
@@ -251,7 +255,7 @@ XP is the single currency: it feeds the daily goal, the level, the weekly leader
 | Complete a unit review | 20 |
 | Pass a unit test-out | 30 |
 | Complete a unit challenge (first time / replay) | 15 (+8 accuracy bonus) / 8 |
-| Reference-page practice drill, a topic session or a practice mode session | 5 |
+| Reference-page practice drill, a topic, component or practice mode session | 5 |
 
 **XP boosters** (PR-67)
 
