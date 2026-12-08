@@ -19,6 +19,7 @@ import { reportsRoutes } from './reports/routes';
 import { reviewsRoutes } from './reviews/routes';
 import { socialRoutes } from './social/routes';
 import { statsRoutes } from './stats/routes';
+import { studyListsRoutes } from './study-lists/routes';
 import { topicsRoutes } from './topics/routes';
 
 /**
@@ -36,6 +37,7 @@ export const featureModules: readonly FastifyPluginAsyncZod[] = [
   reviewsRoutes,
   libraryRoutes,
   topicsRoutes,
+  studyListsRoutes,
   componentsRoutes,
   socialRoutes,
   adminRoutes,

@@ -29,6 +29,8 @@ import {
   payloadItemIds,
   practiceModeSessionSchema,
   practiceModeStateSchema,
+  studyListSessionSchema,
+  studyListStateSchema,
   testOutCompletionSchema,
   testOutStateSchema,
   drillStateSchema,
@@ -64,6 +66,9 @@ import type {
   PracticeModeSession,
   PracticeModeStart,
   SessionExercise,
+  StudyListCompletion,
+  StudyListSession,
+  StudyListState,
   TeachingCardFacet,
   TestOutCompletion,
   TestOutCompletionRequest,
@@ -939,6 +944,7 @@ export async function completeSession(
   | DrillCompletion
   | TopicCompletion
   | PracticeModeCompletion
+  | StudyListCompletion
   | ComponentCompletion
 > {
   return completeOnce(
@@ -958,6 +964,9 @@ export async function completeSession(
         return completeComponent(client, userId, session, body, srsIntervalHours);
       }
       if (session?.course_id) return completePracticeMode(client, userId, session, body);
+      if (session?.study_list_id) {
+        return completeStudyList(client, userId, session, body, srsIntervalHours);
+      }
       if (session && isChallenge(session)) {
         return completeChallenge(
           client,
@@ -1608,6 +1617,128 @@ async function completeItemSet(
   // FR-165: answers and stages may change, plus XP; last, so the metrics see the writes.
   const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, courseId);
   return { accuracy, ...xp, achievements };
+}
+
+/** FR-250: the most items one list practice session uses, as for a topic. */
+const STUDY_LIST_SESSION_ITEMS = 5;
+
+/**
+ * FR-250, FR-050: the learner's unexpired session on their list, or a new one of 10 exercises on
+ * its learned items. Owner decision on #293 (2026-12-07): unlearned items are never practised, so
+ * there are no teaching cards and no beyond notice. Another learner's list is not found.
+ */
+export async function startStudyListSession(
+  db: Pool,
+  userId: ScopedUserId,
+  listId: number,
+): Promise<StudyListSession> {
+  const list = await q.findStudyList(db, userId, listId);
+  if (!list) throw new AppError('not_found', 'Study list not found');
+  const row = await withTransaction(db, async (client) => {
+    await q.lockStudyListSessions(client, userId, list.id);
+    return (
+      (await q.resumeOpenStudyListSession(client, userId, list.id)) ??
+      q.insertStudyListSession(
+        client,
+        userId,
+        list.id,
+        await buildStudyListState(client, userId, list.id, await drawingOn(client, userId)),
+      )
+    );
+  });
+  // Parsing drops `itemIds`, which only completion needs.
+  return studyListSessionSchema.parse({
+    ...studyListStateSchema.parse(row.state),
+    id: row.id,
+    studyListId: list.id,
+    studyListName: list.name,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: list.plugin,
+  });
+}
+
+/**
+ * FR-250, SDD section 6: up to 5 of the list's learned items, due ones first, the rest at random,
+ * each built as a drill (`itemPractice`); one exercise per item in turn, repeating, up to 10.
+ */
+async function buildStudyListState(
+  db: Queryable,
+  userId: number,
+  listId: number,
+  drawing: boolean,
+): Promise<StudyListState> {
+  const items = (await q.listStudyListPracticeItems(db, userId, listId))
+    .map((item) => ({ item, rank: Math.random() }))
+    .sort((a, b) => Number(b.item.due) - Number(a.item.due) || a.rank - b.rank)
+    .map(({ item }) => item);
+  const picked: { id: number; level: string; made: SessionExercise[] }[] = [];
+  for (const item of items) {
+    if (picked.length >= STUDY_LIST_SESSION_ITEMS) break;
+    const lesson = (await q.findLesson(db, item.lesson_id))!;
+    const { made } = await itemPractice(db, toItem(item), lesson, drawing, DRILL_EXERCISES);
+    if (made.length > 0) picked.push({ id: item.id, level: lesson.level_code, made });
+  }
+  if (picked.length === 0) {
+    throw new AppError('conflict', 'This list has no learned items to practise yet');
+  }
+  const exercises: SessionExercise[] = [];
+  const itemIds: number[] = [];
+  for (let i = 0; exercises.length < DRILL_EXERCISES; i++) {
+    const { id, made } = picked[i % picked.length]!;
+    exercises.push(made[Math.floor(i / picked.length) % made.length]!);
+    itemIds.push(id);
+  }
+  return studyListStateSchema.parse({
+    studyList: true,
+    teachingCards: [],
+    exercises,
+    itemIds,
+    sectionLevel: picked[0]!.level,
+  });
+}
+
+/**
+ * FR-250, NFR-20: completes a list session inside `completeSession`'s transaction, as a topic
+ * session: re-graded, drill XP (reason `drill`, no ref_id), answers on due items applied as review
+ * answers (FR-058). No review entries or path progress (owner decision on #293).
+ */
+async function completeStudyList(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+  srsIntervalHours: readonly number[],
+): Promise<StudyListCompletion> {
+  // The session is the learner's own, and deleting the list deletes its session.
+  const list = (await q.findStudyList(client, userId, session.study_list_id!))!;
+  const { exercises, itemIds } = studyListStateSchema.parse(session.state);
+  const plugin = languagePlugins.get(list.plugin);
+  const graded = gradeAll(exercises, body.responses, plugin);
+  const accuracy = accuracyOf(graded);
+  const xp = await awardXp(client, {
+    userId,
+    courseId: list.course_id,
+    reason: 'drill',
+    refId: null,
+  });
+  const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
+  await applyReviewAnswers(
+    client,
+    userId,
+    exercises.flatMap((exercise, i) => {
+      const item = items.get(itemIds[i]!);
+      const correct = graded[i]!;
+      return item && correct !== null ? [{ item, exercise, correct }] : [];
+    }),
+    plugin,
+    srsIntervalHours,
+  );
+  await q.deleteSession(client, session.id);
+  // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
+  await grantEarnedBoosters(client, userId, xp.xpEarned, []);
+  // FR-165: last, so the metrics see the writes.
+  const achievements = await evaluateAchievements(client, userId, REVIEW_METRICS, list.course_id);
+  return { studyListId: list.id, accuracy, ...xp, achievements };
 }
 
 /** FR-246: the language plugin of a course the learner is enrolled in; 404 otherwise. */

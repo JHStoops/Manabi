@@ -9,6 +9,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { tapTarget } from '../../theme';
+import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
@@ -85,6 +86,7 @@ export default function WordPage() {
         {item.stage !== null ? t('library.stage', { stage: item.stage }) : t('library.notStarted')}
       </p>
       {item.taught && <PracticeLink itemKey={item.key} />}
+      <AddToList itemKey={item.key} />
       <ItemProgressButtons item={item} onChange={setItem} />
       <ol>
         {senses.map((s, i) => (

@@ -472,6 +472,7 @@ export default function LessonPlayerPage({
   drill = false,
   topic = false,
   practice = false,
+  studyList = false,
   component = false,
 }: {
   preview?: boolean;
@@ -485,6 +486,8 @@ export default function LessonPlayerPage({
   topic?: boolean;
   /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
   practice?: boolean;
+  /** FR-250: plays a study list session at /study-list/:listId; leaving goes back. */
+  studyList?: boolean;
   /** FR-248: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
   component?: boolean;
 }) {
@@ -498,6 +501,7 @@ export default function LessonPlayerPage({
     topicKey = '',
     courseId = '',
     modeId = '',
+    listId = '',
     componentKey = '',
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
@@ -545,18 +549,23 @@ export default function LessonPlayerPage({
                 params: { path: { id: courseId, mode: modeId } },
                 body: pickedOptions ? { options: pickedOptions.split(',') } : {},
               })
-            : component
-              ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
-                  params: { path: { id: courseId, component: componentKey } },
+            : studyList
+              ? api.POST('/api/v1/study-lists/{id}/practice', {
+                  params: { path: { id: listId } },
                   body: {},
                 })
-              : preview
-                ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-                : challenge
-                  ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                  : unitId
-                    ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                    : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+              : component
+                ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
+                    params: { path: { id: courseId, component: componentKey } },
+                    body: {},
+                  })
+                : preview
+                  ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+                  : challenge
+                    ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                    : unitId
+                      ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                      : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -580,6 +589,7 @@ export default function LessonPlayerPage({
     topicKey,
     courseId,
     modeId,
+    listId,
     pickedOptions,
     componentKey,
     preview,
@@ -588,6 +598,7 @@ export default function LessonPlayerPage({
     drill,
     topic,
     practice,
+    studyList,
     component,
   ]);
 
@@ -881,6 +892,15 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'studyList' in session) {
+    // FR-250, owner decision on #293: only learned items, so no teaching cards and no note.
+    content = (
+      <>
+        <h1>{t('studyLists.sessionTitle', { name: session.studyListName })}</h1>
+        <p>{t('studyLists.intro', { count: session.exercises.length })}</p>
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'component' in session) {
     // FR-248, owner decision on #294: as a topic session's intro, for a component's family.
     content = (
@@ -1110,13 +1130,27 @@ export default function LessonPlayerPage({
               : 'itemKey' in completion ||
                   'topicKey' in completion ||
                   'modeId' in completion ||
+                  'studyListId' in completion ||
                   'component' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
         </h1>
         <p>{t('player.accuracy', { accuracy: completion.accuracy })}</p>
         {'xpEarned' in completion ? (
-          <LessonResults xpEarned={completion.xpEarned} totalXp={completion.totalXp} />
+          <LessonResults
+            xpEarned={completion.xpEarned}
+            totalXp={completion.totalXp}
+            // FR-250: a lesson's taught items, each with "Add to list".
+            taught={
+              session && 'lessonTitle' in session && plugin
+                ? newItems(session.teachingCards).map((item) => ({
+                    key: item.key,
+                    term: plugin.teachingCard(item, session.sectionLevel).term,
+                  }))
+                : []
+            }
+            lang={plugin?.code}
+          />
         ) : (
           <p>{t('lessonEditor.previewNote')}</p>
         )}
@@ -1135,9 +1169,11 @@ export default function LessonPlayerPage({
           ? (from ?? '/library/topics')
           : practice
             ? (from ?? '/library')
-            : component
-              ? (from ?? '/library/components')
-              : '/learn';
+            : studyList
+              ? (from ?? '/library/lists')
+              : component
+                ? (from ?? '/library/components')
+                : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

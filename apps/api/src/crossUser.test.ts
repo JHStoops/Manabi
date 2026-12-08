@@ -44,6 +44,15 @@ const ID_ROUTES: Record<string, string> = {
   'GET /courses/:id/practice-modes': 'FR-246: a course; 404 unless the caller is enrolled',
   'POST /courses/:id/practice-modes/:mode/session':
     'FR-246: a course; starts a session for the caller, 404 unless enrolled',
+  'GET /study-lists/:id': 'FR-250: probed in study-lists.test.ts (another learner gets 404)',
+  'PATCH /study-lists/:id': 'FR-250: probed in study-lists.test.ts (another learner gets 404)',
+  'DELETE /study-lists/:id': 'FR-250: probed in study-lists.test.ts (another learner gets 404)',
+  'PUT /study-lists/:id/items/:itemKey':
+    'FR-250: probed in study-lists.test.ts (another learner gets 404)',
+  'DELETE /study-lists/:id/items/:itemKey':
+    'FR-250: probed in study-lists.test.ts (another learner gets 404)',
+  'POST /study-lists/:id/practice':
+    'FR-250: probed in study-lists.test.ts (another learner gets 404)',
   'PUT /follows/:userId': "FR-182: names another learner; writes the caller's own follow",
   'DELETE /follows/:userId': "FR-182: names another learner; removes the caller's own follow",
   'GET /users/:userId/profile': 'FR-182: public profile, without email, username or settings',

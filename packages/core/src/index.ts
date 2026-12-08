@@ -45,6 +45,7 @@ export * from './progress';
 export * from './review';
 export * from './srs';
 export * from './streak';
+export * from './studyLists';
 export * from './wordLists';
 export * from './topics';
 export * from './components';

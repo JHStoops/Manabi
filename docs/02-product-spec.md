@@ -52,6 +52,10 @@ A course is a path of sections, units and lessons built from reusable learning i
 
 The path stays the main way through a course. Alongside it, the Library tab has "Study by topic": a grid of the course's topics (colors, numbers, body parts, food, shopping, travel, family, weather, time and dates, and so on), each with its icon and how many of its words the learner has learned. A topic's page lists its words with their stages and a "Practise" button that starts a 10-exercise session on up to five of the topic's words, due ones first. Nothing is locked: words the path has not reached yet are practised too, each after its teaching card, and the session starts with a short, friendly note the learner can dismiss, such as "Some words here are beyond where you are on your path (the first is taught in N4, Shopping). Go ahead if you're curious!" The session earns drill XP. A word's review stage moves only when that word is due, as in a unit challenge; practising a word the learner has not learned never adds it to reviews and never completes a path lesson. Topics come from the content pack: it lists the topics, and authors tag words with them (a word can be in several). The item editor can change the tags.
 
+**Study lists** (PR-32)
+
+A learner can keep their own named study lists, such as "Trip to Kyoto", "Work words" or "Tricky kanji", in the Library tab. Lists are private and belong to one course. They hold any of the course's words, kanji, kana and grammar points, added with an "Add to list" button on the word card from tap-to-define, on word, kanji and kana pages, in the vocabulary list and on lesson results; it offers the learner's lists plus "New list…". A list's page shows its items with their stages; an item not learned yet shows "not yet learned" and where the path teaches it (level, unit and lesson). Lists can be renamed and deleted, and items removed. A learner can keep up to 50 lists per course and 2,000 items in a list. A "Practise" button starts a 10-exercise session on up to five of the list's learned items, due ones first. List practice never teaches: items not learned yet are left out, there are no teaching cards, and it never adds items to reviews or completes path lessons. The session earns drill XP, and an item's review stage moves only when that item is due. A list with no learned items cannot be practised yet. Lists are part of the progress export and are deleted with the account.
+
 ## 4. Lesson flow and exercise types
 
 A lesson teaches its items on teaching cards, drills them, repeats whatever was missed, and ends on a results screen (PR-3, PR-4). Lessons do not always teach new items: repetition matters, so a lesson can also bring back cards for items taught earlier.
@@ -259,7 +263,7 @@ XP is the single currency: it feeds the daily goal, the level, the weekly leader
 | Complete a unit review | 20 |
 | Pass a unit test-out | 30 |
 | Complete a unit challenge (first time / replay) | 15 (+8 accuracy bonus) / 8 |
-| Reference-page practice drill, a topic, component or practice mode session | 5 |
+| Reference-page practice drill, a topic, component or practice mode session, or a study list session | 5 |
 
 **XP boosters** (PR-67)
 
