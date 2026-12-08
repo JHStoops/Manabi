@@ -69,6 +69,8 @@ export const en = {
     datasets: 'Datasets',
     dataset: '{{attribution}}, version {{version}}, {{licence}}',
     noDatasets: 'No datasets imported yet.',
+    stories: 'Stories',
+    story: '{{title}}: {{source}}, {{licence}}',
     software: 'Software and voices',
     hanziWriter: 'Stroke animations use Hanzi Writer by David Chanin, under the MIT licence:',
     kokoro:
@@ -97,6 +99,7 @@ export const en = {
       kanji: 'Every kanji and kana with its stage, stroke order and practice drawing.',
       topics: 'Words grouped by topic, such as food or travel, to practise together.',
       byComponent: 'Kanji grouped by a shared component, such as 水 (water), to tell apart.',
+      stories: 'Short stories to read at your level, with a few questions after each.',
     },
     // The kana detail page (#238).
     notKana: 'This item is not a kana.',
@@ -118,6 +121,7 @@ export const en = {
     radical: 'radical',
     words: 'Words',
     topics: 'Study by topic',
+    stories: 'Stories',
     byComponent: 'Study by component',
     sentences: 'Example sentences',
     example: 'Example',
@@ -158,6 +162,32 @@ export const en = {
     beyond:
       "Some words here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
+  },
+  // FR-253: short stories (Library list, the reader, and the questions session's intro).
+  stories: {
+    title: 'Stories',
+    none: 'This course has no stories yet.',
+    noCourse: 'Choose a course on the Learn tab to see its stories.',
+    status: {
+      new: 'Not read yet',
+      progress: '{{position}} of {{total}} sentences read',
+      done: 'Read',
+    },
+    beyondTag: '(beyond your path)',
+    beyond:
+      "This story is beyond where you are on your path (recommended from {{level}}, {{unit}}). Go ahead if you're curious!",
+    dismiss: 'Got it',
+    view: 'View',
+    bySentence: 'One sentence at a time',
+    fullPage: 'Whole story',
+    sentenceOf: 'Sentence {{position}} of {{total}}',
+    showTranslation: 'Show translation',
+    back: 'Back',
+    next: 'Next',
+    doneReading: 'Done reading',
+    answerQuestions: 'Answer questions',
+    sessionTitle: 'Questions: {{story}}',
+    intro: '{{count}} questions about the story. Earn XP.',
   },
   // FR-250: the learner's study lists (Library), a list's page, "Add to list" and list practice.
   studyLists: {

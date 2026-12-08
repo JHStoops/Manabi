@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import type { DatasetList } from '@manabi/core';
+import type { DatasetList, StorySummary } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
 import { useApi } from '../../state/session';
 
@@ -40,12 +40,18 @@ export default function AboutPage() {
   const { t } = useTranslation();
   const api = useApi();
   const [datasets, setDatasets] = useState<DatasetList['datasets'] | null>(null);
+  const [stories, setStories] = useState<StorySummary[]>([]);
   const [problem, setProblem] = useState('');
 
   useEffect(() => {
     api.GET('/api/v1/datasets').then(
       (body) => setDatasets(body.datasets),
       (err: unknown) => setProblem(apiErrorMessage(t, err)),
+    );
+    // FR-253, FR-230: story credits; the section is simply absent when this fails or is empty.
+    api.GET('/api/v1/stories').then(
+      (body) => setStories(body.stories),
+      () => undefined,
     );
   }, [api, t]);
 
@@ -68,6 +74,30 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
+      {stories.length > 0 && (
+        <section aria-labelledby="about-stories">
+          <h2 id="about-stories">{t('about.stories')}</h2>
+          <ul>
+            {stories.map((s) => (
+              <li key={s.key}>
+                {t('about.story', {
+                  title: s.title,
+                  source: s.credit.source,
+                  licence: s.credit.licence,
+                })}
+                {s.credit.url && (
+                  <>
+                    {' '}
+                    <a href={s.credit.url} rel="noreferrer">
+                      {s.credit.url}
+                    </a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section aria-labelledby="about-software">
         <h2 id="about-software">{t('about.software')}</h2>
         <p>{t('about.hanziWriter')}</p>
