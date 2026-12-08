@@ -224,6 +224,76 @@ describeWithDb('authoring course tree API', () => {
     ]);
   });
 
+  it('adds siblings sent at the same time at distinct positions (FR-220)', async () => {
+    const ids = await buildTree();
+    const slugs = ['p', 'q', 'r', 's', 't'];
+    const all = (requests: Promise<{ statusCode: number }>[]) =>
+      Promise.all(requests).then((rs) => rs.map((r) => r.statusCode));
+    const positions = (table: 'sections' | 'units' | 'lessons', parent: string, id: number) =>
+      query<{ position: number }>(
+        pool(),
+        `SELECT position FROM ${table} WHERE ${parent} = $1 ORDER BY position`,
+        [id],
+      ).then((rows) => rows.map((r) => r.position));
+
+    expect(
+      await all(
+        slugs.map((slug) =>
+          call(admin, 'POST', `/authoring/courses/${ids.courseId}/sections`, {
+            slug,
+            title: slug,
+            levelCode: 'N5',
+          }),
+        ),
+      ),
+    ).toEqual(slugs.map(() => 200));
+    expect(
+      await all(
+        slugs.map((slug) =>
+          call(admin, 'POST', '/authoring/units', { sectionId: ids.sectionId, slug, title: slug }),
+        ),
+      ),
+    ).toEqual(slugs.map(() => 200));
+    expect(
+      await all(
+        slugs.map((slug) =>
+          call(admin, 'POST', '/authoring/lessons', {
+            unitId: ids.unitId,
+            slug,
+            type: 'kana',
+            title: slug,
+          }),
+        ),
+      ),
+    ).toEqual(slugs.map(() => 200));
+
+    expect(await positions('sections', 'course_id', ids.courseId)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(await positions('units', 'section_id', ids.sectionId)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(await positions('lessons', 'unit_id', ids.unitId)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+
+    // A real duplicate key still answers the key conflict, for each level.
+    const duplicates = await Promise.all([
+      call(admin, 'POST', `/authoring/courses/${ids.courseId}/sections`, {
+        slug: 'p',
+        title: 'again',
+        levelCode: 'N5',
+      }),
+      call(admin, 'POST', '/authoring/units', { sectionId: ids.sectionId, slug: 'p', title: 'x' }),
+      call(admin, 'POST', '/authoring/lessons', {
+        unitId: ids.unitId,
+        slug: 'p',
+        type: 'kana',
+        title: 'x',
+      }),
+    ]);
+    for (const response of duplicates) {
+      expect([response.statusCode, response.json().error.message]).toEqual([
+        409,
+        'That key is already used',
+      ]);
+    }
+  });
+
   describe('with learner progress', () => {
     let ids: Awaited<ReturnType<typeof buildTree>>;
     let learner: { userId: number; session: object };

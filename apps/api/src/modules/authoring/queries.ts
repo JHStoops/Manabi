@@ -50,11 +50,13 @@ export function findLesson(db: Queryable, id: number): Promise<(LessonRow & With
 }
 
 // New rows go after every sibling, archived ones included, since archived rows keep their slot.
+// The parent row lock serializes concurrent adds so they cannot compute the same position.
 
 export async function insertSection(
   db: Queryable,
   s: { courseId: number; key: string; title: string; levelCode: string },
 ): Promise<void> {
+  await db.query('SELECT 1 FROM courses WHERE id = $1 FOR UPDATE', [s.courseId]);
   await insertReturning(
     db,
     `INSERT INTO sections (course_id, key, position, title, level_code)
@@ -69,6 +71,7 @@ export async function insertUnit(
   db: Queryable,
   u: { sectionId: number; key: string; title: string },
 ): Promise<void> {
+  await db.query('SELECT 1 FROM sections WHERE id = $1 FOR UPDATE', [u.sectionId]);
   await insertReturning(
     db,
     `INSERT INTO units (section_id, key, position, title)
@@ -82,6 +85,7 @@ export async function insertLesson(
   db: Queryable,
   l: { unitId: number; key: string; type: LessonType; title: string },
 ): Promise<void> {
+  await db.query('SELECT 1 FROM units WHERE id = $1 FOR UPDATE', [l.unitId]);
   await insertReturning(
     db,
     `INSERT INTO lessons (unit_id, key, position, type, title)
