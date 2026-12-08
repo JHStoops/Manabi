@@ -35,7 +35,7 @@ import {
 import { toHiragana } from './answer';
 import { conjugate, FORM_LABELS, formsFor } from './conjugate';
 import type { KanjiData, WordData } from './itemSchemas';
-import { kanaDataSchema, kanjiDataSchema, wordDataSchema } from './itemSchemas';
+import { grammarDataSchema, kanaDataSchema, kanjiDataSchema, wordDataSchema } from './itemSchemas';
 import { kanaToRomaji } from './romaji';
 import { readingOf, tokenize } from './tokenize';
 
@@ -212,6 +212,7 @@ function distractors(target: Card, context: GeneratorContext, count: number): Ca
 
 /** EX-01: the item's gloss from its term, or its term from its gloss, among 3 distractors. */
 const choice: ExerciseGenerator = (item, context) => {
+  if (item.type === 'grammar') return particleChoices(item, context);
   const target = card(item, context);
   const others = target && distractors(target, context, 3);
   if (!target || !others) return [];
@@ -224,6 +225,26 @@ const choice: ExerciseGenerator = (item, context) => {
   };
   return [{ type: CHOICE_TYPE, payload }];
 };
+
+/**
+ * FR-091 (#291): EX-01 for each blank of a particle grammar point (`particleBlanks`): its particle
+ * among the point's other particles, then its distractors, 4 in all; none with fewer than 4.
+ */
+function particleChoices(item: Item, { sentences }: GeneratorContext): Exercise[] {
+  return particleBlanks(item, sentences).flatMap(({ sentence, tile, before, after, particles }) => {
+    const others = [...new Set([...particles.blank, ...shuffled(particles.distractors)])]
+      .filter((p) => p !== tile.surface)
+      .slice(0, 3);
+    if (others.length < 3) return [];
+    const options = shuffled([tile.surface, ...others]);
+    const payload: ChoicePayload = {
+      prompt: `${before}＿＿${after} (${sentence.translation})`,
+      options: options.map((text) => ({ text })),
+      correct: options.indexOf(tile.surface),
+    };
+    return [{ type: CHOICE_TYPE, payload }];
+  });
+}
 
 /** EX-02: the item and 4 distractors, each term paired with its gloss. */
 const matchPairs: ExerciseGenerator = (item, context) => {
@@ -270,33 +291,84 @@ export const wordSentences = (item: Item, sentences: GeneratorContext['sentences
         .map((s) => ({ sentence: s, tiles: tokenize({ text: s.text, tiles: s.tokens }) }));
 
 /**
- * EX-05 (FR-057): a sentence of the word with the word's tile blanked, typed in. Punctuation is
- * not a tile, so the blank is found in the text, tile by tile.
+ * The tiles of a sentence that `pick` accepts, each with the text before and after it.
+ * Punctuation is not a tile, so each tile is found in the text, tile by tile; a tile not found
+ * ends the walk.
  */
-const fillBlank: ExerciseGenerator = (item, { sentences }) =>
-  shuffled(wordSentences(item, sentences))
+function blanks(sentence: { text: string }, tiles: readonly Tile[], pick: (tile: Tile) => boolean) {
+  const found: { tile: Tile; before: string; after: string }[] = [];
+  let at = 0;
+  for (const tile of tiles) {
+    const start = sentence.text.indexOf(tile.surface, at);
+    if (start < 0) break;
+    at = start + tile.surface.length;
+    if (pick(tile))
+      found.push({ tile, before: sentence.text.slice(0, start), after: sentence.text.slice(at) });
+  }
+  return found;
+}
+
+/**
+ * FR-091 (#291): every blank of a particle grammar point, in random order: a tile with no item
+ * that is one of its `particles.blank`, in a sentence tagged with the point and not flagged
+ * ambiguous for it. None for a point without `particles`.
+ */
+function particleBlanks(item: Item, sentences: GeneratorContext['sentences']) {
+  const particles =
+    item.type === 'grammar'
+      ? grammarDataSchema.safeParse(effective(item)).data?.particles
+      : undefined;
+  if (!particles) return [];
+  return shuffled(
+    sentences
+      .filter((s) => s.grammar.includes(item.key) && !particles.ambiguous.includes(s.text))
+      .flatMap((sentence) =>
+        blanks(
+          sentence,
+          tokenize({ text: sentence.text, tiles: sentence.tokens }),
+          (t) => t.itemId == null && particles.blank.includes(t.surface),
+        ).map((blank) => ({ sentence, ...blank })),
+      ),
+  ).map((blank) => ({ ...blank, particles }));
+}
+
+/**
+ * EX-05 (FR-057): a sentence of the word with the word's tile blanked, typed in. FR-091 (#291):
+ * for a particle grammar point, every blank of its sentences (`particleBlanks`).
+ */
+const fillBlank: ExerciseGenerator = (item, { sentences }) => {
+  if (item.type === 'grammar') {
+    return particleBlanks(item, sentences).map(({ sentence, tile, before, after }) => {
+      const payload: FillBlankPayload = {
+        prompt: sentence.translation,
+        before,
+        after,
+        accept: [{ text: tile.surface, tiles: [tile] }],
+        sentenceId: sentence.id,
+        itemId: item.id,
+      };
+      return { type: FILL_BLANK_TYPE, payload };
+    });
+  }
+  return shuffled(wordSentences(item, sentences))
     .flatMap(({ sentence, tiles }) => {
-      let at = 0;
-      for (const tile of tiles) {
-        const start = sentence.text.indexOf(tile.surface, at);
-        if (start < 0) return [];
-        at = start + tile.surface.length;
-        if (tile.itemId !== item.id) continue;
-        const payload: FillBlankPayload = {
-          prompt: sentence.translation,
-          before: sentence.text.slice(0, start),
-          after: sentence.text.slice(at),
-          accept: [{ text: tile.surface, tiles: [tile] }],
-          sentenceId: sentence.id,
-          itemId: item.id,
-        };
-        // A blank in another form (a conjugation) is not what the word's clip says.
-        const said = tile.reading === wordOf(item)?.reading;
-        return [{ type: FILL_BLANK_TYPE, payload, ...(said && { answerClip: itemClip(item) }) }];
-      }
-      return [];
+      const blank = blanks(sentence, tiles, (t) => t.itemId === item.id)[0];
+      if (!blank) return [];
+      const { tile, before, after } = blank;
+      const payload: FillBlankPayload = {
+        prompt: sentence.translation,
+        before,
+        after,
+        accept: [{ text: tile.surface, tiles: [tile] }],
+        sentenceId: sentence.id,
+        itemId: item.id,
+      };
+      // A blank in another form (a conjugation) is not what the word's clip says.
+      const said = tile.reading === wordOf(item)?.reading;
+      return [{ type: FILL_BLANK_TYPE, payload, ...(said && { answerClip: itemClip(item) }) }];
     })
     .slice(0, 1);
+};
 
 /** EX-06 (FR-057): a sentence of the word, its tiles to put in order. */
 const reorder: ExerciseGenerator = (item, { sentences }) =>

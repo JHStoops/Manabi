@@ -1,0 +1,110 @@
+# N5 particle mini-lessons (#291, FR-091), continued: contrasts and sentence endings.
+key: ja-en:n5:particles-2
+section: ja-en:n5
+title: 'Particles: は が と や も から まで よ ね か'
+status: published
+lessons:
+  - key: ja-en:n5:particles-2:wa-vs-ga
+    type: grammar
+    title: は or が
+    status: published
+    items: [ja:grammar:wa-vs-ga]
+    exercises:
+      - key: pick-like-cats
+        type: choice
+        payload:
+          prompt: Which sentence means “I like cats.”?
+          options:
+            - { text: わたしはねこが好きです。 }
+            - { text: わたしがねこへ好きです。 }
+            - { text: わたしでねこが好きです。 }
+            - { text: わたしはねこで好きです。 }
+          correct: 0
+      - key: pick-book-in-bag
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a book in the bag.”?
+          options:
+            - { text: かばんでほんがあります。 }
+            - { text: かばんにほんへあります。 }
+            - { text: かばんにほんがあります。 }
+            - { text: かばんへほんであります。 }
+          correct: 2
+  - key: ja-en:n5:particles-2:to-ya-mo
+    type: grammar
+    title: と, や and も
+    status: published
+    items: [ja:grammar:to-ya-mo]
+    exercises:
+      - key: pick-student-too
+        type: choice
+        payload:
+          prompt: Which sentence means “I am a student too.”?
+          options:
+            - { text: わたしとがくせいです。 }
+            - { text: わたしもがくせいです。 }
+            - { text: わたしやがくせいです。 }
+            - { text: わたしをがくせいです。 }
+          correct: 1
+      - key: pick-and-so-on
+        type: choice
+        payload:
+          prompt: Which particle means “A, B and so on”?
+          options:
+            - { text: と }
+            - { text: も }
+            - { text: や }
+            - { text: を }
+          correct: 2
+  - key: ja-en:n5:particles-2:kara-made
+    type: grammar
+    title: から and まで
+    status: published
+    items: [ja:grammar:kara-made]
+    exercises:
+      - key: pick-home-to-station
+        type: choice
+        payload:
+          prompt: Which sentence means “I walk from home to the station.”?
+          options:
+            - { text: いえまでえきから歩きます。 }
+            - { text: いえからえきまで歩きます。 }
+            - { text: いえでえきが歩きます。 }
+            - { text: いえがえきで歩きます。 }
+          correct: 1
+      - key: pick-from-america
+        type: choice
+        payload:
+          prompt: What does アメリカから mean?
+          options:
+            - { text: to America }
+            - { text: in America }
+            - { text: from America }
+            - { text: America's }
+          correct: 2
+  - key: ja-en:n5:particles-2:yo-ne-ka
+    type: grammar
+    title: よ, ね and か
+    status: published
+    items: [ja:grammar:yo-ne-ka]
+    exercises:
+      - key: pick-question
+        type: choice
+        payload:
+          prompt: Which sentence means “Is that a school?”
+          options:
+            - { text: あれはがっこうですよ。 }
+            - { text: あれはがっこうですね。 }
+            - { text: あれはがっこうです。 }
+            - { text: あれはがっこうですか。 }
+          correct: 3
+      - key: pick-agree
+        type: choice
+        payload:
+          prompt: Which ending asks the listener to agree, like “isn't it?”
+          options:
+            - { text: ね }
+            - { text: よ }
+            - { text: か }
+            - { text: を }
+          correct: 0

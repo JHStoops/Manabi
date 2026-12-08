@@ -1,0 +1,132 @@
+# N5 particle mini-lessons (#291, FR-091): a short grammar lesson per particle point, its
+# authored exercises plus the plugin's generated particle exercises over the tagged sentences.
+key: ja-en:n5:particles-1
+section: ja-en:n5
+title: 'Particles: の を に で へ'
+status: published
+lessons:
+  - key: ja-en:n5:particles-1:no
+    type: grammar
+    title: の
+    status: published
+    items: [ja:grammar:no]
+    exercises:
+      - key: pick-my-book
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my book.”?
+          options:
+            - { text: これはわたしのほんです。 }
+            - { text: これはわたしがほんです。 }
+            - { text: これはわたしをほんです。 }
+            - { text: これはわたしへほんです。 }
+          correct: 0
+      - key: pick-friends-house
+        type: choice
+        payload:
+          prompt: What does ともだちのいえ mean?
+          options:
+            - { text: my friend and a house }
+            - { text: my friend's house }
+            - { text: to my friend's house }
+            - { text: a friend at home }
+          correct: 1
+  - key: ja-en:n5:particles-1:verbs-1
+    type: vocabulary
+    title: Verbs 1
+    status: published
+    items:
+      - ja:word:食べる:たべる
+      - ja:word:飲む:のむ
+      - ja:word:読む:よむ
+      - ja:word:見る:みる
+      - ja:word:行く:いく
+      - ja:word:来る:くる
+  - key: ja-en:n5:particles-1:wo
+    type: grammar
+    title: を
+    status: published
+    items: [ja:grammar:wo]
+    exercises:
+      - key: pick-eat-bread
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat bread.”?
+          options:
+            - { text: わたしはパンへ食べます。 }
+            - { text: わたしはパンの食べます。 }
+            - { text: わたしはパンを食べます。 }
+            - { text: わたしはパンが食べます。 }
+          correct: 2
+      - key: pick-wo-reading
+        type: choice
+        payload:
+          prompt: How is the particle を read?
+          options:
+            - { text: o }
+            - { text: ha }
+            - { text: e }
+            - { text: wa }
+          correct: 0
+  - key: ja-en:n5:particles-1:verbs-2
+    type: vocabulary
+    title: Verbs 2
+    status: published
+    items:
+      - ja:word:帰る:かえる
+      - ja:word:歩く:あるく
+      - ja:word:ある:ある
+      - ja:word:居る:いる
+      - ja:word:好き:すき
+  - key: ja-en:n5:particles-1:ni-vs-de
+    type: grammar
+    title: に or で
+    status: published
+    items: [ja:grammar:ni-vs-de]
+    exercises:
+      - key: pick-eat-at-restaurant
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat at a restaurant.”?
+          options:
+            - { text: わたしはレストランに食べます。 }
+            - { text: わたしはレストランで食べます。 }
+            - { text: わたしはレストランを食べます。 }
+            - { text: わたしはレストランへ食べます。 }
+          correct: 1
+      - key: pick-dog-at-home
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog is at home.”?
+          options:
+            - { text: いぬはいえでいます。 }
+            - { text: いぬはいえをいます。 }
+            - { text: いぬはいえにいます。 }
+            - { text: いぬはいえのいます。 }
+          correct: 2
+  - key: ja-en:n5:particles-1:he-vs-ni
+    type: grammar
+    title: へ or に
+    status: published
+    items: [ja:grammar:he-vs-ni]
+    exercises:
+      - key: pick-go-to-school
+        type: choice
+        payload:
+          prompt: Which particle can take the place of へ in わたしはがっこうへ行きます。?
+          options:
+            - { text: を }
+            - { text: で }
+            - { text: の }
+            - { text: に }
+          correct: 3
+      - key: pick-cat-at-home
+        type: choice
+        payload:
+          prompt: Which sentence means “The cat is at home.”?
+          options:
+            - { text: ねこはいえへいます。 }
+            - { text: ねこはいえにいます。 }
+            - { text: ねこはいえをいます。 }
+            - { text: ねこはいえのいます。 }
+          correct: 1

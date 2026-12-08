@@ -694,3 +694,79 @@ describe('also-accepted answers (FR-229, #303)', () => {
       expect(grade(e, 'なま')).not.toBe('correct');
   });
 });
+
+describe('particle grammar points (FR-091, #291)', () => {
+  const tile = (surface: string, itemId?: number) => ({
+    surface,
+    base: surface,
+    reading: surface,
+    ...(itemId !== undefined && { itemId }),
+  });
+  const point = (particles?: object) =>
+    item('grammar', 'N5', { pattern: 'を', ...(particles && { particles }) });
+  const wo = point({
+    blank: ['を', 'が'],
+    distractors: ['に', 'で', 'へ'],
+    ambiguous: ['犬が来る。'],
+  });
+  const tagged = (id: number, text: string, tokens: object[], grammar: string[]) =>
+    ({ id, text, tokens, translation: `en ${id}`, grammar }) as GeneratorSentence;
+  const sentences = [
+    // The を after a particle-less tile is blanked; 犬 (an item) is not.
+    tagged(1, '犬を見る。', [tile('犬', words[0]!.id), tile('を'), tile('見る')], [wo.key]),
+    // An item-linked tile with the same surface as the particle is never blanked.
+    tagged(2, 'をを見る。', [tile('を', 77), tile('を'), tile('見る')], [wo.key]),
+    // Ambiguous text: skipped. Not tagged with the point: skipped.
+    tagged(3, '犬が来る。', [tile('犬', words[0]!.id), tile('が'), tile('来る')], [wo.key]),
+    tagged(4, '犬を見る。', [tile('犬', words[0]!.id), tile('を'), tile('見る')], []),
+    // Another particle (に) is not in `blank`.
+    tagged(5, '犬に会う。', [tile('犬', words[0]!.id), tile('に'), tile('会う')], [wo.key]),
+  ];
+  const ctx = { ...context('N5', [wo, ...words]), sentences };
+
+  it('blanks only the particle tiles with no item, in tagged, unambiguous sentences', () => {
+    const out = generators.fill_blank!(wo, ctx);
+    const parts = out.map((e) => {
+      const p = e.payload as { before: string; after: string; accept: { text: string }[] };
+      return [p.before, p.accept[0]!.text, p.after];
+    });
+    expect(parts.sort()).toEqual(
+      [
+        ['を', 'を', '見る。'],
+        ['犬', 'を', '見る。'],
+      ].sort(),
+    );
+    expect(out.every((e) => e.type === 'fill_blank')).toBe(true);
+    expect(out[0]!.payload).toMatchObject({ itemId: wo.id });
+  });
+
+  it('makes nothing for a grammar point without particles, or a non-matching tag', () => {
+    const plain = point();
+    const tag = { ...ctx, sentences: sentences.map((s) => ({ ...s, grammar: [plain.key] })) };
+    expect(generators.fill_blank!(plain, tag)).toEqual([]);
+    expect(generators.choice!(plain, tag)).toEqual([]);
+    expect(generators.fill_blank!(wo, { ...ctx, sentences: [sentences[3]!] })).toEqual([]);
+  });
+
+  it('offers 4 options with the right correct index: the other blank particles, then distractors', () => {
+    const outs = Array.from({ length: 20 }, () => generators.choice!(wo, ctx)).flat();
+    expect(outs.length).toBeGreaterThan(0);
+    for (const e of outs) {
+      const p = e.payload as { options: { text: string }[]; correct: number; prompt: string };
+      const texts = p.options.map((o) => o.text);
+      expect(texts).toHaveLength(4);
+      expect(new Set(texts).size).toBe(4);
+      expect(['を']).toContain(texts[p.correct]);
+      expect(p.prompt).toContain('＿＿');
+      // Other blank particle が always offered; the rest come from the distractors.
+      expect(texts).toContain('が');
+    }
+  });
+
+  it('makes no choice with fewer than 4 candidates', () => {
+    const few = point({ blank: ['を'], distractors: ['に', 'で'] });
+    const ctxFew = { ...ctx, sentences: [{ ...sentences[0]!, grammar: [few.key] }] };
+    expect(generators.fill_blank!(few, ctxFew)).toHaveLength(1);
+    expect(generators.choice!(few, ctxFew)).toEqual([]);
+  });
+});

@@ -150,6 +150,8 @@ Tapping any word in an example opens a small card with its reading and meaning, 
 4. Production: reorder and word bank translation (EX-06, EX-03).
 5. One listening exercise using the pattern (EX-07).
 
+A particle point (Japanese: は vs が, を, に vs で, and so on) is a short grammar lesson on the path: a teaching card with the explanation and 2 or 3 examples, then its authored exercises plus generated ones. The generator blanks the point's particles in the course sentences tagged with the point and asks for them, typed (EX-05) or chosen among particles (EX-01). The author flags sentences where another of the offered particles would also be right, and those are never blanked.
+
 **Grammar reference**
 
 A list of all grammar points grouped by level and by theme (particles, verb forms, adjectives, connecting sentences, and so on), searchable by pattern or English meaning. Points not yet reached are readable but marked "not yet learned". A "practice this" button starts a 10-exercise drill on any point (word, kanji and kana pages have one too). A point not yet reached is not locked: the drill says where the path teaches it and starts with its teaching card.

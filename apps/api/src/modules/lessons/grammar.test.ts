@@ -264,4 +264,63 @@ describeWithDb('grammar lessons API', () => {
     expect(prompts.at(-1)).toBe('listen 1');
     expect(prompts.filter((p) => String(p).startsWith('listen'))).toEqual(['listen 1']);
   });
+
+  describe('particle points (FR-091, #291)', () => {
+    const tile = (surface: string) => ({ surface, base: surface, reading: surface });
+    const PARTICLES = { blank: ['を', 'が'], distractors: ['に', 'で'], ambiguous: ['犬が見る。'] };
+
+    async function sentences(courseId: number, rows: [text: string, grammar: string[]][]) {
+      for (const [text, grammar] of rows) {
+        const tokens = [tile('犬'), tile(text[1]!), tile('見る')];
+        await sql(
+          `INSERT INTO sentences (course_id, text, tokens, translation, grammar, vocab_level_code)
+           VALUES ($1, $2, $3, $4, $5, 'N5')`,
+          [courseId, text, JSON.stringify(tokens), `${text} (en)`, JSON.stringify(grammar)],
+        );
+      }
+    }
+    const rows: [string, string[]][] = [
+      ['犬を見る。', [KEY]],
+      ['犬が見る。', [KEY]], // ambiguous: never blanked
+      ['犬に見る。', [KEY]], // に is not a blank particle
+      ['犬を見る。' + '！', []], // not tagged with the point
+    ];
+
+    it('adds generated particle exercises after the authored ones, from tagged sentences only', async () => {
+      const { courseId, lessonId, pointId } = await seed();
+      const { session } = await learner(courseId);
+      await sql(`UPDATE items SET data = data || $2 WHERE id = $1`, [
+        pointId,
+        { particles: PARTICLES },
+      ]);
+      await exercises(lessonId, [['choice', choice('authored')]]);
+      await sentences(courseId, rows);
+
+      const out = (await start(lessonId, session)).json<LessonSession>().exercises;
+      expect(out[0]!.payload.prompt).toBe('authored');
+      const generated = out.slice(1);
+      expect(generated.length).toBeGreaterThan(0);
+      expect(new Set(generated.map((e) => e.type))).toEqual(new Set(['fill_blank', 'choice']));
+      for (const e of generated) {
+        const p = e.payload as { before?: string; after?: string; prompt: string };
+        if (e.type === 'fill_blank') {
+          expect([p.before, p.after]).toEqual(['犬', '見る。']);
+          expect(p.prompt).toBe('犬を見る。 (en)');
+        } else {
+          expect(p.prompt).toContain('犬＿＿見る。');
+          expect(p.prompt).not.toContain('犬が');
+        }
+      }
+    });
+
+    it('is unchanged for a point without particles: authored exercises only', async () => {
+      const { courseId, lessonId } = await seed();
+      const { session } = await learner(courseId);
+      await exercises(lessonId, [['choice', choice('authored')]]);
+      await sentences(courseId, rows);
+
+      const response = await start(lessonId, session);
+      expect(response.statusCode).toBe(409);
+    });
+  });
 });
