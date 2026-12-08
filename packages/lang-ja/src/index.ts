@@ -3,6 +3,7 @@ import { annotate } from './annotate';
 import { checkAnswer, normalizeAnswer } from './answer';
 import { convertInput } from './convertInput';
 import { countersMode } from './counters';
+import { numbersMode } from './numbers';
 import { tileForms, wantedForms } from './coverage';
 import { detectGrammar } from './grammar';
 import { generators } from './generators';
@@ -78,8 +79,8 @@ export const japanese: LanguagePlugin = {
   wantedForms,
   tileForms,
   detectGrammar,
-  // #290: counter practice.
-  practiceModes: [countersMode],
+  // #290: counter practice; #292: numbers, prices, times and dates.
+  practiceModes: [countersMode, numbersMode],
   // FR-248: radical names and meanings for study by component.
   componentInfo,
 };
