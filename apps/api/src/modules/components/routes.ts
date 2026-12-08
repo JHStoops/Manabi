@@ -15,7 +15,7 @@ import * as components from './service';
 
 const errors = { 400: apiErrorSchema, 401: apiErrorSchema, 404: apiErrorSchema };
 
-// Study kanji by component endpoints (FR-247, SDD section 8).
+// Study kanji by component endpoints (FR-248, SDD section 8).
 export const componentsRoutes: FastifyPluginAsyncZod = async (app) => {
   app.get(
     '/courses/:id/components',
@@ -56,7 +56,7 @@ export const componentsRoutes: FastifyPluginAsyncZod = async (app) => {
         request.params.component,
       ),
   );
-  // FR-247, FR-050
+  // FR-248, FR-050
   app.post(
     '/courses/:id/components/:component/session',
     {

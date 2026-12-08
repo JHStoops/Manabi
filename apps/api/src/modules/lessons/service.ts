@@ -1316,7 +1316,7 @@ async function itemPractice(
   family: readonly Item[] = [],
 ): Promise<{ made: SessionExercise[]; card: LessonSessionState['teachingCards'][number] }> {
   const plugin = languagePlugins.get(lesson.plugin);
-  // FR-247: a component's family are distractors too, at the item's level so the plugin takes
+  // FR-248: a component's family are distractors too, at the item's level so the plugin takes
   // them whatever level teaches them (look-alikes, taught or not).
   const kin = family
     .filter((f) => f.id !== item.id)
@@ -1490,7 +1490,7 @@ async function buildTopicState(
 }
 
 /**
- * FR-245, FR-247, SDD section 6: up to 5 of the taught words (a topic's, a component's family),
+ * FR-245, FR-248, SDD section 6: up to 5 of the taught words (a topic's, a component's family),
  * due ones first (so the session helps reviews), the rest at random. Each word's exercises are
  * built as a drill's (`itemPractice`, with `family` as distractors); the session takes one per
  * word in turn, repeating in turn, up to 10. A word the learner has not learned gets its teaching
@@ -1574,7 +1574,7 @@ async function completeTopic(
   return { topicKey: topic.key, ...done };
 }
 
-/** FR-245, FR-247: completes a topic or component session (see `completeTopic`). */
+/** FR-245, FR-248: completes a topic or component session (see `completeTopic`). */
 async function completeItemSet(
   client: Queryable,
   userId: ScopedUserId,
@@ -1733,13 +1733,13 @@ async function completePracticeMode(
 }
 
 /**
- * FR-247: a component session is stored as a practice mode session whose mode is this prefix and
+ * FR-248: a component session is stored as a practice mode session whose mode is this prefix and
  * the component (no migration); a plugin's mode id never has a colon (`practiceModeIdSchema`).
  */
 const COMPONENT_MODE = 'component:';
 
 /**
- * FR-247, FR-050: the learner's unexpired session on the component's family in the course, or a
+ * FR-248, FR-050: the learner's unexpired session on the component's family in the course, or a
  * new one of 10 exercises built as a topic session's, with the family as choice distractors.
  * Nothing is locked (owner decision on #294): kanji not learned yet get their teaching card
  * first. 404 unless the course's plugin has character study (FR-241).
@@ -1783,7 +1783,7 @@ export async function startComponentSession(
   });
 }
 
-/** FR-247: completes a component session as a topic session (`completeItemSet`). */
+/** FR-248: completes a component session as a topic session (`completeItemSet`). */
 async function completeComponent(
   client: Queryable,
   userId: ScopedUserId,

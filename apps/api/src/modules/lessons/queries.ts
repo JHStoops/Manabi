@@ -253,7 +253,7 @@ export function findTopicById(db: Queryable, id: number): Promise<TopicContextRo
 }
 
 /**
- * FR-245, FR-247: a practice item with the first published lesson that teaches it in path order
+ * FR-245, FR-248: a practice item with the first published lesson that teaches it in path order
  * (as for a drill), that lesson's unit title and section level, whether the learner has learned
  * the item (has review entries) and whether a facet of it is due now.
  */
@@ -301,7 +301,7 @@ export function listTopicPracticeWords(
 }
 
 /**
- * FR-247: the course's active items with this component (`items.radical`) that a published
+ * FR-248: the course's active items with this component (`items.radical`) that a published
  * lesson teaches, in path order.
  */
 export function listComponentPracticeItems(
@@ -402,7 +402,7 @@ export function insertPracticeModeSession(
   userId: number,
   courseId: number,
   mode: string,
-  // FR-247: a component session is stored as a mode `component:<component>` (see lessons service).
+  // FR-248: a component session is stored as a mode `component:<component>` (see lessons service).
   state: PracticeModeState | ComponentState,
 ): Promise<LessonSessionRow> {
   return insertReturning<LessonSessionRow>(

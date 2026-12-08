@@ -145,6 +145,14 @@ describe('KanjiDetailPage', () => {
     );
   });
 
+  it('links the radical to its component page, URL-encoded (FR-248)', async () => {
+    mount(detail);
+    const radical = (await screen.findByText('(radical)', { exact: false })).closest('li')!;
+    expect(within(radical).getByRole('link', { name: '人' }).getAttribute('href')).toBe(
+      '/library/components/%E4%BA%BA',
+    );
+  });
+
   it('lists words with their stage, started ones first', async () => {
     mount(detail);
     const items = await screen.findAllByText(/to eat/);

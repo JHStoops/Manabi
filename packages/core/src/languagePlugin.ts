@@ -349,7 +349,7 @@ export interface LanguagePlugin {
   /** #290: the language's practice modes, in menu order. Absent: none. */
   practiceModes?: readonly PracticeMode[];
   /**
-   * FR-247: a character component's (a `libraryFields` radical's) name and meaning, shown as
+   * FR-248: a character component's (a `libraryFields` radical's) name and meaning, shown as
    * given, e.g. { name: 'さんずい', meaning: 'water' }. Absent or undefined: the component alone.
    */
   componentInfo?(component: string): { name: string; meaning: string } | undefined;

@@ -231,6 +231,19 @@ describe('CharacterLibraryPage', () => {
     expect(queries.at(-1)).toMatchObject({ radical: '水' });
   });
 
+  it('links a radical filter to its component page, and only while one is set (FR-248)', async () => {
+    mount();
+    await loaded('水', '火', '木', '海');
+    expect(screen.queryByRole('link', { name: /component/ })).toBeNull();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Radical' }), {
+      target: { value: '水' },
+    });
+    await loaded('水', '海');
+    expect(screen.getByRole('link', { name: 'Study the 水 component' }).getAttribute('href')).toBe(
+      '/library/components/%E6%B0%B4',
+    );
+  });
+
   it('filters by stage band, including not started', async () => {
     const queries = mount();
     await loaded('水', '火', '木', '海');

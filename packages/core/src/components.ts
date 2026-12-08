@@ -3,7 +3,7 @@ import { idParamSchema, idSchema, timestampSchema } from './primitives';
 import { topicCompletionSchema, topicDetailSchema, topicStateSchema } from './topics';
 
 /**
- * Study kanji by component (FR-247, Product Spec section 7, #294). A component is the radical the
+ * Study kanji by component (FR-248, Product Spec section 7, #294). A component is the radical the
  * course plugin's `libraryFields` stores for a character item (FR-075, from KANJIDIC2, FR-226);
  * its family is the course's active items with that radical. Only for a plugin with character
  * study (FR-241). A component session practises the family like a topic session (FR-245).
@@ -12,7 +12,7 @@ import { topicCompletionSchema, topicDetailSchema, topicStateSchema } from './to
 /** A component as the library radical filter takes it: one character or a short sequence. */
 export const componentSchema = z.string().min(1).max(8);
 
-/** FR-247: a component with its plugin name and meaning (null when the plugin has none). */
+/** FR-248: a component with its plugin name and meaning (null when the plugin has none). */
 export const componentEntrySchema = z.object({
   component: componentSchema,
   name: z.string().nullable(),
@@ -42,7 +42,7 @@ export const componentStateSchema = topicStateSchema
   .extend({ component: componentSchema });
 export type ComponentState = z.infer<typeof componentStateSchema>;
 
-/** FR-247, FR-050: `POST /courses/:id/components/:component/session`, started or resumed. */
+/** FR-248, FR-050: `POST /courses/:id/components/:component/session`, started or resumed. */
 export const componentSessionSchema = componentStateSchema.omit({ itemIds: true }).extend({
   id: idSchema,
   courseId: idSchema,
@@ -52,7 +52,7 @@ export const componentSessionSchema = componentStateSchema.omit({ itemIds: true 
 });
 export type ComponentSession = z.infer<typeof componentSessionSchema>;
 
-/** FR-247: the result of a component session; as a topic session's. */
+/** FR-248: the result of a component session; as a topic session's. */
 export const componentCompletionSchema = topicCompletionSchema
   .omit({ topicKey: true })
   .extend({ component: componentSchema });

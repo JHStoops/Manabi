@@ -51,7 +51,7 @@ export function libraryFields({ type, data }: { type: string; data: unknown }): 
 }
 
 /**
- * FR-247: common radicals (`libraryFields` stores KANJIDIC2's classical radical in its kanji form,
+ * FR-248: common radicals (`libraryFields` stores KANJIDIC2's classical radical in its kanji form,
  * so 海's is 水) with their Japanese names and English meanings.
  * shortcut: the radicals common in N5 to N3 kanji only; add rows when a course's families need more.
  */
@@ -150,6 +150,6 @@ const RADICALS: Record<string, [name: string, meaning: string]> = {
 };
 
 export function componentInfo(component: string): { name: string; meaning: string } | undefined {
-  const row = RADICALS[component];
+  const row = Object.hasOwn(RADICALS, component) ? RADICALS[component] : undefined;
   return row && { name: row[0], meaning: row[1] };
 }

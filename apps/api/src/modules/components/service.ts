@@ -5,7 +5,7 @@ import type { ScopedUserId } from '../auth/service';
 import { enrolledCourse, toItem } from '../lessons/service';
 import * as q from './queries';
 
-// Study kanji by component (FR-247): a course's components and a component's family with the
+// Study kanji by component (FR-248): a course's components and a component's family with the
 // learner's stages. Only for a plugin with character study (FR-241); none otherwise.
 
 const named = (plugin: LanguagePlugin, component: string) => {

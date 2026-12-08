@@ -477,7 +477,7 @@ export default function LessonPlayerPage({
   topic?: boolean;
   /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
   practice?: boolean;
-  /** FR-247: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
+  /** FR-248: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
   component?: boolean;
 }) {
   const { t } = useTranslation();
@@ -871,7 +871,7 @@ export default function LessonPlayerPage({
     );
     actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'component' in session) {
-    // FR-247, owner decision on #294: as a topic session's intro, for a component's family.
+    // FR-248, owner decision on #294: as a topic session's intro, for a component's family.
     content = (
       <>
         <h1>{t('components.sessionTitle', { component: session.component })}</h1>

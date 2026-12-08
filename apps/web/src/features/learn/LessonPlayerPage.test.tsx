@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import type {
+  ComponentSession,
   DrillSession,
   Item,
   LessonSession,
@@ -95,6 +96,10 @@ function show(
               <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
               <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
               <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
+              <Route
+                path="/component/:courseId/:componentKey"
+                element={<LessonPlayerPage component />}
+              />
               <Route
                 path="/authoring/lessons/:lessonId/preview"
                 element={<LessonPlayerPage preview />}
@@ -1113,6 +1118,101 @@ describe('LessonPlayerPage topic', () => {
       '/topic/food',
     );
     expect((await screen.findByRole('alert')).textContent).toBeTruthy();
+  });
+});
+
+// FR-248: a component session, played by the same player and completed like a topic session.
+describe('LessonPlayerPage component', () => {
+  const session: ComponentSession = {
+    id: 41,
+    courseId: 4,
+    component: '水',
+    name: 'さんずい',
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    sectionLevel: 'kana',
+    plugin: 'ja',
+    beyond: null,
+    teachingCards: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type c${i}`, answer: `c${i}` },
+    })),
+  };
+  const result = { component: '水', accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (data: ComponentSession, from?: string) => {
+    const entry = '/component/4/%E6%B0%B4';
+    return show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/courses/{id}/components/{component}/session' ? data : result,
+        ),
+      ),
+      from ? { pathname: entry, state: { from } } : entry,
+    );
+  };
+  const play = async () => {
+    for (let i = 0; i < 10; i++) {
+      await answer(`c${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+  };
+
+  it('starts the decoded component, completes as a lesson session and goes back', async () => {
+    const api = start(session, '/library/components/%E6%B0%B4');
+    expect(await screen.findByRole('heading', { name: 'Practise: 水' })).toBeTruthy();
+    screen.getByText('10 exercises on kanji that share this component. Earn XP.');
+    expect(screen.queryByRole('note')).toBeNull();
+    fireEvent.click(button('Start'));
+    await play();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/courses/{id}/components/{component}/session', {
+      params: { path: { id: '4', component: '水' } },
+      body: {},
+    });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '41' } },
+      body: { responses: session.exercises.map((_, i) => ({ attempts: [`c${i}`] })) },
+      idempotencyKey: 'lesson-session-41',
+    });
+    screen.getByText('+5 XP');
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe(
+      '/library/components/%E6%B0%B4',
+    );
+  });
+
+  it('goes back to the component grid when it was not started from a page', async () => {
+    start(session);
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await play();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe(
+      '/library/components',
+    );
+  });
+
+  it('shows the beyond note once, dismissible, then teaches the new kanji first', async () => {
+    start({
+      ...session,
+      beyond: { levelCode: 'N4', unitTitle: 'Travel' },
+      teachingCards: [
+        {
+          item: kana,
+          examples: [],
+          words: [],
+          strokeAnimation: false,
+          facet: null,
+          before: 0,
+          refresher: false,
+        },
+      ],
+    });
+    expect((await screen.findByRole('note')).textContent).toBe(
+      "Some kanji here are beyond where you are on your path (the first is taught in N4, Travel). Go ahead if you're curious! Got it",
+    );
+    fireEvent.click(button('Got it'));
+    expect(screen.queryByRole('note')).toBeNull();
+    await startExercises();
+    expect(await screen.findByText('Type c0')).toBeTruthy();
+    expect(screen.queryByRole('note')).toBeNull();
   });
 });
 

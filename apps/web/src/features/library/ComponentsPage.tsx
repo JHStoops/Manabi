@@ -7,7 +7,7 @@ import { useApi, useSettings } from '../../state/session';
 import { BackLink } from './BackLink';
 import { Card, Grid } from './TopicsPage';
 
-// FR-247: study kanji by component. The active course's components shared by two or more kanji,
+// FR-248: study kanji by component. The active course's components shared by two or more kanji,
 // as a grid with each component's name, meaning and learned count. FR-241: only with character
 // study; the API lists none otherwise.
 

@@ -72,6 +72,10 @@ describe('LibraryPage', () => {
     expect(screen.getByRole('link', { name: /^Study by topic/ }).getAttribute('href')).toBe(
       '/library/topics',
     );
+    // FR-248: the component entry.
+    expect(screen.getByRole('link', { name: /^Study by component/ }).getAttribute('href')).toBe(
+      '/library/components',
+    );
   });
 
   it('hides the Kanji entry for a course with an unknown plugin', async () => {
@@ -79,6 +83,7 @@ describe('LibraryPage', () => {
     await screen.findByRole('heading', { name: 'Library' });
     await act(() => Promise.resolve());
     expect(screen.queryByRole('link', { name: /^Kanji/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /^Study by component/ })).toBeNull();
     screen.getByRole('link', { name: /^Grammar/ });
     // FR-101: the vocabulary list is there for every course.
     expect(screen.getByRole('link', { name: /^Words/ }).getAttribute('href')).toBe(
@@ -100,6 +105,7 @@ describe('LibraryPage', () => {
     );
     screen.getByRole('heading', { name: 'Library' });
     expect(screen.queryByRole('link', { name: /^Kanji/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /^Study by component/ })).toBeNull();
     screen.getByRole('link', { name: /^Grammar/ });
     screen.getByRole('link', { name: /^Study by topic/ });
   });

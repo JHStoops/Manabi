@@ -11,7 +11,7 @@ import { BackLink } from './BackLink';
 // FR-245: study by topic. The active course's topics as a grid, each with its icon and how many
 // of its words the learner has learned; two columns on phones, more as the screen widens.
 
-// Shared with the component list (FR-247).
+// Shared with the component list (FR-248).
 export const Grid = styled.ul`
   list-style: none;
   margin: 0;

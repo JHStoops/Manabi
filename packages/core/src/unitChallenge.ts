@@ -110,7 +110,7 @@ export type UnitChallengeCompletion = z.infer<typeof unitChallengeCompletionSche
 
 /**
  * `POST /lesson-sessions/:id/complete` answers for a lesson, unit challenge, drill, topic
- * session (FR-245), practice mode session (FR-246) or component session (FR-247).
+ * session (FR-245), practice mode session (FR-246) or component session (FR-248).
  */
 export const lessonOrChallengeCompletionSchema = z.union([
   lessonCompletionSchema,

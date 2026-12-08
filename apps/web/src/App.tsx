@@ -271,7 +271,7 @@ export function App() {
             {/* FR-245: study by topic. */}
             <Route path="/library/topics" element={<TopicsPage />} />
             <Route path="/library/topics/:key" element={<TopicPage />} />
-            {/* FR-247: study kanji by component. */}
+            {/* FR-248: study kanji by component. */}
             <Route path="/library/components" element={<ComponentsPage />} />
             <Route path="/library/components/:component" element={<ComponentPage />} />
             <Route path="/library/words/:key" element={<WordPage />} />

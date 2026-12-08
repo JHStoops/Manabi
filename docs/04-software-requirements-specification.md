@@ -104,7 +104,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-075 | Provide a kanji grid filterable by level, stroke count, radical and stage, and searchable by character, meaning and reading | PR-14 | M2 |
 | FR-076 | Let a learner save a private note on any item | PR-15 | v1.0 |
 | FR-077 | Store each character's stroke data, converted at import from the language's stroke source (KanjiVG for Japanese) into the stroke component's format (an outline and a median per stroke), and use no character data bundled with the stroke component | PR-12, PR-13 | M0 |
-| FR-247 | For a language whose plugin has character study, let a learner study kanji by component: a list of the course's components (radicals) shared by at least 2 active kanji of the course, each with the plugin's name and meaning and the learner's learned and total counts; a component page with its family (the course's active kanji with that component) and each kanji's meaning, level and stage, reached from the kanji detail page and the kanji library's radical filter; and a 10-exercise session on the family whose choice exercises use other members as distractors; kanji not yet learned are not locked, but get a teaching card first and a dismissible note says where the path teaches them; the session earns drill XP, moves a kanji's review stage only when it is due, and adds no review entries or path progress | PR-14 | v1.0 |
+| FR-248 | For a language whose plugin has character study, let a learner study kanji by component: a list of the course's components (radicals) shared by at least 2 active kanji of the course, each with the plugin's name and meaning and the learner's learned and total counts; a component page with its family (the course's active kanji with that component) and each kanji's meaning, level and stage, reached from the kanji detail page and the kanji library's radical filter; and a 10-exercise session on the family whose choice exercises use other members as distractors; kanji not yet learned are not locked, but get a teaching card first and a dismissible note says where the path teaches them; the session earns drill XP, moves a kanji's review stage only when it is due, and adds no review entries or path progress | PR-14 | v1.0 |
 
 ### 3.5 Grammar
 
@@ -346,7 +346,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-11 | Kanji lessons | FR-040, FR-043, FR-049 |
 | PR-12 | Stroke animation | FR-071, FR-077 |
 | PR-13 | Drawing practice | FR-044, FR-072, FR-073, FR-074, FR-077, IF-11 |
-| PR-14 | Kanji dictionary | FR-075, FR-247 |
+| PR-14 | Kanji dictionary | FR-075, FR-248 |
 | PR-15 | Personal notes | FR-076 |
 | PR-20 | Grammar explanations | FR-090 |
 | PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246 |

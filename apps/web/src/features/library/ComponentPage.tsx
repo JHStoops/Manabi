@@ -10,7 +10,7 @@ import { ItemTile } from './ItemTile';
 import { Practice } from './PracticeLink';
 import { Words } from './TopicPage';
 
-// FR-247: a component's family in the active course, with name, meaning and the learner's stages,
+// FR-248: a component's family in the active course, with name, meaning and the learner's stages,
 // and "Practise" to start a component session. Kanji not learned yet can be practised too (owner
 // decision on #294): the session teaches them. FR-241: only with character study.
 

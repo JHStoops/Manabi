@@ -159,7 +159,7 @@ export const en = {
       "Some words here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
   },
-  // FR-247: study kanji by component (Library), the component page and the session's intro.
+  // FR-248: study kanji by component (Library), the component page and the session's intro.
   components: {
     title: 'Study by component',
     none: 'This course has no components shared by two or more kanji yet.',

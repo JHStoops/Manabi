@@ -80,7 +80,7 @@ export const japanese: LanguagePlugin = {
   detectGrammar,
   // #290: counter practice.
   practiceModes: [countersMode],
-  // FR-247: radical names and meanings for study by component.
+  // FR-248: radical names and meanings for study by component.
   componentInfo,
 };
 
