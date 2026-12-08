@@ -143,6 +143,13 @@ describe('VocabularyPage', () => {
     );
   });
 
+  it('offers Add to list on each row, named for its word (FR-251)', async () => {
+    mount();
+    await loaded('水', '食べる', 'ありがとう', '海外');
+    await screen.findByRole('button', { name: 'Add to list: 水' });
+    expect(screen.getAllByRole('button', { name: /^Add to list: / })).toHaveLength(4);
+  });
+
   it.each([
     ['Japanese', '食べ', '食べる'],
     ['reading', 'かいがい', '海外'],

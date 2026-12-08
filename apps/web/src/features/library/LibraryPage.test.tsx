@@ -68,6 +68,10 @@ describe('LibraryPage', () => {
     expect(screen.getByRole('link', { name: /^Grammar/ }).getAttribute('href')).toBe(
       '/library/grammar',
     );
+    // FR-251: the lists entry, for every course.
+    expect(screen.getByRole('link', { name: /^My lists/ }).getAttribute('href')).toBe(
+      '/library/lists',
+    );
     // FR-245: the topics entry.
     expect(screen.getByRole('link', { name: /^Study by topic/ }).getAttribute('href')).toBe(
       '/library/topics',
