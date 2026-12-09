@@ -1,6 +1,9 @@
 // IF-02, SDD section 9 (PWA): caches the app shell and recently played audio. No offline study:
 // API calls are never cached, so progress always comes from the server.
-const SHELL = 'shell-v1';
+// #362: the build stamps its id here (scripts/serviceWorkerBuild.cjs), so every deploy changes
+// this file, installs a new worker and gets a fresh shell cache; activate deletes the old ones.
+const BUILD = '__BUILD_ID__';
+const SHELL = `shell-${BUILD}`;
 const AUDIO = 'audio-v1';
 const AUDIO_LIMIT = 50;
 
@@ -39,7 +42,7 @@ self.addEventListener('fetch', (event) => {
       fetch(request).catch(() => caches.match('/').then((r) => r ?? Response.error())),
     );
   } else if (url.pathname.startsWith('/assets/')) {
-    // Hashed file names never change, so cache them forever.
+    // Hashed file names never change, so cache them for this build.
     event.respondWith(cacheFirst(request, SHELL));
   }
 });

@@ -39,3 +39,143 @@ describe('web app manifest (IF-02)', () => {
     expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toEqual(['192x192', '512x512']);
   });
 });
+
+const { buildId, stampServiceWorker, PLACEHOLDER } = jest.requireActual(
+  '../scripts/serviceWorkerBuild.cjs',
+);
+
+/** A dist folder with sw.js from public/ and the given built asset names. */
+function built(assets: string[], html = '<script src="/assets/index.js"></script>') {
+  const dir = mkdtempSync(join(tmpdir(), 'dist-'));
+  mkdirSync(join(dir, 'assets'));
+  for (const name of assets) writeFileSync(join(dir, 'assets', name), name);
+  writeFileSync(join(dir, 'index.html'), html);
+  writeFileSync(join(dir, 'sw.js'), readFileSync(join(__dirname, '../public/sw.js')));
+  return dir;
+}
+
+/** Stand-ins for the service worker globals: caches, fetch and the worker's own events. */
+interface FakeResponse {
+  status: number;
+  body: string;
+  clone(): FakeResponse;
+}
+const response = (body: string, status = 200): FakeResponse => ({
+  status,
+  body,
+  clone: () => response(body, status),
+});
+interface FakeRequest {
+  url: string;
+  method: string;
+  destination: string;
+  mode: string;
+}
+const ORIGIN = 'https://manabi.test';
+const request = (path: string, init: Partial<FakeRequest> = {}): FakeRequest => ({
+  url: `${ORIGIN}${path}`,
+  method: 'GET',
+  destination: '',
+  mode: 'cors',
+  ...init,
+});
+const urlOf = (r: FakeRequest | string) => new URL(typeof r === 'string' ? r : r.url, ORIGIN).href;
+
+function worker(source: string, network: (url: string) => Promise<FakeResponse>) {
+  // Each cache keeps insertion order, and put moves an entry to the end, as the Cache API does.
+  const stores = new Map<string, Map<string, FakeResponse>>();
+  const open = (name: string) => {
+    if (!stores.has(name)) stores.set(name, new Map());
+    const store = stores.get(name)!;
+    const put = (r: FakeRequest | string, res: FakeResponse) => {
+      store.delete(urlOf(r));
+      store.set(urlOf(r), res);
+    };
+    return {
+      match: async (r: FakeRequest | string) => store.get(urlOf(r)),
+      put: async (r: FakeRequest | string, res: FakeResponse) => put(r, res),
+      add: async (r: string) => put(r, await network(urlOf(r))),
+      keys: async () => [...store.keys()].map((url) => ({ url })),
+      delete: async (r: { url: string }) => store.delete(r.url),
+    };
+  };
+  const caches = {
+    open: async (name: string) => open(name),
+    keys: async () => [...stores.keys()],
+    delete: async (name: string) => stores.delete(name),
+    match: async (r: string) => {
+      for (const store of stores.values()) if (store.has(urlOf(r))) return store.get(urlOf(r));
+      return undefined;
+    },
+  };
+  const handlers: Record<string, (event: object) => void> = {};
+  const self = {
+    location: { origin: ORIGIN },
+    addEventListener: (type: string, handler: (event: object) => void) => {
+      handlers[type] = handler;
+    },
+    skipWaiting: async () => undefined,
+    clients: { claim: async () => undefined },
+  };
+  const fetch = (r: FakeRequest) => network(urlOf(r));
+  const Response = { error: () => response('', 0) };
+  new Function('self', 'caches', 'fetch', 'Response', source)(self, caches, fetch, Response);
+
+  /** Runs a lifecycle event and waits for what it passed to waitUntil. */
+  async function lifecycle(type: 'install' | 'activate') {
+    let done: Promise<unknown> = Promise.resolve();
+    handlers[type]!({ waitUntil: (p: Promise<unknown>) => (done = p) });
+    await done;
+  }
+  /** The worker's answer to a request, or undefined when it leaves it to the browser. */
+  function fetchEvent(r: FakeRequest): Promise<FakeResponse> | undefined {
+    let answer: Promise<FakeResponse> | undefined;
+    handlers.fetch!({ request: r, respondWith: (p: Promise<FakeResponse>) => (answer = p) });
+    return answer;
+  }
+  return { stores, lifecycle, fetchEvent };
+}
+
+// #362, IF-02: each build installs a new worker, and its activate drops older builds' caches.
+describe('service worker build id', () => {
+  it('stamps an id that changes when the built files change and stays for the same build', () => {
+    const one = built(['index-aaa.js', 'ui-bbb.js']);
+    const same = built(['ui-bbb.js', 'index-aaa.js']);
+    const changed = built(['index-ccc.js', 'ui-bbb.js']);
+    const html = built(['index-aaa.js', 'ui-bbb.js'], '<title>new</title>');
+    expect(buildId(one)).toBe(buildId(same));
+    expect(buildId(changed)).not.toBe(buildId(one));
+    expect(buildId(html)).not.toBe(buildId(one));
+
+    const id = stampServiceWorker(one);
+    const stamped = readFileSync(join(one, 'sw.js'), 'utf8');
+    expect(stamped).not.toContain(PLACEHOLDER);
+    expect(stamped).toContain(`const BUILD = '${id}';`);
+    stampServiceWorker(changed);
+    expect(readFileSync(join(changed, 'sw.js'), 'utf8')).not.toBe(stamped);
+    // A second stamp, or a sw.js without the placeholder, fails the build instead of shipping
+    // a worker that never updates.
+    expect(() => stampServiceWorker(one)).toThrow(PLACEHOLDER);
+  });
+
+  it("caches a fresh shell on install and deletes older builds' caches on activate", async () => {
+    const dist = built(['index-new.js']);
+    const id = stampServiceWorker(dist);
+    const sw = worker(readFileSync(join(dist, 'sw.js'), 'utf8'), async (url) =>
+      response(`network ${url}`),
+    );
+    // What earlier builds' workers left behind.
+    sw.stores.set('shell-v1', new Map([[`${ORIGIN}/`, response('old shell')]]));
+    sw.stores.set('shell-0123456789abcdef', new Map([[`${ORIGIN}/assets/old.js`, response('')]]));
+    sw.stores.set('audio-v1', new Map([[`${ORIGIN}/a.mp3`, response('clip')]]));
+
+    await sw.lifecycle('install');
+    await sw.lifecycle('activate');
+    expect([...sw.stores.keys()].sort()).toEqual(['audio-v1', `shell-${id}`]);
+    expect(sw.stores.get(`shell-${id}`)!.get(`${ORIGIN}/`)!.body).toBe(`network ${ORIGIN}/`);
+
+    // This build's assets are cached in its own shell cache.
+    await sw.fetchEvent(request('/assets/index-new.js'));
+    expect([...sw.stores.get(`shell-${id}`)!.keys()]).toContain(`${ORIGIN}/assets/index-new.js`);
+  });
+});

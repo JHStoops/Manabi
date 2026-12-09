@@ -1,8 +1,31 @@
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const require = createRequire(import.meta.url);
+const { stampServiceWorker } = require('./scripts/serviceWorkerBuild.cjs') as {
+  stampServiceWorker: (dist: string) => string;
+};
+
+/** IF-02, #362: gives each build's sw.js its own id, so a deploy installs a new worker. */
+function serviceWorkerBuildId(): Plugin {
+  let outDir = '';
+  return {
+    name: 'manabi-sw-build-id',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      stampServiceWorker(outDir);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react({ jsxImportSource: '@emotion/react' })],
+  plugins: [react({ jsxImportSource: '@emotion/react' }), serviceWorkerBuildId()],
   server: {
     port: 5173,
     proxy: {
