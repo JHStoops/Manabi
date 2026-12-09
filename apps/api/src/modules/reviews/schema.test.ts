@@ -39,7 +39,18 @@ function answer(userId: number, itemId: number): NewReviewLog {
 interface PlanNode {
   'Node Type': string;
   'Index Name'?: string;
+  Alias?: string;
   Plans?: PlanNode[];
+}
+
+/** The first node in the plan with this alias (a CTE or subquery scan), depth first. */
+function findAlias(node: PlanNode, alias: string): PlanNode | undefined {
+  if (node.Alias === alias) return node;
+  for (const child of node.Plans ?? []) {
+    const found = findAlias(child, alias);
+    if (found) return found;
+  }
+  return undefined;
 }
 
 function indexesUsed(node: PlanNode): string[] {
@@ -188,8 +199,11 @@ describeWithDb('review schema (migration 0003)', () => {
         `EXPLAIN (FORMAT JSON) ${DUE_ITEM_FACETS_SQL}`,
         [userId, new Date(), 20, 0],
       );
-      const plan = row!['QUERY PLAN'][0].Plan;
-      expect(indexesUsed(plan)).toContain('item_progress_user_due_idx');
+      // The `due` CTE picks the oldest due items: that scan must come from the index, not
+      // only the outer join back to item_progress.
+      const due = findAlias(row!['QUERY PLAN'][0].Plan, 'due');
+      expect(due).toBeDefined();
+      expect(indexesUsed(due!)).toContain('item_progress_user_due_idx');
     });
   });
 

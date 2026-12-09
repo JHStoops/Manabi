@@ -115,10 +115,13 @@ describeWithDb('purgeExpired', () => {
       lessonSessions: 1,
       reviewSessions: 1,
     });
+    // The live review session (expiring two hours from now) is the one kept.
+    expect(await remainingExpiries(pool(), 'review_sessions')).toEqual([now.getTime() + 2 * HOUR]);
   });
 
   it('uses the database clock by default and leaves users and progress alone', async () => {
-    await seedExpiringRows(pool(), new Date());
+    const now = new Date();
+    await seedExpiringRows(pool(), now);
 
     const deleted = await purgeExpired(pool());
 
@@ -129,6 +132,7 @@ describeWithDb('purgeExpired', () => {
       lessonSessions: 1,
       reviewSessions: 1,
     });
+    expect(await remainingExpiries(pool(), 'review_sessions')).toEqual([now.getTime() + HOUR]);
     const [users] = await query<{ count: number }>(pool(), 'SELECT count(*) AS count FROM users');
     expect(users!.count).toBe(3);
   });
