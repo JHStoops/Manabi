@@ -189,6 +189,14 @@ const toYaml = (value: unknown) => stringify(value, { lineWidth: 0 });
 export async function writePack(dir: string, pack: ContentPack): Promise<void> {
   // Pack-relative path -> content. A Map keeps insertion order, so files are written as before.
   const files = new Map<string, string>();
+  // Names that differ only in case clash too, as they would on a case-insensitive disk.
+  const lowerNames = new Set<string>();
+  const add = (file: string, content: string, what: string) => {
+    if (lowerNames.has(file.toLowerCase()))
+      throw new ContentPackError([`${file}: two ${what} share this file name`]);
+    lowerNames.add(file.toLowerCase());
+    files.set(file, content);
+  };
   files.set('course.yaml', toYaml(pack.course));
 
   for (const [i, unit] of pack.units.entries()) {
@@ -204,22 +212,18 @@ export async function writePack(dir: string, pack: ContentPack): Promise<void> {
     };
     if (data && type === GRAMMAR_TYPE) {
       const { explanation, ...rest } = data;
-      const file = `grammar/${slug(key)}.md`;
-      if (files.has(file))
-        throw new ContentPackError([`${file}: two grammar points share this file name`]);
       const front = toYaml({ key, level, related, ...extra, ...rest });
       const body = typeof explanation === 'string' ? `\n${explanation}\n` : '';
-      files.set(file, `---\n${front}---\n${body}`);
+      add(`grammar/${slug(key)}.md`, `---\n${front}---\n${body}`, 'grammar points');
     } else {
       const entry = data ? { key, type, level, data, ...extra } : { key, type, ...extra };
       byType.set(type, [...(byType.get(type) ?? []), entry]);
     }
   }
   for (const [type, entries] of byType) files.set(join('items', `${type}.yaml`), toYaml(entries));
-  // shortcut: two story keys with the same last segment overwrite one file; prefix a number as
-  // units do if authors reuse last segments across levels.
+  // Two story keys with the same last segment would share a file: refused, like grammar points.
   for (const story of pack.stories ?? [])
-    files.set(join('stories', `${slug(story.key)}.yaml`), toYaml(story));
+    add(`stories/${slug(story.key)}.yaml`, toYaml(story), 'stories');
   files.set('sentences.yaml', toYaml(pack.sentences));
   files.set(join('lists', 'blocked-words.yaml'), toYaml(pack.blockedWords));
   files.set(join('lists', 'supplementary-words.yaml'), toYaml(pack.supplementaryWords));

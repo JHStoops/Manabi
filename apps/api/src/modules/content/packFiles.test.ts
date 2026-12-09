@@ -2,6 +2,7 @@ import { cp, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { ContentPackError } from '@manabi/core';
+import { withStory } from '../../test/stories';
 import { readPack, writePack } from './packFiles';
 
 // SDD section 8: a pack export that fails must leave the previous export's files in place.
@@ -52,6 +53,45 @@ describe('writePack', () => {
     const failing = writePack(dir, pack);
     await expect(failing).rejects.toThrow(ContentPackError);
     await expect(failing).rejects.toThrow('grammar/te.md: two grammar points share this file name');
+    expect(await snapshot(dir)).toEqual(before);
+  });
+
+  it.each([
+    [
+      'grammar points differing only in case',
+      ['ja:grammar:n5:Te', 'ja:grammar:n4:te'],
+      'grammar/te.md',
+    ],
+  ])('throws on %s', async (_label, keys, file) => {
+    const dir = await mkdtemp(join(tmpdir(), 'manabi-pack-'));
+    tmpDirs.push(dir);
+    await cp(FIXTURE, dir, { recursive: true });
+    const pack = await readPack(dir);
+    const before = await snapshot(dir);
+    const grammar = pack.items.find((item) => item.key === 'ja:grammar:wo-kudasai')!;
+    pack.items = keys.map((key) => ({ ...grammar, key }));
+    await expect(writePack(dir, pack)).rejects.toThrow(`${file}: two grammar points share`);
+    expect(await snapshot(dir)).toEqual(before);
+  });
+
+  it('throws on two stories sharing a file name, leaving the old pack files untouched', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'manabi-pack-'));
+    tmpDirs.push(dir);
+    await cp(FIXTURE, dir, { recursive: true });
+    const one = withStory(await readPack(dir));
+    await writePack(dir, one);
+    const before = await snapshot(dir);
+    const story = one.stories![0]!;
+    const pack = {
+      ...one,
+      stories: [
+        { ...story, key: 'ja-en:story:n5:park' },
+        { ...story, key: 'ja-en:story:n4:park' },
+      ],
+    };
+    await expect(writePack(dir, pack)).rejects.toThrow(
+      'stories/park.yaml: two stories share this file name',
+    );
     expect(await snapshot(dir)).toEqual(before);
   });
 
