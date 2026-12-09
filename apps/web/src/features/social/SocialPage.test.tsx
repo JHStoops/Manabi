@@ -65,17 +65,26 @@ const me: User = {
   disabledAt: null,
 };
 
-function mount(post = jest.fn().mockResolvedValue(null), del = jest.fn().mockResolvedValue(null)) {
+function mount(
+  post = jest.fn().mockResolvedValue(null),
+  del = jest.fn().mockResolvedValue(null),
+  {
+    friendList = () => friends,
+    board = { weekStart: '2026-11-23', entries: [] as unknown[] },
+  } = {},
+) {
+  const put = jest.fn().mockResolvedValue(null);
   const api = {
     GET: (url: string) =>
       Promise.resolve(
         {
           '/api/v1/me': me,
-          '/api/v1/friends': friends,
-          '/api/v1/leaderboard': { weekStart: '2026-11-23', entries: [] },
+          '/api/v1/friends': friendList(),
+          '/api/v1/leaderboard': board,
         }[url] ?? nudges,
       ),
     POST: post,
+    PUT: put,
     DELETE: del,
   } as unknown as ApiClient;
   render(
@@ -87,7 +96,7 @@ function mount(post = jest.fn().mockResolvedValue(null), del = jest.fn().mockRes
       </AppThemeProvider>
     </ApiContext.Provider>,
   );
-  return { post, del };
+  return { post, put, del };
 }
 
 describe('SocialPage', () => {
@@ -129,6 +138,42 @@ describe('SocialPage', () => {
     expect(del).toHaveBeenCalledWith('/api/v1/follows/{userId}', {
       params: { path: { userId: '2' } },
     });
+  });
+
+  // FR-182 (#367): a learner follows someone from the board, and they join the friends list.
+  it('follows a learner from the leaderboard, who then appears in the friends list', async () => {
+    let followed = false;
+    const mei = { ...friends.friends[0]!, id: 3, displayName: 'Mei', weeklyXp: 90 };
+    const { put } = mount(undefined, undefined, {
+      friendList: () => (followed ? { friends: [mei] } : { friends: [] }),
+      board: {
+        weekStart: '2026-11-23',
+        entries: [
+          { rank: 1, userId: 3, displayName: 'Mei', xp: 90 },
+          { rank: 2, userId: 1, displayName: 'Hana', xp: 40 },
+        ],
+      },
+    });
+    await screen.findByText(/You are not following anyone yet/);
+    put.mockImplementation(() => {
+      followed = true;
+      return Promise.resolve(null);
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Follow: Mei' }));
+    const row = (await screen.findByText('Mei', { selector: 'td' })).closest('tr')!;
+    expect(row.textContent).toContain('90');
+    expect(put).toHaveBeenCalledWith('/api/v1/follows/{userId}', {
+      params: { path: { userId: '3' } },
+      body: {},
+    });
+    // The caller's own row has no Follow button.
+    expect(screen.queryByRole('button', { name: 'Follow: Hana' })).toBeNull();
+    // Unfollowing from the friends list updates the board's row too.
+    const unfollows = screen.getAllByRole('button', { name: 'Unfollow: Mei' });
+    expect(unfollows).toHaveLength(2);
+    fireEvent.click(unfollows[1]!);
+    await screen.findByRole('button', { name: 'Follow: Mei' });
+    expect(screen.queryByText('Mei', { selector: 'td' })).toBeNull();
   });
 
   it('lists nudges, marks the unseen ones new and marks them seen', async () => {

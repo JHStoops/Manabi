@@ -338,6 +338,9 @@ export const en = {
     empty: 'Nobody has earned XP this week yet.',
     row: '{{rank}}. {{name}}: {{xp}} XP',
     you: 'you',
+    // FR-182 (#367): follow a learner from their row.
+    follow: 'Follow',
+    following: 'following',
     optedOut:
       'You are not on the board. Turn on "Appear on the leaderboard" in your profile to join.',
     badgesTitle: 'Weekly badges',
@@ -452,7 +455,7 @@ export const en = {
   social: {
     friends: {
       title: 'Friends',
-      empty: 'You are not following anyone yet.',
+      empty: "You are not following anyone yet. Follow learners from this week's board.",
       name: 'Name',
       streak: 'Streak',
       level: 'Level',
