@@ -40,23 +40,56 @@ interface PlanNode {
   'Node Type': string;
   'Index Name'?: string;
   Alias?: string;
+  'Subplan Name'?: string;
   Plans?: PlanNode[];
 }
 
-/** The first node in the plan with this alias (a CTE or subquery scan), depth first. */
-function findAlias(node: PlanNode, alias: string): PlanNode | undefined {
-  if (node.Alias === alias) return node;
-  for (const child of node.Plans ?? []) {
-    const found = findAlias(child, alias);
-    if (found) return found;
-  }
-  return undefined;
+/**
+ * The plan subtrees that compute the `due` CTE of DUE_ITEM_FACETS_SQL, whatever shape the planner
+ * gives it: inlined (a Subquery Scan aliased `due`), materialized (an InitPlan named `CTE due`;
+ * its CTE Scan has no children), or found by its GROUP BY (the query's only aggregate).
+ */
+function dueCteSubtrees(node: PlanNode): PlanNode[] {
+  const own =
+    node['Subplan Name'] === 'CTE due' ||
+    (node.Alias === 'due' && (node.Plans?.length ?? 0) > 0) ||
+    node['Node Type'] === 'Aggregate'
+      ? [node]
+      : [];
+  return [...own, ...(node.Plans ?? []).flatMap(dueCteSubtrees)];
 }
 
 function indexesUsed(node: PlanNode): string[] {
   const own = node['Index Name'] ? [node['Index Name']] : [];
   return [...own, ...(node.Plans ?? []).flatMap(indexesUsed)];
 }
+
+describe('dueCteSubtrees', () => {
+  const scan = (index: string): PlanNode => ({ 'Node Type': 'Index Scan', 'Index Name': index });
+  const outerJoin = scan('item_progress_pkey');
+
+  it('finds an inlined CTE', () => {
+    const cte = { 'Node Type': 'Subquery Scan', Alias: 'due', Plans: [scan('a')] };
+    const plan = { 'Node Type': 'Nested Loop', Plans: [cte, outerJoin] };
+    expect(dueCteSubtrees(plan).flatMap(indexesUsed)).toEqual(['a']);
+  });
+
+  it('finds a materialized CTE by its InitPlan, not its childless CTE Scan', () => {
+    const init = { 'Node Type': 'Limit', 'Subplan Name': 'CTE due', Plans: [scan('a')] };
+    const cteScan = { 'Node Type': 'CTE Scan', Alias: 'due' };
+    const plan = { 'Node Type': 'Nested Loop', Plans: [init, cteScan, outerJoin] };
+    expect(dueCteSubtrees(plan).flatMap(indexesUsed)).toEqual(['a']);
+  });
+
+  it('finds the GROUP BY when the CTE is not labelled', () => {
+    const agg = { 'Node Type': 'Aggregate', Plans: [scan('a')] };
+    const plan = {
+      'Node Type': 'Hash Join',
+      Plans: [{ 'Node Type': 'Sort', Plans: [agg] }, outerJoin],
+    };
+    expect(dueCteSubtrees(plan).flatMap(indexesUsed)).toEqual(['a']);
+  });
+});
 
 describeWithDb('review schema (migration 0003)', () => {
   const pool = useTestDatabase();
@@ -201,9 +234,9 @@ describeWithDb('review schema (migration 0003)', () => {
       );
       // The `due` CTE picks the oldest due items: that scan must come from the index, not
       // only the outer join back to item_progress.
-      const due = findAlias(row!['QUERY PLAN'][0].Plan, 'due');
-      expect(due).toBeDefined();
-      expect(indexesUsed(due!)).toContain('item_progress_user_due_idx');
+      const due = dueCteSubtrees(row!['QUERY PLAN'][0].Plan);
+      expect(due.length).toBeGreaterThan(0);
+      expect(due.flatMap(indexesUsed)).toContain('item_progress_user_due_idx');
     });
   });
 
