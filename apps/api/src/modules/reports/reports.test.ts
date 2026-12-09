@@ -312,6 +312,29 @@ describeWithDb('answer reports API', () => {
     ]);
   });
 
+  it('pages the report inbox with the shared cursor and rejects a bad one (#365)', async () => {
+    const learner = await signIn('learner');
+    const admin = await signIn('admin', 'admin');
+    const session = await startLesson(learner);
+    const typed = session.exercises.filter((e) => e.payload.prompt === 'Type the word');
+    for (const exercise of typed.slice(0, 2)) {
+      expect((await report(learner, session.id, exercise, 'H2O')).statusCode).toBe(201);
+    }
+    const first = await call(admin, 'GET', '/authoring/reports?limit=1');
+    expect(first.statusCode).toBe(200);
+    const page = first.json<AnswerReportPage>();
+    expect(page.items).toHaveLength(1);
+    expect(page.nextCursor).not.toBeNull();
+    const second = (
+      await call(admin, 'GET', `/authoring/reports?limit=1&cursor=${page.nextCursor}`)
+    ).json<AnswerReportPage>();
+    expect(second.items).toHaveLength(1);
+    expect(second.items[0]!.id).not.toBe(page.items[0]!.id);
+    expect(second.nextCursor).toBeNull();
+    // 'nope' in base64url: not a number.
+    expect((await call(admin, 'GET', '/authoring/reports?cursor=bm9wZQ')).statusCode).toBe(400);
+  });
+
   it('accepts a report on a generated exercise by pinning it with the answer added', async () => {
     const admin = await signIn('admin', 'admin');
     const learner = await signIn('learner');

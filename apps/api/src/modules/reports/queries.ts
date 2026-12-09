@@ -309,18 +309,6 @@ export async function lockResolving(db: Queryable): Promise<void> {
   await query(db, `SELECT pg_advisory_xact_lock(hashtextextended('answer_report:resolve', 0))`);
 }
 
-export function updateExercisePayload(
-  db: Queryable,
-  id: number,
-  payload: JsonObject,
-): Promise<ExerciseRow> {
-  return insertReturning<ExerciseRow>(
-    db,
-    `UPDATE exercises SET payload = $2, updated_at = now() WHERE id = $1 RETURNING *`,
-    [id, payload],
-  );
-}
-
 /** Closes an open report as accepted or dismissed by the admin. */
 export async function resolveReport(
   db: Queryable,
