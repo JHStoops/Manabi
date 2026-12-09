@@ -70,10 +70,14 @@ export async function listDatasets(db: Queryable): Promise<DatasetList['datasets
 
 /**
  * Issue #356, FR-226: at worker start-up, fails the import runs a stopped worker left `running`.
- * Imports run in the worker (and the rare operator CLI run), so a `running` row at start-up is one
- * whose process died mid-import: its transaction rolled back and nothing will finish it. A CLI run
- * still going at that moment is marked failed too, and set right when it finishes (finishImportRun
- * writes the final status whatever the current one). Returns the ids failed.
+ *
+ * Assumes exactly one worker (SDD section 12: one `worker` service, which Compose stops before it
+ * starts the new one): imports run only in that worker, plus the rare operator CLI run, so a
+ * `running` row at start-up is one whose process died mid-import, its transaction rolled back and
+ * nothing will finish it. Running a second worker would break this: its start-up would fail the
+ * first one's live runs. A CLI run still going at that moment is marked failed too, and set right
+ * when it finishes (finishImportRun writes the final status whatever the current one). Returns
+ * the ids failed.
  */
 export function failInterruptedImportRuns(db: Queryable): Promise<number[]> {
   return failRunningImportRuns(db, 'Interrupted: the worker stopped before the import finished');

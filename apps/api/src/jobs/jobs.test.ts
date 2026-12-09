@@ -1,10 +1,12 @@
 import { createServer } from 'node:net';
 import type { AddressInfo, Socket } from 'node:net';
+import { join } from 'node:path';
 import type { Logger } from '../logger';
 import { query } from '../db/db';
 import { DEAD_DATABASE_URL } from '../test/app';
 import { describeWithDb, testDatabaseUrl, useTestDatabase } from '../test/db';
-import { seedUser, tokenHash } from '../test/fixtures';
+import { importKanjidic2 } from '../modules/imports/service';
+import { seedCourse, seedUser, tokenHash } from '../test/fixtures';
 import { BOSS_SCHEMA } from './boss';
 import { closeWeekJob } from './closeWeek';
 import { defineJob } from './define';
@@ -15,6 +17,8 @@ import { createJobQueue } from './queue';
 import type { JobQueue } from './queue';
 import { startWorker } from './worker';
 import type { RunningWorker } from './worker';
+
+const KANJIDIC2_FIXTURE = join(__dirname, '../../../../packages/importers/fixtures/kanjidic2.xml');
 
 function testLogger(): Logger & Record<'info' | 'warn' | 'error' | 'debug', jest.Mock> {
   return { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() } as never;
@@ -298,6 +302,7 @@ describeWithDb('jobs with a database', () => {
   });
 
   it('fails import runs a stopped worker left running, at start-up only (issue #356)', async () => {
+    await seedCourse(pool());
     const run = (importer: string, status: string) =>
       query<{ id: number }>(
         pool(),
@@ -307,23 +312,22 @@ describeWithDb('jobs with a database', () => {
          RETURNING id`,
         [importer, status],
       ).then(([row]) => row!.id);
+    // Left by a worker that stopped mid-import, and by one that finished.
     const orphan = await run('jmdict', 'running');
-    const done = await run('kanjidic2', 'succeeded');
+    await run('tatoeba', 'succeeded');
     const runs = () =>
-      query<{ id: number; status: string; finished: boolean; summary: object }>(
+      query<{ importer: string; status: string; finished: boolean }>(
         pool(),
-        `SELECT id, status, finished_at IS NOT NULL AS finished, summary
-           FROM import_runs ORDER BY id`,
+        `SELECT importer, status, finished_at IS NOT NULL AS finished FROM import_runs ORDER BY id`,
       );
 
-    let current: number | undefined;
-    let jobDone = false;
+    let imported = false;
     const importing = defineJob({
       name: 'test-importing',
-      handler: async () => {
-        // Stands in for an import this worker starts after start-up.
-        current = await run('tatoeba', 'running');
-        jobDone = true;
+      handler: async (_data, { db }) => {
+        // The real run-recording path, as the import-kanjidic2 job takes it.
+        await importKanjidic2(db, { courseKey: 'ja-en', file: KANJIDIC2_FIXTURE });
+        imported = true;
       },
     });
     queue = createJobQueue({
@@ -342,34 +346,49 @@ describeWithDb('jobs with a database', () => {
       { importRunIds: [orphan] },
       'marked interrupted import runs as failed',
     );
-    await queue.enqueue(importing.name);
-    await waitFor(() => jobDone);
-    await new Promise((resolve) => setTimeout(resolve, 600));
-
-    expect(await runs()).toEqual([
-      {
-        id: orphan,
-        status: 'failed',
-        finished: true,
-        summary: {
-          datasetVersion: 'v1',
-          error: 'Interrupted: the worker stopped before the import finished',
-        },
-      },
-      { id: done, status: 'succeeded', finished: true, summary: { datasetVersion: 'v1' } },
-      { id: current, status: 'running', finished: false, summary: { datasetVersion: 'v1' } },
+    const [orphaned] = await query(pool(), `SELECT summary FROM import_runs WHERE id = $1`, [
+      orphan,
     ]);
+    expect(orphaned).toEqual({
+      summary: {
+        datasetVersion: 'v1',
+        error: 'Interrupted: the worker stopped before the import finished',
+      },
+    });
+
+    // Hold the import mid-run (its transaction waits on the courses table) to see it running.
+    const blocker = await pool().connect();
+    try {
+      await blocker.query('BEGIN');
+      await blocker.query('LOCK TABLE courses IN ACCESS EXCLUSIVE MODE');
+      await queue.enqueue(importing.name);
+      await waitFor(async () => (await runs()).length === 3);
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      expect(await runs()).toEqual([
+        { importer: 'jmdict', status: 'failed', finished: true },
+        { importer: 'tatoeba', status: 'succeeded', finished: true },
+        { importer: 'kanjidic2', status: 'running', finished: false },
+      ]);
+    } finally {
+      await blocker.query('ROLLBACK').catch(() => undefined);
+      blocker.release();
+    }
+    await waitFor(() => imported);
+    expect((await runs())[2]).toEqual({
+      importer: 'kanjidic2',
+      status: 'succeeded',
+      finished: true,
+    });
   });
 
-  it('still starts when the import runs cannot be checked (issue #356)', async () => {
-    // A first deploy: the worker may start before the app has created the tables.
+  it('still starts before the migrations have created import_runs (issue #356)', async () => {
     await query(pool(), `ALTER TABLE import_runs RENAME TO import_runs_away`);
     try {
       const log = testLogger();
       worker = await startWorker({ databaseUrl: testDatabaseUrl(), jobs: [], log });
-      expect(log.error).toHaveBeenCalledWith(
-        { err: expect.any(Error) },
-        'could not mark interrupted import runs as failed',
+      expect(log.warn).toHaveBeenCalledWith(
+        { err: expect.objectContaining({ code: '42P01' }) },
+        'import_runs does not exist yet; skipped failing interrupted import runs',
       );
       expect(log.info).toHaveBeenCalledWith(
         { jobs: [], timeZone: expect.any(String) },
@@ -377,6 +396,18 @@ describeWithDb('jobs with a database', () => {
       );
     } finally {
       await query(pool(), `ALTER TABLE import_runs_away RENAME TO import_runs`);
+    }
+  });
+
+  it('fails to start when the import runs cannot be checked for another reason (issue #356)', async () => {
+    // A column the cleanup writes is missing: not the first-deploy case, so start-up fails.
+    await query(pool(), `ALTER TABLE import_runs RENAME COLUMN summary TO summary_away`);
+    try {
+      await expect(
+        startWorker({ databaseUrl: testDatabaseUrl(), jobs: [], log: testLogger() }),
+      ).rejects.toMatchObject({ code: '42703' });
+    } finally {
+      await query(pool(), `ALTER TABLE import_runs RENAME COLUMN summary_away TO summary`);
     }
   });
 

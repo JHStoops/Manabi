@@ -1,3 +1,4 @@
+import type { Queryable } from '../db/db';
 import { createPool } from '../db/pool';
 import type { Logger } from '../logger';
 import { failInterruptedImportRuns } from '../modules/imports/service';
@@ -23,6 +24,24 @@ export interface RunningWorker {
 }
 
 /**
+ * Issue #356: fails the import runs a stopped worker left `running`, before any job of this
+ * worker starts, so none of its own runs can be among them. Only a missing table (42P01: a first
+ * deploy whose worker starts before the app has run the migrations) is skipped, with a warning;
+ * any other error fails the start-up, like the other start-up steps.
+ */
+async function failOrphanedImportRuns(pool: Queryable, log: Logger): Promise<void> {
+  try {
+    const interrupted = await failInterruptedImportRuns(pool);
+    if (interrupted.length > 0) {
+      log.warn({ importRunIds: interrupted }, 'marked interrupted import runs as failed');
+    }
+  } catch (err) {
+    if ((err as { code?: unknown }).code !== '42P01') throw err;
+    log.warn({ err }, 'import_runs does not exist yet; skipped failing interrupted import runs');
+  }
+}
+
+/**
  * Starts the background worker (SDD section 12, `worker` service): pg-boss on the app database
  * plus a pg pool for job handlers. Throws if the database is unreachable at start.
  */
@@ -43,18 +62,8 @@ export async function startWorker({
   const boss = createBoss(databaseUrl, 'worker');
   boss.on('error', (err: Error) => log.error({ err }, 'pg-boss error'));
 
-  // Issue #356: before any job of this worker starts, so only orphaned runs are failed. Not fatal:
-  // on a first deploy the worker can start before the app has run the migrations.
   try {
-    const interrupted = await failInterruptedImportRuns(pool);
-    if (interrupted.length > 0) {
-      log.warn({ importRunIds: interrupted }, 'marked interrupted import runs as failed');
-    }
-  } catch (err) {
-    log.error({ err }, 'could not mark interrupted import runs as failed');
-  }
-
-  try {
+    await failOrphanedImportRuns(pool, log);
     await boss.start();
     await registerJobs(boss, jobs, {
       context: { db: pool, log },
