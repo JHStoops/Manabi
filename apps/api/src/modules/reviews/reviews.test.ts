@@ -262,12 +262,31 @@ describeWithDb('reviews API', () => {
     expect((await startReviews(session)).statusCode).toBe(409);
     await completeAll(lesson, session);
     await makeDue(userId, [item.kanji!]);
+    expect((await summaryOf(session)).dueNow).toBe(1);
     // The kanji lesson's exercises are its pool; once it teaches a second item it has none.
     await sql(`INSERT INTO lesson_items (lesson_id, item_id, position) VALUES ($1, $2, 1)`, [
       lesson.kanji,
       item.word,
     ]);
     expect((await startReviews(session)).statusCode).toBe(409);
+    // The summary agrees with the 409 (FR-113).
+    expect((await summaryOf(session)).dueNow).toBe(0);
+  });
+
+  it('grants reviews_cleared when only an unservable item is left due (#353)', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.kana!, item.kanji!]);
+    await sql(`INSERT INTO lesson_items (lesson_id, item_id, position) VALUES ($1, $2, 1)`, [
+      lesson.kanji,
+      item.word,
+    ]);
+    const started = (await startReviews(session)).json<ReviewSession>();
+    expect(started.exercises.every((e) => e.itemId === item.kana)).toBe(true);
+    for (let index = 0; index < started.exercises.length; index++)
+      await answer(started.id, session, { index, response: RIGHT });
+    expect(await sql(`SELECT reason FROM boosters`)).toEqual([{ reason: 'reviews_cleared' }]);
   });
 
   it('moves the whole item once all its facets are answered, and logs every answer (FR-112, FR-117)', async () => {
@@ -574,6 +593,13 @@ describeWithDb('reviews API', () => {
       `INSERT INTO items (course_id, key, type, level_code)
        SELECT $1, 'm' || n, 'word', 'N5' FROM generate_series(1, 151) AS n RETURNING id`,
       [courseId],
+    );
+    // Reviews only count items that can be served, so give each an exercise.
+    await sql(
+      `INSERT INTO exercises (item_id, type, payload, origin)
+       SELECT id, 'test_echo', '{"prompt":"p","answer":"a"}'::jsonb, 'authored'
+         FROM unnest($1::bigint[]) AS id`,
+      [many.map((m) => m.id)],
     );
     const due = (ids: number[]) =>
       sql(
