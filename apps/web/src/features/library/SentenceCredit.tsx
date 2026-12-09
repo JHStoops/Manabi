@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { SentenceCredit as Credit } from '@manabi/core';
+import { WebLink } from '../../ui';
 
 const Small = styled.small`
   display: block;
@@ -20,14 +21,14 @@ export function SentenceCredit(props: { credit: Credit | null; side: 'sentence' 
   const source = t(`credit.sources.${props.credit.source}`, { defaultValue: props.credit.source });
   return (
     <Small>
-      <a href={part.url}>
+      <WebLink href={part.url}>
         {t('credit.line', {
           source,
           id: part.sourceId,
           owner: part.owner ?? t('credit.contributors', { source }),
           licence: part.licence,
         })}
-      </a>
+      </WebLink>
       {edited && t('credit.edited')}
     </Small>
   );

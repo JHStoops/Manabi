@@ -43,6 +43,9 @@ export const typeIdSchema = z.string().regex(/^[a-z][a-z0-9_]*$/);
 /** Text columns with a `CHECK (col <> '')` constraint. */
 export const nonEmptyTextSchema = z.string().min(1);
 
+/** An http or https URL prefix, any letter case (the web's `safeHref` uses the same test). */
+export const WEB_URL_PATTERN = /^[Hh][Tt][Tt][Pp][Ss]?:\/\//;
+
 /**
  * A link rendered as `<a href>` (attribution and credit URLs): http(s) only, so a content pack
  * cannot smuggle in a `javascript:` or `data:` URL that runs when clicked. The scheme is matched
@@ -52,7 +55,9 @@ export const nonEmptyTextSchema = z.string().min(1);
 export const webUrlSchema = z
   .string()
   .url()
-  .regex(/^[Hh][Tt][Tt][Pp][Ss]?:\/\//, 'Must be an http or https URL');
+  .regex(WEB_URL_PATTERN, 'Must be an http or https URL')
+  // The pattern replaces `format: uri` in the generated JSON Schema; put it back for OpenAPI.
+  .meta({ format: 'uri' });
 
 /** Timestamps in API payloads: ISO 8601 in UTC (SDD section 8). */
 export const timestampSchema = z.string().datetime();

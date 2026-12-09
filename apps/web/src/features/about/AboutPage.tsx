@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { DatasetList, StorySummary } from '@manabi/core';
 import { apiErrorMessage } from '../auth/ui';
+import { safeHref, WebLink } from '../../ui';
 import { useApi } from '../../state/session';
 
 // The MIT licence requires this notice to ship with Hanzi Writer, which is in the bundle.
@@ -85,12 +86,12 @@ export default function AboutPage() {
                   source: s.credit.source,
                   licence: s.credit.licence,
                 })}
-                {s.credit.url && (
+                {safeHref(s.credit.url) && (
                   <>
                     {' '}
-                    <a href={s.credit.url} rel="noreferrer">
+                    <WebLink href={s.credit.url} rel="noreferrer">
                       {s.credit.url}
-                    </a>
+                    </WebLink>
                   </>
                 )}
               </li>

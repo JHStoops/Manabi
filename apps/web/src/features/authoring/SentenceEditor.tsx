@@ -12,7 +12,7 @@ import type {
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, WebLink } from '../../ui';
 import { RecordingUpload } from './RecordingUpload';
 
 // FR-059, FR-236, FR-237, FR-238, DR-11, Product Spec section 11 (Content editor): find a
@@ -271,14 +271,14 @@ function SentenceForm({
       {sentence.attribution ? (
         <ul>
           <li>
-            <a href={sentence.attribution.sentence.url}>
+            <WebLink href={sentence.attribution.sentence.url}>
               {part('sentence', sentence.attribution.sentence, sentence.edited)}
-            </a>
+            </WebLink>
           </li>
           <li>
-            <a href={sentence.attribution.translation.url}>
+            <WebLink href={sentence.attribution.translation.url}>
               {part('translation', sentence.attribution.translation, sentence.translationEdited)}
-            </a>
+            </WebLink>
           </li>
         </ul>
       ) : (

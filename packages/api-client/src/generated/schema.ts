@@ -3249,14 +3249,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -3545,14 +3547,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -5008,14 +5012,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -6536,14 +6542,16 @@ export interface paths {
                     sentence: {
                       sourceId: string;
                       owner: string | null;
-                      url: string;
+                      /** Format: uri */
+                      url: string | null;
                       licence: string;
                       datasetVersion: string;
                     };
                     translation: {
                       sourceId: string;
                       owner: string | null;
-                      url: string;
+                      /** Format: uri */
+                      url: string | null;
                       licence: string;
                       datasetVersion: string;
                     };
@@ -7287,14 +7295,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -7524,6 +7534,7 @@ export interface paths {
                 credit: {
                   source: string;
                   licence: string;
+                  /** Format: uri */
                   url?: string;
                 };
               }[];
@@ -7640,6 +7651,7 @@ export interface paths {
               credit: {
                 source: string;
                 licence: string;
+                /** Format: uri */
                 url?: string;
               };
               plugin: string;
@@ -7977,14 +7989,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -9491,14 +9505,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -10070,14 +10086,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -10469,14 +10487,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -18659,14 +18679,16 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        url: string;
+                        /** Format: uri */
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -20880,14 +20902,16 @@ export interface paths {
                   sentence: {
                     sourceId: string;
                     owner: string | null;
-                    url: string;
+                    /** Format: uri */
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
                   translation: {
                     sourceId: string;
                     owner: string | null;
-                    url: string;
+                    /** Format: uri */
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
@@ -21075,14 +21099,16 @@ export interface paths {
                   sentence: {
                     sourceId: string;
                     owner: string | null;
-                    url: string;
+                    /** Format: uri */
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
                   translation: {
                     sourceId: string;
                     owner: string | null;
-                    url: string;
+                    /** Format: uri */
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
@@ -21281,14 +21307,16 @@ export interface paths {
                   sentence: {
                     sourceId: string;
                     owner: string | null;
-                    url: string;
+                    /** Format: uri */
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
                   translation: {
                     sourceId: string;
                     owner: string | null;
-                    url: string;
+                    /** Format: uri */
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
