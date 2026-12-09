@@ -1,6 +1,7 @@
 import type { AnswerCheckPayload, AnswerText, CheckResult, Exercise } from '@manabi/core';
 import { gradeResponse, TYPED_ANSWER_TYPE } from '@manabi/core';
 import { checkAnswer, normalizeAnswer } from './answer';
+import { convertInput } from './convertInput';
 import { japanese } from './index';
 import { romajiToHiragana } from './romaji';
 
@@ -230,5 +231,37 @@ describe('romajiToHiragana', () => {
     ['q', 'q'],
   ])('%s', (romaji, kana) => {
     expect(romajiToHiragana(romaji)).toBe(kana);
+  });
+});
+
+describe('checkAnswer after convertInput (FR-142, #347, #348)', () => {
+  const pan = [ja('パン', t('パン', 'ぱん'))];
+  const ramen = [ja('ラーメン', t('ラーメン', 'らーめん'))];
+  const kon = [ja('コン', t('コン', 'こん'))];
+  const tShirt = [ja('Tシャツ', t('Tシャツ', 'Tしゃつ'))];
+  const juu = [ja('じゅう', t('じゅう'))];
+  const grade = (typed: string, accept: AnswerText[], testsKanji = false) =>
+    checkAnswer(convertInput(typed, 'romaji'), accept, testsKanji);
+
+  it.each([
+    ['PAN', pan],
+    ['pan', pan],
+    ['Pann', pan],
+    ['RA-MEN', ramen],
+    ['Kon', kon],
+    ['jyuu', juu],
+  ])('%s is correct', (typed, accept) => {
+    expect(grade(typed, accept)).toEqual(CORRECT);
+  });
+
+  it('accepts raw mixed kana and romaji, and full-width or ASCII T in Tシャツ', () => {
+    expect(checkAnswer('パN', pan, false)).toEqual(CORRECT);
+    expect(checkAnswer('Tシャツ', tShirt, false)).toEqual(CORRECT);
+    expect(checkAnswer('Ｔシャツ', tShirt, false)).toEqual(CORRECT);
+  });
+
+  it('still grades a different word wrong', () => {
+    expect(grade('PEN', pan)).toEqual(WRONG);
+    expect(grade('RA-MEN', pan)).toEqual(WRONG);
   });
 });

@@ -104,10 +104,10 @@ export function checkAnswer(
   const japanese = accept.filter((a) => isJapanese(a.text));
   const english = accept.filter((a) => !isJapanese(a.text)).map((a) => normalizeEnglish(a.text));
 
-  const ja = normalizeJapanese(given);
   // Romaji has no script, so it is compared with both kana folded to hiragana.
   const romaji = LATIN.test(given.normalize('NFKC'));
   const fold = romaji ? toHiragana : (s: string) => s;
+  const ja = fold(normalizeJapanese(given));
   const jaMatch = japanese.some(
     (a) =>
       fold(normalizeJapanese(a.text)) === ja || (!testsKanji && spellsTiles(ja, a.tiles, romaji)),
