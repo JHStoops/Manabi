@@ -48,6 +48,8 @@ const ID_ROUTES: Record<string, string> = {
   'GET /courses/:id/practice-modes': 'FR-246: a course; 404 unless the caller is enrolled',
   'POST /courses/:id/practice-modes/:mode/session':
     'FR-246: a course; starts a session for the caller, 404 unless enrolled',
+  'POST /courses/:id/listening-session':
+    'FR-254: a course; starts a session for the caller, 404 unless enrolled',
   'GET /study-lists/:id': 'FR-250: probed in study-lists.test.ts (another learner gets 404)',
   'PATCH /study-lists/:id': 'FR-250: probed in study-lists.test.ts (another learner gets 404)',
   'DELETE /study-lists/:id': 'FR-250: probed in study-lists.test.ts (another learner gets 404)',

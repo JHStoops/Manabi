@@ -258,6 +258,7 @@ export function App() {
           <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
           <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
           <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
+          <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
           <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
           <Route
             path="/component/:courseId/:componentKey"
