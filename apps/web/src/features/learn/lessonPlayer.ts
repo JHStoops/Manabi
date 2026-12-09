@@ -18,6 +18,8 @@ import type {
   ReviewExercise,
   ReviewSession,
   StudyListCompletion,
+  StorySession,
+  StoryCompletion,
   StudyListSession,
   TestOutCompletion,
   TestOutSession,
@@ -31,7 +33,7 @@ import type {
  * FR-024, FR-057: the player also plays a unit test-out or challenge, which have no teaching
  * cards. FR-224: and an author's preview, which has no session id and whose completion is only
  * its accuracy. FR-094: and a drill on one item. FR-245: and a topic session. FR-246: and a
- * practice mode session. FR-248: and a component session. FR-250: and a study list session. FR-252: and a character practice session. FR-254: and a listening session.
+ * practice mode session. FR-248: and a component session. FR-250: and a study list session. FR-252: and a character practice session. FR-253: and a story's questions. FR-254: and a listening session.
  */
 export type PlayerSession =
   | LessonSession
@@ -43,6 +45,7 @@ export type PlayerSession =
   | TopicSession
   | PracticeModeSession
   | StudyListSession
+  | StorySession
   | ComponentSession
   | ListeningSession
   | CharacterPracticeSession;
@@ -54,6 +57,7 @@ export type PlayerCompletion =
   | TopicCompletion
   | PracticeModeCompletion
   | StudyListCompletion
+  | StoryCompletion
   | ComponentCompletion
   | ListeningCompletion
   | CharacterPracticeCompletion

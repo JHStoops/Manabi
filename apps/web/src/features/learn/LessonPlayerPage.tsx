@@ -472,6 +472,7 @@ export default function LessonPlayerPage({
   challenge = false,
   drill = false,
   topic = false,
+  story = false,
   practice = false,
   studyList = false,
   component = false,
@@ -487,6 +488,8 @@ export default function LessonPlayerPage({
   drill?: boolean;
   /** FR-245: plays a topic session at /topic/:topicKey; leaving goes back where it started. */
   topic?: boolean;
+  /** FR-253: plays a story's questions at /story/:storyKey; leaving goes back to the story. */
+  story?: boolean;
   /** FR-246: plays a practice mode session at /practice/:courseId/:modeId; leaving goes back. */
   practice?: boolean;
   /** FR-250: plays a study list session at /study-list/:listId; leaving goes back. */
@@ -506,6 +509,7 @@ export default function LessonPlayerPage({
     unitId = '',
     itemKey = '',
     topicKey = '',
+    storyKey = '',
     courseId = '',
     modeId = '',
     listId = '',
@@ -554,38 +558,43 @@ export default function LessonPlayerPage({
               params: { path: { key: topicKey } },
               body: {},
             })
-          : practice
-            ? api.POST('/api/v1/courses/{id}/practice-modes/{mode}/session', {
-                params: { path: { id: courseId, mode: modeId } },
-                body: pickedOptions ? { options: pickedOptions.split(',') } : {},
+          : story
+            ? api.POST('/api/v1/stories/{key}/session', {
+                params: { path: { key: storyKey } },
+                body: {},
               })
-            : studyList
-              ? api.POST('/api/v1/study-lists/{id}/practice', {
-                  params: { path: { id: listId } },
-                  body: {},
+            : practice
+              ? api.POST('/api/v1/courses/{id}/practice-modes/{mode}/session', {
+                  params: { path: { id: courseId, mode: modeId } },
+                  body: pickedOptions ? { options: pickedOptions.split(',') } : {},
                 })
-              : component
-                ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
-                    params: { path: { id: courseId, component: componentKey } },
+              : studyList
+                ? api.POST('/api/v1/study-lists/{id}/practice', {
+                    params: { path: { id: listId } },
                     body: {},
                   })
-                : listening
-                  ? api.POST('/api/v1/courses/{id}/listening-session', {
-                      params: { path: { id: courseId } },
-                      body: { levels: pickedLevels?.split(',') ?? [] },
+                : component
+                  ? api.POST('/api/v1/courses/{id}/components/{component}/session', {
+                      params: { path: { id: courseId, component: componentKey } },
+                      body: {},
                     })
-                  : characters
-                    ? api.POST('/api/v1/courses/{id}/character-practice/{script}/session', {
-                        params: { path: { id: courseId, script } },
-                        body: {},
+                  : listening
+                    ? api.POST('/api/v1/courses/{id}/listening-session', {
+                        params: { path: { id: courseId } },
+                        body: { levels: pickedLevels?.split(',') ?? [] },
                       })
-                    : preview
-                      ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-                      : challenge
-                        ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                        : unitId
-                          ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                          : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+                    : characters
+                      ? api.POST('/api/v1/courses/{id}/character-practice/{script}/session', {
+                          params: { path: { id: courseId, script } },
+                          body: {},
+                        })
+                      : preview
+                        ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+                        : challenge
+                          ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                          : unitId
+                            ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                            : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -607,6 +616,7 @@ export default function LessonPlayerPage({
     unitId,
     itemKey,
     topicKey,
+    storyKey,
     courseId,
     modeId,
     listId,
@@ -619,6 +629,7 @@ export default function LessonPlayerPage({
     challenge,
     drill,
     topic,
+    story,
     practice,
     studyList,
     component,
@@ -916,6 +927,15 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'storyTitle' in session) {
+    // FR-253: nothing to teach first; the beyond note was shown on the story itself.
+    content = (
+      <>
+        <h1>{t('stories.sessionTitle', { story: session.storyTitle })}</h1>
+        <p>{t('stories.intro', { count: session.exercises.length })}</p>
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'studyList' in session) {
     // FR-250, owner decision on #293: only learned items, so no teaching cards and no note.
     content = (
@@ -1184,6 +1204,7 @@ export default function LessonPlayerPage({
               ? t('challenge.done')
               : 'itemKey' in completion ||
                   'topicKey' in completion ||
+                  'storyKey' in completion ||
                   'modeId' in completion ||
                   'studyListId' in completion ||
                   'component' in completion ||
@@ -1224,17 +1245,19 @@ export default function LessonPlayerPage({
         ? (from ?? '/library')
         : topic
           ? (from ?? '/library/topics')
-          : practice
-            ? (from ?? '/library')
-            : studyList
-              ? (from ?? '/library/lists')
-              : component
-                ? (from ?? '/library/components')
-                : listening
-                  ? (from ?? '/library')
-                  : characters
-                    ? (from ?? '/library/kanji')
-                    : '/learn';
+          : story
+            ? `/library/stories/${encodeURIComponent(storyKey)}`
+            : practice
+              ? (from ?? '/library')
+              : studyList
+                ? (from ?? '/library/lists')
+                : component
+                  ? (from ?? '/library/components')
+                  : listening
+                    ? (from ?? '/library')
+                    : characters
+                      ? (from ?? '/library/kanji')
+                      : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);
@@ -1281,7 +1304,7 @@ export default function LessonPlayerPage({
       <LibraryLinksContext.Provider value={false}>
         <Screen onKeyDown={onKeyDown}>
           <Top>
-            <Close to={exit} aria-label={t('player.close')}>
+            <Close to={exit} replace={story} aria-label={t('player.close')}>
               <span aria-hidden="true">{icons.close}</span>
             </Close>
             {session && (
@@ -1371,7 +1394,9 @@ export default function LessonPlayerPage({
             </Action>
           )}
           {(phase === 'results' || (review && phase === 'completing')) && (
-            <DoneLink to={exit}>{t('player.done')}</DoneLink>
+            <DoneLink to={exit} replace={story}>
+              {t('player.done')}
+            </DoneLink>
           )}
         </Screen>
       </LibraryLinksContext.Provider>

@@ -1873,7 +1873,7 @@ export interface paths {
               /** @enum {string} */
               format: 'manabi-export';
               /** @enum {number} */
-              version: 2;
+              version: 3;
               /** Format: date-time */
               exportedAt: string;
               profile: {
@@ -1982,6 +1982,12 @@ export interface paths {
                 /** Format: date-time */
                 createdAt: string;
                 items: string[];
+              }[];
+              storyProgress: {
+                story: string;
+                position: number;
+                /** Format: date-time */
+                updatedAt: string;
               }[];
             };
           };
@@ -4051,6 +4057,28 @@ export interface paths {
                     threshold: number;
                   }[];
                   component: string;
+                }
+              | {
+                  accuracy: number;
+                  xpEarned: number;
+                  totalXp: number;
+                  level: number;
+                  achievements: {
+                    key: string;
+                    language: string | null;
+                    /** @enum {string} */
+                    group:
+                      | 'streak'
+                      | 'characters'
+                      | 'words'
+                      | 'grammar'
+                      | 'course'
+                      | 'effort'
+                      | 'drawing';
+                    title: string;
+                    threshold: number;
+                  }[];
+                  storyKey: string;
                 }
               | {
                   accuracy: number;
@@ -7337,6 +7365,695 @@ export interface paths {
               id: number;
               topicKey: string;
               topicTitle: string;
+              /** Format: date-time */
+              expiresAt: string;
+              plugin: string;
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * The stories of the caller's enrolled courses, in path order
+     * @description `beyond` says where the path recommends a story the caller has not reached; nothing is locked.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              stories: {
+                key: string;
+                courseId: number;
+                title: string;
+                icon: string | null;
+                levelCode: string;
+                beyond: {
+                  levelCode: string;
+                  unitTitle: string;
+                } | null;
+                sentenceCount: number;
+                position: number;
+                questionCount: number;
+                credit: {
+                  source: string;
+                  licence: string;
+                  /** Format: uri */
+                  url?: string;
+                };
+              }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stories/{key}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * A story's sentences with tiles and translations, and the caller's position
+     * @description 404 when the story is archived or not in a course the caller is enrolled in. `learnedItems` are the story's items at stage 4 or above, for "learned" furigana.
+     */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          key: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              key: string;
+              courseId: number;
+              title: string;
+              icon: string | null;
+              levelCode: string;
+              beyond: {
+                levelCode: string;
+                unitTitle: string;
+              } | null;
+              sentenceCount: number;
+              position: number;
+              questionCount: number;
+              credit: {
+                source: string;
+                licence: string;
+                /** Format: uri */
+                url?: string;
+              };
+              plugin: string;
+              paragraphs: {
+                id: number;
+                text: string;
+                translation: string;
+                tiles: {
+                  surface: string;
+                  base: string;
+                  reading: string;
+                  itemId?: number | null;
+                  /** @enum {boolean} */
+                  pattern?: true;
+                }[];
+              }[][];
+              learnedItems: {
+                id: number;
+                courseId: number;
+                key: string;
+                type: string;
+                levelCode: string | null;
+                data: {
+                  [key: string]: unknown;
+                };
+                overrides: {
+                  [key: string]: unknown;
+                };
+                source: string | null;
+                datasetVersion: string | null;
+                /** Format: date-time */
+                archivedAt: string | null;
+              }[];
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stories/{key}/progress': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Save how far the caller has read a story
+     * @description Keeps the furthest sentence count, at most the story's sentence count. Reading adds no review entries or path progress.
+     */
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          key: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': {
+            position: number;
+          };
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              position: number;
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/stories/{key}/session': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start a story's comprehension questions, or resume the unexpired session
+     * @description One multiple-choice exercise per question. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time returns it. 409 when the story has no questions.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          key: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': Record<string, never> | null;
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              teachingCards: {
+                item: {
+                  id: number;
+                  courseId: number;
+                  key: string;
+                  type: string;
+                  levelCode: string | null;
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  overrides: {
+                    [key: string]: unknown;
+                  };
+                  source: string | null;
+                  datasetVersion: string | null;
+                  /** Format: date-time */
+                  archivedAt: string | null;
+                };
+                /** @default [] */
+                examples: {
+                  /** @default null */
+                  sentenceId: number | null;
+                  text: string;
+                  translation: string;
+                  tiles: {
+                    surface: string;
+                    base: string;
+                    reading: string;
+                    itemId?: number | null;
+                    /** @enum {boolean} */
+                    pattern?: true;
+                  }[];
+                  /** @default null */
+                  credit: {
+                    source: string;
+                    attribution: {
+                      sentence: {
+                        sourceId: string;
+                        owner: string | null;
+                        /** Format: uri */
+                        url: string;
+                        licence: string;
+                        datasetVersion: string;
+                      };
+                      translation: {
+                        sourceId: string;
+                        owner: string | null;
+                        /** Format: uri */
+                        url: string;
+                        licence: string;
+                        datasetVersion: string;
+                      };
+                      otherTranslationIds?: string[];
+                    };
+                    edited: boolean;
+                    translationEdited: boolean;
+                  } | null;
+                }[];
+                /** @default [] */
+                words: {
+                  id: number;
+                  courseId: number;
+                  key: string;
+                  type: string;
+                  levelCode: string | null;
+                  data: {
+                    [key: string]: unknown;
+                  };
+                  overrides: {
+                    [key: string]: unknown;
+                  };
+                  source: string | null;
+                  datasetVersion: string | null;
+                  /** Format: date-time */
+                  archivedAt: string | null;
+                }[];
+                /** @default false */
+                strokeAnimation: boolean;
+                /**
+                 * @default null
+                 * @enum {string|null}
+                 */
+                facet: 'meaning' | 'reading' | null;
+                /** @default 0 */
+                before: number;
+                /** @default false */
+                refresher: boolean;
+              }[];
+              exercises: {
+                type: string;
+                payload: {
+                  [key: string]: unknown;
+                };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
+                };
+              }[];
+              /** @enum {boolean} */
+              story: true;
+              id: number;
+              storyKey: string;
+              storyTitle: string;
               /** Format: date-time */
               expiresAt: string;
               plugin: string;

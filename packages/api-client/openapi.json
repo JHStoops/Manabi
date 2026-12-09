@@ -2616,7 +2616,7 @@
                   "type": "object",
                   "properties": {
                     "format": { "type": "string", "enum": ["manabi-export"] },
-                    "version": { "type": "number", "enum": [2] },
+                    "version": { "type": "number", "enum": [3] },
                     "exportedAt": {
                       "type": "string",
                       "format": "date-time",
@@ -2904,6 +2904,27 @@
                         "required": ["course", "name", "createdAt", "items"],
                         "additionalProperties": false
                       }
+                    },
+                    "storyProgress": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "story": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "updatedAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": ["story", "position", "updatedAt"],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -2917,7 +2938,8 @@
                     "itemStages",
                     "xpHistory",
                     "notes",
-                    "studyLists"
+                    "studyLists",
+                    "storyProgress"
                   ],
                   "additionalProperties": false
                 }
@@ -5751,7 +5773,7 @@
                 "type": "object",
                 "properties": {
                   "responses": {
-                    "minItems": 10,
+                    "minItems": 1,
                     "maxItems": 15,
                     "type": "array",
                     "items": {
@@ -6509,6 +6531,63 @@
                         "level",
                         "achievements",
                         "component"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "accuracy": { "type": "integer", "minimum": 0, "maximum": 100 },
+                        "xpEarned": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "totalXp": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                        "level": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+                        "achievements": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                              "language": {
+                                "nullable": true,
+                                "type": "string",
+                                "pattern": "^[a-z]{2,3}$"
+                              },
+                              "group": {
+                                "type": "string",
+                                "enum": [
+                                  "streak",
+                                  "characters",
+                                  "words",
+                                  "grammar",
+                                  "course",
+                                  "effort",
+                                  "drawing"
+                                ]
+                              },
+                              "title": { "type": "string", "minLength": 1 },
+                              "threshold": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["key", "language", "group", "title", "threshold"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "storyKey": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" }
+                      },
+                      "required": [
+                        "accuracy",
+                        "xpEarned",
+                        "totalXp",
+                        "level",
+                        "achievements",
+                        "storyKey"
                       ],
                       "additionalProperties": false
                     },
@@ -11782,6 +11861,1151 @@
                     "id",
                     "topicKey",
                     "topicTitle",
+                    "expiresAt",
+                    "plugin"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stories": {
+      "get": {
+        "summary": "The stories of the caller's enrolled courses, in path order",
+        "tags": ["library"],
+        "description": "`beyond` says where the path recommends a story the caller has not reached; nothing is locked.",
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "stories": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "courseId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "title": { "type": "string", "minLength": 1 },
+                          "icon": { "nullable": true, "type": "string", "minLength": 1 },
+                          "levelCode": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                          },
+                          "beyond": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "levelCode": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                              },
+                              "unitTitle": { "type": "string" }
+                            },
+                            "required": ["levelCode", "unitTitle"],
+                            "additionalProperties": false
+                          },
+                          "sentenceCount": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "position": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "questionCount": { "type": "integer", "minimum": 0, "maximum": 5 },
+                          "credit": {
+                            "type": "object",
+                            "properties": {
+                              "source": { "type": "string", "minLength": 1 },
+                              "licence": { "type": "string", "minLength": 1 },
+                              "url": { "type": "string", "format": "uri" }
+                            },
+                            "required": ["source", "licence"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "courseId",
+                          "title",
+                          "icon",
+                          "levelCode",
+                          "beyond",
+                          "sentenceCount",
+                          "position",
+                          "questionCount",
+                          "credit"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": ["stories"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stories/{key}": {
+      "get": {
+        "summary": "A story's sentences with tiles and translations, and the caller's position",
+        "tags": ["library"],
+        "description": "404 when the story is archived or not in a course the caller is enrolled in. `learnedItems` are the story's items at stage 4 or above, for \"learned\" furigana.",
+        "parameters": [
+          {
+            "schema": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+            "in": "path",
+            "name": "key",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                    "courseId": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    },
+                    "title": { "type": "string", "minLength": 1 },
+                    "icon": { "nullable": true, "type": "string", "minLength": 1 },
+                    "levelCode": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                    },
+                    "beyond": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "levelCode": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                        },
+                        "unitTitle": { "type": "string" }
+                      },
+                      "required": ["levelCode", "unitTitle"],
+                      "additionalProperties": false
+                    },
+                    "sentenceCount": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "position": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                    "questionCount": { "type": "integer", "minimum": 0, "maximum": 5 },
+                    "credit": {
+                      "type": "object",
+                      "properties": {
+                        "source": { "type": "string", "minLength": 1 },
+                        "licence": { "type": "string", "minLength": 1 },
+                        "url": { "type": "string", "format": "uri" }
+                      },
+                      "required": ["source", "licence"],
+                      "additionalProperties": false
+                    },
+                    "plugin": { "type": "string" },
+                    "paragraphs": {
+                      "type": "array",
+                      "items": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "exclusiveMinimum": true,
+                              "maximum": 9007199254740991
+                            },
+                            "text": { "type": "string", "minLength": 1 },
+                            "translation": { "type": "string", "minLength": 1 },
+                            "tiles": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "surface": { "type": "string", "minLength": 1 },
+                                  "base": { "type": "string", "minLength": 1 },
+                                  "reading": { "type": "string", "minLength": 1 },
+                                  "itemId": {
+                                    "nullable": true,
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "exclusiveMinimum": true,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "pattern": { "type": "boolean", "enum": [true] }
+                                },
+                                "required": ["surface", "base", "reading"],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": ["id", "text", "translation", "tiles"],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "learnedItems": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "courseId": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "exclusiveMinimum": true,
+                            "maximum": 9007199254740991
+                          },
+                          "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "levelCode": {
+                            "nullable": true,
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                          },
+                          "data": { "type": "object", "additionalProperties": {} },
+                          "overrides": { "type": "object", "additionalProperties": {} },
+                          "source": { "nullable": true, "type": "string", "minLength": 1 },
+                          "datasetVersion": { "nullable": true, "type": "string", "minLength": 1 },
+                          "archivedAt": {
+                            "nullable": true,
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "courseId",
+                          "key",
+                          "type",
+                          "levelCode",
+                          "data",
+                          "overrides",
+                          "source",
+                          "datasetVersion",
+                          "archivedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "courseId",
+                    "title",
+                    "icon",
+                    "levelCode",
+                    "beyond",
+                    "sentenceCount",
+                    "position",
+                    "questionCount",
+                    "credit",
+                    "plugin",
+                    "paragraphs",
+                    "learnedItems"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stories/{key}/progress": {
+      "put": {
+        "summary": "Save how far the caller has read a story",
+        "tags": ["library"],
+        "description": "Keeps the furthest sentence count, at most the story's sentence count. Reading adds no review entries or path progress.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "position": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                },
+                "required": ["position"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+            "in": "path",
+            "name": "key",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "position": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+                  },
+                  "required": ["position"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stories/{key}/session": {
+      "post": {
+        "summary": "Start a story's comprehension questions, or resume the unexpired session",
+        "tags": ["library"],
+        "description": "One multiple-choice exercise per question. Completed through POST /lesson-sessions/:id/complete with drill XP; no review answers or path progress. A session is kept for 24 hours; starting again within that time returns it. 409 when the story has no questions.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "nullable": true, "type": "object", "properties": {} }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+            "in": "path",
+            "name": "key",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "teachingCards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "item": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              },
+                              "courseId": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              },
+                              "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                              "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                              "levelCode": {
+                                "nullable": true,
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                              },
+                              "data": { "type": "object", "additionalProperties": {} },
+                              "overrides": { "type": "object", "additionalProperties": {} },
+                              "source": { "nullable": true, "type": "string", "minLength": 1 },
+                              "datasetVersion": {
+                                "nullable": true,
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "archivedAt": {
+                                "nullable": true,
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "courseId",
+                              "key",
+                              "type",
+                              "levelCode",
+                              "data",
+                              "overrides",
+                              "source",
+                              "datasetVersion",
+                              "archivedAt"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "examples": {
+                            "default": [],
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "sentenceId": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "text": { "type": "string", "minLength": 1 },
+                                "translation": { "type": "string", "minLength": 1 },
+                                "tiles": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "surface": { "type": "string", "minLength": 1 },
+                                      "base": { "type": "string", "minLength": 1 },
+                                      "reading": { "type": "string", "minLength": 1 },
+                                      "itemId": {
+                                        "nullable": true,
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "exclusiveMinimum": true,
+                                        "maximum": 9007199254740991
+                                      },
+                                      "pattern": { "type": "boolean", "enum": [true] }
+                                    },
+                                    "required": ["surface", "base", "reading"],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "credit": {
+                                  "default": null,
+                                  "nullable": true,
+                                  "type": "object",
+                                  "properties": {
+                                    "source": { "type": "string", "minLength": 1 },
+                                    "attribution": {
+                                      "type": "object",
+                                      "properties": {
+                                        "sentence": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "translation": {
+                                          "type": "object",
+                                          "properties": {
+                                            "sourceId": { "type": "string", "minLength": 1 },
+                                            "owner": {
+                                              "nullable": true,
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "url": { "type": "string", "format": "uri" },
+                                            "licence": { "type": "string", "minLength": 1 },
+                                            "datasetVersion": { "type": "string", "minLength": 1 }
+                                          },
+                                          "required": [
+                                            "sourceId",
+                                            "owner",
+                                            "url",
+                                            "licence",
+                                            "datasetVersion"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "otherTranslationIds": {
+                                          "type": "array",
+                                          "items": { "type": "string", "minLength": 1 }
+                                        }
+                                      },
+                                      "required": ["sentence", "translation"],
+                                      "additionalProperties": false
+                                    },
+                                    "edited": { "type": "boolean" },
+                                    "translationEdited": { "type": "boolean" }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "attribution",
+                                    "edited",
+                                    "translationEdited"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": ["sentenceId", "text", "translation", "tiles", "credit"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "words": {
+                            "default": [],
+                            "maxItems": 3,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "courseId": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "exclusiveMinimum": true,
+                                  "maximum": 9007199254740991
+                                },
+                                "key": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                                "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                                "levelCode": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$"
+                                },
+                                "data": { "type": "object", "additionalProperties": {} },
+                                "overrides": { "type": "object", "additionalProperties": {} },
+                                "source": { "nullable": true, "type": "string", "minLength": 1 },
+                                "datasetVersion": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "archivedAt": {
+                                  "nullable": true,
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "courseId",
+                                "key",
+                                "type",
+                                "levelCode",
+                                "data",
+                                "overrides",
+                                "source",
+                                "datasetVersion",
+                                "archivedAt"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "strokeAnimation": { "default": false, "type": "boolean" },
+                          "facet": {
+                            "default": null,
+                            "nullable": true,
+                            "type": "string",
+                            "enum": ["meaning", "reading"]
+                          },
+                          "before": {
+                            "default": 0,
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "refresher": { "default": false, "type": "boolean" }
+                        },
+                        "required": [
+                          "item",
+                          "examples",
+                          "words",
+                          "strokeAnimation",
+                          "facet",
+                          "before",
+                          "refresher"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "exercises": {
+                      "minItems": 1,
+                      "maxItems": 5,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                          "payload": { "type": "object", "additionalProperties": {} },
+                          "answerClip": {
+                            "type": "object",
+                            "properties": {
+                              "type": { "type": "string", "enum": ["item", "sentence"] },
+                              "id": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "exclusiveMinimum": true,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": ["type", "id"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": ["type", "payload"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "story": { "type": "boolean", "enum": [true] },
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    },
+                    "storyKey": { "type": "string", "maxLength": 200, "pattern": "^\\S+$" },
+                    "storyTitle": { "type": "string", "minLength": 1 },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "plugin": { "type": "string" }
+                  },
+                  "required": [
+                    "teachingCards",
+                    "exercises",
+                    "story",
+                    "id",
+                    "storyKey",
+                    "storyTitle",
                     "expiresAt",
                     "plugin"
                   ],

@@ -35,6 +35,12 @@ const ID_ROUTES: Record<string, string> = {
   'POST /items/:key/drill': 'course content; starts a session for the caller',
   'GET /topics/:key': "FR-245: course topic; counts and stages are the caller's own",
   'POST /topics/:key/session': 'FR-245: course topic; starts a session for the caller',
+  'GET /stories/:key':
+    "FR-253: course story; the position is the caller's own, 404 unless enrolled (stories.test.ts)",
+  'PUT /stories/:key/progress':
+    "FR-253: writes only the caller's own position, 404 unless enrolled (stories.test.ts)",
+  'POST /stories/:key/session':
+    "FR-253: course story; starts or resumes only the caller's own session, 404 unless enrolled (stories.test.ts)",
   'GET /courses/:id/components':
     "FR-248: a course; learned counts are the caller's own, 404 unless enrolled",
   'GET /courses/:id/components/:component':

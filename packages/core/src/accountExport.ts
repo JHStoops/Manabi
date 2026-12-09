@@ -18,7 +18,7 @@ import { learnerSettingsSchema } from './settings';
 export const accountExportSchema = z
   .object({
     format: z.literal('manabi-export'),
-    version: z.literal(2),
+    version: z.literal(3),
     exportedAt: timestampSchema,
     profile: z
       .object({
@@ -88,6 +88,16 @@ export const accountExportSchema = z
           name: nonEmptyTextSchema,
           createdAt: timestampSchema,
           items: z.array(stableKeySchema),
+        })
+        .strict(),
+    ),
+    /** FR-253 (version 3): how far the learner has read each story, in sentences. */
+    storyProgress: z.array(
+      z
+        .object({
+          story: stableKeySchema,
+          position: z.number().int().min(0),
+          updatedAt: timestampSchema,
         })
         .strict(),
     ),

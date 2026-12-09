@@ -7,6 +7,7 @@ import type {
   LessonType,
   PracticeModeState,
   SentenceCredit,
+  StoryState,
   StudyListState,
   TestOutState,
   TopicState,
@@ -866,7 +867,7 @@ export function listSentences(
       CROSS JOIN LATERAL (SELECT EXISTS (SELECT 1 FROM sentence_items si
                                           WHERE si.sentence_id = s.id
                                             AND si.item_id = ANY ($3::bigint[])) AS linked) l
-      WHERE s.course_id = $1 AND s.archived_at IS NULL
+      WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
         AND s.challenge_override IS NOT TRUE
         AND (s.vocab_level_code IS NULL OR s.vocab_level_code IN (SELECT level_code FROM allowed))
         AND (s.grammar_level_code IS NULL
@@ -999,5 +1000,69 @@ export function listSentencesByIds(
     `SELECT id, text, tokens, translation, grammar FROM sentences
       WHERE id = ANY($1::bigint[]) ORDER BY id`,
     [sentenceIds],
+  );
+}
+
+/** FR-253: an active story, with its course's language plugin and its questions. */
+export interface StoryContextRow {
+  id: number;
+  key: string;
+  title: string;
+  course_id: number;
+  plugin: string;
+  questions: { prompt: string; answer: string; wrong: string[] }[];
+}
+
+const STORY = `SELECT st.id, st.key, st.title, st.course_id, c.plugin, st.questions
+       FROM stories st JOIN courses c ON c.id = st.course_id`;
+
+export function findStory(db: Queryable, key: string): Promise<StoryContextRow | null> {
+  return queryOne(db, `${STORY} WHERE st.key = $1 AND st.archived_at IS NULL`, [key]);
+}
+
+/** A story session's story, archived or not (the session may outlive it). */
+export function findStoryById(db: Queryable, id: number): Promise<StoryContextRow | null> {
+  return queryOne(db, `${STORY} WHERE st.id = $1`, [id]);
+}
+
+/** Serializes story session start-or-resume per learner and story, so two starts make one. */
+export async function lockStorySessions(db: Queryable, userId: number, storyId: number) {
+  await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `story_session:${userId}:${storyId}`,
+  ]);
+}
+
+/** FR-253, FR-050: the learner's newest unexpired session on the story, kept 24 more hours. */
+export function resumeOpenStorySession(
+  db: Queryable,
+  userId: number,
+  storyId: number,
+): Promise<LessonSessionRow | null> {
+  return queryOne<LessonSessionRow>(
+    db,
+    `UPDATE lesson_sessions
+        SET expires_at = now() + interval '24 hours', updated_at = now()
+      WHERE id = (SELECT id FROM lesson_sessions
+                   WHERE user_id = $1 AND story_id = $2 AND expires_at > now()
+                   ORDER BY id DESC
+                   LIMIT 1)
+      RETURNING *`,
+    [userId, storyId],
+  );
+}
+
+/** FR-253, FR-050: a new story session, resumable for 24 hours. */
+export function insertStorySession(
+  db: Queryable,
+  userId: number,
+  storyId: number,
+  state: StoryState,
+): Promise<LessonSessionRow> {
+  return insertReturning<LessonSessionRow>(
+    db,
+    `INSERT INTO lesson_sessions (user_id, story_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
+     RETURNING *`,
+    [userId, storyId, state],
   );
 }

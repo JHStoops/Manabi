@@ -51,7 +51,13 @@ describeWithDb('account data API', () => {
   }
 
   /** One row in every exported section (and in the other per-user tables) for `userId`. */
-  async function seedActivity(userId: number, courseId: number, itemId: number, lessonId: number) {
+  async function seedActivity(
+    userId: number,
+    courseId: number,
+    itemId: number,
+    lessonId: number,
+    storyId: number,
+  ) {
     await sql(`INSERT INTO enrollments (user_id, course_id) VALUES ($1, $2)`, [userId, courseId]);
     await sql(
       `INSERT INTO lesson_progress (user_id, lesson_id, completed_at, best_accuracy)
@@ -98,23 +104,34 @@ describeWithDb('account data API', () => {
       list!.id,
       itemId,
     ]);
+    // FR-253: how far the learner has read a story.
+    await sql(`INSERT INTO story_progress (user_id, story_id, position) VALUES ($1, $2, 2)`, [
+      userId,
+      storyId,
+    ]);
   }
 
   async function seedContent() {
     const courseId = await seedCourse(pool());
     const [itemId] = await seedItems(pool(), courseId, 1);
     const { lessonId } = await seedLesson(pool(), courseId);
-    return { courseId, itemId: itemId!, lessonId };
+    const [story] = await sql<{ id: number }>(
+      `INSERT INTO stories (course_id, key, title, recommended_unit_id, source, licence)
+       SELECT $1, 'ja-en:story:water', 'Water', unit_id, 'Manabi', 'CC0' FROM lessons WHERE id = $2
+       RETURNING id`,
+      [courseId, lessonId],
+    );
+    return { courseId, itemId: itemId!, lessonId, storyId: story!.id };
   }
 
   const deleteMe = (session: object, password: string) =>
     app.inject({ method: 'DELETE', url: '/api/v1/me', payload: { password }, ...session });
 
   it('exports every DR-10 section in the documented format, and only the caller’s data', async () => {
-    const { courseId, itemId, lessonId } = await seedContent();
+    const { courseId, itemId, lessonId, storyId } = await seedContent();
     const ann = await signIn('ann');
     const bob = await signIn('bob');
-    await seedActivity(ann.userId, courseId, itemId, lessonId);
+    await seedActivity(ann.userId, courseId, itemId, lessonId, storyId);
 
     const response = await app.inject({ method: 'GET', url: '/api/v1/me/export', ...ann.session });
     expect(response.statusCode).toBe(200);
@@ -142,9 +159,12 @@ describeWithDb('account data API', () => {
     expect(data.notes).toEqual([
       expect.objectContaining({ item: 'ja:word:1', body: 'a mnemonic' }),
     ]);
-    expect(data.version).toBe(2);
+    expect(data.version).toBe(3);
     expect(data.studyLists).toEqual([
       { course: 'ja-en', name: 'My list', createdAt: expect.any(String), items: ['ja:word:1'] },
+    ]);
+    expect(data.storyProgress).toEqual([
+      { story: 'ja-en:story:water', position: 2, updatedAt: expect.any(String) },
     ]);
 
     // NFR-14: Bob's export holds none of Ann's rows.
@@ -159,17 +179,18 @@ describeWithDb('account data API', () => {
       'xpHistory',
       'notes',
       'studyLists',
+      'storyProgress',
     ] as const) {
       expect(other[section]).toEqual([]);
     }
   });
 
   it('deletes the account so that only its anonymized answer reports remain (DR-07)', async () => {
-    const { courseId, itemId, lessonId } = await seedContent();
+    const { courseId, itemId, lessonId, storyId } = await seedContent();
     const ann = await signIn('ann');
     const bob = await signIn('bob');
-    await seedActivity(ann.userId, courseId, itemId, lessonId);
-    await seedActivity(bob.userId, courseId, itemId, lessonId);
+    await seedActivity(ann.userId, courseId, itemId, lessonId, storyId);
+    await seedActivity(bob.userId, courseId, itemId, lessonId, storyId);
     await sql(`INSERT INTO follows (follower_id, followee_id) VALUES ($1, $2), ($2, $1)`, [
       ann.userId,
       bob.userId,
@@ -236,6 +257,9 @@ describeWithDb('account data API', () => {
     // FR-250: Ann's lists and their items are gone; Bob's stay.
     expect(await sql(`SELECT user_id FROM study_lists`)).toEqual([{ user_id: bob.userId }]);
     expect(await sql(`SELECT 1 FROM study_list_items`)).toHaveLength(1);
+    // FR-253: Ann's reading positions are gone, Bob's stay, and the story itself is content.
+    expect(await sql(`SELECT user_id FROM story_progress`)).toEqual([{ user_id: bob.userId }]);
+    expect(await sql(`SELECT 1 FROM stories`)).toHaveLength(1);
   });
 
   it('refuses to delete the only enabled admin, and allows it once another exists', async () => {

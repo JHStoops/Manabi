@@ -7,7 +7,7 @@ import { loadConfig } from './config';
 import { createPool } from './db/pool';
 import { AppError } from './errors';
 import { createAdmin } from './modules/auth/service';
-import { lintPack } from './modules/content/lint';
+import { lintPack, lintWarnings } from './modules/content/lint';
 import { readPack, writePack } from './modules/content/packFiles';
 import { rebuildXpTotals } from './modules/courses/service';
 import { exportPack, importPack } from './modules/content/service';
@@ -133,6 +133,8 @@ async function lint(dir: string): Promise<void> {
     if (!pool) console.error('DATABASE_URL is not set: skipping the database checks');
     const problems = await lintPack(dir, pool);
     for (const problem of problems) console.log(problem);
+    // FR-253: warnings do not count toward the exit code.
+    for (const warning of await lintWarnings(dir)) console.log(warning);
     console.error(`${dir}: ${problems.length} problem(s)`);
     if (problems.length > 0) process.exitCode = 1;
   } finally {

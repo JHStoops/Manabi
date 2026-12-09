@@ -163,7 +163,8 @@ export function listExampleSentences(
               'attribution', s.attribution, 'edited', s.edited,
               'translationEdited', s.translation_edited) END AS credit
        FROM sentences s
-      WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.review_status <> 'flagged'
+      WHERE s.course_id = $1 AND s.archived_at IS NULL AND s.story_id IS NULL
+        AND s.review_status <> 'flagged'
         AND (s.grammar ? $3
              OR EXISTS (SELECT 1 FROM sentence_items si JOIN uses u ON u.item_id = si.item_id
                          WHERE si.sentence_id = s.id))

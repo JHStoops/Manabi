@@ -9,10 +9,11 @@ import {
   packGrammarFrontMatterSchema,
   packItemsFileSchema,
   packSentencesFileSchema,
+  packStorySchema,
   packSupplementaryWordsFileSchema,
   packUnitSchema,
 } from '@manabi/core';
-import type { ContentPack } from '@manabi/core';
+import type { ContentPack, PackStory } from '@manabi/core';
 
 // Reads and writes content pack directories (SDD section 4). Schema errors name the file and the
 // path inside it. Packs carry no recordings (#274, FR-227); those are uploads on the server.
@@ -147,6 +148,12 @@ export async function readPack(dir: string): Promise<ContentPack> {
     origins.set(item, origins.get(front)!);
     pack.items.push(item);
   }
+  // FR-253: always an array, empty when the pack has no stories.
+  const stories: PackStory[] = [];
+  for (const file of await listFiles(dir, 'stories', '.yaml')) {
+    const story = check(file, await read(file), packStorySchema);
+    if (story) stories.push(story);
+  }
   const sentences = (await readOr('sentences.yaml', '[]'))!;
   pack.sentences = check('sentences.yaml', sentences, packSentencesFileSchema) ?? [];
   const blocked = (await readOr('lists/blocked-words.yaml', '[]'))!;
@@ -161,7 +168,7 @@ export async function readPack(dir: string): Promise<ContentPack> {
     );
   }
   if (problems.length > 0 || !course) throw new ContentPackError(problems);
-  return { course, ...pack };
+  return { course, ...pack, stories };
 }
 
 /** A file-name-safe slug from the last segment of a stable key. */
@@ -180,6 +187,7 @@ export async function writePack(dir: string, pack: ContentPack): Promise<void> {
     ['units', '.yaml'],
     ['items', '.yaml'],
     ['grammar', '.md'],
+    ['stories', '.yaml'],
   ] as const) {
     await mkdir(join(dir, sub), { recursive: true });
     for (const file of await listFiles(dir, sub, ext)) await rm(join(dir, file));
@@ -215,6 +223,10 @@ export async function writePack(dir: string, pack: ContentPack): Promise<void> {
   for (const [type, entries] of byType) {
     await writeFile(join(dir, 'items', `${type}.yaml`), toYaml(entries));
   }
+  // shortcut: two story keys with the same last segment overwrite one file; prefix a number as
+  // units do if authors reuse last segments across levels.
+  for (const story of pack.stories ?? [])
+    await writeFile(join(dir, 'stories', `${slug(story.key)}.yaml`), toYaml(story));
   await writeFile(join(dir, 'sentences.yaml'), toYaml(pack.sentences));
   await mkdir(join(dir, 'lists'), { recursive: true });
   await writeFile(join(dir, 'lists', 'blocked-words.yaml'), toYaml(pack.blockedWords));

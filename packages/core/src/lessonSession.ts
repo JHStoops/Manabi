@@ -271,10 +271,11 @@ export const lessonSessionIdParamsSchema = z.object({ id: idParamSchema });
  * FR-053: body of `POST /lesson-sessions/:id/complete`: the learner's response to each session
  * exercise, in session order, as answered before the retry round, or a skip marker for a
  * listening exercise (FR-134, FR-135). Any correctness the client adds is dropped; the server
- * re-grades.
+ * re-grades. At least 1: a story's questions (FR-253) are 1 to 5; completion checks the count
+ * against the session's exercises.
  */
 export const lessonCompletionRequestSchema = z.object({
-  responses: z.array(completionResponseSchema).min(LESSON_MIN_EXERCISES).max(LESSON_MAX_EXERCISES),
+  responses: z.array(completionResponseSchema).min(1).max(LESSON_MAX_EXERCISES),
 });
 export type LessonCompletionRequest = z.infer<typeof lessonCompletionRequestSchema>;
 

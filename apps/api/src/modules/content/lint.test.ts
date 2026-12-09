@@ -1,10 +1,13 @@
+import { execFile } from 'node:child_process';
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { query, queryOne } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
-import { lintPack } from './lint';
-import { readPack } from './packFiles';
+import type { ContentPack } from '@manabi/core';
+import { withStory } from '../../test/stories';
+import { lintPack, lintWarnings } from './lint';
+import { readPack, writePack } from './packFiles';
 import { insertItem } from './queries';
 import type { JsonObject } from './rows';
 import { importPack } from './service';
@@ -431,4 +434,168 @@ describeWithDb('pack lint database checks', () => {
     // Without a database the file-only rule still applies.
     expect(await lintPack(dir, null)).toEqual([missing[0]]);
   });
+});
+
+// FR-253: stories in pack lint. Problems fail the lint; level warnings only print.
+describe('pack lint of stories', () => {
+  const STORY_FILE = 'stories/water.yaml';
+
+  /** The fixture with the water story; `edit` changes the pack before it is written. */
+  async function storyPack(edit: (pack: ContentPack) => void = () => {}): Promise<string> {
+    const dir = await fixture();
+    const pack = withStory(await readPack(dir));
+    edit(pack);
+    await writePack(dir, pack);
+    return dir;
+  }
+  const publishOrdering = (pack: ContentPack) => {
+    const ordering = pack.units.find((u) => u.key === 'ja-en:n5:ordering')!;
+    ordering.status = 'published';
+    for (const lesson of ordering.lessons) lesson.status = 'published';
+  };
+
+  it('passes a story whose items and grammar are taught by its recommended unit', async () => {
+    const dir = await storyPack(publishOrdering);
+    expect(await lintPack(dir, null)).toEqual([]);
+    expect(await lintWarnings(dir)).toEqual([]);
+  });
+
+  it('warns, without a problem, about items and grammar a published path does not teach yet', async () => {
+    // The ordering unit is a draft, so nothing teaches the story's items by its unit.
+    const dir = await storyPack();
+    expect(await lintPack(dir, null)).toEqual([]);
+    const warnings = await lintWarnings(dir);
+    const missing = (key: string, text: string) =>
+      expect.stringMatching(
+        new RegExp(
+          `^warning: ${STORY_FILE}:\\d+: story ja-en:story:water sentence "${text}": ${key} is not taught by ja-en:n5:ordering$`,
+        ),
+      );
+    expect(warnings).toEqual([
+      missing('ja:word:水:みず', '水です。'),
+      missing('ja:word:水:みず', '水をください。'),
+      missing('ja:grammar:wo-kudasai', '水をください。'),
+    ]);
+  });
+
+  it('warns only about what is missing: a lesson after the recommended unit does not count', async () => {
+    const dir = await storyPack((pack) => {
+      publishOrdering(pack);
+      // Grammar comes from a lesson of the same, published unit; drop it from the path order by
+      // putting the recommendation on the first unit.
+      pack.stories![0]!.recommendedFrom = 'ja-en:kana:hiragana';
+    });
+    expect(await lintWarnings(dir)).toHaveLength(3);
+    const draftLesson = await storyPack((pack) => {
+      publishOrdering(pack);
+      pack.units.find((u) => u.key === 'ja-en:n5:ordering')!.lessons[1]!.status = 'draft';
+    });
+    expect(await lintWarnings(draftLesson)).toEqual([
+      expect.stringContaining('ja:grammar:wo-kudasai is not taught by'),
+    ]);
+  });
+
+  it('reports story problems with the story file and line', async () => {
+    const unknownUnit = await storyPack((pack) => {
+      pack.stories![0]!.recommendedFrom = 'ja-en:n5:nope';
+    });
+    expect(await lintPack(unknownUnit, null)).toEqual([
+      `${STORY_FILE}:4: story ja-en:story:water: unknown unit ja-en:n5:nope`,
+    ]);
+    // lintPack reports the unit; the warning check has nothing to compare it with.
+    expect(await lintWarnings(unknownUnit)).toEqual([]);
+
+    const schema = await storyPack();
+    const file = join(schema, STORY_FILE);
+    await writeFile(
+      file,
+      (await readFile(file, 'utf8')).replace('key: ja-en:story:water', 'key: Bad Key'),
+    );
+    expect(await lintPack(schema, null)).toEqual([
+      expect.stringMatching(new RegExp(`^${STORY_FILE}:\\d+: key: `)),
+    ]);
+  });
+
+  it('reports a blocked word in a story sentence like an authored one (FR-237)', async () => {
+    const dir = await storyPack((pack) => {
+      pack.blockedWords = [...pack.blockedWords, 'ありがとう'];
+    });
+    expect(await lintPack(dir, null)).toEqual([
+      expect.stringMatching(
+        new RegExp(`^${STORY_FILE}:\\d+: sentence "ありがとう。": blocked word ありがとう$`),
+      ),
+    ]);
+  });
+
+  it('reports a story file that cannot be read as no warnings', async () => {
+    const dir = await storyPack();
+    await writeFile(join(dir, STORY_FILE), 'key: [');
+    expect(await lintWarnings(dir)).toEqual([]);
+    expect(await lintPack(dir, null)).toEqual([expect.stringMatching(/^stories\/water\.yaml:/)]);
+  });
+
+  it('gives no warnings for a pack directory that cannot be read', async () => {
+    await expect(lintWarnings(join(tmpdir(), 'manabi-no-such-pack-dir'))).resolves.toEqual([]);
+  });
+});
+
+describeWithDb('pack lint of stories against the database', () => {
+  const pool = useTestDatabase();
+
+  it('reports a story tile that names an item the course lacks', async () => {
+    const dir = await fixture();
+    await importPack(pool(), await readPack(dir));
+    const pack = withStory(await readPack(dir));
+    await writePack(dir, pack);
+    const forStory = async () =>
+      (await lintPack(dir, pool())).filter((p) => p.startsWith('stories/'));
+    expect(await forStory()).toEqual([]);
+
+    pack.stories![0]!.paragraphs[0]![0]!.tiles[0]!.item = 'ja:word:火:ひ';
+    await writePack(dir, pack);
+    expect(await forStory()).toEqual([
+      expect.stringMatching(
+        /^stories\/water\.yaml:\d+: sentence "水です。" tile: no item ja:word:火:ひ in the course$/,
+      ),
+    ]);
+  });
+});
+
+// FR-228, FR-253: `manabi pack lint` exit code counts problems, not warnings.
+describe('manabi pack lint command', () => {
+  const run = (dir: string) =>
+    new Promise<{ code: number | null; stdout: string }>((resolve) => {
+      const env = { ...process.env };
+      delete env.DATABASE_URL;
+      execFile(
+        join(__dirname, '../../../../../node_modules/.bin/tsx'),
+        [join(__dirname, '../../cli.ts'), 'pack', 'lint', dir],
+        { env },
+        (error, stdout) => resolve({ code: error ? (error.code as number) : 0, stdout }),
+      );
+    });
+
+  async function storyDir(edit: (pack: ContentPack) => void = () => {}): Promise<string> {
+    const dir = await fixture();
+    const pack = withStory(await readPack(dir));
+    edit(pack);
+    await writePack(dir, pack);
+    return dir;
+  }
+
+  it('prints warnings and exits 0 when there are no problems', async () => {
+    const { code, stdout } = await run(await storyDir());
+    expect(code).toBe(0);
+    expect(stdout.match(/^warning: stories\/water\.yaml:/gm)).toHaveLength(3);
+  }, 30_000);
+
+  it('exits 1 on a problem, and still prints the warnings', async () => {
+    const dir = await storyDir((pack) => {
+      pack.stories![0]!.recommendedFrom = 'ja-en:n5:nope';
+      pack.stories![0]!.paragraphs[0]![0]!.tiles[0]!.item = 'ja:word:火:ひ';
+    });
+    const { code, stdout } = await run(dir);
+    expect(code).toBe(1);
+    expect(stdout).toContain('unknown unit ja-en:n5:nope');
+  }, 30_000);
 });

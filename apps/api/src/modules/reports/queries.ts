@@ -60,8 +60,9 @@ export function findLessonSession(
        LEFT JOIN items i ON i.id = ls.item_id
        LEFT JOIN topics tp ON tp.id = ls.topic_id
        LEFT JOIN study_lists sl ON sl.id = ls.study_list_id
+       LEFT JOIN stories st ON st.id = ls.story_id
        JOIN courses c ON c.id = coalesce(s.course_id, i.course_id, tp.course_id, ls.course_id,
-                                         sl.course_id)
+                                         sl.course_id, st.course_id)
       WHERE ls.id = $1 AND ls.user_id = $2`,
     [sessionId, userId],
   );
@@ -399,7 +400,7 @@ export async function findItemSentence(
   const row = await queryOne<{ id: number }>(
     db,
     `SELECT s.id FROM sentences s JOIN sentence_items si ON si.sentence_id = s.id
-      WHERE si.item_id = $1 AND s.text = $2 AND s.archived_at IS NULL
+      WHERE si.item_id = $1 AND s.text = $2 AND s.archived_at IS NULL AND s.story_id IS NULL
       ORDER BY s.id LIMIT 1`,
     [itemId, text],
   );

@@ -279,6 +279,8 @@ export default function LibraryPage() {
     { id: 'grammar' as const, to: '/library/grammar' },
     // FR-245: study by topic, for every course.
     { id: 'topics' as const, to: '/library/topics' },
+    // FR-253: short stories, for every course.
+    { id: 'stories' as const, to: '/library/stories' },
     // FR-241: the Kanji area only for a course whose plugin has character study.
     ...(characterStudy ? [{ id: 'kanji' as const, to: '/library/kanji' }] : []),
     // FR-248: study kanji by component, also only with character study.

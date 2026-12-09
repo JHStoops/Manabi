@@ -24,6 +24,8 @@ const AboutPage = lazy(() => import('./features/about/AboutPage'));
 const VocabularyPage = lazy(() => import('./features/library/VocabularyPage'));
 const TopicsPage = lazy(() => import('./features/library/TopicsPage'));
 const TopicPage = lazy(() => import('./features/library/TopicPage'));
+const StoriesPage = lazy(() => import('./features/library/StoriesPage'));
+const StoryPage = lazy(() => import('./features/library/StoryPage'));
 const StudyListsPage = lazy(() => import('./features/library/StudyListsPage'));
 const StudyListPage = lazy(() => import('./features/library/StudyListPage'));
 const ComponentsPage = lazy(() => import('./features/library/ComponentsPage'));
@@ -257,6 +259,8 @@ export function App() {
           <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
           <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
           <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
+          {/* FR-253: a story's comprehension questions. */}
+          <Route path="/story/:storyKey" element={<LessonPlayerPage story />} />
           <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
           <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
           <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
@@ -288,6 +292,9 @@ export function App() {
             {/* FR-245: study by topic. */}
             <Route path="/library/topics" element={<TopicsPage />} />
             <Route path="/library/topics/:key" element={<TopicPage />} />
+            {/* FR-253: short stories. */}
+            <Route path="/library/stories" element={<StoriesPage />} />
+            <Route path="/library/stories/:key" element={<StoryPage />} />
             {/* FR-250: the learner's study lists. */}
             <Route path="/library/lists" element={<StudyListsPage />} />
             <Route path="/library/lists/:id" element={<StudyListPage />} />
