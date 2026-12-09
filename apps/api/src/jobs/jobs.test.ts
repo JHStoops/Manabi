@@ -297,6 +297,70 @@ describeWithDb('jobs with a database', () => {
     await worker.stop();
   });
 
+  it('fails import runs a stopped worker left running, at start-up only (issue #356)', async () => {
+    const run = (importer: string, status: string) =>
+      query<{ id: number }>(
+        pool(),
+        `INSERT INTO import_runs (importer, status, summary, finished_at)
+         VALUES ($1, $2, '{"datasetVersion": "v1"}',
+                 CASE WHEN $2 = 'running' THEN NULL ELSE now() END)
+         RETURNING id`,
+        [importer, status],
+      ).then(([row]) => row!.id);
+    const orphan = await run('jmdict', 'running');
+    const done = await run('kanjidic2', 'succeeded');
+    const runs = () =>
+      query<{ id: number; status: string; finished: boolean; summary: object }>(
+        pool(),
+        `SELECT id, status, finished_at IS NOT NULL AS finished, summary
+           FROM import_runs ORDER BY id`,
+      );
+
+    let current: number | undefined;
+    let jobDone = false;
+    const importing = defineJob({
+      name: 'test-importing',
+      handler: async () => {
+        // Stands in for an import this worker starts after start-up.
+        current = await run('tatoeba', 'running');
+        jobDone = true;
+      },
+    });
+    queue = createJobQueue({
+      databaseUrl: testDatabaseUrl(),
+      jobs: [importing],
+      log: testLogger(),
+    });
+    const log = testLogger();
+    worker = await startWorker({
+      databaseUrl: testDatabaseUrl(),
+      jobs: [importing],
+      log,
+      pollingIntervalSeconds: 0.5,
+    });
+    expect(log.warn).toHaveBeenCalledWith(
+      { importRunIds: [orphan] },
+      'marked interrupted import runs as failed',
+    );
+    await queue.enqueue(importing.name);
+    await waitFor(() => jobDone);
+    await new Promise((resolve) => setTimeout(resolve, 600));
+
+    expect(await runs()).toEqual([
+      {
+        id: orphan,
+        status: 'failed',
+        finished: true,
+        summary: {
+          datasetVersion: 'v1',
+          error: 'Interrupted: the worker stopped before the import finished',
+        },
+      },
+      { id: done, status: 'succeeded', finished: true, summary: { datasetVersion: 'v1' } },
+      { id: current, status: 'running', finished: false, summary: { datasetVersion: 'v1' } },
+    ]);
+  });
+
   it('fails to start when the database is unreachable', async () => {
     await expect(
       startWorker({ databaseUrl: DEAD_DATABASE_URL, jobs: allJobs, log: testLogger() }),

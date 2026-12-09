@@ -1,5 +1,6 @@
 import { createPool } from '../db/pool';
 import type { Logger } from '../logger';
+import { failInterruptedImportRuns } from '../modules/imports/service';
 import { createBoss } from './boss';
 import type { AnyJobDefinition } from './define';
 import { registerJobs } from './define';
@@ -43,6 +44,11 @@ export async function startWorker({
   boss.on('error', (err: Error) => log.error({ err }, 'pg-boss error'));
 
   try {
+    // Issue #356: before any job of this worker starts, so only orphaned runs are failed.
+    const interrupted = await failInterruptedImportRuns(pool);
+    if (interrupted.length > 0) {
+      log.warn({ importRunIds: interrupted }, 'marked interrupted import runs as failed');
+    }
     await boss.start();
     await registerJobs(boss, jobs, {
       context: { db: pool, log },

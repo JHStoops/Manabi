@@ -25,6 +25,7 @@ import { syncEditedItemFacets } from '../reviews/service';
 import { findCourseByKey, listBlockedWords } from '../content/queries';
 import {
   archiveBlockedSentences,
+  failRunningImportRuns,
   findCharacterItems,
   findItemData,
   findItemIds,
@@ -65,6 +66,17 @@ export async function listDatasets(db: Queryable): Promise<DatasetList['datasets
     attribution: row.attribution,
     importedAt: row.finished_at.toISOString(),
   }));
+}
+
+/**
+ * Issue #356, FR-226: at worker start-up, fails the import runs a stopped worker left `running`.
+ * Imports run in the worker (and the rare operator CLI run), so a `running` row at start-up is one
+ * whose process died mid-import: its transaction rolled back and nothing will finish it. A CLI run
+ * still going at that moment is marked failed too, and set right when it finishes (finishImportRun
+ * writes the final status whatever the current one). Returns the ids failed.
+ */
+export function failInterruptedImportRuns(db: Queryable): Promise<number[]> {
+  return failRunningImportRuns(db, 'Interrupted: the worker stopped before the import finished');
 }
 
 /** Records an import_runs row around `run`: succeeded with its summary, or failed with the error. */
