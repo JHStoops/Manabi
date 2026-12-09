@@ -1244,7 +1244,7 @@ export default function LessonPlayerPage({
       <LibraryLinksContext.Provider value={false}>
         <Screen onKeyDown={onKeyDown}>
           <Top>
-            <Close to={exit} aria-label={t('player.close')}>
+            <Close to={exit} replace={story} aria-label={t('player.close')}>
               <span aria-hidden="true">{icons.close}</span>
             </Close>
             {session && (
@@ -1334,7 +1334,9 @@ export default function LessonPlayerPage({
             </Action>
           )}
           {(phase === 'results' || (review && phase === 'completing')) && (
-            <DoneLink to={exit}>{t('player.done')}</DoneLink>
+            <DoneLink to={exit} replace={story}>
+              {t('player.done')}
+            </DoneLink>
           )}
         </Screen>
       </LibraryLinksContext.Provider>

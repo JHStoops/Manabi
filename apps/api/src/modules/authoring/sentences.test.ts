@@ -56,7 +56,7 @@ describeWithDb('sentence editor API', () => {
   async function seed() {
     const pack = await readPack(PACK);
     const items = pack.items.filter((item) => item.type === 'grammar');
-    await importPack(pool(), { ...pack, units: [], sentences: [], items });
+    await importPack(pool(), { ...pack, units: [], sentences: [], stories: [], items });
     const course = (await findCourseByKey(pool(), 'ja-en'))!;
     const words = [
       ['この', 'この'],
