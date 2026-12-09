@@ -15,6 +15,7 @@ import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
+import { lockForProgress } from '../courses/service';
 import { purgeExpired } from '../retention/service';
 
 // API tests for review entries and review sessions (issue #48): FR-110, FR-112, FR-114, FR-117,
@@ -820,6 +821,63 @@ describeWithDb('reviews API', () => {
     expect(
       await sql(`SELECT achievement_key FROM user_achievements WHERE user_id = $1`, [userId]),
     ).toEqual([{ achievement_key: 'streak_7' }]);
+  });
+
+  // Issue #359: a lesson completion locks the enrollment and user_stats, then writes the
+  // lesson's item_progress rows. A review answer must take the same locks first, or the two wait
+  // on each other and Postgres aborts one with 40P01.
+  it('takes the enrollment and user_stats locks before item_progress, as completions do (#359)', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.word!], 5);
+    const started = (await startReviews(session)).json<ReviewSession>();
+    const index = (facet: string) =>
+      started.exercises.findIndex((e) => e.itemId === item.word && e.facet === facet);
+    await answer(started.id, session, { index: index('meaning'), response: RIGHT });
+
+    const completion = await pool().connect();
+    try {
+      await completion.query('BEGIN');
+      await completion.query(`SET LOCAL lock_timeout = '5s'`);
+      // The completion's first locks, in its order (awardLessonXp, then the streak step).
+      await lockForProgress(completion, userId, courseId);
+      // The answer that settles the word (and earns XP) now waits on the completion.
+      const settling = answer(started.id, session, { index: index('reading'), response: RIGHT });
+      const waiting = async () =>
+        (
+          await sql<{ n: number }>(
+            `SELECT count(*)::int AS n FROM pg_stat_activity
+              WHERE datname = current_database() AND wait_event_type = 'Lock'`,
+          )
+        )[0]!.n > 0;
+      const deadline = Date.now() + 10_000;
+      while (!(await waiting())) {
+        if (Date.now() > deadline) throw new Error('the answer never waited on the completion');
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+      // The completion then writes the word's review entries (createReviewEntries): it must not
+      // wait on the answer, which has touched no item_progress row yet.
+      await completion.query(
+        `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+         VALUES ($1, $2, 'reading', 1, now()) ON CONFLICT DO NOTHING`,
+        [userId, item.word],
+      );
+      await completion.query('COMMIT');
+
+      const res = await settling;
+      expect(res.statusCode).toBe(200);
+      expect(res.json<ReviewAnswerResult>()).toMatchObject({
+        correct: true,
+        stage: 6,
+        xpEarned: 1,
+      });
+    } catch (err) {
+      await completion.query('ROLLBACK').catch(() => undefined);
+      throw err;
+    } finally {
+      completion.release();
+    }
   });
 
   it('starts a session in under a second with 2,000 due items (NFR-02)', async () => {

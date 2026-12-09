@@ -23,7 +23,7 @@ import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import type { CourseRow } from '../content/rows';
 import type { AuthContext, ScopedUserId } from '../auth/service';
-import { dayBoosterTriggers, recordXpForStreak } from '../stats/service';
+import { dayBoosterTriggers, lockUserStats, recordXpForStreak } from '../stats/service';
 import * as q from './queries';
 
 // Courses, enrollment and the learning path (FR-020 to FR-023). Every query is scoped to the
@@ -209,6 +209,24 @@ export interface XpAward {
   xpEarned: number;
   totalXp: number;
   level: number;
+}
+
+/**
+ * Issue #359: the lock order of every progress transaction is the course enrollment, then
+ * user_stats, then item_progress rows. The award paths (awardXp, recordXpForStreak, the booster
+ * step) take the first two in that order; a transaction that writes item_progress before it
+ * awards XP or runs the booster step (a review answer) calls this first, so two of a learner's
+ * transactions never wait on each other in a cycle (Postgres 40P01). Not enrolled: only
+ * user_stats is locked, and the award itself then fails as usual.
+ */
+export async function lockForProgress(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  at: Date = new Date(),
+): Promise<void> {
+  await q.lockEnrollmentForAward(db, userId, courseId, at);
+  await lockUserStats(db, userId);
 }
 
 /**

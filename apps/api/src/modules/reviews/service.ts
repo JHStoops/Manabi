@@ -33,7 +33,7 @@ import { languagePlugins } from '../../plugins';
 import type { ScopedUserId } from '../auth/service';
 import type { ExerciseRow, ItemRow } from '../content/rows';
 import { REVIEW_METRICS, evaluateAchievements } from '../achievements/service';
-import { awardXp, grantEarnedBoosters } from '../courses/service';
+import { awardXp, grantEarnedBoosters, lockForProgress } from '../courses/service';
 import { originalKey, questionKey, toItem } from '../lessons/service';
 import * as q from './queries';
 import type { ReviewSessionRow, Stage } from './rows';
@@ -458,6 +458,9 @@ export async function answer(
     if (exercise.correct !== null || exercise.skipped) {
       throw new AppError('conflict', 'This exercise is already answered');
     }
+    // Issue #359: enrollment and user_stats before item_progress, the order lesson completions
+    // take them in (`lockForProgress`); otherwise the two can deadlock.
+    await lockForProgress(client, userId, exercise.courseId, now);
     // Saves the session (deleting it once every exercise is answered or skipped), then runs the
     // booster step: FR-169, finishing a session with nothing left due clears the reviews.
     // shortcut: a booster earned mid-session shows in the player only on the results screen;
