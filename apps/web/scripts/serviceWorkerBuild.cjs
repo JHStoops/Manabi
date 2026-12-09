@@ -16,12 +16,15 @@ function buildId(dist) {
   return hash.digest('hex').slice(0, 16);
 }
 
-function stampServiceWorker(dist) {
-  const file = join(dist, 'sw.js');
-  const source = readFileSync(file, 'utf8');
-  if (!source.includes(PLACEHOLDER)) throw new Error(`${file} has no ${PLACEHOLDER} to stamp`);
+/**
+ * Writes dist/sw.js from `template` (public/sw.js, with the placeholder) and the build's id.
+ * Reading the template, not dist/sw.js, lets a watch rebuild stamp again.
+ */
+function stampServiceWorker(dist, template) {
+  const source = readFileSync(template, 'utf8');
+  if (!source.includes(PLACEHOLDER)) throw new Error(`${template} has no ${PLACEHOLDER} to stamp`);
   const id = buildId(dist);
-  writeFileSync(file, source.replaceAll(PLACEHOLDER, id));
+  writeFileSync(join(dist, 'sw.js'), source.replaceAll(PLACEHOLDER, id));
   return id;
 }
 

@@ -44,6 +44,8 @@ const { buildId, stampServiceWorker, PLACEHOLDER } = jest.requireActual(
   '../scripts/serviceWorkerBuild.cjs',
 );
 
+const TEMPLATE = join(__dirname, '../public/sw.js');
+
 /** A dist folder with sw.js from public/ and the given built asset names. */
 function built(assets: string[], html = '<script src="/assets/index.js"></script>') {
   const dir = mkdtempSync(join(tmpdir(), 'dist-'));
@@ -152,20 +154,23 @@ describe('service worker build id', () => {
     expect(buildId(changed)).not.toBe(buildId(one));
     expect(buildId(html)).not.toBe(buildId(one));
 
-    const id = stampServiceWorker(one);
+    const id = stampServiceWorker(one, TEMPLATE);
     const stamped = readFileSync(join(one, 'sw.js'), 'utf8');
     expect(stamped).not.toContain(PLACEHOLDER);
     expect(stamped).toContain(`const BUILD = '${id}';`);
-    stampServiceWorker(changed);
+    stampServiceWorker(changed, TEMPLATE);
     expect(readFileSync(join(changed, 'sw.js'), 'utf8')).not.toBe(stamped);
-    // A second stamp, or a sw.js without the placeholder, fails the build instead of shipping
-    // a worker that never updates.
-    expect(() => stampServiceWorker(one)).toThrow(PLACEHOLDER);
+    // A watch rebuild stamps again from the template, over the already stamped file.
+    expect(stampServiceWorker(one, TEMPLATE)).toBe(id);
+    expect(readFileSync(join(one, 'sw.js'), 'utf8')).toBe(stamped);
+    // A template without the placeholder fails the build instead of shipping a worker that
+    // never updates.
+    expect(() => stampServiceWorker(one, join(one, 'sw.js'))).toThrow(PLACEHOLDER);
   });
 
   it("caches a fresh shell on install and deletes older builds' caches on activate", async () => {
     const dist = built(['index-new.js']);
-    const id = stampServiceWorker(dist);
+    const id = stampServiceWorker(dist, TEMPLATE);
     const sw = worker(readFileSync(join(dist, 'sw.js'), 'utf8'), async (url) =>
       response(`network ${url}`),
     );
@@ -207,6 +212,21 @@ describe('service worker audio cache', () => {
     await expect(sw.fetchEvent(clip('/api/v1/media/audio/item/7'))).rejects.toThrow(
       'Failed to fetch',
     );
+  });
+
+  it('plays the cached clip when the proxy answers 5xx for a stopped server', async () => {
+    let status = 200;
+    const sw = worker(source, async (url) => response(`${url} ${status}`, status));
+    await sw.fetchEvent(clip('/clip/played'));
+    for (status of [502, 503, 504, 500]) {
+      expect((await sw.fetchEvent(clip('/clip/played')))!.body).toBe(`${ORIGIN}/clip/played 200`);
+      // With nothing cached, the error response goes through.
+      const fresh = await sw.fetchEvent(clip('/clip/new'));
+      expect(fresh!.status).toBe(status);
+    }
+    // A 404 is the server's answer (the clip is gone), not a stale copy.
+    status = 404;
+    expect((await sw.fetchEvent(clip('/clip/played')))!.status).toBe(404);
   });
 
   it('keeps only successful full responses, at most the 50 most recently played', async () => {

@@ -68,8 +68,11 @@ async function networkFirst(request, name, limit) {
     if (hit) return hit;
     throw err;
   }
-  // 206 (range) responses cannot be cached. A put moves the clip to the end, so the oldest
-  // played clips go first.
+  // A stopped API container answers 502/503/504 through the proxy: that is offline too.
+  if (response.status >= 500) return (await cache.match(request)) ?? response;
+  // 206 (range) responses cannot be cached. The limit assumes cache.keys() lists entries in
+  // insertion order and that put appends (the Cache API spec's "put" removes a matching entry,
+  // then appends), so a replayed clip moves to the end and the least recently played go first.
   if (response.status === 200) {
     try {
       await cache.put(request, response.clone());
