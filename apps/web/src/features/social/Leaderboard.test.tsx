@@ -135,6 +135,16 @@ describe('Leaderboard', () => {
     await waitFor(() => expect(follow.getAttribute('aria-disabled')).toBe('false'));
   });
 
+  it('says so when the friends list cannot be reloaded after a follow', async () => {
+    const { GET } = mount(me({}), { '/api/v1/leaderboard': board }, <Leaderboard />);
+    await screen.findByRole('button', { name: 'Follow: Hana' });
+    GET.mockImplementation(() =>
+      Promise.reject(new ApiRequestError(503, 'service_unavailable', 'Try again later')),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Follow: Hana' }));
+    expect(await screen.findByRole('alert')).toBeTruthy();
+  });
+
   it('shows no follow buttons until the friends list is known', async () => {
     mount(
       me({}),

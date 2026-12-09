@@ -35,7 +35,7 @@ export function friendsReducer(state: FriendsState, action: FriendsAction): Frie
 }
 
 interface Friends extends FriendsState {
-  /** Follows a learner, then reloads the list (for their stats). Rejects with the API error. */
+  /** Follows a learner, then reloads the list (for their stats). Rejects if either fails. */
   follow(userId: number): Promise<void>;
   /** Unfollows a learner. Rejects with the API error. */
   unfollow(userId: number): Promise<void>;
@@ -68,7 +68,9 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
           params: { path: { userId: String(userId) } },
           body: {},
         });
-        await load();
+        // A failed reload rejects too, so the caller says so rather than showing Follow again.
+        const body = await api.GET('/api/v1/friends');
+        dispatch({ type: 'loaded', friends: body.friends });
       },
       async unfollow(userId) {
         await api.DELETE('/api/v1/follows/{userId}', {
@@ -77,7 +79,7 @@ export function FriendsProvider({ children }: { children: ReactNode }) {
         dispatch({ type: 'unfollowed', userId });
       },
     }),
-    [state, api, load],
+    [state, api],
   );
   return <FriendsContext.Provider value={value}>{children}</FriendsContext.Provider>;
 }
