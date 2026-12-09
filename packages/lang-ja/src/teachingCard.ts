@@ -102,6 +102,10 @@ export function teachingCard(
         reading: readings.join(' · ') || null,
         meaning: word.senses.map((s) => s.meanings.join(', ')).join('; '),
         spoken: word.reading,
+        senses: word.senses.map((s) => ({
+          meanings: s.meanings,
+          partsOfSpeech: s.partsOfSpeech,
+        })),
       };
     }
   }

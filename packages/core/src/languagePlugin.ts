@@ -48,6 +48,11 @@ export interface TeachingCardFields {
   spoken: string;
   /** Product Spec section 6: a grammar point's formation table; absent for other items. */
   formation?: readonly { wordType: string; form: string; example: string }[];
+  /**
+   * FR-100: a word's senses, each with its meanings and parts of speech, for the word page; absent
+   * when the language's word data has none (the page then shows `meaning`).
+   */
+  senses?: readonly { meanings: readonly string[]; partsOfSpeech: readonly string[] }[];
 }
 
 /** FR-165: the neutral item groups achievements count (see `achievementItemTypes`). */

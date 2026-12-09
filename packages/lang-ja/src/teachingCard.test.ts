@@ -40,6 +40,11 @@ describe('teachingCard', () => {
       reading: 'みず',
       meaning: 'water, fluid; flood',
       spoken: 'みず',
+      // FR-100 (#368): the word page lists each sense with its parts of speech.
+      senses: [
+        { partsOfSpeech: ['n'], meanings: ['water', 'fluid'] },
+        { partsOfSpeech: ['n'], meanings: ['flood'] },
+      ],
     });
     expect(card(word, KANA_SECTION_LEVEL).reading).toBe('みず · mizu');
     const kanaWord = item('word', { ...word.data, written: 'いえ', reading: 'いえ' });
@@ -100,7 +105,9 @@ describe('teachingCard', () => {
   });
 
   it("applies the author's overrides, and falls back to the key for invalid data", () => {
-    expect(card(item('word', word.data, { senses: [{ meanings: ['H2O'] }] })).meaning).toBe('H2O');
+    const h2o = card(item('word', word.data, { senses: [{ meanings: ['H2O'] }] }));
+    expect(h2o.meaning).toBe('H2O');
+    expect(h2o.senses).toEqual([{ partsOfSpeech: [], meanings: ['H2O'] }]);
     expect(card(item('grammar', { pattern: 'は', unknown: 1 }))).toEqual({
       term: 'ja:grammar:x',
       reading: null,
