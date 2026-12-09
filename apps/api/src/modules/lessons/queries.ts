@@ -1,4 +1,5 @@
 import type {
+  CharacterPracticeState,
   ComponentState,
   DrillState,
   LessonSessionState,
@@ -323,6 +324,28 @@ export function listComponentPracticeItems(
   );
 }
 
+/**
+ * FR-252: the course's active items of this type the learner has learned (review entries) that a
+ * published lesson teaches, in path order.
+ */
+export function listLearnedPracticeItems(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  itemType: string,
+): Promise<PracticeItemRow[]> {
+  return query(
+    db,
+    `${PRACTICE_ITEM}
+       FROM items i
+       ${FIRST_LESSON}
+      WHERE i.course_id = $2 AND i.type = $3 AND i.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)
+      ORDER BY t.s_pos, t.u_pos, t.l_pos, i.id`,
+    [userId, courseId, itemType],
+  );
+}
+
 /** FR-254: the level codes of the course's sections, to check a listening session's levels. */
 export async function listCourseLevels(db: Queryable, courseId: number): Promise<string[]> {
   const rows = await query<{ level_code: string }>(
@@ -613,9 +636,9 @@ export function insertPracticeModeSession(
   userId: number,
   courseId: number,
   mode: string,
-  // FR-248, FR-254: a component or listening session is stored as a mode `component:<component>`
-  // or `listening:<levels>` (see lessons service).
-  state: PracticeModeState | ComponentState | ListeningState,
+  // FR-248, FR-252, FR-254: component, character and listening sessions are stored as modes
+  // `component:<c>`, `characters:<script>` and `listening:<levels>` (see lessons service).
+  state: PracticeModeState | ComponentState | CharacterPracticeState | ListeningState,
 ): Promise<LessonSessionRow> {
   return insertReturning<LessonSessionRow>(
     db,

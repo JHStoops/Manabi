@@ -129,6 +129,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-245 | Let a learner study words by topic: a grid of the course's topics (from the content pack, with each topic's learned and total words), a topic page with its words and their stages, and a 10-exercise practice session on the topic's words; words not yet learned are not locked, but get a teaching card first and a dismissible note says where the path teaches them; the session earns drill XP, moves a word's review stage only when it is due, and adds no review entries or path progress | PR-30 | v1.0 |
 | FR-250 | Let a learner keep private study lists per course (up to 50 per course, each named and holding up to 2,000 of the course's words, kanji, kana or grammar points), add and remove items, rename and delete lists, see each list's items with their stages (an item not yet learned shows where the path teaches it), and practise a list in a 10-exercise session on its learned items only; the session shows no teaching cards, earns drill XP, moves an item's review stage only when it is due, and adds no review entries or path progress | PR-32 | v1.0 |
 | FR-254 | Offer listening practice in the Library under Practice: the learner picks one or more of the course's levels (the current level is ticked, nothing is locked) and plays a 10-exercise session of listen-and-choose (EX-07) and dictation (EX-08) on words first taught in those levels, learned words first, with the text hidden until answered and slow replay; words not learned yet get their teaching card first, and a short dismissible note says when the session goes beyond the learner's path; it earns drill XP, moves an item's review stage only when it is due, and adds no review entries or path progress; the entry is hidden on a device with no device voice (FR-135) | PR-51 | v1.0 |
+| FR-252 | Offer character practice for each script the course's language plugin lists (Japanese: hiragana, katakana, kanji): a 10-exercise session on a random set of characters of that script the learner has learned (has review entries for), using the item-level character exercises; an entry is unavailable until the learner has learned at least 3 characters of the script; the session shows no teaching cards, earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
 
 ### 3.7 Reviews
 
@@ -353,7 +354,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-14 | Kanji dictionary | FR-075, FR-248 |
 | PR-15 | Personal notes | FR-076 |
 | PR-20 | Grammar explanations | FR-090 |
-| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-247, FR-249 |
+| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-247, FR-249, FR-252 |
 | PR-22 | Grammar reference | FR-092 |
 | PR-23 | Tap-to-define words | FR-093, FR-238, DR-12 |
 | PR-30, PR-31 | Word entries and kanji links | FR-100 |

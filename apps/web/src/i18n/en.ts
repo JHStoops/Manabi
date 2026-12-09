@@ -224,6 +224,13 @@ export const en = {
       "Some words here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
   },
+  // FR-252: practise the learned characters of a script (character library), and the session's intro.
+  characterPractice: {
+    heading: 'Practice',
+    needMore: 'Learn at least {{min}} characters to practise',
+    sessionTitle: '{{title}} practice',
+    intro: '{{count}} exercises on characters you have learned. Earn XP.',
+  },
   // FR-246: language-specific practice modes; each mode's title and description come from the API.
   practiceModes: {
     heading: 'Practice',

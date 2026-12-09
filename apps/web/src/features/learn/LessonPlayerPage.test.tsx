@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import type {
+  CharacterPracticeSession,
   ComponentSession,
   ListeningSession,
   DrillSession,
@@ -103,6 +104,10 @@ function show(
               <Route
                 path="/component/:courseId/:componentKey"
                 element={<LessonPlayerPage component />}
+              />
+              <Route
+                path="/characters/:courseId/:script"
+                element={<LessonPlayerPage characters />}
               />
               <Route
                 path="/authoring/lessons/:lessonId/preview"
@@ -1788,5 +1793,69 @@ describe('LessonPlayerPage study list', () => {
     }
     await screen.findByRole('heading', { name: 'Taught in this lesson' });
     await screen.findByRole('button', { name: 'Add to list: あ' });
+  });
+});
+
+// FR-252: a character practice session, played by the same player and completed like a topic session.
+describe('LessonPlayerPage characters', () => {
+  const session: CharacterPracticeSession = {
+    id: 51,
+    courseId: 4,
+    script: 'hiragana',
+    title: 'Hiragana',
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    sectionLevel: 'kana',
+    plugin: 'ja',
+    beyond: null,
+    teachingCards: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type c${i}`, answer: `c${i}` },
+    })),
+  };
+  const result = { script: 'hiragana', accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (from?: string) => {
+    const entry = '/characters/4/hiragana';
+    return show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/courses/{id}/character-practice/{script}/session' ? session : result,
+        ),
+      ),
+      from ? { pathname: entry, state: { from } } : entry,
+    );
+  };
+  const play = async () => {
+    for (let i = 0; i < 10; i++) {
+      await answer(`c${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+  };
+
+  it('starts the script, completes as a lesson session and goes back', async () => {
+    const api = start('/library/kana');
+    expect(await screen.findByRole('heading', { name: 'Hiragana practice' })).toBeTruthy();
+    screen.getByText('10 exercises on characters you have learned. Earn XP.');
+    fireEvent.click(button('Start'));
+    await play();
+    expect(api.POST).toHaveBeenCalledWith(
+      '/api/v1/courses/{id}/character-practice/{script}/session',
+      { params: { path: { id: '4', script: 'hiragana' } }, body: {} },
+    );
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '51' } },
+      body: { responses: session.exercises.map((_, i) => ({ attempts: [`c${i}`] })) },
+      idempotencyKey: 'lesson-session-51',
+    });
+    screen.getByText('+5 XP');
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library/kana');
+  });
+
+  it('goes back to the kanji library when it was not started from a page', async () => {
+    start();
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await play();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library/kanji');
   });
 });

@@ -264,6 +264,7 @@ export function App() {
             path="/component/:courseId/:componentKey"
             element={<LessonPlayerPage component />}
           />
+          <Route path="/characters/:courseId/:script" element={<LessonPlayerPage characters />} />
           {/* FR-114: the review session runs in the same player, full screen. */}
           <Route path="/review/session" element={<LessonPlayerPage review />} />
           {/* FR-224: the lesson preview runs the real player, full screen. */}
