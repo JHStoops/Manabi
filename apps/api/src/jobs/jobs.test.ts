@@ -361,6 +361,25 @@ describeWithDb('jobs with a database', () => {
     ]);
   });
 
+  it('still starts when the import runs cannot be checked (issue #356)', async () => {
+    // A first deploy: the worker may start before the app has created the tables.
+    await query(pool(), `ALTER TABLE import_runs RENAME TO import_runs_away`);
+    try {
+      const log = testLogger();
+      worker = await startWorker({ databaseUrl: testDatabaseUrl(), jobs: [], log });
+      expect(log.error).toHaveBeenCalledWith(
+        { err: expect.any(Error) },
+        'could not mark interrupted import runs as failed',
+      );
+      expect(log.info).toHaveBeenCalledWith(
+        { jobs: [], timeZone: expect.any(String) },
+        'worker started',
+      );
+    } finally {
+      await query(pool(), `ALTER TABLE import_runs_away RENAME TO import_runs`);
+    }
+  });
+
   it('fails to start when the database is unreachable', async () => {
     await expect(
       startWorker({ databaseUrl: DEAD_DATABASE_URL, jobs: allJobs, log: testLogger() }),

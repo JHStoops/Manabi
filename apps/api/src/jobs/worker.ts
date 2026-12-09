@@ -43,12 +43,18 @@ export async function startWorker({
   const boss = createBoss(databaseUrl, 'worker');
   boss.on('error', (err: Error) => log.error({ err }, 'pg-boss error'));
 
+  // Issue #356: before any job of this worker starts, so only orphaned runs are failed. Not fatal:
+  // on a first deploy the worker can start before the app has run the migrations.
   try {
-    // Issue #356: before any job of this worker starts, so only orphaned runs are failed.
     const interrupted = await failInterruptedImportRuns(pool);
     if (interrupted.length > 0) {
       log.warn({ importRunIds: interrupted }, 'marked interrupted import runs as failed');
     }
+  } catch (err) {
+    log.error({ err }, 'could not mark interrupted import runs as failed');
+  }
+
+  try {
     await boss.start();
     await registerJobs(boss, jobs, {
       context: { db: pool, log },
