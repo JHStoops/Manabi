@@ -1,8 +1,7 @@
 import { join } from 'node:path';
 import { query } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
-import { seedCourse } from '../../test/fixtures';
-import { findItemByKey } from '../content/queries';
+import { findItemByKey, seedCourse } from '../../test/fixtures';
 import { importKanjidic2, importKanjiVg } from './service';
 
 const FIXTURES = join(__dirname, '../../../../../packages/importers/fixtures');

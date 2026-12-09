@@ -1,9 +1,13 @@
 import type { Pool } from 'pg';
-import { query } from '../db/db';
+import type { SentenceAttribution, Tile } from '@manabi/core';
+import type { Queryable } from '../db/db';
+import { insertReturning, query, queryOne } from '../db/db';
 import { insertUser } from '../modules/auth/queries';
 import type { NewUser } from '../modules/auth/queries';
 import type { UserRow } from '../modules/auth/rows';
 import { insertCourse } from '../modules/content/queries';
+import type { ItemRow, SentenceRow } from '../modules/content/rows';
+import type { ItemProgressRow, Stage } from '../modules/reviews/rows';
 
 /** Small seed helpers shared by schema integration tests. */
 
@@ -71,4 +75,70 @@ export async function seedLesson(
     [courseId],
   );
   return { lessonId: row!.lesson_id, unitId: row!.unit_id };
+}
+
+// Test-only reads and writes (#366): production code never needs them, so they live here rather
+// than in a module's queries.ts.
+
+export function findItemByKey(db: Queryable, key: string): Promise<ItemRow | null> {
+  return queryOne<ItemRow>(db, `SELECT * FROM items WHERE key = $1`, [key]);
+}
+
+export function listItemsByCourse(db: Queryable, courseId: number): Promise<ItemRow[]> {
+  return query<ItemRow>(db, `SELECT * FROM items WHERE course_id = $1 ORDER BY id`, [courseId]);
+}
+
+export interface NewSentence {
+  courseId: number;
+  text: string;
+  tokens: Tile[];
+  translation: string;
+  source: string | null;
+  sourceId: string | null;
+  attribution: SentenceAttribution | null;
+  grammar: string[];
+  vocabLevelCode: string | null;
+  grammarLevelCode: string | null;
+}
+
+export async function insertSentence(db: Queryable, s: NewSentence): Promise<SentenceRow> {
+  return insertReturning<SentenceRow>(
+    db,
+    `INSERT INTO sentences
+       (course_id, text, tokens, translation, source, source_id, attribution, grammar,
+        vocab_level_code, grammar_level_code)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+     RETURNING *`,
+    [
+      s.courseId,
+      s.text,
+      JSON.stringify(s.tokens),
+      s.translation,
+      s.source,
+      s.sourceId,
+      s.attribution,
+      JSON.stringify(s.grammar),
+      s.vocabLevelCode,
+      s.grammarLevelCode,
+    ],
+  );
+}
+
+export interface NewItemProgress {
+  userId: number;
+  itemId: number;
+  facet: string;
+  stage: Stage;
+  /** Null only for stage 8 (Retired). */
+  dueAt: Date | null;
+}
+
+export function insertItemProgress(db: Queryable, p: NewItemProgress): Promise<ItemProgressRow> {
+  return insertReturning<ItemProgressRow>(
+    db,
+    `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING *`,
+    [p.userId, p.itemId, p.facet, p.stage, p.dueAt],
+  );
 }

@@ -1,10 +1,16 @@
 import type { Pool } from 'pg';
 import { query, withTransaction } from '../../db/db';
 import { describeWithDb, truncateAll, useTestDatabase } from '../../test/db';
-import { seedCourse, seedItems, seedUser, ARGON2ID_HASH } from '../../test/fixtures';
+import {
+  insertItemProgress,
+  seedCourse,
+  seedItems,
+  seedUser,
+  ARGON2ID_HASH,
+} from '../../test/fixtures';
 import { setItemOverrides } from '../content/queries';
 import type { NewReviewLog } from './queries';
-import { DUE_FACETS_SQL, insertItemProgress, insertReviewLog, listDueFacets } from './queries';
+import { DUE_ITEM_FACETS_SQL, insertReviewLog, listDueItemFacets } from './queries';
 
 // Integration tests for migration 0003: item progress and the review log. Raw SQL here
 // exercises constraints directly; application code keeps its SQL in queries.ts files.
@@ -78,12 +84,15 @@ describeWithDb('review schema (migration 0003)', () => {
         dueAt: null,
       });
 
-      const due = await listDueFacets(pool(), userId, now, 20);
-      expect(due.map((r) => [r.item_id, r.facet])).toEqual([
+      const due = await listDueItemFacets(pool(), userId, now, 20, 0);
+      expect(due.map((r) => [r.id, r.facet])).toEqual([
         [itemIds[1], 'reading'],
         [itemIds[0], 'meaning'],
       ]);
-      expect(await listDueFacets(pool(), userId, now, 1)).toHaveLength(1);
+      expect(await listDueItemFacets(pool(), userId, now, 1, 0)).toHaveLength(1);
+      expect((await listDueItemFacets(pool(), userId, now, 1, 1)).map((r) => r.id)).toEqual([
+        itemIds[0],
+      ]);
     });
 
     it('keeps one row per item and facet, with stages 1 to 8', async () => {
@@ -153,7 +162,9 @@ describeWithDb('review schema (migration 0003)', () => {
       // A realistic spread so the planner chooses the index on its own: 50 learners (NFR-06)
       // with 200 item facets each, then fresh statistics. With a handful of rows PostgreSQL
       // would rightly prefer a sequential scan, so the table is filled first; enable_seqscan
-      // is left on, so this shows the planner picks the index for the real query shape.
+      // is left on, so this shows the planner picks the index for the real query shape. The
+      // query is production's listDueItemFacets (#366), which also joins items and courses, so
+      // every table gets fresh statistics.
       const courseId = await seedCourse(pool());
       await seedItems(pool(), courseId, 200);
       await query(
@@ -168,14 +179,14 @@ describeWithDb('review schema (migration 0003)', () => {
          SELECT u.id, i.id, 'meaning', 2, now() + (i.id % 14 - 7) * interval '1 day'
            FROM users u CROSS JOIN items i`,
       );
-      await query(pool(), 'ANALYZE item_progress');
+      await query(pool(), 'ANALYZE');
 
       const userId = (await query<{ id: number }>(pool(), `SELECT min(id) AS id FROM users`))[0]!
         .id;
       const [row] = await query<{ 'QUERY PLAN': [{ Plan: PlanNode }] }>(
         pool(),
-        `EXPLAIN (FORMAT JSON) ${DUE_FACETS_SQL}`,
-        [userId, new Date(), 20],
+        `EXPLAIN (FORMAT JSON) ${DUE_ITEM_FACETS_SQL}`,
+        [userId, new Date(), 20, 0],
       );
       const plan = row!['QUERY PLAN'][0].Plan;
       expect(indexesUsed(plan)).toContain('item_progress_user_due_idx');

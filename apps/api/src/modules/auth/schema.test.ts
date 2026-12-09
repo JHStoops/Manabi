@@ -1,8 +1,15 @@
 import { query, queryOne } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
-import { seedCourse, seedItems, seedLesson, seedUser, tokenHash } from '../../test/fixtures';
+import {
+  insertItemProgress,
+  seedCourse,
+  seedItems,
+  seedLesson,
+  seedUser,
+  tokenHash,
+} from '../../test/fixtures';
 import { insertXpEvent } from '../courses/queries';
-import { insertItemProgress, insertReviewLog } from '../reviews/queries';
+import { insertReviewLog } from '../reviews/queries';
 import { deleteUser } from './queries';
 
 // Integration tests for migration 0002 (account tables). Raw SQL here exercises constraints

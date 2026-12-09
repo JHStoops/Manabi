@@ -815,7 +815,7 @@ export async function listTaughtItemIdsRecentFirst(
       ORDER BY max(ARRAY[s.position, u.position, l.position]) DESC, li.item_id`,
     [lessonId],
   );
-  return rows.map((r) => Number(r.id));
+  return rows.map((r) => r.id);
 }
 
 /** SDD section 6: the lesson's active stored exercises (authored and pinned), pinned first. */

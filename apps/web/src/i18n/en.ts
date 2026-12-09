@@ -317,13 +317,6 @@ export const en = {
     notYetLearned: 'Not yet learned',
     notYetLearnedTag: '(not yet learned)',
     level: 'Level {{level}}. ',
-    stage: {
-      learning: 'Learning',
-      familiar: 'Familiar',
-      strong: 'Strong',
-      mastered: 'Mastered',
-      retired: 'Retired',
-    },
     formation: 'Formation',
     wordType: 'Word type',
     form: 'Form',
