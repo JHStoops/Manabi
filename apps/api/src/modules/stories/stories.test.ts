@@ -331,6 +331,30 @@ describeWithDb('stories API', () => {
       expect(await sql(`SELECT 1 FROM xp_events`)).toHaveLength(2);
     });
 
+    it('lets the second try decide a question, as in every session (FR-046, FR-053)', async () => {
+      const third = { prompt: 'Who is asking?', answer: 'Aiko', wrong: ['Ben', 'Cho', 'Dai'] };
+      const courseId = await seed({ questions: [...WATER_STORY.questions, third] });
+      const aiko = await learner('aiko', courseId);
+      for (const [secondTry, accuracy] of [
+        [true, 100],
+        [false, 67],
+      ] as const) {
+        const session = (await aiko.call('POST', url('/session'), {})).json<StorySession>();
+        expect(session.exercises).toHaveLength(3);
+        const correct = session.exercises.map((e) => (e.payload as { correct: number }).correct);
+        const wrong = (correct[0]! + 1) % 4;
+        const done = await complete(aiko, session.id, {
+          responses: [
+            { attempts: [wrong, secondTry ? correct[0] : wrong] },
+            { attempts: [correct[1]] },
+            { attempts: [correct[2]] },
+          ],
+        });
+        expect(done.statusCode).toBe(200);
+        expect(done.json<StoryCompletion>().accuracy).toBe(accuracy);
+      }
+    });
+
     it('changes nothing when the answers are invalid, and leaves the session to try again (NFR-20)', async () => {
       const courseId = await seed();
       const aiko = await learner('aiko', courseId);

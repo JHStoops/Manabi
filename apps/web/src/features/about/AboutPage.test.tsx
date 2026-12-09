@@ -1,6 +1,6 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import type { ApiClient } from '@manabi/api-client';
-import type { DatasetList } from '@manabi/core';
+import type { DatasetList, StorySummary } from '@manabi/core';
 import '../../i18n';
 import { ApiContext } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
@@ -25,8 +25,18 @@ const dataset = (importer: string, attribution: string, licence: string) => ({
   importedAt: '2026-11-20T00:00:00.000Z',
 });
 
-function mount(found: DatasetList) {
-  const api = { GET: () => Promise.resolve(found) } as unknown as ApiClient;
+const story = (title: string, credit: StorySummary['credit']) =>
+  ({ key: `ja-en:story:${title}`, title, credit }) as unknown as StorySummary;
+
+function mount(found: DatasetList, stories: StorySummary[] | Promise<never> = []) {
+  const api = {
+    GET: (path: string) =>
+      path === '/api/v1/stories'
+        ? Array.isArray(stories)
+          ? Promise.resolve({ stories })
+          : stories
+        : Promise.resolve(found),
+  } as unknown as ApiClient;
   render(
     <AppThemeProvider>
       <ApiContext.Provider value={api}>
@@ -59,4 +69,33 @@ it('lists every dataset with its version and licence, then Hanzi Writer and Koko
 it('says when nothing has been imported', async () => {
   mount({ datasets: [] });
   await screen.findByText('No datasets imported yet.');
+});
+
+// FR-253, FR-230: each story's source and licence, with its link when it has one.
+describe('story credits', () => {
+  it('lists each story with its source, licence and link', async () => {
+    mount({ datasets: [] }, [
+      story('Water', { source: 'Manabi', licence: 'CC0', url: 'https://example.com/water' }),
+      story('Tea', { source: 'A. Writer', licence: 'CC BY 4.0' }),
+    ]);
+    const section = within(await screen.findByRole('region', { name: 'Stories' }));
+    section.getByText(/^Water: Manabi, CC0/);
+    section.getByText('Tea: A. Writer, CC BY 4.0');
+    expect(section.getAllByRole('listitem')).toHaveLength(2);
+    expect(
+      section.getByRole('link', { name: 'https://example.com/water' }).getAttribute('href'),
+    ).toBe('https://example.com/water');
+    expect(section.getAllByRole('link')).toHaveLength(1);
+  });
+
+  it('leaves the section out when there are no stories or the list fails', async () => {
+    mount({ datasets: [] });
+    await screen.findByText('No datasets imported yet.');
+    expect(screen.queryByRole('region', { name: 'Stories' })).toBeNull();
+    cleanup();
+    mount({ datasets: [] }, Promise.reject(new Error('down')));
+    await screen.findByText('No datasets imported yet.');
+    expect(screen.queryByRole('region', { name: 'Stories' })).toBeNull();
+    screen.getByText(/Hanzi Writer by David Chanin/);
+  });
 });

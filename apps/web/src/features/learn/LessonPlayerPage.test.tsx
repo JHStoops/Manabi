@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useNavigationType } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import type {
   CharacterPracticeSession,
@@ -9,6 +9,7 @@ import type {
   LessonSession,
   TestOutSession,
   PracticeModeSession,
+  StorySession,
   StudyListSession,
   TopicSession,
   UnitChallengeSession,
@@ -97,6 +98,8 @@ function show(
               <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
               <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
               <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
+              <Route path="/story/:storyKey" element={<LessonPlayerPage story />} />
+              <Route path="/library/stories/:key" element={<Landed label="story" />} />
               <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
               <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
               <Route
@@ -118,6 +121,11 @@ function show(
     </ApiContext.Provider>,
   );
   return api;
+}
+
+/** Where a leaving link lands, and how it got there (FR-253: replace, so Back skips the questions). */
+function Landed({ label }: { label: string }) {
+  return <p>{`${label} via ${useNavigationType()}`}</p>;
 }
 
 const button = (name: string) => screen.getByRole('button', { name });
@@ -1708,5 +1716,75 @@ describe('LessonPlayerPage characters', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
     await play();
     expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library/kanji');
+  });
+});
+
+// FR-253: a story's questions, played by the same player; leaving goes back to the story.
+describe('LessonPlayerPage story', () => {
+  const KEY = 'ja-en:story:water';
+  const storySession: StorySession = {
+    id: 31,
+    story: true,
+    storyKey: KEY,
+    storyTitle: 'Water',
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    plugin: 'ja',
+    exercises: Array.from({ length: 3 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type q${i}`, answer: `q${i}` },
+    })),
+  } as unknown as StorySession;
+  const result = { storyKey: KEY, accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (from?: string) =>
+    show(
+      jest.fn((path: string) =>
+        Promise.resolve(path === '/api/v1/stories/{key}/session' ? storySession : result),
+      ),
+      from ? { pathname: `/story/${KEY}`, state: { from } } : `/story/${encodeURIComponent(KEY)}`,
+    );
+
+  it('starts from the story, names it, completes with XP and Done replaces the story page', async () => {
+    const api = start('/library/stories/elsewhere');
+    expect(await screen.findByRole('heading', { name: 'Questions: Water' })).toBeTruthy();
+    screen.getByText('3 questions about the story. Earn XP.');
+    expect(screen.queryByRole('note')).toBeNull();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/stories/{key}/session', {
+      params: { path: { key: KEY } },
+      body: {},
+    });
+    fireEvent.click(button('Start'));
+    for (let i = 0; i < 3; i++) {
+      await answer(`q${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '31' } },
+      body: { responses: storySession.exercises.map((_, i) => ({ attempts: [`q${i}`] })) },
+      idempotencyKey: 'lesson-session-31',
+    });
+    screen.getByText('+5 XP');
+    // Always the story itself, not where the learner came from.
+    const done = screen.getByRole('link', { name: 'Done' });
+    expect(done.getAttribute('href')).toBe(`/library/stories/${encodeURIComponent(KEY)}`);
+    fireEvent.click(done);
+    await screen.findByText('story via REPLACE');
+  });
+
+  it('Leave goes back to the story, replacing the questions page', async () => {
+    start();
+    await screen.findByRole('heading', { name: 'Questions: Water' });
+    const close = screen.getByRole('link', { name: 'Leave lesson' });
+    expect(close.getAttribute('href')).toBe(`/library/stories/${encodeURIComponent(KEY)}`);
+    fireEvent.click(close);
+    await screen.findByText('story via REPLACE');
+  });
+
+  it('shows the API problem when the questions cannot start', async () => {
+    show(
+      jest.fn(() => Promise.reject({ error: { code: 'not_found', message: 'No', details: null } })),
+      `/story/${encodeURIComponent(KEY)}`,
+    );
+    expect((await screen.findByRole('alert')).textContent).toBeTruthy();
   });
 });
