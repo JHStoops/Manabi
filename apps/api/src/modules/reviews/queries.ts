@@ -8,43 +8,6 @@ import type { ItemProgressRow, ReviewLogRow, ReviewSessionRow, Stage } from './r
 // log is append-only (DR-04): there are no UPDATE or DELETE statements against review_log, and
 // the database rejects them.
 
-export interface NewItemProgress {
-  userId: number;
-  itemId: number;
-  facet: string;
-  stage: Stage;
-  /** Null only for stage 8 (Retired). */
-  dueAt: Date | null;
-}
-
-export function insertItemProgress(db: Queryable, p: NewItemProgress): Promise<ItemProgressRow> {
-  return insertReturning<ItemProgressRow>(
-    db,
-    `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
-     VALUES ($1, $2, $3, $4, $5)
-     RETURNING *`,
-    [p.userId, p.itemId, p.facet, p.stage, p.dueAt],
-  );
-}
-
-/**
- * SDD section 7: due item facets for one learner, oldest due first. Served by
- * item_progress_user_due_idx (user_id, due_at). Exported so tests can EXPLAIN it.
- */
-export const DUE_FACETS_SQL = `SELECT * FROM item_progress
-  WHERE user_id = $1 AND due_at <= $2
-  ORDER BY due_at
-  LIMIT $3`;
-
-export function listDueFacets(
-  db: Queryable,
-  userId: number,
-  now: Date,
-  limit: number,
-): Promise<ItemProgressRow[]> {
-  return query<ItemProgressRow>(db, DUE_FACETS_SQL, [userId, now, limit]);
-}
-
 export interface NewReviewLog {
   userId: number;
   itemId: number;
@@ -158,8 +121,33 @@ export type DueFacetRow = ItemRow & { facet: string; plugin: string; section_lev
 /**
  * FR-114: the due facets of the learner's oldest due items (by their first due facet), `limit`
  * items from `offset`, oldest first, an item's facets together. Archived items are left out.
- * Served by item_progress_user_due_idx.
+ * Served by item_progress_user_due_idx. Parameters: user id, now, limit, offset. Exported so
+ * the schema test can EXPLAIN the production query (SDD section 7).
  */
+export const DUE_ITEM_FACETS_SQL = `WITH due AS (
+    SELECT p.item_id, min(p.due_at) AS first_due
+      FROM item_progress p
+      JOIN items i ON i.id = p.item_id AND i.archived_at IS NULL
+     WHERE p.user_id = $1 AND p.due_at <= $2
+     GROUP BY p.item_id
+     ORDER BY first_due, p.item_id
+     LIMIT $3 OFFSET $4
+  )
+  SELECT i.*, p.facet, c.plugin,
+         (SELECT s.level_code FROM lesson_items li
+            JOIN lessons l ON l.id = li.lesson_id
+            JOIN units u ON u.id = l.unit_id
+            JOIN sections s ON s.id = u.section_id
+           WHERE li.item_id = i.id
+           ORDER BY s.position, u.position, l.position
+           LIMIT 1) AS section_level
+    FROM due
+    JOIN item_progress p ON p.user_id = $1 AND p.item_id = due.item_id AND p.due_at <= $2
+    JOIN items i ON i.id = due.item_id
+    JOIN courses c ON c.id = i.course_id
+   ORDER BY due.first_due, due.item_id, p.facet`;
+
+/** FR-114: runs DUE_ITEM_FACETS_SQL. */
 export function listDueItemFacets(
   db: Queryable,
   userId: number,
@@ -167,32 +155,7 @@ export function listDueItemFacets(
   limit: number,
   offset: number,
 ): Promise<DueFacetRow[]> {
-  return query<DueFacetRow>(
-    db,
-    `WITH due AS (
-       SELECT p.item_id, min(p.due_at) AS first_due
-         FROM item_progress p
-         JOIN items i ON i.id = p.item_id AND i.archived_at IS NULL
-        WHERE p.user_id = $1 AND p.due_at <= $2
-        GROUP BY p.item_id
-        ORDER BY first_due, p.item_id
-        LIMIT $3 OFFSET $4
-     )
-     SELECT i.*, p.facet, c.plugin,
-            (SELECT s.level_code FROM lesson_items li
-               JOIN lessons l ON l.id = li.lesson_id
-               JOIN units u ON u.id = l.unit_id
-               JOIN sections s ON s.id = u.section_id
-              WHERE li.item_id = i.id
-              ORDER BY s.position, u.position, l.position
-              LIMIT 1) AS section_level
-       FROM due
-       JOIN item_progress p ON p.user_id = $1 AND p.item_id = due.item_id AND p.due_at <= $2
-       JOIN items i ON i.id = due.item_id
-       JOIN courses c ON c.id = i.course_id
-      ORDER BY due.first_due, due.item_id, p.facet`,
-    [userId, now, limit, offset],
-  );
+  return query<DueFacetRow>(db, DUE_ITEM_FACETS_SQL, [userId, now, limit, offset]);
 }
 
 /** FR-048: the learner's items in reviews in a course; review distractors come only from these. */

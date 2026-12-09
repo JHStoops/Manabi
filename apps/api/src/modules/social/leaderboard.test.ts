@@ -7,7 +7,17 @@ import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 import { insertEnrollment } from '../courses/queries';
 import { awardXp } from '../courses/service';
-import { clearLeaderboardCache, closeLastWeek, getBadges, getLeaderboard } from './service';
+import type { ScopedUserId } from '../auth/service';
+import {
+  clearLeaderboardCache,
+  closeLastWeek,
+  getBadges,
+  getLeaderboard,
+  getProfile,
+  listFriends,
+  weekOf,
+} from './service';
+import { xpInWeek } from '../achievements/queries';
 
 // FR-180, FR-181, FR-184: the weekly board, its cache and the Monday rollover.
 // 2026-11-23 is a Monday. All times are in the server zone, here UTC.
@@ -137,6 +147,40 @@ describeWithDb('weekly leaderboard', () => {
       { weekStart: WEEK, rank: 1, xp: 40 },
     ]);
     expect((await getBadges(pool(), who[3]!.userId)).badges).toEqual([]);
+  });
+
+  it('counts profile and friends-list weekly XP over the leaderboard week (issue #361)', async () => {
+    // TZ=Asia/Tokyo with a database zone of UTC (or any other): early Monday in Tokyo is still
+    // Sunday in UTC, so a week taken from the database's zone would count last week's XP.
+    const TOKYO = 'Asia/Tokyo';
+    const now = new Date('2026-11-22T20:00:00Z'); // Monday 2026-11-23 05:00 in Tokyo
+    const viewer = await learner('viewer');
+    const ken = await learner('ken');
+    await earn(ken, 2, '2026-11-22T10:00:00Z'); // Sunday 19:00 Tokyo: last week
+    await earn(ken, 1, '2026-11-22T16:00:00Z'); // Monday 01:00 Tokyo: this week
+    await query(pool(), `INSERT INTO follows (follower_id, followee_id) VALUES ($1, $2)`, [
+      viewer.userId,
+      ken.userId,
+    ]);
+
+    const board = await getLeaderboard(pool(), now, TOKYO);
+    expect(board.weekStart).toBe(WEEK);
+    const boardXp = board.entries.find((e) => e.userId === ken.userId)!.xp;
+    expect(boardXp).toBeGreaterThan(0);
+    const viewerId = viewer.userId as ScopedUserId;
+    expect((await getProfile(pool(), viewerId, ken.userId, now, TOKYO)).weeklyXp).toBe(boardXp);
+    const { friends } = await listFriends(pool(), viewerId, now, TOKYO);
+    expect(friends.map((f) => f.weeklyXp)).toEqual([boardXp]);
+    // The xp_in_week achievement counts the same week (FR-165).
+    const week = await weekOf(pool(), now, TOKYO);
+    expect(week).toEqual({ start: WEEK, timeZone: TOKYO });
+    expect(await xpInWeek(pool(), ken.userId, week)).toBe(boardXp);
+    // In UTC the same instant is still last week, where all three awards count.
+    clearLeaderboardCache();
+    const utcBoard = await getLeaderboard(pool(), now, UTC);
+    const utcXp = utcBoard.entries.find((e) => e.userId === ken.userId)!.xp;
+    expect(utcXp).toBe(boardXp * 3);
+    expect((await getProfile(pool(), viewerId, ken.userId, now, UTC)).weeklyXp).toBe(utcXp);
   });
 
   it('is an hourly scheduled job, so a missed Monday 00:00 run is caught up', () => {

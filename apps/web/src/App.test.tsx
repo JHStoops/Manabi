@@ -26,6 +26,8 @@ async function renderApp(
   mustChangePassword = false,
   // While `down.current` holds, GET /me fails like a network error instead of with a 401.
   down = { current: false },
+  // While `expired.current` holds, every request fails with a 401, as after the cookie expires.
+  expired = { current: false },
 ) {
   const rtl = await import('@testing-library/react/pure');
   const { MemoryRouter } = await import('react-router-dom');
@@ -45,15 +47,17 @@ async function renderApp(
   })) as unknown as typeof window.matchMedia;
   const api = {
     GET: (url: string) =>
-      down.current && url === '/api/v1/me'
-        ? Promise.reject(new TypeError('Failed to fetch'))
-        : !role
-          ? Promise.reject(new ApiRequestError(401, 'unauthenticated', 'Sign in'))
-          : url === '/api/v1/courses'
-            ? Promise.resolve({ courses: [] })
-            : url === '/api/v1/me/achievements'
-              ? Promise.resolve({ achievements: [] })
-              : Promise.resolve({ role, mustChangePassword } as User),
+      expired.current
+        ? Promise.reject(new ApiRequestError(401, 'unauthenticated', 'Sign in'))
+        : down.current && url === '/api/v1/me'
+          ? Promise.reject(new TypeError('Failed to fetch'))
+          : !role
+            ? Promise.reject(new ApiRequestError(401, 'unauthenticated', 'Sign in'))
+            : url === '/api/v1/courses'
+              ? Promise.resolve({ courses: [] })
+              : url === '/api/v1/me/achievements'
+                ? Promise.resolve({ achievements: [] })
+                : Promise.resolve({ role, mustChangePassword } as User),
   } as unknown as ApiClient;
   rtl.render(
     <ApiContext.Provider value={api}>
@@ -132,6 +136,18 @@ describe('App shell', () => {
 
   it('sends signed-out visitors to sign in', async () => {
     await renderApp('/learn', null);
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy();
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  // #363: a session that expires while the app is open is noticed on the next request.
+  it('moves to sign-in when any later request answers 401', async () => {
+    const expired = { current: false };
+    await renderApp('/learn', 'learner', false, false, undefined, expired);
+    expect(await screen.findByRole('navigation', { name: 'Main' })).toBeTruthy();
+    expired.current = true;
+    fireEvent.click(screen.getByRole('link', { name: 'Review' }));
+    // The Review page's GET /reviews/summary is the first request after the cookie expired.
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeTruthy();
     expect(screen.queryByRole('navigation')).toBeNull();
   });

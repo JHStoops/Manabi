@@ -38,9 +38,10 @@ async function visibleCourse(db: Queryable, auth: AuthContext, courseId: number,
   return course;
 }
 
-const encodeCursor = (id: number) => Buffer.from(String(id)).toString('base64url');
+/** SDD section 8: the opaque list cursor for a keyset position (the last row id on a page). */
+export const encodeCursor = (id: number) => Buffer.from(String(id)).toString('base64url');
 
-function decodeCursor(cursor: string): number {
+export function decodeCursor(cursor: string): number {
   const id = Number(Buffer.from(cursor, 'base64url').toString());
   if (!Number.isSafeInteger(id) || id < 0) throw new AppError('bad_request', 'Invalid cursor');
   return id;

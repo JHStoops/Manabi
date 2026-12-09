@@ -15,6 +15,7 @@ import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
+import { lockForProgress } from '../courses/service';
 import { purgeExpired } from '../retention/service';
 
 // API tests for review entries and review sessions (issue #48): FR-110, FR-112, FR-114, FR-117,
@@ -454,6 +455,64 @@ describeWithDb('reviews API', () => {
     expect(next.exercises.map((e) => e.itemId)).toEqual([item.kanji, item.kanji]);
   });
 
+  // #369, FR-052: a retry after a lost response gets the first response, not a 409 or 404.
+  it('answers a repeat with the same Idempotency-Key from the first response', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.kana!, item.kanji!], 2);
+    const started = (await startReviews(session)).json<ReviewSession>();
+    const keyed = (index: number, payload: object, key = `review-${started.id}-${index}`) =>
+      app.inject({
+        method: 'POST',
+        url: `/api/v1/review-sessions/${started.id}/answers`,
+        cookies: session.cookies,
+        headers: { ...session.headers, 'idempotency-key': key },
+        payload,
+      });
+    const counts = async () =>
+      (
+        await sql<{ logs: number; xp: number; keys: number }>(
+          `SELECT (SELECT count(*)::int FROM review_log) AS logs,
+                  (SELECT count(*)::int FROM xp_events) AS xp,
+                  (SELECT count(*)::int FROM idempotency_keys) AS keys`,
+        )
+      )[0]!;
+
+    // A wrong first answer queues a retry; its repeat answers the same, with nothing applied twice.
+    const first = await keyed(0, { index: 0, response: WRONG });
+    expect(first.statusCode).toBe(200);
+    const before = await counts();
+    // A result saved before a field existed replays with that field's default.
+    await sql(`UPDATE idempotency_keys SET response = response - 'achievements'`);
+    const repeat = await keyed(0, { index: 0, response: WRONG });
+    expect(repeat.statusCode).toBe(200);
+    expect(repeat.json()).toEqual(first.json());
+    expect(await counts()).toEqual(before);
+    const [state] = await sql<{ state: { exercises: unknown[] } }>(
+      `SELECT state FROM review_sessions`,
+    );
+    expect(state!.state.exercises).toHaveLength(started.exercises.length + 1);
+    // The same key with a different request is refused; without a key a repeat is still a 409.
+    expect((await keyed(0, { index: 0, response: RIGHT })).json()).toMatchObject({
+      error: { code: 'idempotency_conflict' },
+    });
+    expect((await answer(started.id, session, { index: 0, response: WRONG })).statusCode).toBe(409);
+
+    // The answer that finishes (and deletes) the session repeats too, instead of a 404.
+    const rest = [...started.exercises.keys(), started.exercises.length].slice(1);
+    let last: Awaited<ReturnType<typeof keyed>> | undefined;
+    for (const index of rest) last = await keyed(index, { index, response: RIGHT });
+    expect(last!.statusCode).toBe(200);
+    expect(await sql(`SELECT id FROM review_sessions`)).toEqual([]);
+    const after = await counts();
+    const final = rest.at(-1)!;
+    const again = await keyed(final, { index: final, response: RIGHT });
+    expect(again.statusCode).toBe(200);
+    expect(again.json()).toEqual(last!.json());
+    expect(await counts()).toEqual(after);
+  });
+
   it('rejects bad answers and leaves nothing behind when a write fails (NFR-20)', async () => {
     const { courseId, item, lesson } = await seed();
     const { userId, session } = await learner('aiko', courseId);
@@ -820,6 +879,63 @@ describeWithDb('reviews API', () => {
     expect(
       await sql(`SELECT achievement_key FROM user_achievements WHERE user_id = $1`, [userId]),
     ).toEqual([{ achievement_key: 'streak_7' }]);
+  });
+
+  // Issue #359: a lesson completion locks the enrollment and user_stats, then writes the
+  // lesson's item_progress rows. A review answer must take the same locks first, or the two wait
+  // on each other and Postgres aborts one with 40P01.
+  it('takes the enrollment and user_stats locks before item_progress, as completions do (#359)', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.word!], 5);
+    const started = (await startReviews(session)).json<ReviewSession>();
+    const index = (facet: string) =>
+      started.exercises.findIndex((e) => e.itemId === item.word && e.facet === facet);
+    await answer(started.id, session, { index: index('meaning'), response: RIGHT });
+
+    const completion = await pool().connect();
+    try {
+      await completion.query('BEGIN');
+      await completion.query(`SET LOCAL lock_timeout = '5s'`);
+      // The completion's first locks, in its order (awardLessonXp, then the streak step).
+      await lockForProgress(completion, userId, courseId);
+      // The answer that settles the word (and earns XP) now waits on the completion.
+      const settling = answer(started.id, session, { index: index('reading'), response: RIGHT });
+      const waiting = async () =>
+        (
+          await sql<{ n: number }>(
+            `SELECT count(*)::int AS n FROM pg_stat_activity
+              WHERE datname = current_database() AND wait_event_type = 'Lock'`,
+          )
+        )[0]!.n > 0;
+      const deadline = Date.now() + 10_000;
+      while (!(await waiting())) {
+        if (Date.now() > deadline) throw new Error('the answer never waited on the completion');
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+      // The completion then writes the word's review entries (createReviewEntries): it must not
+      // wait on the answer, which has touched no item_progress row yet.
+      await completion.query(
+        `INSERT INTO item_progress (user_id, item_id, facet, stage, due_at)
+         VALUES ($1, $2, 'reading', 1, now()) ON CONFLICT DO NOTHING`,
+        [userId, item.word],
+      );
+      await completion.query('COMMIT');
+
+      const res = await settling;
+      expect(res.statusCode).toBe(200);
+      expect(res.json<ReviewAnswerResult>()).toMatchObject({
+        correct: true,
+        stage: 6,
+        xpEarned: 1,
+      });
+    } catch (err) {
+      await completion.query('ROLLBACK').catch(() => undefined);
+      throw err;
+    } finally {
+      completion.release();
+    }
   });
 
   it('starts a session in under a second with 2,000 due items (NFR-02)', async () => {

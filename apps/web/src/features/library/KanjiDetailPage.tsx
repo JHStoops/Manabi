@@ -13,6 +13,7 @@ import { Button } from '../../ui';
 import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
+import { listedWord } from './cardItem';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
@@ -151,7 +152,7 @@ export default function KanjiDetailPage() {
         <h3>{label}</h3>
         <ul>
           {list.map((r) => (
-            <Reading key={r} lang="ja" data-first={r === firstReading}>
+            <Reading key={r} lang={plugin.code} data-first={r === firstReading}>
               <ReadingText value={r} />
               {r === firstReading && ` (${t('library.firstTaught')})`}
             </Reading>
@@ -164,7 +165,7 @@ export default function KanjiDetailPage() {
     <Page>
       <BackLink to="/library">{t('area.library')}</BackLink>
       <Header>
-        <Glyph lang="ja">{kanji.character}</Glyph>
+        <Glyph lang={plugin.code}>{kanji.character}</Glyph>
         <div>
           <h1>{kanji.meanings[0]}</h1>
           <p>
@@ -210,7 +211,7 @@ export default function KanjiDetailPage() {
               const part = components.find((p) => kanjiOf(p).character === c);
               const radical = i === 0 && kanji.components[0] === c;
               return (
-                <li key={c} lang="ja">
+                <li key={c} lang={plugin.code}>
                   {/* FR-248: the radical opens its component page, with its family. */}
                   {radical ? (
                     <Link to={`/library/components/${encodeURIComponent(c)}`}>{c}</Link>
@@ -232,11 +233,8 @@ export default function KanjiDetailPage() {
         <SpeechProvider locale={plugin.ttsVoice.locale}>
           <ul>
             {words.map((w) => {
-              const word = w.data as {
-                written: string;
-                reading: string;
-                senses: { meanings: string[] }[];
-              };
+              // The plugin reads the word (#368), not lang-ja's data shape.
+              const word = listedWord(plugin, w);
               return (
                 <li key={w.key}>
                   {/* FR-093 (owner decision on #76): a listed word opens its word card. */}
@@ -244,18 +242,18 @@ export default function KanjiDetailPage() {
                     plugin={plugin}
                     tiles={[
                       {
-                        surface: word.written,
-                        base: word.written,
-                        reading: word.written,
+                        surface: word.term,
+                        base: word.term,
+                        reading: word.term,
                         itemId: w.id,
                       },
                     ]}
                     learnedItems={[]}
                   />{' '}
-                  <span lang="ja">{word.reading}</span>{' '}
-                  {[word.senses[0]?.meanings.join(', '), stage(w)].join(' · ')}{' '}
+                  {word.reading && <span lang={plugin.code}>{word.reading}</span>}{' '}
+                  {[word.meaning, stage(w)].filter(Boolean).join(' · ')}{' '}
                   <SpeakerButtons
-                    reading={word.reading}
+                    reading={word.spoken}
                     what="word"
                     owner={{ type: 'item', id: w.id }}
                   />

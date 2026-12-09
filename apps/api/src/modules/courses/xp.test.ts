@@ -3,7 +3,10 @@ import { query, withTransaction } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedCourse, seedLesson, seedUser } from '../../test/fixtures';
 import { insertEnrollment, insertXpEvent } from './queries';
-import { awardLessonXp, awardXp, rebuildXpTotals } from './service';
+import type { Queryable } from '../../db/db';
+import { awardLessonXp, awardXp, lockForProgress, rebuildXpTotals, recordTestOut } from './service';
+
+type Who = { userId: number; courseId: number; unitId: number };
 
 // Integration tests for the XP ledger (issue #36): FR-055, FR-160, FR-162, DR-04, DR-05.
 
@@ -154,5 +157,32 @@ describeWithDb('XP ledger', () => {
       { user_id: b.userId, total_xp: 105, level: 2 },
       { user_id: empty.userId, total_xp: 0, level: 1 },
     ]);
+  });
+
+  // Issue #359: the enrollment and user_stats are locked before a caller writes item_progress,
+  // also by a test-out pass on a finished unit, which awards nothing.
+  it.each([
+    ['lockForProgress', (db: Queryable, w: Who) => lockForProgress(db, w.userId, w.courseId)],
+    [
+      'recordTestOut on a finished unit',
+      (db: Queryable, w: Who) => recordTestOut(db, { ...w, unitId: w.unitId, passed: true }),
+    ],
+  ])('%s locks the enrollment and user_stats', async (_label, lock) => {
+    const who = await enrolled();
+    const { unitId } = await seedLesson(pool(), who.courseId);
+    await query(pool(), `INSERT INTO unit_completions (user_id, unit_id) VALUES ($1, $2)`, [
+      who.userId,
+      unitId,
+    ]);
+    // A row created inside the transaction would be invisible to the probe below.
+    await query(pool(), `INSERT INTO user_stats (user_id) VALUES ($1)`, [who.userId]);
+    const locked = (table: string) =>
+      query(pool(), `SELECT 1 FROM ${table} WHERE user_id = $1 FOR UPDATE NOWAIT`, [who.userId]);
+    await withTransaction(pool(), async (client) => {
+      await lock(client, { ...who, unitId });
+      await expect(locked('enrollments')).rejects.toMatchObject({ code: '55P03' });
+      await expect(locked('user_stats')).rejects.toMatchObject({ code: '55P03' });
+    });
+    expect(await query(pool(), `SELECT 1 FROM xp_events`)).toEqual([]);
   });
 });

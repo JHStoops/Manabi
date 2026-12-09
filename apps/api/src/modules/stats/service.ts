@@ -44,6 +44,11 @@ export async function recordXpForStreak(db: Queryable, userId: number, localDate
   await q.saveStats(db, userId, toRow(advanceStreak(toState(stats), localDate)));
 }
 
+/** Issue #359: locks (creating if missing) the learner's user_stats row until the transaction ends. */
+export async function lockUserStats(db: Queryable, userId: number): Promise<void> {
+  await q.lockStats(db, userId);
+}
+
 /**
  * FR-169: the boosters `xpEarned` (a progress transaction's XP, already recorded) earned today:
  * reaching the daily goal, and a day that made the streak a multiple of 7. Locks user_stats

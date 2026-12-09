@@ -11,6 +11,7 @@ import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plug
 import { tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
+import { LIBRARY_SECTION, cardItem } from './cardItem';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { SentenceCredit } from './SentenceCredit';
@@ -59,11 +60,9 @@ export default function WordPage() {
   // A key of another item type (a stale link) has no word data to show.
   if (item.type !== 'word') return <p role="alert">{t('library.notAWord')}</p>;
 
-  const { written, reading, senses } = item.data as {
-    written: string;
-    reading: string;
-    senses: { partsOfSpeech: string[]; meanings: string[] }[];
-  };
+  // The plugin reads the word (FR-100, #368): its term, reading, meanings and, where the
+  // language has them, senses with parts of speech.
+  const card = plugin.teachingCard(cardItem(item), LIBRARY_SECTION);
   const kanji = item.links.filter((l) => l.direction === 'outgoing' && l.item.type === 'kanji');
   const sentence = item.sentences[0];
 
@@ -74,13 +73,13 @@ export default function WordPage() {
         {/* FR-093 (owner decision on #76): a headword is tappable as its item. */}
         <AnnotatedText
           plugin={plugin}
-          tiles={[{ surface: written, base: written, reading: written, itemId: item.id }]}
+          tiles={[{ surface: card.term, base: card.term, reading: card.term, itemId: item.id }]}
           learnedItems={[]}
         />
       </h1>
-      <p lang={plugin.code}>
-        {reading}{' '}
-        <SpeakerButtons reading={reading} what="word" owner={{ type: 'item', id: item.id }} />
+      <p>
+        {card.reading && <span lang={plugin.code}>{card.reading}</span>}{' '}
+        <SpeakerButtons reading={card.spoken} what="word" owner={{ type: 'item', id: item.id }} />
       </p>
       <p>
         {item.stage !== null ? t('library.stage', { stage: item.stage }) : t('library.notStarted')}
@@ -88,16 +87,20 @@ export default function WordPage() {
       {item.taught && <PracticeLink itemKey={item.key} />}
       <AddToList itemKey={item.key} />
       <ItemProgressButtons item={item} onChange={setItem} />
-      <ol>
-        {senses.map((s, i) => (
-          <li key={i}>
-            {s.meanings.join('; ')}
-            {s.partsOfSpeech.length > 0 && (
-              <small> {t('library.partOfSpeech', { pos: s.partsOfSpeech.join(', ') })}</small>
-            )}
-          </li>
-        ))}
-      </ol>
+      {card.senses ? (
+        <ol>
+          {card.senses.map((s, i) => (
+            <li key={i}>
+              {s.meanings.join('; ')}
+              {s.partsOfSpeech.length > 0 && (
+                <small> {t('library.partOfSpeech', { pos: s.partsOfSpeech.join(', ') })}</small>
+              )}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        card.meaning && <p>{card.meaning}</p>
+      )}
       {sentence && (
         <section aria-labelledby="word-example">
           <h2 id="word-example">{t('library.example')}</h2>

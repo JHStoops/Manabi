@@ -44,7 +44,7 @@ import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
 import { plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
 import { Confetti, tapTarget, useSound } from '../../theme';
-import { Button } from '../../ui';
+import { Button, isImeKeyEvent } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
@@ -459,6 +459,9 @@ function previewAccuracy(
   return answered.length ? Math.round((100 * right) / answered.length) : 0;
 }
 
+/** FR-052, #369: one key per review exercise, so a retried save is applied once. */
+const reviewAnswerKey = (sessionId: number, index: number) =>
+  `review-session-${sessionId}-${index}`;
 /** A review mixes courses, so each of its exercises names its own plugin. */
 const pluginOf = (exercise: object) => (exercise as Partial<ReviewExercise>).plugin;
 const unknownPlugin = (session: PlayerSession) =>
@@ -716,6 +719,7 @@ export default function LessonPlayerPage({
           api.POST('/api/v1/review-sessions/{id}/answers', {
             params: { path: { id: String(session.id) } },
             body: { index, skipped: true },
+            idempotencyKey: reviewAnswerKey(session.id, index),
           }),
         );
       skipsSaved.current = post;
@@ -736,6 +740,8 @@ export default function LessonPlayerPage({
         api.POST('/api/v1/review-sessions/{id}/answers', {
           params: { path: { id: String((session as ReviewSession).id) } },
           body: { index: exerciseIndex, response: responses[exerciseIndex] as ExerciseResponse },
+          // #369: "Try again" after a lost response gets the saved result back, not a 409.
+          idempotencyKey: reviewAnswerKey((session as ReviewSession).id, exerciseIndex),
         }),
       )
       .then(
@@ -816,9 +822,10 @@ export default function LessonPlayerPage({
   }
 
   // SDD section 9: Enter checks or continues. Other buttons and links keep their own Enter.
+  // An Enter that confirms IME text is not an answer, also on WebKit (FR-142, isImeKeyEvent).
   function onKeyDown(event: ReactKeyboardEvent) {
     const target = event.target as Element;
-    if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+    if (event.key !== 'Enter' || isImeKeyEvent(event.nativeEvent)) return;
     if (target.closest('button, a, select, textarea') && target !== actionRef.current) return;
     event.preventDefault();
     act();

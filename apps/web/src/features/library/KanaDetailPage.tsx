@@ -14,6 +14,7 @@ import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AnnotatedText } from '../text/AnnotatedText';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
+import { listedWord } from './cardItem';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
@@ -120,7 +121,7 @@ export default function KanaDetailPage() {
     <Page>
       <BackLink to="/library">{t('area.library')}</BackLink>
       <Header>
-        <Glyph lang="ja">{kana.character}</Glyph>
+        <Glyph lang={plugin.code}>{kana.character}</Glyph>
         <div>
           <h1>{kana.romaji}</h1>
           <p>{[t(`library.script.${kana.script}`), stage].join(' · ')}</p>
@@ -159,11 +160,8 @@ export default function KanaDetailPage() {
           <h2 id="a-words">{t('library.words')}</h2>
           <ul>
             {words.map((w) => {
-              const word = w.data as {
-                written: string;
-                reading: string;
-                senses: { meanings: string[] }[];
-              };
+              // The plugin reads the word (#368), not lang-ja's data shape.
+              const word = listedWord(plugin, w);
               return (
                 <li key={w.key}>
                   {/* FR-093 (owner decision on #76): a listed word opens its word card. */}
@@ -171,15 +169,15 @@ export default function KanaDetailPage() {
                     plugin={plugin}
                     tiles={[
                       {
-                        surface: word.written,
-                        base: word.written,
-                        reading: word.written,
+                        surface: word.term,
+                        base: word.term,
+                        reading: word.term,
                         itemId: w.id,
                       },
                     ]}
                     learnedItems={[]}
                   />{' '}
-                  <span lang="ja">{word.reading}</span> {word.senses[0]?.meanings.join(', ')}
+                  {word.reading && <span lang={plugin.code}>{word.reading}</span>} {word.meaning}
                 </li>
               );
             })}

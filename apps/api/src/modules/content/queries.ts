@@ -60,10 +60,6 @@ export async function insertItem(db: Queryable, i: NewItem): Promise<ItemRow> {
   );
 }
 
-export function findItemByKey(db: Queryable, key: string): Promise<ItemRow | null> {
-  return queryOne<ItemRow>(db, `SELECT * FROM items WHERE key = $1`, [key]);
-}
-
 /** DR-09: author edits go to `overrides` only; imported `data` is left untouched. */
 export function setItemOverrides(
   db: Queryable,
@@ -87,46 +83,6 @@ export function listItemsByKeys(
     db,
     `SELECT key, data, overrides FROM items WHERE course_id = $1 AND key = ANY($2)`,
     [courseId, keys],
-  );
-}
-
-export function listItemsByCourse(db: Queryable, courseId: number): Promise<ItemRow[]> {
-  return query<ItemRow>(db, `SELECT * FROM items WHERE course_id = $1 ORDER BY id`, [courseId]);
-}
-
-export interface NewSentence {
-  courseId: number;
-  text: string;
-  tokens: Tile[];
-  translation: string;
-  source: string | null;
-  sourceId: string | null;
-  attribution: SentenceAttribution | null;
-  grammar: string[];
-  vocabLevelCode: string | null;
-  grammarLevelCode: string | null;
-}
-
-export async function insertSentence(db: Queryable, s: NewSentence): Promise<SentenceRow> {
-  return insertReturning<SentenceRow>(
-    db,
-    `INSERT INTO sentences
-       (course_id, text, tokens, translation, source, source_id, attribution, grammar,
-        vocab_level_code, grammar_level_code)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-     RETURNING *`,
-    [
-      s.courseId,
-      s.text,
-      JSON.stringify(s.tokens),
-      s.translation,
-      s.source,
-      s.sourceId,
-      s.attribution,
-      JSON.stringify(s.grammar),
-      s.vocabLevelCode,
-      s.grammarLevelCode,
-    ],
   );
 }
 

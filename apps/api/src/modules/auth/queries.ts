@@ -48,6 +48,19 @@ const USER_WITH_EXPIRY = `u.*, (u.password_expires_at IS NOT NULL
                                  AND u.password_expires_at <= now()) AS password_expired`;
 
 /**
+ * Locks the user's row until the transaction ends and returns it. Password paths lock the user
+ * before its password_resets rows (issue #358 review), the order an UPDATE of users then
+ * markPasswordResetsUsed takes, so no two of them wait on each other in a cycle.
+ */
+export function lockUserById(db: Queryable, id: number): Promise<UserWithExpiry | null> {
+  return queryOne<UserWithExpiry>(
+    db,
+    `SELECT ${USER_WITH_EXPIRY} FROM users u WHERE u.id = $1 FOR NO KEY UPDATE`,
+    [id],
+  );
+}
+
+/**
  * FR-003: the account a sign-in names, by username or email, ignoring case. A username cannot
  * contain '@' and an email must, so at most one account matches.
  */
@@ -293,11 +306,24 @@ export function insertPasswordReset(
   );
 }
 
-/** A reset token plus whether it has expired, locked until the transaction ends. */
+/** A reset token plus whether it has expired. */
 export interface PasswordResetWithExpiry extends PasswordResetRow {
   expired: boolean;
 }
 
+/** The reset token with this hash, unlocked. */
+export function findPasswordReset(
+  db: Queryable,
+  tokenHash: string,
+): Promise<PasswordResetWithExpiry | null> {
+  return queryOne<PasswordResetWithExpiry>(
+    db,
+    `SELECT *, expires_at <= now() AS expired FROM password_resets WHERE token_hash = $1`,
+    [tokenHash],
+  );
+}
+
+/** The reset token with this hash, locked until the transaction ends (after its user's row). */
 export function findPasswordResetForUpdate(
   db: Queryable,
   tokenHash: string,

@@ -28,6 +28,23 @@ export async function finishImportRun(
   );
 }
 
+/**
+ * Issue #356: marks every run still `running` as failed with `error`, keeping what its summary
+ * already holds. Returns the ids changed.
+ */
+export async function failRunningImportRuns(db: Queryable, error: string): Promise<number[]> {
+  const rows = await query<{ id: number }>(
+    db,
+    `UPDATE import_runs
+        SET status = 'failed', finished_at = now(),
+            summary = summary || jsonb_build_object('error', $1::text)
+      WHERE status = 'running'
+      RETURNING id`,
+    [error],
+  );
+  return rows.map((row) => row.id);
+}
+
 export interface UpsertCounts {
   added: number;
   updated: number;

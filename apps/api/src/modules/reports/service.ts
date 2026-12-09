@@ -31,9 +31,15 @@ import { languagePlugins } from '../../plugins';
 import type { ScopedUserId } from '../auth/service';
 import type { ItemRow, JsonObject } from '../content/rows';
 import { segment } from '../authoring/lessonEditorService';
-import { archiveExercise, deleteExercise, insertExercise } from '../authoring/lessonEditorQueries';
+import {
+  archiveExercise,
+  deleteExercise,
+  insertExercise,
+  updateExercisePayload,
+} from '../authoring/lessonEditorQueries';
 import { deleteOrArchive } from '../authoring/service';
 import { setItemOverrides } from '../content/queries';
+import { decodeCursor, encodeCursor } from '../library/service';
 import { stableJson } from '../lessons/service';
 import * as q from './queries';
 
@@ -176,14 +182,6 @@ export async function fileReport(
     });
     return { report: toReceipt(row), created: true };
   });
-}
-
-const encodeCursor = (id: number) => Buffer.from(String(id)).toString('base64url');
-
-function decodeCursor(cursor: string): number {
-  const id = Number(Buffer.from(cursor, 'base64url').toString());
-  if (!Number.isSafeInteger(id) || id < 0) throw new AppError('bad_request', 'Invalid cursor');
-  return id;
 }
 
 /**
@@ -512,7 +510,7 @@ export async function acceptReport(
       if (!parsed.success) {
         throw new AppError('conflict', 'The answer does not fit the exercise', parsed.error.issues);
       }
-      await q.updateExercisePayload(db, exercise.id, payload);
+      await updateExercisePayload(db, exercise.id, payload);
     }
     await q.resolveReport(db, {
       id,

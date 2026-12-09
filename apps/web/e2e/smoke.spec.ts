@@ -10,7 +10,16 @@ for (const viewport of [
   { width: 1280, height: 800 },
 ]) {
   test(`app shell at ${viewport.width} px stays on its own origin`, async ({ page }) => {
-    // No API runs here: answer the session request with a signed-in learner.
+    // No API runs here: answer the session request with a signed-in learner. Every other request
+    // fails as unreachable rather than 401, which would sign the mocked learner out (#363).
+    await page.route('**/api/v1/**', (route) =>
+      route.fulfill({
+        status: 503,
+        json: {
+          error: { code: 'service_unavailable', message: 'Not served in this test', details: [] },
+        },
+      }),
+    );
     await page.route('**/api/v1/me', (route) =>
       route.fulfill({ json: { role: 'learner', displayName: 'Test' } }),
     );

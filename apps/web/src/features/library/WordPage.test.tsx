@@ -3,7 +3,9 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
 import type { User } from '@manabi/core';
+import type { LanguagePlugin } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
+import { spanish } from '@manabi/lang-es';
 import '../../i18n';
 import { AppThemeProvider } from '../../theme';
 import { ActivePluginContext } from '../../state/plugins';
@@ -56,14 +58,14 @@ const detail = (links: unknown[], stage: number | null = 3) => ({
   ],
 });
 
-function mount(body: unknown) {
+function mount(body: unknown, plugin: LanguagePlugin = japanese) {
   const GET = jest.fn((url: string) =>
     url === '/api/v1/me' ? Promise.resolve(user) : Promise.resolve(body),
   );
   render(
     <ApiContext.Provider value={{ GET } as unknown as ApiClient}>
       <SessionProvider>
-        <ActivePluginContext.Provider value={japanese}>
+        <ActivePluginContext.Provider value={plugin}>
           <AppThemeProvider>
             <MemoryRouter initialEntries={['/library/words/ja:word:日本:にほん']}>
               <Routes>
@@ -127,6 +129,47 @@ describe('WordPage', () => {
     mount(detail([], null));
     await screen.findByText('Not started');
     expect(screen.queryByRole('heading', { name: 'Kanji' })).toBeNull();
+  });
+
+  // #368: a Spanish word has no reading or senses; the page reads it through its plugin.
+  it('shows a Spanish word with its meaning', async () => {
+    mount(
+      {
+        ...detail([]),
+        key: 'es:word:agua',
+        levelCode: 'A1',
+        data: { word: 'agua', meaning: 'water' },
+        sentences: [],
+      },
+      spanish,
+    );
+    await screen.findByRole('heading', { name: 'agua' });
+    screen.getByText('water');
+    expect(screen.queryByRole('heading', { name: 'Kanji' })).toBeNull();
+    expect(document.querySelector('ol')).toBeNull(); // no Japanese sense list
+  });
+
+  it("shows a Japanese word's reading and each sense with its parts of speech", async () => {
+    const body = detail([]);
+    body.data = {
+      ...body.data,
+      senses: [
+        { partsOfSpeech: ['n'], meanings: ['Japan'] },
+        { partsOfSpeech: ['adj-no'], meanings: ['Japanese'] },
+      ],
+    };
+    mount(body);
+    await screen.findByRole('heading', { name: '日本' });
+    expect(screen.getByText('にほん', { selector: 'span' }).getAttribute('lang')).toBe('ja');
+    const senses = [...document.querySelectorAll('ol > li')].map((li) => li.textContent);
+    expect(senses).toEqual(['Japan (n)', 'Japanese (adj-no)']);
+  });
+
+  it('shows a kana-section word without the lesson-only romaji (FR-141)', async () => {
+    mount({ ...detail([]), levelCode: 'kana' });
+    await screen.findByRole('heading', { name: '日本' });
+    screen.getByText('にほん', { selector: 'span' });
+    expect(document.body.textContent).not.toContain('nihon');
   });
 
   it('shows a message for an item that is not a word', async () => {

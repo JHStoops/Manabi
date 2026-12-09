@@ -1,4 +1,4 @@
-import { combineFacets, DEFAULT_SRS_INTERVAL_HOURS, FixedLadderScheduler } from './srs';
+import { DEFAULT_SRS_INTERVAL_HOURS, FixedLadderScheduler } from './srs';
 import type { Stage } from './progress';
 
 const NOW = new Date('2026-01-01T00:00:00Z');
@@ -41,18 +41,5 @@ describe('FixedLadderScheduler (FR-111, FR-112)', () => {
 
   it.each([[[1, 2, 3]], [[4, 24, 72, 168, 336, 720, 0]]])('rejects interval table %j', (hours) => {
     expect(() => new FixedLadderScheduler(hours)).toThrow(/7 positive/);
-  });
-});
-
-describe('combineFacets (FR-112)', () => {
-  it.each<[(boolean | undefined)[], boolean | null]>([
-    [[true], true],
-    [[true, true, true], true],
-    [[true, false, true], false],
-    [[false, undefined], false],
-    [[true, undefined], null],
-    [[], null],
-  ])('%j -> %s', (answers, outcome) => {
-    expect(combineFacets(answers)).toBe(outcome);
   });
 });

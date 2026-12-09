@@ -908,8 +908,9 @@ function gradeAll(
 /**
  * FR-052, NFR-20: runs a completion in one transaction. With an Idempotency-Key, a repeat of the
  * same request gets the first response and changes nothing; the key is saved with the result.
+ * Review answers use it too (#369).
  */
-function completeOnce<T extends object>(
+export function completeOnce<T extends object>(
   db: Pool,
   userId: ScopedUserId,
   idempotencyKey: string | undefined,

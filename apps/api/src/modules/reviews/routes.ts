@@ -3,6 +3,7 @@ import {
   apiErrorSchema,
   emptyBodySchema,
   emptyQuerySchema,
+  idempotencyHeadersSchema,
   itemProgressRequestSchema,
   itemProgressResultSchema,
   libraryItemKeyParamsSchema,
@@ -67,10 +68,12 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
           'A wrong answer queues the exercise again at the end until it is right; only the first ' +
           'answer counts. ' +
           "Once all of an item's facets in the session are answered, the item moves up a stage " +
-          'if all were right, or down if any was wrong.',
+          'if all were right, or down if any was wrong. A retry with the same Idempotency-Key ' +
+          'returns the first response, also after that answer finished the session.',
         tags: ['reviews'],
         querystring: emptyQuerySchema,
         params: reviewSessionIdParamsSchema,
+        headers: idempotencyHeadersSchema,
         body: reviewAnswerRequestSchema,
         response: {
           200: reviewAnswerResultSchema,
@@ -88,6 +91,8 @@ export const reviewsRoutes: FastifyPluginAsyncZod = async (app) => {
         request.params.id,
         request.body,
         app.config.srsIntervalHours,
+        undefined,
+        request.headers['idempotency-key'],
       ),
   );
   // FR-116

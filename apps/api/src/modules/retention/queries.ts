@@ -61,3 +61,19 @@ export function deleteExpiredReviewSessions(db: Queryable, now: Date | null): Pr
     now,
   );
 }
+
+/**
+ * FR-052, #369: Idempotency-Keys older than `IDEMPOTENCY_KEY_DAYS` days. A key only answers a
+ * retry of its write, and the session it belongs to (lesson or review) expires after 24 hours,
+ * so no retry can be valid this late. Every review answer and skip saves a key, so they add up.
+ */
+export const IDEMPOTENCY_KEY_DAYS = 7;
+export function deleteOldIdempotencyKeys(db: Queryable, now: Date | null): Promise<number> {
+  return db
+    .query(
+      `DELETE FROM idempotency_keys
+        WHERE created_at <= COALESCE($1::timestamptz, now()) - make_interval(days => $2)`,
+      [now, IDEMPOTENCY_KEY_DAYS],
+    )
+    .then((result) => result.rowCount ?? 0);
+}

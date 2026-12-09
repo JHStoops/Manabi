@@ -27,7 +27,7 @@ export function KanaInput({ plugin, onChange, ...rest }: KanaInputProps) {
       autoCapitalize="off"
       autoCorrect="off"
       spellCheck={false}
-      lang="ja"
+      lang={plugin.code}
       {...rest}
       value={value}
       onCompositionStart={() => (composing.current = true)}

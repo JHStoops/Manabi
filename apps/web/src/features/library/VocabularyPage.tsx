@@ -3,12 +3,13 @@ import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { STAGE_BANDS } from '@manabi/core';
-import type { LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
+import type { LanguagePlugin, LibraryItem, LibraryItemsQuery, StageBand } from '@manabi/core';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
+import { LIBRARY_SECTION, cardItem } from './cardItem';
 import { ItemTile, bandOf } from './ItemTile';
 import {
   Controls,
@@ -81,11 +82,17 @@ export function wordsQuery(
   };
 }
 
-// The word data a row reads; the imported data is authoritative (see WordPage).
-// shortcut: assumes lang-ja's `word` type and data shape, as WordPage does; move the row text
-// behind the LanguagePlugin when a second language with words lands.
-const wordOf = (item: LibraryItem) =>
-  item.data as unknown as { written: string; reading: string; senses?: { meanings: string[] }[] };
+// What a row shows, read by the course plugin (#368, as WordPage): the term, its reading (null
+// when it is its own) and its first meaning. Without a plugin, just the item's key.
+function rowOf(plugin: LanguagePlugin | null, item: LibraryItem) {
+  if (!plugin) return { term: item.key, reading: null, meaning: null };
+  const card = plugin.teachingCard(cardItem(item), LIBRARY_SECTION);
+  return {
+    term: card.term,
+    reading: card.reading,
+    meaning: card.senses?.[0]?.meanings[0] ?? card.meaning,
+  };
+}
 
 export default function VocabularyPage() {
   const { t } = useTranslation();
@@ -169,25 +176,22 @@ export default function VocabularyPage() {
         gap={GAP}
         onNearEnd={loadMore}
         renderItem={(item) => {
-          const { written, reading, senses } = wordOf(item);
-          const meaning = senses?.[0]?.meanings[0];
-          // A word written only in kana is its own reading.
-          const shownReading = reading === written ? undefined : reading;
+          const { term, reading, meaning } = rowOf(plugin, item);
           return (
             <Cell>
               <Row
                 to={`/library/words/${encodeURIComponent(item.key)}`}
-                aria-label={[written, shownReading, meaning, t(`stage.${bandOf(item.stage)}`)]
+                aria-label={[term, reading, meaning, t(`stage.${bandOf(item.stage)}`)]
                   .filter(Boolean)
                   .join(', ')}
               >
-                <ItemTile label={written} stage={item.stage} lang={lang} />
+                <ItemTile label={term} stage={item.stage} lang={lang} />
                 <span>
-                  {shownReading && <span lang={lang}>{shownReading}</span>}
+                  {reading && <span lang={lang}>{reading}</span>}
                   {meaning && <small>{meaning}</small>}
                 </span>
               </Row>
-              <AddToList itemKey={item.key} label={written} />
+              <AddToList itemKey={item.key} label={term} />
             </Cell>
           );
         }}

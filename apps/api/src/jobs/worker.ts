@@ -1,5 +1,7 @@
+import type { Queryable } from '../db/db';
 import { createPool } from '../db/pool';
 import type { Logger } from '../logger';
+import { failInterruptedImportRuns } from '../modules/imports/service';
 import { createBoss } from './boss';
 import type { AnyJobDefinition } from './define';
 import { registerJobs } from './define';
@@ -19,6 +21,24 @@ export interface WorkerOptions {
 export interface RunningWorker {
   /** Stops fetching, waits for running jobs (up to the timeout), then closes all connections. */
   stop(): Promise<void>;
+}
+
+/**
+ * Issue #356: fails the import runs a stopped worker left `running`, before any job of this
+ * worker starts, so none of its own runs can be among them. Only a missing table (42P01: a first
+ * deploy whose worker starts before the app has run the migrations) is skipped, with a warning;
+ * any other error fails the start-up, like the other start-up steps.
+ */
+async function failOrphanedImportRuns(pool: Queryable, log: Logger): Promise<void> {
+  try {
+    const interrupted = await failInterruptedImportRuns(pool);
+    if (interrupted.length > 0) {
+      log.warn({ importRunIds: interrupted }, 'marked interrupted import runs as failed');
+    }
+  } catch (err) {
+    if ((err as { code?: unknown }).code !== '42P01') throw err;
+    log.warn({ err }, 'import_runs does not exist yet; skipped failing interrupted import runs');
+  }
 }
 
 /**
@@ -43,6 +63,7 @@ export async function startWorker({
   boss.on('error', (err: Error) => log.error({ err }, 'pg-boss error'));
 
   try {
+    await failOrphanedImportRuns(pool, log);
     await boss.start();
     await registerJobs(boss, jobs, {
       context: { db: pool, log },

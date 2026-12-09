@@ -17,7 +17,7 @@ import type {
 import type { Queryable } from '../../db/db';
 import { languagePlugins } from '../../plugins';
 import type { ScopedUserId } from '../auth/service';
-import { serverTimeZone } from '../social/service';
+import { weekOf } from '../social/service';
 import * as q from './queries';
 
 // FR-165, SDD section 7: the achievements engine. Definitions are data (a metric and a
@@ -81,7 +81,7 @@ function computeMetric(
     case 'reviews_in_day':
       return q.reviewsInDay(db, userId);
     case 'xp_in_week':
-      return q.xpInWeek(db, userId, serverTimeZone());
+      return weekOf(db).then((week) => q.xpInWeek(db, userId, week));
     case 'characters_drawn':
       return q.charactersDrawn(db, userId, language);
   }

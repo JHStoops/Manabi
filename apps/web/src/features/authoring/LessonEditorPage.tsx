@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { createLanguagePluginRegistry, exerciseTypeIds } from '@manabi/core';
+import { exerciseTypeIds } from '@manabi/core';
 import type { LessonEditor, SessionExercise } from '@manabi/core';
-import { japanese } from '@manabi/lang-ja';
+import { plugins } from '../../state/plugins';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
@@ -14,9 +14,8 @@ import { ItemPicker } from './ItemPicker';
 
 // FR-223, FR-224, FR-049, Product Spec section 11: the lesson editor. Choose the new items, then
 // let the generators make exercises to pin, or hand-write them; edit or remove stored ones, and
-// preview the lesson in the real player without recording progress.
-
-const plugins = createLanguagePluginRegistry([japanese]);
+// preview the lesson in the real player without recording progress. The lesson's course names its
+// plugin, looked up in the app's one registry (FR-242, #364).
 
 /** What the form is open on: a new exercise of a type, or a stored one. */
 type Editing = {

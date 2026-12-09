@@ -28,19 +28,33 @@ function toProfile(row: q.ProfileRow): PublicProfile {
   };
 }
 
+/**
+ * FR-180, FR-182: the week containing `now` in the server's zone. The leaderboard, profiles, the
+ * friends list and the xp_in_week achievement (FR-165) all take their week from here, so their weekly XP agree (issue #361).
+ */
+export async function weekOf(
+  db: Queryable,
+  now: Date = new Date(),
+  timeZone = serverTimeZone(),
+): Promise<q.Week> {
+  return { start: await q.weekStartOf(db, now, timeZone), timeZone };
+}
+
 export async function getProfile(
   db: Queryable,
   viewerId: ScopedUserId,
   userId: number,
+  now: Date = new Date(),
+  timeZone = serverTimeZone(),
 ): Promise<PublicProfile> {
-  const row = await q.findProfile(db, viewerId, userId);
+  const row = await q.findProfile(db, viewerId, userId, await weekOf(db, now, timeZone));
   if (!row) throw new AppError('not_found', 'Learner not found');
   return toProfile(row);
 }
 
 export async function follow(db: Queryable, userId: ScopedUserId, targetId: number) {
   if (targetId === userId) throw new AppError('bad_request', 'You cannot follow yourself');
-  if (!(await q.findProfile(db, userId, targetId))) {
+  if (!(await q.isEnabledUser(db, targetId))) {
     throw new AppError('not_found', 'Learner not found');
   }
   await q.insertFollow(db, userId, targetId);
@@ -48,8 +62,14 @@ export async function follow(db: Queryable, userId: ScopedUserId, targetId: numb
 
 export const unfollow = q.deleteFollow;
 
-export async function listFriends(db: Queryable, userId: ScopedUserId): Promise<FriendList> {
-  return { friends: (await q.listFriends(db, userId)).map(toProfile) };
+export async function listFriends(
+  db: Queryable,
+  userId: ScopedUserId,
+  now: Date = new Date(),
+  timeZone = serverTimeZone(),
+): Promise<FriendList> {
+  const week = await weekOf(db, now, timeZone);
+  return { friends: (await q.listFriends(db, userId, week)).map(toProfile) };
 }
 
 /** FR-183, FR-184: one nudge per friend per day, to friends who allow nudges. */
@@ -113,7 +133,7 @@ export async function getLeaderboard(
   if (cache && now.getTime() - cache.at < CACHE_MS && now.getTime() >= cache.at) {
     return cache.board;
   }
-  const weekStart = await q.weekStartOf(db, now, timeZone);
+  const { start: weekStart } = await weekOf(db, now, timeZone);
   const rows = await q.weekBoard(db, weekStart, timeZone);
   const board = {
     weekStart,

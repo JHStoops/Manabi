@@ -163,6 +163,18 @@ describeSchema(
     ['a source without a source id', { ...sentence, source: 'tatoeba' }],
     ['an imported sentence without attribution', { ...sentence, source: 'tatoeba', sourceId: '1' }],
     [
+      'an attribution link that runs script',
+      {
+        ...sentence,
+        source: 'tatoeba',
+        sourceId: '1',
+        attribution: {
+          sentence: { ...attribution, url: "javascript:fetch('/api/v1/me')" },
+          translation: attribution,
+        },
+      },
+    ],
+    [
       'a tile with an item id instead of a key',
       { ...sentence, tiles: [{ surface: '水', base: '水', reading: 'みず', itemId: 1 }] },
     ],

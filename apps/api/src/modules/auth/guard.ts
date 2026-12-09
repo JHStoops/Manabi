@@ -122,10 +122,10 @@ export function authGuard(config: Config): onRequestAsyncHookHandler {
       source && opaqueTokenSchema.safeParse(source.token).success
         ? await authenticate(request.server.db, source.token)
         : null;
-    if (!found) {
-      if (source?.via === 'cookie') clearSessionCookie(request, reply);
-      throw new AppError('unauthenticated', 'Sign in to continue');
-    }
+    // The cookie is left alone: a request sent with an old cookie can answer after the browser
+    // signed in again, and clearing it then would wipe the new session's cookie (#363). A dead
+    // token is worthless, and the next sign-in replaces it.
+    if (!found) throw new AppError('unauthenticated', 'Sign in to continue');
     request.auth = found.context;
     const zone = request.headers[TIME_ZONE_HEADER.toLowerCase()];
     await followDeviceTimeZone(request.server.db, found.context, zone);
