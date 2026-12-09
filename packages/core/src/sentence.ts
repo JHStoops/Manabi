@@ -5,6 +5,7 @@ import {
   nonEmptyTextSchema,
   stableKeySchema,
   timestampSchema,
+  webUrlSchema,
 } from './primitives';
 
 /**
@@ -67,7 +68,7 @@ export const attributionPartSchema = z
     sourceId: nonEmptyTextSchema,
     /** The contributor's username in the source dataset, or null when it has none. */
     owner: nonEmptyTextSchema.nullable(),
-    url: z.string().url(),
+    url: webUrlSchema,
     licence: nonEmptyTextSchema,
     datasetVersion: nonEmptyTextSchema,
   })

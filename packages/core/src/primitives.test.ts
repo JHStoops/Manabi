@@ -11,6 +11,7 @@ import {
   stableKeySchema,
   timestampSchema,
   typeIdSchema,
+  webUrlSchema,
 } from './index';
 import { describeSchema } from './testCases';
 
@@ -171,4 +172,24 @@ describeSchema(
     ['published', 'published'],
   ],
   [['archived', 'archived']],
+);
+
+describeSchema(
+  'webUrlSchema',
+  webUrlSchema,
+  [
+    ['a Tatoeba sentence URL', 'https://tatoeba.org/en/sentences/show/4705'],
+    ['an http URL', 'http://example.com/a?b=c#d'],
+  ],
+  [
+    ['a javascript: URL', "javascript:fetch('/api/v1/me')"],
+    ['a mixed-case javascript: URL', 'JavaScript:alert(1)'],
+    ['a data: URL', 'data:text/html,<script>alert(1)</script>'],
+    ['a vbscript: URL', 'vbscript:msgbox(1)'],
+    ['a file: URL', 'file:///etc/passwd'],
+    ['an ftp URL', 'ftp://example.com/file'],
+    ['a leading space before javascript:', ' javascript:alert(1)'],
+    ['not a URL', 'not a url'],
+    ['an upper-case scheme (kept lower-case to match the OpenAPI pattern)', 'HTTPS://example.com'],
+  ],
 );

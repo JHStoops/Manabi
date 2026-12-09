@@ -3249,7 +3249,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -3257,7 +3256,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -3547,7 +3545,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -3555,7 +3552,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -5012,7 +5008,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -5020,7 +5015,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -6542,7 +6536,6 @@ export interface paths {
                     sentence: {
                       sourceId: string;
                       owner: string | null;
-                      /** Format: uri */
                       url: string;
                       licence: string;
                       datasetVersion: string;
@@ -6550,7 +6543,6 @@ export interface paths {
                     translation: {
                       sourceId: string;
                       owner: string | null;
-                      /** Format: uri */
                       url: string;
                       licence: string;
                       datasetVersion: string;
@@ -7295,7 +7287,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -7303,7 +7294,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -7534,7 +7524,6 @@ export interface paths {
                 credit: {
                   source: string;
                   licence: string;
-                  /** Format: uri */
                   url?: string;
                 };
               }[];
@@ -7651,7 +7640,6 @@ export interface paths {
               credit: {
                 source: string;
                 licence: string;
-                /** Format: uri */
                 url?: string;
               };
               plugin: string;
@@ -7989,7 +7977,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -7997,7 +7984,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -9505,7 +9491,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -9513,7 +9498,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -10086,7 +10070,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -10094,7 +10077,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -10487,7 +10469,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -10495,7 +10476,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -18679,7 +18659,6 @@ export interface paths {
                       sentence: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -18687,7 +18666,6 @@ export interface paths {
                       translation: {
                         sourceId: string;
                         owner: string | null;
-                        /** Format: uri */
                         url: string;
                         licence: string;
                         datasetVersion: string;
@@ -20902,7 +20880,6 @@ export interface paths {
                   sentence: {
                     sourceId: string;
                     owner: string | null;
-                    /** Format: uri */
                     url: string;
                     licence: string;
                     datasetVersion: string;
@@ -20910,7 +20887,6 @@ export interface paths {
                   translation: {
                     sourceId: string;
                     owner: string | null;
-                    /** Format: uri */
                     url: string;
                     licence: string;
                     datasetVersion: string;
@@ -21099,7 +21075,6 @@ export interface paths {
                   sentence: {
                     sourceId: string;
                     owner: string | null;
-                    /** Format: uri */
                     url: string;
                     licence: string;
                     datasetVersion: string;
@@ -21107,7 +21082,6 @@ export interface paths {
                   translation: {
                     sourceId: string;
                     owner: string | null;
-                    /** Format: uri */
                     url: string;
                     licence: string;
                     datasetVersion: string;
@@ -21307,7 +21281,6 @@ export interface paths {
                   sentence: {
                     sourceId: string;
                     owner: string | null;
-                    /** Format: uri */
                     url: string;
                     licence: string;
                     datasetVersion: string;
@@ -21315,7 +21288,6 @@ export interface paths {
                   translation: {
                     sourceId: string;
                     owner: string | null;
-                    /** Format: uri */
                     url: string;
                     licence: string;
                     datasetVersion: string;

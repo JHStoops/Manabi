@@ -46,6 +46,10 @@ describeSchema(
     ['too many questions', { ...story, questions: Array(STORY_MAX_QUESTIONS + 1).fill(question) }],
     ['no credit', { ...story, credit: undefined }],
     ['an invalid credit url', { ...story, credit: { ...story.credit, url: 'nope' } }],
+    [
+      'a javascript: credit url',
+      { ...story, credit: { ...story.credit, url: 'javascript:alert(1)' } },
+    ],
     ['no recommended unit', { ...story, recommendedFrom: undefined }],
     ['an unknown field', { ...story, level: 'N5' }],
     [

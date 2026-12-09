@@ -43,6 +43,15 @@ export const typeIdSchema = z.string().regex(/^[a-z][a-z0-9_]*$/);
 /** Text columns with a `CHECK (col <> '')` constraint. */
 export const nonEmptyTextSchema = z.string().min(1);
 
+/**
+ * A link rendered as `<a href>` (attribution and credit URLs): http(s) only, so a content pack
+ * cannot smuggle in a `javascript:` or `data:` URL that runs when clicked.
+ */
+export const webUrlSchema = z
+  .string()
+  .url()
+  .regex(/^https?:\/\//, 'Must be an http or https URL');
+
 /** Timestamps in API payloads: ISO 8601 in UTC (SDD section 8). */
 export const timestampSchema = z.string().datetime();
 

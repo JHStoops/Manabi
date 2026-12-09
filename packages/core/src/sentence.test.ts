@@ -96,6 +96,11 @@ describeSchema(
   ],
   [
     ['a bad URL', { ...part, url: 'not a url' }],
+    [
+      'a javascript: URL (FR-226 import cannot plant a script link)',
+      { ...part, url: 'javascript:alert(1)' },
+    ],
+    ['a data: URL', { ...part, url: 'data:text/html,hi' }],
     ['a missing licence', { ...part, licence: undefined }],
   ],
 );

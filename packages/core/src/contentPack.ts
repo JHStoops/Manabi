@@ -9,6 +9,7 @@ import {
   publishStatusSchema,
   stableKeySchema,
   typeIdSchema,
+  webUrlSchema,
 } from './primitives';
 import { reviewStatusSchema, sentenceAttributionSchema } from './sentence';
 
@@ -232,7 +233,7 @@ export const storyCreditSchema = z
   .object({
     source: nonEmptyTextSchema,
     licence: nonEmptyTextSchema,
-    url: z.string().url().optional(),
+    url: webUrlSchema.optional(),
   })
   .strict();
 export type StoryCredit = z.infer<typeof storyCreditSchema>;
