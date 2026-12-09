@@ -4779,7 +4779,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -4804,7 +4804,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -5354,7 +5354,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -5379,7 +5379,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -8130,7 +8130,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -8155,7 +8155,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -10518,7 +10518,10 @@
                                         "type": "string",
                                         "minLength": 1
                                       },
-                                      "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                      "url": {
+                                        "type": "string",
+                                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                      },
                                       "licence": { "type": "string", "minLength": 1 },
                                       "datasetVersion": { "type": "string", "minLength": 1 }
                                     },
@@ -10540,7 +10543,10 @@
                                         "type": "string",
                                         "minLength": 1
                                       },
-                                      "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                      "url": {
+                                        "type": "string",
+                                        "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                      },
                                       "licence": { "type": "string", "minLength": 1 },
                                       "datasetVersion": { "type": "string", "minLength": 1 }
                                     },
@@ -11672,7 +11678,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -11697,7 +11703,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -12116,7 +12122,10 @@
                             "properties": {
                               "source": { "type": "string", "minLength": 1 },
                               "licence": { "type": "string", "minLength": 1 },
-                              "url": { "type": "string", "pattern": "^https?:\\/\\/" }
+                              "url": {
+                                "type": "string",
+                                "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                              }
                             },
                             "required": ["source", "licence"],
                             "additionalProperties": false
@@ -12286,7 +12295,7 @@
                       "properties": {
                         "source": { "type": "string", "minLength": 1 },
                         "licence": { "type": "string", "minLength": 1 },
-                        "url": { "type": "string", "pattern": "^https?:\\/\\/" }
+                        "url": { "type": "string", "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/" }
                       },
                       "required": ["source", "licence"],
                       "additionalProperties": false
@@ -12839,7 +12848,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -12864,7 +12873,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -15133,7 +15142,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -15158,7 +15167,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -16097,7 +16106,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -16122,7 +16131,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -16803,7 +16812,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -16828,7 +16837,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -29472,7 +29481,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -29497,7 +29506,7 @@
                                             },
                                             "url": {
                                               "type": "string",
-                                              "pattern": "^https?:\\/\\/"
+                                              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
                                             },
                                             "licence": { "type": "string", "minLength": 1 },
                                             "datasetVersion": { "type": "string", "minLength": 1 }
@@ -32821,7 +32830,10 @@
                               "properties": {
                                 "sourceId": { "type": "string", "minLength": 1 },
                                 "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                "url": {
+                                  "type": "string",
+                                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                },
                                 "licence": { "type": "string", "minLength": 1 },
                                 "datasetVersion": { "type": "string", "minLength": 1 }
                               },
@@ -32833,7 +32845,10 @@
                               "properties": {
                                 "sourceId": { "type": "string", "minLength": 1 },
                                 "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                "url": {
+                                  "type": "string",
+                                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                },
                                 "licence": { "type": "string", "minLength": 1 },
                                 "datasetVersion": { "type": "string", "minLength": 1 }
                               },
@@ -33142,7 +33157,10 @@
                               "properties": {
                                 "sourceId": { "type": "string", "minLength": 1 },
                                 "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                "url": {
+                                  "type": "string",
+                                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                },
                                 "licence": { "type": "string", "minLength": 1 },
                                 "datasetVersion": { "type": "string", "minLength": 1 }
                               },
@@ -33154,7 +33172,10 @@
                               "properties": {
                                 "sourceId": { "type": "string", "minLength": 1 },
                                 "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                "url": {
+                                  "type": "string",
+                                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                },
                                 "licence": { "type": "string", "minLength": 1 },
                                 "datasetVersion": { "type": "string", "minLength": 1 }
                               },
@@ -33504,7 +33525,10 @@
                               "properties": {
                                 "sourceId": { "type": "string", "minLength": 1 },
                                 "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                "url": {
+                                  "type": "string",
+                                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                },
                                 "licence": { "type": "string", "minLength": 1 },
                                 "datasetVersion": { "type": "string", "minLength": 1 }
                               },
@@ -33516,7 +33540,10 @@
                               "properties": {
                                 "sourceId": { "type": "string", "minLength": 1 },
                                 "owner": { "nullable": true, "type": "string", "minLength": 1 },
-                                "url": { "type": "string", "pattern": "^https?:\\/\\/" },
+                                "url": {
+                                  "type": "string",
+                                  "pattern": "^[Hh][Tt][Tt][Pp][Ss]?:\\/\\/"
+                                },
                                 "licence": { "type": "string", "minLength": 1 },
                                 "datasetVersion": { "type": "string", "minLength": 1 }
                               },

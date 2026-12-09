@@ -180,6 +180,8 @@ describeSchema(
   [
     ['a Tatoeba sentence URL', 'https://tatoeba.org/en/sentences/show/4705'],
     ['an http URL', 'http://example.com/a?b=c#d'],
+    ['an upper-case scheme', 'HTTPS://example.com/story'],
+    ['a mixed-case scheme', 'Http://example.com'],
   ],
   [
     ['a javascript: URL', "javascript:fetch('/api/v1/me')"],
@@ -188,8 +190,8 @@ describeSchema(
     ['a vbscript: URL', 'vbscript:msgbox(1)'],
     ['a file: URL', 'file:///etc/passwd'],
     ['an ftp URL', 'ftp://example.com/file'],
+    ['an http URL without slashes', 'http:example.com'],
     ['a leading space before javascript:', ' javascript:alert(1)'],
     ['not a URL', 'not a url'],
-    ['an upper-case scheme (kept lower-case to match the OpenAPI pattern)', 'HTTPS://example.com'],
   ],
 );

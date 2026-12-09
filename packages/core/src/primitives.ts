@@ -45,12 +45,14 @@ export const nonEmptyTextSchema = z.string().min(1);
 
 /**
  * A link rendered as `<a href>` (attribution and credit URLs): http(s) only, so a content pack
- * cannot smuggle in a `javascript:` or `data:` URL that runs when clicked.
+ * cannot smuggle in a `javascript:` or `data:` URL that runs when clicked. The scheme is matched
+ * case-insensitively with character classes rather than the `i` flag, so the OpenAPI pattern
+ * says the same.
  */
 export const webUrlSchema = z
   .string()
   .url()
-  .regex(/^https?:\/\//, 'Must be an http or https URL');
+  .regex(/^[Hh][Tt][Tt][Pp][Ss]?:\/\//, 'Must be an http or https URL');
 
 /** Timestamps in API payloads: ISO 8601 in UTC (SDD section 8). */
 export const timestampSchema = z.string().datetime();
