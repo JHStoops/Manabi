@@ -72,10 +72,16 @@ describe('KanaInput (FR-142)', () => {
   });
 
   it('is a plain text field for a plugin without input conversion', () => {
-    const plugin = { ...japanese, features: { ...japanese.features, inputConversion: false } };
+    const plugin = {
+      ...japanese,
+      code: 'es',
+      features: { ...japanese.features, inputConversion: false },
+    };
     const onChange = jest.fn();
     render(<KanaInput plugin={plugin as LanguagePlugin} aria-label="answer" onChange={onChange} />);
     const input = screen.getByLabelText('answer') as HTMLInputElement;
+    // #364: the field's language is the plugin's, not a hardcoded Japanese.
+    expect(input.lang).toBe('es');
     type(input, 'ka');
     expect(input.value).toBe('ka');
     expect(onChange).toHaveBeenLastCalledWith('ka');

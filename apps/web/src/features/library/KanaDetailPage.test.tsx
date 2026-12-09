@@ -119,6 +119,13 @@ describe('KanaDetailPage', () => {
     expect(screen.getByRole('button', { name: 'あめ' })).toBeTruthy();
   });
 
+  it("marks the kana and its words with the plugin's language, not a hardcoded one (#364)", async () => {
+    mount(kana('あ', 'a'), { ...japanese, code: 'xx' });
+    await screen.findByRole('heading', { name: 'a', level: 1 });
+    expect(document.querySelectorAll('[lang="ja"]')).toHaveLength(0);
+    expect(document.querySelectorAll('[lang="xx"]').length).toBeGreaterThan(0);
+  });
+
   it("shows the kana's clip speakers with no device voice (#315, FR-130)", async () => {
     mount(kana('さ', 'sa'));
     await screen.findByRole('heading', { name: 'sa', level: 1 });

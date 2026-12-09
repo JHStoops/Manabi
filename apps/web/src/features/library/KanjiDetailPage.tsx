@@ -151,7 +151,7 @@ export default function KanjiDetailPage() {
         <h3>{label}</h3>
         <ul>
           {list.map((r) => (
-            <Reading key={r} lang="ja" data-first={r === firstReading}>
+            <Reading key={r} lang={plugin.code} data-first={r === firstReading}>
               <ReadingText value={r} />
               {r === firstReading && ` (${t('library.firstTaught')})`}
             </Reading>
@@ -164,7 +164,7 @@ export default function KanjiDetailPage() {
     <Page>
       <BackLink to="/library">{t('area.library')}</BackLink>
       <Header>
-        <Glyph lang="ja">{kanji.character}</Glyph>
+        <Glyph lang={plugin.code}>{kanji.character}</Glyph>
         <div>
           <h1>{kanji.meanings[0]}</h1>
           <p>
@@ -210,7 +210,7 @@ export default function KanjiDetailPage() {
               const part = components.find((p) => kanjiOf(p).character === c);
               const radical = i === 0 && kanji.components[0] === c;
               return (
-                <li key={c} lang="ja">
+                <li key={c} lang={plugin.code}>
                   {/* FR-248: the radical opens its component page, with its family. */}
                   {radical ? (
                     <Link to={`/library/components/${encodeURIComponent(c)}`}>{c}</Link>
@@ -252,7 +252,7 @@ export default function KanjiDetailPage() {
                     ]}
                     learnedItems={[]}
                   />{' '}
-                  <span lang="ja">{word.reading}</span>{' '}
+                  <span lang={plugin.code}>{word.reading}</span>{' '}
                   {[word.senses[0]?.meanings.join(', '), stage(w)].join(' · ')}{' '}
                   <SpeakerButtons
                     reading={word.reading}

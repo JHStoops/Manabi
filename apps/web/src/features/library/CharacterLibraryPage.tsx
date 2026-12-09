@@ -145,7 +145,12 @@ export default function CharacterLibraryPage() {
     return [c.character, gloss, t(`stage.${bandOf(item.stage)}`)].filter(Boolean).join(', ');
   };
   const tile = (item: LibraryItem) => (
-    <ItemTile label={characterOf(item).character} stage={item.stage} lang="ja" variant="grid" />
+    <ItemTile
+      label={characterOf(item).character}
+      stage={item.stage}
+      lang={plugin.code}
+      variant="grid"
+    />
   );
 
   return (
@@ -200,7 +205,7 @@ export default function CharacterLibraryPage() {
               {t('characters.radical')}
               <input
                 name="radical"
-                lang="ja"
+                lang={plugin.code}
                 maxLength={8}
                 value={filters.radical}
                 onChange={(e) => set({ radical: e.target.value })}

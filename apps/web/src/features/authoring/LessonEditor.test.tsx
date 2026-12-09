@@ -298,6 +298,30 @@ describe('LessonEditorPage', () => {
     expect(items[1]!.textContent).toContain('Detached:');
   });
 
+  // #364: the editor uses the app's plugin registry, so a Spanish lesson's items show their terms.
+  it("shows a Spanish lesson's items by the Spanish plugin's term", async () => {
+    const agua = {
+      id: 5,
+      key: 'es:word:agua',
+      type: 'word',
+      data: { word: 'agua', meaning: 'water' },
+      overrides: {},
+    } as unknown as Item;
+    const api = {
+      GET: jest.fn(() =>
+        Promise.resolve({
+          lesson: { ...lesson, plugin: 'es', sectionLevel: 'A1' },
+          items: [agua],
+          refreshers: [],
+          exercises: [],
+        }),
+      ),
+    };
+    page(api);
+    const newItems = (await screen.findByRole('heading', { name: 'New items' })).parentElement!;
+    expect(within(newItems).getByText(`agua (${agua.key})`)).toBeTruthy();
+  });
+
   // #270: refresher items, apart from the new items, sent to their own endpoint.
   it('orders and removes refresher items, and shows why one was refused', async () => {
     const editor = { lesson, items: [fire], refreshers: [water, fire], exercises: [] };

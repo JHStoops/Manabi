@@ -120,7 +120,7 @@ export default function KanaDetailPage() {
     <Page>
       <BackLink to="/library">{t('area.library')}</BackLink>
       <Header>
-        <Glyph lang="ja">{kana.character}</Glyph>
+        <Glyph lang={plugin.code}>{kana.character}</Glyph>
         <div>
           <h1>{kana.romaji}</h1>
           <p>{[t(`library.script.${kana.script}`), stage].join(' · ')}</p>
@@ -179,7 +179,8 @@ export default function KanaDetailPage() {
                     ]}
                     learnedItems={[]}
                   />{' '}
-                  <span lang="ja">{word.reading}</span> {word.senses[0]?.meanings.join(', ')}
+                  <span lang={plugin.code}>{word.reading}</span>{' '}
+                  {word.senses[0]?.meanings.join(', ')}
                 </li>
               );
             })}
