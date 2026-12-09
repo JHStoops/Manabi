@@ -214,7 +214,10 @@ export async function getSummary(
   userId: ScopedUserId,
   now = new Date(),
 ): Promise<ReviewSummary> {
-  const dueNow = await q.countDueItems(db, userId, now);
+  let dueNow = await q.countDueItems(db, userId, now);
+  // #353, FR-113: items with no servable exercise (FR-112) are not due to the learner.
+  // shortcut: dueNow still counts unservable items while some servable item is due, count only servable items if learners notice the drop
+  if (dueNow > 0 && (await buildState(db, userId, now, 1)).exercises.length === 0) dueNow = 0;
   return {
     dueNow,
     forecast: await q.forecastDueItems(db, userId, now),
@@ -463,7 +466,8 @@ export async function answer(
       const finished = state.exercises.every((e) => e.correct !== null || e.skipped);
       if (finished) await q.deleteReviewSession(client, session.id);
       else await q.saveReviewSessionState(client, session.id, state);
-      const cleared = finished && (await q.countDueItems(client, userId, now)) === 0;
+      // #353: only servable items count as left due, or unservable ones block the booster forever.
+      const cleared = finished && (await buildState(client, userId, now, 1)).exercises.length === 0;
       await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
     };
 
