@@ -65,6 +65,14 @@ async function seedExpiringRows(pool: Pool, now: Date): Promise<void> {
        VALUES ($1, $2, 'h', '{}', $3)`,
       [user.id, `key-${label}`, new Date(expiresAt.getTime() - 7 * 24 * HOUR)],
     );
+    // One review session per learner (user_id is unique), so each gets its own learner.
+    const reviewer = await seedUser(pool, { username: `reviewer-${label}` });
+    await query(
+      pool,
+      `INSERT INTO review_sessions (user_id, state, created_at, expires_at)
+       VALUES ($1, '{}', $2, $3)`,
+      [reviewer.id, created(expiresAt), expiresAt],
+    );
   }
 }
 
@@ -91,7 +99,7 @@ describeWithDb('purgeExpired', () => {
       invites: 3,
       passwordResets: 2,
       lessonSessions: 1,
-      reviewSessions: 0,
+      reviewSessions: 1,
       idempotencyKeys: 1,
     });
     const live = now.getTime() + HOUR;
@@ -100,6 +108,7 @@ describeWithDb('purgeExpired', () => {
     expect(await remainingExpiries(pool(), 'password_resets')).toEqual([live, live]);
     expect(await remainingExpiries(pool(), 'lesson_sessions')).toEqual([live]);
     expect(await query(pool(), 'SELECT key FROM idempotency_keys')).toEqual([{ key: 'key-live' }]);
+    expect(await remainingExpiries(pool(), 'review_sessions')).toEqual([live]);
   });
 
   it('treats a row expiring exactly now as expired', async () => {
@@ -113,13 +122,16 @@ describeWithDb('purgeExpired', () => {
       invites: 3,
       passwordResets: 2,
       lessonSessions: 1,
-      reviewSessions: 0,
+      reviewSessions: 1,
       idempotencyKeys: 1,
     });
+    // The live review session (expiring two hours from now) is the one kept.
+    expect(await remainingExpiries(pool(), 'review_sessions')).toEqual([now.getTime() + 2 * HOUR]);
   });
 
   it('uses the database clock by default and leaves users and progress alone', async () => {
-    await seedExpiringRows(pool(), new Date());
+    const now = new Date();
+    await seedExpiringRows(pool(), now);
 
     const deleted = await purgeExpired(pool());
 
@@ -128,11 +140,12 @@ describeWithDb('purgeExpired', () => {
       invites: 3,
       passwordResets: 2,
       lessonSessions: 1,
-      reviewSessions: 0,
+      reviewSessions: 1,
       idempotencyKeys: 1,
     });
+    expect(await remainingExpiries(pool(), 'review_sessions')).toEqual([now.getTime() + HOUR]);
     const [users] = await query<{ count: number }>(pool(), 'SELECT count(*) AS count FROM users');
-    expect(users!.count).toBe(1);
+    expect(users!.count).toBe(3);
   });
 
   it('deletes nothing when nothing has expired', async () => {

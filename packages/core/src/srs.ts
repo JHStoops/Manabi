@@ -39,13 +39,3 @@ export class FixedLadderScheduler implements Scheduler {
     return { stage: nextStage, dueAt: new Date(now.getTime() + hours * 3_600_000) };
   }
 }
-
-/**
- * FR-112: an item's outcome for a session from its facets' answers (undefined = not answered yet).
- * Wrong if any facet was wrong, correct only when every facet was answered correctly, otherwise
- * null: not settled, so the item keeps its stage (the learner stopped before finishing it).
- */
-export function combineFacets(answers: readonly (boolean | undefined)[]): boolean | null {
-  if (answers.includes(false)) return false;
-  return answers.length > 0 && answers.every((a) => a === true) ? true : null;
-}

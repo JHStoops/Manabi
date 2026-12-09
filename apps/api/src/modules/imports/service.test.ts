@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { query } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
-import { seedCourse } from '../../test/fixtures';
-import { findItemByKey, setItemOverrides } from '../content/queries';
+import { findItemByKey, seedCourse } from '../../test/fixtures';
+import { setItemOverrides } from '../content/queries';
 import { importKanjidic2 } from './service';
 
 const FIXTURE = join(__dirname, '../../../../../packages/importers/fixtures/kanjidic2.xml');

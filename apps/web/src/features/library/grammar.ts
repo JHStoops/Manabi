@@ -10,17 +10,3 @@ export function grammarOf(item: LibraryItem): GrammarData {
     ? parsed.data
     : { pattern: item.key, themes: [], formation: [], detection: [] };
 }
-
-/** Product Spec section 7: the stage names. */
-export const stageName = (
-  stage: number,
-): 'learning' | 'familiar' | 'strong' | 'mastered' | 'retired' =>
-  stage <= 3
-    ? 'learning'
-    : stage <= 5
-      ? 'familiar'
-      : stage === 6
-        ? 'strong'
-        : stage === 7
-          ? 'mastered'
-          : 'retired';

@@ -4,9 +4,15 @@ import { query } from '../../db/db';
 import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
-import { seedCourse, seedItems, seedLesson, seedUser } from '../../test/fixtures';
+import {
+  insertItemProgress,
+  seedCourse,
+  seedItems,
+  seedLesson,
+  seedUser,
+} from '../../test/fixtures';
 import { insertXpEvent } from '../courses/queries';
-import { insertItemProgress, insertReviewLog } from '../reviews/queries';
+import { insertReviewLog } from '../reviews/queries';
 import { SESSION_COOKIE } from './guard';
 import { hashPassword } from './passwords';
 

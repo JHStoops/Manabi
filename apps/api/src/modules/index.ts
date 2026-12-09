@@ -8,7 +8,6 @@ import { authoringRoutes } from './authoring/routes';
 import { itemsRoutes } from './authoring/itemsRoutes';
 import { sentencesRoutes } from './authoring/sentencesRoutes';
 import { wordListsRoutes } from './authoring/wordListsRoutes';
-import { contentRoutes } from './content/routes';
 import { coursesRoutes } from './courses/routes';
 import { healthRoutes } from './health/routes';
 import { importsRoutes } from './imports/routes';
@@ -43,7 +42,6 @@ export const featureModules: readonly FastifyPluginAsyncZod[] = [
   componentsRoutes,
   socialRoutes,
   adminRoutes,
-  contentRoutes,
   authoringRoutes,
   wordListsRoutes,
   lessonEditorRoutes,

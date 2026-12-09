@@ -93,9 +93,15 @@ describeSchema(
   [
     ['a part with an owner', part],
     ['a part without an owner', { ...part, owner: null }],
+    ['a part whose unsafe URL migration 0026 removed', { ...part, url: null }],
   ],
   [
     ['a bad URL', { ...part, url: 'not a url' }],
+    [
+      'a javascript: URL (FR-226 import cannot plant a script link)',
+      { ...part, url: 'javascript:alert(1)' },
+    ],
+    ['a data: URL', { ...part, url: 'data:text/html,hi' }],
     ['a missing licence', { ...part, licence: undefined }],
   ],
 );

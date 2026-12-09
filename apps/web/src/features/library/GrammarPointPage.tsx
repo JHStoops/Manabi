@@ -16,7 +16,8 @@ import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
 import { SentenceCredit } from './SentenceCredit';
-import { grammarOf, stageName } from './grammar';
+import { grammarOf } from './grammar';
+import { bandOf } from './ItemTile';
 import { Markdown } from './Markdown';
 
 // FR-090: pattern header, formation table, explanation, examples with audio and furigana, and
@@ -92,9 +93,7 @@ function GrammarPoint() {
         {meaning && <p>{meaning}</p>}
         <p>
           {item.levelCode && <span>{t('grammar.level', { level: item.levelCode })}</span>}
-          {item.stage === null
-            ? t('grammar.notYetLearned')
-            : t(`grammar.stage.${stageName(item.stage)}`)}
+          {item.stage === null ? t('grammar.notYetLearned') : t(`stage.${bandOf(item.stage)}`)}
         </p>
         {item.taught && <PracticeLink itemKey={item.key} />}
         <AddToList itemKey={item.key} />

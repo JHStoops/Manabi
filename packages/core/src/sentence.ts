@@ -5,6 +5,7 @@ import {
   nonEmptyTextSchema,
   stableKeySchema,
   timestampSchema,
+  webUrlSchema,
 } from './primitives';
 
 /**
@@ -67,7 +68,11 @@ export const attributionPartSchema = z
     sourceId: nonEmptyTextSchema,
     /** The contributor's username in the source dataset, or null when it has none. */
     owner: nonEmptyTextSchema.nullable(),
-    url: z.string().url(),
+    /**
+     * The source sentence's page. Null only where migration 0026 removed a URL that was not
+     * http(s) (#357); the credit is then shown without a link.
+     */
+    url: webUrlSchema.nullable(),
     licence: nonEmptyTextSchema,
     datasetVersion: nonEmptyTextSchema,
   })

@@ -1,15 +1,10 @@
 import type { Pool } from 'pg';
 import { query, queryOne, withTransaction } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
-import {
-  findItemByKey,
-  insertCourse,
-  insertItem,
-  insertSentence,
-  listItemsByCourse,
-  setItemOverrides,
-} from './queries';
-import type { NewItem, NewSentence } from './queries';
+import { findItemByKey, insertSentence, listItemsByCourse } from '../../test/fixtures';
+import type { NewSentence } from '../../test/fixtures';
+import { insertCourse, insertItem, setItemOverrides } from './queries';
+import type { NewItem } from './queries';
 import type { SentenceAttribution } from '@manabi/core';
 
 // Integration tests for migration 0001 (content tables). Raw SQL here exercises constraints

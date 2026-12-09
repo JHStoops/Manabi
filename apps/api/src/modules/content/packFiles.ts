@@ -1,5 +1,5 @@
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, join } from 'node:path';
 import { isCollection, LineCounter, parseDocument, stringify } from 'yaml';
 import type { z } from 'zod';
 import {
@@ -173,7 +173,9 @@ export async function readPack(dir: string): Promise<ContentPack> {
 
 /** A file-name-safe slug from the last segment of a stable key. */
 function slug(key: string): string {
+  // NFC first, so a decomposed が (か and a combining mark) gives the same name as a composed one.
   return key
+    .normalize('NFC')
     .split(':')
     .pop()!
     .replace(/[^\p{L}\p{N}_-]+/gu, '-');
@@ -181,26 +183,51 @@ function slug(key: string): string {
 
 const toYaml = (value: unknown) => stringify(value, { lineWidth: 0 });
 
-/** Writes a pack, replacing the pack files a previous export wrote; other files are kept. */
+/** The pack files that writePack owns, other than units/, items/, grammar/ and stories/ files. */
+const FIXED_FILES = [
+  'course.yaml',
+  'sentences.yaml',
+  'lists/blocked-words.yaml',
+  'lists/supplementary-words.yaml',
+];
+const PACK_FOLDERS = [
+  ['units', '.yaml'],
+  ['items', '.yaml'],
+  ['grammar', '.md'],
+  ['stories', '.yaml'],
+] as const;
+/** The staging folder writePack makes inside the pack folder; readPack never looks at it. */
+const STAGING_PREFIX = '.manabi-export-';
+
+/**
+ * Writes a pack, replacing the pack files a previous export wrote; other files are kept (SDD
+ * section 8). Every file is rendered and checked for name clashes first, then written to a
+ * staging folder inside `dir`; only then are the old pack files moved aside and the new ones
+ * renamed into place. A failure at any step leaves the old pack files as they were: before the
+ * swap nothing in the pack has changed, and a failed swap is rolled back. Only a crash during the
+ * swap itself (a few renames) can leave a mix; the old files are then in the
+ * `.manabi-export-…/old` folder.
+ */
 export async function writePack(dir: string, pack: ContentPack): Promise<void> {
-  for (const [sub, ext] of [
-    ['units', '.yaml'],
-    ['items', '.yaml'],
-    ['grammar', '.md'],
-    ['stories', '.yaml'],
-  ] as const) {
-    await mkdir(join(dir, sub), { recursive: true });
-    for (const file of await listFiles(dir, sub, ext)) await rm(join(dir, file));
-  }
-  await writeFile(join(dir, 'course.yaml'), toYaml(pack.course));
+  // Pack-relative path -> content. A Map keeps insertion order, so files are written as before.
+  const files = new Map<string, string>();
+  // Names that differ only in case clash too, as they would on a case-insensitive disk.
+  const lowerNames = new Set<string>();
+  const add = (file: string, content: string, what: string) => {
+    const folded = file.normalize('NFC').toLowerCase();
+    if (lowerNames.has(folded))
+      throw new ContentPackError([`${file}: two ${what} share this file name`]);
+    lowerNames.add(folded);
+    files.set(file, content);
+  };
+  files.set('course.yaml', toYaml(pack.course));
 
   for (const [i, unit] of pack.units.entries()) {
     const name = `${String(i + 1).padStart(2, '0')}-${slug(unit.key)}.yaml`;
-    await writeFile(join(dir, 'units', name), toYaml(unit));
+    files.set(join('units', name), toYaml(unit));
   }
 
   const byType = new Map<string, unknown[]>();
-  const grammarFiles = new Set<string>();
   for (const { key, type, level, data, overrides, related, topics } of pack.items) {
     const extra = {
       ...(Object.keys(overrides).length > 0 && { overrides }),
@@ -208,27 +235,58 @@ export async function writePack(dir: string, pack: ContentPack): Promise<void> {
     };
     if (data && type === GRAMMAR_TYPE) {
       const { explanation, ...rest } = data;
-      const file = `grammar/${slug(key)}.md`;
-      if (grammarFiles.has(file))
-        throw new ContentPackError([`${file}: two grammar points share this file name`]);
-      grammarFiles.add(file);
       const front = toYaml({ key, level, related, ...extra, ...rest });
       const body = typeof explanation === 'string' ? `\n${explanation}\n` : '';
-      await writeFile(join(dir, file), `---\n${front}---\n${body}`);
+      add(`grammar/${slug(key)}.md`, `---\n${front}---\n${body}`, 'grammar points');
     } else {
       const entry = data ? { key, type, level, data, ...extra } : { key, type, ...extra };
       byType.set(type, [...(byType.get(type) ?? []), entry]);
     }
   }
-  for (const [type, entries] of byType) {
-    await writeFile(join(dir, 'items', `${type}.yaml`), toYaml(entries));
-  }
-  // shortcut: two story keys with the same last segment overwrite one file; prefix a number as
-  // units do if authors reuse last segments across levels.
+  for (const [type, entries] of byType) files.set(join('items', `${type}.yaml`), toYaml(entries));
+  // Two story keys with the same last segment would share a file: refused, like grammar points.
   for (const story of pack.stories ?? [])
-    await writeFile(join(dir, 'stories', `${slug(story.key)}.yaml`), toYaml(story));
-  await writeFile(join(dir, 'sentences.yaml'), toYaml(pack.sentences));
-  await mkdir(join(dir, 'lists'), { recursive: true });
-  await writeFile(join(dir, 'lists', 'blocked-words.yaml'), toYaml(pack.blockedWords));
-  await writeFile(join(dir, 'lists/supplementary-words.yaml'), toYaml(pack.supplementaryWords));
+    add(`stories/${slug(story.key)}.yaml`, toYaml(story), 'stories');
+  files.set('sentences.yaml', toYaml(pack.sentences));
+  files.set(join('lists', 'blocked-words.yaml'), toYaml(pack.blockedWords));
+  files.set(join('lists', 'supplementary-words.yaml'), toYaml(pack.supplementaryWords));
+
+  await mkdir(dir, { recursive: true });
+  const staging = await mkdtemp(join(dir, STAGING_PREFIX));
+  try {
+    for (const [file, content] of files) {
+      await mkdir(dirname(join(staging, 'new', file)), { recursive: true });
+      await writeFile(join(staging, 'new', file), content);
+    }
+    const old = [...FIXED_FILES];
+    for (const [sub, ext] of PACK_FOLDERS) old.push(...(await listFiles(dir, sub, ext)));
+    await swap(dir, staging, old, [...files.keys()]);
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+}
+
+/**
+ * Moves the `old` pack files (those that exist) to `staging/old`, then `staging/new/<file>` to
+ * `dir/<file>` for each new file. On a failure, undoes every move made so far, newest first.
+ */
+async function swap(dir: string, staging: string, old: string[], fresh: string[]): Promise<void> {
+  const done: [from: string, to: string][] = [];
+  const move = async (from: string, to: string) => {
+    await mkdir(dirname(to), { recursive: true });
+    await rename(from, to);
+    done.push([from, to]);
+  };
+  try {
+    for (const file of old) {
+      const from = join(dir, file);
+      if ((await listNames(dirname(from))).includes(basename(from))) {
+        await move(from, join(staging, 'old', file));
+      }
+    }
+    for (const file of fresh) await move(join(staging, 'new', file), join(dir, file));
+  } catch (err) {
+    for (const [from, to] of done.reverse()) await rename(to, from);
+    throw err;
+  }
 }

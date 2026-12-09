@@ -3250,7 +3250,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -3258,7 +3258,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -3548,7 +3548,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -3556,7 +3556,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -5013,7 +5013,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -5021,7 +5021,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -6545,7 +6545,7 @@ export interface paths {
                       sourceId: string;
                       owner: string | null;
                       /** Format: uri */
-                      url: string;
+                      url: string | null;
                       licence: string;
                       datasetVersion: string;
                     };
@@ -6553,7 +6553,7 @@ export interface paths {
                       sourceId: string;
                       owner: string | null;
                       /** Format: uri */
-                      url: string;
+                      url: string | null;
                       licence: string;
                       datasetVersion: string;
                     };
@@ -7298,7 +7298,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -7306,7 +7306,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -7992,7 +7992,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -8000,7 +8000,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -9508,7 +9508,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -9516,7 +9516,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -10089,7 +10089,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -10097,7 +10097,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -10490,7 +10490,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -10498,7 +10498,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -18682,7 +18682,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -18690,7 +18690,7 @@ export interface paths {
                         sourceId: string;
                         owner: string | null;
                         /** Format: uri */
-                        url: string;
+                        url: string | null;
                         licence: string;
                         datasetVersion: string;
                       };
@@ -20905,7 +20905,7 @@ export interface paths {
                     sourceId: string;
                     owner: string | null;
                     /** Format: uri */
-                    url: string;
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
@@ -20913,7 +20913,7 @@ export interface paths {
                     sourceId: string;
                     owner: string | null;
                     /** Format: uri */
-                    url: string;
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
@@ -21102,7 +21102,7 @@ export interface paths {
                     sourceId: string;
                     owner: string | null;
                     /** Format: uri */
-                    url: string;
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
@@ -21110,7 +21110,7 @@ export interface paths {
                     sourceId: string;
                     owner: string | null;
                     /** Format: uri */
-                    url: string;
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
@@ -21310,7 +21310,7 @@ export interface paths {
                     sourceId: string;
                     owner: string | null;
                     /** Format: uri */
-                    url: string;
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
@@ -21318,7 +21318,7 @@ export interface paths {
                     sourceId: string;
                     owner: string | null;
                     /** Format: uri */
-                    url: string;
+                    url: string | null;
                     licence: string;
                     datasetVersion: string;
                   };
