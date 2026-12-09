@@ -14,6 +14,7 @@ import { drillCompletionSchema } from './drill';
 import { practiceModeCompletionSchema } from './practiceModes';
 import { studyListCompletionSchema } from './studyLists';
 import { topicCompletionSchema } from './topics';
+import { characterPracticeCompletionSchema } from './characterPractice';
 import { componentCompletionSchema } from './components';
 import { storyCompletionSchema } from './stories';
 
@@ -113,7 +114,7 @@ export type UnitChallengeCompletion = z.infer<typeof unitChallengeCompletionSche
 /**
  * `POST /lesson-sessions/:id/complete` answers for a lesson, unit challenge, drill, topic
  * session (FR-245), practice mode session (FR-246), component session (FR-248), study list
- * session (FR-250) or story question session (FR-253).
+ * session (FR-250), story question session (FR-253) or character practice session (FR-252).
  */
 export const lessonOrChallengeCompletionSchema = z.union([
   lessonCompletionSchema,
@@ -124,4 +125,5 @@ export const lessonOrChallengeCompletionSchema = z.union([
   studyListCompletionSchema,
   componentCompletionSchema,
   storyCompletionSchema,
+  characterPracticeCompletionSchema,
 ]);

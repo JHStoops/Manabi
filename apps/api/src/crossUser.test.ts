@@ -47,6 +47,10 @@ const ID_ROUTES: Record<string, string> = {
     "FR-248: a course; stages are the caller's own, 404 unless enrolled",
   'POST /courses/:id/components/:component/session':
     'FR-248: a course; starts a session for the caller, 404 unless enrolled',
+  'GET /courses/:id/character-practice':
+    "FR-252: a course; learned counts are the caller's own, 404 unless enrolled",
+  'POST /courses/:id/character-practice/:script/session':
+    'FR-252: a course; starts a session for the caller, 404 unless enrolled',
   'GET /courses/:id/practice-modes': 'FR-246: a course; 404 unless the caller is enrolled',
   'POST /courses/:id/practice-modes/:mode/session':
     'FR-246: a course; starts a session for the caller, 404 unless enrolled',

@@ -1,4 +1,5 @@
 import type {
+  CharacterPracticeState,
   ComponentState,
   DrillState,
   LessonSessionState,
@@ -323,6 +324,28 @@ export function listComponentPracticeItems(
   );
 }
 
+/**
+ * FR-252: the course's active items of this type the learner has learned (review entries) that a
+ * published lesson teaches, in path order.
+ */
+export function listLearnedPracticeItems(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+  itemType: string,
+): Promise<PracticeItemRow[]> {
+  return query(
+    db,
+    `${PRACTICE_ITEM}
+       FROM items i
+       ${FIRST_LESSON}
+      WHERE i.course_id = $2 AND i.type = $3 AND i.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM item_progress p WHERE p.user_id = $1 AND p.item_id = i.id)
+      ORDER BY t.s_pos, t.u_pos, t.l_pos, i.id`,
+    [userId, courseId, itemType],
+  );
+}
+
 /** Serializes topic session start-or-resume per learner and topic, so two starts make one. */
 export async function lockTopicSessions(db: Queryable, userId: number, topicId: number) {
   await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
@@ -579,8 +602,8 @@ export function insertPracticeModeSession(
   userId: number,
   courseId: number,
   mode: string,
-  // FR-248: a component session is stored as a mode `component:<component>` (see lessons service).
-  state: PracticeModeState | ComponentState,
+  // FR-248, FR-252: component and character sessions are stored as modes `component:<c>` and `characters:<script>`.
+  state: PracticeModeState | ComponentState | CharacterPracticeState,
 ): Promise<LessonSessionRow> {
   return insertReturning<LessonSessionRow>(
     db,

@@ -476,6 +476,7 @@ export default function LessonPlayerPage({
   practice = false,
   studyList = false,
   component = false,
+  characters = false,
 }: {
   preview?: boolean;
   /** FR-114: plays a review session at /review/session; each answer is saved as it is given. */
@@ -494,6 +495,8 @@ export default function LessonPlayerPage({
   studyList?: boolean;
   /** FR-248: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
   component?: boolean;
+  /** FR-252: plays a character practice session at /characters/:courseId/:script; leaving goes back. */
+  characters?: boolean;
 }) {
   const { t } = useTranslation();
   const api = useApi();
@@ -508,6 +511,7 @@ export default function LessonPlayerPage({
     modeId = '',
     listId = '',
     componentKey = '',
+    script = '',
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
   // FR-249: the options picked on the Library page, for a practice mode with a picker.
@@ -569,13 +573,18 @@ export default function LessonPlayerPage({
                       params: { path: { id: courseId, component: componentKey } },
                       body: {},
                     })
-                  : preview
-                    ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-                    : challenge
-                      ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                      : unitId
-                        ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                        : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+                  : characters
+                    ? api.POST('/api/v1/courses/{id}/character-practice/{script}/session', {
+                        params: { path: { id: courseId, script } },
+                        body: {},
+                      })
+                    : preview
+                      ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+                      : challenge
+                        ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                        : unitId
+                          ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                          : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -603,6 +612,7 @@ export default function LessonPlayerPage({
     listId,
     pickedOptions,
     componentKey,
+    script,
     preview,
     review,
     challenge,
@@ -612,6 +622,7 @@ export default function LessonPlayerPage({
     practice,
     studyList,
     component,
+    characters,
   ]);
 
   // FR-052: one key per session, so a retried or repeated completion is applied once.
@@ -942,6 +953,16 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'script' in session) {
+    // FR-252: only learned characters, so no teaching cards and no beyond note. The title is the
+    // plugin's, as given.
+    content = (
+      <>
+        <h1>{t('characterPractice.sessionTitle', { title: session.title })}</h1>
+        <p>{t('characterPractice.intro', { count: session.exercises.length })}</p>
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'practiceMode' in session) {
     // FR-246, owner decision on #290: nothing is locked; once per session, a dismissible note
     // says when the path recommends the mode further on. The title is the plugin's, as given.
@@ -1153,7 +1174,8 @@ export default function LessonPlayerPage({
                   'storyKey' in completion ||
                   'modeId' in completion ||
                   'studyListId' in completion ||
-                  'component' in completion
+                  'component' in completion ||
+                  'script' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
         </h1>
@@ -1197,7 +1219,9 @@ export default function LessonPlayerPage({
                 ? (from ?? '/library/lists')
                 : component
                   ? (from ?? '/library/components')
-                  : '/learn';
+                  : characters
+                    ? (from ?? '/library/kanji')
+                    : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

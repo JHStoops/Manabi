@@ -49,6 +49,7 @@ export * from './streak';
 export * from './studyLists';
 export * from './wordLists';
 export * from './topics';
+export * from './characterPractice';
 export * from './components';
 export * from './tts';
 export * from './unitChallenge';
