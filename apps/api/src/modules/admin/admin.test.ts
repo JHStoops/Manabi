@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Writable } from 'node:stream';
 import { gunzipSync } from 'node:zlib';
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { SMTPServer } from 'smtp-server';
@@ -148,7 +149,7 @@ describeWithDb('admin console API', () => {
       // No SMTP configured: the link is returned to copy and nothing is emailed.
       expect(body).toEqual({
         invite: expect.objectContaining({ role: 'admin', email: null, status: 'pending' }),
-        link: expect.stringMatching(/^http:\/\/localhost:3000\/invite\/[A-Za-z0-9_-]{43}$/),
+        link: expect.stringMatching(/^http:\/\/localhost:3000\/invite#[A-Za-z0-9_-]{43}$/),
         emailed: false,
       });
       const days =
@@ -167,7 +168,7 @@ describeWithDb('admin console API', () => {
       const after = (await as('GET', '/admin/invites')).json().invites;
       expect(after.find((i: { id: number }) => i.id === body.invite.id).status).toBe('revoked');
 
-      const token = body.link.split('/').pop();
+      const token = body.link.split('#')[1];
       const accept = await app.inject({
         method: 'POST',
         url: '/api/v1/auth/accept-invite',
@@ -185,6 +186,28 @@ describeWithDb('admin console API', () => {
       expectError(await as('DELETE', '/admin/invites/999'), 404, 'not_found');
     });
 
+    // #349: the token sits in the fragment, which browsers never send, so no request line has it.
+    it('keeps the invite token out of the request log when the link is opened', async () => {
+      const lines: string[] = [];
+      const logStream = new Writable({
+        write(chunk, _enc, done) {
+          lines.push(...String(chunk).split('\n').filter(Boolean));
+          done();
+        },
+      });
+      current = await testApp({ pool: pool(), env: { LOG_LEVEL: 'info' }, logStream });
+      const as = await asAdmin(current.app);
+      const { link } = (await as('POST', '/admin/invites', {})).json();
+      const url = new URL(link);
+      const token = url.hash.slice(1);
+      expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
+      expect(url.pathname + url.search).toBe('/invite');
+      // What the browser requests: the fragment is dropped.
+      await current.app.inject({ method: 'GET', url: url.pathname + url.search });
+      expect(lines.some((line) => line.includes('/invite'))).toBe(true);
+      expect(lines.join('\n')).not.toContain(token);
+    });
+
     it('refuses to revoke an invite that was used', async () => {
       const app = await start();
       const as = await asAdmin(app);
@@ -193,7 +216,7 @@ describeWithDb('admin console API', () => {
         method: 'POST',
         url: '/api/v1/auth/accept-invite',
         payload: {
-          token: link.split('/').pop(),
+          token: link.split('#')[1],
           username: 'hana',
           displayName: 'Hana',
           password: PASSWORD,
@@ -375,9 +398,7 @@ describeWithDb('admin console API', () => {
         expect((await reset('HANA@example.com')).statusCode).toBe(202);
         await waitFor(() => smtp.received.length === 2);
         expect(smtp.received[1]!.to).toEqual(['hana@example.com']);
-        const token = /\/reset-password\?token=([A-Za-z0-9_-]{43})/.exec(
-          smtp.received[1]!.text,
-        )![1];
+        const token = /\/reset-password#([A-Za-z0-9_-]{43})/.exec(smtp.received[1]!.text)![1];
         const stored = await queryOne<{ token_hash: string }>(
           pool(),
           `SELECT token_hash FROM password_resets WHERE user_id = $1`,
@@ -424,7 +445,7 @@ describeWithDb('admin console API', () => {
           payload: { identifier: 'hana' },
         });
         await waitFor(() => smtp.received.length === 1);
-        const token = /token=([A-Za-z0-9_-]{43})/.exec(smtp.received[0]!.text)![1];
+        const token = /\/reset-password#([A-Za-z0-9_-]{43})/.exec(smtp.received[0]!.text)![1];
         await query(
           pool(),
           `UPDATE password_resets SET created_at = now() - interval '2 hours',

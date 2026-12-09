@@ -47,7 +47,7 @@ export const TEMP_PASSWORD_TTL_DAYS = 7;
 /** FR-005: an emailed reset link works for an hour. */
 export const PASSWORD_RESET_TTL_MINUTES = 60;
 
-/** A link into the web app, such as `/invite/<token>` (FR-002) or `/reset-password?token=…`. */
+/** A link into the web app, such as `/invite#<token>` (FR-002) or `/reset-password#<token>`. Tokens live in the fragment so they never reach server or proxy logs (#349). */
 export function appLink(publicUrl: string, path: string): string {
   return `${publicUrl.replace(/\/+$/, '')}${path}`;
 }
@@ -575,7 +575,7 @@ export async function requestPasswordReset(
       `Hello ${user.display_name},\n\n` +
       `Someone asked to reset the password of your Manabi account (${user.username}). ` +
       `To choose a new password, open this link within an hour:\n\n` +
-      `${appLink(publicUrl, `/reset-password?token=${token}`)}\n\n` +
+      `${appLink(publicUrl, `/reset-password#${token}`)}\n\n` +
       `If you did not ask for this, ignore this email; your password stays the same.\n`,
   };
 }

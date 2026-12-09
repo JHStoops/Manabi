@@ -177,7 +177,7 @@ describe('App shell', () => {
   );
 
   it('shows the accept-invite page to signed-out visitors without signing in', async () => {
-    await renderApp('/invite/some-token', null);
+    await renderApp('/invite#some-token', null);
     expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeTruthy();
   });
 });
