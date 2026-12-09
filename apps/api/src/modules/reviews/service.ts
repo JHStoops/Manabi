@@ -9,6 +9,7 @@ import {
   gradeResponse,
   learnerSettingsSchema,
   payloadItemIds,
+  reviewAnswerResultSchema,
   reviewSessionStateSchema,
   z,
 } from '@manabi/core';
@@ -34,7 +35,7 @@ import type { ScopedUserId } from '../auth/service';
 import type { ExerciseRow, ItemRow } from '../content/rows';
 import { REVIEW_METRICS, evaluateAchievements } from '../achievements/service';
 import { awardXp, grantEarnedBoosters } from '../courses/service';
-import { originalKey, questionKey, toItem } from '../lessons/service';
+import { completeOnce, originalKey, questionKey, toItem } from '../lessons/service';
 import * as q from './queries';
 import type { ReviewSessionRow, Stage } from './rows';
 
@@ -436,127 +437,146 @@ function isRight(exercise: SessionExercise, response: ExerciseResponse, plugin: 
  * Once all of an item's facets in the session are answered, the whole item moves: up one stage
  * when every facet was right (plus review XP), down when any was wrong. The log row of that last
  * answer shows the move; earlier ones show none. Stopping mid-session keeps every settled item.
+ * FR-052, SDD section 8 (#369): with an Idempotency-Key, a retry whose first response was lost
+ * gets that response again, even after the answer finished (and deleted) the session.
  */
-export async function answer(
+export function answer(
   db: Pool,
   userId: ScopedUserId,
   sessionId: number,
   body: ReviewAnswerRequest,
   intervalHours: readonly number[],
   now = new Date(),
+  idempotencyKey?: string,
 ): Promise<ReviewAnswerResult> {
-  return withTransaction(db, async (client) => {
-    const session = await q.lockOwnReviewSession(client, userId, sessionId);
-    if (!session) throw new AppError('not_found', 'Review session not found');
-    const state = reviewSessionStateSchema.parse(session.state);
-    const exercise = state.exercises[body.index];
-    if (!exercise) {
-      throw new AppError('validation_failed', 'No exercise at this index', [
-        { location: 'body', path: ['index'], message: `Expected below ${state.exercises.length}` },
+  return completeOnce(
+    db,
+    userId,
+    idempotencyKey,
+    { review: { sessionId, body } },
+    (saved) => reviewAnswerResultSchema.parse(saved),
+    (client) => answerIn(client, userId, sessionId, body, intervalHours, now),
+  );
+}
+
+async function answerIn(
+  client: Queryable,
+  userId: ScopedUserId,
+  sessionId: number,
+  body: ReviewAnswerRequest,
+  intervalHours: readonly number[],
+  now: Date,
+): Promise<ReviewAnswerResult> {
+  const session = await q.lockOwnReviewSession(client, userId, sessionId);
+  if (!session) throw new AppError('not_found', 'Review session not found');
+  const state = reviewSessionStateSchema.parse(session.state);
+  const exercise = state.exercises[body.index];
+  if (!exercise) {
+    throw new AppError('validation_failed', 'No exercise at this index', [
+      { location: 'body', path: ['index'], message: `Expected below ${state.exercises.length}` },
+    ]);
+  }
+  if (exercise.correct !== null || exercise.skipped) {
+    throw new AppError('conflict', 'This exercise is already answered');
+  }
+  // Saves the session (deleting it once every exercise is answered or skipped), then runs the
+  // booster step: FR-169, finishing a session with nothing left due clears the reviews.
+  // shortcut: a booster earned mid-session shows in the player only on the results screen;
+  // re-read /me/stats after each answer if learners miss it.
+  const save = async (xpEarned = 0) => {
+    const finished = state.exercises.every((e) => e.correct !== null || e.skipped);
+    if (finished) await q.deleteReviewSession(client, session.id);
+    else await q.saveReviewSessionState(client, session.id, state);
+    // #353: only servable items count as left due, or unservable ones block the booster forever.
+    const cleared = finished && (await buildState(client, userId, now, 1)).exercises.length === 0;
+    await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
+  };
+
+  // FR-134, FR-135 (owner decision on #68): a skipped listening exercise counts for nothing,
+  // with no review_log row; the item moves on its other facets. Listening comes first among an
+  // item's exercises, so its other answers settle it.
+  // shortcut: a skip sent after every other facet of the item was answered leaves the item
+  // due and unmoved; settle it here too if clients ever answer out of order.
+  if ('skipped' in body) {
+    if (!LISTENING_EXERCISE_TYPES.includes(exercise.type)) {
+      throw new AppError('validation_failed', 'Only listening exercises can be skipped', [
+        { location: 'body', path: ['skipped'], message: 'Not a listening exercise' },
       ]);
     }
-    if (exercise.correct !== null || exercise.skipped) {
-      throw new AppError('conflict', 'This exercise is already answered');
-    }
-    // Saves the session (deleting it once every exercise is answered or skipped), then runs the
-    // booster step: FR-169, finishing a session with nothing left due clears the reviews.
-    // shortcut: a booster earned mid-session shows in the player only on the results screen;
-    // re-read /me/stats after each answer if learners miss it.
-    const save = async (xpEarned = 0) => {
-      const finished = state.exercises.every((e) => e.correct !== null || e.skipped);
-      if (finished) await q.deleteReviewSession(client, session.id);
-      else await q.saveReviewSessionState(client, session.id, state);
-      // #353: only servable items count as left due, or unservable ones block the booster forever.
-      const cleared = finished && (await buildState(client, userId, now, 1)).exercises.length === 0;
-      await grantEarnedBoosters(client, userId, xpEarned, cleared ? ['reviews_cleared'] : [], now);
-    };
+    exercise.skipped = true;
+    await save();
+    return { correct: false, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
+  }
 
-    // FR-134, FR-135 (owner decision on #68): a skipped listening exercise counts for nothing,
-    // with no review_log row; the item moves on its other facets. Listening comes first among an
-    // item's exercises, so its other answers settle it.
-    // shortcut: a skip sent after every other facet of the item was answered leaves the item
-    // due and unmoved; settle it here too if clients ever answer out of order.
-    if ('skipped' in body) {
-      if (!LISTENING_EXERCISE_TYPES.includes(exercise.type)) {
-        throw new AppError('validation_failed', 'Only listening exercises can be skipped', [
-          { location: 'body', path: ['skipped'], message: 'Not a listening exercise' },
-        ]);
-      }
-      exercise.skipped = true;
-      await save();
-      return { correct: false, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
-    }
+  const correct = isRight(exercise, body.response, languagePlugins.get(exercise.plugin));
+  exercise.correct = correct;
+  exercise.response = body.response;
+  const retryIndex = correct
+    ? null
+    : state.exercises.push({ ...exercise, response: undefined, correct: null, retry: true }) - 1;
+  if (exercise.retry) {
+    await save();
+    return { correct, stage: null, xpEarned: 0, retryIndex, achievements: [] };
+  }
 
-    const correct = isRight(exercise, body.response, languagePlugins.get(exercise.plugin));
-    exercise.correct = correct;
-    exercise.response = body.response;
-    const retryIndex = correct
-      ? null
-      : state.exercises.push({ ...exercise, response: undefined, correct: null, retry: true }) - 1;
-    if (exercise.retry) {
-      await save();
-      return { correct, stage: null, xpEarned: 0, retryIndex, achievements: [] };
-    }
+  const { itemId, facet } = exercise;
+  const row = await q.recordFacetAnswer(client, userId, itemId, facet, correct);
+  if (!row) {
+    // #282: an edit removed this facet since the session started. The answer counts for
+    // nothing, so the session can still finish and the item's other facets still move.
+    if (retryIndex !== null) state.exercises.pop();
+    await save();
+    return { correct, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
+  }
 
-    const { itemId, facet } = exercise;
-    const row = await q.recordFacetAnswer(client, userId, itemId, facet, correct);
-    if (!row) {
-      // #282: an edit removed this facet since the session started. The answer counts for
-      // nothing, so the session can still finish and the item's other facets still move.
-      if (retryIndex !== null) state.exercises.pop();
-      await save();
-      return { correct, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
-    }
-
-    const siblings = state.exercises.filter((e) => e.itemId === itemId && !e.retry && !e.skipped);
-    let next: { stage: Stage; dueAt: Date | null } | null = null;
-    if (siblings.every((e) => e.correct !== null)) {
-      const right = siblings.every((e) => e.correct);
-      // An item's facets share one stage, so all its entries move together: also one for a facet
-      // added since the session started (#267) or one the item no longer has (#225), which no
-      // session serves.
-      const scheduled = new FixedLadderScheduler(intervalHours).next(row.stage, right, now);
-      next = { stage: scheduled.stage as Stage, dueAt: scheduled.dueAt };
-      await q.setItemStage(client, userId, itemId, next.stage, next.dueAt);
-    }
-    const log = await q.insertReviewLog(client, {
-      userId,
-      itemId,
-      facet,
-      exerciseType: exercise.type,
-      correct,
-      stageBefore: row.stage,
-      stageAfter: next?.stage ?? row.stage,
-    });
-    let xpEarned = 0;
-    if (next && siblings.every((e) => e.correct)) {
-      const xp = await awardXp(client, {
-        userId,
-        courseId: exercise.courseId,
-        reason: 'review_correct',
-        refId: log.id,
-        at: now,
-      });
-      xpEarned = xp.xpEarned;
-    }
-    const stage = next?.stage ?? null;
-
-    await save(xpEarned);
-    // FR-165: only the metrics this answer could change (a log row always; the stage when the
-    // item moved; streak and weekly XP when XP was awarded).
-    const achievements = await evaluateAchievements(
-      client,
-      userId,
-      REVIEW_METRICS.filter(
-        (m) =>
-          m === 'reviews_in_day' ||
-          (m === 'familiar_items' && next !== null) ||
-          ((m === 'streak_days' || m === 'xp_in_week') && xpEarned > 0),
-      ),
-      exercise.courseId,
-    );
-    return { correct, stage, xpEarned, retryIndex, achievements };
+  const siblings = state.exercises.filter((e) => e.itemId === itemId && !e.retry && !e.skipped);
+  let next: { stage: Stage; dueAt: Date | null } | null = null;
+  if (siblings.every((e) => e.correct !== null)) {
+    const right = siblings.every((e) => e.correct);
+    // An item's facets share one stage, so all its entries move together: also one for a facet
+    // added since the session started (#267) or one the item no longer has (#225), which no
+    // session serves.
+    const scheduled = new FixedLadderScheduler(intervalHours).next(row.stage, right, now);
+    next = { stage: scheduled.stage as Stage, dueAt: scheduled.dueAt };
+    await q.setItemStage(client, userId, itemId, next.stage, next.dueAt);
+  }
+  const log = await q.insertReviewLog(client, {
+    userId,
+    itemId,
+    facet,
+    exerciseType: exercise.type,
+    correct,
+    stageBefore: row.stage,
+    stageAfter: next?.stage ?? row.stage,
   });
+  let xpEarned = 0;
+  if (next && siblings.every((e) => e.correct)) {
+    const xp = await awardXp(client, {
+      userId,
+      courseId: exercise.courseId,
+      reason: 'review_correct',
+      refId: log.id,
+      at: now,
+    });
+    xpEarned = xp.xpEarned;
+  }
+  const stage = next?.stage ?? null;
+
+  await save(xpEarned);
+  // FR-165: only the metrics this answer could change (a log row always; the stage when the
+  // item moved; streak and weekly XP when XP was awarded).
+  const achievements = await evaluateAchievements(
+    client,
+    userId,
+    REVIEW_METRICS.filter(
+      (m) =>
+        m === 'reviews_in_day' ||
+        (m === 'familiar_items' && next !== null) ||
+        ((m === 'streak_days' || m === 'xp_in_week') && xpEarned > 0),
+    ),
+    exercise.courseId,
+  );
+  return { correct, stage, xpEarned, retryIndex, achievements };
 }
 
 /**
