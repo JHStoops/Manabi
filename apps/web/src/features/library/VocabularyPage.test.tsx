@@ -4,6 +4,7 @@ import type { ApiClient } from '@manabi/api-client';
 import { STAGE_BANDS, learnerSettingsSchema } from '@manabi/core';
 import type { LibraryItem, LibraryItemsQuery, User } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
+import { spanish } from '@manabi/lang-es';
 import '../../i18n';
 import { AppThemeProvider } from '../../theme';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
@@ -69,7 +70,13 @@ function serve(q: LibraryItemsQuery) {
 
 function mount(
   me = settings(3),
-  { pageSize = 100, failFirst = false, status = 'ready' as 'ready' | 'error' } = {},
+  {
+    pageSize = 100,
+    failFirst = false,
+    status = 'ready' as 'ready' | 'error',
+    plugin = japanese,
+    items = undefined as LibraryItem[] | undefined,
+  } = {},
 ) {
   let failures = failFirst ? 1 : 0;
   const queries: LibraryItemsQuery[] = [];
@@ -84,7 +91,7 @@ function mount(
       if (failures-- > 0) {
         return Promise.reject({ error: { code: 'internal', message: 'boom', details: null } });
       }
-      const matching = serve(query);
+      const matching = items ?? serve(query);
       const start = query.cursor ? Number(query.cursor) : 0;
       const end = start + Math.min(query.limit, pageSize);
       return Promise.resolve({
@@ -98,7 +105,7 @@ function mount(
       <SessionProvider>
         <AppThemeProvider>
           <ActivePluginStatusContext.Provider value={status}>
-            <ActivePluginContext.Provider value={status === 'ready' ? japanese : null}>
+            <ActivePluginContext.Provider value={status === 'ready' ? plugin : null}>
               <MemoryRouter initialEntries={['/library/words']}>
                 <Routes>
                   <Route path="/library/words" element={<VocabularyPage />} />
@@ -141,6 +148,29 @@ describe('VocabularyPage', () => {
     within(screen.getByRole('link', { name: 'ありがとう, thank you, Strong' })).getByText(
       'thank you',
     );
+  });
+
+  it('shows a kana-section word with its kana reading only, no romaji (FR-141)', async () => {
+    mount(settings(3), { items: [word('雨', 'あめ', 'rain', 'kana', null)] });
+    await loaded('雨');
+    screen.getByRole('link', { name: '雨, あめ, rain, Not started' });
+  });
+
+  // #368: a row reads its word through the course plugin, not lang-ja's data shape.
+  it("lists a Spanish course's words with their meanings", async () => {
+    const agua: LibraryItem = {
+      id: 50,
+      key: 'es:word:agua',
+      type: 'word',
+      levelCode: 'A1',
+      stage: null,
+      data: { word: 'agua', meaning: 'water' },
+    };
+    mount(settings(3), { plugin: spanish, items: [agua] });
+    await loaded('agua');
+    const row = screen.getByRole('link', { name: 'agua, water, Not started' });
+    within(row).getByText('water');
+    expect(within(row).getByText('agua').closest('[lang]')?.getAttribute('lang')).toBe('es');
   });
 
   it('offers Add to list on each row, named for its word (FR-250)', async () => {

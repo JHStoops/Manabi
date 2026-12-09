@@ -198,6 +198,14 @@ describe('CharacterLibraryPage', () => {
     ).toHaveLength(1);
   });
 
+  it("marks the tiles and radical field with the plugin's language, not a hardcoded one (#364)", async () => {
+    mount(course, { plugin: { ...japanese, code: 'xx' } });
+    await loaded('水', '火', '木', '海');
+    expect(document.querySelectorAll('[lang="ja"]')).toHaveLength(0);
+    expect(screen.getByRole('textbox', { name: 'Radical' }).getAttribute('lang')).toBe('xx');
+    expect(document.querySelectorAll('[lang="xx"]').length).toBeGreaterThan(1);
+  });
+
   it('gives the Library back link a 44 px tap target (#263, IF-03)', async () => {
     mount();
     const style = getComputedStyle(await screen.findByRole('link', { name: 'Library' }));

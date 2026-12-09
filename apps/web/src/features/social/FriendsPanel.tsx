@@ -1,33 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NudgeKind, PublicProfile } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { Section } from '../admin/ui';
 import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
+import { useFriends } from './friends';
 
-/** FR-182, FR-183: followed learners with their stats, unfollow and the two nudge buttons. */
+/**
+ * FR-182, FR-183: followed learners with their stats, unfollow and the two nudge buttons. Render
+ * inside a FriendsProvider (SocialPage), which it shares with the leaderboard.
+ */
 export function FriendsPanel() {
   const { t } = useTranslation();
   const api = useApi();
-  const [friends, setFriends] = useState<PublicProfile[]>([]);
+  const shared = useFriends();
+  const friends = shared.friends ?? [];
   const [nudged, setNudged] = useState<number[]>([]);
-  const [message, setMessage] = useState('');
-
-  useEffect(() => {
-    api.GET('/api/v1/friends').then(
-      (body) => setFriends(body.friends),
-      (err: unknown) => setMessage(apiErrorMessage(t, err)),
-    );
-  }, [api, t]);
+  const [actionProblem, setMessage] = useState('');
+  // An unfollow or nudge error, else the list's load error.
+  const message = actionProblem || shared.problem;
 
   async function unfollow(friend: PublicProfile) {
     setMessage('');
     try {
-      await api.DELETE('/api/v1/follows/{userId}', {
-        params: { path: { userId: String(friend.id) } },
-      });
-      setFriends((list) => list.filter((f) => f.id !== friend.id));
+      await shared.unfollow(friend);
     } catch (err) {
       setMessage(apiErrorMessage(t, err));
     }
@@ -46,8 +43,19 @@ export function FriendsPanel() {
   return (
     <Section aria-labelledby="social-friends">
       <h2 id="social-friends">{t('social.friends.title')}</h2>
-      {message && <p role="alert">{message}</p>}
-      {friends.length === 0 && !message ? (
+      {message && (
+        <p role="alert">
+          {message} {/* The list's own load or refresh failed: it can be loaded again. */}
+          {!actionProblem && (
+            <Button variant="secondary" onClick={shared.retry}>
+              {t('leaderboard.retry')}
+            </Button>
+          )}
+        </p>
+      )}
+      {shared.friends === null ? (
+        !shared.problem && <p>{t('app.loading')}</p>
+      ) : friends.length === 0 ? (
         <p>{t('social.friends.empty')}</p>
       ) : (
         <Table>
@@ -87,6 +95,8 @@ export function FriendsPanel() {
                       ))}
                   <Button
                     variant="secondary"
+                    // One follow or unfollow at a time, shared with the leaderboard.
+                    aria-disabled={shared.busy}
                     onClick={() => unfollow(f)}
                     aria-label={t('social.friends.forFriend', {
                       action: t('social.friends.unfollow'),

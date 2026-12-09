@@ -7,7 +7,7 @@ import type { AuthoringItem, AuthoringItemSummary, ItemField, JsonObject } from 
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
 import { Form, Section } from '../admin/ui';
-import { Button } from '../../ui';
+import { Button, isImeKeyEvent } from '../../ui';
 import { ItemExercises } from './ItemExercises';
 import { RecordingUpload } from './RecordingUpload';
 
@@ -221,7 +221,8 @@ function AlsoAccepted({
                 onChange={(e) => setDrafts((d) => ({ ...d, [key]: e.target.value }))}
                 // Enter adds the answer; it must not save the whole item with the draft lost.
                 onKeyDown={(e) => {
-                  if (e.key !== 'Enter') return;
+                  // An Enter that confirms IME text is not "add" (FR-142, isImeKeyEvent).
+                  if (e.key !== 'Enter' || isImeKeyEvent(e.nativeEvent)) return;
                   e.preventDefault();
                   if (draft && !list.includes(draft)) {
                     set(key, [...list, draft]);

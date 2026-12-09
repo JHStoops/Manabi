@@ -44,7 +44,7 @@ import { useCelebrate, useHoldCelebrations } from '../../state/celebrations';
 import { plugins } from '../../state/plugins';
 import { useApi, useSession } from '../../state/session';
 import { Confetti, tapTarget, useSound } from '../../theme';
-import { Button } from '../../ui';
+import { Button, isImeKeyEvent } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { getExerciseRenderer } from '../exercises/registry';
 import { WordBankAlternative } from '../exercises/WordBankAlternative';
@@ -822,9 +822,10 @@ export default function LessonPlayerPage({
   }
 
   // SDD section 9: Enter checks or continues. Other buttons and links keep their own Enter.
+  // An Enter that confirms IME text is not an answer, also on WebKit (FR-142, isImeKeyEvent).
   function onKeyDown(event: ReactKeyboardEvent) {
     const target = event.target as Element;
-    if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+    if (event.key !== 'Enter' || isImeKeyEvent(event.nativeEvent)) return;
     if (target.closest('button, a, select, textarea') && target !== actionRef.current) return;
     event.preventDefault();
     act();

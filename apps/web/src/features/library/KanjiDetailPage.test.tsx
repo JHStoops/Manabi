@@ -134,6 +134,13 @@ describe('KanjiDetailPage', () => {
     expect(screen.queryByText(/た\.べ/)).toBeNull();
   });
 
+  it("marks the kanji, readings and words with the plugin's language, not a hardcoded one (#364)", async () => {
+    mount(detail, { ...japanese, code: 'xx' });
+    await screen.findByRole('heading', { name: 'eat', level: 1 });
+    expect(document.querySelectorAll('[lang="ja"]')).toHaveLength(0);
+    expect(document.querySelectorAll('[lang="xx"]').length).toBeGreaterThan(0);
+  });
+
   it('links components to their kanji pages and shows unlinked parts as text', async () => {
     mount(detail);
     expect((await screen.findByRole('link', { name: '良' })).getAttribute('href')).toBe(
