@@ -360,7 +360,8 @@ export async function revokeSession(
 
 /**
  * FR-005, SDD section 11: replaces the password after checking the current one, clears any
- * temporary-password state and revokes every session of the account. The caller gets a new
+ * temporary-password state, uses up outstanding reset links and revokes every session of the
+ * account. The caller gets a new
  * session of the same client kind, so changing the password does not sign them out.
  */
 export async function changePassword(
@@ -389,6 +390,8 @@ export async function changePassword(
 
   return withTransaction(pool, async (client) => {
     await q.setChosenPassword(client, auth.userId, passwordHash);
+    // An older emailed reset link must not override the password just chosen (issue #358).
+    await q.markPasswordResetsUsed(client, auth.userId);
     await q.deleteSessionsOfUser(client, auth.userId);
     const token = await issueSession(client, auth.userId, auth.clientKind);
     const user = await q.findUserById(client, auth.userId);

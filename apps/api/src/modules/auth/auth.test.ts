@@ -8,8 +8,10 @@ import { seedUser } from '../../test/fixtures';
 import { settleStreaks } from '../stats/service';
 import { scopedUserId, SESSION_COOKIE } from './guard';
 import { hashPassword } from './passwords';
+import { insertPasswordReset } from './queries';
 import type { NewUser } from './queries';
 import { createAdmin, createInvite, setTemporaryPassword } from './service';
+import { hashToken, newToken } from './tokens';
 
 // API tests for the auth module (issue #12): FR-001, FR-003 to FR-006, IF-06, NFR-10 to NFR-12,
 // NFR-14.
@@ -831,6 +833,33 @@ describeWithDb('auth API', () => {
         newPassword: NEW,
       });
       await expectError(blocked, 429, 'rate_limited');
+    });
+
+    it('uses up reset links issued before the change (issue #358)', async () => {
+      const row = await user();
+      const app = await start();
+      const token = await tokenFor(app, 'learner');
+      const resetToken = newToken();
+      await insertPasswordReset(pool(), {
+        userId: row.id,
+        tokenHash: hashToken(resetToken),
+        origin: 'email',
+        ttlMinutes: 60,
+      });
+      const changed = await change(app, withBearer(token), {
+        currentPassword: PASSWORD,
+        newPassword: NEW,
+      });
+      expect(changed.statusCode).toBe(200);
+
+      const confirm = await app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/password-reset/confirm',
+        payload: { token: resetToken, newPassword: 'an older reset choice' },
+      });
+      await expectError(confirm, 404, 'not_found');
+      expect(confirm.json().error.details).toEqual({ reason: 'used' });
+      expect((await login(app, { identifier: 'learner', password: NEW })).statusCode).toBe(200);
     });
 
     it('reports whether the user exists when setting a temporary password', async () => {
