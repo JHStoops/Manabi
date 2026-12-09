@@ -118,10 +118,10 @@ describeWithDb('weekly leaderboard', () => {
     await earn(who[3]!, 1, '2026-11-29T23:00:00Z');
     await earn(who[0]!, 9, '2026-11-30T00:00:01Z'); // next week
 
-    const monday = new Date('2026-11-30T00:00:00Z');
-    expect(await closeLastWeek(pool(), monday, UTC)).toBe(4);
-    expect(await closeLastWeek(pool(), monday, UTC)).toBe(0);
-    expect(await closeLastWeek(pool(), new Date('2026-11-30T03:00:00Z'), UTC)).toBe(0);
+    // #350: the Monday 00:00 run was missed; a later hourly run that week still closes it.
+    expect(await closeLastWeek(pool(), new Date('2026-12-02T05:00:00Z'), UTC)).toBe(4);
+    expect(await closeLastWeek(pool(), new Date('2026-11-30T00:00:00Z'), UTC)).toBe(0);
+    expect(await closeLastWeek(pool(), new Date('2026-12-06T23:00:00Z'), UTC)).toBe(0);
 
     const rows = await query(
       pool(),
@@ -139,7 +139,7 @@ describeWithDb('weekly leaderboard', () => {
     expect((await getBadges(pool(), who[3]!.userId)).badges).toEqual([]);
   });
 
-  it('is a scheduled job for Monday 00:00', () => {
-    expect(closeWeekJob.cron).toBe('0 0 * * 1');
+  it('is an hourly scheduled job, so a missed Monday 00:00 run is caught up', () => {
+    expect(closeWeekJob.cron).toBe('0 * * * *');
   });
 });
