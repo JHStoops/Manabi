@@ -264,7 +264,8 @@ export function listGrammarPoints(
  * unreviewed. DR-11, FR-238: an edited text or translation keeps its value and attribution, and
  * tiles (with the vocabulary level, detected grammar and grammar level) an author has edited or
  * reviewed, or whose text was edited, are kept; `challenge_override` is never written (FR-236); an
- * identical re-run writes nothing. Returns each written row and whether its tiles
+ * identical re-run writes nothing; a re-imported sentence that is no longer blocked is un-archived
+ * (FR-237). Returns each written row and whether its tiles
  * were written.
  */
 export function upsertImportedSentences(
@@ -297,8 +298,10 @@ export function upsertImportedSentences(
        grammar = CASE WHEN ${locked} THEN s.grammar ELSE EXCLUDED.grammar END,
        grammar_level_code = CASE WHEN ${locked} THEN s.grammar_level_code
          ELSE EXCLUDED.grammar_level_code END,
+       archived_at = NULL,
        updated_at = now()
-     WHERE (NOT s.edited AND (s.text, s.attribution -> 'sentence')
+     WHERE s.archived_at IS NOT NULL
+       OR (NOT s.edited AND (s.text, s.attribution -> 'sentence')
              IS DISTINCT FROM (EXCLUDED.text, EXCLUDED.attribution -> 'sentence'))
        OR (NOT s.translation_edited AND (s.translation, s.attribution -> 'translation')
              IS DISTINCT FROM (EXCLUDED.translation, EXCLUDED.attribution -> 'translation'))
