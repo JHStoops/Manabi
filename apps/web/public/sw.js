@@ -35,7 +35,9 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/') && request.destination !== 'audio') return;
 
   if (request.destination === 'audio') {
-    event.respondWith(cacheFirst(request, AUDIO, AUDIO_LIMIT));
+    // #370, FR-132: network first, so a new recording or a regenerated clip plays at once; the
+    // cached copy only covers a failed network.
+    event.respondWith(networkFirst(request, AUDIO, AUDIO_LIMIT));
   } else if (request.mode === 'navigate') {
     // Network first so a new deploy shows at once; the cached shell only covers a failed network.
     event.respondWith(
@@ -47,19 +49,36 @@ self.addEventListener('fetch', (event) => {
   }
 });
 
-async function cacheFirst(request, name, limit) {
+async function cacheFirst(request, name) {
   const cache = await caches.open(name);
-  const hit = await cache.match(request, { ignoreSearch: false });
+  const hit = await cache.match(request);
   if (hit) return hit;
   const response = await fetch(request);
-  // 206 (range) responses cannot be cached.
+  if (response.status === 200) await cache.put(request, response.clone());
+  return response;
+}
+
+async function networkFirst(request, name, limit) {
+  const cache = await caches.open(name);
+  let response;
+  try {
+    response = await fetch(request);
+  } catch (err) {
+    const hit = await cache.match(request);
+    if (hit) return hit;
+    throw err;
+  }
+  // 206 (range) responses cannot be cached. A put moves the clip to the end, so the oldest
+  // played clips go first.
   if (response.status === 200) {
-    await cache.put(request, response.clone());
-    if (limit) {
+    try {
+      await cache.put(request, response.clone());
       const keys = await cache.keys();
       await Promise.all(
         keys.slice(0, Math.max(0, keys.length - limit)).map((k) => cache.delete(k)),
       );
+    } catch {
+      // A full or unavailable cache must not stop the clip from playing.
     }
   }
   return response;

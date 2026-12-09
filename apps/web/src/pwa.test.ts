@@ -81,13 +81,18 @@ const request = (path: string, init: Partial<FakeRequest> = {}): FakeRequest => 
 });
 const urlOf = (r: FakeRequest | string) => new URL(typeof r === 'string' ? r : r.url, ORIGIN).href;
 
-function worker(source: string, network: (url: string) => Promise<FakeResponse>) {
+function worker(
+  source: string,
+  network: (url: string) => Promise<FakeResponse>,
+  { cacheFull = false } = {},
+) {
   // Each cache keeps insertion order, and put moves an entry to the end, as the Cache API does.
   const stores = new Map<string, Map<string, FakeResponse>>();
   const open = (name: string) => {
     if (!stores.has(name)) stores.set(name, new Map());
     const store = stores.get(name)!;
     const put = (r: FakeRequest | string, res: FakeResponse) => {
+      if (cacheFull) throw new DOMException('Quota exceeded', 'QuotaExceededError');
       store.delete(urlOf(r));
       store.set(urlOf(r), res);
     };
@@ -177,5 +182,52 @@ describe('service worker build id', () => {
     // This build's assets are cached in its own shell cache.
     await sw.fetchEvent(request('/assets/index-new.js'));
     expect([...sw.stores.get(`shell-${id}`)!.keys()]).toContain(`${ORIGIN}/assets/index-new.js`);
+  });
+});
+
+// #370, FR-132: audio is network first, so a new recording plays at once; offline keeps working.
+describe('service worker audio cache', () => {
+  const source = readFileSync(join(__dirname, '../public/sw.js'), 'utf8');
+  const clip = (path: string) => request(path, { destination: 'audio', mode: 'no-cors' });
+
+  it('plays a changed clip on the next request and the cached one offline', async () => {
+    let online = true;
+    let version = 1;
+    const sw = worker(source, async (url) => {
+      if (!online) throw new TypeError('Failed to fetch');
+      return response(`${url} v${version}`);
+    });
+    const path = '/api/v1/media/audio/item/42';
+    expect((await sw.fetchEvent(clip(path)))!.body).toBe(`${ORIGIN}${path} v1`);
+    version = 2; // an admin uploads a new recording
+    expect((await sw.fetchEvent(clip(path)))!.body).toBe(`${ORIGIN}${path} v2`);
+    online = false;
+    expect((await sw.fetchEvent(clip(path)))!.body).toBe(`${ORIGIN}${path} v2`);
+    // A clip never played fails offline as it would without the worker.
+    await expect(sw.fetchEvent(clip('/api/v1/media/audio/item/7'))).rejects.toThrow(
+      'Failed to fetch',
+    );
+  });
+
+  it('keeps only successful full responses, at most the 50 most recently played', async () => {
+    const statuses: Record<string, number> = { '/miss': 404, '/range': 206 };
+    const sw = worker(source, async (url) => response(url, statuses[new URL(url).pathname] ?? 200));
+    expect((await sw.fetchEvent(clip('/miss')))!.status).toBe(404);
+    expect((await sw.fetchEvent(clip('/range')))!.status).toBe(206);
+    expect(sw.stores.get('audio-v1')?.size ?? 0).toBe(0);
+
+    for (let n = 0; n < 51; n++) await sw.fetchEvent(clip(`/clip/${n}`));
+    await sw.fetchEvent(clip('/clip/1')); // played again: now the newest
+    await sw.fetchEvent(clip('/clip/51'));
+    const kept = [...sw.stores.get('audio-v1')!.keys()].map((url) => new URL(url).pathname);
+    expect(kept).toHaveLength(50);
+    expect(kept).not.toContain('/clip/0');
+    expect(kept).not.toContain('/clip/2');
+    expect(kept.slice(-2)).toEqual(['/clip/1', '/clip/51']);
+  });
+
+  it('still plays the clip when the cache cannot store it', async () => {
+    const sw = worker(source, async () => response('clip'), { cacheFull: true });
+    expect((await sw.fetchEvent(clip('/clip/full')))!.body).toBe('clip');
   });
 });
