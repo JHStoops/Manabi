@@ -482,6 +482,8 @@ describeWithDb('reviews API', () => {
     const first = await keyed(0, { index: 0, response: WRONG });
     expect(first.statusCode).toBe(200);
     const before = await counts();
+    // A result saved before a field existed replays with that field's default.
+    await sql(`UPDATE idempotency_keys SET response = response - 'achievements'`);
     const repeat = await keyed(0, { index: 0, response: WRONG });
     expect(repeat.statusCode).toBe(200);
     expect(repeat.json()).toEqual(first.json());

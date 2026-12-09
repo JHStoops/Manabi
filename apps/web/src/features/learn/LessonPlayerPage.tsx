@@ -459,10 +459,10 @@ function previewAccuracy(
   return answered.length ? Math.round((100 * right) / answered.length) : 0;
 }
 
-/** A review mixes courses, so each of its exercises names its own plugin. */
 /** FR-052, #369: one key per review exercise, so a retried save is applied once. */
 const reviewAnswerKey = (sessionId: number, index: number) =>
   `review-session-${sessionId}-${index}`;
+/** A review mixes courses, so each of its exercises names its own plugin. */
 const pluginOf = (exercise: object) => (exercise as Partial<ReviewExercise>).plugin;
 const unknownPlugin = (session: PlayerSession) =>
   ('plugin' in session ? [session.plugin] : session.exercises.map(pluginOf)).find(

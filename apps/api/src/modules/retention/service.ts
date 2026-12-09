@@ -5,6 +5,7 @@ import {
   deleteExpiredPasswordResets,
   deleteExpiredReviewSessions,
   deleteExpiredSessions,
+  deleteOldIdempotencyKeys,
 } from './queries';
 
 export interface PurgeCounts {
@@ -13,11 +14,13 @@ export interface PurgeCounts {
   passwordResets: number;
   lessonSessions: number;
   reviewSessions: number;
+  idempotencyKeys: number;
 }
 
 /**
- * DR-08: deletes expired sessions, invites, reset tokens, lesson sessions and review sessions. A row is expired
- * once `expires_at` is at or before `now` (default: the database clock).
+ * DR-08: deletes expired sessions, invites, reset tokens, lesson sessions and review sessions. A
+ * row is expired once `expires_at` is at or before `now` (default: the database clock).
+ * Idempotency-Keys go once they are a week old (FR-052, #369).
  *
  * The deletes are independent statements, not one transaction: no row in one table
  * depends on a row in another, so there is no partial state to protect, and a failure in one
@@ -31,5 +34,6 @@ export async function purgeExpired(db: Queryable, now: Date | null = null): Prom
     passwordResets: await deleteExpiredPasswordResets(db, now),
     lessonSessions: await deleteExpiredLessonSessions(db, now),
     reviewSessions: await deleteExpiredReviewSessions(db, now),
+    idempotencyKeys: await deleteOldIdempotencyKeys(db, now),
   };
 }

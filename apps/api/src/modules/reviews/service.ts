@@ -454,7 +454,8 @@ export function answer(
     userId,
     idempotencyKey,
     { review: { sessionId, body } },
-    (saved) => reviewAnswerResultSchema.parse(saved),
+    // Fields added to the result later get their defaults here, so an older saved one still parses.
+    (saved) => reviewAnswerResultSchema.parse({ achievements: [], ...(saved as object) }),
     (client) => answerIn(client, userId, sessionId, body, intervalHours, now),
   );
 }
