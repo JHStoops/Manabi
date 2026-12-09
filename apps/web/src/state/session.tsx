@@ -43,16 +43,18 @@ const SIGN_IN_PATHS: readonly string[] = ['/api/v1/auth/login', '/api/v1/auth/ac
 
 /**
  * #363: wraps the API client so a 401 from any request signs the app out (FR-004: a session
- * expired or revoked elsewhere), not only GET /me on first load. `onUnauthenticated` gets a token taken when the
- * request started, so a 401 from a request sent under an earlier session is ignored.
+ * expired or revoked elsewhere), not only GET /me on first load. `onUnauthenticated` gets a
+ * token taken when the request started, so a 401 from a request sent under an earlier session
+ * is ignored. Members other than the verbs are passed through unchanged.
  */
 export function signOutOn401(
   api: ApiClient,
   begin: () => number,
   onUnauthenticated: (startedIn: number) => void,
 ): ApiClient {
-  const wrapped: Record<string, unknown> = {};
-  for (const name of METHODS) {
+  // Anything a client gains besides the verbs is kept as it is.
+  const wrapped: Record<string, unknown> = { ...(api as unknown as Record<string, unknown>) };
+  for (const name of METHODS satisfies readonly (keyof ApiClient)[]) {
     const call = (api as unknown as Record<string, unknown>)[name];
     if (typeof call !== 'function') continue;
     wrapped[name] = (path: string, ...rest: unknown[]) => {

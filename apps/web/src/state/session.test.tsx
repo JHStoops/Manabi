@@ -2,7 +2,14 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { ApiRequestError } from '@manabi/api-client';
 import type { ApiClient } from '@manabi/api-client';
 import type { User } from '@manabi/core';
-import { ApiContext, SessionProvider, useApi, useSession, useSessionDispatch } from './session';
+import {
+  ApiContext,
+  SessionProvider,
+  signOutOn401,
+  useApi,
+  useSession,
+  useSessionDispatch,
+} from './session';
 
 afterEach(cleanup);
 
@@ -80,5 +87,17 @@ describe('SessionProvider 401 handling', () => {
       await pending;
     });
     expect(screen.getByText('signedIn')).toBeTruthy();
+  });
+
+  it('keeps client members other than the verbs', () => {
+    const extra = { GET: jest.fn(), baseUrl: '/x', ping: () => 'pong' };
+    const wrapped = signOutOn401(
+      extra as unknown as ApiClient,
+      () => 0,
+      jest.fn(),
+    ) as unknown as typeof extra;
+    expect(wrapped.baseUrl).toBe('/x');
+    expect(wrapped.ping()).toBe('pong');
+    expect(wrapped.GET).not.toBe(extra.GET);
   });
 });

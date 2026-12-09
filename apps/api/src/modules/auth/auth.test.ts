@@ -509,11 +509,12 @@ describeWithDb('auth API', () => {
       await expectError(await me(app, auth), 401, 'unauthenticated');
     });
 
-    it('clears an unknown session cookie', async () => {
+    // #363: a stale request answering after a new sign-in must not wipe the new cookie.
+    it('answers 401 to an unknown session cookie without clearing it', async () => {
       const app = await start();
       const response = await me(app, withCookie('D'.repeat(43)));
       await expectError(response, 401, 'unauthenticated');
-      expect(sessionCookie(response)).toMatchObject({ value: '', maxAge: 0 });
+      expect(sessionCookie(response)).toBeUndefined();
     });
 
     it('slides the 30-day expiry at most once an hour (FR-003)', async () => {
