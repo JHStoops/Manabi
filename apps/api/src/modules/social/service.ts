@@ -129,8 +129,10 @@ export async function getLeaderboard(
 }
 
 /**
- * FR-181: stores the final ranks of the week before the one containing `now`. Run at Monday 00:00,
- * the end of Sunday 23:59; a late or repeated run writes the same week once. Returns rows written.
+ * FR-181: stores the final ranks of the week before the one containing `now`. The job runs hourly,
+ * so a run missed at Monday 00:00 is caught up later that week; a repeated run writes the week once.
+ * shortcut: a worker outage of a whole week or more still leaves that week unclosed, close every
+ * unclosed past week if outages that long happen. Returns rows written.
  */
 export async function closeLastWeek(
   db: Pool,
