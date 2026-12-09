@@ -10,6 +10,7 @@ import { seedUser } from '../../test/fixtures';
 import { insertExercise } from '../authoring/lessonEditorQueries';
 import { insertItem, insertSentence } from './queries';
 import { readPack, writePack } from './packFiles';
+import type { JsonObject } from './rows';
 import { exportPack, importPack } from './service';
 import { importJmdict, importKanjidic2, importKanjiVg, importLevelLists } from '../imports/service';
 
@@ -551,18 +552,25 @@ describeWithDb('content packs', () => {
       };
       const pinPayload = {
         prompt: 'water',
-        answerLanguage: 'target',
+        before: '',
+        after: 'を飲む',
         sentenceId: 1,
         accept: [{ text: '水' }, { text: '御水' }],
       };
-      // Imports the fixture, then pins a typed answer in its second unit's lesson.
-      const pin = async () => {
+      const listenPayload = {
+        prompt: 'water',
+        options: [{ text: '水' }, { text: '火' }, { text: '木' }, { text: '土' }],
+        correct: 0,
+        audio: { text: '水', reading: 'みず', sentenceId: 1 },
+      };
+      // Imports the fixture, then pins an exercise in its second unit's lesson.
+      const pin = async (type = 'fill_blank', payload: JsonObject = pinPayload) => {
         await importPack(pool(), await readPack(FIXTURE));
         const row = await insertExercise(pool(), {
           lessonId: await lessonId(pool(), 'ja-en:n5:ordering:words'),
-          type: 'typed_answer',
+          type,
           origin: 'pinned',
-          payload: pinPayload,
+          payload,
         });
         return row.key!;
       };
@@ -573,29 +581,28 @@ describeWithDb('content packs', () => {
           [key],
         );
 
-      it('round trips a pin into an empty database without its sentenceId', async () => {
-        const key = await pin();
-        const exported = await exportPack(pool(), 'ja-en');
-        const out = exercises(exported).find((e) => e.key === key)!;
-        expect(out.payload).toEqual({
-          prompt: 'water',
-          answerLanguage: 'target',
-          accept: [
-            expect.objectContaining({ text: '水' }),
-            expect.objectContaining({ text: '御水' }),
-          ],
-        });
-        expect(out.payload).not.toHaveProperty('sentenceId');
+      it.each<[string, JsonObject]>([
+        ['fill_blank', pinPayload],
+        ['listen_choose', listenPayload],
+      ])(
+        'round trips a %s pin into an empty database without any sentenceId',
+        async (type, payload) => {
+          const key = await pin(type, payload);
+          const exported = await exportPack(pool(), 'ja-en');
+          const out = exercises(exported).find((e) => e.key === key)!;
+          expect(JSON.stringify(exported)).not.toContain('sentenceId');
+          expect(out.payload).toMatchObject({ prompt: 'water' });
 
-        await truncateAll(pool());
-        await importPack(pool(), exported);
-        const row = await pinRow(key);
-        expect(row!.origin).toBe('authored');
-        expect(row!.payload.accept.map((a) => (a as { text: string }).text)).toEqual([
-          '水',
-          '御水',
-        ]);
-      });
+          await truncateAll(pool());
+          await importPack(pool(), exported);
+          const row = await pinRow(key);
+          expect(row!.origin).toBe('authored');
+          expect(JSON.stringify(row!.payload)).not.toContain('sentenceId');
+          expect(row!.payload).toMatchObject({ prompt: 'water' });
+          if (type === 'fill_blank') expect(row!.payload.accept).toHaveLength(2);
+          else expect(row!.payload).toMatchObject({ correct: 0, audio: { reading: 'みず' } });
+        },
+      );
 
       it('keeps the pin, its original and a report-accepted answer on same-database re-import', async () => {
         const key = await pin();
@@ -629,7 +636,7 @@ describeWithDb('content packs', () => {
         await query(
           pool(),
           `INSERT INTO exercises (key, item_id, type, origin, payload, original_payload)
-           VALUES ('item-pin', $1, 'typed_answer', 'pinned', $2, $2)`,
+           VALUES ('item-pin', $1, 'fill_blank', 'pinned', $2, $2)`,
           [item!.id, pinPayload],
         );
         const keys = exercises(await exportPack(pool(), 'ja-en')).map((e) => e.key);
