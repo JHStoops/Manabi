@@ -1771,6 +1771,50 @@ describe('LessonPlayerPage story', () => {
     await screen.findByText('story via REPLACE');
   });
 
+  it('plays a real choice question: a miss retries, the first-round attempt is sent and the server accuracy shown', async () => {
+    const choice = {
+      type: 'choice',
+      payload: {
+        prompt: 'Which word means “water”?',
+        options: [
+          { text: '水', itemId: 1 },
+          { text: '火', itemId: 2 },
+          { text: '木', itemId: 3 },
+          { text: '金', itemId: 4 },
+        ],
+        correct: 0,
+      },
+    };
+    const api = show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/stories/{key}/session'
+            ? { ...storySession, exercises: [choice] }
+            : { ...result, accuracy: 0 },
+        ),
+      ),
+      `/story/${encodeURIComponent(KEY)}`,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await screen.findByText('Which word means “water”?');
+    // A miss gets a second try; missing that too sends the question to the retry round.
+    fireEvent.click(screen.getByRole('button', { name: /火/ }));
+    fireEvent.click(button('Check'));
+    fireEvent.click(screen.getByRole('button', { name: /木/ }));
+    fireEvent.click(button('Check'));
+    fireEvent.click(button('Continue'));
+    // The retry round: the same question again.
+    await screen.findByText('Which word means “water”?');
+    fireEvent.click(screen.getByRole('button', { name: /水/ }));
+    fireEvent.click(button('Check'));
+    fireEvent.click(button('Continue'));
+    expect(await screen.findByText('Accuracy 0%')).toBeTruthy();
+    const [, options] = api.POST.mock.calls.at(-1)!;
+    expect(api.POST.mock.calls.at(-1)![0]).toBe('/api/v1/lesson-sessions/{id}/complete');
+    expect(options.body.responses).toHaveLength(1);
+    expect(options.body.responses[0].attempts).toHaveLength(2); // first round only, not the retry
+  });
+
   it('Leave goes back to the story, replacing the questions page', async () => {
     start();
     await screen.findByRole('heading', { name: 'Questions: Water' });

@@ -214,6 +214,51 @@ describeWithDb('story import and export (FR-253, DR-12)', () => {
     expect(inStory.has(pinned!)).toBe(false);
   });
 
+  it('keeps a reviewed story sentence reviewed on re-import, and inserts new ones unreviewed', async () => {
+    const pack = withStory(await readPack(FIXTURE));
+    await importPack(pool(), pack);
+    const statuses = () =>
+      sql<{ text: string; review_status: string }>(
+        `SELECT text, review_status FROM sentences WHERE story_id IS NOT NULL ORDER BY story_position`,
+      );
+    expect((await statuses()).map((r) => r.review_status)).toEqual([
+      'unreviewed',
+      'unreviewed',
+      'unreviewed',
+    ]);
+    await sql(`UPDATE sentences SET review_status = 'reviewed' WHERE text = '水をください。'`);
+    // The pack also gains a sentence, which arrives unreviewed.
+    const extra = { ...WATER_STORY.paragraphs[1]![0]!, text: '水です、ありがとう。' };
+    await importPack(
+      pool(),
+      withStory(pack, {
+        paragraphs: [WATER_STORY.paragraphs[0]!, [...WATER_STORY.paragraphs[1]!, extra]],
+      }),
+    );
+    expect(await statuses()).toEqual([
+      { text: '水です。', review_status: 'unreviewed' },
+      { text: '水をください。', review_status: 'reviewed' },
+      { text: 'ありがとう。', review_status: 'unreviewed' },
+      { text: '水です、ありがとう。', review_status: 'unreviewed' },
+    ]);
+  });
+
+  it("still applies the pack's reviewStatus to course sentences on re-import", async () => {
+    const pack = await readPack(FIXTURE);
+    await importPack(pool(), pack);
+    const current = () =>
+      sql<{ review_status: string }>(`SELECT review_status FROM sentences WHERE text = '水です。'`);
+    const [before] = await current();
+    const next = before!.review_status === 'reviewed' ? 'unreviewed' : 'reviewed';
+    await importPack(pool(), {
+      ...pack,
+      sentences: pack.sentences.map((s) =>
+        s.text === '水です。' ? { ...s, reviewStatus: next } : s,
+      ),
+    });
+    expect((await current())[0]!.review_status).toBe(next);
+  });
+
   it('archives a story dropped from the pack with its sentences, and brings it back', async () => {
     const pack = withStory(await readPack(FIXTURE));
     await importPack(pool(), pack);

@@ -155,6 +155,25 @@ describe('StoryPage', () => {
     },
   );
 
+  it('moves focus to the position line on Back and Next, not on first render', async () => {
+    mount(detail());
+    const line = await screen.findByText('Sentence 1 of 3');
+    expect(document.activeElement).toBe(document.body);
+    fireEvent.click(button('Next'));
+    expect(document.activeElement).toBe(screen.getByText('Sentence 2 of 3'));
+    button('Next').focus();
+    fireEvent.click(button('Back'));
+    expect(document.activeElement).toBe(screen.getByText('Sentence 1 of 3'));
+    expect(line.tagName).toBe('P');
+  });
+
+  it('moves focus to the title on Done reading', async () => {
+    mount(detail({ position: 2 }));
+    await screen.findByText('Sentence 3 of 3');
+    fireEvent.click(button('Done reading'));
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: /Water/ }));
+  });
+
   it('opens at the saved position, and a finished story at its start', async () => {
     mount(detail({ position: 2 }));
     await screen.findByText('Sentence 3 of 3');
