@@ -1,7 +1,10 @@
 import { purgeExpired } from '../modules/retention/service';
 import { defineJob } from './define';
 
-/** DR-08: nightly purge of expired sessions, invites, reset tokens and lesson sessions. */
+/**
+ * DR-08: nightly purge of expired sessions, invites, reset tokens, lesson and review sessions,
+ * and week-old Idempotency-Keys.
+ */
 export const purgeExpiredJob = defineJob<Record<string, never>>({
   name: 'purge-expired',
   // 03:30 in the deployment's time zone (TZ).

@@ -58,6 +58,13 @@ async function seedExpiringRows(pool: Pool, now: Date): Promise<void> {
        VALUES ($1, $2, '{}', $3, $4)`,
       [user.id, lessonId, created(expiresAt), expiresAt],
     );
+    // An Idempotency-Key "expires" a week after it was saved (FR-052, #369).
+    await query(
+      pool,
+      `INSERT INTO idempotency_keys (user_id, key, request_hash, response, created_at)
+       VALUES ($1, $2, 'h', '{}', $3)`,
+      [user.id, `key-${label}`, new Date(expiresAt.getTime() - 7 * 24 * HOUR)],
+    );
   }
 }
 
@@ -73,7 +80,7 @@ async function remainingExpiries(pool: Pool, table: string): Promise<number[]> {
 describeWithDb('purgeExpired', () => {
   const pool = useTestDatabase();
 
-  it('deletes only rows whose expiry has passed, from all four tables', async () => {
+  it('deletes only rows whose expiry has passed, from every table', async () => {
     const now = new Date();
     await seedExpiringRows(pool(), now);
 
@@ -85,12 +92,14 @@ describeWithDb('purgeExpired', () => {
       passwordResets: 2,
       lessonSessions: 1,
       reviewSessions: 0,
+      idempotencyKeys: 1,
     });
     const live = now.getTime() + HOUR;
     expect(await remainingExpiries(pool(), 'sessions')).toEqual([live]);
     expect(await remainingExpiries(pool(), 'invites')).toEqual([live, live, live]);
     expect(await remainingExpiries(pool(), 'password_resets')).toEqual([live, live]);
     expect(await remainingExpiries(pool(), 'lesson_sessions')).toEqual([live]);
+    expect(await query(pool(), 'SELECT key FROM idempotency_keys')).toEqual([{ key: 'key-live' }]);
   });
 
   it('treats a row expiring exactly now as expired', async () => {
@@ -105,6 +114,7 @@ describeWithDb('purgeExpired', () => {
       passwordResets: 2,
       lessonSessions: 1,
       reviewSessions: 0,
+      idempotencyKeys: 1,
     });
   });
 
@@ -119,6 +129,7 @@ describeWithDb('purgeExpired', () => {
       passwordResets: 2,
       lessonSessions: 1,
       reviewSessions: 0,
+      idempotencyKeys: 1,
     });
     const [users] = await query<{ count: number }>(pool(), 'SELECT count(*) AS count FROM users');
     expect(users!.count).toBe(1);
@@ -131,6 +142,7 @@ describeWithDb('purgeExpired', () => {
       passwordResets: 0,
       lessonSessions: 0,
       reviewSessions: 0,
+      idempotencyKeys: 0,
     });
   });
 });

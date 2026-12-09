@@ -455,6 +455,64 @@ describeWithDb('reviews API', () => {
     expect(next.exercises.map((e) => e.itemId)).toEqual([item.kanji, item.kanji]);
   });
 
+  // #369, FR-052: a retry after a lost response gets the first response, not a 409 or 404.
+  it('answers a repeat with the same Idempotency-Key from the first response', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.kana!, item.kanji!], 2);
+    const started = (await startReviews(session)).json<ReviewSession>();
+    const keyed = (index: number, payload: object, key = `review-${started.id}-${index}`) =>
+      app.inject({
+        method: 'POST',
+        url: `/api/v1/review-sessions/${started.id}/answers`,
+        cookies: session.cookies,
+        headers: { ...session.headers, 'idempotency-key': key },
+        payload,
+      });
+    const counts = async () =>
+      (
+        await sql<{ logs: number; xp: number; keys: number }>(
+          `SELECT (SELECT count(*)::int FROM review_log) AS logs,
+                  (SELECT count(*)::int FROM xp_events) AS xp,
+                  (SELECT count(*)::int FROM idempotency_keys) AS keys`,
+        )
+      )[0]!;
+
+    // A wrong first answer queues a retry; its repeat answers the same, with nothing applied twice.
+    const first = await keyed(0, { index: 0, response: WRONG });
+    expect(first.statusCode).toBe(200);
+    const before = await counts();
+    // A result saved before a field existed replays with that field's default.
+    await sql(`UPDATE idempotency_keys SET response = response - 'achievements'`);
+    const repeat = await keyed(0, { index: 0, response: WRONG });
+    expect(repeat.statusCode).toBe(200);
+    expect(repeat.json()).toEqual(first.json());
+    expect(await counts()).toEqual(before);
+    const [state] = await sql<{ state: { exercises: unknown[] } }>(
+      `SELECT state FROM review_sessions`,
+    );
+    expect(state!.state.exercises).toHaveLength(started.exercises.length + 1);
+    // The same key with a different request is refused; without a key a repeat is still a 409.
+    expect((await keyed(0, { index: 0, response: RIGHT })).json()).toMatchObject({
+      error: { code: 'idempotency_conflict' },
+    });
+    expect((await answer(started.id, session, { index: 0, response: WRONG })).statusCode).toBe(409);
+
+    // The answer that finishes (and deletes) the session repeats too, instead of a 404.
+    const rest = [...started.exercises.keys(), started.exercises.length].slice(1);
+    let last: Awaited<ReturnType<typeof keyed>> | undefined;
+    for (const index of rest) last = await keyed(index, { index, response: RIGHT });
+    expect(last!.statusCode).toBe(200);
+    expect(await sql(`SELECT id FROM review_sessions`)).toEqual([]);
+    const after = await counts();
+    const final = rest.at(-1)!;
+    const again = await keyed(final, { index: final, response: RIGHT });
+    expect(again.statusCode).toBe(200);
+    expect(again.json()).toEqual(last!.json());
+    expect(await counts()).toEqual(after);
+  });
+
   it('rejects bad answers and leaves nothing behind when a write fails (NFR-20)', async () => {
     const { courseId, item, lesson } = await seed();
     const { userId, session } = await learner('aiko', courseId);

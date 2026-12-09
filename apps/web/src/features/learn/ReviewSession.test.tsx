@@ -87,10 +87,14 @@ describe('review session', () => {
       achievements: [],
     });
     const listening = { ...exercise(1), type: 'dictation', facet: 'listening', payload: {} };
-    show(answers, { ...session, exercises: [listening, exercise(1)] });
+    const post = show(answers, { ...session, exercises: [listening, exercise(1)] });
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
     expect(await screen.findByLabelText('Type a1')).toBeTruthy();
     expect(answers).toHaveBeenCalledWith({ index: 0, skipped: true });
+    expect(post).toHaveBeenCalledWith(
+      '/api/v1/review-sessions/{id}/answers',
+      expect.objectContaining({ idempotencyKey: 'review-session-5-0' }),
+    );
     await answer('a1');
     expect(await screen.findByRole('button', { name: 'Continue' })).toBeTruthy();
     expect(answers).toHaveBeenLastCalledWith({ index: 1, response: { attempts: ['a1'] } });
@@ -141,6 +145,26 @@ describe('review session', () => {
     expect(await screen.findByRole('heading', { name: 'Review complete' })).toBeTruthy();
     expect(screen.getByText('Accuracy 50%')).toBeTruthy();
     expect(screen.getByText('+2 XP')).toBeTruthy();
+  });
+
+  // #369, FR-052: the server applied the answer but its response was lost.
+  it('retries a save whose response was lost with the same idempotency key, then moves on', async () => {
+    const saved = { correct: true, stage: 2, xpEarned: 1, retryIndex: null, achievements: [] };
+    const answers = jest
+      .fn()
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValue(saved);
+    const post = show(answers);
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await answer('a1');
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    await continueSaved();
+    expect(await screen.findByLabelText('Type a2')).toBeTruthy();
+    const keys = post.mock.calls
+      .filter(([path]) => path === '/api/v1/review-sessions/{id}/answers')
+      .map(([, opts]) => (opts as { idempotencyKey?: string }).idempotencyKey);
+    expect(keys).toEqual(['review-session-5-0', 'review-session-5-0']);
+    expect(answers).toHaveBeenCalledTimes(2);
   });
 
   it('can be stopped early; answers already given are kept by the server', async () => {
