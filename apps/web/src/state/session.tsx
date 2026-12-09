@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useReducer } from 'react';
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
 import type { Dispatch, ReactNode } from 'react';
 import { createApiClient } from '@manabi/api-client';
 import { ApiRequestError } from '@manabi/api-client';
@@ -22,7 +22,7 @@ export type SessionAction =
   | { type: 'unreachable' }
   | { type: 'retry' };
 
-export function sessionReducer(_state: SessionState, action: SessionAction): SessionState {
+export function sessionReducer(state: SessionState, action: SessionAction): SessionState {
   switch (action.type) {
     case 'signedIn':
       return { status: 'signedIn', user: action.user };
@@ -31,8 +31,47 @@ export function sessionReducer(_state: SessionState, action: SessionAction): Ses
     case 'retry':
       return { status: 'loading', user: null };
     default:
-      return { status: 'signedOut', user: null };
+      // Same object when already signed out, so a repeated 401 does not re-render the tree.
+      return state.status === 'signedOut' ? state : { status: 'signedOut', user: null };
   }
+}
+
+const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
+
+/** Wrong credentials answer 401 here; that is a failed sign-in, not an expired session. */
+const SIGN_IN_PATHS: readonly string[] = ['/api/v1/auth/login', '/api/v1/auth/accept-invite'];
+
+/**
+ * #363: wraps the API client so a 401 from any request signs the app out (FR-004: a session
+ * expired or revoked elsewhere), not only GET /me on first load. `onUnauthenticated` gets a token taken when the
+ * request started, so a 401 from a request sent under an earlier session is ignored.
+ */
+export function signOutOn401(
+  api: ApiClient,
+  begin: () => number,
+  onUnauthenticated: (startedIn: number) => void,
+): ApiClient {
+  const wrapped: Record<string, unknown> = {};
+  for (const name of METHODS) {
+    const call = (api as unknown as Record<string, unknown>)[name];
+    if (typeof call !== 'function') continue;
+    wrapped[name] = (path: string, ...rest: unknown[]) => {
+      const startedIn = begin();
+      return (call as (...a: unknown[]) => Promise<unknown>)
+        .call(api, path, ...rest)
+        .catch((err: unknown) => {
+          if (
+            err instanceof ApiRequestError &&
+            err.status === 401 &&
+            !SIGN_IN_PATHS.includes(path)
+          ) {
+            onUnauthenticated(startedIn);
+          }
+          throw err;
+        });
+    };
+  }
+  return wrapped as unknown as ApiClient;
 }
 
 const SessionContext = createContext<SessionState | null>(null);
@@ -40,8 +79,28 @@ const SessionDispatchContext = createContext<Dispatch<SessionAction> | null>(nul
 
 /** Loads the signed-in user from GET /api/v1/me; sign-in and sign-out screens dispatch changes. */
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const api = useApi();
+  const outer = useApi();
   const [state, dispatch] = useReducer(sessionReducer, { status: 'loading', user: null });
+
+  // Counts sign-ins, so a 401 is acted on only while the session it was sent under is current.
+  const session = useRef({ signedIn: false, epoch: 0 });
+  if (state.status === 'signedIn' && !session.current.signedIn) {
+    session.current = { signedIn: true, epoch: session.current.epoch + 1 };
+  } else if (state.status !== 'signedIn' && session.current.signedIn) {
+    session.current = { signedIn: false, epoch: session.current.epoch };
+  }
+  const api = useMemo(
+    () =>
+      signOutOn401(
+        outer,
+        () => session.current.epoch,
+        (startedIn) => {
+          const now = session.current;
+          if (now.signedIn && now.epoch === startedIn) dispatch({ type: 'signedOut' });
+        },
+      ),
+    [outer],
+  );
 
   useEffect(() => {
     if (state.status !== 'loading') return;
@@ -61,9 +120,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [api, state.status === 'loading']);
 
   return (
-    <SessionContext.Provider value={state}>
-      <SessionDispatchContext.Provider value={dispatch}>{children}</SessionDispatchContext.Provider>
-    </SessionContext.Provider>
+    <ApiContext.Provider value={api}>
+      <SessionContext.Provider value={state}>
+        <SessionDispatchContext.Provider value={dispatch}>
+          {children}
+        </SessionDispatchContext.Provider>
+      </SessionContext.Provider>
+    </ApiContext.Provider>
   );
 }
 
