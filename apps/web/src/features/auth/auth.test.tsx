@@ -133,7 +133,7 @@ describe('SignInPage', () => {
 
 describe('AcceptInvitePage', () => {
   const TOKEN = 'q7Xb3mZp0kLr8sTv2wYc5nHd9fGj4aEu6iOx1yRz0Bw';
-  // The token comes from the route, so mount the page on its real path.
+  // The token comes from the URL fragment, so mount the page on its real path.
   const mount = (post: jest.Mock, urlToken = TOKEN) => {
     const api = {
       GET: () => Promise.reject(apiError(401, 'unauthenticated')),
@@ -142,10 +142,10 @@ describe('AcceptInvitePage', () => {
     render(
       <ApiContext.Provider value={api}>
         <AppThemeProvider>
-          <MemoryRouter initialEntries={[`/invite/${urlToken}`]}>
+          <MemoryRouter initialEntries={[`/invite#${urlToken}`]}>
             <SessionProvider>
               <Routes>
-                <Route path="/invite/:token" element={<AcceptInvitePage />} />
+                <Route path="/invite" element={<AcceptInvitePage />} />
                 <Route path="/learn" element={<h1>Learn page</h1>} />
               </Routes>
             </SessionProvider>

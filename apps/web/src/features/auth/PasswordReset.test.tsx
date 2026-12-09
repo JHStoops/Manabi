@@ -62,7 +62,7 @@ describe('ResetPasswordPage', () => {
 
   it('checks the password before sending, then saves it with the link token', async () => {
     const post = jest.fn().mockResolvedValue(undefined);
-    show(<ResetPasswordPage />, post, `/reset-password?token=${TOKEN}`);
+    show(<ResetPasswordPage />, post, `/reset-password#${TOKEN}`);
     fill('short');
     expect(await screen.getByText('Use a password of at least 10 characters.')).toBeTruthy();
     fill('a brand new secret', 'something else');
@@ -77,13 +77,13 @@ describe('ResetPasswordPage', () => {
   });
 
   it('refuses a link without a well-formed token', () => {
-    show(<ResetPasswordPage />, jest.fn(), '/reset-password?token=nope');
+    show(<ResetPasswordPage />, jest.fn(), '/reset-password#nope');
     expect(screen.getByRole('alert').textContent).toMatch(/not valid or has expired/);
   });
 
   it('says when the link is used up or expired', async () => {
     const post = jest.fn().mockRejectedValue(new ApiRequestError(404, 'not_found', 'nope'));
-    show(<ResetPasswordPage />, post, `/reset-password?token=${TOKEN}`);
+    show(<ResetPasswordPage />, post, `/reset-password#${TOKEN}`);
     fill('a brand new secret');
     expect(await screen.findByText(/not valid or has expired/)).toBeTruthy();
   });

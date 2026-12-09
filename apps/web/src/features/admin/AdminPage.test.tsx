@@ -136,7 +136,7 @@ describe('InvitesPanel', () => {
     const api = fakeApi({ '/api/v1/admin/invites': { invites: [] } });
     api.POST.mockResolvedValueOnce({
       invite: pending,
-      link: 'https://manabi.example.com/invite/abc',
+      link: 'https://manabi.example.com/invite#abc',
       emailed: false,
     });
     show(<InvitesPanel />, api);
@@ -150,7 +150,7 @@ describe('InvitesPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create invite' }));
 
     const link = (await screen.findByLabelText('Invite link')) as HTMLInputElement;
-    expect(link.value).toBe('https://manabi.example.com/invite/abc');
+    expect(link.value).toBe('https://manabi.example.com/invite#abc');
     expect(screen.getByText(/not emailed/)).toBeTruthy();
     expect(api.POST).toHaveBeenCalledWith('/api/v1/admin/invites', {
       body: { role: 'admin', expiresInDays: 3, email: 'kenji@example.com' },

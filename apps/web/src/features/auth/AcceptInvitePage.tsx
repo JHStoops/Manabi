@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ApiRequestError } from '@manabi/api-client';
 import { MIN_PASSWORD_LENGTH, opaqueTokenSchema, usernameSchema } from '@manabi/core';
@@ -15,7 +15,8 @@ export default function AcceptInvitePage() {
   const api = useApi();
   const session = useSession();
   const dispatch = useSessionDispatch();
-  const { token = '' } = useParams();
+  // Token is in the fragment so it never reaches server or proxy logs (#349).
+  const token = useLocation().hash.slice(1);
   const [username, setUsername] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [password, setPassword] = useState('');
