@@ -4,7 +4,25 @@ import { query, queryOne } from '../../db/db';
 
 // Hand-written, parameterized SQL for follows, public profiles and nudges (FR-182, FR-183).
 
-/** Public fields of a learner (FR-182). $1 is the caller, for `following`. */
+/**
+ * The week that starts on Monday `start` (a date, from `weekStartOf`) in `timeZone`. Leaderboard,
+ * profiles and the friends list all count weekly XP over this one bound (FR-180, FR-182).
+ */
+export interface Week {
+  start: string;
+  timeZone: string;
+}
+
+// earned_at of xp_events `x` within the week whose Monday is placeholder `start` in zone
+// placeholder `zone`. Only ever called with fixed placeholder names, never with input.
+const inWeek = (start: string, zone: string) =>
+  `x.earned_at >= (${start}::date::timestamp AT TIME ZONE ${zone})
+     AND x.earned_at <  ((${start}::date + 7)::timestamp AT TIME ZONE ${zone})`;
+
+/**
+ * Public fields of a learner (FR-182). $1 is the caller, for `following`; $2 and $3 are the week
+ * (start, zone) for `weekly_xp`.
+ */
 export interface ProfileRow {
   id: number;
   display_name: string;
@@ -17,11 +35,12 @@ export interface ProfileRow {
 
 // The level and section are those of the learner's active course; the section is the first one
 // with a published unit they have not completed, else (path finished) the last one with a
-// published unit. The week starts Monday in the database's zone.
+// published unit. The week is the leaderboard's (issue #361): it starts Monday in the server's
+// zone, not the database's.
 const PROFILE_SELECT = `
   SELECT u.id, u.display_name, COALESCE(s.current_streak, 0) AS current_streak, e.level,
          COALESCE((SELECT sum(x.amount) FROM xp_events x
-                    WHERE x.user_id = u.id AND x.earned_at >= date_trunc('week', now())), 0)::int
+                    WHERE x.user_id = u.id AND ${inWeek('$2', '$3')}), 0)::int
            AS weekly_xp,
          COALESCE(
            (SELECT sec.title FROM sections sec JOIN units un ON un.section_id = sec.id
@@ -45,21 +64,23 @@ const PROFILE_SELECT = `
     LEFT JOIN enrollments e
       ON e.user_id = u.id AND e.course_id = (u.settings->>'activeCourseId')::bigint`;
 
-export function findProfile(db: Queryable, viewerId: number, userId: number) {
-  return queryOne<ProfileRow>(db, `${PROFILE_SELECT} WHERE u.id = $2 AND u.disabled_at IS NULL`, [
+export function findProfile(db: Queryable, viewerId: number, userId: number, week: Week) {
+  return queryOne<ProfileRow>(db, `${PROFILE_SELECT} WHERE u.id = $4 AND u.disabled_at IS NULL`, [
     viewerId,
+    week.start,
+    week.timeZone,
     userId,
   ]);
 }
 
-export function listFriends(db: Queryable, userId: number) {
+export function listFriends(db: Queryable, userId: number, week: Week) {
   return query<ProfileRow>(
     db,
     `${PROFILE_SELECT}
       WHERE u.disabled_at IS NULL
         AND EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = $1 AND f.followee_id = u.id)
       ORDER BY u.display_name, u.id`,
-    [userId],
+    [userId, week.start, week.timeZone],
   );
 }
 
@@ -77,6 +98,14 @@ export async function deleteFollow(db: Queryable, followerId: number, followeeId
     followerId,
     followeeId,
   ]);
+}
+
+/** FR-182: whether a learner exists and is not disabled, so they can be followed. */
+export async function isEnabledUser(db: Queryable, userId: number) {
+  const row = await queryOne(db, `SELECT 1 FROM users WHERE id = $1 AND disabled_at IS NULL`, [
+    userId,
+  ]);
+  return row !== null;
 }
 
 /** The recipient's settings, for the nudge opt-out (FR-184); null when missing or disabled. */
@@ -174,8 +203,7 @@ const WEEK_BOARD = `
          u.id AS user_id, u.display_name, sum(x.amount)::int AS xp
     FROM xp_events x
     JOIN users u ON u.id = x.user_id
-   WHERE x.earned_at >= ($1::date::timestamp AT TIME ZONE $2)
-     AND x.earned_at <  (($1::date + 7)::timestamp AT TIME ZONE $2)
+   WHERE ${inWeek('$1', '$2')}
      AND u.disabled_at IS NULL
      AND COALESCE((u.settings->>'appearOnLeaderboard')::boolean, true)
    GROUP BY u.id
