@@ -289,6 +289,19 @@ describeWithDb('reviews API', () => {
     expect(await sql(`SELECT reason FROM boosters`)).toEqual([{ reason: 'reviews_cleared' }]);
   });
 
+  it('withholds reviews_cleared when a servable item is still due after the session (#353)', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.kana!]);
+    const started = (await startReviews(session)).json<ReviewSession>();
+    // Becomes due after the session was built, so it is not in it.
+    await makeDue(userId, [item.word!]);
+    for (let index = 0; index < started.exercises.length; index++)
+      await answer(started.id, session, { index, response: RIGHT });
+    expect(await sql(`SELECT reason FROM boosters`)).toEqual([]);
+  });
+
   it('moves the whole item once all its facets are answered, and logs every answer (FR-112, FR-117)', async () => {
     const { courseId, item, lesson } = await seed();
     const { userId, session } = await learner('aiko', courseId);
