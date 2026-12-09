@@ -1381,7 +1381,8 @@ async function itemPractice(
     { ...plugin, generators },
     { sectionLevel: lesson.level_code, taughtItems, sentences },
     [item],
-    await listStoredReviewExercises(db, [item.id]),
+    // FR-254: stored and pinned exercises obey `only` too (a pinned EX-04 would show the text).
+    (await listStoredReviewExercises(db, [item.id])).filter((e) => !only || only.includes(e.type)),
     // FR-254: a listening session asks only the listening types.
     only ?? [...new Set([...lessonRecipes[lesson.type], ...Object.values(facets).flat()])],
     max,
@@ -1558,7 +1559,17 @@ async function buildItemSetState(
       family,
       only,
     );
-    if (made.length > 0) picked.push({ word, level: lesson.level_code, made, card });
+    if (made.length > 0) {
+      // FR-254: the session uses a word's first exercises, so mix the types in turn per word
+      // (`made` lists all of the first type first).
+      const byType = only?.map((type) => made.filter((e) => e.type === type));
+      const mixed = byType
+        ? Array.from({ length: made.length }, (_, r) => byType.map((g) => g[r]))
+            .flat()
+            .filter((e): e is SessionExercise => e !== undefined)
+        : made;
+      picked.push({ word, level: lesson.level_code, made: mixed, card });
+    }
   }
   if (picked.length === 0) throw new AppError('conflict', none);
   const exercises: SessionExercise[] = [];

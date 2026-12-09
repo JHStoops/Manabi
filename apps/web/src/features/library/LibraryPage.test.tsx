@@ -170,9 +170,9 @@ describe('LibraryPage', () => {
     });
   });
 
-  it('shows no Practice heading when the plugin has no modes', async () => {
-    mount([course(3, 'ja')], []);
-    await screen.findByRole('link', { name: /^Kanji/ });
+  it('shows no Practice heading when the plugin has no modes and no listening exercises', async () => {
+    mount([course(3, 'xx')], []);
+    await screen.findByRole('heading', { name: 'Library' });
     await act(() => Promise.resolve());
     expect(screen.queryByRole('heading', { name: 'Practice' })).toBeNull();
   });
@@ -207,7 +207,8 @@ describe('LibraryPage', () => {
     // An unlearned option may be ticked: nothing is locked.
     fireEvent.click(box('Te-form'));
     fireEvent.click(box('Polite'));
-    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    // The listening picker's Start button comes after the modes'.
+    fireEvent.click(screen.getAllByRole('button', { name: 'Start' })[0]!);
     expect((await screen.findByText(/^\/practice/)).textContent).toBe(
       '/practice/3/conjugation?options=te%2Cta from /',
     );
@@ -218,7 +219,7 @@ describe('LibraryPage', () => {
       [course(3, 'ja')],
       [{ ...conjugation, options: conjugation.options.map((o) => ({ ...o, learned: false })) }],
     );
-    const startButton = await screen.findByRole('button', { name: 'Start' });
+    const startButton = (await screen.findAllByRole('button', { name: 'Start' }))[0]!;
     expect((startButton as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(box('Polite'));
     expect((startButton as HTMLButtonElement).disabled).toBe(false);
@@ -273,13 +274,12 @@ describe('LibraryPage', () => {
     expect(['N5', 'N4'].map((l) => level(l).checked)).toEqual([false, true]);
   });
 
-  it('hides listening practice when the device has no voice, and when the plugin makes no listening exercises', async () => {
+  it('shows listening practice with no device voice (server clips, FR-135), but not when the plugin makes no listening exercises', async () => {
     mount([course(3, 'ja')], [counters], levelsPath);
     await screen.findByRole('link', { name: /^Counters/ });
-    expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
+    expect(await screen.findByRole('button', { name: 'Start' })).toBeTruthy();
     cleanup();
 
-    withVoice();
     mount([course(3, 'xx')], [], levelsPath);
     await screen.findByRole('heading', { name: 'Library' });
     await act(() => Promise.resolve());

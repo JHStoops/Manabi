@@ -5,7 +5,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LISTENING_EXERCISE_TYPES } from '@manabi/core';
 import type { CoursePath, PracticeModeEntry } from '@manabi/core';
-import { SpeechProvider, useSpeech } from '../audio/speech';
 import { ActivePluginContext, useFeatures } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
@@ -214,14 +213,13 @@ function PracticeModeEntries() {
   const { activeCourseId } = useSettings();
   const { pathname } = useLocation();
   const [modes, setModes] = useState<PracticeModeEntry[]>([]);
-  // FR-254, FR-135: listening practice needs a device voice and a plugin that makes listening
-  // exercises.
-  // shortcut: a device with server clips but no voice does not see the entry (the library has no
-  // clip to probe); upgrade with a server flag for "clips served" if learners report it.
+  // FR-254, FR-131, FR-135: listening practice needs a plugin that makes listening exercises. The
+  // server is always set up to serve clips, so a voiceless device still gets the entry; the session
+  // plays each exercise from its clip and skips it when the clip does not load (FR-135).
+  // shortcut: the entry shows even when the TTS engine is down and the device has no voice, so
+  // that session skips every exercise; add a server flag for "clips served" if learners report it.
   const plugin = useContext(ActivePluginContext);
-  const { canSpeak } = useSpeech();
   const listening =
-    canSpeak &&
     activeCourseId !== null &&
     !!plugin &&
     LISTENING_EXERCISE_TYPES.some((type) => Object.hasOwn(plugin.generators, type));
@@ -275,7 +273,6 @@ function PracticeModeEntries() {
 export default function LibraryPage() {
   const { t } = useTranslation();
   const { characterStudy } = useFeatures();
-  const plugin = useContext(ActivePluginContext);
   const areas = [
     // FR-101: the vocabulary list, for every course.
     { id: 'words' as const, to: '/library/words' },
@@ -307,9 +304,7 @@ export default function LibraryPage() {
           </Entry>
         </li>
       </Entries>
-      <SpeechProvider locale={plugin?.ttsVoice.locale ?? ''}>
-        <PracticeModeEntries />
-      </SpeechProvider>
+      <PracticeModeEntries />
     </>
   );
 }

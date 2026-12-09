@@ -54,7 +54,7 @@ The path stays the main way through a course. Alongside it, the Library tab has 
 
 **Listening practice** (PR-51)
 
-Under Practice in the Library, a learner can practise listening on their own. They pick one or more of the course's levels (their current level is ticked; higher levels are allowed) and hear words and sentences with the text hidden until they answer, with a slow replay button. A session is 10 listen-and-choose and dictation exercises. Words the learner has not learned yet get their teaching card first, and a short note, which can be dismissed, says when the session goes beyond where they are on the path. Nothing is locked. Practising earns drill XP and counts as a review answer only for items that are due; it never adds items to reviews or completes path lessons. The entry is hidden on a device with no voice for the course language. Speaking practice is not part of it.
+Under Practice in the Library, a learner can practise listening on their own. They pick one or more of the course's levels (their current level is ticked; higher levels are allowed) and hear words and sentences with the text hidden until they answer, with a slow replay button. A session is 10 listen-and-choose and dictation exercises. Words the learner has not learned yet get their teaching card first, and a short note, which can be dismissed, says when the session goes beyond where they are on the path. Nothing is locked. Practising earns drill XP and counts as a review answer only for items that are due; it never adds items to reviews or completes path lessons. It plays the server's clips, or the device voice when no clip can be served. Speaking practice is not part of it.
 
 **Study lists** (PR-32)
 

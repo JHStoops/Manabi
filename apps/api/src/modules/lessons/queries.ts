@@ -369,13 +369,17 @@ export function listListeningItems(
 ): Promise<PracticeItemRow[]> {
   return query(
     db,
-    `${PRACTICE_ITEM}
-       FROM items i
-       ${FIRST_LESSON}
-      WHERE i.course_id = $2 AND i.type = 'word' AND i.archived_at IS NULL
-        AND t.section_level = ANY($3::text[])
-      ORDER BY learned DESC, random()
-      LIMIT $4`,
+    // Candidates: due words, then other learned, then unlearned, at random within each group; the
+    // outer query puts them in path order, so the session's beyond notice names the earliest.
+    `SELECT * FROM (
+       ${PRACTICE_ITEM}, t.s_pos, t.u_pos, t.l_pos
+         FROM items i
+         ${FIRST_LESSON}
+        WHERE i.course_id = $2 AND i.type = 'word' AND i.archived_at IS NULL
+          AND t.section_level = ANY($3::text[])
+        ORDER BY due DESC, learned DESC, random()
+        LIMIT $4) c
+      ORDER BY s_pos, u_pos, l_pos, id`,
     [userId, courseId, levels, limit],
   );
 }

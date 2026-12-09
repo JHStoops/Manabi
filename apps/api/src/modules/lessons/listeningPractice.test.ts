@@ -7,6 +7,7 @@ import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
+import { listListeningItems } from './queries';
 
 // API tests for listening-only practice (#295): FR-254, FR-050, FR-041, FR-045, FR-135.
 
@@ -286,6 +287,53 @@ describeWithDb('listening practice API', () => {
     expect((await complete(body.id, body, session, 'key-1')).json()).toEqual(done.json());
     expect(await sql(`SELECT 1 FROM xp_events`)).toHaveLength(1);
     expect((await complete(body.id, body, session)).statusCode).toBe(404);
+  });
+
+  it('mixes dictation and listen_choose in one session (FR-254, EX-07, EX-08)', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const body = (await start(courseId, ['N5'], session)).json<ListeningSession>();
+    expect(new Set(body.exercises.map((e) => e.type))).toEqual(
+      new Set(['listen_choose', 'dictation']),
+    );
+  });
+
+  it('leaves out a pinned exercise that is not a listening type (FR-254)', async () => {
+    const { courseId, items } = await seed();
+    const { userId, session } = await learner('aiko', [courseId]);
+    await learn(userId, items['犬']!);
+    await sql(
+      `INSERT INTO exercises (lesson_id, item_id, key, position, type, payload, origin)
+       SELECT lesson_id, item_id, 'pin', 0, 'typed_answer', $2, 'pinned'
+         FROM lesson_items WHERE item_id = $1`,
+      [
+        items['犬'],
+        { prompt: 'Type it.', answerLanguage: 'base', accept: [{ text: 'dog', tiles: [] }] },
+      ],
+    );
+    const body = (await start(courseId, ['N5'], session)).json<ListeningSession>();
+    expect(body.exercises.length).toBeGreaterThan(0);
+    for (const e of body.exercises) expect(['listen_choose', 'dictation']).toContain(e.type);
+  });
+
+  it('keeps due words when learned candidates exceed the limit, in path order, beyond naming the earliest unlearned unit', async () => {
+    const { courseId, items } = await seed();
+    const { userId } = await learner('aiko', [courseId]);
+    for (const w of ['犬', '猫', '水', '山', '川']) await learn(userId, items[w]!, false);
+    await learn(userId, items['雨']!); // due, in the later level
+    const rows = await listListeningItems(pool(), userId, courseId, ['N5', 'N4'], 3);
+    const ids = rows.map((r) => r.id);
+    expect(ids).toHaveLength(3);
+    expect(ids).toContain(items['雨']);
+    expect(ids[2]).toBe(items['雨']); // N4 sorts after the N5 words
+    // Unlearned words come only after all learned ones.
+    const few = await listListeningItems(pool(), userId, courseId, ['N5', 'N4'], 7);
+    expect(few.map((r) => r.id)).not.toContain(items['空']);
+    expect(few.filter((r) => !r.learned)).toHaveLength(1);
+
+    const { session } = await learner('ben', [courseId]);
+    const body = (await start(courseId, ['N5', 'N4'], session)).json<ListeningSession>();
+    expect(body.beyond).toEqual({ levelCode: 'N5', unitTitle: 'Greetings' });
   });
 
   it('cannot be completed by another learner', async () => {
