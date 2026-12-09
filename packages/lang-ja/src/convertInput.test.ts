@@ -26,6 +26,10 @@ describe('convertInput (FR-142)', () => {
     ['ra-men', 'らーめn'],
     ['ra-men ', 'らーめん '],
     ['ka na', 'か な'],
+    ['jyuu', 'じゅう'],
+    ['jya', 'じゃ'],
+    ['jyo', 'じょ'],
+    ['JYUU', 'ジュウ'],
   ])('converts %s to %s', (input, expected) => {
     expect(romaji(input)).toBe(expected);
   });
