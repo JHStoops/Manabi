@@ -225,6 +225,28 @@ describeWithDb('importTatoeba (FR-226, FR-235, FR-238, DR-11, NFR-62)', () => {
     ]);
   });
 
+  it('un-archives a sentence once its word is unblocked, and only once (FR-237)', async () => {
+    await seed();
+    await importTatoeba(pool(), { courseKey: 'ja-en', file: dir });
+    await query(pool(), `INSERT INTO blocked_words (lang, word) VALUES ('ja', 'くださる')`);
+    const blocked = await importTatoeba(pool(), { courseKey: 'ja-en', file: dir });
+    expect(blocked).toMatchObject({ archivedBlocked: 1 });
+    const archivedAt = () =>
+      query<{ archived_at: Date | null }>(
+        pool(),
+        `SELECT archived_at FROM sentences WHERE source_id = '143718'`,
+      ).then((rows) => rows[0]?.archived_at);
+    expect(await archivedAt()).not.toBeNull();
+
+    await query(pool(), `DELETE FROM blocked_words WHERE lang = 'ja'`);
+    const back = await importTatoeba(pool(), { courseKey: 'ja-en', file: dir });
+    expect(back).toMatchObject({ added: 0, updated: 1, skipped: 2, archivedBlocked: 0 });
+    expect(await archivedAt()).toBeNull();
+
+    const again = await importTatoeba(pool(), { courseKey: 'ja-en', file: dir });
+    expect(again).toMatchObject({ added: 0, updated: 0, skipped: 3 });
+  });
+
   it('links a spelling variant and a potential verb to the listed word (FR-235, #147)', async () => {
     const courseId = await seedCourse(pool());
     const words = [
