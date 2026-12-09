@@ -181,8 +181,50 @@ function slug(key: string): string {
 
 const toYaml = (value: unknown) => stringify(value, { lineWidth: 0 });
 
-/** Writes a pack, replacing the pack files a previous export wrote; other files are kept. */
+/**
+ * Writes a pack, replacing the pack files a previous export wrote; other files are kept. Every
+ * file is rendered and checked for name clashes first, so a failing export leaves the old pack
+ * files untouched (SDD section 8).
+ */
 export async function writePack(dir: string, pack: ContentPack): Promise<void> {
+  // Pack-relative path -> content. A Map keeps insertion order, so files are written as before.
+  const files = new Map<string, string>();
+  files.set('course.yaml', toYaml(pack.course));
+
+  for (const [i, unit] of pack.units.entries()) {
+    const name = `${String(i + 1).padStart(2, '0')}-${slug(unit.key)}.yaml`;
+    files.set(join('units', name), toYaml(unit));
+  }
+
+  const byType = new Map<string, unknown[]>();
+  for (const { key, type, level, data, overrides, related, topics } of pack.items) {
+    const extra = {
+      ...(Object.keys(overrides).length > 0 && { overrides }),
+      ...(topics?.length && { topics }),
+    };
+    if (data && type === GRAMMAR_TYPE) {
+      const { explanation, ...rest } = data;
+      const file = `grammar/${slug(key)}.md`;
+      if (files.has(file))
+        throw new ContentPackError([`${file}: two grammar points share this file name`]);
+      const front = toYaml({ key, level, related, ...extra, ...rest });
+      const body = typeof explanation === 'string' ? `\n${explanation}\n` : '';
+      files.set(file, `---\n${front}---\n${body}`);
+    } else {
+      const entry = data ? { key, type, level, data, ...extra } : { key, type, ...extra };
+      byType.set(type, [...(byType.get(type) ?? []), entry]);
+    }
+  }
+  for (const [type, entries] of byType) files.set(join('items', `${type}.yaml`), toYaml(entries));
+  // shortcut: two story keys with the same last segment overwrite one file; prefix a number as
+  // units do if authors reuse last segments across levels.
+  for (const story of pack.stories ?? [])
+    files.set(join('stories', `${slug(story.key)}.yaml`), toYaml(story));
+  files.set('sentences.yaml', toYaml(pack.sentences));
+  files.set(join('lists', 'blocked-words.yaml'), toYaml(pack.blockedWords));
+  files.set(join('lists', 'supplementary-words.yaml'), toYaml(pack.supplementaryWords));
+
+  // Nothing can fail past this point but the file system itself.
   for (const [sub, ext] of [
     ['units', '.yaml'],
     ['items', '.yaml'],
@@ -192,43 +234,6 @@ export async function writePack(dir: string, pack: ContentPack): Promise<void> {
     await mkdir(join(dir, sub), { recursive: true });
     for (const file of await listFiles(dir, sub, ext)) await rm(join(dir, file));
   }
-  await writeFile(join(dir, 'course.yaml'), toYaml(pack.course));
-
-  for (const [i, unit] of pack.units.entries()) {
-    const name = `${String(i + 1).padStart(2, '0')}-${slug(unit.key)}.yaml`;
-    await writeFile(join(dir, 'units', name), toYaml(unit));
-  }
-
-  const byType = new Map<string, unknown[]>();
-  const grammarFiles = new Set<string>();
-  for (const { key, type, level, data, overrides, related, topics } of pack.items) {
-    const extra = {
-      ...(Object.keys(overrides).length > 0 && { overrides }),
-      ...(topics?.length && { topics }),
-    };
-    if (data && type === GRAMMAR_TYPE) {
-      const { explanation, ...rest } = data;
-      const file = `grammar/${slug(key)}.md`;
-      if (grammarFiles.has(file))
-        throw new ContentPackError([`${file}: two grammar points share this file name`]);
-      grammarFiles.add(file);
-      const front = toYaml({ key, level, related, ...extra, ...rest });
-      const body = typeof explanation === 'string' ? `\n${explanation}\n` : '';
-      await writeFile(join(dir, file), `---\n${front}---\n${body}`);
-    } else {
-      const entry = data ? { key, type, level, data, ...extra } : { key, type, ...extra };
-      byType.set(type, [...(byType.get(type) ?? []), entry]);
-    }
-  }
-  for (const [type, entries] of byType) {
-    await writeFile(join(dir, 'items', `${type}.yaml`), toYaml(entries));
-  }
-  // shortcut: two story keys with the same last segment overwrite one file; prefix a number as
-  // units do if authors reuse last segments across levels.
-  for (const story of pack.stories ?? [])
-    await writeFile(join(dir, 'stories', `${slug(story.key)}.yaml`), toYaml(story));
-  await writeFile(join(dir, 'sentences.yaml'), toYaml(pack.sentences));
   await mkdir(join(dir, 'lists'), { recursive: true });
-  await writeFile(join(dir, 'lists', 'blocked-words.yaml'), toYaml(pack.blockedWords));
-  await writeFile(join(dir, 'lists/supplementary-words.yaml'), toYaml(pack.supplementaryWords));
+  for (const [file, content] of files) await writeFile(join(dir, file), content);
 }
