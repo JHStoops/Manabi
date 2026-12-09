@@ -114,8 +114,11 @@ describe('Leaderboard', () => {
       body: {},
     });
     expect(within(unfollow.closest('li')!).getByText(/\(following\)/)).toBeTruthy();
+    // A polite live region says what happened.
+    expect(screen.getByRole('status').textContent).toBe('Following Hana');
     fireEvent.click(unfollow);
     await screen.findByRole('button', { name: 'Follow: Hana' });
+    expect(screen.getByRole('status').textContent).toBe('Unfollowed Hana');
     expect(DELETE).toHaveBeenCalledWith('/api/v1/follows/{userId}', {
       params: { path: { userId: '1' } },
     });
@@ -126,23 +129,53 @@ describe('Leaderboard', () => {
     const PUT = jest.fn(() => new Promise((_, reject) => (fail = reject)));
     mount(me({}), { '/api/v1/leaderboard': board }, <Leaderboard />, { PUT });
     const follow = await screen.findByRole('button', { name: 'Follow: Hana' });
+    const other = screen.getByRole('button', { name: 'Follow: Rei' });
     fireEvent.click(follow);
+    // Every follow button says it is waiting, not only the one clicked.
     expect(follow.getAttribute('aria-disabled')).toBe('true');
+    expect(other.getAttribute('aria-disabled')).toBe('true');
     fireEvent.click(follow);
+    fireEvent.click(other);
     expect(PUT).toHaveBeenCalledTimes(1);
     fail(new ApiRequestError(404, 'not_found', 'Learner not found'));
     expect((await screen.findByRole('alert')).textContent).toBe('That no longer exists.');
     await waitFor(() => expect(follow.getAttribute('aria-disabled')).toBe('false'));
+    expect(other.getAttribute('aria-disabled')).toBe('false');
+    expect(screen.getByRole('status').textContent).toBe('');
   });
 
-  it('says so when the friends list cannot be reloaded after a follow', async () => {
+  it('keeps a follow that worked when the friends list cannot be refreshed', async () => {
     const { GET } = mount(me({}), { '/api/v1/leaderboard': board }, <Leaderboard />);
     await screen.findByRole('button', { name: 'Follow: Hana' });
     GET.mockImplementation(() =>
       Promise.reject(new ApiRequestError(503, 'service_unavailable', 'Try again later')),
     );
     fireEvent.click(screen.getByRole('button', { name: 'Follow: Hana' }));
-    expect(await screen.findByRole('alert')).toBeTruthy();
+    // The board shows the follow; the friends list (not mounted here) says it is out of date.
+    await screen.findByRole('button', { name: 'Unfollow: Hana' });
+    expect(screen.getByRole('status').textContent).toBe('Following Hana');
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('offers a retry when the friends list never loaded', async () => {
+    const { GET } = mount(
+      me({}),
+      {
+        '/api/v1/leaderboard': board,
+        '/api/v1/friends': Promise.reject(new ApiRequestError(500, 'internal_error', 'boom')),
+      },
+      <Leaderboard />,
+    );
+    await screen.findByText('Follow buttons appear once your friends list has loaded.');
+    expect(screen.queryByRole('button', { name: /^Follow/ })).toBeNull();
+    GET.mockImplementation((url: string) =>
+      Promise.resolve(
+        url === '/api/v1/friends' ? noFriends : url === '/api/v1/me' ? me({}) : board,
+      ),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    await screen.findByRole('button', { name: 'Follow: Hana' });
+    expect(screen.queryByText(/Follow buttons appear/)).toBeNull();
   });
 
   it('shows no follow buttons until the friends list is known', async () => {

@@ -7,7 +7,10 @@ import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { useFriends } from './friends';
 
-/** FR-182, FR-183: followed learners with their stats, unfollow and the two nudge buttons. */
+/**
+ * FR-182, FR-183: followed learners with their stats, unfollow and the two nudge buttons. Render
+ * inside a FriendsProvider (SocialPage), which it shares with the leaderboard.
+ */
 export function FriendsPanel() {
   const { t } = useTranslation();
   const api = useApi();
@@ -21,7 +24,7 @@ export function FriendsPanel() {
   async function unfollow(friend: PublicProfile) {
     setMessage('');
     try {
-      await shared.unfollow(friend.id);
+      await shared.unfollow(friend);
     } catch (err) {
       setMessage(apiErrorMessage(t, err));
     }
@@ -40,7 +43,16 @@ export function FriendsPanel() {
   return (
     <Section aria-labelledby="social-friends">
       <h2 id="social-friends">{t('social.friends.title')}</h2>
-      {message && <p role="alert">{message}</p>}
+      {message && (
+        <p role="alert">
+          {message} {/* The list's own load or refresh failed: it can be loaded again. */}
+          {!actionProblem && (
+            <Button variant="secondary" onClick={shared.retry}>
+              {t('leaderboard.retry')}
+            </Button>
+          )}
+        </p>
+      )}
       {shared.friends === null ? (
         !shared.problem && <p>{t('app.loading')}</p>
       ) : friends.length === 0 ? (
@@ -83,6 +95,8 @@ export function FriendsPanel() {
                       ))}
                   <Button
                     variant="secondary"
+                    // One follow or unfollow at a time, shared with the leaderboard.
+                    aria-disabled={shared.busy}
                     onClick={() => unfollow(f)}
                     aria-label={t('social.friends.forFriend', {
                       action: t('social.friends.unfollow'),

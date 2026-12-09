@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { ApiRequestError } from '@manabi/api-client';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
@@ -69,7 +69,7 @@ function mount(
   post = jest.fn().mockResolvedValue(null),
   del = jest.fn().mockResolvedValue(null),
   {
-    friendList = () => friends,
+    friendList = (): unknown => friends,
     board = { weekStart: '2026-11-23', entries: [] as unknown[] },
   } = {},
 ) {
@@ -77,11 +77,9 @@ function mount(
   const api = {
     GET: (url: string) =>
       Promise.resolve(
-        {
-          '/api/v1/me': me,
-          '/api/v1/friends': friendList(),
-          '/api/v1/leaderboard': board,
-        }[url] ?? nudges,
+        url === '/api/v1/friends'
+          ? friendList()
+          : ({ '/api/v1/me': me, '/api/v1/leaderboard': board }[url] ?? nudges),
       ),
     POST: post,
     PUT: put,
@@ -174,6 +172,33 @@ describe('SocialPage', () => {
     fireEvent.click(unfollows[1]!);
     await screen.findByRole('button', { name: 'Follow: Mei' });
     expect(screen.queryByText('Mei', { selector: 'td' })).toBeNull();
+  });
+
+  // #367 review: an unfollow while a follow's list reload is in flight must stick.
+  it('does not bring back a friend unfollowed while the list was reloading', async () => {
+    const ken = friends.friends[0]!;
+    const mei = { ...ken, id: 3, displayName: 'Mei', weeklyXp: 90 };
+    let resolveStale: (list: FriendList) => void = () => {};
+    let lists: (() => unknown)[] = [() => friends];
+    const { del } = mount(undefined, undefined, {
+      friendList: () => (lists.shift() ?? (() => ({ friends: [mei] })))(),
+      board: {
+        weekStart: '2026-11-23',
+        entries: [{ rank: 1, userId: 3, displayName: 'Mei', xp: 90 }],
+      },
+    });
+    await screen.findByText('Ken', { selector: 'td' });
+    // The reload after following Mei hangs, and answers late with the list from before.
+    lists = [() => new Promise<FriendList>((resolve) => (resolveStale = resolve))];
+    fireEvent.click(await screen.findByRole('button', { name: 'Follow: Mei' }));
+    await screen.findByText('Following Mei');
+    fireEvent.click(screen.getByRole('button', { name: 'Unfollow: Ken' }));
+    await screen.findByText('Unfollowed Ken');
+    expect(del).toHaveBeenCalledTimes(1);
+    await screen.findByText('Mei', { selector: 'td' });
+    await act(async () => resolveStale({ friends: [ken, mei] }));
+    expect(screen.queryByText('Ken', { selector: 'td' })).toBeNull();
+    screen.getByText('Mei', { selector: 'td' });
   });
 
   it('lists nudges, marks the unseen ones new and marks them seen', async () => {

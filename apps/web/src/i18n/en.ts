@@ -341,6 +341,10 @@ export const en = {
     // FR-182 (#367): follow a learner from their row.
     follow: 'Follow',
     following: 'following',
+    followed: 'Following {{name}}',
+    unfollowed: 'Unfollowed {{name}}',
+    friendsUnknown: 'Follow buttons appear once your friends list has loaded.',
+    retry: 'Try again',
     optedOut:
       'You are not on the board. Turn on "Appear on the leaderboard" in your profile to join.',
     badgesTitle: 'Weekly badges',
