@@ -93,7 +93,7 @@ describeSchema(
   [
     ['a part with an owner', part],
     ['a part without an owner', { ...part, owner: null }],
-    ['a part whose unsafe URL migration 0026 removed', { ...part, url: null }],
+    ['a part whose unsafe URL migration 0024 removed', { ...part, url: null }],
   ],
   [
     ['a bad URL', { ...part, url: 'not a url' }],

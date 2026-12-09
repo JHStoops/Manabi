@@ -69,7 +69,7 @@ export const attributionPartSchema = z
     /** The contributor's username in the source dataset, or null when it has none. */
     owner: nonEmptyTextSchema.nullable(),
     /**
-     * The source sentence's page. Null only where migration 0026 removed a URL that was not
+     * The source sentence's page. Null only where migration 0024 removed a URL that was not
      * http(s) (#357); the credit is then shown without a link.
      */
     url: webUrlSchema.nullable(),

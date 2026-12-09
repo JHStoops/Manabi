@@ -14,7 +14,7 @@ UPDATE stories SET url = NULL WHERE url !~ '^[Hh][Tt][Tt][Pp][Ss]?://';
 
 -- Walks a JSON value; in every object under an `attribution` key, a `sentence` or `translation`
 -- part whose `url` is not http(s) gets a null url. A session-scoped helper, dropped below.
-CREATE OR REPLACE FUNCTION pg_temp.manabi_0026_safe_urls(j jsonb, in_attribution boolean)
+CREATE OR REPLACE FUNCTION pg_temp.manabi_0024_safe_urls(j jsonb, in_attribution boolean)
 RETURNS jsonb LANGUAGE plpgsql IMMUTABLE AS $$
 DECLARE
   result jsonb;
@@ -22,7 +22,7 @@ DECLARE
   v jsonb;
 BEGIN
   IF jsonb_typeof(j) = 'array' THEN
-    SELECT coalesce(jsonb_agg(pg_temp.manabi_0026_safe_urls(e, false) ORDER BY n), '[]'::jsonb)
+    SELECT coalesce(jsonb_agg(pg_temp.manabi_0024_safe_urls(e, false) ORDER BY n), '[]'::jsonb)
       INTO result
       FROM jsonb_array_elements(j) WITH ORDINALITY AS t(e, n);
     RETURN result;
@@ -34,7 +34,7 @@ BEGIN
          AND (v ->> 'url') !~ '^[Hh][Tt][Tt][Pp][Ss]?://' THEN
         v := jsonb_set(v, '{url}', 'null'::jsonb);
       ELSE
-        v := pg_temp.manabi_0026_safe_urls(v, k = 'attribution');
+        v := pg_temp.manabi_0024_safe_urls(v, k = 'attribution');
       END IF;
       result := result || jsonb_build_object(k, v);
     END LOOP;
@@ -45,18 +45,18 @@ END
 $$;
 
 UPDATE sentences
-   SET attribution = pg_temp.manabi_0026_safe_urls(attribution, true)
+   SET attribution = pg_temp.manabi_0024_safe_urls(attribution, true)
  WHERE attribution IS NOT NULL
-   AND attribution IS DISTINCT FROM pg_temp.manabi_0026_safe_urls(attribution, true);
+   AND attribution IS DISTINCT FROM pg_temp.manabi_0024_safe_urls(attribution, true);
 
 UPDATE lesson_sessions
-   SET state = pg_temp.manabi_0026_safe_urls(state, false)
+   SET state = pg_temp.manabi_0024_safe_urls(state, false)
  WHERE state::text LIKE '%"attribution"%'
-   AND state IS DISTINCT FROM pg_temp.manabi_0026_safe_urls(state, false);
+   AND state IS DISTINCT FROM pg_temp.manabi_0024_safe_urls(state, false);
 
 UPDATE review_sessions
-   SET state = pg_temp.manabi_0026_safe_urls(state, false)
+   SET state = pg_temp.manabi_0024_safe_urls(state, false)
  WHERE state::text LIKE '%"attribution"%'
-   AND state IS DISTINCT FROM pg_temp.manabi_0026_safe_urls(state, false);
+   AND state IS DISTINCT FROM pg_temp.manabi_0024_safe_urls(state, false);
 
-DROP FUNCTION pg_temp.manabi_0026_safe_urls(jsonb, boolean);
+DROP FUNCTION pg_temp.manabi_0024_safe_urls(jsonb, boolean);
