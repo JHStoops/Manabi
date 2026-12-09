@@ -328,7 +328,7 @@ export function listAuthoredExercisePayloads(
   return query(
     db,
     `SELECT key, type, payload FROM exercises
-     WHERE lesson_id = $1 AND origin = 'authored' AND key IS NOT NULL
+     WHERE lesson_id = $1 AND origin IN ('authored', 'pinned') AND key IS NOT NULL
      FOR UPDATE`,
     [lessonId],
   );
@@ -638,6 +638,8 @@ export function listActiveLessons(
     exercises: { key: string; type: string; payload: JsonObject }[];
   })[]
 > {
+  // shortcut: item-level pins (lesson_id NULL) are not exported, the pack format has no place
+  // for them; upgrade when packs need to carry them.
   return query(
     db,
     `SELECT l.*,
@@ -648,7 +650,8 @@ export function listActiveLessons(
        coalesce((SELECT jsonb_agg(jsonb_build_object('key', e.key, 'type', e.type,
                                                      'payload', e.payload) ORDER BY e.position)
                  FROM exercises e
-                 WHERE e.lesson_id = l.id AND e.origin = 'authored' AND e.archived_at IS NULL),
+                 WHERE e.lesson_id = l.id AND e.origin IN ('authored', 'pinned')
+                   AND e.archived_at IS NULL),
                 '[]') AS exercises
      FROM lessons l JOIN units u ON u.id = l.unit_id JOIN sections s ON s.id = u.section_id
      WHERE s.course_id = $1 AND l.archived_at IS NULL

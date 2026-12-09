@@ -139,6 +139,17 @@ function itemKeys(value: unknown, keyOf: (id: number) => string): unknown {
   );
 }
 
+/** A deep copy of a payload without any `sentenceId`, at any depth. */
+function omitSentenceIds(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(omitSentenceIds);
+  if (!isObject(value)) return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([k]) => k !== 'sentenceId')
+      .map(([k, v]) => [k, omitSentenceIds(v)]),
+  );
+}
+
 /** Answer text (`text` with `tiles`) anywhere in a stored payload: its tiles by text. */
 function storedTiles(value: unknown, out = new Map<string, Tile[]>()): Map<string, Tile[]> {
   if (Array.isArray(value)) value.forEach((v) => storedTiles(v, out));
@@ -721,8 +732,9 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
           ...(l.refresher_keys.length > 0 && { refresherItems: l.refresher_keys }),
           exercises: l.exercises.map((e) => ({
             ...e,
+            // Pinned sentenceId, top level or nested (audio), is a database id; packs carry none.
             payload: itemKeys(
-              e.payload,
+              omitSentenceIds(e.payload),
               (id) => keyOf.get(id) ?? fail(`exercise ${e.key}: item ${id} is archived`),
             ) as JsonObject,
           })),

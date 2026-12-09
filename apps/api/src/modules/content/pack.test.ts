@@ -5,10 +5,12 @@ import type { Pool } from 'pg';
 import { ContentPackError } from '@manabi/core';
 import type { ContentPack, SentenceAttribution } from '@manabi/core';
 import { query, queryOne } from '../../db/db';
-import { describeWithDb, useTestDatabase } from '../../test/db';
+import { describeWithDb, truncateAll, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
+import { insertExercise } from '../authoring/lessonEditorQueries';
 import { insertItem, insertSentence } from './queries';
 import { readPack, writePack } from './packFiles';
+import type { JsonObject } from './rows';
 import { exportPack, importPack } from './service';
 import { importJmdict, importKanjidic2, importKanjiVg, importLevelLists } from '../imports/service';
 
@@ -540,6 +542,106 @@ describeWithDb('content packs', () => {
       await query(pool(), `UPDATE exercises SET type = 'other' WHERE key = 'type-water'`);
       expect(await importPack(pool(), pack)).toEqual({ acceptedAnswersKept: [] });
       expect((await typeWater())!.payload.accept.map((a) => a.text)).toEqual(['水']);
+    });
+
+    describe('pinned exercises (#355)', () => {
+      const reported = {
+        text: 'みず',
+        tiles: [{ surface: 'みず', base: 'みず', reading: 'みず' }],
+        source: 'report',
+      };
+      const pinPayload = {
+        prompt: 'water',
+        before: '',
+        after: 'を飲む',
+        sentenceId: 1,
+        accept: [{ text: '水' }, { text: '御水' }],
+      };
+      const listenPayload = {
+        prompt: 'water',
+        options: [{ text: '水' }, { text: '火' }, { text: '木' }, { text: '土' }],
+        correct: 0,
+        audio: { text: '水', reading: 'みず', sentenceId: 1 },
+      };
+      // Imports the fixture, then pins an exercise in its second unit's lesson.
+      const pin = async (type = 'fill_blank', payload: JsonObject = pinPayload) => {
+        await importPack(pool(), await readPack(FIXTURE));
+        const row = await insertExercise(pool(), {
+          lessonId: await lessonId(pool(), 'ja-en:n5:ordering:words'),
+          type,
+          origin: 'pinned',
+          payload,
+        });
+        return row.key!;
+      };
+      const pinRow = (key: string) =>
+        queryOne<{ origin: string; original_payload: unknown; payload: { accept: unknown[] } }>(
+          pool(),
+          'SELECT origin, original_payload, payload FROM exercises WHERE key = $1',
+          [key],
+        );
+
+      it.each<[string, JsonObject]>([
+        ['fill_blank', pinPayload],
+        ['listen_choose', listenPayload],
+      ])(
+        'round trips a %s pin into an empty database without any sentenceId',
+        async (type, payload) => {
+          const key = await pin(type, payload);
+          const exported = await exportPack(pool(), 'ja-en');
+          const out = exercises(exported).find((e) => e.key === key)!;
+          expect(JSON.stringify(exported)).not.toContain('sentenceId');
+          expect(out.payload).toMatchObject({ prompt: 'water' });
+
+          await truncateAll(pool());
+          await importPack(pool(), exported);
+          const row = await pinRow(key);
+          expect(row!.origin).toBe('authored');
+          expect(JSON.stringify(row!.payload)).not.toContain('sentenceId');
+          expect(row!.payload).toMatchObject({ prompt: 'water' });
+          if (type === 'fill_blank') expect(row!.payload.accept).toHaveLength(2);
+          else expect(row!.payload).toMatchObject({ correct: 0, audio: { reading: 'みず' } });
+        },
+      );
+
+      it('keeps the pin, its original and a report-accepted answer on same-database re-import', async () => {
+        const key = await pin();
+        await query(
+          pool(),
+          `UPDATE exercises SET payload = jsonb_set(payload, '{accept}', payload->'accept' || $1::jsonb)
+           WHERE key = $2`,
+          [JSON.stringify([reported]), key],
+        );
+        const before = await pinRow(key);
+        const exported = await exportPack(pool(), 'ja-en');
+        const exp = exercises(exported).find((e) => e.key === key)!;
+        // The pack lacks the report-accepted answer.
+        exp.payload.accept = (exp.payload.accept as { source?: string }[]).filter(
+          (a) => a.source !== 'report',
+        );
+
+        const result = await importPack(pool(), exported);
+        expect(result.acceptedAnswersKept).toEqual([
+          { lesson: 'ja-en:n5:ordering:words', exercise: key, text: 'みず' },
+        ]);
+        const after = await pinRow(key);
+        expect(after!.origin).toBe('pinned');
+        expect(after!.original_payload).toEqual(before!.original_payload);
+        expect(after!.payload.accept).toContainEqual(reported);
+      });
+
+      it('does not export an item-level pin', async () => {
+        await importPack(pool(), await readPack(FIXTURE));
+        const item = await queryOne<{ id: number }>(pool(), 'SELECT id FROM items LIMIT 1');
+        await query(
+          pool(),
+          `INSERT INTO exercises (key, item_id, type, origin, payload, original_payload)
+           VALUES ('item-pin', $1, 'fill_blank', 'pinned', $2, $2)`,
+          [item!.id, pinPayload],
+        );
+        const keys = exercises(await exportPack(pool(), 'ja-en')).map((e) => e.key);
+        expect(keys).toEqual(['build-water', 'type-water']);
+      });
     });
 
     it('archives an exercise dropped from the pack and restores it in place', async () => {
