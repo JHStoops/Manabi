@@ -653,7 +653,7 @@ export async function importPack(
           const stored =
             existing === null
               ? await insertPackSentence(db, courseId, values)
-              : await updatePackSentence(db, existing, values);
+              : await updatePackSentence(db, existing, values, true);
           await placeStorySentence(db, stored.id, storyId, paragraph, position++);
           await replaceSentenceItems(
             db,

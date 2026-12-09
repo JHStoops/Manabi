@@ -516,18 +516,21 @@ export function insertPackSentence(
 /**
  * Tiles an author has edited or reviewed are never overwritten (DR-12, SDD section 4). The
  * edited flags only ever turn on, and a pack change to an imported sentence's text, translation
- * or tiles turns the matching one on (DR-11). SET expressions read the row as it was before.
+ * or tiles turns the matching one on (DR-11). Story sentences pass keepReviewStatus: the pack
+ * has no review status for them, so an admin's mark survives re-import. SET expressions read the row as it was before.
  */
 export function updatePackSentence(
   db: Queryable,
   id: number,
   s: PackSentenceValues,
+  keepReviewStatus = false,
 ): Promise<{ id: number; tokens: Tile[] }> {
   return insertReturning(
     db,
     `UPDATE sentences SET text = $1, translation = $2,
        tokens = CASE WHEN tokens_edited OR review_status = 'reviewed' THEN tokens ELSE $3::jsonb END,
-       source = $4, source_id = $5, attribution = $6, review_status = $7, grammar = $8,
+       source = $4, source_id = $5, attribution = $6,
+       review_status = CASE WHEN $16 THEN review_status ELSE $7 END, grammar = $8,
        vocab_level_code = $9, grammar_level_code = $10, challenge_override = $11,
        edited = edited OR $12 OR (source IS NOT NULL AND text IS DISTINCT FROM $1),
        translation_edited = translation_edited OR $13
@@ -537,7 +540,7 @@ export function updatePackSentence(
        archived_at = NULL, updated_at = now()
      WHERE id = $15
      RETURNING id, tokens`,
-    [...sentenceParams(s), id],
+    [...sentenceParams(s), id, keepReviewStatus],
   );
 }
 

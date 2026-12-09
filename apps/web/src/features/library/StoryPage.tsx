@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -90,6 +90,15 @@ export default function StoryPage() {
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState(false);
   const [beyondDismissed, setBeyondDismissed] = useState(false);
+  const positionRef = useRef<HTMLParagraphElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+
+  // Back/Next move focus to the position line so a screen reader announces the new sentence.
+  useEffect(() => {
+    if (moved.current) positionRef.current?.focus();
+    moved.current = false;
+  }, [index]);
 
   useEffect(() => {
     let current = true;
@@ -129,6 +138,8 @@ export default function StoryPage() {
   const finish = () => {
     save(sentences.length);
     setDone(true);
+    // The button unmounts; keep focus on the page instead of dropping it to the body.
+    titleRef.current?.focus();
   };
   const finished = done || story.position >= sentences.length;
   const doneButton = (
@@ -140,7 +151,7 @@ export default function StoryPage() {
   return (
     <SpeechProvider locale={plugin.ttsVoice.locale}>
       <BackLink to="/library/stories">{t('stories.title')}</BackLink>
-      <h1>
+      <h1 ref={titleRef} tabIndex={-1}>
         {story.icon && <span aria-hidden="true">{story.icon} </span>}
         {story.title}
       </h1>
@@ -191,7 +202,9 @@ export default function StoryPage() {
         </>
       ) : (
         <>
-          <p>{t('stories.sentenceOf', { position: index + 1, total: sentences.length })}</p>
+          <p ref={positionRef} tabIndex={-1}>
+            {t('stories.sentenceOf', { position: index + 1, total: sentences.length })}
+          </p>
           <Sentence
             key={sentences[index]!.id}
             sentence={sentences[index]!}
@@ -203,7 +216,10 @@ export default function StoryPage() {
               type="button"
               variant="secondary"
               disabled={index === 0}
-              onClick={() => setIndex(index - 1)}
+              onClick={() => {
+                moved.current = true;
+                setIndex(index - 1);
+              }}
             >
               {t('stories.back')}
             </Button>
@@ -212,6 +228,7 @@ export default function StoryPage() {
                 type="button"
                 onClick={() => {
                   save(index + 1);
+                  moved.current = true;
                   setIndex(index + 1);
                 }}
               >
