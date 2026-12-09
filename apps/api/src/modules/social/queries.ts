@@ -15,7 +15,7 @@ export interface Week {
 
 // earned_at of xp_events `x` within the week whose Monday is placeholder `start` in zone
 // placeholder `zone`. Only ever called with fixed placeholder names, never with input.
-const inWeek = (start: string, zone: string) =>
+export const inWeek = (start: string, zone: string) =>
   `x.earned_at >= (${start}::date::timestamp AT TIME ZONE ${zone})
      AND x.earned_at <  ((${start}::date + 7)::timestamp AT TIME ZONE ${zone})`;
 

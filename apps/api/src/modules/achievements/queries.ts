@@ -1,6 +1,8 @@
 import type { Queryable } from '../../db/db';
 import { query, queryOne } from '../../db/db';
 import { MANUAL_LOG_TYPES } from '../reviews/queries';
+import { inWeek } from '../social/queries';
+import type { Week } from '../social/queries';
 
 // Hand-written, parameterized SQL for achievements (FR-165, SDD section 7): the seeded
 // definitions, the learner's unlocks, and one query per metric family. Every metric reads tables
@@ -276,16 +278,15 @@ export function reviewsInDay(db: Queryable, userId: number): Promise<number> {
 }
 
 /**
- * xp_in_week: XP earned this week, across courses. The week is the leaderboard's (FR-180):
- * Monday 00:00 in the server's time zone `timeZone`, as social/queries.ts computes it.
+ * xp_in_week: XP earned this week, across courses. The week is the leaderboard's (FR-180), from
+ * social's `weekOf`, with the same bounds (issue #361).
  */
-export function xpInWeek(db: Queryable, userId: number, timeZone: string): Promise<number> {
+export function xpInWeek(db: Queryable, userId: number, week: Week): Promise<number> {
   return valueOf(
     db,
-    `SELECT COALESCE(sum(amount), 0)::int AS n FROM xp_events
-      WHERE user_id = $1
-        AND earned_at >= (date_trunc('week', now() AT TIME ZONE $2) AT TIME ZONE $2)`,
-    [userId, timeZone],
+    `SELECT COALESCE(sum(x.amount), 0)::int AS n FROM xp_events x
+      WHERE x.user_id = $1 AND ${inWeek('$2', '$3')}`,
+    [userId, week.start, week.timeZone],
   );
 }
 

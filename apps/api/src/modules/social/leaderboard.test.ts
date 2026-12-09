@@ -15,7 +15,9 @@ import {
   getLeaderboard,
   getProfile,
   listFriends,
+  weekOf,
 } from './service';
+import { xpInWeek } from '../achievements/queries';
 
 // FR-180, FR-181, FR-184: the weekly board, its cache and the Monday rollover.
 // 2026-11-23 is a Monday. All times are in the server zone, here UTC.
@@ -169,6 +171,10 @@ describeWithDb('weekly leaderboard', () => {
     expect((await getProfile(pool(), viewerId, ken.userId, now, TOKYO)).weeklyXp).toBe(boardXp);
     const { friends } = await listFriends(pool(), viewerId, now, TOKYO);
     expect(friends.map((f) => f.weeklyXp)).toEqual([boardXp]);
+    // The xp_in_week achievement counts the same week (FR-165).
+    const week = await weekOf(pool(), now, TOKYO);
+    expect(week).toEqual({ start: WEEK, timeZone: TOKYO });
+    expect(await xpInWeek(pool(), ken.userId, week)).toBe(boardXp);
     // In UTC the same instant is still last week, where all three awards count.
     clearLeaderboardCache();
     const utcBoard = await getLeaderboard(pool(), now, UTC);

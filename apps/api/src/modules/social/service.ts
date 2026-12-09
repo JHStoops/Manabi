@@ -29,10 +29,14 @@ function toProfile(row: q.ProfileRow): PublicProfile {
 }
 
 /**
- * FR-180, FR-182: the week containing `now` in the server's zone. The leaderboard, profiles and
- * the friends list all take their week from here, so their weekly XP agree (issue #361).
+ * FR-180, FR-182: the week containing `now` in the server's zone. The leaderboard, profiles, the
+ * friends list and the xp_in_week achievement (FR-165) all take their week from here, so their weekly XP agree (issue #361).
  */
-async function weekOf(db: Queryable, now: Date, timeZone: string): Promise<q.Week> {
+export async function weekOf(
+  db: Queryable,
+  now: Date = new Date(),
+  timeZone = serverTimeZone(),
+): Promise<q.Week> {
   return { start: await q.weekStartOf(db, now, timeZone), timeZone };
 }
 
