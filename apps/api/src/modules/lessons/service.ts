@@ -15,6 +15,8 @@ import {
   GRAMMAR_EXERCISE_ORDER,
   LESSON_MAX_EXERCISES,
   LISTENING_EXERCISE_TYPES,
+  listeningSessionSchema,
+  listeningStateSchema,
   LESSON_MIN_EXERCISES,
   STROKE_TRACE_TYPE,
   SecondAttemptError,
@@ -69,6 +71,9 @@ import type {
   LessonSession,
   LessonPreview,
   LessonSessionState,
+  ListeningCompletion,
+  ListeningSession,
+  ListeningStart,
   PracticeMode,
   PracticeModeCompletion,
   PracticeModeList,
@@ -959,6 +964,7 @@ export async function completeSession(
   | PracticeModeCompletion
   | StudyListCompletion
   | ComponentCompletion
+  | ListeningCompletion
   | CharacterPracticeCompletion
 > {
   return completeOnce(
@@ -977,6 +983,9 @@ export async function completeSession(
       }
       if (session?.practice_mode?.startsWith(COMPONENT_MODE)) {
         return completeComponent(client, userId, session, body, srsIntervalHours);
+      }
+      if (session?.practice_mode?.startsWith(LISTENING_MODE)) {
+        return completeListening(client, userId, session, body, srsIntervalHours);
       }
       if (session?.practice_mode?.startsWith(CHARACTER_MODE)) {
         return completeCharacterPractice(client, userId, session, body);
@@ -1342,6 +1351,7 @@ async function itemPractice(
   drawing: boolean,
   max: number,
   family: readonly Item[] = [],
+  only?: readonly string[],
 ): Promise<{ made: SessionExercise[]; card: LessonSessionState['teachingCards'][number] }> {
   const plugin = languagePlugins.get(lesson.plugin);
   // FR-248: a component's family are distractors too, at the item's level so the plugin takes
@@ -1378,8 +1388,10 @@ async function itemPractice(
     { ...plugin, generators },
     { sectionLevel: lesson.level_code, taughtItems, sentences },
     [item],
-    await listStoredReviewExercises(db, [item.id]),
-    [...new Set([...lessonRecipes[lesson.type], ...Object.values(facets).flat()])],
+    // FR-254: stored and pinned exercises obey `only` too (a pinned EX-04 would show the text).
+    (await listStoredReviewExercises(db, [item.id])).filter((e) => !only || only.includes(e.type)),
+    // FR-254: a listening session asks only the listening types.
+    only ?? [...new Set([...lessonRecipes[lesson.type], ...Object.values(facets).flat()])],
     max,
     max,
     drawing,
@@ -1530,6 +1542,7 @@ async function buildItemSetState(
   drawing: boolean,
   none: string,
   family: readonly Item[] = [],
+  only?: readonly string[],
 ): Promise<Omit<TopicState, 'topic'>> {
   const order = words
     .map((word) => ({ word, rank: Math.random() }))
@@ -1551,8 +1564,19 @@ async function buildItemSetState(
       drawing,
       DRILL_EXERCISES,
       family,
+      only,
     );
-    if (made.length > 0) picked.push({ word, level: lesson.level_code, made, card });
+    if (made.length > 0) {
+      // FR-254: the session uses a word's first exercises, so mix the types in turn per word
+      // (`made` lists all of the first type first).
+      const byType = only?.map((type) => made.filter((e) => e.type === type));
+      const mixed = byType
+        ? Array.from({ length: made.length }, (_, r) => byType.map((g) => g[r]))
+            .flat()
+            .filter((e): e is SessionExercise => e !== undefined)
+        : made;
+      picked.push({ word, level: lesson.level_code, made: mixed, card });
+    }
   }
   if (picked.length === 0) throw new AppError('conflict', none);
   const exercises: SessionExercise[] = [];
@@ -2095,6 +2119,92 @@ export async function startComponentSession(
     expiresAt: row.expires_at.toISOString(),
     plugin: course.plugin,
   });
+}
+
+/** FR-254: the listening session mode, with the picked levels in order (`listening:N5,N4`). */
+const LISTENING_MODE = 'listening:';
+
+/** FR-254: the most candidate words a listening session picks its 5 from (learned ones first). */
+const LISTENING_CANDIDATES = 15;
+
+/**
+ * FR-254, FR-050: the learner's unexpired listening session on the picked levels of the course
+ * (stored as a practice mode session, no migration), or a new one of 10 listen-and-choose (EX-07)
+ * and dictation (EX-08) exercises on words first taught in those levels, built as a topic
+ * session's. Owner decisions on #295: nothing is locked; a word not learned yet gets its teaching
+ * card first and `beyond` says where the path teaches the first. Unknown levels are a 400.
+ */
+export async function startListeningSession(
+  db: Pool,
+  userId: ScopedUserId,
+  courseId: number,
+  body: ListeningStart,
+): Promise<ListeningSession> {
+  const { course, plugin } = await enrolledCourse(db, userId, courseId);
+  const known = await q.listCourseLevels(db, courseId);
+  const unknown = body.levels.filter((l) => !known.includes(l));
+  if (unknown.length > 0) throw new AppError('bad_request', 'Unknown levels', { unknown });
+  // Sorted and deduplicated, so the same pick resumes the same session.
+  const levels = [...new Set(body.levels)].sort();
+  const mode = LISTENING_MODE + levels.join(',');
+  const types = LISTENING_EXERCISE_TYPES.filter((type) => Object.hasOwn(plugin.generators, type));
+  const row = await withTransaction(db, async (client) => {
+    await q.lockPracticeModeSessions(client, userId, courseId, mode);
+    const open = await q.resumeOpenPracticeModeSession(client, userId, courseId, mode, []);
+    if (open) return open;
+    const words = await q.listListeningItems(
+      client,
+      userId,
+      courseId,
+      levels,
+      LISTENING_CANDIDATES,
+    );
+    const state = await buildItemSetState(
+      client,
+      words,
+      false,
+      'No words in these levels can be heard yet',
+      [],
+      types,
+    );
+    return q.insertPracticeModeSession(
+      client,
+      userId,
+      courseId,
+      mode,
+      listeningStateSchema.parse({ ...state, listening: true, levels }),
+    );
+  });
+  return listeningSessionSchema.parse({
+    ...listeningStateSchema.parse(row.state),
+    id: row.id,
+    courseId,
+    expiresAt: row.expires_at.toISOString(),
+    plugin: course.plugin,
+  });
+}
+
+/** FR-254: completes a listening session as a topic session (`completeItemSet`). */
+async function completeListening(
+  client: Queryable,
+  userId: ScopedUserId,
+  session: LessonSessionRow,
+  body: LessonCompletionRequest,
+  srsIntervalHours: readonly number[],
+): Promise<ListeningCompletion> {
+  const course = await findCourse(client, session.course_id!);
+  if (!course) throw new AppError('not_found', 'Course not found');
+  const done = await completeItemSet(
+    client,
+    userId,
+    session,
+    body,
+    srsIntervalHours,
+    course.id,
+    languagePlugins.forCourse(course),
+    listeningStateSchema.parse(session.state),
+  );
+  return { listening: true, ...done };
 }
 
 /** FR-248: completes a component session as a topic session (`completeItemSet`). */

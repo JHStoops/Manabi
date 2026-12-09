@@ -262,6 +262,7 @@ export function App() {
           {/* FR-253: a story's comprehension questions. */}
           <Route path="/story/:storyKey" element={<LessonPlayerPage story />} />
           <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
+          <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
           <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
           <Route
             path="/component/:courseId/:componentKey"

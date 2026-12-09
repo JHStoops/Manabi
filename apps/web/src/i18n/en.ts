@@ -242,6 +242,18 @@ export const en = {
       "Some kanji here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
     dismiss: 'Got it',
   },
+  // FR-254: listening practice (Library), its level picker and the session's intro.
+  listening: {
+    title: 'Listening practice',
+    description: 'Hear words and answer without seeing the text. Earn XP.',
+    pick: 'Choose the levels to hear',
+    start: 'Start',
+    sessionTitle: 'Listening practice',
+    intro: '{{count}} listening exercises. The text shows after you answer. Earn XP.',
+    beyond:
+      "Some words here are beyond where you are on your path (the first is taught in {{level}}, {{unit}}). Go ahead if you're curious!",
+    dismiss: 'Got it',
+  },
   // FR-252: practise the learned characters of a script (character library), and the session's intro.
   characterPractice: {
     heading: 'Practice',

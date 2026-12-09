@@ -8,6 +8,8 @@ import {
   coursePathSchema,
   emptyBodySchema,
   emptyQuerySchema,
+  listeningSessionSchema,
+  listeningStartSchema,
   practiceModeListSchema,
   practiceModeParamsSchema,
   practiceModeSessionSchema,
@@ -15,7 +17,11 @@ import {
 } from '@manabi/core';
 import { AppError } from '../../errors';
 import { requireAuth, scopedUserId } from '../auth/guard';
-import { listPracticeModes, startPracticeModeSession } from '../lessons/service';
+import {
+  listPracticeModes,
+  startListeningSession,
+  startPracticeModeSession,
+} from '../lessons/service';
 import * as courses from './service';
 
 const errors = {
@@ -142,5 +148,31 @@ export const coursesRoutes: FastifyPluginAsyncZod = async (app) => {
         request.body,
         app.config.challengeMinSentences,
       ),
+  );
+  // FR-254, FR-050
+  app.post(
+    '/courses/:id/listening-session',
+    {
+      schema: {
+        summary: 'Start a 10-exercise listening practice session, or resume the unexpired one',
+        description:
+          'Listen-and-choose (EX-07) and dictation (EX-08) exercises on up to 5 words first ' +
+          'taught in the picked section `levels`, learned ones first, text hidden until ' +
+          'answered. Nothing is locked: a word not learned yet gets its teaching card first, ' +
+          'and `beyond` says where the path teaches the first of them. Completed through POST ' +
+          '/lesson-sessions/:id/complete with drill XP; answers on due items count as review ' +
+          'answers, and no review entries or path progress are written. A session is kept for ' +
+          '24 hours; starting again within that time with the same levels returns it. 400 for ' +
+          'unknown levels; 404 when the caller is not enrolled; 409 when no word of the levels ' +
+          'can be heard yet.',
+        tags: ['courses'],
+        params: courseIdParamsSchema,
+        querystring: emptyQuerySchema,
+        body: listeningStartSchema,
+        response: { 200: listeningSessionSchema, ...errors, 409: apiErrorSchema },
+      },
+    },
+    async (request) =>
+      startListeningSession(app.db, scopedUserId(request), request.params.id, request.body),
   );
 };

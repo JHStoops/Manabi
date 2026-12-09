@@ -476,6 +476,7 @@ export default function LessonPlayerPage({
   practice = false,
   studyList = false,
   component = false,
+  listening = false,
   characters = false,
 }: {
   preview?: boolean;
@@ -495,6 +496,8 @@ export default function LessonPlayerPage({
   studyList?: boolean;
   /** FR-248: plays a component session at /component/:courseId/:componentKey; leaving goes back. */
   component?: boolean;
+  /** FR-254: plays a listening session at /listening/:courseId?levels=...; leaving goes back. */
+  listening?: boolean;
   /** FR-252: plays a character practice session at /characters/:courseId/:script; leaving goes back. */
   characters?: boolean;
 }) {
@@ -515,7 +518,9 @@ export default function LessonPlayerPage({
   } = useParams();
   const from = (useLocation().state as { from?: string } | null)?.from;
   // FR-249: the options picked on the Library page, for a practice mode with a picker.
-  const pickedOptions = useSearchParams()[0].get('options');
+  const search = useSearchParams()[0];
+  const pickedOptions = search.get('options');
+  const pickedLevels = search.get('levels');
   const [state, dispatch] = useReducer(lessonPlayerReducer, initialPlayerState);
   const { phase, session, error } = state;
   const celebrate = useCelebrate();
@@ -573,18 +578,23 @@ export default function LessonPlayerPage({
                       params: { path: { id: courseId, component: componentKey } },
                       body: {},
                     })
-                  : characters
-                    ? api.POST('/api/v1/courses/{id}/character-practice/{script}/session', {
-                        params: { path: { id: courseId, script } },
-                        body: {},
+                  : listening
+                    ? api.POST('/api/v1/courses/{id}/listening-session', {
+                        params: { path: { id: courseId } },
+                        body: { levels: pickedLevels?.split(',') ?? [] },
                       })
-                    : preview
-                      ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
-                      : challenge
-                        ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
-                        : unitId
-                          ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                          : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+                    : characters
+                      ? api.POST('/api/v1/courses/{id}/character-practice/{script}/session', {
+                          params: { path: { id: courseId, script } },
+                          body: {},
+                        })
+                      : preview
+                        ? api.POST('/api/v1/authoring/lessons/{id}/preview', { params, body: {} })
+                        : challenge
+                          ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
+                          : unitId
+                            ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
+                            : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -611,6 +621,7 @@ export default function LessonPlayerPage({
     modeId,
     listId,
     pickedOptions,
+    pickedLevels,
     componentKey,
     script,
     preview,
@@ -622,6 +633,7 @@ export default function LessonPlayerPage({
     practice,
     studyList,
     component,
+    listening,
     characters,
   ]);
 
@@ -953,6 +965,27 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'listening' in session) {
+    // FR-254, owner decision on #295: as a topic session's intro; the Japanese stays hidden
+    // until each answer, and words not learned yet get their teaching card first.
+    content = (
+      <>
+        <h1>{t('listening.sessionTitle')}</h1>
+        <p>{t('listening.intro', { count: session.exercises.length })}</p>
+        {session.beyond && !beyondDismissed && (
+          <p role="note">
+            {t('listening.beyond', {
+              level: session.beyond.levelCode,
+              unit: session.beyond.unitTitle,
+            })}{' '}
+            <Button type="button" variant="quiet" onClick={() => setBeyondDismissed(true)}>
+              {t('listening.dismiss')}
+            </Button>
+          </p>
+        )}
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'script' in session) {
     // FR-252: only learned characters, so no teaching cards and no beyond note. The title is the
     // plugin's, as given.
@@ -1175,6 +1208,7 @@ export default function LessonPlayerPage({
                   'modeId' in completion ||
                   'studyListId' in completion ||
                   'component' in completion ||
+                  'listening' in completion ||
                   'script' in completion
                 ? t('drill.done')
                 : t('area.lesson')}
@@ -1219,9 +1253,11 @@ export default function LessonPlayerPage({
                 ? (from ?? '/library/lists')
                 : component
                   ? (from ?? '/library/components')
-                  : characters
-                    ? (from ?? '/library/kanji')
-                    : '/learn';
+                  : listening
+                    ? (from ?? '/library')
+                    : characters
+                      ? (from ?? '/library/kanji')
+                      : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
     (phase === 'completing' && !review && !!error);

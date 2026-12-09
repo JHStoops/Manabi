@@ -4,6 +4,7 @@ import type { ApiClient } from '@manabi/api-client';
 import type {
   CharacterPracticeSession,
   ComponentSession,
+  ListeningSession,
   DrillSession,
   Item,
   LessonSession,
@@ -84,7 +85,7 @@ function show(
   post: jest.Mock = jest.fn((path: string) =>
     Promise.resolve(path === '/api/v1/lessons/{id}/sessions' ? session : completion),
   ),
-  entry: string | { pathname: string; state: unknown } = '/lesson/3',
+  entry: string | { pathname: string; search?: string; state: unknown } = '/lesson/3',
 ) {
   const api = { POST: post, GET: jest.fn(() => Promise.resolve({ settings: {} })) };
   render(
@@ -102,6 +103,7 @@ function show(
               <Route path="/library/stories/:key" element={<Landed label="story" />} />
               <Route path="/practice/:courseId/:modeId" element={<LessonPlayerPage practice />} />
               <Route path="/study-list/:listId" element={<LessonPlayerPage studyList />} />
+              <Route path="/listening/:courseId" element={<LessonPlayerPage listening />} />
               <Route
                 path="/component/:courseId/:componentKey"
                 element={<LessonPlayerPage component />}
@@ -1227,6 +1229,153 @@ describe('LessonPlayerPage component', () => {
     expect(screen.queryByRole('note')).toBeNull();
     await startExercises();
     expect(await screen.findByText('Type c0')).toBeTruthy();
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+});
+
+// FR-254: a listening session, played by the same player and completed like a topic session.
+describe('LessonPlayerPage listening', () => {
+  const session: ListeningSession = {
+    id: 51,
+    courseId: 4,
+    listening: true,
+    levels: ['N5', 'N4'],
+    expiresAt: '2026-11-24T00:00:00.000Z',
+    sectionLevel: 'kana',
+    plugin: 'ja',
+    beyond: null,
+    teachingCards: [],
+    exercises: Array.from({ length: 10 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type l${i}`, answer: `l${i}` },
+    })),
+  };
+  const result = { listening: true, accuracy: 100, xpEarned: 5, totalXp: 5, level: 1 };
+  const start = (data: ListeningSession, from?: string) => {
+    const entry = { pathname: '/listening/4', search: '?levels=N5,N4' };
+    return show(
+      jest.fn((path: string) =>
+        Promise.resolve(path === '/api/v1/courses/{id}/listening-session' ? data : result),
+      ),
+      { ...entry, state: from ? { from } : null },
+    );
+  };
+  const play = async () => {
+    for (let i = 0; i < 10; i++) {
+      await answer(`l${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('heading', { name: 'Practice complete!' });
+  };
+
+  it('starts with the picked levels, completes as a lesson session and goes back', async () => {
+    const api = start(session, '/library');
+    expect(await screen.findByRole('heading', { name: 'Listening practice' })).toBeTruthy();
+    screen.getByText('10 listening exercises. The text shows after you answer. Earn XP.');
+    expect(screen.queryByRole('note')).toBeNull();
+    fireEvent.click(button('Start'));
+    await play();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/courses/{id}/listening-session', {
+      params: { path: { id: '4' } },
+      body: { levels: ['N5', 'N4'] },
+    });
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/lesson-sessions/{id}/complete', {
+      params: { path: { id: '51' } },
+      body: { responses: session.exercises.map((_, i) => ({ attempts: [`l${i}`] })) },
+      idempotencyKey: 'lesson-session-51',
+    });
+    screen.getByText('+5 XP');
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library');
+  });
+
+  it('goes back to the Library when it was not started from a page', async () => {
+    start(session);
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await play();
+    expect(screen.getByRole('link', { name: 'Done' }).getAttribute('href')).toBe('/library');
+  });
+
+  it('hides what was said until the answer is checked, for listen-and-choose and dictation (FR-254, FR-045)', async () => {
+    Object.assign(globalThis, {
+      speechSynthesis: {
+        getVoices: () => [{ lang: 'ja-JP', name: 'Kyoko' }],
+        addEventListener() {},
+        removeEventListener() {},
+        speak() {},
+        cancel() {},
+      },
+    });
+    const audio = { text: '水', reading: 'みず', itemId: 3 };
+    start({
+      ...session,
+      exercises: [
+        {
+          type: 'listen_choose',
+          payload: {
+            prompt: 'What does it mean?',
+            audio,
+            options: [
+              { text: 'fire', itemId: 5 },
+              { text: 'water', itemId: 3 },
+              { text: 'rain', itemId: 6 },
+              { text: 'river', itemId: 7 },
+            ],
+            correct: 1,
+          },
+        },
+        {
+          type: 'dictation',
+          payload: {
+            prompt: 'Type what you hear',
+            audio,
+            accept: [{ text: 'みず', tiles: [{ surface: 'みず', base: '水', reading: 'みず' }] }],
+          },
+        },
+      ],
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    const written = () => screen.queryByText('水');
+    const reading = () => screen.queryByText('みず');
+
+    fireEvent.click(await screen.findByRole('button', { name: /water/ }));
+    expect([written(), reading()]).toEqual([null, null]);
+    fireEvent.click(button('Check'));
+    expect(written()).not.toBeNull();
+    fireEvent.click(button('Continue'));
+
+    fireEvent.change(await screen.findByRole('textbox', { name: 'Type what you hear' }), {
+      target: { value: 'みず' },
+    });
+    // The answer typed is the reading itself, which the field shows; the heard text is not.
+    expect([written(), reading()]).toEqual([null, null]);
+    fireEvent.click(button('Check'));
+    expect(written()).not.toBeNull();
+    expect(reading()).not.toBeNull();
+  });
+
+  it('shows the beyond note once, dismissible, then teaches the new word first', async () => {
+    start({
+      ...session,
+      beyond: { levelCode: 'N4', unitTitle: 'Travel' },
+      teachingCards: [
+        {
+          item: kana,
+          examples: [],
+          words: [],
+          strokeAnimation: false,
+          facet: null,
+          before: 0,
+          refresher: false,
+        },
+      ],
+    });
+    expect((await screen.findByRole('note')).textContent).toBe(
+      "Some words here are beyond where you are on your path (the first is taught in N4, Travel). Go ahead if you're curious! Got it",
+    );
+    fireEvent.click(button('Got it'));
+    expect(screen.queryByRole('note')).toBeNull();
+    await startExercises();
+    expect(await screen.findByText('Type l0')).toBeTruthy();
     expect(screen.queryByRole('note')).toBeNull();
   });
 });
