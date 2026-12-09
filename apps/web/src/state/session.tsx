@@ -57,18 +57,14 @@ export function signOutOn401(
     if (typeof call !== 'function') continue;
     wrapped[name] = (path: string, ...rest: unknown[]) => {
       const startedIn = begin();
-      return (call as (...a: unknown[]) => Promise<unknown>)
-        .call(api, path, ...rest)
-        .catch((err: unknown) => {
-          if (
-            err instanceof ApiRequestError &&
-            err.status === 401 &&
-            !SIGN_IN_PATHS.includes(path)
-          ) {
-            onUnauthenticated(startedIn);
-          }
-          throw err;
-        });
+      const result = (call as (...a: unknown[]) => Promise<unknown>).call(api, path, ...rest);
+      // Watches the call's own promise and hands back that same promise, so callers see it
+      // settle exactly as before and still handle (or not) its rejection themselves.
+      Promise.resolve(result).catch((err: unknown) => {
+        if (err instanceof ApiRequestError && err.status === 401 && !SIGN_IN_PATHS.includes(path))
+          onUnauthenticated(startedIn);
+      });
+      return result;
     };
   }
   return wrapped as unknown as ApiClient;
