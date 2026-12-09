@@ -212,12 +212,22 @@ export interface XpAward {
 }
 
 /**
- * Issue #359: the lock order of every progress transaction is the course enrollment, then
- * user_stats, then item_progress rows. The award paths (awardXp, recordXpForStreak, the booster
- * step) take the first two in that order; a transaction that writes item_progress before it
- * awards XP or runs the booster step (a review answer) calls this first, so two of a learner's
- * transactions never wait on each other in a cycle (Postgres 40P01). Not enrolled: only
- * user_stats is locked, and the award itself then fails as usual.
+ * Issue #359: a learner's progress transactions lock the course enrollment first, then
+ * user_stats, then item_progress rows. The enrollment lock always comes first, so it serializes
+ * a learner's progress transactions in one course; items belong to one course, so transactions
+ * in different courses share only user_stats, which none of them holds while waiting on another
+ * course's rows. The award paths (awardXp, recordXpForStreak, the booster step) take enrollment
+ * and user_stats in that order; recordTestOut takes both up front, since a pass on a finished
+ * unit awards nothing yet writes item_progress before the booster step. A review answer, which
+ * writes item_progress before it awards XP or runs the booster step, calls this first. Not
+ * enrolled: only user_stats is locked, and the award itself then fails as usual.
+ *
+ * Trade-off (review of #359): a dataset import that edits items (syncEditedItemFacets) holds
+ * their item_progress rows until it commits. A review answer on such an item waits for it, as
+ * it did before, but now holds the enrollment and user_stats while it waits, so the learner's
+ * other completions queue behind it too. Imports are rare and admin-started, the wait ends when
+ * the import commits, and a lock_timeout would instead fail the answer and make the learner redo
+ * it, so no timeout is set. Revisit if imports ever run during busy study hours.
  */
 export async function lockForProgress(
   db: Queryable,
@@ -377,6 +387,8 @@ export async function recordTestOut(
   const at = new Date();
   const enrollment = await q.lockEnrollmentForAward(db, userId, courseId, at);
   if (!enrollment) throw new AppError('conflict', 'Not enrolled in this course');
+  // Issue #359: user_stats before the caller writes item_progress (`lockForProgress`).
+  await lockUserStats(db, userId);
   // The completion row is the once-only guard: a concurrent second pass waits on it, then skips.
   if (passed && (await q.insertUnitCompletion(db, userId, unitId, true))) {
     return awardXp(db, { userId, courseId, reason: 'test_out', refId: unitId, at });
