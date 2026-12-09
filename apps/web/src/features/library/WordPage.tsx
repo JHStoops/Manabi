@@ -11,7 +11,7 @@ import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plug
 import { tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
-import { cardItem } from './cardItem';
+import { LIBRARY_SECTION, cardItem } from './cardItem';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { SentenceCredit } from './SentenceCredit';
@@ -62,7 +62,7 @@ export default function WordPage() {
 
   // The plugin reads the word (FR-100, #368): its term, reading, meanings and, where the
   // language has them, senses with parts of speech.
-  const card = plugin.teachingCard(cardItem(item), item.levelCode ?? '');
+  const card = plugin.teachingCard(cardItem(item), LIBRARY_SECTION);
   const kanji = item.links.filter((l) => l.direction === 'outgoing' && l.item.type === 'kanji');
   const sentence = item.sentences[0];
 

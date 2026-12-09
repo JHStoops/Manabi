@@ -165,6 +165,13 @@ describe('WordPage', () => {
     expect(senses).toEqual(['Japan (n)', 'Japanese (adj-no)']);
   });
 
+  it('shows a kana-section word without the lesson-only romaji (FR-141)', async () => {
+    mount({ ...detail([]), levelCode: 'kana' });
+    await screen.findByRole('heading', { name: '日本' });
+    screen.getByText('にほん', { selector: 'span' });
+    expect(document.body.textContent).not.toContain('nihon');
+  });
+
   it('shows a message for an item that is not a word', async () => {
     mount({ ...detail([]), type: 'kanji', data: { character: '日' } });
     await screen.findByRole('alert');

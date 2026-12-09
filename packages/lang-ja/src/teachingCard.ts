@@ -1,4 +1,4 @@
-import type { Item, TeachingCardFacet, TeachingCardFields } from '@manabi/core';
+import type { Item, TeachingCardFacet, TeachingCardFields, TeachingCardItem } from '@manabi/core';
 import { toHiragana } from './answer';
 import { KANA_SECTION_LEVEL, effective, readingInWord } from './generators';
 import type { KanjiData } from './itemSchemas';
@@ -45,7 +45,7 @@ function mainReading(kanji: KanjiData, words: readonly Item[]): string | undefin
  * reading only; other items ignore the facet.
  */
 export function teachingCard(
-  item: Item,
+  item: TeachingCardItem,
   sectionLevel: string,
   card: { facet?: TeachingCardFacet | null; words?: readonly Item[] } = {},
 ): TeachingCardFields {

@@ -150,6 +150,12 @@ describe('VocabularyPage', () => {
     );
   });
 
+  it('shows a kana-section word with its kana reading only, no romaji (FR-141)', async () => {
+    mount(settings(3), { items: [word('雨', 'あめ', 'rain', 'kana', null)] });
+    await loaded('雨');
+    screen.getByRole('link', { name: '雨, あめ, rain, Not started' });
+  });
+
   // #368: a row reads its word through the course plugin, not lang-ja's data shape.
   it("lists a Spanish course's words with their meanings", async () => {
     const agua: LibraryItem = {

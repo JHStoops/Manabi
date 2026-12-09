@@ -55,6 +55,9 @@ export interface TeachingCardFields {
   senses?: readonly { meanings: readonly string[]; partsOfSpeech: readonly string[] }[];
 }
 
+/** What a teaching card reads of an item, so a library item (no course fields) can be shown. */
+export type TeachingCardItem = Pick<Item, 'key' | 'type' | 'data' | 'overrides'>;
+
 /** FR-165: the neutral item groups achievements count (see `achievementItemTypes`). */
 export type AchievementItemRole = 'characters' | 'words' | 'grammar';
 
@@ -321,10 +324,11 @@ export interface LanguagePlugin {
   /**
    * The teaching-card fields of an item in a section at `sectionLevel` (FR-041, FR-141). Product
    * Spec section 5: `card.facet` asks for only the meaning or only the reading part of the card;
-   * `card.words` are the words the card shows, which can pick the reading it shows.
+   * `card.words` are the words the card shows, which can pick the reading it shows. A sectionLevel
+   * of '' is no section, as on the library pages.
    */
   teachingCard(
-    item: Item,
+    item: TeachingCardItem,
     sectionLevel: string,
     card?: { facet?: TeachingCardFacet | null; words?: readonly Item[] },
   ): TeachingCardFields;

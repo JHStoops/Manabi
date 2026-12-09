@@ -9,7 +9,7 @@ import { useSettings } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
-import { cardItem } from './cardItem';
+import { LIBRARY_SECTION, cardItem } from './cardItem';
 import { ItemTile, bandOf } from './ItemTile';
 import {
   Controls,
@@ -86,7 +86,7 @@ export function wordsQuery(
 // when it is its own) and its first meaning. Without a plugin, just the item's key.
 function rowOf(plugin: LanguagePlugin | null, item: LibraryItem) {
   if (!plugin) return { term: item.key, reading: null, meaning: null };
-  const card = plugin.teachingCard(cardItem(item), item.levelCode ?? '');
+  const card = plugin.teachingCard(cardItem(item), LIBRARY_SECTION);
   return {
     term: card.term,
     reading: card.reading,
