@@ -27,7 +27,7 @@ test('invite to first lesson', async ({ page }, testInfo) => {
   // The invitee has no session of their own.
   await page.context().clearCookies();
   const started = Date.now();
-  await page.goto(new URL(link).pathname);
+  await page.goto(link.slice(new URL(link).origin.length));
   await page.getByLabel('Username').fill(uniqueUsername('firstlesson', testInfo));
   await page.getByLabel('Display name').fill('E2E Learner');
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);

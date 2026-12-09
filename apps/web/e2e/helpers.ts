@@ -41,7 +41,7 @@ export async function createLearner(page: Page, username: string) {
 
   // The invitee has no session of their own.
   await page.context().clearCookies();
-  await page.goto(new URL(link).pathname);
+  await page.goto(link.slice(new URL(link).origin.length));
   await page.getByLabel('Username').fill(username);
   await page.getByLabel('Display name').fill('E2E Learner');
   await page.getByLabel('Password', { exact: true }).fill(LEARNER_PASSWORD);

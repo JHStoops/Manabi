@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ApiRequestError } from '@manabi/api-client';
 import { MIN_PASSWORD_LENGTH, opaqueTokenSchema } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { Card, Form } from './ui';
 import { Field } from '../../ui';
 
-/** FR-005: choose a new password from an emailed link (`/reset-password?token=…`). */
+/** FR-005: choose a new password from an emailed link (`/reset-password#<token>`; the fragment keeps it out of server and proxy logs, #349). */
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
   const api = useApi();
-  const token = useSearchParams()[0].get('token') ?? '';
+  const token = useLocation().hash.slice(1);
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
   const [message, setMessage] = useState<string | null>(null);

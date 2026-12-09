@@ -248,7 +248,7 @@ export function App() {
     <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/invite/:token" element={<AcceptInvitePage />} />
+        <Route path="/invite" element={<AcceptInvitePage />} />
         {/* Password reset by emailed link (#23). */}
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />

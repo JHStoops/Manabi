@@ -136,7 +136,8 @@ export async function createInvite(
     createdBy: options.actor,
     ttlDays: body.expiresInDays,
   });
-  const link = appLink(options.publicUrl, `/invite/${token}`);
+  // Token in the fragment: browsers never send it, so it stays out of server and proxy logs (#349).
+  const link = appLink(options.publicUrl, `/invite#${token}`);
   let emailed = false;
   if (options.smtp && invite.email) {
     try {
