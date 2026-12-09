@@ -606,6 +606,22 @@ describe('LessonPlayerPage', () => {
     expect(screen.getByTestId('confetti')).toBeTruthy(); // FR-167: motion is on by default
   });
 
+  it('does not check an answer on the Enter that confirms IME text (FR-142, #371)', async () => {
+    show();
+    await startExercises();
+    const input = await screen.findByLabelText('Type a0');
+    input.focus();
+    fireEvent.change(input, { target: { value: 'a' } });
+    // WebKit fires compositionend first, so the confirming Enter has only keyCode 229.
+    fireEvent.keyDown(input, { key: 'Enter', keyCode: 229 });
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+    expect(status()).toBe('');
+    expect(button('Check')).toBeTruthy();
+    fireEvent.change(input, { target: { value: 'a0' } });
+    fireEvent.keyDown(input, { key: 'Enter', keyCode: 13 });
+    expect(status()).toBe('✓Correct!');
+  });
+
   it('keeps the Check button unusable until there is an answer', async () => {
     show();
     await startExercises();

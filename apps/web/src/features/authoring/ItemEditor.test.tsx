@@ -112,6 +112,22 @@ describe('ItemEditor', () => {
     expect(screen.getByLabelText(/^meanings/)).toHaveProperty('value', 'water\naqua');
   });
 
+  it('does not add an answer on the Enter that confirms IME text (FR-142, #371)', async () => {
+    await open(water());
+    const field = screen.getByLabelText('Add an answer for meaning');
+    fireEvent.change(field, { target: { value: '水' } });
+    // WebKit: the confirming Enter comes after compositionend, with keyCode 229.
+    fireEvent.keyDown(field, { key: 'Enter', keyCode: 229 });
+    fireEvent.keyDown(field, { key: 'Enter', isComposing: true });
+    const accepted = screen.getByRole('list', { name: 'Also accepted for meaning' });
+    expect(within(accepted).queryAllByRole('listitem')).toHaveLength(0);
+    expect(field).toHaveProperty('value', '水');
+    fireEvent.keyDown(field, { key: 'Enter', keyCode: 13 });
+    expect(
+      within(screen.getByRole('list', { name: 'Also accepted for meaning' })).getByText('水'),
+    ).toBeTruthy();
+  });
+
   it('adds and removes an also-accepted answer per facet (FR-229, #304)', async () => {
     const api = await open(water());
     fireEvent.change(screen.getByLabelText('Add an answer for meaning'), {
