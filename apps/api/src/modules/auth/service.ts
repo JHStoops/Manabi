@@ -389,6 +389,7 @@ export async function changePassword(
   const passwordHash = await hashPassword(body.newPassword);
 
   return withTransaction(pool, async (client) => {
+    // The users row first, then password_resets: the order confirmPasswordReset locks them in.
     await q.setChosenPassword(client, auth.userId, passwordHash);
     // An older emailed reset link must not override the password just chosen (issue #358).
     await q.markPasswordResetsUsed(client, auth.userId);
@@ -529,6 +530,7 @@ export async function setTemporaryPassword(
 ): Promise<boolean> {
   const passwordHash = await hashPassword(password);
   return withTransaction(pool, async (client) => {
+    // The users row first, then password_resets: the order confirmPasswordReset locks them in.
     if (!(await q.setTemporaryPassword(client, userId, passwordHash, TEMP_PASSWORD_TTL_DAYS))) {
       return false;
     }
@@ -583,10 +585,25 @@ export async function requestPasswordReset(
   };
 }
 
+/** FR-005: why a reset link cannot be used, or null when it can. */
+function resetProblem(
+  reset: q.PasswordResetWithExpiry | null,
+  user: q.UserWithExpiry | null,
+): string | null {
+  if (!reset || !user) return 'invalid';
+  if (reset.used_at) return 'used';
+  if (reset.expired) return 'expired';
+  if (user.disabled_at) return 'disabled';
+  return null;
+}
+
 /**
  * FR-005, SDD section 11: sets the password chosen through an emailed link, uses up the user's
- * reset tokens and signs the account out everywhere, in one transaction. The token row is
- * locked, so the same link cannot be used twice concurrently. The user then signs in.
+ * reset tokens and signs the account out everywhere, in one transaction. The link is checked and
+ * the password hashed first, without locks; the transaction then locks the user's row and the
+ * token's row, in that order (the order changePassword and setTemporaryPassword take them, so
+ * none of them deadlock), and checks the link again, so the same link cannot be used twice
+ * concurrently. The user then signs in.
  */
 export async function confirmPasswordReset(
   pool: Pool,
@@ -595,25 +612,23 @@ export async function confirmPasswordReset(
   body: PasswordResetConfirm,
 ): Promise<void> {
   limit(limiter, [`reset:ip:${ipKey(ip)}`]);
+  const tokenHash = hashToken(body.token);
+  const found = await q.findPasswordReset(pool, tokenHash);
+  const owner = found && (await q.findUserById(pool, found.user_id));
+  const problem = resetProblem(found, owner);
+  if (problem || !found || !owner) {
+    throw new AppError('not_found', 'This reset link is not valid', { reason: problem });
+  }
+  checkNewPassword(body.newPassword, owner.username, 'newPassword');
+  const passwordHash = await hashPassword(body.newPassword);
   await withTransaction(pool, async (client) => {
-    const reset = await q.findPasswordResetForUpdate(client, hashToken(body.token));
-    const user = reset && (await q.findUserById(client, reset.user_id));
-    const problem =
-      !reset || !user
-        ? 'invalid'
-        : reset.used_at
-          ? 'used'
-          : reset.expired
-            ? 'expired'
-            : user.disabled_at
-              ? 'disabled'
-              : null;
-    if (problem || !user) {
-      throw new AppError('not_found', 'This reset link is not valid', { reason: problem });
+    const user = await q.lockUserById(client, found.user_id);
+    const reset = await q.findPasswordResetForUpdate(client, tokenHash);
+    const now = resetProblem(reset, user);
+    if (now || !user) {
+      throw new AppError('not_found', 'This reset link is not valid', { reason: now });
     }
-    checkNewPassword(body.newPassword, user.username, 'newPassword');
-    // Hashing holds the token's row lock for tens of milliseconds; only this link waits on it.
-    await q.setChosenPassword(client, user.id, await hashPassword(body.newPassword));
+    await q.setChosenPassword(client, user.id, passwordHash);
     await q.markPasswordResetsUsed(client, user.id);
     await q.deleteSessionsOfUser(client, user.id);
   });

@@ -8,7 +8,7 @@ import { seedUser } from '../../test/fixtures';
 import { settleStreaks } from '../stats/service';
 import { scopedUserId, SESSION_COOKIE } from './guard';
 import { hashPassword } from './passwords';
-import { insertPasswordReset } from './queries';
+import { insertPasswordReset, markPasswordResetsUsed, setChosenPassword } from './queries';
 import type { NewUser } from './queries';
 import { createAdmin, createInvite, setTemporaryPassword } from './service';
 import { hashToken, newToken } from './tokens';
@@ -860,6 +860,56 @@ describeWithDb('auth API', () => {
       await expectError(confirm, 404, 'not_found');
       expect(confirm.json().error.details).toEqual({ reason: 'used' });
       expect((await login(app, { identifier: 'learner', password: NEW })).statusCode).toBe(200);
+    });
+
+    // Review of #358: a password change and a reset confirmation take the users row and then the
+    // password_resets rows, in that order, so running together they cannot deadlock (40P01).
+    it('lets a reset confirmation wait for a concurrent password change, not deadlock', async () => {
+      const row = await user();
+      const app = await start();
+      const resetToken = newToken();
+      await insertPasswordReset(pool(), {
+        userId: row.id,
+        tokenHash: hashToken(resetToken),
+        origin: 'email',
+        ttlMinutes: 60,
+      });
+      const change = await pool().connect();
+      try {
+        await change.query('BEGIN');
+        await change.query(`SET LOCAL lock_timeout = '5s'`);
+        // changePassword's writes, in its order: the password, then the reset links.
+        await setChosenPassword(change, row.id, await hashPassword(NEW));
+        const confirming = app.inject({
+          method: 'POST',
+          url: '/api/v1/auth/password-reset/confirm',
+          payload: { token: resetToken, newPassword: 'an older reset choice' },
+        });
+        const deadline = Date.now() + 10_000;
+        for (;;) {
+          const waiting = await queryOne<{ n: number }>(
+            pool(),
+            `SELECT count(*)::int AS n FROM pg_stat_activity
+              WHERE datname = current_database() AND wait_event_type = 'Lock'`,
+          );
+          if (waiting!.n > 0) break;
+          if (Date.now() > deadline) throw new Error('the confirmation never waited');
+          await new Promise((resolve) => setTimeout(resolve, 20));
+        }
+        // The confirmation holds no reset row yet, so this does not wait on it.
+        await markPasswordResetsUsed(change, row.id);
+        await change.query('COMMIT');
+
+        const confirmed = await confirming;
+        await expectError(confirmed, 404, 'not_found');
+        expect(confirmed.json().error.details).toEqual({ reason: 'used' });
+        expect((await login(app, { identifier: 'learner', password: NEW })).statusCode).toBe(200);
+      } catch (err) {
+        await change.query('ROLLBACK').catch(() => undefined);
+        throw err;
+      } finally {
+        change.release();
+      }
     });
 
     it('reports whether the user exists when setting a temporary password', async () => {
