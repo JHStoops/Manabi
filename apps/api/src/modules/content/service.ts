@@ -139,6 +139,8 @@ function itemKeys(value: unknown, keyOf: (id: number) => string): unknown {
   );
 }
 
+const omitSentenceId = ({ sentenceId: _, ...rest }: JsonObject): JsonObject => rest;
+
 /** Answer text (`text` with `tiles`) anywhere in a stored payload: its tiles by text. */
 function storedTiles(value: unknown, out = new Map<string, Tile[]>()): Map<string, Tile[]> {
   if (Array.isArray(value)) value.forEach((v) => storedTiles(v, out));
@@ -721,8 +723,9 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
           ...(l.refresher_keys.length > 0 && { refresherItems: l.refresher_keys }),
           exercises: l.exercises.map((e) => ({
             ...e,
+            // A pin's sentenceId is a database id; packs carry none.
             payload: itemKeys(
-              e.payload,
+              omitSentenceId(e.payload),
               (id) => keyOf.get(id) ?? fail(`exercise ${e.key}: item ${id} is archived`),
             ) as JsonObject,
           })),
