@@ -335,8 +335,10 @@ export async function awardLessonXp(
     throw new AppError('conflict', 'Not enrolled in this course');
   }
   const isUnitReview = lessonType === 'unit_review';
-  const firstReason = isUnitReview ? 'unit_review' : 'lesson_new';
-  const first = !(await q.hasXpEvent(db, userId, courseId, firstReason, lessonId));
+  // Either first-completion reason counts, whatever the lesson's type is now (it may have been changed).
+  const first =
+    !(await q.hasXpEvent(db, userId, courseId, 'lesson_new', lessonId)) &&
+    !(await q.hasXpEvent(db, userId, courseId, 'unit_review', lessonId));
   let result: XpAward | undefined;
   let xpEarned = 0;
   for (const reason of lessonXpReasons(first, accuracy, isUnitReview)) {

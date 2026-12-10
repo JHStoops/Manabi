@@ -114,6 +114,20 @@ describeWithDb('XP ledger', () => {
     ]);
   });
 
+  it('replays 5, not 20, a unit_review lesson already completed as lesson_new (FR-160)', async () => {
+    const { userId, courseId } = await enrolled();
+    const { lessonId } = await seedLesson(pool(), courseId);
+    await awardLessonXp(pool(), userId, lessonId, 50, 'vocabulary');
+    expect((await awardLessonXp(pool(), userId, lessonId, 100, 'unit_review')).xpEarned).toBe(5);
+  });
+
+  it('replays 5, not 10, a vocabulary lesson already completed as unit_review (FR-160)', async () => {
+    const { userId, courseId } = await enrolled();
+    const { lessonId } = await seedLesson(pool(), courseId);
+    await awardLessonXp(pool(), userId, lessonId, 100, 'unit_review');
+    expect((await awardLessonXp(pool(), userId, lessonId, 100, 'vocabulary')).xpEarned).toBe(5);
+  });
+
   it('awards first-completion XP once when the same lesson completes concurrently', async () => {
     const { userId, courseId } = await enrolled();
     const { lessonId } = await seedLesson(pool(), courseId);
