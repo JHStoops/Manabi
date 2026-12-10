@@ -1014,7 +1014,7 @@ export async function completeSession(
       );
 
       await q.upsertLessonProgress(client, userId, lesson.id, accuracy);
-      const xp = await awardLessonXp(client, userId, lesson.id, accuracy);
+      const xp = await awardLessonXp(client, userId, lesson.id, accuracy, lesson.type);
       const unitDone = await q.insertUnitCompletionIfDone(client, userId, lesson.id);
       await createReviewEntries(
         client,

@@ -34,6 +34,12 @@ describe('lessonXpReasons (FR-055, FR-160)', () => {
   it('gives a replay 5 and no bonus', () => {
     expect(lessonXpReasons(false, 100)).toEqual(['lesson_replay']);
   });
+
+  it('gives a unit review a single unit_review award, no bonus, then replays 5', () => {
+    expect(lessonXpReasons(true, 95, true)).toEqual(['unit_review']);
+    expect(lessonXpReasons(true, 50, true)).toEqual(['unit_review']);
+    expect(lessonXpReasons(false, 95, true)).toEqual(['lesson_replay']);
+  });
 });
 
 describe('unitChallengeXp (FR-058)', () => {

@@ -20,9 +20,17 @@ export type XpReason = keyof typeof XP_RULES;
 /** Accuracy (whole percent, before the retry round) that earns the lesson accuracy bonus. */
 export const ACCURACY_BONUS_THRESHOLD = 90;
 
-/** The awards for completing a lesson: new (with the bonus when earned) or a replay (FR-055). */
-export function lessonXpReasons(firstCompletion: boolean, accuracy: number): XpReason[] {
+/**
+ * The awards for completing a lesson: new (with the bonus when earned) or a replay (FR-055). A
+ * unit_review lesson's first completion earns a single `unit_review` award, no bonus (FR-160).
+ */
+export function lessonXpReasons(
+  firstCompletion: boolean,
+  accuracy: number,
+  isUnitReview = false,
+): XpReason[] {
   if (!firstCompletion) return ['lesson_replay'];
+  if (isUnitReview) return ['unit_review'];
   return accuracy >= ACCURACY_BONUS_THRESHOLD
     ? ['lesson_new', 'lesson_accuracy_bonus']
     : ['lesson_new'];
