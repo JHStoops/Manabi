@@ -296,8 +296,31 @@ describe('romaji long vowels (FR-142, #372)', () => {
     expect(check('keki', keeki)).toEqual(WRONG);
   });
 
-  it('does not fold ー for kana-typed answers', () => {
-    expect(check('ケエキ', keeki)).toEqual(WRONG);
+  it.each([
+    ['ケエキ', 'ケーキ'],
+    ['けえき', 'けーき'],
+    ['ジャア', 'ジャー'],
+    ['ヴァア', 'ヴァー'],
+  ])('kana %s is correct against %s (same script)', (given, text) => {
+    expect(check(given, word(text))).toEqual(CORRECT);
+  });
+
+  it('does not fold scripts for kana-typed answers', () => {
+    expect(check('けえき', keeki)).toEqual(WRONG);
+    expect(check('ケエキ', word('けーき'))).toEqual(WRONG);
+  });
+
+  it('accepts a katakana long vowel tile in a kana sentence', () => {
+    const ex = exercise([ja('ケーキを食べる', t('ケーキ'), t('を'), t('食べる', 'たべる'))]);
+    expect(check('ケエキをたべる', ex)).toEqual(CORRECT);
+    expect(check('けえきをたべる', ex)).toEqual(WRONG);
+  });
+
+  it('grades text built by live typing through convertInput', () => {
+    const type = (keys: string) =>
+      [...keys].reduce((typed, key) => convertInput(typed + key, 'ja'), '');
+    expect(check(type('KEEKI'), keeki)).toEqual(CORRECT);
+    expect(check(type('keeki'), word('けーき'))).toEqual(CORRECT);
   });
 
   it('leaves ー after ん alone', () => {
