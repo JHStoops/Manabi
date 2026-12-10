@@ -265,3 +265,44 @@ describe('checkAnswer after convertInput (FR-142, #347, #348)', () => {
     expect(grade('RA-MEN', pan)).toEqual(WRONG);
   });
 });
+
+describe('romaji long vowels (FR-142, #372)', () => {
+  const word = (text: string, reading = text) => exercise([ja(text, t(text, reading))]);
+  const keeki = word('ケーキ');
+  const check = (given: string, ex: Exercise) =>
+    checkAnswer(given, (ex.payload as { accept: AnswerText[] }).accept, false);
+
+  it.each([
+    ['Keeki', 'ケーキ'],
+    ['Ke-ki', 'ケーキ'],
+    ['koohii', 'コーヒー'],
+    ['Sakkaa', 'サッカー'],
+    ['jaa', 'ジャー'],
+    ['shoo', 'ショー'],
+    ['choo', 'ちょー'],
+    ['keeki', 'けーき'],
+  ])('%s is correct against %s', (given, text) => {
+    expect(check(given, word(text))).toEqual(CORRECT);
+  });
+
+  it('accepts a long vowel spelling inside a sentence tile', () => {
+    const ex = exercise([ja('ケーキを食べる', t('ケーキ'), t('を'), t('食べる', 'たべる'))]);
+    expect(check('keekiotaberu', ex)).toEqual(CORRECT);
+    expect(check('keekiwotaberu', ex)).toEqual(CORRECT);
+    expect(check('kekiotaberu', ex)).toEqual(WRONG);
+  });
+
+  it('keeps the vowel exact: keki is not ケーキ', () => {
+    expect(check('keki', keeki)).toEqual(WRONG);
+  });
+
+  it('does not fold ー for kana-typed answers', () => {
+    expect(check('ケエキ', keeki)).toEqual(WRONG);
+  });
+
+  it('leaves ー after ん alone', () => {
+    const nn = word('ンー');
+    expect(check('n-', nn)).toEqual(CORRECT);
+    expect(check('nn', nn)).toEqual(WRONG);
+  });
+});

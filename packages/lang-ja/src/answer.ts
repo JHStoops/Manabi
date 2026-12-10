@@ -23,6 +23,21 @@ const isJapanese = (text: string) => JAPANESE.test(text);
 export const toHiragana = (text: string) =>
   text.replace(/[ァ-ヶ]/g, (k) => String.fromCodePoint(k.codePointAt(0)! - 0x60));
 
+// FR-142: romaji spells ー as the vowel again (keeki), so folding ー to that vowel on both sides matches ke-ki, keeki and ケーキ.
+// shortcut: おう/えい spellings (kouhii) are not accepted; upgrade with a word list if learners need them.
+const VOWELS = [
+  'ぁあかがさざただなはばぱまゃやらゎわ',
+  'ぃいきぎしじちぢにひびぴみり',
+  'ぅうくぐすずつづぬふぶぷむゅゆるゔ',
+  'ぇえけげせぜてでねへべぺめれ',
+  'ぉおこごそぞとどのほぼぽもょよろを',
+];
+const foldRomaji = (text: string) =>
+  toHiragana(text).replace(/([ぁ-ゖ])ー/g, (m, k: string) => {
+    const v = VOWELS.findIndex((row) => row.includes(k));
+    return v < 0 ? m : k + 'あいうえお'[v];
+  });
+
 /**
  * Japanese: width folded (NFKC), romaji converted to hiragana, punctuation and spaces removed.
  * Kana stay as written: hiragana and katakana are not folded into each other.
@@ -57,7 +72,7 @@ function spellsTiles(given: string, tiles: readonly Tile[], romaji: boolean): bo
     const spoken = PARTICLE_SOUNDS[surface];
     if (spoken) forms.push(spoken);
     return forms
-      .map((f) => (romaji ? toHiragana : (s: string) => s)(normalizeJapanese(f)))
+      .map((f) => (romaji ? foldRomaji : (s: string) => s)(normalizeJapanese(f)))
       .some((f) => f !== '' && given.startsWith(f, pos) && match(i + 1, pos + f.length));
   };
   return tiles.length > 0 && match(0, 0);
@@ -106,7 +121,7 @@ export function checkAnswer(
 
   // Romaji has no script, so it is compared with both kana folded to hiragana.
   const romaji = LATIN.test(given.normalize('NFKC'));
-  const fold = romaji ? toHiragana : (s: string) => s;
+  const fold = romaji ? foldRomaji : (s: string) => s;
   const ja = fold(normalizeJapanese(given));
   const jaMatch = japanese.some(
     (a) =>
