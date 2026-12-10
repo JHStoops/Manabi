@@ -84,12 +84,12 @@ describeWithDb('XP ledger', () => {
   it('awards 10 + 5 for a new lesson, then 5 for each replay (FR-055)', async () => {
     const { userId, courseId } = await enrolled();
     const { lessonId } = await seedLesson(pool(), courseId);
-    expect(await awardLessonXp(pool(), userId, lessonId, 95)).toEqual({
+    expect(await awardLessonXp(pool(), userId, lessonId, 95, 'vocabulary')).toEqual({
       xpEarned: 15,
       totalXp: 15,
       level: 1,
     });
-    expect(await awardLessonXp(pool(), userId, lessonId, 100)).toEqual({
+    expect(await awardLessonXp(pool(), userId, lessonId, 100, 'vocabulary')).toEqual({
       xpEarned: 5,
       totalXp: 20,
       level: 1,
@@ -103,17 +103,28 @@ describeWithDb('XP ledger', () => {
     );
   });
 
+  it('awards a unit_review lesson 20 on first completion, with no bonus, then 5 per replay (FR-160)', async () => {
+    const { userId, courseId } = await enrolled();
+    const { lessonId } = await seedLesson(pool(), courseId);
+    expect((await awardLessonXp(pool(), userId, lessonId, 100, 'unit_review')).xpEarned).toBe(20);
+    expect((await awardLessonXp(pool(), userId, lessonId, 100, 'unit_review')).xpEarned).toBe(5);
+    expect(await query(pool(), `SELECT reason, amount FROM xp_events ORDER BY id`)).toEqual([
+      { reason: 'unit_review', amount: 20 },
+      { reason: 'lesson_replay', amount: 5 },
+    ]);
+  });
+
   it('awards first-completion XP once when the same lesson completes concurrently', async () => {
     const { userId, courseId } = await enrolled();
     const { lessonId } = await seedLesson(pool(), courseId);
     // The first transaction stays open after its award; the second starts meanwhile.
     const first = withTransaction(pool(), async (client) => {
-      await awardLessonXp(client, userId, lessonId, 100);
+      await awardLessonXp(client, userId, lessonId, 100, 'vocabulary');
       await sleep(300);
     });
     await sleep(50);
     const second = withTransaction(pool(), (client) =>
-      awardLessonXp(client, userId, lessonId, 100),
+      awardLessonXp(client, userId, lessonId, 100, 'vocabulary'),
     );
     await Promise.all([first, second]);
 

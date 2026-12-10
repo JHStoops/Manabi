@@ -76,9 +76,9 @@ describeWithDb('lesson completion API', () => {
     );
     const lessons = await sql<{ id: number; key: string }>(
       `INSERT INTO lessons (unit_id, key, position, type, title, status)
-       VALUES ($1, 'a', 0, 'unit_review', 'a', 'published'),
-              ($1, 'b', 1, 'unit_review', 'b', 'published'),
-              ($2, 'c', 0, 'unit_review', 'c', 'published')
+       VALUES ($1, 'a', 0, 'vocabulary', 'a', 'published'),
+              ($1, 'b', 1, 'vocabulary', 'b', 'published'),
+              ($2, 'c', 0, 'vocabulary', 'c', 'published')
        RETURNING id, key`,
       [units[0]!.id, units[1]!.id],
     );
@@ -148,6 +148,25 @@ describeWithDb('lesson completion API', () => {
               (SELECT count(*)::int FROM idempotency_keys) AS keys,
               (SELECT count(*)::int FROM lesson_sessions) AS sessions`,
     ).then((rows) => rows[0]);
+
+  it('awards a unit_review lesson 20 XP on first completion (no bonus) and 5 on replay (FR-160)', async () => {
+    const { courseId, lesson } = await seed();
+    const { session } = await learner('aiko', courseId);
+    await sql(`UPDATE lessons SET type = 'unit_review' WHERE id = $1`, [lesson.a]);
+    const first = await complete(await start(lesson.a!, session), session, {
+      responses: responses(),
+    });
+    expect(first.json<LessonCompletion>()).toMatchObject({ xpEarned: 20, totalXp: 20 });
+    const replay = await complete(await start(lesson.a!, session), session, {
+      responses: responses(),
+    });
+    expect(replay.statusCode).toBe(200);
+    // The base amounts; a perfect first completion also starts a booster that scales the replay.
+    expect(await sql(`SELECT reason, base_amount FROM xp_events ORDER BY id`)).toEqual([
+      { reason: 'unit_review', base_amount: 20 },
+      { reason: 'lesson_replay', base_amount: 5 },
+    ]);
+  });
 
   it('re-grades responses, ignoring client correctness, and records the completion (FR-051, FR-053)', async () => {
     const { courseId, lesson } = await seed();

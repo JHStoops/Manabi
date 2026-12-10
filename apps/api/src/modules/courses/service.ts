@@ -313,7 +313,8 @@ export async function grantEarnedBoosters(
 
 /**
  * FR-055, FR-160: XP for completing a lesson. The first completion earns new-lesson XP (plus the
- * accuracy bonus at 90% or better before the retry round); every later one earns replay XP.
+ * accuracy bonus at 90% or better before the retry round); every later one earns replay XP. A
+ * unit_review lesson's first completion earns `unit_review` XP instead, with no bonus (FR-160).
  * Which one is decided from the ledger, so it does not depend on when the caller writes
  * lesson_progress. Called inside the lesson-completion transaction (#37). `accuracy` is a whole
  * percentage, 0 to 100 (not a fraction), measured before the retry round.
@@ -323,19 +324,22 @@ export async function awardLessonXp(
   userId: number,
   lessonId: number,
   accuracy: number,
+  lessonType: string,
   at?: Date,
 ): Promise<XpAward> {
   const courseId = await q.findLessonCourseId(db, lessonId);
   if (courseId === null) throw new AppError('not_found', 'Lesson not found');
   // Lock the enrollment before reading the ledger, so two concurrent completions of the same
-  // lesson cannot both see no lesson_new event; awardXp re-locks the row, which is a no-op.
+  // lesson cannot both see no first-completion event; awardXp re-locks the row, which is a no-op.
   if (!(await q.lockEnrollmentForAward(db, userId, courseId, at ?? new Date()))) {
     throw new AppError('conflict', 'Not enrolled in this course');
   }
-  const first = !(await q.hasXpEvent(db, userId, courseId, 'lesson_new', lessonId));
+  const isUnitReview = lessonType === 'unit_review';
+  const firstReason = isUnitReview ? 'unit_review' : 'lesson_new';
+  const first = !(await q.hasXpEvent(db, userId, courseId, firstReason, lessonId));
   let result: XpAward | undefined;
   let xpEarned = 0;
-  for (const reason of lessonXpReasons(first, accuracy)) {
+  for (const reason of lessonXpReasons(first, accuracy, isUnitReview)) {
     result = await awardXp(db, { userId, courseId, reason, refId: lessonId, at });
     xpEarned += result.xpEarned;
   }
