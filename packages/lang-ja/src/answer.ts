@@ -40,6 +40,13 @@ const foldLongVowel = (text: string) =>
   });
 const foldRomaji = (text: string) => foldLongVowel(toHiragana(text));
 
+// FR-143: folding is one-way for the learner. A vowel written out may stand for ー (keeki, ケエキ),
+// but a ー may only stand for a ー in the accepted text: おかーさん is wrong for おかあさん, and a ー
+// cannot reach into the next tile (o-kuru for を + おくる). Folding keeps both strings the same
+// length, so the unfolded strings line up position for position.
+const longVowelsAgree = (given: string, accepted: string) =>
+  [...given].every((c, i) => c !== 'ー' || accepted[i] === 'ー');
+
 /**
  * Japanese: width folded (NFKC), romaji converted to hiragana, punctuation and spaces removed.
  * Kana stay as written: hiragana and katakana are not folded into each other.
@@ -67,16 +74,29 @@ function normalizeEnglish(text: string): string {
  * folded to its vowel (see foldLongVowel). The
  * particles は, を and へ may be spelled as pronounced (wa/わ, o/お, e/え).
  */
-function spellsTiles(given: string, tiles: readonly Tile[], fold: (s: string) => string): boolean {
+function spellsTiles(
+  given: string,
+  folded: string,
+  tiles: readonly Tile[],
+  fold: (s: string) => string,
+): boolean {
   const match = (i: number, pos: number): boolean => {
-    if (i === tiles.length) return pos === given.length;
+    if (i === tiles.length) return pos === folded.length;
     const { surface, reading } = tiles[i]!;
     const forms = KANJI.test(surface) ? [surface, reading] : [surface];
     const spoken = PARTICLE_SOUNDS[surface];
     if (spoken) forms.push(spoken);
     return forms
-      .map((f) => fold(normalizeJapanese(f)))
-      .some((f) => f !== '' && given.startsWith(f, pos) && match(i + 1, pos + f.length));
+      .map((f) => normalizeJapanese(f))
+      .some((form) => {
+        const formFolded = fold(form);
+        return (
+          formFolded !== '' &&
+          folded.startsWith(formFolded, pos) &&
+          longVowelsAgree(given.slice(pos, pos + formFolded.length), form) &&
+          match(i + 1, pos + formFolded.length)
+        );
+      });
   };
   return tiles.length > 0 && match(0, 0);
 }
@@ -126,11 +146,15 @@ export function checkAnswer(
   // Romaji has no script, so it is compared with both kana folded to hiragana.
   const romaji = LATIN.test(given.normalize('NFKC'));
   const fold = romaji ? foldRomaji : foldLongVowel;
-  const ja = fold(normalizeJapanese(given));
-  const jaMatch = japanese.some(
-    (a) =>
-      fold(normalizeJapanese(a.text)) === ja || (!testsKanji && spellsTiles(ja, a.tiles, fold)),
-  );
+  const givenRaw = normalizeJapanese(given);
+  const ja = fold(givenRaw);
+  const jaMatch = japanese.some((a) => {
+    const acceptRaw = normalizeJapanese(a.text);
+    return (
+      (fold(acceptRaw) === ja && longVowelsAgree(givenRaw, acceptRaw)) ||
+      (!testsKanji && spellsTiles(givenRaw, ja, a.tiles, fold))
+    );
+  });
   const en = normalizeEnglish(given);
   if ((ja !== '' && jaMatch) || (en !== '' && english.includes(en))) return { result: 'correct' };
 
