@@ -23,6 +23,23 @@ const isJapanese = (text: string) => JAPANESE.test(text);
 export const toHiragana = (text: string) =>
   text.replace(/[ァ-ヶ]/g, (k) => String.fromCodePoint(k.codePointAt(0)! - 0x60));
 
+// FR-142: ー may be written as the vowel it lengthens (keeki, ケエキ, けえき), so both sides fold ー to
+// that vowel in its own script; ケエキ and ケーキ match, but けえき does not match ケーキ.
+// shortcut: おう/えい spellings (kouhii) are not accepted; upgrade with a word list if learners need them.
+const VOWELS = [
+  'ぁあかがさざただなはばぱまゃやらゎわ',
+  'ぃいきぎしじちぢにひびぴみり',
+  'ぅうくぐすずつづぬふぶぷむゅゆるゔ',
+  'ぇえけげせぜてでねへべぺめれ',
+  'ぉおこごそぞとどのほぼぽもょよろを',
+];
+const foldLongVowel = (text: string) =>
+  text.replace(/([ぁ-ゖァ-ヶ])ー/g, (m, k: string) => {
+    const v = VOWELS.findIndex((row) => row.includes(toHiragana(k)));
+    return v < 0 ? m : k + (k < 'ァ' ? 'あいうえお' : 'アイウエオ')[v];
+  });
+const foldRomaji = (text: string) => foldLongVowel(toHiragana(text));
+
 /**
  * Japanese: width folded (NFKC), romaji converted to hiragana, punctuation and spaces removed.
  * Kana stay as written: hiragana and katakana are not folded into each other.
@@ -46,10 +63,11 @@ function normalizeEnglish(text: string): string {
 
 /**
  * True when `given` spells the tiles in order, each word as written or, for a word with kanji, in
- * kana (its hiragana reading). Romaji input is compared with kana folded to hiragana. The
+ * kana (its hiragana reading). Romaji input is compared with kana folded to hiragana, and ー is
+ * folded to its vowel (see foldLongVowel). The
  * particles は, を and へ may be spelled as pronounced (wa/わ, o/お, e/え).
  */
-function spellsTiles(given: string, tiles: readonly Tile[], romaji: boolean): boolean {
+function spellsTiles(given: string, tiles: readonly Tile[], fold: (s: string) => string): boolean {
   const match = (i: number, pos: number): boolean => {
     if (i === tiles.length) return pos === given.length;
     const { surface, reading } = tiles[i]!;
@@ -57,7 +75,7 @@ function spellsTiles(given: string, tiles: readonly Tile[], romaji: boolean): bo
     const spoken = PARTICLE_SOUNDS[surface];
     if (spoken) forms.push(spoken);
     return forms
-      .map((f) => (romaji ? toHiragana : (s: string) => s)(normalizeJapanese(f)))
+      .map((f) => fold(normalizeJapanese(f)))
       .some((f) => f !== '' && given.startsWith(f, pos) && match(i + 1, pos + f.length));
   };
   return tiles.length > 0 && match(0, 0);
@@ -93,7 +111,8 @@ export function normalizeAnswer(text: string, context: AnswerContext): string {
 
 /**
  * Checks a typed answer against an accept list. Japanese entries also accept each word's kana
- * spelling unless the exercise tests the kanji; romaji input matches either kana script. English
+ * spelling unless the exercise tests the kanji; romaji input matches either kana script. ー may be
+ * written as the vowel it lengthens (ケエキ for ケーキ), in the same script. English
  * entries forgive a one-letter typo as a near-miss.
  */
 export function checkAnswer(
@@ -106,11 +125,11 @@ export function checkAnswer(
 
   // Romaji has no script, so it is compared with both kana folded to hiragana.
   const romaji = LATIN.test(given.normalize('NFKC'));
-  const fold = romaji ? toHiragana : (s: string) => s;
+  const fold = romaji ? foldRomaji : foldLongVowel;
   const ja = fold(normalizeJapanese(given));
   const jaMatch = japanese.some(
     (a) =>
-      fold(normalizeJapanese(a.text)) === ja || (!testsKanji && spellsTiles(ja, a.tiles, romaji)),
+      fold(normalizeJapanese(a.text)) === ja || (!testsKanji && spellsTiles(ja, a.tiles, fold)),
   );
   const en = normalizeEnglish(given);
   if ((ja !== '' && jaMatch) || (en !== '' && english.includes(en))) return { result: 'correct' };
