@@ -209,6 +209,19 @@ Like counters, nothing is locked: the mode is recommended from an early unit of 
 
 Each picked form not learned yet starts the session with its formation table as a teaching card (one row per verb and adjective class, with an example), and the intro shows the dismissible "beyond where you are on your path" note when the path teaches the form further on. The session earns drill XP and, like counters, never adds review entries, moves review stages or completes path lessons. Starting again within 24 hours with the same forms resumes the session; a different pick starts a new one.
 
+**Loanwords from English practice**
+
+Japanese has thousands of words borrowed from English (外来語, gairaigo), written in katakana and reshaped to Japanese sounds: コーヒー coffee, パソコン personal computer, エレベーター elevator. Many are easy wins for an English speaker once the sound changes are familiar; some are false friends whose meaning moved away from the English (マンション is a condominium, not a mansion; クレーム is a complaint, not a claim; コンセント is a power outlet). The Library's "Practice" list offers "Loanwords from English (外来語)" for Japanese (FR-255).
+
+The plugin carries a curated list of over 500 loanwords in categories (food and drink, home, clothing, technology, sports and leisure, transport and places, work and school, everyday words, and made-in-Japan English and false friends), each with its accepted English meanings, accepted katakana spellings (コンピューター or コンピュータ) and, for a false friend, the English it was made from. A session practises 5 words at random, each in 2 of these exercises:
+
+- type the meaning of a katakana word in English ("What does コーヒー mean?" → coffee);
+- write an English word in katakana, typed in romaji or kana ("Write "coffee" in katakana" → コーヒー; any word with that meaning is right, so パソコン answers "computer"); a false friend is asked by its English source and meaning;
+- choose the meaning of a katakana word from 4, the distractors from the same category; a false friend's English source is one of them, so the trap is taught (マンション: "mansion" is wrong);
+- choose the katakana word for an English meaning from 4.
+
+A learner who has not reached the last katakana unit sees a teaching card for each of the session's words first (the katakana, its hiragana reading, the meaning and, for a false friend, its English source) and the dismissible beyond-your-path note. Nothing is locked. Like the other practice modes, each completed session earns drill XP (5 XP) and adds no review entries, review answers or path progress.
+
 ## 7. Reviews
 
 Every item taught in a lesson enters a fixed-interval spaced-repetition ladder; answering correctly moves it up a stage, answering wrongly moves it down (PR-40 to PR-43).

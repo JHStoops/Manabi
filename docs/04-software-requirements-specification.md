@@ -118,6 +118,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-246 | Offer the practice modes the active course's language plugin defines (Japanese counters, for example), each as a Library entry with the plugin's title and description, and none for a course whose plugin defines none; a mode starts a 10-exercise session of exercises the plugin generates, is never locked, and a dismissible note says where the path recommends it when the learner has not reached that unit; the session earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
 | FR-247 | Offer Japanese a practice mode for numbers, prices, clock times and dates: reading numbers up to 99,999,999 grouped by 万, prices in yen, times with 午前/午後, 時, 半 and 分, months, days of the month and days of the week, with their sound changes and irregular readings; exercises read a written value in kana, say an English time, date or weekday in Japanese (kanji and numeral forms or kana), and choose a reading against near-misses, with a teaching card per sub-skill | PR-21 | v1.0 |
 | FR-249 | Offer conjugation practice as a Japanese practice mode with a form picker: the plugin lists the forms (each with its label, the grammar point that teaches it and the item types it applies to); the picker ticks the forms whose grammar point the learner has learned and lets any other form be ticked; a 10-exercise session asks forward EX-10 exercises (verb or adjective and form, type the conjugation) on the learner's learned verbs and adjectives, topped up with unlearned ones shown with their meaning; each picked form not learned yet is taught first by its formation table, with the beyond-the-path note; a wrong answer shows the rule; the session resumes only for the same pick, earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
+| FR-255 | Offer Japanese a practice mode for loanwords from English (外来語): a curated list of at least 400 katakana loanwords in categories, each with its accepted English meanings, accepted katakana spellings and, for a false friend, the English it was made from; a 10-exercise session practises 5 words, each in 2 different exercises (type the meaning in English, write the English in katakana, choose the meaning, choose the katakana word), with choice distractors from the word's category that share no meaning with it and a false friend's English source as a distractor; a teaching card per word is shown when the learner has not reached the last katakana unit; the session earns drill XP and writes no review answers, review entries or path progress | PR-21 | v1.0 |
 
 ### 3.6 Vocabulary and library
 
@@ -355,7 +356,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-14 | Kanji dictionary | FR-075, FR-248 |
 | PR-15 | Personal notes | FR-076 |
 | PR-20 | Grammar explanations | FR-090 |
-| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-247, FR-249, FR-252 |
+| PR-21 | Grammar drills | FR-043, FR-091, FR-094, FR-246, FR-247, FR-249, FR-252, FR-255 |
 | PR-22 | Grammar reference | FR-092 |
 | PR-23 | Tap-to-define words | FR-093, FR-238, DR-12 |
 | PR-23 | Graded short stories for reading | FR-253 |

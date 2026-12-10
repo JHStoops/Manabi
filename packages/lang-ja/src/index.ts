@@ -5,6 +5,7 @@ import { characterPractice } from './characterPractice';
 import { convertInput } from './convertInput';
 import { conjugationMode } from './conjugationPractice';
 import { countersMode } from './counters';
+import { loanwordsMode } from './loanwords';
 import { numbersMode } from './numbers';
 import { tileForms, wantedForms } from './coverage';
 import { detectGrammar } from './grammar';
@@ -82,8 +83,8 @@ export const japanese: LanguagePlugin = {
   tileForms,
   detectGrammar,
   // #290: counter practice; #292: numbers, prices, times and dates; FR-249 (#289): conjugation
-  // practice.
-  practiceModes: [countersMode, numbersMode, conjugationMode],
+  // practice; #425: loanwords from English.
+  practiceModes: [countersMode, numbersMode, conjugationMode, loanwordsMode],
   characterPractice,
   // FR-248: radical names and meanings for study by component.
   componentInfo,
