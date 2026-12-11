@@ -330,3 +330,46 @@ describe('romaji long vowels (FR-142, #372)', () => {
     expect(check('nn', nn)).toEqual(WRONG);
   });
 });
+
+describe('long vowel direction (FR-143, #423)', () => {
+  const word = (text: string, reading = text) => exercise([ja(text, t(text, reading))]);
+  const okaasan = word('おかあさん');
+  const cake = word('ケーキ');
+  const check = (given: string, ex: Exercise) =>
+    checkAnswer(given, (ex.payload as { accept: AnswerText[] }).accept, false);
+
+  // A vowel written out may stand for ー, never the other way: おかーさん does not spell おかあさん.
+  it.each([
+    ['oka-san', okaasan],
+    ['おかーさん', okaasan],
+  ])('%s is wrong for おかあさん: ー stands only for a ー in the answer', (given, ex) => {
+    expect(check(given, ex)).toEqual(WRONG);
+  });
+
+  it('still accepts the vowel written out for ー', () => {
+    expect(check('okaasan', okaasan)).toEqual(CORRECT);
+    expect(check('keeki', cake)).toEqual(CORRECT);
+    expect(check('ケエキ', cake)).toEqual(CORRECT);
+    expect(check('ke-ki', cake)).toEqual(CORRECT);
+  });
+
+  it('keeps ー where the accepted answer has one', () => {
+    expect(check('おかーさん', word('おかーさん'))).toEqual(CORRECT);
+    expect(check('ケーキ', cake)).toEqual(CORRECT);
+  });
+
+  // The vowel of one tile cannot be written as the ー of the tile after it (を + おくる).
+  it.each([['o-kuru'], ['okuru'], ['をくる']])(
+    '%s is wrong for をおくる: a ー does not cross a tile boundary',
+    (given) => {
+      const send = exercise([ja('をおくる', t('を'), t('おくる'))]);
+      expect(check(given, send)).toEqual(WRONG);
+    },
+  );
+
+  it('keeps a ー inside its own tile', () => {
+    const sentence = exercise([ja('ケーキを食べる', t('ケーキ'), t('を'), t('食べる', 'たべる'))]);
+    expect(check('ke-kiotaberu', sentence)).toEqual(CORRECT);
+    expect(check('keekiotaberu', sentence)).toEqual(CORRECT);
+  });
+});
