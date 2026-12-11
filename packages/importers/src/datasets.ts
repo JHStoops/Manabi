@@ -24,8 +24,8 @@ export const datasets = {
     licence: 'CC BY-SA 4.0',
     attribution: 'JMdict, Electronic Dictionary Research and Development Group (EDRDG)',
     homepage: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project',
-    // http: https://ftp.edrdg.org fails the TLS handshake.
-    urls: ['http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz'],
+    // www.edrdg.org serves the same file over https; ftp.edrdg.org fails the TLS handshake.
+    urls: ['https://www.edrdg.org/pub/Nihongo/JMdict_e.gz'],
   },
   kanjivg: {
     licence: 'CC BY-SA 3.0',
