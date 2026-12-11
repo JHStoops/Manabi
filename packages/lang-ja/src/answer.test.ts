@@ -228,6 +228,7 @@ describe('romajiToHiragana', () => {
     ['xtsu ltu xa la xyo', 'っ っ ぁ ぁ ょ'],
     ['fa vi dhi thi', 'ふぁ ゔぃ でぃ てぃ'],
     ['ra-men', 'らーめん'],
+    ['tempura shimbun sambon', 'てんぷら しんぶん さんぼん'],
     ['q', 'q'],
   ])('%s', (romaji, kana) => {
     expect(romajiToHiragana(romaji)).toBe(kana);

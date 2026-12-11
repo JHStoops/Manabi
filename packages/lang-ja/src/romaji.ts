@@ -58,6 +58,11 @@ export function romajiToHiragana(text: string): string {
       i += next === "'" || (next === 'n' && !startsSyllable(s[i + 2])) ? 2 : 1;
       continue;
     }
+    if (ch === 'm' && (next === 'b' || next === 'p' || next === 'm')) {
+      out += 'ん'; // Hepburn: m before b/p/m (tempura, shimbun)
+      i += 1;
+      continue;
+    }
     if (/[bcdfghjkmprstvwz]/.test(ch) && (next === ch || (ch === 't' && next === 'c'))) {
       out += 'っ'; // doubled consonant (kitte), or "tch" (matcha)
       i += 1;
