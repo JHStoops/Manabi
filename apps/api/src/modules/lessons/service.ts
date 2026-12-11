@@ -1128,10 +1128,13 @@ export async function completeTestOut(
       const unit = await q.findUnit(client, session.unit_id);
       if (!unit) throw new AppError('not_found', 'Unit not found');
       const { exercises } = testOutStateSchema.parse(session.state);
-      const accuracy = accuracyOf(
-        gradeAll(exercises, body.responses, languagePlugins.get(unit.plugin)),
-      );
-      const passed = accuracy >= TEST_OUT_PASS_ACCURACY;
+      const graded = gradeAll(exercises, body.responses, languagePlugins.get(unit.plugin));
+      const accuracy = accuracyOf(graded);
+      // #382: pass on the exact ratio; the rounded accuracy is for display (11/13 rounds to 85).
+      const answered = graded.filter((g) => g !== null);
+      const passed =
+        answered.length > 0 &&
+        answered.filter(Boolean).length * 100 >= TEST_OUT_PASS_ACCURACY * answered.length;
 
       const xp = await recordTestOut(client, {
         userId,

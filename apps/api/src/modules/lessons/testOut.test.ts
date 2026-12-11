@@ -245,6 +245,27 @@ describeWithDb('unit test-out API', () => {
     expect(await sql(`SELECT 1 FROM boosters`)).toEqual([]);
   });
 
+  it('fails at 84.6% even though it rounds to 85% (#382)', async () => {
+    const { courseId, unit } = await seed();
+    const { session } = await learner('aiko', courseId);
+    const { id } = (await start(unit.u1!, session)).json<TestOutSession>();
+    // The last 7 exercises become listening ones the learner skips: 11 of 13 answered right.
+    const [row] = await sql<{ state: { exercises: { type: string }[] } }>(
+      `SELECT state FROM lesson_sessions WHERE id = $1`,
+      [id],
+    );
+    row!.state.exercises.slice(13).forEach((e) => (e.type = 'dictation'));
+    await sql(`UPDATE lesson_sessions SET state = $2 WHERE id = $1`, [id, row!.state]);
+
+    const payload = responses(11).map((r, i) => (i < 13 ? r : { skipped: true }));
+    const response = await complete(id, session, { responses: payload });
+    expect(response.json<TestOutCompletion>()).toMatchObject({
+      accuracy: 85,
+      passed: false,
+      xpEarned: 0,
+    });
+  });
+
   it('applies a repeated Idempotency-Key once and replays the first response (FR-052)', async () => {
     const { courseId, unit } = await seed();
     const { session } = await learner('aiko', courseId);
