@@ -24,7 +24,6 @@ export interface Config {
   port: number;
   publicUrl: string;
   databaseUrl: string;
-  sessionSecret: string;
   /** Folder for user-visible media (audio, images); may be a separate HDD mount. */
   mediaDir: string;
   /** IF-09: base URL of the Kokoro-FastAPI TTS engine, on the internal network only. */
@@ -111,7 +110,6 @@ const envSchema = z
       .refine((v) => !v || /^postgres(ql)?:\/\//.test(v), {
         message: 'Expected a postgres:// connection URL',
       }),
-    SESSION_SECRET: optionalText,
     MEDIA_DIR: z.string().min(1).default('./media'),
     TTS_URL: z.string().url().default('http://localhost:8880'),
     WEB_DIST_DIR: optionalText,
@@ -165,13 +163,6 @@ const envSchema = z
       });
     }
     if (env.NODE_ENV === 'production') {
-      if (env.SESSION_SECRET.length < 32) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: ['SESSION_SECRET'],
-          message: 'Required in production: at least 32 characters (openssl rand -hex 32)',
-        });
-      }
       // NFR-11: all traffic uses HTTPS, terminated by Nginx Proxy Manager.
       if (!env.PUBLIC_URL.startsWith('https://')) {
         ctx.addIssue({
@@ -204,7 +195,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     port: e.PORT,
     publicUrl: e.PUBLIC_URL,
     databaseUrl: e.DATABASE_URL ?? '',
-    sessionSecret: e.SESSION_SECRET,
     mediaDir: e.MEDIA_DIR,
     ttsUrl: e.TTS_URL,
     webDistDir: e.WEB_DIST_DIR,

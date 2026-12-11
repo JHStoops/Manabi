@@ -2,7 +2,6 @@ import { FixedLadderScheduler } from '@manabi/core';
 import { ConfigError, loadConfig } from './config';
 
 const DB = 'postgres://manabi:pw@db:5432/manabi';
-const SECRET = 'a'.repeat(64);
 
 describe('loadConfig', () => {
   it('fills defaults', () => {
@@ -12,7 +11,6 @@ describe('loadConfig', () => {
       port: 3000,
       publicUrl: 'http://localhost:3000',
       databaseUrl: '',
-      sessionSecret: '',
       mediaDir: './media',
       ttsUrl: 'http://localhost:8880',
       webDistDir: '',
@@ -30,6 +28,11 @@ describe('loadConfig', () => {
     });
   });
 
+  it('ignores a leftover SESSION_SECRET in an old .env', () => {
+    const env = { NODE_ENV: 'production', DATABASE_URL: DB, PUBLIC_URL: 'https://m.example.com' };
+    expect(loadConfig({ ...env, SESSION_SECRET: 'old' })).toEqual(loadConfig(env));
+  });
+
   it('reads SMTP settings and needs a From address with a host (IF-10)', () => {
     expect(
       loadConfig({ NODE_ENV: 'test', SMTP_HOST: 'mail', SMTP_FROM: 'manabi@example.com' }).smtp,
@@ -43,7 +46,6 @@ describe('loadConfig', () => {
       PORT: '8080',
       PUBLIC_URL: 'https://manabi.example.com',
       DATABASE_URL: DB,
-      SESSION_SECRET: SECRET,
       MEDIA_DIR: '/media',
       LOG_LEVEL: 'warn',
       LEVEL_CEILING: 'N2',
@@ -53,7 +55,6 @@ describe('loadConfig', () => {
       nodeEnv: 'production',
       port: 8080,
       databaseUrl: DB,
-      sessionSecret: SECRET,
       logLevel: 'warn',
       levelCeiling: 'N2',
     });
@@ -126,13 +127,8 @@ describe('loadConfig', () => {
     ['a bad refresher stage', { NODE_ENV: 'test', REFRESHER_MAX_STAGE: '9' }, 'REFRESHER_MAX'],
     ['a bad LEVEL_CEILING', { NODE_ENV: 'test', LEVEL_CEILING: 'N 2' }, 'LEVEL_CEILING'],
     [
-      'a short production secret',
-      { NODE_ENV: 'production', DATABASE_URL: DB, PUBLIC_URL: 'https://m.example.com' },
-      'SESSION_SECRET',
-    ],
-    [
       'an http production URL',
-      { NODE_ENV: 'production', DATABASE_URL: DB, SESSION_SECRET: SECRET, PUBLIC_URL: 'http://m' },
+      { NODE_ENV: 'production', DATABASE_URL: DB, PUBLIC_URL: 'http://m' },
       'PUBLIC_URL: Must be an https:// URL in production',
     ],
   ])('fails fast on %s', (_label, env, message) => {
@@ -146,7 +142,6 @@ describe('loadConfig', () => {
       loadConfig({
         NODE_ENV: 'production',
         DATABASE_URL: 'mysql://root:hunter2@db',
-        SESSION_SECRET: 'short-sekrit',
       });
     } catch (err) {
       error = err;
@@ -155,8 +150,6 @@ describe('loadConfig', () => {
     const message = (error as Error).message;
     expect(message).toMatch(/^Invalid configuration:/);
     expect(message).toContain('DATABASE_URL');
-    expect(message).toContain('SESSION_SECRET');
     expect(message).not.toContain('hunter2');
-    expect(message).not.toContain('short-sekrit');
   });
 });

@@ -49,7 +49,7 @@ Add a Proxy Host: domain = your `PUBLIC_URL` host, forward to the LXC's IP on `A
 
 The app trusts the proxy's `X-Forwarded-*` headers (`TRUST_PROXY`). The default, `1`, trusts one hop (Nginx Proxy Manager), so the client address is the one the proxy saw and clients cannot spoof it. Better: set `TRUST_PROXY` to Nginx Proxy Manager's IP address, so other machines on the LAN that can reach `APP_PORT` cannot fake `X-Forwarded-Proto` or their address either. Point an uptime monitor at `GET /api/v1/healthz`: 200 when the API and database are up, 503 when the database is unreachable. The `app` service's Compose healthcheck uses the same endpoint.
 
-The app refuses to start with an invalid `.env` and names each problem (for example a missing `SESSION_SECRET`).
+The app refuses to start with an invalid `.env` and names each problem (for example a malformed `DATABASE_URL`). `SESSION_SECRET` is no longer used; an old `.env` that still sets it is ignored.
 
 ## Backups
 
@@ -60,7 +60,7 @@ The app refuses to start with an invalid `.env` and names each problem (for exam
 
 ## Restore
 
-1. On a fresh LXC, do Setup steps 1 to 3 with the old `.env` (same `POSTGRES_PASSWORD` and `SESSION_SECRET`).
+1. On a fresh LXC, do Setup steps 1 to 3 with the old `.env` (same `POSTGRES_PASSWORD`).
 2. Restore `DUMPS_DIR` and `MEDIA_DIR` from Backrest to the paths in `.env`.
 3. From the `deploy` folder: `./restore.sh <path to manabi-YYYYMMDD-HHMMSS.sql.gz>`. It starts the database, replaces the `manabi` database with the dump and starts the stack; the app applies any newer migrations.
 4. Check `GET /api/v1/healthz` returns 200 and sign in.

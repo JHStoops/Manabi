@@ -318,7 +318,6 @@ describeWithDb('auth API', () => {
         NODE_ENV: 'production',
         DATABASE_URL: 'postgres://unused/x',
         PUBLIC_URL: 'https://manabi.example.com',
-        SESSION_SECRET: 's'.repeat(32),
         LOG_LEVEL: 'silent',
       });
       const response = await login(app, { identifier: 'learner', password: PASSWORD });

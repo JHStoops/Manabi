@@ -5,7 +5,7 @@ import { createHash, randomBytes } from 'node:crypto';
  * base64url characters and stored only as the lowercase hex SHA-256 of that string (the 64-hex
  * CHECK on every token_hash column).
  *
- * A plain hash, not an HMAC with SESSION_SECRET: the token already carries 256 bits of entropy,
+ * A plain hash, not an HMAC with a server secret: the token already carries 256 bits of entropy,
  * so a leaked database gives nothing to brute-force, and a plain digest keeps every session and
  * invite valid if the secret is ever rotated.
  */

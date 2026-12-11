@@ -357,7 +357,6 @@ describe('behind Nginx Proxy Manager', () => {
         NODE_ENV: 'production',
         LOG_LEVEL: 'silent',
         DATABASE_URL: 'postgres://manabi:manabi@127.0.0.1:1/manabi',
-        SESSION_SECRET: 'x'.repeat(64),
         PUBLIC_URL: 'https://manabi.example.com',
       },
     });

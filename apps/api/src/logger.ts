@@ -16,8 +16,6 @@ export const REDACT_PATHS = [
   '*.currentPassword',
   'token',
   '*.token',
-  'sessionSecret',
-  '*.sessionSecret',
   'databaseUrl',
   '*.databaseUrl',
   // pg's DatabaseError.detail quotes row values, e.g. "Key (email)=(a@b.c) already exists".
