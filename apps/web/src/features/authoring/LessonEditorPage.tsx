@@ -41,6 +41,8 @@ export default function LessonEditorPage() {
   };
   const [newType, setNewType] = useState(exerciseTypeIds()[0] ?? '');
   const [message, setMessage] = useState('');
+  // A move is computed from the last server state, so the pickers wait for each save.
+  const [busy, setBusy] = useState(false);
   const params = { path: { id: lessonId } };
 
   const load = () =>
@@ -53,10 +55,13 @@ export default function LessonEditorPage() {
 
   async function send(request: Promise<LessonEditor>) {
     setMessage('');
+    setBusy(true);
     try {
       setEditor(await request);
     } catch (err) {
       setMessage(apiErrorMessage(t, err));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -91,6 +96,7 @@ export default function LessonEditorPage() {
 
       <ItemPicker
         courseId={lesson.courseId}
+        busy={busy}
         items={editor.items}
         plugin={plugins.has(lesson.plugin) ? plugins.get(lesson.plugin) : undefined}
         sectionLevel={lesson.sectionLevel}
@@ -102,6 +108,7 @@ export default function LessonEditorPage() {
       <ItemPicker
         refreshers
         courseId={lesson.courseId}
+        busy={busy}
         items={editor.refreshers}
         plugin={plugins.has(lesson.plugin) ? plugins.get(lesson.plugin) : undefined}
         sectionLevel={lesson.sectionLevel}

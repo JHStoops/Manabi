@@ -93,6 +93,8 @@ export default function GrammarReferencePage() {
     };
   }, [api, activeCourseId, debouncedQ, t]);
 
+  if (activeCourseId === null) return <p>{t('grammar.noCourse')}</p>;
+
   const groups = new Map<string, LibraryItem[]>();
   for (const item of items ?? []) {
     const keys =
@@ -132,6 +134,7 @@ export default function GrammarReferencePage() {
         ))}
       </Controls>
       {problem && <p role="alert">{problem}</p>}
+      {items === null && !problem && <p>{t('app.loading')}</p>}
       {items?.length === 0 && <p>{t('grammar.none')}</p>}
       {ordered.map(([group, points]) => (
         <section key={group}>

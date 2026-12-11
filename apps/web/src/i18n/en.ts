@@ -309,6 +309,7 @@ export const en = {
   },
   // FR-090, FR-092: the grammar reference and point pages.
   grammar: {
+    noCourse: 'Choose a course on the Learn tab to see its grammar points.',
     title: 'Grammar',
     search: 'Search by pattern or meaning',
     groupBy: { level: 'By level', theme: 'By theme' },

@@ -65,6 +65,7 @@ function GrammarPoint() {
   useEffect(() => {
     let current = true;
     setItem(null);
+    setProblem(null);
     api.GET('/api/v1/items/{key}', { params: { path: { key } } }).then(
       (body) => current && setItem(body),
       (err: unknown) => current && setProblem(apiErrorMessage(t, err)),

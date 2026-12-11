@@ -84,7 +84,7 @@ export function AnswerReportsInbox() {
       {/* One live region, there from the start, so each outcome is announced. */}
       <p role="status">{message}</p>
       {error && <p role="alert">{error}</p>}
-      {reports?.length === 0 && <p>{t('authoring.reports.none')}</p>}
+      {reports?.length === 0 && !nextCursor && <p>{t('authoring.reports.none')}</p>}
       {reports && reports.length > 0 && (
         <ul>
           {reports.map((report) => {

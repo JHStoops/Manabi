@@ -46,7 +46,7 @@ const detail = (taught: [boolean, boolean]): TopicDetail => ({
 
 function mount(
   result: TopicDetail | Promise<never>,
-  { status = 'ready' as 'ready' | 'error', key = 'food' } = {},
+  { status = 'ready' as 'ready' | 'error' | 'none', key = 'food' } = {},
 ) {
   const api = {
     GET: jest.fn(() => (result instanceof Promise ? result : Promise.resolve(result))),
@@ -72,6 +72,13 @@ function mount(
 }
 
 describe('TopicPage', () => {
+  // #391: no active course ends loading with a message.
+  it('says so when there is no active course', async () => {
+    mount(detail([true, true]), { status: 'none' });
+    expect(await screen.findByText(/Choose a course/)).toBeTruthy();
+    expect(screen.queryByText('Loading…')).toBeNull();
+  });
+
   it('shows the words with their meanings and stages and links to practise the topic', async () => {
     const api = mount(detail([true, true]));
     await screen.findByRole('heading', { name: /Food/ });

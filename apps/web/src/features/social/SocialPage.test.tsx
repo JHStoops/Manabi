@@ -117,6 +117,16 @@ describe('SocialPage', () => {
     });
   });
 
+  // #391: a double tap must send one nudge, not a second that the server refuses.
+  it('sends a nudge once on a double tap', async () => {
+    const { post } = mount();
+    const nudge = await screen.findByRole('button', { name: 'Nice work: Ken' });
+    fireEvent.click(nudge);
+    fireEvent.click(nudge);
+    await screen.findByText('Nudge sent');
+    expect(post.mock.calls.filter(([url]) => url === '/api/v1/nudges')).toHaveLength(1);
+  });
+
   it('shows why a nudge was refused', async () => {
     const post = jest
       .fn()

@@ -32,7 +32,7 @@ export function SupplementaryWordsPanel() {
   useEffect(() => void load(), [load]);
 
   const levels = [...new Set(words.map((w) => w.level))].sort();
-  const shown = filter ? words.filter((w) => w.level === filter) : words;
+  const shown = filter && levels.includes(filter) ? words.filter((w) => w.level === filter) : words;
 
   function reset() {
     setEditing(null);
@@ -132,7 +132,10 @@ export function SupplementaryWordsPanel() {
       {message && <p role="status">{message}</p>}
       <label>
         {t('admin.wordLists.level')}{' '}
-        <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+        <select
+          value={levels.includes(filter) ? filter : ''}
+          onChange={(e) => setFilter(e.target.value)}
+        >
           <option value="">{t('admin.wordLists.allLevels')}</option>
           {levels.map((l) => (
             <option key={l} value={l}>

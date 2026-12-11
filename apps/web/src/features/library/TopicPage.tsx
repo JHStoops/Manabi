@@ -55,6 +55,7 @@ export default function TopicPage() {
   }, [api, key, t]);
 
   if (problem) return <p role="alert">{problem}</p>;
+  if (plugin === null && pluginStatus === 'none') return <p>{t('topics.noCourse')}</p>;
   if (pluginStatus === 'error') return <p role="alert">{t('app.courseLoadFailed')}</p>;
   if (!topic || !plugin) return <p>{t('app.loading')}</p>;
 

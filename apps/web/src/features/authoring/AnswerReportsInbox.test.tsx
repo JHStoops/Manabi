@@ -59,6 +59,14 @@ function show(pages: { items: AnswerReport[]; nextCursor: string | null }[], pos
 }
 
 describe('AnswerReportsInbox', () => {
+  // #391: an emptied first page with more behind it is not "no open reports".
+  it('does not say there are no reports while a next page exists', async () => {
+    show([{ items: [report(1)], nextCursor: 'c2' }]);
+    fireEvent.click(await screen.findByRole('button', { name: /Dismiss/ }));
+    await screen.findByRole('button', { name: 'Show more reports' });
+    expect(screen.queryByText('No open answer reports.')).toBeNull();
+  });
+
   it('lists open reports with the answer and the current accept list', async () => {
     const api = show([
       {

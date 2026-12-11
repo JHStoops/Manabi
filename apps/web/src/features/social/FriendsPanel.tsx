@@ -35,9 +35,11 @@ export function FriendsPanel() {
   async function nudge(friend: PublicProfile, kind: NudgeKind) {
     setMessage('');
     try {
-      await api.POST('/api/v1/nudges', { body: { toUserId: friend.id, kind } });
+      // Marked before the request so a double tap cannot send a second nudge.
       setNudged((ids) => [...ids, friend.id]);
+      await api.POST('/api/v1/nudges', { body: { toUserId: friend.id, kind } });
     } catch (err) {
+      setNudged((ids) => ids.filter((id) => id !== friend.id));
       setMessage(apiErrorMessage(t, err));
     }
   }

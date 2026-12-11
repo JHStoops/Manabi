@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ApiRequestError } from '@manabi/api-client';
 import type { ApiClient } from '@manabi/api-client';
@@ -103,6 +103,23 @@ describe('SupplementaryWordsPanel', () => {
     expect(api.DELETE).toHaveBeenCalledWith(`${SUPPLEMENTARY}/{id}`, {
       params: { path: { id: '2' } },
     });
+  });
+
+  // #391: removing the last word of the filtered level falls back to all levels.
+  it('shows the remaining words when the filtered level has no words left', async () => {
+    const api = fakeApi({ [SUPPLEMENTARY]: { words } });
+    api.DELETE.mockImplementation(() => {
+      api.GET.mockResolvedValue({ words: words.slice(0, 1) });
+      return Promise.resolve(undefined);
+    });
+    show(<SupplementaryWordsPanel />, api);
+    await screen.findByText('先生');
+    fireEvent.change(screen.getByLabelText('Level', { selector: 'select' }), {
+      target: { value: 'N4' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Remove 医者' }));
+    await waitFor(() => expect(screen.queryByText('医者')).toBeNull());
+    expect(await screen.findByText('先生')).toBeTruthy();
   });
 
   it('shows an API error', async () => {

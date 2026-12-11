@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
 import type { User } from '@manabi/core';
@@ -135,6 +135,22 @@ describe('GrammarReferencePage', () => {
   });
 });
 
+describe('GrammarReferencePage states', () => {
+  // #391: say so while loading and when no course is active.
+  it('shows loading, and a no-course message without an active course', async () => {
+    mount(<GrammarReferencePage />, () => new Promise(() => {}), '/library/grammar');
+    expect((await screen.findAllByText('Loading…')).length).toBeGreaterThan(0);
+    cleanup();
+    user.settings = learnerSettingsSchema.parse({ activeCourseId: null });
+    try {
+      mount(<GrammarReferencePage />, () => ({ items: [], nextCursor: null }), '/library/grammar');
+      await screen.findByText(/Choose a course/);
+    } finally {
+      user.settings = learnerSettingsSchema.parse({ activeCourseId: 3 });
+    }
+  });
+});
+
 describe('GrammarPointPage', () => {
   const detail = {
     ...point('ja:grammar:wa-desu', 'N5', 4, {
@@ -191,6 +207,25 @@ const detail0 = () => ({
 });
 
 describe('GrammarPointPage states', () => {
+  // #391: an error for one point must not stay when Back returns to a point that loads.
+  it('clears an earlier point error when the key changes', async () => {
+    const get = (url: string, opts?: unknown) => {
+      const key = (opts as { params: { path: { key: string } } }).params.path.key;
+      return key === 'gone' ? Promise.reject(new Error('missing')) : detail0();
+    };
+    mount(
+      <>
+        <GrammarPointPage />
+        <Link to="/library/grammar/ok">ok</Link>
+      </>,
+      get,
+      '/library/grammar/gone',
+    );
+    await screen.findByRole('alert');
+    fireEvent.click(screen.getByRole('link', { name: 'ok' }));
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+  });
+
   it('shows a not-yet-learned stub without optional blocks', async () => {
     const stub = { ...detail0(), stage: null, data: { pattern: 'Verb + はず' } };
     mount(<GrammarPointPage />, () => stub, '/library/grammar/ja:grammar:hazu');

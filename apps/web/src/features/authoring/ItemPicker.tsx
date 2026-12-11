@@ -17,6 +17,8 @@ export function ItemPicker(props: {
   plugin: LanguagePlugin | undefined;
   sectionLevel: string;
   onChange: (itemIds: number[]) => void;
+  /** A save is in flight: moves and removes wait, so none is computed from stale state. */
+  busy?: boolean;
   /** #270: the picker for refresher items instead of new items. */
   refreshers?: boolean;
 }) {
@@ -68,7 +70,7 @@ export function ItemPicker(props: {
               <Button
                 variant="secondary"
                 aria-label={t('authoring.moveUp', { title: item.key })}
-                disabled={i === 0}
+                disabled={i === 0 || props.busy}
                 onClick={() => move(i, i - 1)}
               >
                 {t('authoring.up')}
@@ -76,7 +78,7 @@ export function ItemPicker(props: {
               <Button
                 variant="secondary"
                 aria-label={t('authoring.moveDown', { title: item.key })}
-                disabled={i === ids.length - 1}
+                disabled={i === ids.length - 1 || props.busy}
                 onClick={() => move(i, i + 1)}
               >
                 {t('authoring.down')}
@@ -84,6 +86,7 @@ export function ItemPicker(props: {
               <Button
                 variant="secondary"
                 aria-label={t('lessonEditor.removeEntry', { label: item.key })}
+                disabled={props.busy}
                 onClick={() => props.onChange(ids.filter((id) => id !== item.id))}
               >
                 {t('lessonEditor.remove')}

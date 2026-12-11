@@ -355,6 +355,24 @@ describe('LessonEditorPage', () => {
     expect(await screen.findByRole('alert')).toBeTruthy();
   });
 
+  // #391: a second tap while the first move is saving must not be computed from the old order.
+  it('disables the item pickers while a move is saving (#391)', async () => {
+    const editor = { lesson, items: [water, fire], refreshers: [], exercises: [] };
+    let finish: (value: unknown) => void = () => {};
+    const api = {
+      GET: jest.fn(() => Promise.resolve(editor)),
+      PUT: jest.fn(() => new Promise((resolve) => (finish = resolve))),
+    };
+    page(api);
+    const section = (await screen.findByRole('heading', { name: 'New items' })).parentElement!;
+    const down = within(section).getByRole('button', { name: `Move ${water.key} down` });
+    fireEvent.click(down);
+    await waitFor(() => expect(down).toHaveProperty('disabled', true));
+    finish({ ...editor, items: [fire, water] });
+    const up = await within(section).findByRole('button', { name: `Move ${water.key} up` });
+    expect(up).toHaveProperty('disabled', false);
+  });
+
   it('keeps the blocked-word warning shown after the first save of a new exercise', async () => {
     const editor = {
       lesson: {
