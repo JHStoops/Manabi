@@ -57,6 +57,8 @@ describeSchema(
   [
     ['empty', ''],
     ['an unknown zone', 'Mars/Olympus_Mons'],
+    ['a positive offset', '+05:00'],
+    ['a compact offset', '-0300'],
   ],
 );
 

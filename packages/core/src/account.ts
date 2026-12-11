@@ -16,7 +16,8 @@ export const emailSchema = z
 
 /** An IANA time zone name such as 'Asia/Tokyo', checked against the runtime's zone database. */
 export const timeZoneSchema = z.string().refine((zone) => {
-  if (zone === '') return false;
+  // Offsets like '+05:00' pass Intl but Postgres reads them as POSIX (flipped sign): IANA names only.
+  if (zone !== 'UTC' && !zone.includes('/')) return false;
   try {
     new Intl.DateTimeFormat('en-US', { timeZone: zone });
     return true;
