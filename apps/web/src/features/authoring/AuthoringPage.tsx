@@ -45,7 +45,7 @@ export default function AuthoringPage() {
           </select>
         </label>
       )}
-      {courseId !== null && <CourseTreeEditor courseId={courseId} />}
+      {courseId !== null && <CourseTreeEditor key={`t${courseId}`} courseId={courseId} />}
       {courseId !== null && <ItemEditor key={courseId} courseId={courseId} />}
       {courseId !== null && <SentenceEditor key={`s${courseId}`} courseId={courseId} />}
       {/* FR-229: reports from every course, oldest first. */}
