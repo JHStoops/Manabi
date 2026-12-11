@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { createWriteStream } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { ReadableStream } from 'node:stream/web';
 import { createGunzip } from 'node:zlib';
+import { writeAtomic } from './writeAtomic';
 import { datasets } from './datasets';
 
 /**
@@ -34,9 +34,9 @@ async function main(): Promise<void> {
       const gz = url.endsWith('.gz');
       const file = join(dir, basename(url, gz ? '.gz' : ''));
       const body = Readable.fromWeb(res.body as ReadableStream);
-      await (gz
-        ? pipeline(body, createGunzip(), createWriteStream(file))
-        : pipeline(body, createWriteStream(file)));
+      await writeAtomic(file, (out) =>
+        gz ? pipeline(body, createGunzip(), out) : pipeline(body, out),
+      );
       // Node has no bzip2, so Tatoeba's exports are unpacked with the system tools.
       if (file.endsWith('.tar.bz2')) execFileSync('tar', ['-xjf', file, '-C', dir]);
       else if (file.endsWith('.bz2')) execFileSync('bunzip2', ['-kf', file]);
