@@ -34,3 +34,9 @@ export async function sendMail(smtp: SmtpConfig, mail: Mail): Promise<void> {
   });
   await transport.sendMail({ from: smtp.from, ...mail });
 }
+
+/** #388: what to log of a failed send. The whole error carries the rejected recipient's address. */
+export const mailErrorFields = (err: unknown) => {
+  const { code, responseCode } = err as { code?: string; responseCode?: number };
+  return { code, responseCode };
+};

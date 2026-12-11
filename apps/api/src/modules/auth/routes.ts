@@ -19,7 +19,7 @@ import {
   userSchema,
   z,
 } from '@manabi/core';
-import { sendMail } from '../../mailer';
+import { mailErrorFields, sendMail } from '../../mailer';
 import { clearSessionCookie, deliverSession, requireAuth, SESSION_COOKIE } from './guard';
 import { prepareDummyHash } from './passwords';
 import * as auth from './service';
@@ -167,7 +167,7 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
       // Sent after answering, so the response time does not reveal whether the account exists.
       if (mail && smtp) {
         sendMail(smtp, mail).catch((err: unknown) =>
-          request.log.error({ err }, 'password reset email not sent'),
+          request.log.error(mailErrorFields(err), 'password reset email not sent'),
         );
       }
       return reply.status(202).send(null);

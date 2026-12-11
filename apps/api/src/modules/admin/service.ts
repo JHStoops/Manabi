@@ -17,7 +17,7 @@ import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
 import type { JobQueue } from '../../jobs/queue';
 import type { Logger } from '../../logger';
-import { sendMail } from '../../mailer';
+import { mailErrorFields, sendMail } from '../../mailer';
 import { deleteSessionsOfUser } from '../auth/queries';
 import type { InviteRow } from '../auth/rows';
 import type { ScopedUserId } from '../auth/service';
@@ -150,7 +150,7 @@ export async function createInvite(
       });
       emailed = true;
     } catch (err) {
-      options.log.error({ err }, 'invite email not sent');
+      options.log.error(mailErrorFields(err), 'invite email not sent');
     }
   }
   return { invite: toInvite({ ...invite, expired: false }), link, emailed };

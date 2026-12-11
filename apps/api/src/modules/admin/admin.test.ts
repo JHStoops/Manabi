@@ -39,12 +39,24 @@ interface Received {
 }
 
 /** A local SMTP server that keeps what it receives. */
-async function startSmtp(): Promise<{ port: number; received: Received[]; stop: () => void }> {
+async function startSmtp(
+  rejectRcpt = false,
+): Promise<{ port: number; received: Received[]; stop: () => void }> {
   const received: Received[] = [];
   const server = new SMTPServer({
     authOptional: true,
     disabledCommands: ['STARTTLS'],
     logger: false,
+    onRcptTo(address, _session, done) {
+      // #388: a relay's refusal repeats the address in its reply.
+      done(
+        rejectRcpt
+          ? Object.assign(new Error(`<${address.address}>: Recipient rejected`), {
+              responseCode: 550,
+            })
+          : undefined,
+      );
+    },
     onData(stream, session, done) {
       let raw = '';
       stream.on('data', (chunk: Buffer) => (raw += chunk.toString('utf8')));
@@ -206,6 +218,36 @@ describeWithDb('admin console API', () => {
       await current.app.inject({ method: 'GET', url: url.pathname + url.search });
       expect(lines.some((line) => line.includes('/invite'))).toBe(true);
       expect(lines.join('\n')).not.toContain(token);
+    });
+
+    it('logs no email address when the relay rejects the recipient (#388, DR-07)', async () => {
+      const smtp = await startSmtp(true);
+      const lines: string[] = [];
+      const logStream = new Writable({
+        write(chunk, _enc, done) {
+          lines.push(...String(chunk).split('\n').filter(Boolean));
+          done();
+        },
+      });
+      try {
+        current = await testApp({
+          pool: pool(),
+          env: {
+            LOG_LEVEL: 'info',
+            SMTP_HOST: '127.0.0.1',
+            SMTP_PORT: String(smtp.port),
+            SMTP_FROM: 'manabi@example.com',
+          },
+          logStream,
+        });
+        const as = await asAdmin(current.app);
+        const created = (await as('POST', '/admin/invites', { email: 'typo@example.com' })).json();
+        expect(created.emailed).toBe(false);
+        expect(lines.some((line) => line.includes('invite email not sent'))).toBe(true);
+        expect(lines.join('\n')).not.toContain('typo@example.com');
+      } finally {
+        smtp.stop();
+      }
     });
 
     it('refuses to revoke an invite that was used', async () => {
