@@ -202,16 +202,21 @@ export function findActiveSession(
   );
 }
 
-/** FR-003: slides the 30-day expiry forward from now. Returns the new expiry. */
-export async function touchSession(db: Queryable, id: number, ttlDays: number): Promise<Date> {
-  const row = await insertReturning<{ expires_at: Date }>(
+/** FR-003: slides the 30-day expiry forward from now. Returns the new expiry, or null when the session
+ * was deleted meanwhile (#385). */
+export async function touchSession(
+  db: Queryable,
+  id: number,
+  ttlDays: number,
+): Promise<Date | null> {
+  const row = await queryOne<{ expires_at: Date }>(
     db,
     `UPDATE sessions SET last_seen_at = now(), expires_at = now() + make_interval(days => $2)
       WHERE id = $1
       RETURNING expires_at`,
     [id, ttlDays],
   );
-  return row.expires_at;
+  return row?.expires_at ?? null;
 }
 
 /** FR-004: the user's unexpired sessions, most recently used first. */

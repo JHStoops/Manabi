@@ -1,6 +1,7 @@
 import type { FastifyInstance, LightMyRequestResponse } from 'fastify';
 import { z } from '@manabi/core';
 import { query, queryOne } from '../../db/db';
+import type { Queryable } from '../../db/db';
 import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
 import { describeWithDb, useTestDatabase } from '../../test/db';
@@ -10,7 +11,7 @@ import { scopedUserId, SESSION_COOKIE } from './guard';
 import { hashPassword } from './passwords';
 import { insertPasswordReset, markPasswordResetsUsed, setChosenPassword } from './queries';
 import type { NewUser } from './queries';
-import { createAdmin, createInvite, setTemporaryPassword } from './service';
+import { authenticate, createAdmin, createInvite, setTemporaryPassword } from './service';
 import { hashToken, newToken } from './tokens';
 
 // API tests for the auth module (issue #12): FR-001, FR-003 to FR-006, IF-06, NFR-10 to NFR-12,
@@ -1212,5 +1213,29 @@ describeWithDb('auth API', () => {
     await expect(createAdmin(pool(), 'other', 'short')).rejects.toThrow('at least 10');
     await expect(createAdmin(pool(), 'other', 'password123')).rejects.toThrow('too common');
     await expect(createAdmin(pool(), 'two words', PASSWORD)).rejects.toThrow('Invalid username');
+  });
+
+  it('answers null, not an error, when a stale session is deleted before its touch (#385)', async () => {
+    const u = await user();
+    const token = newToken();
+    await query(
+      pool(),
+      `INSERT INTO sessions (user_id, token_hash, client_kind, expires_at, last_seen_at)
+       VALUES ($1, $2, 'web', now() + interval '1 day', now() - interval '2 hours')`,
+      [u.id, hashToken(token)],
+    );
+    // Another request ends the session right after the lookup, before the touch.
+    let lookedUp = false;
+    const racing: Queryable = {
+      query: async (...args: unknown[]) => {
+        const result = await (pool().query as (...a: unknown[]) => Promise<unknown>)(...args);
+        if (!lookedUp) {
+          lookedUp = true;
+          await pool().query('DELETE FROM sessions');
+        }
+        return result;
+      },
+    } as Queryable;
+    expect(await authenticate(racing, token)).toBeNull();
   });
 });

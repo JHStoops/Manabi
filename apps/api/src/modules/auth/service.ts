@@ -285,6 +285,8 @@ export async function authenticate(
   const renewedUntil = row.stale
     ? await q.touchSession(db, row.session_id, SESSION_TTL_DAYS)
     : null;
+  // #385: the session was deleted between the lookup and the touch.
+  if (row.stale && !renewedUntil) return null;
   const { session_id, client_kind, session_expires_at, stale, password_expired, ...user } = row;
   void session_expires_at;
   void stale;
