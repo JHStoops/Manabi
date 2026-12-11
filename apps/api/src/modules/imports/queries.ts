@@ -238,15 +238,16 @@ export function findItemData(
   );
 }
 
-/** The ids of the course's items with these keys. */
+/** The ids of the course's active items with these keys. */
 export function findItemIds(
   db: Queryable,
   i: { courseId: number; keys: string[] },
 ): Promise<{ key: string; id: number }[]> {
-  return query(db, `SELECT key, id FROM items WHERE course_id = $1 AND key = ANY($2::text[])`, [
-    i.courseId,
-    i.keys,
-  ]);
+  return query(
+    db,
+    `SELECT key, id FROM items WHERE course_id = $1 AND archived_at IS NULL AND key = ANY($2::text[])`,
+    [i.courseId, i.keys],
+  );
 }
 
 export interface ImportedSentence {

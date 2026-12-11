@@ -113,6 +113,24 @@ describeWithDb('item editor API', () => {
     expect(cleared.effective).toEqual(imported);
   });
 
+  it('rejects related links to archived items (#376)', async () => {
+    const { courseId, waterId } = await seed();
+    const admin = await as('admin');
+    const created = await admin('POST', '', {
+      course: courseId,
+      type: 'grammar',
+      key: 'ja:grammar:test',
+      level: 'N5',
+      data: { pattern: 'x' },
+    });
+    await query(pool(), `UPDATE items SET archived_at = now() WHERE id = $1`, [waterId]);
+    const res = await admin('PATCH', `/${created.json().id}`, {
+      overrides: {},
+      related: ['ja:kanji:水'],
+    });
+    expect(res.statusCode).toBe(400);
+  });
+
   it('rejects overrides that fail the language schema, with field paths (DR-06)', async () => {
     const { waterId } = await seed();
     const admin = await as('admin');
