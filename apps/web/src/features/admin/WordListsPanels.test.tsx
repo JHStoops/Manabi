@@ -11,6 +11,7 @@ import { BlockedWordsPanel, SupplementaryWordsPanel } from './WordListsPanels';
 // Component tests for the word list admin screens (#118): FR-234, FR-237.
 
 beforeEach(() => {
+  window.confirm = jest.fn(() => true);
   window.matchMedia = (() => ({
     matches: false,
     addEventListener() {},
@@ -124,6 +125,25 @@ describe('SupplementaryWordsPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add word' }));
     expect(await screen.findByText('That word is already on the list')).toBeTruthy();
   });
+});
+
+it('does nothing when a word-list remove is cancelled (#379)', async () => {
+  window.confirm = jest.fn(() => false);
+  const api = fakeApi({
+    [SUPPLEMENTARY]: { words: [word({})] },
+    [BLOCKED]: { words: [{ id: 3, lang: 'ja', word: '馬鹿' }] },
+  });
+  show(
+    <>
+      <SupplementaryWordsPanel />
+      <BlockedWordsPanel />
+    </>,
+    api,
+  );
+  fireEvent.click(await screen.findByRole('button', { name: 'Remove 先生' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Unblock 馬鹿' }));
+  expect(window.confirm).toHaveBeenCalledTimes(2);
+  expect(api.DELETE).not.toHaveBeenCalled();
 });
 
 describe('BlockedWordsPanel', () => {

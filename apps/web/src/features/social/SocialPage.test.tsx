@@ -11,6 +11,7 @@ import SocialPage from './SocialPage';
 // FR-182, FR-183: the friends list and the nudge notification list.
 
 beforeEach(() => {
+  window.confirm = jest.fn(() => true);
   window.matchMedia = (() => ({
     matches: false,
     addEventListener() {},
@@ -136,6 +137,14 @@ describe('SocialPage', () => {
     expect(del).toHaveBeenCalledWith('/api/v1/follows/{userId}', {
       params: { path: { userId: '2' } },
     });
+  });
+
+  it('does nothing when Unfollow is cancelled (#379)', async () => {
+    window.confirm = jest.fn(() => false);
+    const { del } = mount();
+    fireEvent.click(await screen.findByRole('button', { name: 'Unfollow: Ken' }));
+    expect(window.confirm).toHaveBeenCalled();
+    expect(del).not.toHaveBeenCalled();
   });
 
   // FR-182 (#367): a learner follows someone from the board, and they join the friends list.

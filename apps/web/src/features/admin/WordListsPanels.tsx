@@ -72,6 +72,12 @@ export function SupplementaryWordsPanel() {
   }
 
   async function remove(word: SupplementaryWord) {
+    if (
+      !window.confirm(
+        t('app.confirmAction', { action: t('admin.wordLists.remove'), name: word.written }),
+      )
+    )
+      return;
     setMessage('');
     try {
       await api.DELETE('/api/v1/authoring/word-lists/supplementary-words/{id}', {
@@ -212,6 +218,10 @@ export function BlockedWordsPanel() {
   }
 
   async function remove(w: BlockedWord) {
+    if (
+      !window.confirm(t('app.confirmAction', { action: t('admin.wordLists.remove'), name: w.word }))
+    )
+      return;
     setMessage('');
     try {
       await api.DELETE('/api/v1/authoring/word-lists/blocked-words/{id}', {

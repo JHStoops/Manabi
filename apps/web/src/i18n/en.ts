@@ -2,6 +2,7 @@
 export const en = {
   app: {
     loading: 'Loading…',
+    confirmAction: '{{action}}: {{name}}?',
     courseLoadFailed: 'Your course could not be loaded. Check your connection and reload the page.',
   },
   nav: { label: 'Main', skip: 'Skip to content' },

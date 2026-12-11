@@ -26,7 +26,7 @@ export function PinsToReview() {
   }, [api]);
 
   async function act(pin: PinToReview, action: 'keep' | 'remove') {
-    if (busy) return;
+    if (busy || (action === 'remove' && !window.confirm(t('lessonEditor.confirmRemove')))) return;
     setBusy(true);
     setMessage('');
     setError('');

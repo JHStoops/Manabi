@@ -44,6 +44,9 @@ export function InvitesPanel() {
   }
 
   async function revoke(invite: Invite) {
+    const name = invite.email ?? '—';
+    if (!window.confirm(t('app.confirmAction', { action: t('admin.invites.revoke'), name })))
+      return;
     setMessage('');
     try {
       await api.DELETE('/api/v1/admin/invites/{id}', {

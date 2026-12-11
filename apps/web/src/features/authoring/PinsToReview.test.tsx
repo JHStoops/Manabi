@@ -9,6 +9,7 @@ import { PinsToReview } from './PinsToReview';
 // Component tests for the pins to review (#305): FR-229.
 
 beforeEach(() => {
+  window.confirm = jest.fn(() => true);
   window.matchMedia = (() => ({
     matches: false,
     addEventListener() {},
@@ -79,6 +80,14 @@ it('keeps a pin, and removes item and lesson pins through their own delete', asy
   expect(api.DELETE).toHaveBeenCalledWith('/api/v1/authoring/exercises/{id}', {
     params: { path: { id: '6' } },
   });
+});
+
+it('does nothing when removing a pin is cancelled (#379)', async () => {
+  window.confirm = jest.fn(() => false);
+  const api = show([[pin(5, { itemId: 9 })]]);
+  fireEvent.click(await screen.findByRole('button', { name: 'Remove typed_answer Edited 5' }));
+  expect(window.confirm).toHaveBeenCalled();
+  expect(api.DELETE).not.toHaveBeenCalled();
 });
 
 it('removes an item-level pin from its item', async () => {

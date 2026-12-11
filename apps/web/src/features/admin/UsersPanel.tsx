@@ -27,6 +27,15 @@ export function UsersPanel() {
   }, [api, t]);
 
   async function update(user: AdminUser, body: UpdateUserRequest) {
+    // Privileged or locking out: ask first (making a learner or enabling is undone safely).
+    const risky = body.role === 'admin' ? 'makeAdmin' : body.disabled ? 'disable' : null;
+    if (
+      risky &&
+      !window.confirm(
+        t('app.confirmAction', { action: t(`admin.users.${risky}`), name: user.username }),
+      )
+    )
+      return;
     setMessage('');
     try {
       const updated = await api.PATCH('/api/v1/admin/users/{id}', {

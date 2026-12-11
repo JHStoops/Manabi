@@ -22,6 +22,8 @@ export function FriendsPanel() {
   const message = actionProblem || shared.problem;
 
   async function unfollow(friend: PublicProfile) {
+    const action = t('social.friends.unfollow');
+    if (!window.confirm(t('app.confirmAction', { action, name: friend.displayName }))) return;
     setMessage('');
     try {
       await shared.unfollow(friend);

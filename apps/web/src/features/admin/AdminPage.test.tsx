@@ -13,6 +13,7 @@ import { UsersPanel } from './UsersPanel';
 // Component tests for the admin console screens (#23): FR-002, FR-005, FR-200, FR-226, IF-10.
 
 beforeEach(() => {
+  window.confirm = jest.fn(() => true);
   window.matchMedia = (() => ({
     matches: false,
     addEventListener() {},
@@ -110,6 +111,17 @@ describe('UsersPanel', () => {
     });
   });
 
+  it('does nothing when Make admin or Disable is cancelled (#379)', async () => {
+    window.confirm = jest.fn(() => false);
+    const api = fakeApi({ '/api/v1/admin/users': { users: [boss, hana] } });
+    show(<UsersPanel />, api);
+    const row = (await screen.findByText('hana')).closest('tr')!;
+    fireEvent.click(within(row).getByRole('button', { name: 'Make admin' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Disable' }));
+    expect(window.confirm).toHaveBeenCalledTimes(2);
+    expect(api.PATCH).not.toHaveBeenCalled();
+  });
+
   it('shows an API error', async () => {
     const api = fakeApi({ '/api/v1/admin/users': { users: [boss, hana] } });
     api.PATCH.mockRejectedValueOnce(
@@ -168,6 +180,15 @@ describe('InvitesPanel', () => {
         params: { path: { id: '5' } },
       }),
     );
+  });
+
+  it('does nothing when Revoke is cancelled (#379)', async () => {
+    window.confirm = jest.fn(() => false);
+    const api = fakeApi({ '/api/v1/admin/invites': { invites: [pending] } });
+    show(<InvitesPanel />, api);
+    fireEvent.click(await screen.findByRole('button', { name: 'Revoke' }));
+    expect(window.confirm).toHaveBeenCalled();
+    expect(api.DELETE).not.toHaveBeenCalled();
   });
 });
 
