@@ -36,7 +36,7 @@ export function findSupplementaryWord(
   return queryOne(db, `${SUPPLEMENTARY} WHERE w.id = $1`, [id]);
 }
 
-/** The id of the course with this key, when it has a section at `level` (as the pack import checks). */
+/** The id of the course with this key, when it has an active section at `level` (as the pack import checks). */
 export async function findCourseWithLevel(
   db: Queryable,
   key: string,
@@ -45,7 +45,8 @@ export async function findCourseWithLevel(
   const row = await queryOne<{ id: number }>(
     db,
     `SELECT c.id FROM courses c WHERE c.key = $1
-       AND EXISTS (SELECT 1 FROM sections s WHERE s.course_id = c.id AND s.level_code = $2)`,
+       AND EXISTS (SELECT 1 FROM sections s WHERE s.course_id = c.id AND s.level_code = $2
+                       AND s.archived_at IS NULL)`,
     [key, level],
   );
   return row?.id ?? null;

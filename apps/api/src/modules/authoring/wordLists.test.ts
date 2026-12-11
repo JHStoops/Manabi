@@ -130,6 +130,19 @@ describeWithDb('word lists API', () => {
       expect((await admin('DELETE', `/supplementary-words/${word.id}`)).statusCode).toBe(404);
     });
 
+    it('rejects a level whose section is archived (#389)', async () => {
+      await importPack(pool(), await readPack(FIXTURE));
+      await query(pool(), `UPDATE sections SET archived_at = now() WHERE level_code = 'N5'`);
+      const admin = await as('admin');
+      const res = await admin('POST', '/supplementary-words', {
+        course: 'ja-en',
+        level: 'N5',
+        written: '先生',
+        reading: 'せんせい',
+      });
+      expect(res.statusCode).toBe(404);
+    });
+
     it('edits reach the next import and the pack export', async () => {
       await importPack(pool(), await readPack(FIXTURE));
       await query(pool(), `DELETE FROM supplementary_words`);
