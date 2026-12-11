@@ -279,22 +279,26 @@ export async function deleteReviewSession(db: Queryable, sessionId: number): Pro
   await query(db, `DELETE FROM review_sessions WHERE id = $1`, [sessionId]);
 }
 
-/** One facet's answer: counts it and marks the review time; returns the row, locked. */
+/**
+ * One facet's answer: counts it and marks the review time; returns the row, locked. Null when the
+ * facet is gone or no longer due at `now` (#374: moved since by another answer, reset or retired).
+ */
 export function recordFacetAnswer(
   db: Queryable,
   userId: number,
   itemId: number,
   facet: string,
   correct: boolean,
+  now: Date,
 ): Promise<ItemProgressRow | null> {
   return queryOne<ItemProgressRow>(
     db,
     `UPDATE item_progress
         SET correct_count = correct_count + $4::int, wrong_count = wrong_count + 1 - $4::int,
             last_reviewed_at = now()
-      WHERE user_id = $1 AND item_id = $2 AND facet = $3
+      WHERE user_id = $1 AND item_id = $2 AND facet = $3 AND due_at <= $5
       RETURNING *`,
-    [userId, itemId, facet, correct ? 1 : 0],
+    [userId, itemId, facet, correct ? 1 : 0, now],
   );
 }
 

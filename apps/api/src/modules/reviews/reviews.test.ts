@@ -881,6 +881,33 @@ describeWithDb('reviews API', () => {
     ).toEqual([{ achievement_key: 'streak_7' }]);
   });
 
+  it('counts nothing for an answer on an item no longer due (#374)', async () => {
+    const { courseId, item, lesson } = await seed();
+    const { userId, session } = await learner('aiko', courseId);
+    await completeAll(lesson, session);
+    await makeDue(userId, [item.word!], 2);
+    const started = (await startReviews(session)).json<ReviewSession>();
+    // A drill or challenge moves the word on before the learner answers it here.
+    await sql(
+      `UPDATE item_progress SET stage = 3, due_at = now() + interval '1 day'
+        WHERE user_id = $1 AND item_id = $2`,
+      [userId, item.word],
+    );
+    const xpBefore = (await sql<{ n: number }>(`SELECT count(*)::int AS n FROM xp_events`))[0]!.n;
+    for (const facet of ['meaning', 'reading']) {
+      const index = started.exercises.findIndex((e) => e.itemId === item.word && e.facet === facet);
+      const res = await answer(started.id, session, { index, response: RIGHT });
+      expect(res.json<ReviewAnswerResult>()).toMatchObject({ stage: null, xpEarned: 0 });
+    }
+    expect(
+      (await progress(userId)).filter((r) => r.item_id === item.word).map((r) => r.stage),
+    ).toEqual([3, 3]);
+    expect((await sql<{ n: number }>(`SELECT count(*)::int AS n FROM xp_events`))[0]!.n).toBe(
+      xpBefore,
+    );
+    expect(await sql(`SELECT id FROM review_log`)).toEqual([]);
+  });
+
   // Issue #359: a lesson completion locks the enrollment and user_stats, then writes the
   // lesson's item_progress rows. A review answer must take the same locks first, or the two wait
   // on each other and Postgres aborts one with 40P01.

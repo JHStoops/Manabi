@@ -111,7 +111,7 @@ export async function applyReviewAnswers(
   for (const [itemId, itemAnswers] of counted) {
     let before: Stage | undefined;
     for (const a of itemAnswers) {
-      const row = await q.recordFacetAnswer(db, userId, itemId, a.facet, a.correct);
+      const row = await q.recordFacetAnswer(db, userId, itemId, a.facet, a.correct, now);
       before ??= row!.stage;
     }
     const right = itemAnswers.every((a) => a.correct);
@@ -524,10 +524,11 @@ async function answerIn(
   }
 
   const { itemId, facet } = exercise;
-  const row = await q.recordFacetAnswer(client, userId, itemId, facet, correct);
+  const row = await q.recordFacetAnswer(client, userId, itemId, facet, correct, now);
   if (!row) {
-    // #282: an edit removed this facet since the session started. The answer counts for
-    // nothing, so the session can still finish and the item's other facets still move.
+    // #282: an edit removed this facet since the session started, or #374: it is no longer due
+    // (another answer, a reset or a retire moved it). The answer counts for nothing, so the
+    // session can still finish and the item's other facets still move.
     if (retryIndex !== null) state.exercises.pop();
     await save();
     return { correct, stage: null, xpEarned: 0, retryIndex: null, achievements: [] };
@@ -587,9 +588,8 @@ async function answerIn(
  * FR-116: sends every facet of the learner's item back to stage 1 (due after its interval) or
  * retires it (stage 8, never due), in one transaction, with a review_log row per facet showing the
  * move (owner decision on #78). 404 when the item is not in the learner's reviews.
- * shortcut: an open review session keeps the item's exercises, so answering one moves a reset item
- * on from stage 1 and a right answer on a retired item (which stays at 8) still earns review XP;
- * drop the item from the open session if that matters.
+ * An open review session keeps the item's exercises; answering one counts for nothing, as the
+ * item is no longer due (#374).
  */
 export async function setItemProgress(
   db: Pool,
