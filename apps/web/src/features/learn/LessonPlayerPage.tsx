@@ -798,6 +798,11 @@ export default function LessonPlayerPage({
   }, [phase, state.step, state.card]);
 
   function act() {
+    if (review && phase === 'completing') {
+      // A failed last skip save: the skip effect sends it again on the next saveTry.
+      setSaveTry((n) => n + 1);
+      return dispatch({ type: 'failed', error: null });
+    }
     if (review && phase === 'feedback' && (savedAt !== state.step || error)) {
       // Continue waits for the save; after a failed save it tries again.
       if (error) {
@@ -1180,6 +1185,10 @@ export default function LessonPlayerPage({
   }
   if (review && phase === 'feedback' && error) {
     actionLabel = t('player.retry');
+  } else if (review && phase === 'completing' && error) {
+    // A last skip that failed to save: show why, and Retry sends it again.
+    content = <p role="alert">{apiErrorMessage(t, error)}</p>;
+    actionLabel = t('player.retry');
   } else if (review && phase === 'completing') {
     // FR-114: every answer is already saved; this only summarises the session.
     content = (
@@ -1267,7 +1276,7 @@ export default function LessonPlayerPage({
                       : '/learn';
   const showAction =
     ['intro', 'teaching', 'answering', 'feedback'].includes(phase) ||
-    (phase === 'completing' && !review && !!error);
+    (phase === 'completing' && !!error);
   const actionDisabled =
     (phase === 'answering' && state.answer === undefined) ||
     (review && phase === 'feedback' && savedAt !== state.step && !error);
@@ -1400,7 +1409,7 @@ export default function LessonPlayerPage({
               {actionLabel}
             </Action>
           )}
-          {(phase === 'results' || (review && phase === 'completing')) && (
+          {(phase === 'results' || (review && phase === 'completing' && !error)) && (
             <DoneLink to={exit} replace={story}>
               {t('player.done')}
             </DoneLink>

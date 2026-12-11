@@ -100,6 +100,31 @@ describe('review session', () => {
     expect(answers).toHaveBeenLastCalledWith({ index: 1, response: { attempts: ['a1'] } });
   });
 
+  it('shows the error and Retry when the last exercise skip fails to save (#390)', async () => {
+    const saved = { correct: true, stage: 2, xpEarned: 1, retryIndex: null, achievements: [] };
+    const answers = jest
+      .fn()
+      .mockResolvedValueOnce(saved)
+      .mockRejectedValueOnce(new TypeError('offline'))
+      .mockResolvedValue(saved);
+    const payload = {
+      prompt: 'Type what you hear',
+      audio: { text: '水', reading: 'みず' },
+      accept: [],
+    };
+    const listening = { ...exercise(2), type: 'dictation', facet: 'listening', payload };
+    show(answers, { ...session, exercises: [exercise(1), listening] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
+    await answer('a1');
+    await continueSaved();
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Cannot reach the server/);
+    expect(screen.queryByText('Review complete')).toBeNull();
+    fireEvent.click(button('Try again'));
+    expect(await screen.findByText('Review complete')).toBeTruthy();
+    expect(answers).toHaveBeenLastCalledWith({ index: 1, skipped: true });
+    expect(answers).toHaveBeenCalledTimes(3);
+  });
+
   it('gives a second try, saves the answer once and plays the server-queued retry', async () => {
     const answers = jest
       .fn()
