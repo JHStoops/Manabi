@@ -182,7 +182,10 @@ export async function updateSentence(
     }
     checkTiles(text, tiles);
     const linked = linkedIds(tiles);
-    if ((await countCourseItems(db, row.course_id, linked)) !== linked.length) {
+    // Links already on the sentence stay valid even if their item was archived since.
+    const kept = new Set(linkedIds(row.tokens));
+    const added = linked.filter((id) => !kept.has(id));
+    if ((await countCourseItems(db, row.course_id, added)) !== added.length) {
       throw new AppError('validation_failed', 'Unknown item', [
         {
           location: 'body',

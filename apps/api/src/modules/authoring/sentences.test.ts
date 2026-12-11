@@ -149,6 +149,33 @@ describeWithDb('sentence editor API', () => {
     });
   });
 
+  it('saves a sentence whose linked item was archived, but rejects new links to it (#375)', async () => {
+    const { cat } = await seed();
+    const admin = await as('admin');
+    const { tokens: plain } = (await admin('GET', `/${cat}`)).json().sentence;
+    // Link the first tile to an item, as a pack re-import would, then archive that item.
+    const item = (await queryOne<{ id: number }>(pool(), `SELECT id FROM items LIMIT 1`))!;
+    const tokens = plain.map((t: object, i: number) => (i ? t : { ...t, itemId: item.id }));
+    await query(pool(), `UPDATE sentences SET tokens = $2 WHERE id = $1`, [
+      cat,
+      JSON.stringify(tokens),
+    ]);
+    await query(pool(), `UPDATE items SET archived_at = now() WHERE id = $1`, [item.id]);
+
+    expect((await admin('PATCH', `/${cat}`, { reviewStatus: 'reviewed' })).statusCode).toBe(200);
+    expect((await admin('PATCH', `/${cat}`, { resegment: true })).statusCode).toBe(200);
+
+    // A tile newly linked to another archived item is still rejected.
+    const [other] = await query<{ id: number }>(
+      pool(),
+      `UPDATE items SET archived_at = now() WHERE id = (SELECT max(id) FROM items) RETURNING id`,
+    );
+    const relinked = tokens.map((t: object, i: number) =>
+      i === 1 ? { ...t, itemId: other!.id } : t,
+    );
+    expect((await admin('PATCH', `/${cat}`, { tiles: relinked })).statusCode).toBe(400);
+  });
+
   it('validates tiles, and saves split, merged and pattern-marked tiles (FR-238)', async () => {
     const { cat } = await seed();
     const admin = await as('admin');
