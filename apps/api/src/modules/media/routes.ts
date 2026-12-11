@@ -68,6 +68,7 @@ export const mediaRoutes: FastifyPluginAsyncZod = async (app) => {
         tts: app.tts,
         mediaDir: app.config.mediaDir,
         log: request.log,
+        drafts: requireAuth(request).user.role === 'admin',
         ...request.params,
       };
       let clip = await resolveClip(clipRequest);

@@ -58,6 +58,8 @@ interface ClipRequest {
   log: FastifyBaseLogger;
   ownerType: AudioOwnerType;
   ownerId: number;
+  /** #384: admins may play clips of draft courses and archived owners. */
+  drafts: boolean;
 }
 
 /** A clip on the media volume, and its entity tag for conditional requests. */
@@ -82,7 +84,7 @@ const clipFile = (path: string, textHash: string): ClipFile => ({
  */
 export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
   const { db, ownerType, ownerId } = req;
-  const owner = await findAudioOwner(db, ownerType, ownerId);
+  const owner = await findAudioOwner(db, ownerType, ownerId, req.drafts);
   if (!owner) throw new AppError('not_found', `No such ${ownerType}`);
   const { voice, providerLanguage, reading, textHash } = spoken(owner);
   if (reading === '') throw new AppError('not_found', `This ${ownerType} has no reading to speak`);

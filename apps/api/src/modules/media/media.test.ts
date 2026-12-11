@@ -67,6 +67,7 @@ describeWithDb('media audio API', () => {
 
   async function seedWord(written: string, reading: string): Promise<number> {
     const courseId = await seedCourse(pool());
+    await query(pool(), `UPDATE courses SET status = 'published' WHERE id = $1`, [courseId]);
     const [row] = await query<{ id: number }>(
       pool(),
       `INSERT INTO items (course_id, key, type, data) VALUES ($1, 'ja:word:mizu', 'word', $2)
@@ -135,6 +136,7 @@ describeWithDb('media audio API', () => {
     const tts = fakeTts();
     const get = await start(tts.provider);
     const courseId = await seedCourse(pool());
+    await query(pool(), `UPDATE courses SET status = 'published' WHERE id = $1`, [courseId]);
     const [kana] = await query<{ id: number }>(
       pool(),
       `INSERT INTO items (course_id, key, type, data) VALUES ($1, 'ja:kana:sa', 'kana', $2)
@@ -231,6 +233,23 @@ describeWithDb('media audio API', () => {
     expect([a.statusCode, b.statusCode]).toEqual([200, 200]);
     expect(a.rawPayload).toEqual(b.rawPayload);
     expect(tts.calls).toHaveLength(1);
+  });
+
+  it('hides clips of draft courses and archived items from learners, not admins (#384)', async () => {
+    const tts = fakeTts();
+    const get = await start(tts.provider);
+    const id = await seedWord('水', 'みず');
+    const url = `/api/v1/media/audio/item/${id}`;
+    await query(pool(), `UPDATE courses SET status = 'draft'`);
+    expect((await get(url)).statusCode).toBe(404);
+    await query(pool(), `UPDATE courses SET status = 'published'`);
+    await query(pool(), `UPDATE items SET archived_at = now()`);
+    expect((await get(url)).statusCode).toBe(404);
+    expect(tts.calls).toHaveLength(0);
+
+    await query(pool(), `UPDATE users SET role = 'admin'`);
+    await query(pool(), `UPDATE courses SET status = 'draft'`);
+    expect((await get(url)).statusCode).toBe(200);
   });
 
   it('answers 404 for an unknown item', async () => {

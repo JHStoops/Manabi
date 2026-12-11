@@ -5,6 +5,7 @@ import type { AudioOwnerType } from '../content/rows';
 import type { AudioAssetPathRow, AudioOwnerRow } from './rows';
 
 // Hand-written, parameterized SQL for audio clips (FR-131) and stroke data (FR-077).
+// #384: $2 = drafts: non-admins (false) only reach owners of published courses, not archived.
 
 const OWNER_SQL: Record<AudioOwnerType, string> = {
   item: `SELECT c.plugin,
@@ -12,18 +13,21 @@ const OWNER_SQL: Record<AudioOwnerType, string> = {
                 jsonb_build_object('type', i.type, 'data', i.data, 'overrides', i.overrides) AS item,
                 NULL AS tiles
            FROM items i JOIN courses c ON c.id = i.course_id
-          WHERE i.id = $1`,
+          WHERE i.id = $1
+            AND ($2 OR (c.status = 'published' AND i.archived_at IS NULL))`,
   sentence: `SELECT c.plugin, s.text, NULL AS item, s.tokens AS tiles
                FROM sentences s JOIN courses c ON c.id = s.course_id
-              WHERE s.id = $1`,
+              WHERE s.id = $1
+                AND ($2 OR (c.status = 'published' AND s.archived_at IS NULL))`,
 };
 
 export function findAudioOwner(
   db: Queryable,
   ownerType: AudioOwnerType,
   ownerId: number,
+  drafts = true,
 ): Promise<AudioOwnerRow | null> {
-  return queryOne<AudioOwnerRow>(db, OWNER_SQL[ownerType], [ownerId]);
+  return queryOne<AudioOwnerRow>(db, OWNER_SQL[ownerType], [ownerId, drafts]);
 }
 
 /**
@@ -36,7 +40,10 @@ export function lockAudioOwner(
   ownerId: number,
 ): Promise<AudioOwnerRow | null> {
   const table = ownerType === 'item' ? 'i' : 's';
-  return queryOne<AudioOwnerRow>(db, `${OWNER_SQL[ownerType]} FOR UPDATE OF ${table}`, [ownerId]);
+  return queryOne<AudioOwnerRow>(db, `${OWNER_SQL[ownerType]} FOR UPDATE OF ${table}`, [
+    ownerId,
+    true,
+  ]);
 }
 
 /** FR-132: the uploaded clip of an owner, if any. */
