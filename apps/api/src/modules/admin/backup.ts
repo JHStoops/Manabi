@@ -66,8 +66,8 @@ export async function lastDumpAt(dir: string): Promise<Date | null> {
   let latest: Date | null = null;
   for (const name of await orEmpty(readdir(dir))) {
     if (!DUMP_FILE.test(name)) continue;
-    const { mtime } = await stat(join(dir, name));
-    if (!latest || mtime > latest) latest = mtime;
+    const mtime = (await statOrNull(join(dir, name)))?.mtime;
+    if (mtime && (!latest || mtime > latest)) latest = mtime;
   }
   return latest;
 }
@@ -80,9 +80,17 @@ export async function lastDumpAt(dir: string): Promise<Date | null> {
 export async function folderBytes(dir: string): Promise<number> {
   let total = 0;
   for (const entry of await orEmpty(readdir(dir, { recursive: true, withFileTypes: true }))) {
-    if (entry.isFile()) total += (await stat(join(entry.parentPath, entry.name))).size;
+    if (entry.isFile()) total += (await statOrNull(join(entry.parentPath, entry.name)))?.size ?? 0;
   }
   return total;
+}
+
+/** #387: a file removed after the listing (a clip or dump renamed or pruned) is skipped. */
+function statOrNull(path: string) {
+  return stat(path).catch((err: NodeJS.ErrnoException) => {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  });
 }
 
 /** A missing folder reads as empty. */
