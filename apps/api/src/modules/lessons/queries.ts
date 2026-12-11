@@ -188,6 +188,8 @@ export function findDrillItem(
           WHERE li.item_id = i.id
           ORDER BY s.position, u.position, l.position
           LIMIT 1) t ON true
+       -- #383: a draft course's items cannot be drilled.
+       JOIN courses c ON c.id = i.course_id AND c.status = 'published'
       WHERE i.key = $2 AND i.archived_at IS NULL`,
     [userId, key],
   );
@@ -248,7 +250,12 @@ const TOPIC = `SELECT t.id, t.key, t.title, t.course_id, c.plugin
        FROM topics t JOIN courses c ON c.id = t.course_id`;
 
 export function findTopic(db: Queryable, key: string): Promise<TopicContextRow | null> {
-  return queryOne(db, `${TOPIC} WHERE t.key = $1 AND t.archived_at IS NULL`, [key]);
+  // #383: a draft course's topics cannot be started.
+  return queryOne(
+    db,
+    `${TOPIC} WHERE t.key = $1 AND t.archived_at IS NULL AND c.status = 'published'`,
+    [key],
+  );
 }
 
 /** A topic session's topic, archived or not (the session may outlive it). */

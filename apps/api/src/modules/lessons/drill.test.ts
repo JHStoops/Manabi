@@ -253,6 +253,13 @@ describeWithDb('drill API', () => {
     ]);
   });
 
+  it('refuses drills in a course set back to draft (#383)', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', courseId);
+    await sql(`UPDATE courses SET status = 'draft' WHERE id = $1`, [courseId]);
+    expect((await start('w1', session)).statusCode).toBe(404);
+  });
+
   it("refuses unknown items, items no lesson teaches, other learners' drills and the unenrolled", async () => {
     const { courseId } = await seed();
     const aiko = await learner('aiko', courseId);

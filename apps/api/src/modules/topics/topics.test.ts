@@ -245,6 +245,15 @@ describeWithDb('topics API', () => {
     expect((await get('/topics/Not%20A%20Key', session)).statusCode).toBe(400);
   });
 
+  it('hides the topics of a course set back to draft (#383)', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', courseId);
+    await sql(`UPDATE courses SET status = 'draft' WHERE id = $1`, [courseId]);
+    expect((await get('/topics', session)).json()).toEqual({ topics: [] });
+    expect((await get('/topics/food', session)).statusCode).toBe(404);
+    expect((await start('food', session)).statusCode).toBe(404);
+  });
+
   it('practises learned and not-yet-learned taught words: teaching cards and beyond info (FR-245, FR-041)', async () => {
     const { courseId, item } = await seed();
     const { userId, session } = await learner('aiko', courseId);

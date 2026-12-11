@@ -22,6 +22,7 @@ const TOPIC = `SELECT t.id, t.key, t.course_id, t.title, t.icon,
          count(i.id)::int AS total
     FROM topics t
     JOIN enrollments e ON e.course_id = t.course_id AND e.user_id = $1
+    JOIN courses c ON c.id = t.course_id AND c.status = 'published' -- #383: not a draft's topics
     LEFT JOIN item_topics it ON it.topic_id = t.id
     LEFT JOIN items i ON i.id = it.item_id AND i.archived_at IS NULL
    WHERE t.archived_at IS NULL`;
