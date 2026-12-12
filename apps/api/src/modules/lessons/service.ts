@@ -25,6 +25,7 @@ import {
   exerciseTypeIds,
   gradeResponse,
   learnerSettingsSchema,
+  levelForXp,
   TEACHING_CARD_MAX_WORDS,
   chooseRefreshers,
   isFlowCard,
@@ -111,6 +112,7 @@ import {
   evaluateAchievements,
   recordDrawnCharacters,
 } from '../achievements/service';
+import type { XpAward } from '../courses/service';
 import {
   awardXp,
   awardChallengeXp,
@@ -121,7 +123,7 @@ import {
   recordTestOut,
 } from '../courses/service';
 import type { ChallengeSentenceRow } from '../courses/queries';
-import { findCourse } from '../courses/queries';
+import { findCourse, lockEnrollmentForAward } from '../courses/queries';
 import type { LessonSessionRow } from './rows';
 import { listStoredReviewExercises } from '../reviews/queries';
 import { applyReviewAnswers, createReviewEntries, pinsByOriginal } from '../reviews/service';
@@ -871,6 +873,25 @@ function accuracyOf(graded: readonly (boolean | null)[]): number {
 }
 
 /**
+ * FR-169, #409: a drill-XP session with nothing answered (every exercise skipped) earns no XP and
+ * records no streak day; it still returns the learner's current total and level (read-only lock).
+ */
+async function awardDrillXp(
+  client: Queryable,
+  graded: readonly (boolean | null)[],
+  award: { userId: number; courseId: number; refId: number | null },
+): Promise<XpAward> {
+  if (graded.some((g) => g !== null)) return awardXp(client, { ...award, reason: 'drill' });
+  const enrollment = await lockEnrollmentForAward(client, award.userId, award.courseId, new Date());
+  if (!enrollment) throw new AppError('conflict', 'Not enrolled in this course');
+  return {
+    xpEarned: 0,
+    totalXp: enrollment.total_xp,
+    level: levelForXp(enrollment.total_xp),
+  };
+}
+
+/**
  * FR-053: whether the shared grader counts each response right (near-misses count); null for a
  * skipped listening exercise (FR-134, FR-135), which counts neither way.
  */
@@ -1456,13 +1477,11 @@ async function completeDrill(
   const course = await findCourse(client, item.course_id);
   if (!course) throw new AppError('not_found', 'Course not found');
   const { exercises } = drillStateSchema.parse(session.state);
-  const accuracy = accuracyOf(
-    gradeAll(exercises, body.responses, languagePlugins.forCourse(course)),
-  );
-  const xp = await awardXp(client, {
+  const graded = gradeAll(exercises, body.responses, languagePlugins.forCourse(course));
+  const accuracy = accuracyOf(graded);
+  const xp = await awardDrillXp(client, graded, {
     userId,
     courseId: item.course_id,
-    reason: 'drill',
     refId: item.id,
   });
   await q.deleteSession(client, session.id);
@@ -1643,7 +1662,7 @@ async function completeItemSet(
 ): Promise<Omit<TopicCompletion, 'topicKey'>> {
   const graded = gradeAll(exercises, body.responses, plugin);
   const accuracy = accuracyOf(graded);
-  const xp = await awardXp(client, { userId, courseId, reason: 'drill', refId: null });
+  const xp = await awardDrillXp(client, graded, { userId, courseId, refId: null });
   const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
   // Only due facets count (`applyReviewAnswers`), so a word with no review entries is untouched.
   await applyReviewAnswers(
@@ -1727,15 +1746,9 @@ async function completeStory(
   const story = await q.findStoryById(client, session.story_id!);
   if (!story) throw new AppError('not_found', 'Story not found');
   const { exercises } = storyStateSchema.parse(session.state);
-  const accuracy = accuracyOf(
-    gradeAll(exercises, body.responses, languagePlugins.get(story.plugin)),
-  );
-  const xp = await awardXp(client, {
-    userId,
-    courseId: story.course_id,
-    reason: 'drill',
-    refId: null,
-  });
+  const graded = gradeAll(exercises, body.responses, languagePlugins.get(story.plugin));
+  const accuracy = accuracyOf(graded);
+  const xp = await awardDrillXp(client, graded, { userId, courseId: story.course_id, refId: null });
   await q.deleteSession(client, session.id);
   // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
   await grantEarnedBoosters(client, userId, xp.xpEarned, []);
@@ -1845,10 +1858,9 @@ async function completeStudyList(
   const plugin = languagePlugins.get(list.plugin);
   const graded = gradeAll(exercises, body.responses, plugin);
   const accuracy = accuracyOf(graded);
-  const xp = await awardXp(client, {
+  const xp = await awardDrillXp(client, graded, {
     userId,
     courseId: list.course_id,
-    reason: 'drill',
     refId: null,
   });
   const items = new Map((await q.listItemsByIds(client, itemIds)).map((r) => [r.id, toItem(r)]));
@@ -2056,10 +2068,9 @@ async function completePracticeMode(
   const course = await findCourse(client, session.course_id!);
   if (!course) throw new AppError('not_found', 'Course not found');
   const { exercises } = practiceModeStateSchema.parse(session.state);
-  const accuracy = accuracyOf(
-    gradeAll(exercises, body.responses, languagePlugins.forCourse(course)),
-  );
-  const xp = await awardXp(client, { userId, courseId: course.id, reason: 'drill', refId: null });
+  const graded = gradeAll(exercises, body.responses, languagePlugins.forCourse(course));
+  const accuracy = accuracyOf(graded);
+  const xp = await awardDrillXp(client, graded, { userId, courseId: course.id, refId: null });
   await q.deleteSession(client, session.id);
   // FR-169: not a lesson or a unit; only its XP can reach the daily goal or streak.
   await grantEarnedBoosters(client, userId, xp.xpEarned, []);
@@ -2336,10 +2347,9 @@ async function completeCharacterPractice(
   const course = await findCourse(client, session.course_id!);
   if (!course) throw new AppError('not_found', 'Course not found');
   const { exercises, script } = characterPracticeStateSchema.parse(session.state);
-  const accuracy = accuracyOf(
-    gradeAll(exercises, body.responses, languagePlugins.forCourse(course)),
-  );
-  const xp = await awardXp(client, { userId, courseId: course.id, reason: 'drill', refId: null });
+  const graded = gradeAll(exercises, body.responses, languagePlugins.forCourse(course));
+  const accuracy = accuracyOf(graded);
+  const xp = await awardDrillXp(client, graded, { userId, courseId: course.id, refId: null });
   await q.deleteSession(client, session.id);
   await grantEarnedBoosters(client, userId, xp.xpEarned, []);
   const achievements = await evaluateAchievements(
