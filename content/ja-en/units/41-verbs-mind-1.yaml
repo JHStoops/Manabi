@@ -1,0 +1,293 @@
+# N5 unit 31: Verbs of speaking, thinking and meeting (#93, batch 3 of the N5 plan, content/ja-en/plan/n5.md).
+# Grammar lessons carry 10 authored exercises (FR-091): 3 choice, 4 fill_blank, 2 word_bank and 1 reorder.
+key: ja-en:n5:verbs-mind-1
+section: ja-en:n5
+title: 'Verbs of speaking, thinking and meeting'
+status: published
+lessons:
+  - key: ja-en:n5:verbs-mind-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:言う:いう
+      - ja:word:話す:はなす
+      - ja:word:聞く:きく
+      - ja:word:観る:みる
+      - ja:word:書く:かく
+      - ja:word:呼ぶ:よぶ
+      - ja:word:頼む:たのむ
+  - key: ja-en:n5:verbs-mind-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:知る:しる
+      - ja:word:分かる:わかる
+      - ja:word:会う:あう
+      - ja:word:待つ:まつ
+      - ja:word:歌う:うたう
+      - ja:word:立つ:たつ
+  - key: ja-en:n5:verbs-mind-1:ga-hoshii
+    type: grammar
+    title: 'want a thing'
+    status: published
+    items: [ja:grammar:ga-hoshii]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I want a bag.”?'
+          options:
+            - { text: 'かばんがありません。' }
+            - { text: 'かばんを見ます。' }
+            - { text: 'かばんがほしくないです。' }
+            - { text: 'かばんがほしいです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I do not want a dog.”?'
+          options:
+            - { text: 'いぬがほしくないです。' }
+            - { text: 'いぬがほしいです。' }
+            - { text: 'いぬがいません。' }
+            - { text: 'いぬを見ません。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does ほんがほしいです mean?'
+          options:
+            - { text: 'I have a book.' }
+            - { text: 'I want a book.' }
+            - { text: 'I read a book.' }
+            - { text: 'I do not want a book.' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I want a camera.'
+          before: 'カメラ'
+          after: 'ほしいです。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I want a car.'
+          before: 'わたしはくるま'
+          after: 'ほしいです。'
+          accept: [{ text: 'が' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I want friends.'
+          before: 'ともだちが'
+          after: 'です。'
+          accept: [{ text: 'ほしい' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I do not want a TV.'
+          before: 'テレビがほし'
+          after: 'ないです。'
+          accept: [{ text: 'く' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I want a watch.'
+          answer:
+            text: 'わたしはとけいがほしいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'とけい', base: 'とけい', reading: 'とけい' }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'ほしい', base: 'ほしい', reading: 'ほしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I want a cat.'
+          answer:
+            text: 'わたしはねこがほしいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'ねこ', base: 'ねこ', reading: 'ねこ', item: ja:word:ねこ:ねこ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'ほしい', base: 'ほしい', reading: 'ほしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I want milk.'
+          answer:
+            text: 'わたしはミルクがほしいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ミルク',
+                  base: 'ミルク',
+                  reading: 'ミルク',
+                  item: ja:word:ミルク:ミルク,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'ほしい', base: 'ほしい', reading: 'ほしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:verbs-mind-1:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:座る:すわる
+      - ja:word:始まる:はじまる
+      - ja:word:終わる:おわる
+      - ja:word:終る:おわる
+      - ja:word:違う:ちがう
+      - ja:word:忘れる:わすれる
+  - key: ja-en:n5:verbs-mind-1:i-adjective
+    type: grammar
+    title: 'i-adjectives, present'
+    status: published
+    items: [ja:grammar:i-adjective]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This ramen is delicious.”?'
+          options:
+            - { text: 'このラーメンはおいしくないです。' }
+            - { text: 'このラーメンはおいしいじゃありません。' }
+            - { text: 'このラーメンはおいしくです。' }
+            - { text: 'このラーメンはおいしいです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “That mountain is not high.”?'
+          options:
+            - { text: 'あのやまはたかくないです。' }
+            - { text: 'あのやまはたかいです。' }
+            - { text: 'あのやまはたかいじゃないです。' }
+            - { text: 'あのやまはたかくです。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What is the “not” form of あつい (hot)?'
+          options:
+            - { text: 'あついないです' }
+            - { text: 'あつくないです' }
+            - { text: 'あつじゃないです' }
+            - { text: 'あつくありです' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This book is interesting.'
+          before: 'このほんはおもしろ'
+          after: 'です。'
+          accept: [{ text: 'い' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'This cake is not tasty.'
+          before: 'このケーキはおいしく'
+          after: 'です。'
+          accept: [{ text: 'ない' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That bag is big.'
+          before: 'あのかばんは'
+          after: 'です。'
+          accept: [{ text: 'おおきい' }, { text: '大きい' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'The tea is not hot.'
+          before: 'おちゃは'
+          after: 'ないです。'
+          accept: [{ text: 'あつく' }, { text: '熱く' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'This bag is big.'
+          answer:
+            text: 'このかばんはおおきいです'
+            tiles:
+              - { surface: 'この', base: 'この', reading: 'この' }
+              - {
+                  surface: 'かばん',
+                  base: 'かばん',
+                  reading: 'かばん',
+                  item: ja:word:かばん:かばん,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'おおきい', base: 'おおきい', reading: 'おおきい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'が', base: 'が', reading: 'が' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'That mountain is not high.'
+          answer:
+            text: 'あのやまはたかくないです'
+            tiles:
+              - { surface: 'あの', base: 'あの', reading: 'あの' }
+              - { surface: 'やま', base: 'やま', reading: 'やま', item: ja:word:やま:やま }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'たかく', base: 'たかく', reading: 'たかく' }
+              - { surface: 'ない', base: 'ない', reading: 'ない' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'たかい', base: 'たかい', reading: 'たかい' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'This ramen is delicious.'
+          answer:
+            text: 'このラーメンはおいしいです'
+            tiles:
+              - { surface: 'この', base: 'この', reading: 'この' }
+              - {
+                  surface: 'ラーメン',
+                  base: 'ラーメン',
+                  reading: 'ラーメン',
+                  item: ja:word:ラーメン:ラーメン,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'おいしい', base: 'おいしい', reading: 'おいしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:verbs-mind-1:listening
+    type: listening
+    title: 'Listening'
+    status: published

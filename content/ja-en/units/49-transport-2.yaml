@@ -1,0 +1,167 @@
+# N5 unit 39: Transport and directions 2 (#93, batch 3 of the N5 plan, content/ja-en/plan/n5.md).
+# Grammar lessons carry 10 authored exercises (FR-091): 3 choice, 4 fill_blank, 2 word_bank and 1 reorder.
+key: ja-en:n5:transport-2
+section: ja-en:n5
+title: 'Transport and directions 2'
+status: published
+lessons:
+  - key: ja-en:n5:transport-2:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:降りる:おりる
+      - ja:word:着く:つく
+      - ja:word:渡る:わたる
+      - ja:word:曲る:まがる
+      - ja:word:登る:のぼる
+      - ja:word:止まる:とまる
+      - ja:word:走る:はしる
+  - key: ja-en:n5:transport-2:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:飛ぶ:とぶ
+      - ja:word:泳ぐ:およぐ
+      - ja:word:出かける:でかける
+      - ja:word:出る:でる
+      - ja:word:入る:はいる
+      - ja:word:行く:ゆく
+  - key: ja-en:n5:transport-2:onaji
+    type: grammar
+    title: 'the same as'
+    status: published
+    items: [ja:grammar:onaji]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This is the same as that.”?'
+          options:
+            - { text: 'これはそれよりおなじです。' }
+            - { text: 'これはそれがおなじです。' }
+            - { text: 'これはそれにおなじです。' }
+            - { text: 'これはそれとおなじです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I have the same book.”?'
+          options:
+            - { text: 'おなじほんがあります。' }
+            - { text: 'おなじなほんがあります。' }
+            - { text: 'おなじのほんがあります。' }
+            - { text: 'おなじでほんがあります。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: "Which sentence means “My bag is the same as my friend's.”?"
+          options:
+            - { text: 'わたしのかばんはともだちのよりおなじです。' }
+            - { text: 'わたしのかばんはともだちのとおなじです。' }
+            - { text: 'わたしのかばんはともだちのがおなじです。' }
+            - { text: 'わたしのかばんはともだちのでおなじです。' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This pen is the same as that pen.'
+          before: 'このペンはそのペン'
+          after: 'おなじです。'
+          accept: [{ text: 'と' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I read the same book.'
+          before: 'わたしは'
+          after: 'ほんを読みます。'
+          accept: [{ text: 'おなじ' }, { text: '同じ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That bag is the same as mine.'
+          before: 'そのかばんはわたしのと'
+          after: 'です。'
+          accept: [{ text: 'おなじ' }, { text: '同じ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Is this the same as that?'
+          before: 'これはそれとおなじ'
+          after: '。'
+          accept: [{ text: 'ですか' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'This is the same as that.'
+          answer:
+            text: 'これはそれとおなじです'
+            tiles:
+              - { surface: 'これ', base: 'これ', reading: 'これ', item: ja:word:これ:これ }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'それ', base: 'それ', reading: 'それ', item: ja:word:それ:それ }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おなじ', base: 'おなじ', reading: 'おなじ' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'に', base: 'に', reading: 'に' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I read the same book.'
+          answer:
+            text: 'わたしはおなじほんを読みます'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'おなじ', base: 'おなじ', reading: 'おなじ' }
+              - { surface: 'ほん', base: 'ほん', reading: 'ほん', item: ja:word:ほん:ほん }
+              - { surface: 'を', base: 'を', reading: 'を' }
+              - { surface: '読みます', base: '読む', reading: 'よみます', item: ja:word:読む:よむ }
+          distractors:
+            - { surface: 'な', base: 'な', reading: 'な' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'My bag is the same as that bag.'
+          answer:
+            text: 'わたしのかばんはそのかばんとおなじです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'の', base: 'の', reading: 'の' }
+              - {
+                  surface: 'かばん',
+                  base: 'かばん',
+                  reading: 'かばん',
+                  item: ja:word:かばん:かばん,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'その', base: 'その', reading: 'その' }
+              - {
+                  surface: 'かばん',
+                  base: 'かばん',
+                  reading: 'かばん',
+                  item: ja:word:かばん:かばん,
+                }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おなじ', base: 'おなじ', reading: 'おなじ' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5, 6, 7, 8]]
+  - key: ja-en:n5:transport-2:listening
+    type: listening
+    title: 'Listening'
+    status: published

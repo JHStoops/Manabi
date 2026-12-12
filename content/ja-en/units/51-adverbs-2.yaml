@@ -1,0 +1,284 @@
+# N5 unit 41: Adverbs 2 (#93, batch 3 of the N5 plan, content/ja-en/plan/n5.md).
+# Grammar lessons carry 10 authored exercises (FR-091): 3 choice, 4 fill_blank, 2 word_bank and 1 reorder.
+key: ja-en:n5:adverbs-2
+section: ja-en:n5
+title: 'Adverbs 2'
+status: published
+lessons:
+  - key: ja-en:n5:adverbs-2:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:全部:ぜんぶ
+      - ja:word:いちばん:いちばん
+      - ja:word:一緒:いっしょ
+      - ja:word:同じ:おなじ
+      - ja:word:初めて:はじめて
+      - ja:word:初め:はじめ
+      - ja:word:始め:はじめ
+  - key: ja-en:n5:adverbs-2:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:次:つぎ
+      - ja:word:大勢:おおぜい
+      - ja:word:毎日:まいにち
+      - ja:word:ほんとう:ほんとう
+      - ja:word:先:さき
+      - ja:word:後:あと
+      - ja:word:後ろ:うしろ
+  - key: ja-en:n5:adverbs-2:kanji-1
+    type: kanji
+    title: 'Kanji 中 右 左'
+    status: published
+    items:
+      - ja:kanji:中
+      - ja:kanji:右
+      - ja:kanji:左
+  - key: ja-en:n5:adverbs-2:to-omou
+    type: grammar
+    title: 'I think that / say that'
+    status: published
+    items: [ja:grammar:to-omou]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I think it will rain tomorrow.”?'
+          options:
+            - { text: 'あしたはあめがおもいます。' }
+            - { text: 'あしたはあめだとおもいます。' }
+            - { text: 'あしたはあめをおもいます。' }
+            - { text: 'あしたはあめだからおもいます。' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “The teacher said he will come tomorrow.”?'
+          options:
+            - { text: 'せんせいはあしたくるがいいました。' }
+            - { text: 'せんせいはあしたくるをいいました。' }
+            - { text: 'せんせいはあしたくるといいました。' }
+            - { text: 'せんせいはあしたくるでいいました。' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does おいしいとおもいます mean?'
+          options:
+            - { text: 'I want it to be tasty.' }
+            - { text: 'It is tasty, so I think.' }
+            - { text: 'I do not think it is tasty.' }
+            - { text: 'I think it is tasty.' }
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I think that the cake is tasty.'
+          before: 'ケーキはおいしい'
+          after: 'おもいます。'
+          accept: [{ text: 'と' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I think it is cold.'
+          before: 'さむい'
+          after: 'おもいます。'
+          accept: [{ text: 'と' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The teacher said he would go.'
+          before: 'せんせいは行く'
+          after: 'いいました。'
+          accept: [{ text: 'と' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I think that my friend will come.'
+          before: 'ともだちは'
+          after: 'とおもいます。'
+          accept: [{ text: 'くる' }, { text: '来る' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I think it will rain tomorrow.'
+          answer:
+            text: 'あしたはあめだとおもいます'
+            tiles:
+              - { surface: 'あした', base: 'あした', reading: 'あした' }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'あめ', base: 'あめ', reading: 'あめ', item: ja:word:あめ:あめ }
+              - { surface: 'だ', base: 'だ', reading: 'だ' }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おもいます', base: 'おもいます', reading: 'おもいます' }
+          distractors:
+            - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I think it is tasty.'
+          answer:
+            text: 'おいしいとおもいます'
+            tiles:
+              - { surface: 'おいしい', base: 'おいしい', reading: 'おいしい' }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おもいます', base: 'おもいます', reading: 'おもいます' }
+          distractors:
+            - { surface: 'だ', base: 'だ', reading: 'だ' }
+          acceptedOrders: [[0, 1, 2]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The teacher said that he will go.'
+          answer:
+            text: 'せんせいは行くといいました'
+            tiles:
+              - {
+                  surface: 'せんせい',
+                  base: 'せんせい',
+                  reading: 'せんせい',
+                  item: ja:word:せんせい:せんせい,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: '行く', base: '行く', reading: 'いく', item: ja:word:行く:いく }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'いいました', base: 'いいました', reading: 'いいました' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:adverbs-2:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:前:まえ
+      - ja:word:中:なか
+      - ja:word:上:うえ
+      - ja:word:下:した
+      - ja:word:外:そと
+      - ja:word:右:みぎ
+      - ja:word:左:ひだり
+  - key: ja-en:n5:adverbs-2:deshou
+    type: grammar
+    title: 'probably'
+    status: published
+    items: [ja:grammar:deshou]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “It will probably rain tomorrow.”?'
+          options:
+            - { text: 'あしたはたぶんあめでした。' }
+            - { text: 'あしたはたぶんあめでしょう。' }
+            - { text: 'あしたはたぶんあめじゃありません。' }
+            - { text: 'あしたはたぶんあめですか。' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “It is probably tasty.”?'
+          options:
+            - { text: 'たぶんおいしいでした。' }
+            - { text: 'たぶんおいしくないでした。' }
+            - { text: 'たぶんおいしいでしょう。' }
+            - { text: 'たぶんおいしいでしょうです。' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does たぶん行くでしょう mean?'
+          options:
+            - { text: 'He went.' }
+            - { text: 'He does not go.' }
+            - { text: 'He wants to go.' }
+            - { text: 'He will probably go.' }
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'It will probably be hot tomorrow.'
+          before: 'あしたはたぶんあつい'
+          after: '。'
+          accept: [{ text: 'でしょう' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'The teacher will probably come.'
+          before: 'せんせいはたぶん'
+          after: 'でしょう。'
+          accept: [{ text: '来る' }, { text: 'くる' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'It will probably be cold.'
+          before: 'たぶんさむい'
+          after: '。'
+          accept: [{ text: 'でしょう' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'It will probably rain tomorrow.'
+          before: 'あしたは'
+          after: 'あめでしょう。'
+          accept: [{ text: 'たぶん' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'It will probably rain tomorrow.'
+          answer:
+            text: 'あしたはたぶんあめでしょう'
+            tiles:
+              - { surface: 'あした', base: 'あした', reading: 'あした' }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'たぶん',
+                  base: 'たぶん',
+                  reading: 'たぶん',
+                  item: ja:word:たぶん:たぶん,
+                }
+              - { surface: 'あめ', base: 'あめ', reading: 'あめ', item: ja:word:あめ:あめ }
+              - { surface: 'でしょう', base: 'でしょう', reading: 'でしょう' }
+          distractors:
+            - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'It is probably tasty.'
+          answer:
+            text: 'たぶんおいしいでしょう'
+            tiles:
+              - {
+                  surface: 'たぶん',
+                  base: 'たぶん',
+                  reading: 'たぶん',
+                  item: ja:word:たぶん:たぶん,
+                }
+              - { surface: 'おいしい', base: 'おいしい', reading: 'おいしい' }
+              - { surface: 'でしょう', base: 'でしょう', reading: 'でしょう' }
+          distractors:
+            - { surface: 'でした', base: 'でした', reading: 'でした' }
+          acceptedOrders: [[0, 1, 2]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'He will probably come.'
+          answer:
+            text: 'たぶん来るでしょう'
+            tiles:
+              - {
+                  surface: 'たぶん',
+                  base: 'たぶん',
+                  reading: 'たぶん',
+                  item: ja:word:たぶん:たぶん,
+                }
+              - { surface: '来る', base: '来る', reading: 'くる', item: ja:word:来る:くる }
+              - { surface: 'でしょう', base: 'でしょう', reading: 'でしょう' }
+          acceptedOrders: [[0, 1, 2]]
+  - key: ja-en:n5:adverbs-2:listening
+    type: listening
+    title: 'Listening'
+    status: published
