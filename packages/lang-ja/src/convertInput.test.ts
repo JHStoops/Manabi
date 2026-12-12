@@ -65,13 +65,30 @@ describe('convertInput (FR-142)', () => {
     expect(romaji('にほんご、カタカナ 123')).toBe('にほんご、カタカナ 123');
   });
 
-  it('keeps katakana going after katakana plus ー when typing key by key', () => {
-    expect(typed('Ke-ki')).toBe('ケーキ');
-    expect(typed('Keeki')).toBe('ケエキ');
-    expect(typed('Ka na')).toBe('カ な');
-    expect(typed('Kon')).toBe('コn');
-    expect(typed('Konnichi')).toBe('コンニチ');
-    expect(typed('Kanji')).toBe('カンジ');
+  // Only a capital makes katakana: a lowercase word stays hiragana, even right after katakana.
+  it.each([
+    ['Ke-Ki', 'ケーキ'],
+    ['KE-KI', 'ケーキ'],
+    ['Ke-ki', 'ケーき'],
+    ['KE-KIwo', 'ケーキを'],
+    ['Ka na', 'カ な'],
+    ['KaNji', 'カンジ'],
+    ['KONNICHI', 'コンニチ'],
+    ['KoNnichi', 'コンニち'],
+  ])('types %s as %s key by key', (keys, expected) => {
+    expect(typed(keys)).toBe(expected);
+  });
+
+  it('keeps lowercase after ヴ, ヵ and ヶ as hiragana', () => {
+    expect(romaji('ヴa')).toBe('ヴあ');
+    expect(romaji('ヵa')).toBe('ヵあ');
+    expect(romaji('ヶa')).toBe('ヶあ');
+  });
+
+  it('is idempotent for katakana followed by hiragana', () => {
+    const once = typed('KE-KIwo');
+    expect(romaji(once)).toBe(once);
+    expect(romaji(romaji('Ke-ki'))).toBe(romaji('Ke-ki'));
   });
 
   it('stays hiragana without a capital, even around ー', () => {
