@@ -1,14 +1,393 @@
 # Authoring the ja-en content pack
 
-Placeholder. This document will describe:
+This guide lets Claude or a person add a level (N4, N3, then N2 and N1) to the Japanese course by
+content alone (FR-231, FR-244). Levels and sections are data in `course.yaml`; no code change is
+needed. Specs: SDD section 4 (pack files) and section 10 (imports), SRS FR-226 to FR-253. If this
+guide and the SRS disagree, the SRS wins. Importing a pack never writes to progress tables.
 
-- Data sources and their licences
-- Pack structure, with worked examples (`course.yaml`, `units/`, `items/`, `grammar/`, `lists/`)
-- Conventions (ids, naming, ordering, glosses)
-- The procedure for adding a level
-- The validation command
+Keep this file current: a change to a pack format, a lint rule or an import step lands with its
+edit here.
 
-Importing a pack never writes to progress tables.
+## Quick path for a new level
+
+1. Add its section to `course.yaml` (see "Procedure for adding a level").
+2. Run the dataset imports with `LEVEL_CEILING` set to the level.
+3. Draft units under `units/`, grammar points under `grammar/`, sentences in `sentences.yaml`.
+4. `npm run manabi -- pack lint content/ja-en` until it reports `0 problem(s)`.
+5. Import into a dev database, preview each lesson as an admin, then publish.
+
+## Data sources and licences
+
+Dataset files are downloaded by a script into git-ignored folders, never committed. The one
+exception is the JLPT level lists. Each import stores the dataset version, licence and attribution
+with the data (NFR-62), and the About page shows them (FR-230). The single source of truth in code
+is `packages/importers/src/datasets.ts`; check there before relying on this table.
+
+| Dataset                                       | Gives the pack                                                            | Licence      | Credit                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------- |
+| KANJIDIC2                                     | kanji items: meanings, readings, stroke counts                            | CC BY-SA 4.0 | EDRDG                                                                     |
+| JMdict                                        | word items: readings, senses, parts of speech                             | CC BY-SA 4.0 | EDRDG                                                                     |
+| KanjiVG                                       | stroke data for kana and kanji (drawing, animation)                       | CC BY-SA 3.0 | Ulrich Apel and contributors                                              |
+| Tatoeba                                       | example sentences with translations, each credited to its source sentence | CC BY 2.0 FR | Tatoeba contributors                                                      |
+| JLPT Resources, Jonathan Waller (tanos.co.uk) | which kanji and words belong to N5 to N1                                  | CC BY        | committed copy in `packages/importers/data/tanos/` (site offline, FR-233) |
+
+Rules for what you write yourself:
+
+- Hand-written content (grammar pages, exercises, sentences, stories) is the course owner's and
+  ships under the repository licence (MIT). Never paste text from a textbook, a grammar site or an
+  AI answer you cannot vouch for. Write it fresh.
+- A story or sentence taken from an open source must say so in `credit` (source, licence, URL).
+  Stories are never generated (FR-253).
+- Share-alike data (EDRDG, KanjiVG) stays share-alike if the pack is ever published. Do not copy
+  dictionary entries into authored text; use `overrides` (below), which only adjust imported data.
+- Do not check dataset files, `node_modules` or build output into the pack.
+
+## Pack structure
+
+```text
+content/ja-en/
+  course.yaml                     course, sections (levels), topics
+  units/<nn>-<slug>.yaml          one unit: lessons, item keys, authored exercises
+  items/<type>.yaml               overrides and authored items (word.yaml today)
+  grammar/<slug>.md               one grammar point: front matter + Markdown body
+  sentences.yaml                  curated sentences with tiles
+  stories/<slug>.yaml             graded short stories
+  lists/supplementary-words.yaml  common words the level lists lack
+  lists/blocked-words.yaml        words kept out of sentences and reported in authored text
+```
+
+There is no `audio/` folder: packs carry no audio (FR-227). A pack that has one fails to read.
+
+### course.yaml
+
+The course key, languages and plugin are fixed. `sections` are in path order; each has a `key`
+(`ja-en:<level>`), a `title` and a `level` (`kana`, `N5`, `N4`, `N3`; `N2` and `N1` are known to
+the level lists). A section's `level` is the ceiling for its sentences and stories. `topics` is the
+topic grid (see Topics below). Copy from the real file:
+
+```yaml
+sections:
+  - key: ja-en:n5
+    title: N5
+    level: N5
+topics:
+  - key: ja-en:topic:colors
+    title: Colors
+    icon: 🎨
+```
+
+### units/<nn>-<slug>.yaml
+
+`<nn>` is a two-digit position that sorts files into path order; the slug is lowercase `a-z0-9-`.
+A unit has `key`, `section` (a section key), `title`, `status` and `lessons`. A lesson has `key`,
+`type`, `title`, `status`, the keys of the new `items` it teaches, optional `refresherItems`, and
+optional `exercises`. `status` is `draft` or `published`; a draft is invisible to learners and does
+not count as teaching in lint's path order.
+
+Existing units alternate a teaching lesson with its words. A lesson session needs 10 to 15 exercises (FR-041), so give a lesson at least 10 exercises' worth of
+material: new items, taught items for generated exercises, or authored exercises.
+
+### Lesson types
+
+There are six (FR-040). `items` is what the lesson teaches. Exercises are generated from the
+taught items unless the type says otherwise (`lessonRecipes` in `packages/core/src/lessonSession.ts`).
+
+| Type          | `items` hold                                              | Exercises                                                                                        |
+| ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `kana`        | `ja:kana:<char>`                                          | generated: choice, typed answer, match pairs                                                     |
+| `vocabulary`  | `ja:word:<written>:<reading>`                             | generated: choice, word bank, typed answer, match pairs                                          |
+| `kanji`       | `ja:kanji:<char>`                                         | generated: stroke trace, choice, typed answer, reading in context, match pairs, draw from memory |
+| `grammar`     | `ja:grammar:<slug>`                                       | your authored `exercises` first, then generated particle exercises for points with `particles`   |
+| `listening`   | none: it practises the unit's already-taught items by ear | generated: listen and choose, dictation, audio only                                              |
+| `unit_review` | none                                                      | only your authored `exercises`: write 10 to 15                                                   |
+
+Worked examples, copied from real N5 and kana units:
+
+A `kana` lesson and its `vocabulary` lesson (`units/01-hiragana-1.yaml`):
+
+```yaml
+- key: ja-en:kana:hiragana-1:a
+  type: kana
+  title: あ い う え お
+  status: published
+  items: [ja:kana:あ, ja:kana:い, ja:kana:う, ja:kana:え, ja:kana:お]
+- key: ja-en:kana:hiragana-1:words-1
+  type: vocabulary
+  title: Words 1
+  status: published
+  items:
+    - ja:word:あお:あお
+    - ja:word:あか:あか
+```
+
+A `grammar` lesson with authored exercises (`units/11-particles-1.yaml`):
+
+```yaml
+- key: ja-en:n5:particles-1:wo
+  type: grammar
+  title: を
+  status: published
+  items: [ja:grammar:wo]
+  exercises:
+    - key: pick-eat-bread
+      type: choice
+      payload:
+        prompt: Which sentence means “I eat bread.”?
+        options:
+          - { text: わたしはパンへ食べます。 }
+          - { text: わたしはパンの食べます。 }
+          - { text: わたしはパンを食べます。 }
+          - { text: わたしはパンが食べます。 }
+        correct: 2
+    - key: type-drink-tea
+      type: fill_blank
+      payload:
+        prompt: The teacher drinks tea.
+        before: せんせいはおちゃ
+        after: 飲みます。
+        accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
+```
+
+A `kanji`, a `listening` and a `unit_review` lesson have no N5 example yet. Their shape is the same
+as above. When the first one is authored, copy it here.
+
+```yaml
+- { key: ja-en:n5:kanji-1:water, type: kanji, title: 水, status: draft, items: [ja:kanji:水] }
+- { key: ja-en:n5:kanji-1:listen, type: listening, title: Listening, status: draft }
+- key: ja-en:n5:kanji-1:review
+  type: unit_review
+  title: Unit review
+  status: draft
+  exercises: [] # write 10 to 15 here before publishing; `choice`, `fill_blank` and the rest
+```
+
+### Exercise types
+
+An authored exercise has a `key` unique within its lesson, a `type` and a `payload`. The types are
+registered in `packages/core/src/exercises/`; each file holds the payload's Zod schema, which is
+the format. Lint reports a bad payload with file, line and path.
+
+| Type id                                                                                          | File              | Use it for                                    |
+| ------------------------------------------------------------------------------------------------ | ----------------- | --------------------------------------------- |
+| `choice`                                                                                         | `choice.ts`       | 4 distinct options, `correct` is the index    |
+| `typed_answer`                                                                                   | `typed_answer.ts` | free typed answer, `accept` list              |
+| `fill_blank`                                                                                     | `fill_blank.ts`   | `before`, `after`, `accept` list              |
+| `word_bank`                                                                                      | `word_bank.ts`    | build a sentence from tiles, `acceptedOrders` |
+| `reorder`                                                                                        | `reorder.ts`      | put tiles in order                            |
+| `conjugate`                                                                                      | `conjugate.ts`    | produce a verb or adjective form              |
+| `match_pairs`, `listen_choose`, `dictation`, `stroke_trace`, `draw_memory`, `reading_in_context` | same names        | normally generated, not authored              |
+
+The rest of this guide's "Authored exercises" section has the item key, tile and `accept` rules.
+
+### items/word.yaml (overrides)
+
+An imported word needs no entry. Add one only to fix what the import got wrong or to tag topics:
+
+```yaml
+- key: ja:word:あお:あお
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [n], meanings: [blue, green] }] }
+  topics: [ja-en:topic:colors]
+```
+
+`overrides.senses` replaces the whole sense list. Listing a word here makes the pack own its
+overrides, so re-import resets in-app edits to it: export first, merge, then import.
+
+### grammar/<slug>.md
+
+Front matter is the item's data; the body is the explanation. Real examples are `grammar/wo.md`
+(a particle point with `particles`) and `grammar/wa-desu.md` (with a `formation` table). A point
+that is detected in sentences before its page exists may be a stub, as in `grammar/hazu.md`:
+
+```markdown
+---
+key: ja:grammar:wa-desu
+level: kana
+pattern: Noun は Noun です
+meaning: X is Y
+themes: [particles]
+formation:
+  - wordType: Noun
+    form: X は Y です
+    example: これは ほんです
+---
+
+は marks the topic, the thing you are talking about. As a particle it is read "wa", not "ha".
+です ends the sentence politely and means "is" or "am".
+
+- これは ほんです。 This is a book.
+```
+
+A stub, `grammar/hazu.md`, carries only its detection:
+
+```yaml
+key: ja:grammar:hazu
+level: N4
+pattern: Verb/Adjective + はず
+detection:
+  - [{ base: はず, pos: [名詞, 非自立] }]
+```
+
+`detection` is a list of patterns; a point is detected in a sentence when one pattern matches a run
+of consecutive kuromoji-ipadic tokens. A matcher gives `surface`, `base` and/or `pos` (leading
+part-of-speech tags). `related` lists keys of related points. A stub has no body, only `key`,
+`level`, `pattern` and `detection`.
+
+### sentences.yaml
+
+Each sentence has `text`, `translation`, `reviewStatus` (`unreviewed`, `flagged`, `reviewed`),
+`grammar` keys, `vocabLevel`, `grammarLevel` and `tiles`. A tile is `surface`, `base`, `reading`
+and, for a word the course teaches, `item` (its key). Particles and other function words have no
+`item`. A tile that is part of a highlighted pattern adds `pattern: true`.
+
+```yaml
+- text: これはほんです。
+  translation: This is a book.
+  reviewStatus: reviewed
+  grammar: [ja:grammar:wa-desu]
+  vocabLevel: kana
+  grammarLevel: kana
+  tiles:
+    - { surface: これ, base: これ, reading: これ, item: ja:word:これ:これ }
+    - { surface: は, base: は, reading: は }
+    - { surface: ほん, base: ほん, reading: ほん, item: ja:word:ほん:ほん }
+    - { surface: です, base: です, reading: です }
+```
+
+Every `item` key must exist in the course. A sentence whose `grammarLevel` is above its
+`vocabLevel` is a challenge sentence and stays out of normal lessons (override with
+`challengeOverride`). Imported Tatoeba sentences are not written here by hand: they arrive from the
+import, unreviewed, with their credit. `sentences.yaml` holds the curated ones and any imported one
+an author edited.
+
+## Naming and key conventions
+
+Keys are stable: import and export match on them, and learner progress hangs on them (DR-02). A
+key never contains whitespace and is at most 200 characters. Never rename a published key; add a
+new one and archive the old.
+
+| Thing        | Key                                                                                 | Example                   |
+| ------------ | ----------------------------------------------------------------------------------- | ------------------------- |
+| course       | `<target>-<base>`                                                                   | `ja-en`                   |
+| section      | `ja-en:<level lowercase>`                                                           | `ja-en:n5`                |
+| unit         | `<section key>:<slug>` where the slug is lowercase `a-z0-9-`, at most 60 characters | `ja-en:n5:particles-1`    |
+| lesson       | `<unit key>:<slug>`                                                                 | `ja-en:n5:particles-1:wo` |
+| kana item    | `ja:kana:<char>`                                                                    | `ja:kana:あ`              |
+| kanji item   | `ja:kanji:<char>`                                                                   | `ja:kanji:水`             |
+| word item    | `ja:word:<written>:<reading>`                                                       | `ja:word:水:みず`         |
+| grammar item | `ja:grammar:<slug>`                                                                 | `ja:grammar:wa-vs-ga`     |
+| topic        | `ja-en:topic:<name>`                                                                | `ja-en:topic:food`        |
+| story        | `ja-en:story:<slug>`                                                                | `ja-en:story:school-day`  |
+| exercise     | slug unique within its lesson: `pick-…`, `type-…`, `build-…` by type                | `pick-eat-bread`          |
+
+File names: `units/<nn>-<slug>.yaml` where `<nn>` is the unit's position and the slug is the last
+part of its key (`11-particles-1.yaml`). A grammar file is `<slug>.md` for the slug in its key.
+Number new units after the last one; keep one section's units contiguous.
+
+Other conventions:
+
+- Order is teaching order. Path order is the sections in `course.yaml`, then unit files, then
+  lessons. An exercise, sentence or story may use only items taught in its own lesson or an
+  earlier published one (FR-048).
+- Alternate: a teaching lesson for a few words, then the grammar lesson that uses them.
+- Item `overrides` and `alsoAccepted` are the only way to change imported item data. Never edit
+  imported values in place.
+- Write a word's reading in hiragana (katakana for loanwords) in tiles and keys.
+- After editing in the admin editor, `pack export` writes the pack back; commit that output.
+
+## Style rules
+
+Grammar explanations (`grammar/<slug>.md`):
+
+- One idea per point. The `pattern` line is the shape (`Noun を Verb`); `meaning` is a few words.
+- The body is a short paragraph or two in plain English, then 3 or so example sentences, the
+  Japanese first, then the English (see `grammar/wo.md`). The product spec asks for 4 to 8 examples
+  with audio, which come from tagged sentences in `sentences.yaml`.
+- Say how the particle or form is read when it differs from its spelling (は is "wa").
+- Compare a point with its easy-to-confuse neighbour in its own page or a `-vs-` point
+  (`wa-vs-ga`, `ni-vs-de`).
+- Write for a beginner: no linguistics terms without a gloss, no romaji except to show a reading.
+- Space the words in examples (`わたしは パンを 食べます。`) so the learner sees the parts; the
+  sentence in `sentences.yaml` itself has no spaces.
+- Match the level: an N5 page uses N5 words and kana or kanji the course has taught by then.
+
+Exercises:
+
+- Prompts are in English (`Which sentence means “I eat bread.”?`). Use curly quotes around the
+  English meaning being tested.
+- A `choice` has exactly 4 distinct options with one correct answer; make the wrong ones plausible
+  (the neighbouring particle), never silly or also correct.
+- A `fill_blank` blanks one particle or form, and `accept` lists every right answer. If two
+  particles fit, accept both or reword the prompt. Add answers from "my answer was right" reports
+  through the admin tool, not by hand.
+- Author two `fill_blank` exercises per grammar point: reviews pick those (FR-110).
+- Prefer word-bank and choice for translation; use typed answers for kana and short words.
+- Only taught items. No blocked words. Short sentences. Natural Japanese a native speaker would say.
+- Do not reuse the same sentence across a lesson's exercises.
+
+Words and sentences:
+
+- Every sentence you write has a natural English `translation`, set `reviewStatus: reviewed` only
+  after a human has read it.
+- Teach words in small groups (5 to 6 per vocabulary lesson).
+- Keep the kana section kana-only; add kanji by level.
+
+## Procedure for adding a level
+
+Example: N4. Do it on a branch `issue-<n>-<slug>`.
+
+1. **Set the level ceiling.** Add the section to `course.yaml`:
+   ```yaml
+   - key: ja-en:n4
+     title: N4
+     level: N4
+   ```
+   `N4` and `N3` are already listed, with their data in `packages/importers/data/tanos/`. A level
+   with no `N<x>-kanji.txt` and `N<x>-words.tsv` there (N2, N1) needs those files added first, in
+   the same format, with the credit in the manifest. Set `LEVEL_CEILING=N4` (default `N3`) in the
+   API environment.
+2. **Add supplementary words.** Add common words the level lists lack to
+   `lists/supplementary-words.yaml` (`level`, `written`, `reading`), then continue below.
+3. **Run the imports,** in this order, on a dev database, with `DATABASE_URL` set and datasets
+   downloaded (`npm run download --workspace @manabi/importers`):
+   ```sh
+   npm run manabi -- pack import content/ja-en --structure-only
+   npm run manabi -- import kanjidic2 ja-en packages/importers/datasets/kanjidic2/kanjidic2.xml
+   npm run manabi -- import level-lists ja-en
+   npm run manabi -- import jmdict ja-en packages/importers/datasets/jmdict/JMdict_e
+   npm run manabi -- import kanjivg ja-en packages/importers/datasets/kanjivg/kanjivg-20260714.xml
+   npm run manabi -- import tatoeba ja-en packages/importers/datasets/tatoeba
+   ```
+   (The KanjiVG file name follows `datasets.ts`.) Read the run summaries: `unmatched` words need a
+   supplementary entry or a different reading, and `skippedOwned` keys belong to an authored item.
+4. **Draft units.** For each unit, add `units/<nn>-<slug>.yaml` with `status: draft` lessons,
+   alternating kana or vocabulary or kanji lessons with grammar lessons. Draft grammar pages in
+   `grammar/`, tag sentences in `sentences.yaml`, and add topics if needed. Reference the level's plan
+   in `content/ja-en/plan/` (the N5 plan is `content/ja-en/plan/n5.md`) for which words, kanji
+   and points each unit teaches.
+5. **Validate.** Run the lint (below) until it prints `0 problem(s)`. With `DATABASE_URL` set it
+   also checks stroke data and imported items.
+6. **Import and preview.** `npm run manabi -- pack import content/ja-en`, start `npm run dev:api`
+   and `npm run dev:web`, sign in as admin, and open each lesson in Authoring, then Preview
+   (`/authoring/lessons/<id>/preview`). Preview plays the real lesson player and records no
+   progress. Check that a session has 10 to 15 exercises.
+7. **Publish.** Set `status: published` on the lessons and units in the pack (or use Publish in the
+   admin editor and `npm run manabi -- pack export content/ja-en` to write it back), lint again,
+   import again, and open a PR. Publishing never touches learner progress; lessons added inside a
+   completed unit do not re-lock anything.
+8. **Update this guide** with anything the level needed that it did not say.
+
+## The validation command
+
+```sh
+npm run manabi -- pack lint content/ja-en
+```
+
+It must print `0 problem(s)` and exit 0 before a pack PR merges (FR-228). Lines starting `warning:`
+(for example a story's word taught only later) do not fail, and the author decides. The file checks
+need no database; set `DATABASE_URL` to add the stroke and imported-item checks. Also run
+`npm run typecheck`, `npm run lint` and `npm test` as for any change. In the shared dev
+environment, run suites under the lock: `flock /tmp/manabi-test.lock <command>`.
 
 `lists/supplementary-words.yaml` holds common words the JLPT level lists lack (FR-234). They
 count as level-list words, so after changing it import the pack, then re-run the JMdict and
