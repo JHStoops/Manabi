@@ -163,6 +163,14 @@ describeWithDb('weekly leaderboard', () => {
     expect(rows).toEqual([{ week_start: WEEK, xp: 30, rank: 1 }]);
   });
 
+  it('still closes the week at the last catch-up run, the following Monday 00:00 (#415)', async () => {
+    await earn(await learner('a'), 1, '2026-11-24T10:00:00Z');
+
+    expect(await closeLastWeek(pool(), new Date('2026-12-07T00:00:00Z'), UTC)).toBe(1);
+    const rows = await query(pool(), `SELECT week_start::text FROM weekly_results`);
+    expect(rows).toEqual([{ week_start: WEEK }]);
+  });
+
   it('counts profile and friends-list weekly XP over the leaderboard week (issue #361)', async () => {
     // TZ=Asia/Tokyo with a database zone of UTC (or any other): early Monday in Tokyo is still
     // Sunday in UTC, so a week taken from the database's zone would count last week's XP.
