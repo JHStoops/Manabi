@@ -323,6 +323,7 @@ describeWithDb('sentence editor API', () => {
       resegment: true,
     });
     expect(edited.json().sentence.grammar).toEqual(['ja:grammar:by-hand']);
+    expect(edited.json().sentence.grammarLevelCode).toBe('N5');
 
     // A text edit that still matches te-oku: detected and hand keys merge, sorted, no duplicates.
     await tag(['ja:grammar:by-hand', 'ja:grammar:te-oku']);
@@ -331,6 +332,13 @@ describeWithDb('sentence editor API', () => {
       resegment: true,
     });
     expect(back.json().sentence.grammar).toEqual(['ja:grammar:by-hand', 'ja:grammar:te-oku']);
+
+    // A text-only edit (tiles unchanged, punctuation differs) keeps the hand tag as well.
+    await tag(['ja:grammar:by-hand']);
+    const textOnly = await admin('PATCH', `/${house}`, {
+      text: 'この家はこのままにしておきたい！',
+    });
+    expect(textOnly.json().sentence.grammar).toEqual(['ja:grammar:by-hand', 'ja:grammar:te-oku']);
 
     // Re-segmenting without a text change keeps the hand tag too.
     await tag(['ja:grammar:by-hand']);
