@@ -349,6 +349,12 @@ export interface LanguagePlugin {
    */
   alsoAcceptedFacet?(exercise: Exercise, itemType: string): ReviewFacet | null;
   /**
+   * FR-130 (#322): the clip that says `exercise`'s answer exactly, for an exercise that did not
+   * come straight from a generator (a pin, an authored one, one stored before #276); the same
+   * clip its generated counterpart names. Undefined when no clip does. Absent: never.
+   */
+  answerClip?(exercise: Exercise, context: GeneratorContext): Exercise['answerClip'];
+  /**
    * FR-110, SDD section 6: the review facets of an item type, each with the exercise types (in
    * order of preference) that review it. An item type with no facets never enters reviews.
    * Given an item, only the facets that item has (#225: a word written only in kana has no

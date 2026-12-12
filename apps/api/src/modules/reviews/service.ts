@@ -35,7 +35,13 @@ import type { ScopedUserId } from '../auth/service';
 import type { ExerciseRow, ItemRow } from '../content/rows';
 import { REVIEW_METRICS, evaluateAchievements } from '../achievements/service';
 import { awardXp, grantEarnedBoosters, lockForProgress } from '../courses/service';
-import { completeOnce, originalKey, questionKey, toItem } from '../lessons/service';
+import {
+  completeOnce,
+  originalKey,
+  questionKey,
+  toItem,
+  withAnswerClips,
+} from '../lessons/service';
 import * as q from './queries';
 import type { ReviewSessionRow, Stage } from './rows';
 
@@ -399,9 +405,12 @@ async function buildState(
       });
       // FR-112: an item is reviewed on all its due facets or not at all.
       if (picked.some((e) => e === undefined)) continue;
+      // shortcut: no sentences are loaded here, so sentence clips (word bank, reorder) are not
+      // derived for reviews; upgrade by loading the item's sentences into the context.
+      const clipContext = { sectionLevel, taughtItems, sentences: [] };
       picked.forEach((e, i) =>
         exercises.push({
-          ...e!,
+          ...withAnswerClips(plugin, clipContext, [e!])[0]!,
           itemId,
           facet: reviewed[i]!.facet,
           plugin: pluginCode,

@@ -12,6 +12,7 @@ import { detectGrammar } from './grammar';
 import { generators } from './generators';
 import { itemSchemas } from './itemSchemas';
 import { componentInfo, libraryFields, searchKey } from './library';
+import { answerClip } from './answerClip';
 import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 import { segment } from './segment';
 import { itemReading, teachingCard } from './teachingCard';
@@ -61,6 +62,8 @@ export const japanese: LanguagePlugin = {
   // FR-229 (#303): where an accepted report's answer goes.
   sentenceTypes,
   alsoAcceptedFacet,
+  // FR-130 (#322): the clip for an answer a generator did not make.
+  answerClip,
   reviewFacets,
   testsFacet,
   libraryFields,

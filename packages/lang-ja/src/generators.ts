@@ -94,8 +94,8 @@ export const effective = (item: Pick<Item, 'data' | 'overrides'>) => ({
 });
 
 /** FR-130 (#276): an answer said by the item's clip, which speaks a word's reading. */
-const itemClip = (item: Item) => ({ type: 'item' as const, id: item.id });
-const sentenceClip = (id: number) => ({ type: 'sentence' as const, id });
+export const itemClip = (item: Item) => ({ type: 'item' as const, id: item.id });
+export const sentenceClip = (id: number) => ({ type: 'sentence' as const, id });
 
 /** Kana only (or empty). */
 export const KANA_ONLY = /^[ぁ-ゟ゠-ヿ]*$/u;
@@ -536,7 +536,7 @@ export const sentenceAudio = (
   sentenceId: sentence.id,
 });
 
-const wordOf = (item: Item) =>
+export const wordOf = (item: Item) =>
   item.type === 'word' ? wordDataSchema.safeParse(effective(item)).data : undefined;
 
 /**

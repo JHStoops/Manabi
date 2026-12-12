@@ -167,6 +167,24 @@ export function originalKey(e: Pick<ExerciseRow, 'type' | 'payload' | 'original_
   return questionKey({ type: e.type, payload: e.original_payload ?? e.payload });
 }
 
+/**
+ * FR-130 (#322): the exercises with the clip that says their answer, for those a generator did
+ * not make (pins, authored, saved before #276). Derived here, never stored, so no id reaches a
+ * payload or a pack.
+ */
+export function withAnswerClips(
+  plugin: LanguagePlugin,
+  context: GeneratorContext,
+  exercises: SessionExercise[],
+): SessionExercise[] {
+  // In place: the challenge traces its generated objects back to their items by identity.
+  for (const e of exercises) {
+    const answerClip = e.answerClip ?? plugin.answerClip?.(e, context);
+    if (answerClip) e.answerClip = answerClip;
+  }
+  return exercises;
+}
+
 /** The question keys of the generated originals of the pinned exercises among `stored`. */
 const pinnedQuestions = (stored: readonly ExerciseRow[]) =>
   new Set(stored.filter((e) => e.origin === 'pinned').map(originalKey));
@@ -708,7 +726,7 @@ function fillExercises(
       }
     }
   }
-  return exercises;
+  return withAnswerClips(plugin, context, exercises);
 }
 
 /**
@@ -810,7 +828,11 @@ function fillFlow(
   }
   placed.sort((a, b) => a.step - b.step);
   return {
-    exercises: placed.map((p) => p.exercise),
+    exercises: withAnswerClips(
+      plugin,
+      context,
+      placed.map((p) => p.exercise),
+    ),
     cards: flow.flatMap((entry, index) =>
       isFlowCard(entry)
         ? [{ facet: entry.card, before: placed.filter((p) => p.step < index).length }]
