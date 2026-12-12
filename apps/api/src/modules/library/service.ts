@@ -9,6 +9,7 @@ import type {
   LibraryItemDetail,
   LibraryItemPage,
   LibraryItemsQuery,
+  LearnedItems,
 } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { AppError } from '../../errors';
@@ -45,6 +46,19 @@ export function decodeCursor(cursor: string): number {
   const id = Number(Buffer.from(cursor, 'base64url').toString());
   if (!Number.isSafeInteger(id) || id < 0) throw new AppError('bad_request', 'Invalid cursor');
   return id;
+}
+
+/**
+ * FR-140: the learner's learned kanji, all in one list: `annotate` reads only kanji, and a course
+ * has a few thousand at most.
+ */
+export async function listLearnedItems(
+  db: Queryable,
+  auth: AuthContext,
+  courseId: number,
+): Promise<LearnedItems> {
+  const course = await visibleCourse(db, auth, courseId);
+  return { items: (await q.listLearnedKanji(db, auth.userId, course.id)).map(toFullItem) };
 }
 
 /** FR-075, FR-092: one page of a course's items, oldest first, with the learner's stages. */

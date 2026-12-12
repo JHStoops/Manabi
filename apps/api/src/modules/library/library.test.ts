@@ -220,6 +220,26 @@ describeWithDb('library API', () => {
     ]);
   });
 
+  it("lists only the caller's learned kanji (stage 4+ on every facet) in a course (FR-140)", async () => {
+    const { courseId, id } = await seed();
+    const ann = await signIn('ann');
+    const bob = await signIn('bob');
+    // 水: both facets at 4+; 火: one facet below 4; 語: not started; the word is not a kanji.
+    await progress(ann.userId, id['ja:kanji:水']!, 'meaning', 4);
+    await progress(ann.userId, id['ja:kanji:水']!, 'reading', 7);
+    await progress(ann.userId, id['ja:kanji:火']!, 'meaning', 8);
+    await progress(ann.userId, id['ja:kanji:火']!, 'reading', 3);
+    await progress(ann.userId, id['ja:word:水:みず']!, 'meaning', 8);
+    const get = (session: object, url = `/api/v1/items/learned?courseId=${courseId}`) =>
+      app.inject({ method: 'GET', url, ...session });
+    const mine = await get(ann.session);
+    expect(mine.json<{ items: { key: string }[] }>().items.map((i) => i.key)).toEqual([
+      'ja:kanji:水',
+    ]);
+    expect((await get(bob.session)).json<{ items: unknown[] }>().items).toEqual([]);
+    expect((await get(ann.session, '/api/v1/items/learned?courseId=999')).statusCode).toBe(404);
+  });
+
   it('pages with a cursor and rejects a bad one', async () => {
     const { courseId } = await seed();
     const { session } = await signIn('ann');

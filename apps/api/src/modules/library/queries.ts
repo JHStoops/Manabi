@@ -71,6 +71,23 @@ export function listItems(db: Queryable, f: ItemFilters): Promise<LibraryItemRow
   );
 }
 
+/** FR-140: a course's kanji whose lowest facet stage for the learner is 4 or above. */
+export function listLearnedKanji(
+  db: Queryable,
+  userId: number,
+  courseId: number,
+): Promise<ItemRow[]> {
+  return query(
+    db,
+    `SELECT i.* FROM items i
+      WHERE i.course_id = $2 AND i.type = 'kanji' AND i.archived_at IS NULL
+        AND (SELECT min(p.stage) FROM item_progress p
+              WHERE p.user_id = $1 AND p.item_id = i.id) >= 4
+      ORDER BY i.id`,
+    [userId, courseId],
+  );
+}
+
 export function findItem(
   db: Queryable,
   userId: number,

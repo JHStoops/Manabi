@@ -81,6 +81,92 @@ describe('AnnotatedText', () => {
   });
 });
 
+// FR-140 (#403): without a `learnedItems` prop the text loads the learner's learned kanji.
+describe('AnnotatedText learned items', () => {
+  function mountLoaded(settings: object, learnedGet: () => Promise<unknown>) {
+    const user = { id: 1, settings: learnerSettingsSchema.parse(settings) } as User;
+    const get = jest.fn((url: string) =>
+      url === '/api/v1/me' ? Promise.resolve(user) : learnedGet(),
+    );
+    const api = { GET: get } as unknown as ApiClient;
+    const view = render(
+      <ApiContext.Provider value={api}>
+        <ThemeProvider theme={sakuraLight}>
+          <SessionProvider>
+            <AnnotatedText plugin={japanese} tiles={tiles} />
+            <AnnotatedText plugin={japanese} tiles={tiles} />
+          </SessionProvider>
+        </ThemeProvider>
+      </ApiContext.Provider>,
+    );
+    return { get, view };
+  }
+  const learnedCalls = (get: jest.Mock) =>
+    get.mock.calls.filter(([url]) => url === '/api/v1/items/learned');
+
+  it('hides learned readings, loading the items once for every text', async () => {
+    const { get, view } = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 7 }, () =>
+      Promise.resolve({ items: learned }),
+    );
+    await act(() => Promise.resolve());
+    await act(() => Promise.resolve());
+    expect(learnedCalls(get)).toHaveLength(1);
+    expect(learnedCalls(get)[0]![1]).toEqual({ params: { query: { courseId: 7 } } });
+    expect([...view.container.querySelectorAll('ruby')].map((r) => r.innerHTML)).toEqual([
+      '飲<rt>の</rt>',
+      '飲<rt>の</rt>',
+    ]);
+  });
+
+  it('asks nothing in other modes or without an active course', async () => {
+    const always = mountLoaded({ readingAnnotations: 'always', activeCourseId: 7 }, () =>
+      Promise.resolve({ items: [] }),
+    );
+    await act(() => Promise.resolve());
+    expect(learnedCalls(always.get)).toHaveLength(0);
+    cleanup();
+    const none = mountLoaded({ readingAnnotations: 'unlearned' }, () =>
+      Promise.resolve({ items: [] }),
+    );
+    await act(() => Promise.resolve());
+    expect(learnedCalls(none.get)).toHaveLength(0);
+  });
+
+  it('shows every reading when the load fails, and tries again on the next mount', async () => {
+    const failing = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 8 }, () =>
+      Promise.reject(new Error('down')),
+    );
+    await act(() => Promise.resolve());
+    await act(() => Promise.resolve());
+    expect(failing.view.container.querySelectorAll('ruby')).toHaveLength(4);
+    cleanup();
+    const retry = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 8 }, () =>
+      Promise.resolve({ items: learned }),
+    );
+    await act(() => Promise.resolve());
+    await act(() => Promise.resolve());
+    expect(learnedCalls(retry.get)).toHaveLength(1);
+  });
+
+  it('loads again after the minute is up', async () => {
+    const now = jest.spyOn(Date, 'now');
+    now.mockReturnValue(1_000_000);
+    const first = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 9 }, () =>
+      Promise.resolve({ items: [] }),
+    );
+    await act(() => Promise.resolve());
+    cleanup();
+    now.mockReturnValue(1_000_000 + 61_000);
+    const second = mountLoaded({ readingAnnotations: 'unlearned', activeCourseId: 9 }, () =>
+      Promise.resolve({ items: [] }),
+    );
+    await act(() => Promise.resolve());
+    expect(learnedCalls(first.get)).toHaveLength(1);
+    expect(learnedCalls(second.get)).toHaveLength(1);
+    now.mockRestore();
+  });
+});
+
 // FR-093 (#76): every word is tappable and opens a card; a phrase's card comes first.
 describe('AnnotatedText word cards', () => {
   const word = (id: number, written: string, reading: string, meaning: string) =>
