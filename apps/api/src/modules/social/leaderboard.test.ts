@@ -149,6 +149,28 @@ describeWithDb('weekly leaderboard', () => {
     expect((await getBadges(pool(), who[3]!.userId)).badges).toEqual([]);
   });
 
+  it('closes the week after a grace period so XP committed just after Monday 00:00 counts (#415)', async () => {
+    const who = await learner('a');
+    await earn(who, 1, '2026-11-24T10:00:00Z');
+
+    expect(await closeLastWeek(pool(), new Date('2026-11-30T00:00:00Z'), UTC)).toBe(0);
+    expect(await query(pool(), `SELECT 1 FROM weekly_results`)).toEqual([]);
+
+    await earn(who, 2, '2026-11-29T23:59:59Z'); // committed after the 00:00 run
+    expect(await closeLastWeek(pool(), new Date('2026-11-30T01:00:00Z'), UTC)).toBe(1);
+
+    const rows = await query(pool(), `SELECT week_start::text, xp, rank FROM weekly_results`);
+    expect(rows).toEqual([{ week_start: WEEK, xp: 30, rank: 1 }]);
+  });
+
+  it('still closes the week at the last catch-up run, the following Monday 00:00 (#415)', async () => {
+    await earn(await learner('a'), 1, '2026-11-24T10:00:00Z');
+
+    expect(await closeLastWeek(pool(), new Date('2026-12-07T00:00:00Z'), UTC)).toBe(1);
+    const rows = await query(pool(), `SELECT week_start::text FROM weekly_results`);
+    expect(rows).toEqual([{ week_start: WEEK }]);
+  });
+
   it('counts profile and friends-list weekly XP over the leaderboard week (issue #361)', async () => {
     // TZ=Asia/Tokyo with a database zone of UTC (or any other): early Monday in Tokyo is still
     // Sunday in UTC, so a week taken from the database's zone would count last week's XP.
