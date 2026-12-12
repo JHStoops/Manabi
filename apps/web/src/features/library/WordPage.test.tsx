@@ -60,7 +60,9 @@ const detail = (links: unknown[], stage: number | null = 3) => ({
 
 function mount(body: unknown, plugin: LanguagePlugin = japanese) {
   const GET = jest.fn((url: string) =>
-    url === '/api/v1/me' ? Promise.resolve(user) : Promise.resolve(body),
+    url === '/api/v1/me'
+      ? Promise.resolve(user)
+      : Promise.resolve(url === '/api/v1/items/learned' ? { items: [] } : body),
   );
   render(
     <ApiContext.Provider value={{ GET } as unknown as ApiClient}>

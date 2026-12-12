@@ -44,6 +44,11 @@ export const libraryItemsQuerySchema = paginationQuerySchema.extend({
 });
 export type LibraryItemsQuery = z.infer<typeof libraryItemsQuerySchema>;
 
+/** `GET /items/learned`: the caller's learned kanji (stage 4 or above) in one course. */
+export const learnedItemsQuerySchema = z.object({ courseId: z.coerce.number().int().positive() });
+export const learnedItemsSchema = z.object({ items: z.array(itemSchema) });
+export type LearnedItems = z.infer<typeof learnedItemsSchema>;
+
 /** An item as a library tile shows it. */
 export const libraryItemSchema = z.object({
   id: idSchema,

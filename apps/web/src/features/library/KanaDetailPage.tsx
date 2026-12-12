@@ -175,7 +175,6 @@ export default function KanaDetailPage() {
                         itemId: w.id,
                       },
                     ]}
-                    learnedItems={[]}
                   />{' '}
                   {word.reading && <span lang={plugin.code}>{word.reading}</span>} {word.meaning}
                 </li>

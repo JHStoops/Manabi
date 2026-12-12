@@ -248,7 +248,6 @@ export default function KanjiDetailPage() {
                         itemId: w.id,
                       },
                     ]}
-                    learnedItems={[]}
                   />{' '}
                   {word.reading && <span lang={plugin.code}>{word.reading}</span>}{' '}
                   {[word.meaning, stage(w)].filter(Boolean).join(' · ')}{' '}
@@ -271,9 +270,7 @@ export default function KanjiDetailPage() {
             {item.sentences.map((s) => (
               <li key={s.id}>
                 <p>
-                  {/* shortcut: furigana as if nothing were learned; wire the learner's items
-                      once #403 exposes them. */}
-                  <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} learnedItems={[]} />
+                  <AnnotatedText plugin={plugin} tiles={s.tokens} text={s.text} />
                 </p>
                 <SentenceCredit credit={s.credit} side="sentence" />
                 <p>{s.translation}</p>

@@ -259,11 +259,7 @@ function TeachingCard(props: {
     <Card>
       {/* The session has no targetLang; the plugin code is the language code (ja). */}
       <Term>
-        <AnnotatedText
-          plugin={props.plugin}
-          tiles={[itemTile(props.card.item, term)]}
-          learnedItems={[]}
-        />
+        <AnnotatedText plugin={props.plugin} tiles={[itemTile(props.card.item, term)]} />
       </Term>
       {props.card.strokeAnimation && (
         <Suspense fallback={null}>
@@ -295,11 +291,7 @@ function TeachingCard(props: {
               const fields = props.plugin.teachingCard(word, props.sectionLevel);
               return (
                 <li key={word.id}>
-                  <AnnotatedText
-                    plugin={props.plugin}
-                    tiles={[itemTile(word, fields.term)]}
-                    learnedItems={[]}
-                  />
+                  <AnnotatedText plugin={props.plugin} tiles={[itemTile(word, fields.term)]} />
                   {fields.reading && <span lang={lang}>{fields.reading}</span>}
                   {fields.meaning && <span>{fields.meaning}</span>}
                 </li>
@@ -321,14 +313,7 @@ function TeachingCard(props: {
               <dt>{t('player.example')}</dt>
               <dd lang={lang}>
                 {example.tiles.length > 0 ? (
-                  // shortcut: no learned-items list here, so furigana "unlearned only" shows all;
-                  // pass the learner's items once #403 exposes them.
-                  <AnnotatedText
-                    plugin={props.plugin}
-                    tiles={example.tiles}
-                    text={example.text}
-                    learnedItems={[]}
-                  />
+                  <AnnotatedText plugin={props.plugin} tiles={example.tiles} text={example.text} />
                 ) : (
                   example.text
                 )}
@@ -905,7 +890,6 @@ export default function LessonPlayerPage({
                   plugin.teachingCard(session.item, session.sectionLevel).term,
                 ),
               ]}
-              learnedItems={[]}
             />
           </span>
         </h1>
@@ -1070,7 +1054,6 @@ export default function LessonPlayerPage({
                   <AnnotatedText
                     plugin={plugin}
                     tiles={[itemTile(item, plugin.teachingCard(item, session.sectionLevel).term)]}
-                    learnedItems={[]}
                   />
                 </li>
               ))}
@@ -1358,19 +1341,14 @@ export default function LessonPlayerPage({
           {answer?.tiles?.length && plugin ? (
             <p>
               {t('player.answerWords')}{' '}
-              <AnnotatedText
-                plugin={plugin}
-                tiles={answer.tiles}
-                text={answer.text}
-                learnedItems={[]}
-              />
+              <AnnotatedText plugin={plugin} tiles={answer.tiles} text={answer.text} />
             </p>
           ) : optionTiles.length > 0 && plugin ? (
             <p>
               {t('player.optionWords')}{' '}
               {optionTiles.map((tile) => (
                 <Fragment key={tile.itemId}>
-                  <AnnotatedText plugin={plugin} tiles={[tile]} learnedItems={[]} />{' '}
+                  <AnnotatedText plugin={plugin} tiles={[tile]} />{' '}
                 </Fragment>
               ))}
             </p>

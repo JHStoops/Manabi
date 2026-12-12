@@ -6,6 +6,8 @@ import {
   emptyQuerySchema,
   itemNoteRequestSchema,
   itemNoteSchema,
+  learnedItemsQuerySchema,
+  learnedItemsSchema,
   libraryItemDetailSchema,
   libraryItemKeyParamsSchema,
   libraryItemPageSchema,
@@ -36,6 +38,26 @@ export const libraryRoutes: FastifyPluginAsyncZod = async (app) => {
       },
     },
     async (request) => library.listItems(app.db, requireAuth(request), request.query),
+  );
+  // FR-140
+  app.get(
+    '/items/learned',
+    {
+      schema: {
+        summary: 'The caller\'s learned kanji in a course, for "learned" furigana',
+        description: 'Kanji items at stage 4 or above, the input of the plugin’s `annotate`.',
+        tags: ['library'],
+        querystring: learnedItemsQuerySchema,
+        response: {
+          200: learnedItemsSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request) =>
+      library.listLearnedItems(app.db, requireAuth(request), request.query.courseId),
   );
   // FR-070, FR-092
   app.get(

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import styled from '@emotion/styled';
@@ -42,6 +42,26 @@ function lookUp(api: ApiClient, key: string, plugin: string, tiles: readonly Til
   return found;
 }
 
+/**
+ * FR-140: the learner's learned kanji per course, shared by every text on a page. Kept for a
+ * minute, so kanji learned in a lesson show without a reload. Failed loads are dropped.
+ */
+const learnedLoads = new Map<string, { at: number; load: Promise<Item[]> }>();
+const LEARNED_TTL_MS = 60_000;
+function loadLearned(api: ApiClient, userId: number, courseId: number) {
+  const key = `${userId}:${courseId}`;
+  let found = learnedLoads.get(key);
+  if (!found || Date.now() - found.at > LEARNED_TTL_MS) {
+    const load = api
+      .GET('/api/v1/items/learned', { params: { query: { courseId } } })
+      .then((items) => items.items);
+    found = { at: Date.now(), load };
+    learnedLoads.set(key, found);
+    load.catch(() => learnedLoads.delete(key));
+  }
+  return found.load;
+}
+
 /** One word card is open at a time: opening another closes it. */
 let closeOpenCard: (() => void) | null = null;
 
@@ -73,16 +93,16 @@ export function AnnotatedText({
   plugin,
   tiles,
   text,
-  learnedItems,
+  learnedItems: given,
 }: {
   plugin: LanguagePlugin;
   tiles: readonly Tile[];
   /** The stored text the tiles were cut from. */
   text?: string;
-  /** The learner's items at stage 4 or above. */
-  learnedItems: Item[];
+  /** The learner's items at stage 4 or above; loaded for the active course when left out. */
+  learnedItems?: Item[];
 }) {
-  const { readingAnnotations, targetTextSize } = useSettings();
+  const { readingAnnotations, targetTextSize, activeCourseId } = useSettings();
   const userId = useUserId();
   const api = useApi();
   const key = JSON.stringify([plugin.code, tiles]);
@@ -91,6 +111,15 @@ export function AnnotatedText({
   const [defined, setDefined] = useState<{ key: string; result: DefineResult }>();
   const [failed, setFailed] = useState(false);
   const words = useRef<(HTMLSpanElement | null)[]>([]);
+
+  // Only "unlearned only" reads the learned items; until they arrive, nothing counts as learned.
+  const [loaded, setLoaded] = useState<Item[]>([]);
+  const needed = given === undefined && readingAnnotations === 'unlearned';
+  useEffect(() => {
+    if (needed && userId !== undefined && activeCourseId != null)
+      loadLearned(api, userId, activeCourseId).then(setLoaded, () => undefined);
+  }, [needed, api, userId, activeCourseId]);
+  const learnedItems = given ?? loaded;
 
   const joined = tiles.map((tile) => tile.surface).join('');
   const annotations = plugin.features.readingAnnotations

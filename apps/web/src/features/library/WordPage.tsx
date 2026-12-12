@@ -74,7 +74,6 @@ export default function WordPage() {
         <AnnotatedText
           plugin={plugin}
           tiles={[{ surface: card.term, base: card.term, reading: card.term, itemId: item.id }]}
-          learnedItems={[]}
         />
       </h1>
       <p>
@@ -104,14 +103,7 @@ export default function WordPage() {
       {sentence && (
         <section aria-labelledby="word-example">
           <h2 id="word-example">{t('library.example')}</h2>
-          {/* shortcut: no learned-item list yet, so "learned only" furigana shows every reading;
-              feed it the learner's stage 4+ items once #403 exposes them. */}
-          <AnnotatedText
-            plugin={plugin}
-            tiles={sentence.tokens}
-            text={sentence.text}
-            learnedItems={[]}
-          />{' '}
+          <AnnotatedText plugin={plugin} tiles={sentence.tokens} text={sentence.text} />{' '}
           <SpeakerButtons
             reading={plugin.readingOf(sentence.tokens)}
             what="example"
