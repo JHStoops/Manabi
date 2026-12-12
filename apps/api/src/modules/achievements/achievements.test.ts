@@ -168,6 +168,24 @@ describeWithDb('achievements', () => {
     expect(await evaluate(userId, ['familiar_items'])).toEqual(['words_100']);
   });
 
+  it('familiar_items: the latest-manual-entry lookup uses the partial index (#341, NFR-01)', async () => {
+    const { userId, courseId } = await setup();
+    const [item] = await items(courseId, 'word', 1);
+    // Rows are few here, so make the planner prefer the index the way a large table would.
+    const plan = await withTransaction(pool(), async (client) => {
+      await client.query('SET LOCAL enable_seqscan = off');
+      await client.query('SET LOCAL enable_bitmapscan = off');
+      const rows = await query<{ 'QUERY PLAN': string }>(
+        client,
+        `EXPLAIN SELECT 1 FROM review_log r WHERE r.user_id = $1 AND r.item_id = $2
+            AND r.exercise_type IN ('manual_reset', 'manual_retire') ORDER BY r.id DESC LIMIT 1`,
+        [userId, item],
+      );
+      return rows.map((r) => r['QUERY PLAN']).join('\n');
+    });
+    expect(plan).toContain('review_log_manual_idx');
+  });
+
   it('familiar_items:words: 100 words at Familiar', async () => {
     const { userId, courseId } = await setup();
     const words = await items(courseId, 'word', 100);
