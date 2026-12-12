@@ -56,11 +56,25 @@ async function view(db: Queryable, id: number): Promise<AuthoringSentence> {
   };
 }
 
-/** FR-236, FR-238: the server's tiles and detected grammar points for the text. */
-async function segment(db: Queryable, plugin: string, courseId: number, text: string) {
+/**
+ * FR-236, FR-238: the server's tiles and detected grammar points for the text. `tagged` are the
+ * sentence's existing keys: those of points with no detection patterns are tagged by hand, so
+ * they stay (FR-091); other keys come from detection alone.
+ */
+async function segment(
+  db: Queryable,
+  plugin: string,
+  courseId: number,
+  text: string,
+  tagged: readonly string[] = [],
+) {
   const points = await listGrammarPoints(db, courseId);
   const { tiles, grammar } = await segmentSentence(languagePlugins.get(plugin), text, points);
-  return { tiles: tiles.map(({ counted: _, ...tile }): Tile => tile), grammar };
+  const byHand = points.filter((p) => p.detection.length === 0 && tagged.includes(p.key));
+  return {
+    tiles: tiles.map(({ counted: _, ...tile }): Tile => tile),
+    grammar: [...new Set([...grammar, ...byHand.map((p) => p.key)])].sort(),
+  };
 }
 
 // Text no tile covers: punctuation, symbols and spaces, which are never tiles (DR-12).
@@ -167,7 +181,7 @@ export async function updateSentence(
     // shortcut: a detection or level change on a grammar point re-detects only sentences whose
     // text is saved or that re-import refreshes; re-detect the course if authors tune patterns often.
     if (body.resegment || text !== row.text) {
-      const segmented = await segment(db, row.plugin, row.course_id, text);
+      const segmented = await segment(db, row.plugin, row.course_id, text, row.grammar);
       grammar = segmented.grammar;
       if (body.resegment) {
         // Keep the item links and pattern marks of tiles that come back unchanged.
