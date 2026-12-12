@@ -297,6 +297,47 @@ describeWithDb('sentence editor API', () => {
     });
   });
 
+  it('keeps hand-tagged grammar when text is edited or re-segmented; detection governs the rest (FR-091, FR-236)', async () => {
+    const { courseId, house } = await seed();
+    const point = (key: string, archived: boolean) =>
+      query(
+        pool(),
+        `INSERT INTO items (course_id, key, type, level_code, data, archived_at)
+         VALUES ($1, $2, 'grammar', 'N5', '{}', ${archived ? 'now()' : 'NULL'})`,
+        [courseId, key],
+      );
+    await point('ja:grammar:by-hand', false);
+    await point('ja:grammar:gone', true);
+    const admin = await as('admin');
+    // te-oku has detection; by-hand has none; gone is archived; the unknown key has no point.
+    const tag = (grammar: string[]) =>
+      query(pool(), `UPDATE sentences SET grammar = $2 WHERE id = $1`, [
+        house,
+        JSON.stringify(grammar),
+      ]);
+    await tag(['ja:grammar:te-oku', 'ja:grammar:gone', 'ja:grammar:unknown', 'ja:grammar:by-hand']);
+
+    // The new text no longer matches te-oku, so it goes; the hand tag stays, the others drop.
+    const edited = await admin('PATCH', `/${house}`, {
+      text: 'この家はこのままにしたい。',
+      resegment: true,
+    });
+    expect(edited.json().sentence.grammar).toEqual(['ja:grammar:by-hand']);
+
+    // A text edit that still matches te-oku: detected and hand keys merge, sorted, no duplicates.
+    await tag(['ja:grammar:by-hand', 'ja:grammar:te-oku']);
+    const back = await admin('PATCH', `/${house}`, {
+      text: 'この家はこのままにしておきたい。',
+      resegment: true,
+    });
+    expect(back.json().sentence.grammar).toEqual(['ja:grammar:by-hand', 'ja:grammar:te-oku']);
+
+    // Re-segmenting without a text change keeps the hand tag too.
+    await tag(['ja:grammar:by-hand']);
+    const again = await admin('PATCH', `/${house}`, { resegment: true });
+    expect(again.json().sentence.grammar).toEqual(['ja:grammar:by-hand', 'ja:grammar:te-oku']);
+  });
+
   it('creates an authored sentence with tiles, grammar and blocked-word warnings (FR-237, FR-238)', async () => {
     const { courseId } = await seed();
     await query(pool(), `INSERT INTO blocked_words (lang, word) VALUES ('ja', '家')`);
