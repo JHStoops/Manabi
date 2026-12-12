@@ -4,6 +4,7 @@
  * @type {import('jest').Config}
  */
 module.exports = {
+  maxWorkers: 4,
   testEnvironment: 'node',
   moduleFileExtensions: ['ts', 'tsx', 'js', 'json'],
   testMatch: ['<rootDir>/src/**/*.test.ts', '<rootDir>/src/**/*.test.tsx'],
