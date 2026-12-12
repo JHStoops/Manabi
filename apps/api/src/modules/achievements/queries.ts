@@ -180,7 +180,8 @@ export function streakDays(db: Queryable, userId: number): Promise<number> {
  * familiar_items:<role>: unarchived items of the role's types (`itemTypes`) in the language's
  * courses with every facet at stage 4 (Familiar) or above. An item whose last manual move was a
  * retire from below stage 4 does not count: retiring alone is not knowing it (owner decision on
- * #78).
+ * #78). The manual types are literals, not a parameter, so the planner can use the partial index
+ * review_log_manual_idx (migration 0025, #341).
  */
 export function familiarItems(
   db: Queryable,
@@ -201,10 +202,10 @@ export function familiarItems(
           AND NOT EXISTS (
             SELECT 1 FROM (SELECT r.exercise_type, r.stage_before FROM review_log r
                             WHERE r.user_id = $1 AND r.item_id = p.item_id
-                              AND r.exercise_type = ANY ($4::text[])
+                              AND r.exercise_type IN ('manual_reset', 'manual_retire')
                             ORDER BY r.id DESC LIMIT 1) last
              WHERE last.exercise_type = 'manual_retire' AND last.stage_before < 4)) familiar`,
-    [userId, language, itemTypes, MANUAL_LOG_TYPES],
+    [userId, language, itemTypes],
   );
 }
 
