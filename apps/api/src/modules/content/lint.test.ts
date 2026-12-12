@@ -257,6 +257,17 @@ describe('pack lint file checks', () => {
     );
     const unvoiced = await withVoiced(['vocab'], () => lintPack(noReading, null));
     expect(unvoiced.join('\n')).not.toContain('no reading to generate audio from');
+
+    // Another voiced type is checked in its place: a kana item without its character has no reading.
+    const noKana = await fixture(
+      ['items/word.yaml', 'reading: みず, ', ''],
+      ['items/kana.yaml', 'character: あ, ', ''],
+    );
+    const kanaOnly = await withVoiced(['kana'], () => lintPack(noKana, null));
+    expect(kanaOnly).toContain(
+      'items/kana.yaml:1: item ja:kana:あ: no reading to generate audio from',
+    );
+    expect(kanaOnly.join('\n')).not.toContain('ja:word:水:みず: no reading');
   });
 
   it('reports a sentence or authored word without a reading', async () => {
