@@ -381,6 +381,11 @@ export interface LanguagePlugin {
    */
   itemReading(item: Pick<Item, 'type' | 'data' | 'overrides'>): string | null;
   /**
+   * FR-130, FR-136, FR-228: the item types whose items have a server clip. Pack lint requires
+   * `itemReading` to give a reading for each item of these types.
+   */
+  readonly voicedItemTypes: readonly string[];
+  /**
    * FR-238: the Node-only analyzer adapter whose tokens `segment` and `detectGrammar` consume.
    * null: the importers' generic whitespace adapter supplies tokens (pos empty, baseForm/reading
    * null). The plugin never imports the analyzer itself.
