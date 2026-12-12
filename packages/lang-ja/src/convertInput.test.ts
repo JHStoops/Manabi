@@ -65,6 +65,20 @@ describe('convertInput (FR-142)', () => {
     expect(romaji('にほんご、カタカナ 123')).toBe('にほんご、カタカナ 123');
   });
 
+  it('keeps katakana going after katakana plus ー when typing key by key', () => {
+    expect(typed('Ke-ki')).toBe('ケーキ');
+    expect(typed('Keeki')).toBe('ケエキ');
+    expect(typed('Ka na')).toBe('カ な');
+    expect(typed('Kon')).toBe('コn');
+    expect(typed('Konnichi')).toBe('コンニチ');
+    expect(typed('Kanji')).toBe('カンジ');
+  });
+
+  it('stays hiragana without a capital, even around ー', () => {
+    expect(typed('ke-ki')).toBe('けーき');
+    expect(typed('ka-ki')).toBe('かーき');
+  });
+
   it('leaves text unchanged for an unknown mode', () => {
     expect(convertInput('ka', 'none')).toBe('ka');
   });
