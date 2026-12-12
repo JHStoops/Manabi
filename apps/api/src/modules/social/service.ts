@@ -148,9 +148,16 @@ export async function getLeaderboard(
   return board;
 }
 
+// FR-181, #415: the week closes this long after it ends, so Sunday 23:59 XP committed just after
+// Monday 00:00 is still counted.
+const CLOSE_GRACE_MS = 5 * 60 * 1000;
+
 /**
- * FR-181: stores the final ranks of the week before the one containing `now`. The job runs hourly,
- * so a run missed at Monday 00:00 is caught up later that week; a repeated run writes the week once.
+ * FR-181, #415: stores the final ranks of the week before the one containing `now - 5 minutes`, so
+ * the week closes at the first hourly run after Monday 00:05 (01:00), not Monday 00:00. The job runs
+ * hourly, so a missed run is caught up later that week; a repeated run writes the week once.
+ * shortcut: an award whose transaction commits more than 5 minutes after Sunday 23:59:59 still
+ * misses the close, close from committed-ledger state if that ever happens.
  * shortcut: a worker outage of a whole week or more still leaves that week unclosed, close every
  * unclosed past week if outages that long happen. Returns rows written.
  */
@@ -160,7 +167,11 @@ export async function closeLastWeek(
   timeZone = serverTimeZone(),
 ): Promise<number> {
   return withTransaction(db, async (client) =>
-    q.insertWeeklyResults(client, await q.weekStartOf(client, now, timeZone, -7), timeZone),
+    q.insertWeeklyResults(
+      client,
+      await q.weekStartOf(client, new Date(now.getTime() - CLOSE_GRACE_MS), timeZone, -7),
+      timeZone,
+    ),
   );
 }
 
