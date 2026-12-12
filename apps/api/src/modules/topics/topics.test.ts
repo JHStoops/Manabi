@@ -238,9 +238,11 @@ describeWithDb('topics API', () => {
     for (const key of ['nope', 'old', 'away']) {
       expect((await get(`/topics/${key}`, session)).statusCode).toBe(404);
     }
-    // Starting: unknown and archived are not found; another course's topic is a conflict.
+    // Starting: unknown and archived are not found; another course's topic is hidden too.
     for (const key of ['nope', 'old']) expect((await start(key, session)).statusCode).toBe(404);
-    expect((await start('away', session)).statusCode).toBe(409);
+    const away = await start('away', session);
+    expect(away.statusCode).toBe(404);
+    expect(away.json()).toMatchObject({ error: { code: 'not_found', message: 'Topic not found' } });
     // Bad key shape is a validation error, not a lookup.
     expect((await get('/topics/Not%20A%20Key', session)).statusCode).toBe(400);
   });
@@ -343,11 +345,11 @@ describeWithDb('topics API', () => {
     expect((await start('food', session)).json<TopicSession>().id).not.toBe(first.id);
   });
 
-  it('answers 409 when the learner is not enrolled or no word is taught yet', async () => {
+  it('answers 404 when the learner is not enrolled and 409 when no word is taught yet', async () => {
     const { courseId, topic } = await seed();
     const aiko = await learner('aiko', courseId);
     const ben = await learner('ben', courseId, false);
-    expect((await start('food', ben.session)).statusCode).toBe(409);
+    expect((await start('food', ben.session)).statusCode).toBe(404);
     // An empty topic, and one whose only word no lesson teaches.
     expect((await start('empty', aiko.session)).statusCode).toBe(409);
     await sql(`DELETE FROM item_topics WHERE topic_id = $1`, [topic.food]);

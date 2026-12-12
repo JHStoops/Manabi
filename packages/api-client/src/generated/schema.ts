@@ -4949,7 +4949,7 @@ export interface paths {
     put?: never;
     /**
      * Start a 10-exercise drill on an item, or resume the unexpired one
-     * @description The item's review exercises, then its lesson type's generators. An item the learner has not learned yet is not locked: the drill starts with its teaching card and `beyond` says where the path teaches it. Completed through POST /lesson-sessions/:id/complete. A session is kept for 24 hours; starting again within that time returns it. 409 when no lesson teaches the item.
+     * @description The item's review exercises, then its lesson type's generators. An item the learner has not learned yet is not locked: the drill starts with its teaching card and `beyond` says where the path teaches it. Completed through POST /lesson-sessions/:id/complete. A session is kept for 24 hours; starting again within that time returns it. 404 for an item outside the learner's courses. 409 when no lesson teaches the item.
      */
     post: {
       parameters: {
@@ -7234,7 +7234,7 @@ export interface paths {
     put?: never;
     /**
      * Start a 10-exercise practice session on a topic, or resume the unexpired one
-     * @description Exercises on up to 5 of the topic's taught words, due ones first. Words the caller has not learned yet are not locked: each gets its teaching card first, and `beyond` says where the path teaches the first of them. Completed through POST /lesson-sessions/:id/complete with drill XP; answers on due items count as review answers. A session is kept for 24 hours; starting again within that time returns it. 409 when no word of the topic is taught yet.
+     * @description Exercises on up to 5 of the topic's taught words, due ones first. Words the caller has not learned yet are not locked: each gets its teaching card first, and `beyond` says where the path teaches the first of them. Completed through POST /lesson-sessions/:id/complete with drill XP; answers on due items count as review answers. A session is kept for 24 hours; starting again within that time returns it. 404 for a topic outside the caller's courses. 409 when no word of the topic is taught yet.
      */
     post: {
       parameters: {
