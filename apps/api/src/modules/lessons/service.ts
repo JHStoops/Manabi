@@ -1322,7 +1322,7 @@ async function completeChallenge(
  * FR-094, FR-050: the learner's unexpired drill on the item, or a new one of 10 exercises. Nothing
  * is locked (owner decision on #76): an item the learner has not learned yet starts with its
  * teaching card, and the session says where the path teaches it. Only items a published lesson
- * teaches, in a course the learner is enrolled in, can be drilled.
+ * teaches, in a course the learner is enrolled in, can be drilled; any other item is 404.
  */
 export async function startDrill(
   db: Pool,
@@ -1331,13 +1331,14 @@ export async function startDrill(
 ): Promise<DrillSession> {
   const row = await q.findDrillItem(db, userId, key);
   if (!row) throw new AppError('not_found', 'Item not found');
+  // 404, not 409: an item of a course the learner is not in must not confirm the key exists.
+  if (!(await q.isEnrolled(db, userId, row.course_id))) {
+    throw new AppError('not_found', 'Item not found');
+  }
   if (row.lesson_id === null) {
     throw new AppError('conflict', 'No lesson teaches this item yet, so it has no drill');
   }
   const lesson = (await q.findLesson(db, row.lesson_id))!;
-  if (!(await q.isEnrolled(db, userId, lesson.course_id))) {
-    throw new AppError('conflict', 'Not enrolled in this course');
-  }
   const item = toItem(row);
   const beyond = row.learned ? null : { levelCode: row.section_level!, unitTitle: row.unit_title! };
   const session = await withTransaction(db, async (client) => {
@@ -1504,7 +1505,8 @@ const TOPIC_SESSION_WORDS = 5;
  * FR-245, FR-050: the learner's unexpired session on the topic, or a new one of 10 exercises.
  * Nothing is locked (owner decision on #288): words the learner has not learned yet are
  * practised too, each after its teaching card, and the session says where the path teaches the
- * first of them. Only topics of a course the learner is enrolled in can be practised.
+ * first of them. Only topics of a course the learner is enrolled in can be practised; any other
+ * topic is 404.
  */
 export async function startTopicSession(
   db: Pool,
@@ -1514,7 +1516,7 @@ export async function startTopicSession(
   const topic = await q.findTopic(db, key);
   if (!topic) throw new AppError('not_found', 'Topic not found');
   if (!(await q.isEnrolled(db, userId, topic.course_id))) {
-    throw new AppError('conflict', 'Not enrolled in this course');
+    throw new AppError('not_found', 'Topic not found');
   }
   const row = await withTransaction(db, async (client) => {
     await q.lockTopicSessions(client, userId, topic.id);

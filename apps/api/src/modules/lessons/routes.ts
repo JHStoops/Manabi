@@ -208,7 +208,7 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
           'has not learned yet is not locked: the drill starts with its teaching card and ' +
           '`beyond` says where the path teaches it. Completed through ' +
           'POST /lesson-sessions/:id/complete. A session is kept for 24 hours; starting again ' +
-          'within that time returns it. 409 when no lesson teaches the item.',
+          "within that time returns it. 404 for an item outside the learner's courses. 409 when no lesson teaches the item.",
         tags: ['library'],
         querystring: emptyQuerySchema,
         params: libraryItemKeyParamsSchema,

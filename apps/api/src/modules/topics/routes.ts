@@ -57,7 +57,7 @@ export const topicsRoutes: FastifyPluginAsyncZod = async (app) => {
           'says where the path teaches the first of them. Completed through ' +
           'POST /lesson-sessions/:id/complete with drill XP; answers on due items count as ' +
           'review answers. A session is kept for 24 hours; starting again within that time ' +
-          'returns it. 409 when no word of the topic is taught yet.',
+          "returns it. 404 for a topic outside the caller's courses. 409 when no word of the topic is taught yet.",
         tags: ['library'],
         params: topicKeyParamsSchema,
         querystring: emptyQuerySchema,
