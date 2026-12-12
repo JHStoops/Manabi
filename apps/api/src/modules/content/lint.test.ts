@@ -6,6 +6,7 @@ import { query, queryOne } from '../../db/db';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import type { ContentPack } from '@manabi/core';
 import { withStory } from '../../test/stories';
+import { japanese } from '@manabi/lang-ja';
 import { lintPack, lintWarnings } from './lint';
 import { readPack, writePack } from './packFiles';
 import { insertItem } from './queries';
@@ -39,6 +40,17 @@ const UNKNOWN_LESSON_ITEM: [string, string, string] = [
   'items: [ja:kana:あ, ja:kana:い]',
   'items: [ja:kana:ん, ja:kana:い]',
 ];
+
+/** Runs `fn` while the Japanese plugin voices only `types` (FR-240: the plugin names its voiced item types). */
+async function withVoiced<T>(types: string[], fn: () => Promise<T>): Promise<T> {
+  const original = japanese.voicedItemTypes;
+  (japanese as { voicedItemTypes: readonly string[] }).voicedItemTypes = types;
+  try {
+    return await fn();
+  } finally {
+    (japanese as { voicedItemTypes: readonly string[] }).voicedItemTypes = original;
+  }
+}
 
 describe('pack lint file checks', () => {
   it('passes the fixture and content/ja-en', async () => {
@@ -237,6 +249,16 @@ describe('pack lint file checks', () => {
     ]);
   });
 
+  it('checks the item types the plugin voices, not a fixed word type (FR-240)', async () => {
+    const noReading = await fixture(['items/word.yaml', 'reading: みず, ', '']);
+    const problems = await lintPack(noReading, null);
+    expect(problems).toContain(
+      'items/word.yaml:1: item ja:word:水:みず: no reading to generate audio from',
+    );
+    const unvoiced = await withVoiced(['vocab'], () => lintPack(noReading, null));
+    expect(unvoiced.join('\n')).not.toContain('no reading to generate audio from');
+  });
+
   it('reports a sentence or authored word without a reading', async () => {
     const noTiles = await fixture([
       'sentences.yaml',
@@ -365,6 +387,20 @@ describeWithDb('pack lint database checks', () => {
     ]);
     expect(await lintPack(dir, pool())).toEqual([
       'items/kana.yaml:1: item ja:kana:あ: no imported kana item with this key',
+    ]);
+  });
+
+  it('checks the item types the plugin voices, not a fixed word type (FR-240)', async () => {
+    const courseId = await importFixture();
+    await importItem(courseId, 'ja:vocab:火:ひ', 'vocab', { written: '火' });
+    const dir = await fixture([
+      'units/02-ordering.yaml',
+      'items: [ja:word:水:みず]',
+      'items: [ja:word:水:みず, ja:vocab:火:ひ]',
+    ]);
+    expect(await lintPack(dir, pool())).toEqual([]);
+    expect(await withVoiced(['vocab'], () => lintPack(dir, pool()))).toEqual([
+      'units/02-ordering.yaml:8: item ja:vocab:火:ひ: no reading to generate audio from',
     ]);
   });
 

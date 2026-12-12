@@ -75,6 +75,7 @@ export const japanese: LanguagePlugin = {
   },
   readingOf,
   itemReading,
+  voicedItemTypes: ['word', 'kana'],
   // FR-238: kuromoji 0.1.2 with its IPADIC dictionary, run by the adapter in packages/importers.
   analyzer: 'kuromoji-ipadic',
   segment,

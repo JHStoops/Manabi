@@ -108,6 +108,7 @@ export const spanish: LanguagePlugin = {
   },
   readingOf: surfaces,
   itemReading: (item) => (item.type === 'word' ? (wordOf(item)?.word ?? null) : null),
+  voicedItemTypes: ['word'],
   analyzer: null,
   segment: (tokens) =>
     tokens.map((t) => ({ surface: t.surface, base: t.surface, reading: t.surface, counted: true })),

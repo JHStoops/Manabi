@@ -12,10 +12,8 @@ import type { PackProblem } from './service';
 // FR-228 content lint (SDD section 13), run by `manabi pack lint <dir>`. The file checks always
 // run. The database checks run only when a database is given: stroke data and the items the
 // dataset importers create (KANJIDIC2, JMdict, KanjiVG) exist only there, and so do the clips an
-// admin uploaded (FR-132): a word or sentence with one needs no reading, so without a database
-// every word and sentence needs a reading.
-
-const WORD_TYPE = 'word';
+// admin uploaded (FR-132): a voiced item or sentence with one needs no reading, so without a
+// database every voiced item and sentence needs a reading.
 
 /**
  * The key a sentence goes by: its source and source id when imported, else its text.
@@ -135,9 +133,9 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
 
   const authored = new Map(pack.items.filter((i) => i.data).map((i) => [i.key, i]));
   for (const item of authored.values()) {
-    // FR-240: the plugin says what a word's clip speaks (a Japanese word's kana reading).
+    // FR-240: the plugin says what a voiced item's clip speaks (a Japanese word's kana reading).
     if (
-      item.type === WORD_TYPE &&
+      plugin.voicedItemTypes.includes(item.type) &&
       !plugin.itemReading({ type: item.type, data: item.data ?? {}, overrides: item.overrides })
     ) {
       const problem = { message: `item ${item.key}: no reading to generate audio from`, at: item };
@@ -242,7 +240,7 @@ export async function lintPack(dir: string, db: Queryable | null): Promise<strin
       problems.push({ message, at, field });
     }
     if (
-      type === WORD_TYPE &&
+      plugin.voicedItemTypes.includes(type) &&
       !authored.has(key) &&
       !plugin.itemReading({ type, data, overrides: {} }) &&
       !clipped.has(`item:${key}`)
