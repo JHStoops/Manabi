@@ -1,0 +1,242 @@
+# N5 unit 25 of the plan (#92, batch 2). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:home-2
+section: ja-en:n5
+title: Home and household items 2
+status: published
+lessons:
+  - key: ja-en:n5:home-2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:たばこ:たばこ
+      - ja:word:マッチ:マッチ
+      - ja:word:フォーク:フォーク
+      - ja:word:スプーン:スプーン
+      - ja:word:カップ:カップ
+      - ja:word:お皿:おさら
+      - ja:word:ちゃわん:ちゃわん
+  - key: ja-en:n5:home-2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:はし:はし
+      - ja:word:眼鏡:めがね
+      - ja:word:荷物:にもつ
+      - ja:word:物:もの
+      - ja:word:せっけん:せっけん
+      - ja:word:コピー:コピー
+  - key: ja-en:n5:home-2:te-imasu
+    type: grammar
+    title: is doing; state
+    status: published
+    items:
+      - ja:grammar:te-imasu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I am reading a book.
+          options:
+            - text: ほんを読みています。
+            - text: ほんを読んでいます。
+            - text: ほんを読むています。
+            - text: ほんを読んでます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: My friend is eating bread.
+          options:
+            - text: ともだちはパンを食べるいます。
+            - text: ともだちはパンを食べいます。
+            - text: ともだちはパンを食べています。
+            - text: ともだちはパンを食べましています。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am reading a book.
+          before: ほんを読ん
+          after: 。
+          accept:
+            - text: でいます
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I live here.
+          options:
+            - text: ここで住んでいます。
+            - text: ここを住んでいます。
+            - text: ここへ住んでいます。
+            - text: ここに住んでいます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 電話を使っています mean?
+          options:
+            - text: I am using the phone.
+            - text: I will use the phone.
+            - text: I did not use the phone.
+            - text: Please use the phone.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I live here.
+          before: ここに住ん
+          after: 。
+          accept:
+            - text: でいます
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: My friend is sleeping.
+          options:
+            - text: ともだちは寝ります。
+            - text: ともだちは寝ています。
+            - text: ともだちは寝ていません。
+            - text: ともだちは寝ました。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: He is wearing glasses.
+          options:
+            - text: 眼鏡でかけています。
+            - text: 眼鏡がかけます。
+            - text: 眼鏡をかけています。
+            - text: 眼鏡へかけています。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am eating bread.
+          before: パンを食べ
+          after: 。
+          accept:
+            - text: ています
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am watching TV.
+          before: テレビを見
+          after: 。
+          accept:
+            - text: ています
+  - key: ja-en:n5:home-2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:スポーツ:スポーツ
+      - ja:word:ペット:ペット
+      - ja:word:音楽:おんがく
+      - ja:word:歌:うた
+      - ja:word:パーティー:パーティー
+      - ja:word:プール:プール
+  - key: ja-en:n5:home-2:te-mo-ii
+    type: grammar
+    title: may; it is fine to
+    status: published
+    items:
+      - ja:grammar:te-mo-ii
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: May I use the phone?
+          options:
+            - text: 電話を使ってはいけませんか。
+            - text: 電話を使ってもいいですか。
+            - text: 電話を使いてもいいですか。
+            - text: 電話を使ってもいいません。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You may take photos here.
+          options:
+            - text: ここで写真を撮ってはいけません。
+            - text: ここで写真を撮りもいいです。
+            - text: ここで写真を撮ってもいいです。
+            - text: ここで写真を撮ってもいません。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: May I use the phone?
+          before: 電話を使って
+          after: 。
+          accept:
+            - text: もいいですか
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: May I open the box?
+          options:
+            - text: 箱を開けますもいいですか。
+            - text: 箱を開けるもいいですか。
+            - text: 箱を開けてもいますか。
+            - text: 箱を開けてもいいですか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 見てもいいですか mean?
+          options:
+            - text: May I look?
+            - text: Please look.
+            - text: Do not look.
+            - text: Did you look?
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You may drink tea.
+          before: おちゃを飲んで
+          after: 。
+          accept:
+            - text: もいいです
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: You may drink tea.
+          options:
+            - text: おちゃを飲んにもいいです。
+            - text: おちゃを飲んでもいいです。
+            - text: おちゃを飲むてもいいです。
+            - text: おちゃを飲みてもいいです。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: May I use a pencil?
+          options:
+            - text: 鉛筆を使いてもいいですか。
+            - text: 鉛筆を使ってはいけませんか。
+            - text: 鉛筆を使ってもいいですか。
+            - text: 鉛筆を使うもいいですか。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: May I open the box?
+          before: 箱を開けて
+          after: 。
+          accept:
+            - text: もいいですか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You may take a photo.
+          before: 写真を撮って
+          after: 。
+          accept:
+            - text: もいいです
+  - key: ja-en:n5:home-2:listening
+    type: listening
+    title: Listening
+    status: published

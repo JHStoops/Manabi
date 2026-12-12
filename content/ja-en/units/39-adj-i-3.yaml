@@ -1,0 +1,236 @@
+# N5 unit 29 of the plan (#92, batch 2). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:adj-i-3
+section: ja-en:n5
+title: i-adjectives 3
+status: published
+lessons:
+  - key: ja-en:n5:adj-i-3:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:忙しい:いそがしい
+      - ja:word:楽しい:たのしい
+      - ja:word:つまらない:つまらない
+      - ja:word:おもしろい:おもしろい
+      - ja:word:かわいい:かわいい
+      - ja:word:危ない:あぶない
+  - key: ja-en:n5:adj-i-3:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:汚い:きたない
+      - ja:word:煩い:うるさい
+      - ja:word:丸い:まるい
+      - ja:word:円い:まるい
+      - ja:word:欲しい:ほしい
+      - ja:word:よい:よい
+  - key: ja-en:n5:adj-i-3:kanji-1
+    type: kanji
+    title: Kanji 円
+    status: published
+    items:
+      - ja:kanji:円
+  - key: ja-en:n5:adj-i-3:plain-present
+    type: grammar
+    title: plain present, dictionary form
+    status: published
+    items:
+      - ja:grammar:plain-present
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 食べます?
+          options:
+            - text: 食べた
+            - text: 食べる
+            - text: 食べない
+            - text: 食べて
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 飲みます?
+          options:
+            - text: 飲んだ
+            - text: 飲まない
+            - text: 飲む
+            - text: 飲みる
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 食べます
+          before: 食べ
+          after: 。
+          accept:
+            - text: る
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 行きます?
+          options:
+            - text: 行った
+            - text: 行かない
+            - text: 行きる
+            - text: 行く
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 見ます?
+          options:
+            - text: 見る
+            - text: 見た
+            - text: 見ない
+            - text: 見みる
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 飲みます
+          before: 飲
+          after: 。
+          accept:
+            - text: む
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of します?
+          options:
+            - text: した
+            - text: する
+            - text: しない
+            - text: しる
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 買います?
+          options:
+            - text: 買った
+            - text: 買わない
+            - text: 買う
+            - text: 買いる
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 来ます
+          before: 来
+          after: 。
+          accept:
+            - text: る
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 帰ります
+          before: 帰
+          after: 。
+          accept:
+            - text: る
+  - key: ja-en:n5:adj-i-3:mae-ni
+    type: grammar
+    title: before doing
+    status: published
+    items:
+      - ja:grammar:mae-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I drink tea before eating.
+          options:
+            - text: 食べたまえにおちゃを飲みます。
+            - text: 食べるまえにおちゃを飲みます。
+            - text: 食べてまえにおちゃを飲みます。
+            - text: 食べますまえにおちゃを飲みます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I read a book before sleeping.
+          options:
+            - text: 寝たまえにほんを読みます。
+            - text: 寝てまえにほんを読みます。
+            - text: 寝るまえにほんを読みます。
+            - text: 寝ますまえにほんを読みます。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I drink tea before eating.
+          before: 食べる
+          after: おちゃを飲みます。
+          accept:
+            - text: まえに
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I do my homework before class.
+          options:
+            - text: 授業まえに宿題をします。
+            - text: 授業にまえに宿題をします。
+            - text: 授業をまえに宿題をします。
+            - text: 授業のまえに宿題をします。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 行くまえに食べます mean?
+          options:
+            - text: I eat before I go.
+            - text: I eat after I go.
+            - text: I eat while I go.
+            - text: I do not eat.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I read before sleeping.
+          before: 寝る
+          after: ほんを読みます。
+          accept:
+            - text: まえに
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which word means “before”?
+          options:
+            - text: から
+            - text: まえに
+            - text: だけ
+            - text: まで
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: I do the laundry before cleaning.
+          options:
+            - text: 掃除したまえに洗濯します。
+            - text: 掃除してまえに洗濯します。
+            - text: 掃除するまえに洗濯します。
+            - text: 掃除しますまえに洗濯します。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do homework before class.
+          before: 授業の
+          after: 宿題をします。
+          accept:
+            - text: まえに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I eat before I go.
+          before: 行く
+          after: 食べます。
+          accept:
+            - text: まえに
+  - key: ja-en:n5:adj-i-3:listening
+    type: listening
+    title: Listening
+    status: published

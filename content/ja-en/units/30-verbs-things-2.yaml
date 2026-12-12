@@ -1,0 +1,239 @@
+# N5 unit 20 of the plan (#92, batch 2). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:verbs-things-2
+section: ja-en:n5
+title: Verbs for handling things 2
+status: published
+lessons:
+  - key: ja-en:n5:verbs-things-2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:貼る:はる
+      - ja:word:返す:かえす
+      - ja:word:渡す:わたす
+      - ja:word:見せる:みせる
+      - ja:word:並べる:ならべる
+      - ja:word:並ぶ:ならぶ
+      - ja:word:上げる:あげる
+  - key: ja-en:n5:verbs-things-2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:締める:しめる
+      - ja:word:弾く:ひく
+      - ja:word:撮る:とる
+      - ja:word:無くす:なくす
+      - ja:word:吸う:すう
+      - ja:word:はく:はく
+      - ja:word:かかる:かかる
+  - key: ja-en:n5:verbs-things-2:kanji-1
+    type: kanji
+    title: Kanji 上 見
+    status: published
+    items:
+      - ja:kanji:上
+      - ja:kanji:見
+  - key: ja-en:n5:verbs-things-2:mashou
+    type: grammar
+    title: let's...
+    status: published
+    items:
+      - ja:grammar:mashou
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Let's go together.
+          options:
+            - text: いっしょに行きました。
+            - text: いっしょに行きましょう。
+            - text: いっしょに行きません。
+            - text: いっしょに行きますか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Let's eat bread.
+          options:
+            - text: パンを食べました。
+            - text: パンを食べません。
+            - text: パンを食べましょう。
+            - text: パンを食べますか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Let's go together.
+          before: いっしょに行き
+          after: 。
+          accept:
+            - text: ましょう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Let's line up.
+          options:
+            - text: ならびました。
+            - text: ならびません。
+            - text: ならびますか。
+            - text: ならびましょう。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is “let's show it”?
+          options:
+            - text: 見せましょう
+            - text: 見せました
+            - text: 見せません
+            - text: 見せますか
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let's borrow a book.
+          before: ほんを借り
+          after: 。
+          accept:
+            - text: ましょう
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does 返しましょう mean?
+          options:
+            - text: I gave it back.
+            - text: Let's give it back.
+            - text: I will not give it back.
+            - text: Did you give it back?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is “let's return home”?
+          options:
+            - text: 帰りました
+            - text: 帰ります
+            - text: 帰りましょう
+            - text: 帰りません
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Let's go home.
+          before: いえへ帰り
+          after: 。
+          accept:
+            - text: ましょう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Let's put the books here.
+          before: ここにほんを並べ
+          after: 。
+          accept:
+            - text: ましょう
+  - key: ja-en:n5:verbs-things-2:ni-iku
+    type: grammar
+    title: go/come in order to
+    status: published
+    items:
+      - ja:grammar:ni-iku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I go to buy a book.
+          options:
+            - text: ほんを買いますに行きます。
+            - text: ほんを買いに行きます。
+            - text: ほんを買うに行きます。
+            - text: ほんを買いを行きます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I go to watch a movie.
+          options:
+            - text: 映画を見ますに行きます。
+            - text: 映画を見るに行きます。
+            - text: 映画を見に行きます。
+            - text: 映画を見へ行きます。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I go to buy bread.
+          before: パンを買い
+          after: 行きます。
+          accept:
+            - text: に
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I came to return a book.
+          options:
+            - text: ほんを返しますに来ました。
+            - text: ほんを返すに来ました。
+            - text: ほんを返しを来ました。
+            - text: ほんを返しに来ました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 食べに行きます mean?
+          options:
+            - text: I go to eat.
+            - text: I eat at home.
+            - text: I do not eat.
+            - text: I went home.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I come to borrow a book.
+          before: ほんを借り
+          after: 来ます。
+          accept:
+            - text: に
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is “go to borrow”?
+          options:
+            - text: 借りるに行く
+            - text: 借りに行く
+            - text: 借りますに行く
+            - text: 借りを行く
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is “come to play”?
+          options:
+            - text: 遊ぶに来ます。
+            - text: 遊びますに来ます。
+            - text: 遊びに来ます。
+            - text: 遊びを来ます。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend goes to see a movie.
+          before: ともだちは映画を見
+          after: 行きます。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I go to play.
+          before: 遊び
+          after: 行きます。
+          accept:
+            - text: に
+  - key: ja-en:n5:verbs-things-2:listening
+    type: listening
+    title: Listening
+    status: published
