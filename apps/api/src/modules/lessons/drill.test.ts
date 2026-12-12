@@ -272,7 +272,20 @@ describeWithDb('drill API', () => {
       app.inject({ method: 'GET', url: `/api/v1/items/${key}`, ...aiko.session });
     expect((await detail('w1')).json()).toMatchObject({ taught: true });
     expect((await detail('w3')).json()).toMatchObject({ taught: false });
-    expect((await start('w1', ben.session)).statusCode).toBe(409);
+    const unenrolled = await start('w1', ben.session);
+    expect(unenrolled.statusCode).toBe(404);
+    expect(unenrolled.json()).toMatchObject({
+      error: { code: 'not_found', message: 'Item not found' },
+    });
+    // An untaught item of an unenrolled course is also 404, not the 409 "no lesson teaches it".
+    const untaught = await start('w3', ben.session);
+    expect(untaught.statusCode).toBe(404);
+    expect(untaught.json()).toEqual({
+      error: { code: 'not_found', message: 'Item not found', details: null },
+    });
+    expect(await sql(`SELECT id FROM lesson_sessions WHERE user_id = $1`, [ben.userId])).toEqual(
+      [],
+    );
     const drill = (await start('w1', aiko.session)).json<DrillSession>();
     expect((await complete(drill.id, ben.session)).statusCode).toBe(404);
   });
