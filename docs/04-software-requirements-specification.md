@@ -181,7 +181,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-166 | Provide five themes, each in light and dark, selectable per learner | PR-65 | M3 |
 | FR-167 | Let a learner turn off sound effects, audio auto-play and animations, and honor the device's reduced-motion setting | PR-65 | M3 |
 | FR-168 | Never block study because of mistakes | PR-66 | M1 |
-| FR-169 | Grant timed XP boosters of 1.5x, 2x and 3x on the triggers and for the durations in the Product Spec, read from configuration, with at most one active per learner, and show the active multiplier and time remaining | PR-67 | M3 |
+| FR-169 | Grant timed XP boosters of 1.5x, 2x and 3x on the triggers and for the durations in the Product Spec, read from configuration, with at most one active per learner, and show the active multiplier and time remaining; a drill-XP practice session in which nothing was answered (every exercise skipped) earns no XP | PR-67 | M3 |
 | FR-170 | Multiply every XP award by the learner's active booster and record base amount, multiplier and final amount in the ledger | PR-67 | M3 |
 
 ### 3.11 Social
