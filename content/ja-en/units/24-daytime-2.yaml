@@ -1,0 +1,228 @@
+# N5 unit 14 (#91, batch 1): Time of day and seasons 2.
+key: ja-en:n5:daytime-2
+section: ja-en:n5
+title: 'Time of day and seasons 2'
+status: published
+lessons:
+  - key: ja-en:n5:daytime-2:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - 'ja:word:時計:とけい'
+      - 'ja:word:春:はる'
+      - 'ja:word:夏:なつ'
+      - 'ja:word:秋:あき'
+      - 'ja:word:冬:ふゆ'
+      - 'ja:word:夏休み:なつやすみ'
+      - 'ja:word:休み:やすみ'
+  - key: ja-en:n5:daytime-2:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - 'ja:word:誕生日:たんじょうび'
+      - 'ja:word:暇:ひま'
+      - 'ja:word:朝御飯:あさごはん'
+      - 'ja:word:昼御飯:ひるごはん'
+      - 'ja:word:晩御飯:ばんごはん'
+      - 'ja:word:夕飯:ゆうはん'
+      - 'ja:word:御飯:ごはん'
+  - key: ja-en:n5:daytime-2:kanji-1
+    type: kanji
+    title: 'Kanji 火 金 今 来 毎'
+    status: published
+    items:
+      - 'ja:kanji:火'
+      - 'ja:kanji:金'
+      - 'ja:kanji:今'
+      - 'ja:kanji:来'
+      - 'ja:kanji:毎'
+  - key: ja-en:n5:daytime-2:ikura-ikutsu
+    type: grammar
+    title: 'how much, how many'
+    status: published
+    items:
+      - 'ja:grammar:ikura-ikutsu'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“How much is this?”'
+          options:
+            - { text: 'これはいくらですか。' }
+            - { text: 'これはいくつですか。' }
+            - { text: 'これはなんにんですか。' }
+            - { text: 'これはどこですか。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which question word asks about a number of things?'
+          options:
+            - { text: 'いくつ' }
+            - { text: 'いくら' }
+            - { text: 'なんにん' }
+            - { text: 'だれ' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which question word asks about a number of people?'
+          options:
+            - { text: 'いくつ' }
+            - { text: 'いくら' }
+            - { text: 'なんにん' }
+            - { text: 'どれ' }
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“How many cakes are there?”'
+          options:
+            - { text: 'ケーキはいくつありますか。' }
+            - { text: 'ケーキはいくらありますか。' }
+            - { text: 'ケーキはなんにんありますか。' }
+            - { text: 'ケーキはだれありますか。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“How much is that pen?”'
+          options:
+            - { text: 'そのペンはいくらですか。' }
+            - { text: 'そのペンはいくつですか。' }
+            - { text: 'そのペンはなんにんですか。' }
+            - { text: 'そのペンはいつですか。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'How much is this?'
+          before: 'これは'
+          after: 'ですか。'
+          accept: [{ text: 'いくら' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'How many cakes are there?'
+          before: 'ケーキは'
+          after: 'ありますか。'
+          accept: [{ text: 'いくつ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'How many friends do you have?'
+          before: 'ともだちは'
+          after: 'いますか。'
+          accept: [{ text: 'なんにん' }, { text: '何人' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'How much is that pen?'
+          before: 'そのペンは'
+          after: 'ですか。'
+          accept: [{ text: 'いくら' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'How many pens are there?'
+          before: 'ペンは'
+          after: 'ありますか。'
+          accept: [{ text: 'いくつ' }]
+  - key: ja-en:n5:daytime-2:clock-time
+    type: grammar
+    title: 'telling the time'
+    status: published
+    items:
+      - 'ja:grammar:clock-time'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: "How do you say “three o'clock”?"
+          options:
+            - { text: 'さんじ' }
+            - { text: 'さんふん' }
+            - { text: 'みっつじ' }
+            - { text: 'さんかい' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: "How do you say “four o'clock”?"
+          options:
+            - { text: 'よじ' }
+            - { text: 'よんじ' }
+            - { text: 'しじ' }
+            - { text: 'よっじ' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“What time is it now?”'
+          options:
+            - { text: 'いまなんじですか。' }
+            - { text: 'いまなんふんですか。' }
+            - { text: 'いまいくらですか。' }
+            - { text: 'いまいくつですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: "How do you say “nine o'clock”?"
+          options:
+            - { text: 'くじ' }
+            - { text: 'きゅうじ' }
+            - { text: 'ここのじ' }
+            - { text: 'きゅじ' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'What is 午後?'
+          options:
+            - { text: 'p.m. (afternoon)' }
+            - { text: 'a.m. (morning)' }
+            - { text: 'night' }
+            - { text: 'today' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: "It is three o'clock now."
+          before: 'いま三'
+          after: 'です。'
+          accept: [{ text: '時' }, { text: 'じ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'What time is it now?'
+          before: 'いま'
+          after: 'ですか。'
+          accept: [{ text: 'なんじ' }, { text: '何時' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: "It is nine o'clock now."
+          before: 'いま九'
+          after: 'です。'
+          accept: [{ text: '時' }, { text: 'じ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'It is ten past five.'
+          before: 'いま五時十'
+          after: 'です。'
+          accept: [{ text: '分' }, { text: 'ふん' }, { text: 'ぷん' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'It is four p.m.'
+          before: 'いま午後'
+          after: 'です。'
+          accept: [{ text: '四時' }, { text: 'よじ' }]
+  - key: ja-en:n5:daytime-2:listening
+    type: listening
+    title: 'Listening'
+    status: published

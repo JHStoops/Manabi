@@ -1,0 +1,235 @@
+# N5 unit 7 (#91, batch 1): Family and people 1.
+key: ja-en:n5:family-1
+section: ja-en:n5
+title: 'Family and people 1'
+status: published
+lessons:
+  - key: ja-en:n5:family-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - 'ja:word:家族:かぞく'
+      - 'ja:word:両親:りょうしん'
+      - 'ja:word:お父さん:おとうさん'
+      - 'ja:word:お母さん:おかあさん'
+      - 'ja:word:父:ちち'
+      - 'ja:word:母:はは'
+      - 'ja:word:兄:あに'
+  - key: ja-en:n5:family-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - 'ja:word:お兄さん:おにいさん'
+      - 'ja:word:姉:あね'
+      - 'ja:word:お姉さん:おねえさん'
+      - 'ja:word:弟:おとうと'
+      - 'ja:word:妹:いもうと'
+      - 'ja:word:兄弟:きょうだい'
+  - key: ja-en:n5:family-1:kanji-1
+    type: kanji
+    title: 'Kanji 母 父'
+    status: published
+    items:
+      - 'ja:kanji:母'
+      - 'ja:kanji:父'
+  - key: ja-en:n5:family-1:itsu-doushite
+    type: grammar
+    title: 'when, why, how'
+    status: published
+    items:
+      - 'ja:grammar:itsu-doushite'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“When is the test?” Pick the question word.'
+          options:
+            - { text: 'いつ' }
+            - { text: 'どこ' }
+            - { text: 'だれ' }
+            - { text: 'どれ' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“Why do you read this book?”'
+          options:
+            - { text: 'なぜこのほんを読みますか。' }
+            - { text: 'いつこのほんを読みますか。' }
+            - { text: 'どここのほんを読みますか。' }
+            - { text: 'だれこのほんを読みますか。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“How is this book?”'
+          options:
+            - { text: 'このほんはどうですか。' }
+            - { text: 'このほんはいつですか。' }
+            - { text: 'このほんはだれですか。' }
+            - { text: 'このほんはどこですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which two words both mean “why”?'
+          options:
+            - { text: 'どうして・なぜ' }
+            - { text: 'いつ・どう' }
+            - { text: 'どれ・どこ' }
+            - { text: 'なん・だれ' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“When do you go to school?”'
+          options:
+            - { text: 'いつがっこうへ行きますか。' }
+            - { text: 'どうがっこうへ行きますか。' }
+            - { text: 'だれがっこうへ行きますか。' }
+            - { text: 'どれがっこうへ行きますか。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'When do you go?'
+          before: ''
+          after: '行きますか。'
+          accept: [{ text: 'いつ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Why do you eat bread?'
+          before: ''
+          after: 'パンを食べますか。'
+          accept: [{ text: 'どうして' }, { text: 'なぜ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'How is the coffee?'
+          before: 'このおちゃは'
+          after: 'ですか。'
+          accept: [{ text: 'どう' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'When is the school?'
+          before: 'がっこうは'
+          after: 'ですか。'
+          accept: [{ text: 'いつ' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Why do you watch TV?'
+          before: ''
+          after: 'テレビを見ますか。'
+          accept: [{ text: 'どうして' }, { text: 'なぜ' }]
+  - key: ja-en:n5:family-1:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - 'ja:word:伯父さん:おじさん'
+      - 'ja:word:伯母さん:おばさん'
+      - 'ja:word:叔父さん:おじさん'
+      - 'ja:word:叔母さん:おばさん'
+      - 'ja:word:お爺さん:おじいさん'
+      - 'ja:word:お祖父さん:おじいさん'
+  - key: ja-en:n5:family-1:donna
+    type: grammar
+    title: 'what kind of, this kind of'
+    status: published
+    items:
+      - 'ja:grammar:donna'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“What kind of book is it?”'
+          options:
+            - { text: 'どんなほんですか。' }
+            - { text: 'どのほんですか。' }
+            - { text: 'どれほんですか。' }
+            - { text: 'どこほんですか。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which word means “this kind of”?'
+          options:
+            - { text: 'どんな' }
+            - { text: 'こんな' }
+            - { text: 'この' }
+            - { text: 'ここ' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“What kind of person is that?”'
+          options:
+            - { text: 'あのひとはどんなひとですか。' }
+            - { text: 'あのひとはどれひとですか。' }
+            - { text: 'あのひとはいつひとですか。' }
+            - { text: 'あのひとはだれひとですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“What kind of music do you like?” Pick the question word.'
+          options:
+            - { text: 'どんな' }
+            - { text: 'どの' }
+            - { text: 'どれ' }
+            - { text: 'どう' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I like this kind of car.”'
+          options:
+            - { text: 'こんなくるまが好きです。' }
+            - { text: 'どんなくるまが好きです。' }
+            - { text: 'あんなくるまが好きじゃありません。' }
+            - { text: 'こんなくるまを好きです。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'What kind of book do you read?'
+          before: ''
+          after: 'ほんを読みますか。'
+          accept: [{ text: 'どんな' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I like this kind of bag.'
+          before: ''
+          after: 'かばんが好きです。'
+          accept: [{ text: 'こんな' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'What kind of person is your teacher?'
+          before: 'せんせいは'
+          after: 'ひとですか。'
+          accept: [{ text: 'どんな' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'What kind of friend is he?'
+          before: ''
+          after: 'ともだちですか。'
+          accept: [{ text: 'どんな' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'What kind of car do you like?'
+          before: ''
+          after: 'くるまが好きですか。'
+          accept: [{ text: 'どんな' }]
+  - key: ja-en:n5:family-1:listening
+    type: listening
+    title: 'Listening'
+    status: published

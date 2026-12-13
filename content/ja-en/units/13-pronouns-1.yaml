@@ -1,0 +1,234 @@
+# N5 unit 3 (#91, batch 1): Pronouns and this/that 1.
+key: ja-en:n5:pronouns-1
+section: ja-en:n5
+title: 'Pronouns and this/that 1'
+status: published
+lessons:
+  - key: ja-en:n5:pronouns-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - 'ja:word:私:わたくし'
+      - 'ja:word:私:わたし'
+      - 'ja:word:あなた:あなた'
+      - 'ja:word:誰:だれ'
+      - 'ja:word:どなた:どなた'
+      - 'ja:word:何:なに'
+  - key: ja-en:n5:pronouns-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - 'ja:word:何:なん'
+      - 'ja:word:自分:じぶん'
+      - 'ja:word:皆さん:みなさん'
+      - 'ja:word:みんな:みんな'
+      - 'ja:word:どれ:どれ'
+      - 'ja:word:この:この'
+  - key: ja-en:n5:pronouns-1:kanji-1
+    type: kanji
+    title: 'Kanji 何 読'
+    status: published
+    items:
+      - 'ja:kanji:何'
+      - 'ja:kanji:読'
+  - key: ja-en:n5:pronouns-1:desu-negative
+    type: grammar
+    title: 'X is not Y'
+    status: published
+    items:
+      - 'ja:grammar:desu-negative'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“This is not a book.”'
+          options:
+            - { text: 'これはほんじゃありません。' }
+            - { text: 'これはほんじゃです。' }
+            - { text: 'これはほんをありません。' }
+            - { text: 'これはほんがです。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“I am not a doctor.”'
+          options:
+            - { text: 'わたしはいしゃです。' }
+            - { text: 'わたしはいしゃじゃありません。' }
+            - { text: 'わたしはいしゃをありません。' }
+            - { text: 'わたしにいしゃじゃです。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does ではありません mean?'
+          options:
+            - { text: 'is not' }
+            - { text: 'is' }
+            - { text: 'is also' }
+            - { text: 'is a lot' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“That is not a cat.”'
+          options:
+            - { text: 'あれはねこです。' }
+            - { text: 'あれはねこがです。' }
+            - { text: 'あれはねこじゃありません。' }
+            - { text: 'あれはねこをです。' }
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“My friend is not a teacher.”'
+          options:
+            - { text: 'ともだちはせんせいじゃありません。' }
+            - { text: 'ともだちはせんせいです。' }
+            - { text: 'ともだちがせんせいをありません。' }
+            - { text: 'ともだちはせんせいへありません。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This is not a pen.'
+          before: 'これはペン'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I am not a student.'
+          before: 'わたしはがくせい'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That is not a dog.'
+          before: 'あれはいぬ'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'That is not a house.'
+          before: 'それはいえ'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'This is not a bag.'
+          before: 'これはかばん'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+  - key: ja-en:n5:pronouns-1:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - 'ja:word:その:その'
+      - 'ja:word:あの:あの'
+      - 'ja:word:どの:どの'
+      - 'ja:word:ここ:ここ'
+      - 'ja:word:そこ:そこ'
+      - 'ja:word:あそこ:あそこ'
+  - key: ja-en:n5:pronouns-1:desu-past
+    type: grammar
+    title: 'X was / was not Y'
+    status: published
+    items:
+      - 'ja:grammar:desu-past'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“That person was a teacher.”'
+          options:
+            - { text: 'あのひとはせんせいでした。' }
+            - { text: 'あのひとはせんせいです。' }
+            - { text: 'あのひとはせんせいがでした。' }
+            - { text: 'あのひとはせんせいじゃありません。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“This was not a station.”'
+          options:
+            - { text: 'ここはえきでした。' }
+            - { text: 'ここはえきじゃありません。' }
+            - { text: 'ここはえきじゃありませんでした。' }
+            - { text: 'ここはえきをありませんでした。' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does でした mean?'
+          options:
+            - { text: 'was' }
+            - { text: 'is' }
+            - { text: 'will be' }
+            - { text: 'is not' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“That was my bag.”'
+          options:
+            - { text: 'それはわたしのかばんです。' }
+            - { text: 'それはわたしのかばんでした。' }
+            - { text: 'それはわたしのかばんでしたか。' }
+            - { text: 'それはわたしがかばんでした。' }
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I was not a student.”'
+          options:
+            - { text: 'わたしはがくせいでした。' }
+            - { text: 'わたしはがくせいじゃありません。' }
+            - { text: 'わたしはがくせいじゃありませんでした。' }
+            - { text: 'わたしはがくせいがありませんでした。' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'That was a school.'
+          before: 'あれはがっこう'
+          after: '。'
+          accept: [{ text: 'でした' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'My friend was a student.'
+          before: 'ともだちはがくせい'
+          after: '。'
+          accept: [{ text: 'でした' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That was not a dog.'
+          before: 'あれはいぬじゃありません'
+          after: '。'
+          accept: [{ text: 'でした' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'This was not my pen.'
+          before: 'これはわたしのペンじゃありません'
+          after: '。'
+          accept: [{ text: 'でした' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'That person was a doctor.'
+          before: 'あのひとはいしゃ'
+          after: '。'
+          accept: [{ text: 'でした' }]
+  - key: ja-en:n5:pronouns-1:listening
+    type: listening
+    title: 'Listening'
+    status: published

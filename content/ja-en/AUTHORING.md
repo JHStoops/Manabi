@@ -557,3 +557,18 @@ The lint checks story files like `sentences.yaml` (unknown item keys, blocked wo
 audio), reports an unknown `recommendedFrom` unit, and warns, without failing, about a tiled word
 or a grammar point that no published lesson teaches by the end of the recommended unit (in path
 order). The author decides whether to keep it.
+
+## Lessons from N5 batch 1 (units 3 to 16)
+
+- Unit file numbers: plan unit `n` is `units/<n+10>-<slug>.yaml`, since the kana units are 01 to 10 and
+  the two particle units are 11 and 12.
+- A grammar lesson without `particles` gets no generated exercises, but a session needs 10. Author
+  10: five `choice` and five `fill_blank` (or `typed_answer` when the answer is a whole word).
+- Pack lint only checks items named by `item:` or a tile in an exercise. It does not check the words
+  in plain exercise text, so check them by hand against the plan: use only words taught by then.
+- Kana-only sentences segment badly (`がっこう` becomes `がっ`, `こう`). When writing tiles, tokenise
+  each space-separated chunk of the spaced sentence on its own, then merge runs that spell a known
+  kana word. A tile's `item` key uses the base form's reading (`ja:word:食べる:たべる`, not `たべます`).
+- Counters (まい, ほん, にん, じ, ふん, がつ) have no word items. Teach them in the grammar page and
+  use them in sentences without `item`.
+- New sentences are `reviewStatus: unreviewed` until a human reads them.
