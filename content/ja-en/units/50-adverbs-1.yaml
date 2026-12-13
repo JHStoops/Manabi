@@ -1,0 +1,284 @@
+# N5 unit 40: Adverbs 1 (#93, batch 3 of the N5 plan, content/ja-en/plan/n5.md).
+# Grammar lessons carry 10 authored exercises (FR-091): 3 choice, 4 fill_blank, 2 word_bank and 1 reorder.
+key: ja-en:n5:adverbs-1
+section: ja-en:n5
+title: 'Adverbs 1'
+status: published
+lessons:
+  - key: ja-en:n5:adverbs-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:もう:もう
+      - ja:word:もう一度:もういちど
+      - ja:word:まだ:まだ
+      - ja:word:もっと:もっと
+      - ja:word:より:より
+      - ja:word:など:など
+      - ja:word:ほか:ほか
+  - key: ja-en:n5:adverbs-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:たぶん:たぶん
+      - ja:word:ちょうど:ちょうど
+      - ja:word:とても:とても
+      - ja:word:たいへん:たいへん
+      - ja:word:たくさん:たくさん
+      - ja:word:ちょっと:ちょっと
+      - ja:word:少し:すこし
+  - key: ja-en:n5:adverbs-1:ga-but
+    type: grammar
+    title: 'but'
+    status: published
+    items: [ja:grammar:ga-but]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “It is cheap, but it is not tasty.”?'
+          options:
+            - { text: 'やすいですが、おいしくないです。' }
+            - { text: 'やすいですから、おいしくないです。' }
+            - { text: 'やすいですが、おいしいです。' }
+            - { text: 'やすいですと、おいしくないです。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like tennis, but I am bad at it.”?'
+          options:
+            - { text: 'テニスは好きですから、へたです。' }
+            - { text: 'テニスは好きですが、へたです。' }
+            - { text: 'テニスは好きですが、じょうずです。' }
+            - { text: 'テニスは好きですし、へたです。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does ふるいですが、きれいです mean?'
+          options:
+            - { text: 'It is old, so it is pretty.' }
+            - { text: 'It is not old, but it is pretty.' }
+            - { text: 'It is old, but it is pretty.' }
+            - { text: 'It is old and it is not pretty.' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'The room is small, but it is clean.'
+          before: 'へやはちいさいです'
+          after: '、きれいです。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I want to go, but I am busy.'
+          before: '行きたいです'
+          after: '、いそがしいです。'
+          accept: [{ text: 'が' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'It is cold, but I go to school.'
+          before: 'さむいです'
+          after: '、がっこうへ行きます。'
+          accept: [{ text: 'が' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'The book is old, but interesting.'
+          before: 'ほんはふるい'
+          after: '、おもしろいです。'
+          accept: [{ text: 'ですが' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'It is cheap, but it is not tasty.'
+          answer:
+            text: 'やすいですがおいしくないです'
+            tiles:
+              - { surface: 'やすい', base: 'やすい', reading: 'やすい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'おいしく', base: 'おいしく', reading: 'おいしく' }
+              - { surface: 'ない', base: 'ない', reading: 'ない' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'から', base: 'から', reading: 'から' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I like tennis, but I am bad at it.'
+          answer:
+            text: 'テニスは好きですがへたです'
+            tiles:
+              - {
+                  surface: 'テニス',
+                  base: 'テニス',
+                  reading: 'テニス',
+                  item: ja:word:テニス:テニス,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+              - { surface: 'です', base: 'です', reading: 'です' }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'へた', base: 'へた', reading: 'へた' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'から', base: 'から', reading: 'から' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5, 6]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'It is cold, but I go to school.'
+          answer:
+            text: 'さむいですががっこうへ行きます'
+            tiles:
+              - { surface: 'さむい', base: 'さむい', reading: 'さむい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - {
+                  surface: 'がっこう',
+                  base: 'がっこう',
+                  reading: 'がっこう',
+                  item: ja:word:がっこう:がっこう,
+                }
+              - { surface: 'へ', base: 'へ', reading: 'へ' }
+              - { surface: '行きます', base: '行く', reading: 'いきます', item: ja:word:行く:いく }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:adverbs-1:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:あまり:あまり
+      - ja:word:いつも:いつも
+      - ja:word:よく:よく
+      - ja:word:時々:ときどき
+      - ja:word:だんだん:だんだん
+      - ja:word:すぐに:すぐに
+      - ja:word:いろいろ:いろいろ
+  - key: ja-en:n5:adverbs-1:kara-reason
+    type: grammar
+    title: 'because, so'
+    status: published
+    items: [ja:grammar:kara-reason]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “It is hot, so I drink water.”?'
+          options:
+            - { text: 'あついですから、みずを飲みます。' }
+            - { text: 'あついですが、みずを飲みます。' }
+            - { text: 'あついですと、みずを飲みます。' }
+            - { text: 'あついですから、みずを飲みません。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I am busy, so I do not go.”?'
+          options:
+            - { text: 'いそがしいですが、行きません。' }
+            - { text: 'いそがしいですから、行きません。' }
+            - { text: 'いそがしいですから、行きます。' }
+            - { text: 'いそがしいですも、行きません。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does おいしいですから、たくさん食べます mean?'
+          options:
+            - { text: 'It is tasty, but I eat little.' }
+            - { text: 'I eat a lot, so it is tasty.' }
+            - { text: 'It is tasty, so I eat a lot.' }
+            - { text: 'It is not tasty, so I do not eat.' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'It is raining, so I do not go.'
+          before: 'あめです'
+          after: '、行きません。'
+          accept: [{ text: 'から' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'It is hot, so I drink juice.'
+          before: 'あつい'
+          after: 'から、ジュースを飲みます。'
+          accept: [{ text: 'です' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I like it, so I eat a lot.'
+          before: '好きですから、'
+          after: '食べます。'
+          accept: [{ text: 'たくさん' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'It is tasty, so I eat a lot.'
+          before: 'おいしいですから、たくさん'
+          after: '。'
+          accept: [{ text: '食べます' }, { text: 'たべます' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'It is hot, so I drink water.'
+          answer:
+            text: 'あついですからみずを飲みます'
+            tiles:
+              - { surface: 'あつい', base: 'あつい', reading: 'あつい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+              - { surface: 'から', base: 'から', reading: 'から' }
+              - { surface: 'みず', base: 'みず', reading: 'みず', item: ja:word:みず:みず }
+              - { surface: 'を', base: 'を', reading: 'を' }
+              - { surface: '飲みます', base: '飲む', reading: 'のみます', item: ja:word:飲む:のむ }
+          distractors:
+            - { surface: 'が', base: 'が', reading: 'が' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I am busy, so I do not go.'
+          answer:
+            text: 'いそがしいですから行きません'
+            tiles:
+              - { surface: 'いそがしい', base: 'いそがしい', reading: 'いそがしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+              - { surface: 'から', base: 'から', reading: 'から' }
+              - {
+                  surface: '行きません',
+                  base: '行く',
+                  reading: 'いきません',
+                  item: ja:word:行く:いく,
+                }
+          distractors:
+            - { surface: 'が', base: 'が', reading: 'が' }
+          acceptedOrders: [[0, 1, 2, 3]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'It is raining, so I do not go.'
+          answer:
+            text: 'あめですから行きません'
+            tiles:
+              - { surface: 'あめ', base: 'あめ', reading: 'あめ', item: ja:word:あめ:あめ }
+              - { surface: 'です', base: 'です', reading: 'です' }
+              - { surface: 'から', base: 'から', reading: 'から' }
+              - {
+                  surface: '行きません',
+                  base: '行く',
+                  reading: 'いきません',
+                  item: ja:word:行く:いく,
+                }
+          acceptedOrders: [[0, 1, 2, 3]]
+  - key: ja-en:n5:adverbs-1:listening
+    type: listening
+    title: 'Listening'
+    status: published

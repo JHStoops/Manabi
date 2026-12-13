@@ -1,0 +1,167 @@
+# N5 unit 35: Nature and weather 2 (#93, batch 3 of the N5 plan, content/ja-en/plan/n5.md).
+# Grammar lessons carry 10 authored exercises (FR-091): 3 choice, 4 fill_blank, 2 word_bank and 1 reorder.
+key: ja-en:n5:nature-2
+section: ja-en:n5
+title: 'Nature and weather 2'
+status: published
+lessons:
+  - key: ja-en:n5:nature-2:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:曇る:くもる
+      - ja:word:降る:ふる
+      - ja:word:吹く:ふく
+      - ja:word:咲く:さく
+      - ja:word:鳴く:なく
+      - ja:word:暑い:あつい
+  - key: ja-en:n5:nature-2:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:寒い:さむい
+      - ja:word:涼しい:すずしい
+      - ja:word:暖かい:あたたかい
+      - ja:word:温い:ぬるい
+      - ja:word:熱い:あつい
+  - key: ja-en:n5:nature-2:ga-suki
+    type: grammar
+    title: 'like and dislike'
+    status: published
+    items: [ja:grammar:ga-suki]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like dogs.”?'
+          options:
+            - { text: 'わたしはいぬを好きです。' }
+            - { text: 'わたしはいぬがきらいです。' }
+            - { text: 'わたしはいぬが好きじゃありません。' }
+            - { text: 'わたしはいぬが好きです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I dislike milk.”?'
+          options:
+            - { text: 'ミルクがきらいです。' }
+            - { text: 'ミルクが好きです。' }
+            - { text: 'ミルクがだいすきです。' }
+            - { text: 'ミルクがほしいです。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like soccer.”?'
+          options:
+            - { text: 'サッカーへ好きです。' }
+            - { text: 'サッカーが好きです。' }
+            - { text: 'サッカーで好きです。' }
+            - { text: 'サッカーに好きです。' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I like cats.'
+          before: 'ねこ'
+          after: '好きです。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I dislike tomatoes.'
+          before: 'トマトがきら'
+          after: 'です。'
+          accept: [{ text: 'い' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I like tennis.'
+          before: 'テニスが'
+          after: 'です。'
+          accept: [{ text: '好き' }, { text: 'すき' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'My friend likes ramen.'
+          before: 'ともだちはラーメン'
+          after: '好きです。'
+          accept: [{ text: 'が' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I like sushi.'
+          answer:
+            text: 'わたしはすしが好きです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'すし', base: 'すし', reading: 'すし', item: ja:word:すし:すし }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I dislike milk.'
+          answer:
+            text: 'わたしはミルクがきらいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ミルク',
+                  base: 'ミルク',
+                  reading: 'ミルク',
+                  item: ja:word:ミルク:ミルク,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'きらい', base: 'きらい', reading: 'きらい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I like cats very much.'
+          answer:
+            text: 'わたしはねこが大好きです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'ねこ', base: 'ねこ', reading: 'ねこ', item: ja:word:ねこ:ねこ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - {
+                  surface: '大好き',
+                  base: '大好き',
+                  reading: 'だいすき',
+                  item: ja:word:大好き:だいすき,
+                }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:nature-2:listening
+    type: listening
+    title: 'Listening'
+    status: published

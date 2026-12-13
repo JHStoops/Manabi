@@ -1,0 +1,319 @@
+# N5 unit 36: Work and town 1 (#93, batch 3 of the N5 plan, content/ja-en/plan/n5.md).
+# Grammar lessons carry 10 authored exercises (FR-091): 3 choice, 4 fill_blank, 2 word_bank and 1 reorder.
+key: ja-en:n5:work-1
+section: ja-en:n5
+title: 'Work and town 1'
+status: published
+lessons:
+  - key: ja-en:n5:work-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:お金:おかね
+      - ja:word:買い物:かいもの
+      - ja:word:会社:かいしゃ
+      - ja:word:仕事:しごと
+      - ja:word:働く:はたらく
+      - ja:word:勤める:つとめる
+      - ja:word:銀行:ぎんこう
+  - key: ja-en:n5:work-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:郵便局:ゆうびんきょく
+      - ja:word:病院:びょういん
+      - ja:word:店:みせ
+      - ja:word:八百屋:やおや
+      - ja:word:喫茶店:きっさてん
+      - ja:word:食堂:しょくどう
+      - ja:word:映画館:えいがかん
+  - key: ja-en:n5:work-1:kanji-1
+    type: kanji
+    title: 'Kanji 行'
+    status: published
+    items:
+      - ja:kanji:行
+  - key: ja-en:n5:work-1:ga-jouzu
+    type: grammar
+    title: 'good at, bad at'
+    status: published
+    items: [ja:grammar:ga-jouzu]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I am good at tennis.”?'
+          options:
+            - { text: 'テニスがじょうずです。' }
+            - { text: 'テニスをじょうずです。' }
+            - { text: 'テニスがへたです。' }
+            - { text: 'テニスが好きです。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I am bad at soccer.”?'
+          options:
+            - { text: 'サッカーがじょうずです。' }
+            - { text: 'サッカーがへたです。' }
+            - { text: 'サッカーが好きです。' }
+            - { text: 'サッカーがだいすきです。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does うたがじょうずです mean?'
+          options:
+            - { text: 'likes songs' }
+            - { text: 'is bad at singing' }
+            - { text: 'is good at singing' }
+            - { text: 'wants a song' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I am good at tennis.'
+          before: 'テニス'
+          after: 'じょうずです。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'My friend is bad at games.'
+          before: 'ともだちはゲーム'
+          after: 'へたです。'
+          accept: [{ text: 'が' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I am good at soccer.'
+          before: 'サッカーがじょうず'
+          after: '。'
+          accept: [{ text: 'です' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I am bad at singing.'
+          before: 'うたが'
+          after: 'です。'
+          accept: [{ text: 'へた' }, { text: '下手' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I am good at tennis.'
+          answer:
+            text: 'わたしはテニスがじょうずです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'テニス',
+                  base: 'テニス',
+                  reading: 'テニス',
+                  item: ja:word:テニス:テニス,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'じょうず', base: 'じょうず', reading: 'じょうず' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'My friend is bad at games.'
+          answer:
+            text: 'ともだちはゲームがへたです'
+            tiles:
+              - {
+                  surface: 'ともだち',
+                  base: 'ともだち',
+                  reading: 'ともだち',
+                  item: ja:word:ともだち:ともだち,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ゲーム',
+                  base: 'ゲーム',
+                  reading: 'ゲーム',
+                  item: ja:word:ゲーム:ゲーム,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'へた', base: 'へた', reading: 'へた' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'じょうず', base: 'じょうず', reading: 'じょうず' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I am good at soccer.'
+          answer:
+            text: 'わたしはサッカーがじょうずです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'サッカー',
+                  base: 'サッカー',
+                  reading: 'サッカー',
+                  item: ja:word:サッカー:サッカー,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'じょうず', base: 'じょうず', reading: 'じょうず' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:work-1:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:公園:こうえん
+      - ja:word:交番:こうばん
+      - ja:word:大使館:たいしかん
+      - ja:word:町:まち
+      - ja:word:村:むら
+      - ja:word:国:くに
+  - key: ja-en:n5:work-1:ga-wakaru
+    type: grammar
+    title: 'understand'
+    status: published
+    items: [ja:grammar:ga-wakaru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I understand this.”?'
+          options:
+            - { text: 'これがわかります。' }
+            - { text: 'これをわかります。' }
+            - { text: 'これがわかりません。' }
+            - { text: 'これが見ます。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I do not understand that.”?'
+          options:
+            - { text: 'それがわかります。' }
+            - { text: 'それがわかりません。' }
+            - { text: 'それをわかりません。' }
+            - { text: 'それが好きです。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I understand the teacher.”?'
+          options:
+            - { text: 'せんせいをわかります。' }
+            - { text: 'せんせいへわかります。' }
+            - { text: 'せんせいがわかります。' }
+            - { text: 'せんせいでわかります。' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I understand this word.'
+          before: 'このことば'
+          after: 'わかります。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I do not understand.'
+          before: 'わかり'
+          after: '。'
+          accept: [{ text: 'ません' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I understand the teacher.'
+          before: 'せんせい'
+          after: 'わかります。'
+          accept: [{ text: 'が' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Do you understand this?'
+          before: 'これがわかり'
+          after: '。'
+          accept: [{ text: 'ますか' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I understand this.'
+          answer:
+            text: 'わたしはこれがわかります'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'これ', base: 'これ', reading: 'これ', item: ja:word:これ:これ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'わかります', base: 'わかります', reading: 'わかります' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I do not understand that.'
+          answer:
+            text: 'わたしはそれがわかりません'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'それ', base: 'それ', reading: 'それ', item: ja:word:それ:それ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'わかりません', base: 'わかりません', reading: 'わかりません' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'My friend understands the teacher.'
+          answer:
+            text: 'ともだちはせんせいがわかります'
+            tiles:
+              - {
+                  surface: 'ともだち',
+                  base: 'ともだち',
+                  reading: 'ともだち',
+                  item: ja:word:ともだち:ともだち,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'せんせい',
+                  base: 'せんせい',
+                  reading: 'せんせい',
+                  item: ja:word:せんせい:せんせい,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'わかります', base: 'わかります', reading: 'わかります' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:work-1:listening
+    type: listening
+    title: 'Listening'
+    status: published

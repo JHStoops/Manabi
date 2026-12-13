@@ -1,0 +1,267 @@
+# N5 unit 38: Transport and directions 1 (#93, batch 3 of the N5 plan, content/ja-en/plan/n5.md).
+# Grammar lessons carry 10 authored exercises (FR-091): 3 choice, 4 fill_blank, 2 word_bank and 1 reorder.
+key: ja-en:n5:transport-1
+section: ja-en:n5
+title: 'Transport and directions 1'
+status: published
+lessons:
+  - key: ja-en:n5:transport-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:駅:えき
+      - ja:word:電車:でんしゃ
+      - ja:word:地下鉄:ちかてつ
+      - ja:word:自動車:じどうしゃ
+      - ja:word:車:くるま
+      - ja:word:自転車:じてんしゃ
+      - ja:word:飛行機:ひこうき
+  - key: ja-en:n5:transport-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:道:みち
+      - ja:word:橋:はし
+      - ja:word:交差点:こうさてん
+      - ja:word:切符:きっぷ
+      - ja:word:旅行:りょこう
+      - ja:word:散歩:さんぽ
+      - ja:word:乗る:のる
+  - key: ja-en:n5:transport-1:kanji-1
+    type: kanji
+    title: 'Kanji 車'
+    status: published
+    items:
+      - ja:kanji:車
+  - key: ja-en:n5:transport-1:hou-ga
+    type: grammar
+    title: 'A is the more...'
+    status: published
+    items: [ja:grammar:hou-ga]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like cats more.”?'
+          options:
+            - { text: 'ねこのほうが好きじゃありません。' }
+            - { text: 'ねこより好きです。' }
+            - { text: 'ねこのほうが好きです。' }
+            - { text: 'いぬのほうが好きです。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “Which is bigger, a dog or a cat?”'
+          options:
+            - { text: 'いぬとねこをどちらがおおきいですか。' }
+            - { text: 'いぬとねことどちらをおおきいですか。' }
+            - { text: 'いぬとねこのどちらにおおきいですか。' }
+            - { text: 'いぬとねことどちらがおおきいですか。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does バスのほうがはやいです mean?'
+          options:
+            - { text: 'The bus is faster.' }
+            - { text: 'I like the bus.' }
+            - { text: 'The bus is slower.' }
+            - { text: 'I go fast by bus.' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Which do you like, tea or milk?'
+          before: 'おちゃとミルクと'
+          after: '好きですか。'
+          accept: [{ text: 'どちらが' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'The train is faster.'
+          before: 'でんしゃの'
+          after: 'はやいです。'
+          accept: [{ text: 'ほうが' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The cat is smaller.'
+          before: 'ねこのほうが'
+          after: 'です。'
+          accept: [{ text: 'ちいさい' }, { text: '小さい' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Which is cheaper, this or that?'
+          before: 'これとそれと'
+          after: 'やすいですか。'
+          accept: [{ text: 'どちらが' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'The bus is faster.'
+          answer:
+            text: 'バスのほうがはやいです'
+            tiles:
+              - { surface: 'バス', base: 'バス', reading: 'バス', item: ja:word:バス:バス }
+              - { surface: 'の', base: 'の', reading: 'の' }
+              - { surface: 'ほうが', base: 'ほうが', reading: 'ほうが' }
+              - { surface: 'はやい', base: 'はやい', reading: 'はやい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'より', base: 'より', reading: 'より' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I like cats more.'
+          answer:
+            text: 'ねこのほうが好きです'
+            tiles:
+              - { surface: 'ねこ', base: 'ねこ', reading: 'ねこ', item: ja:word:ねこ:ねこ }
+              - { surface: 'の', base: 'の', reading: 'の' }
+              - { surface: 'ほうが', base: 'ほうが', reading: 'ほうが' }
+              - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'Which is bigger, a dog or a cat?'
+          answer:
+            text: 'いぬとねことどちらがおおきいですか'
+            tiles:
+              - { surface: 'いぬ', base: 'いぬ', reading: 'いぬ', item: ja:word:いぬ:いぬ }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'ねこ', base: 'ねこ', reading: 'ねこ', item: ja:word:ねこ:ねこ }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'どちら', base: 'どちら', reading: 'どちら' }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'おおきい', base: 'おおきい', reading: 'おおきい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+              - { surface: 'か', base: 'か', reading: 'か' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5, 6, 7, 8]]
+  - key: ja-en:n5:transport-1:ichiban
+    type: grammar
+    title: 'the most'
+    status: published
+    items: [ja:grammar:ichiban]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like summer the most.”?'
+          options:
+            - { text: 'なつがいちばんきらいです。' }
+            - { text: 'なつがすこし好きです。' }
+            - { text: 'なつがいちばん好きです。' }
+            - { text: 'なつのほうが好きです。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This mountain is the highest.”?'
+          options:
+            - { text: 'このやまがいちばんひくいです。' }
+            - { text: 'このやまはいちばんたかくないです。' }
+            - { text: 'このやまがすこしたかいです。' }
+            - { text: 'このやまがいちばんたかいです。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does いちばんおいしいです mean?'
+          options:
+            - { text: 'is the tastiest' }
+            - { text: 'is a little tasty' }
+            - { text: 'is not tasty' }
+            - { text: 'is as tasty as another' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I like winter the most.'
+          before: 'ふゆが'
+          after: '好きです。'
+          accept: [{ text: 'いちばん' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'This is the cheapest.'
+          before: 'これが'
+          after: 'やすいです。'
+          accept: [{ text: 'いちばん' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Spring is the prettiest.'
+          before: 'はるがいちばん'
+          after: 'です。'
+          accept: [{ text: 'きれい' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'That mountain is the highest.'
+          before: 'あのやまが'
+          after: 'たかいです。'
+          accept: [{ text: 'いちばん' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I like summer the most.'
+          answer:
+            text: 'わたしはなつがいちばん好きです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'なつ', base: 'なつ', reading: 'なつ', item: ja:word:なつ:なつ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'いちばん', base: 'いちばん', reading: 'いちばん' }
+              - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'より', base: 'より', reading: 'より' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5, 6]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'This is the cheapest.'
+          answer:
+            text: 'これがいちばんやすいです'
+            tiles:
+              - { surface: 'これ', base: 'これ', reading: 'これ', item: ja:word:これ:これ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'いちばん', base: 'いちばん', reading: 'いちばん' }
+              - { surface: 'やすい', base: 'やすい', reading: 'やすい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'ほう', base: 'ほう', reading: 'ほう' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'That mountain is the highest.'
+          answer:
+            text: 'あのやまがいちばんたかいです'
+            tiles:
+              - { surface: 'あの', base: 'あの', reading: 'あの' }
+              - { surface: 'やま', base: 'やま', reading: 'やま', item: ja:word:やま:やま }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'いちばん', base: 'いちばん', reading: 'いちばん' }
+              - { surface: 'たかい', base: 'たかい', reading: 'たかい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:transport-1:listening
+    type: listening
+    title: 'Listening'
+    status: published
