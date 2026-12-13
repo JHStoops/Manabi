@@ -1,0 +1,237 @@
+# N5 unit 23 of the plan (#92, batch 2). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:school-3
+section: ja-en:n5
+title: School and study 3
+status: published
+lessons:
+  - key: ja-en:n5:school-3:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:絵:え
+      - ja:word:地図:ちず
+      - ja:word:図書館:としょかん
+      - ja:word:雑誌:ざっし
+      - ja:word:新聞:しんぶん
+      - ja:word:手紙:てがみ
+  - key: ja-en:n5:school-3:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:葉書:はがき
+      - ja:word:切手:きって
+      - ja:word:封筒:ふうとう
+      - ja:word:写真:しゃしん
+      - ja:word:話:はなし
+      - ja:word:外国:がいこく
+  - key: ja-en:n5:school-3:kanji-1
+    type: kanji
+    title: Kanji 聞 話
+    status: published
+    items:
+      - ja:kanji:聞
+      - ja:kanji:話
+  - key: ja-en:n5:school-3:ni-naru
+    type: grammar
+    title: become
+    status: published
+    items:
+      - ja:grammar:ni-naru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: My friend became a teacher.
+          options:
+            - text: ともだちは先生がなりました。
+            - text: ともだちは先生になりました。
+            - text: ともだちは先生をなりました。
+            - text: ともだちは先生へなりました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I came to like kanji.
+          options:
+            - text: 漢字が好きをなりました。
+            - text: 漢字が好きでなりました。
+            - text: 漢字が好きになりました。
+            - text: 漢字が好きへなりました。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My friend became a teacher.
+          before: ともだちは先生
+          after: なりました。
+          accept:
+            - text: に
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I became a student.
+          options:
+            - text: 学生をなりました。
+            - text: 学生がなりました。
+            - text: 学生へなりました。
+            - text: 学生になりました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 先生になります mean?
+          options:
+            - text: I will become a teacher.
+            - text: I am a teacher now.
+            - text: I was a teacher.
+            - text: I teach a teacher.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I came to like kanji.
+          before: 漢字が好き
+          after: なりました。
+          accept:
+            - text: に
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which particle goes before なります after a noun?
+          options:
+            - text: を
+            - text: に
+            - text: で
+            - text: の
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: I came to like English.
+          options:
+            - text: 英語が好きでなりました。
+            - text: 英語を好きになりました。
+            - text: 英語が好きになりました。
+            - text: 英語が好きなりました。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I became a student.
+          before: 学生
+          after: なりました。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will become a teacher.
+          before: 先生
+          after: なります。
+          accept:
+            - text: に
+  - key: ja-en:n5:school-3:te-form
+    type: grammar
+    title: the te-form
+    status: published
+    items:
+      - ja:grammar:te-form
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which is the te-form of 食べる?
+          options:
+            - text: 食べって
+            - text: 食べて
+            - text: 食べんで
+            - text: 食べした
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which is the te-form of 飲む?
+          options:
+            - text: 飲って
+            - text: 飲いて
+            - text: 飲んで
+            - text: 飲みて
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Te-form of 見る
+          before: 見
+          after: 。
+          accept:
+            - text: て
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which is the te-form of 買う?
+          options:
+            - text: 買んで
+            - text: 買いて
+            - text: 買して
+            - text: 買って
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is the te-form of 返す?
+          options:
+            - text: 返して
+            - text: 返って
+            - text: 返んで
+            - text: 返いて
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Te-form of 読む
+          before: 読
+          after: 。
+          accept:
+            - text: んで
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the te-form of 遊ぶ?
+          options:
+            - text: 遊って
+            - text: 遊んで
+            - text: 遊いて
+            - text: 遊して
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is the te-form of する?
+          options:
+            - text: すって
+            - text: すんで
+            - text: して
+            - text: しいて
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Te-form of 取る
+          before: 取
+          after: 。
+          accept:
+            - text: って
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Te-form of 作る
+          before: 作
+          after: 。
+          accept:
+            - text: って
+  - key: ja-en:n5:school-3:listening
+    type: listening
+    title: Listening
+    status: published
