@@ -256,3 +256,45 @@
 - key: ja:word:ふゆ:ふゆ
   type: word
   topics: [ja-en:topic:time]
+
+# #94: homophone fixes for N5 words, found by reading the first imported meaning of every kana-only
+# word a lesson teaches. Each keeps the sense its lesson teaches (n5-import-review.md).
+- key: ja:word:あびる:あびる
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [v1, vt], meanings: [to take (a shower), to bathe in] }] }
+- key: ja:word:あまり:あまり
+  type: word
+  overrides:
+    senses:
+      - { partsOfSpeech: [adv], meanings: [not very, not much (with a negative)] }
+      - { partsOfSpeech: [n], meanings: [remainder, rest] }
+- key: ja:word:つける:つける
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [v1, vt], meanings: [to turn on, to switch on] }] }
+- key: ja:word:たて:たて
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [n], meanings: [vertical, length] }] }
+- key: ja:word:はく:はく
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [v5k, vt], meanings: [to put on (shoes, trousers)] }] }
+- key: ja:word:はし:はし
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [n], meanings: [chopsticks] }] }
+- key: ja:word:ほう:ほう
+  type: word
+  overrides:
+    senses:
+      - { partsOfSpeech: [n], meanings: [direction, side] }
+      - { partsOfSpeech: [int], meanings: [oh, I see] }
+- key: ja:word:ほんとう:ほんとう
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [n, adj-na], meanings: [truth, real, really] }] }
+- key: ja:word:よい:よい
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [adj-i], meanings: [good] }] }
+- key: ja:word:どうして:どうして
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [adv], meanings: [why, for what reason] }] }
+- key: ja:word:そば:そば
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [n], meanings: [soba, buckwheat noodles] }] }
