@@ -1,0 +1,235 @@
+# N5 unit 11 (#91, batch 1): Days and months 1.
+key: ja-en:n5:calendar-1
+section: ja-en:n5
+title: 'Days and months 1'
+status: published
+lessons:
+  - key: ja-en:n5:calendar-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - 'ja:word:一日:ついたち'
+      - 'ja:word:一日:いちにち'
+      - 'ja:word:二日:ふつか'
+      - 'ja:word:三日:みっか'
+      - 'ja:word:四日:よっか'
+      - 'ja:word:五日:いつか'
+      - 'ja:word:六日:むいか'
+  - key: ja-en:n5:calendar-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - 'ja:word:七日:なのか'
+      - 'ja:word:八日:ようか'
+      - 'ja:word:九日:ここのか'
+      - 'ja:word:十日:とおか'
+      - 'ja:word:二十日:はつか'
+      - 'ja:word:一月:ひとつき'
+      - 'ja:word:日曜日:にちようび'
+  - key: ja-en:n5:calendar-1:kanji-1
+    type: kanji
+    title: 'Kanji 二 五 八 六 十'
+    status: published
+    items:
+      - 'ja:kanji:二'
+      - 'ja:kanji:五'
+      - 'ja:kanji:八'
+      - 'ja:kanji:六'
+      - 'ja:kanji:十'
+  - key: ja-en:n5:calendar-1:onegai-shimasu
+    type: grammar
+    title: 'polite request, please'
+    status: published
+    items:
+      - 'ja:grammar:onegai-shimasu'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“A ticket, please.” (politely)'
+          options:
+            - { text: 'きっぷをおねがいします。' }
+            - { text: 'きっぷがおねがいします。' }
+            - { text: 'きっぷはおねがいします。' }
+            - { text: 'きっぷをおねがいです。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'What does おねがいします mean?'
+          options:
+            - { text: 'I ask you, please' }
+            - { text: 'I am sorry' }
+            - { text: 'Thank you' }
+            - { text: 'Good night' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“This one, please.”'
+          options:
+            - { text: 'これをおねがいします。' }
+            - { text: 'これもおねがいした。' }
+            - { text: 'これにおねがいします。' }
+            - { text: 'これのおねがいします。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“Milk, please.”'
+          options:
+            - { text: 'ミルクをおねがいします。' }
+            - { text: 'ミルクでおねがいします。' }
+            - { text: 'ミルクがおねがいします。' }
+            - { text: 'ミルクのおねがいします。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'Which particle goes before おねがいします?'
+          options:
+            - { text: 'を' }
+            - { text: 'の' }
+            - { text: 'へ' }
+            - { text: 'で' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Milk, please.'
+          before: 'ミルク'
+          after: 'おねがいします。'
+          accept: [{ text: 'を' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'A ticket, please.'
+          before: 'きっぷ'
+          after: 'おねがいします。'
+          accept: [{ text: 'を' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'This, please.'
+          before: 'これ'
+          after: 'おねがいします。'
+          accept: [{ text: 'を' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Tea, please.'
+          before: 'おちゃ'
+          after: 'おねがいします。'
+          accept: [{ text: 'を' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'The phone, please.'
+          before: 'でんわ'
+          after: 'おねがいします。'
+          accept: [{ text: 'を' }]
+  - key: ja-en:n5:calendar-1:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - 'ja:word:月曜日:げつようび'
+      - 'ja:word:火曜日:かようび'
+      - 'ja:word:水曜日:すいようび'
+      - 'ja:word:木曜日:もくようび'
+      - 'ja:word:金曜日:きんようび'
+      - 'ja:word:土曜日:どようび'
+      - 'ja:word:月:つき'
+  - key: ja-en:n5:calendar-1:numbers
+    type: grammar
+    title: 'numbers above ten'
+    status: published
+    items:
+      - 'ja:grammar:numbers'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'How do you say 11?'
+          options:
+            - { text: 'じゅういち' }
+            - { text: 'いちじゅう' }
+            - { text: 'じゅうに' }
+            - { text: 'にじゅういち' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'How do you say 20?'
+          options:
+            - { text: 'じゅうに' }
+            - { text: 'にじゅう' }
+            - { text: 'さんじゅう' }
+            - { text: 'にひゃく' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'How do you say 25?'
+          options:
+            - { text: 'にじゅうご' }
+            - { text: 'ごじゅうに' }
+            - { text: 'にじゅうろく' }
+            - { text: 'じゅうにご' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'How do you say 100?'
+          options:
+            - { text: 'ひゃく' }
+            - { text: 'せん' }
+            - { text: 'まん' }
+            - { text: 'じゅう' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'Which number is 1000?'
+          options:
+            - { text: 'ひゃく' }
+            - { text: 'せん' }
+            - { text: 'まん' }
+            - { text: 'にせん' }
+          correct: 1
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: 'Write 11 in kana.'
+          answerLanguage: target
+          accept: [{ text: 'じゅういち' }, { text: '十一' }]
+      - key: type-2
+        type: typed_answer
+        payload:
+          prompt: 'Write 30 in kana.'
+          answerLanguage: target
+          accept: [{ text: 'さんじゅう' }, { text: '三十' }]
+      - key: type-3
+        type: typed_answer
+        payload:
+          prompt: 'Write 20 in kana.'
+          answerLanguage: target
+          accept: [{ text: 'にじゅう' }, { text: '二十' }]
+      - key: type-4
+        type: typed_answer
+        payload:
+          prompt: 'Write 45 in kana.'
+          answerLanguage: target
+          accept: [{ text: 'よんじゅうご' }, { text: '四十五' }, { text: 'しじゅうご' }]
+      - key: type-5
+        type: typed_answer
+        payload:
+          prompt: 'Write 100 in kana.'
+          answerLanguage: target
+          accept: [{ text: 'ひゃく' }, { text: '百' }]
+  - key: ja-en:n5:calendar-1:listening
+    type: listening
+    title: 'Listening'
+    status: published

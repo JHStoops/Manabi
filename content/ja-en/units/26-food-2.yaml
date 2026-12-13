@@ -1,0 +1,223 @@
+# N5 unit 16 (#91, batch 1): Food and drink 2.
+key: ja-en:n5:food-2
+section: ja-en:n5
+title: 'Food and drink 2'
+status: published
+lessons:
+  - key: ja-en:n5:food-2:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - 'ja:word:お茶:おちゃ'
+      - 'ja:word:紅茶:こうちゃ'
+      - 'ja:word:コーヒー:コーヒー'
+      - 'ja:word:お酒:おさけ'
+      - 'ja:word:ビール:ビール'
+      - 'ja:word:水:みず'
+  - key: ja-en:n5:food-2:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - 'ja:word:飴:あめ'
+      - 'ja:word:甘い:あまい'
+      - 'ja:word:辛い:からい'
+      - 'ja:word:まずい:まずい'
+      - 'ja:word:おいしい:おいしい'
+      - 'ja:word:冷たい:つめたい'
+  - key: ja-en:n5:food-2:kanji-1
+    type: kanji
+    title: 'Kanji 休 食'
+    status: published
+    items:
+      - 'ja:kanji:休'
+      - 'ja:kanji:食'
+  - key: ja-en:n5:food-2:frequency-adverbs
+    type: grammar
+    title: 'how often'
+    status: published
+    items:
+      - 'ja:grammar:frequency-adverbs'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which word means “always”?'
+          options:
+            - { text: 'いつも' }
+            - { text: 'ときどき' }
+            - { text: 'あまり' }
+            - { text: 'ぜんぜん' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which word means “sometimes”?'
+          options:
+            - { text: 'いつも' }
+            - { text: 'ときどき' }
+            - { text: 'ぜんぜん' }
+            - { text: 'よく' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“I always eat bread.”'
+          options:
+            - { text: 'いつもパンを食べます。' }
+            - { text: 'いつもパンを食べません。' }
+            - { text: 'あまりパンを食べます。' }
+            - { text: 'ぜんぜんパンを食べます。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“I never read books.”'
+          options:
+            - { text: 'ぜんぜんほんを読みません。' }
+            - { text: 'ぜんぜんほんを読みます。' }
+            - { text: 'いつもほんを読みません。' }
+            - { text: 'ときどきほんを読みません。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I do not drink milk much.”'
+          options:
+            - { text: 'あまりミルクを飲みません。' }
+            - { text: 'あまりミルクを飲みます。' }
+            - { text: 'いつもミルクを飲みません。' }
+            - { text: 'よくミルクを飲みません。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I always eat bread.'
+          before: ''
+          after: 'パンを食べます。'
+          accept: [{ text: 'いつも' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I sometimes watch TV.'
+          before: ''
+          after: 'テレビを見ます。'
+          accept: [{ text: 'ときどき' }, { text: '時々' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I do not drink milk much.'
+          before: ''
+          after: 'ミルクを飲みません。'
+          accept: [{ text: 'あまり' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I never read books.'
+          before: ''
+          after: 'ほんを読みません。'
+          accept: [{ text: 'ぜんぜん' }, { text: '全然' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'I often drink tea.'
+          before: ''
+          after: 'おちゃを飲みます。'
+          accept: [{ text: 'よく' }]
+  - key: ja-en:n5:food-2:degree-adverbs
+    type: grammar
+    title: 'very, a little'
+    status: published
+    items:
+      - 'ja:grammar:degree-adverbs'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which word means “very”?'
+          options:
+            - { text: 'とても' }
+            - { text: 'すこし' }
+            - { text: 'ちょっと' }
+            - { text: 'あまり' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which word means “a little”?'
+          options:
+            - { text: 'とても' }
+            - { text: 'たいへん' }
+            - { text: 'すこし' }
+            - { text: 'ぜんぜん' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“I like cats very much.”'
+          options:
+            - { text: 'ねこがとても好きです。' }
+            - { text: 'ねこがすこし好きです。' }
+            - { text: 'ねこがあまり好きです。' }
+            - { text: 'ねこをとても好きです。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“Please give me a little milk.”'
+          options:
+            - { text: 'ちょっとミルクをください。' }
+            - { text: 'とてもミルクをください。' }
+            - { text: 'ぜんぜんミルクをください。' }
+            - { text: 'あまりミルクをください。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I eat a little.”'
+          options:
+            - { text: 'すこし食べます。' }
+            - { text: 'とても食べます。' }
+            - { text: 'いつも食べません。' }
+            - { text: 'あまり食べます。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I like cats very much.'
+          before: 'ねこが'
+          after: '好きです。'
+          accept: [{ text: 'とても' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I eat a little.'
+          before: ''
+          after: '食べます。'
+          accept: [{ text: 'すこし' }, { text: '少し' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Please give me a little milk.'
+          before: ''
+          after: 'ミルクをください。'
+          accept: [{ text: 'ちょっと' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I like bread very much.'
+          before: 'パンが'
+          after: '好きです。'
+          accept: [{ text: 'とても' }, { text: 'たいへん' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'I like dogs very much.'
+          before: 'いぬが'
+          after: '好きです。'
+          accept: [{ text: 'とても' }, { text: 'たいへん' }]
+  - key: ja-en:n5:food-2:listening
+    type: listening
+    title: 'Listening'
+    status: published

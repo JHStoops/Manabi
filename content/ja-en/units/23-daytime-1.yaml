@@ -1,0 +1,136 @@
+# N5 unit 13 (#91, batch 1): Time of day and seasons 1.
+key: ja-en:n5:daytime-1
+section: ja-en:n5
+title: 'Time of day and seasons 1'
+status: published
+lessons:
+  - key: ja-en:n5:daytime-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - 'ja:word:朝:あさ'
+      - 'ja:word:昼:ひる'
+      - 'ja:word:晩:ばん'
+      - 'ja:word:夜:よる'
+      - 'ja:word:夕方:ゆうがた'
+      - 'ja:word:今朝:けさ'
+      - 'ja:word:今晩:こんばん'
+  - key: ja-en:n5:daytime-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - 'ja:word:昨夜:ゆうべ'
+      - 'ja:word:毎朝:まいあさ'
+      - 'ja:word:毎晩:まいばん'
+      - 'ja:word:午前:ごぜん'
+      - 'ja:word:午後:ごご'
+      - 'ja:word:今:いま'
+      - 'ja:word:時間:じかん'
+  - key: ja-en:n5:daytime-1:kanji-1
+    type: kanji
+    title: 'Kanji 土 日 月 木 水'
+    status: published
+    items:
+      - 'ja:kanji:土'
+      - 'ja:kanji:日'
+      - 'ja:kanji:月'
+      - 'ja:kanji:木'
+      - 'ja:kanji:水'
+  - key: ja-en:n5:daytime-1:counters-things
+    type: grammar
+    title: 'counters for flat, long, small, machine, bound things'
+    status: published
+    items:
+      - 'ja:grammar:counters-things'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which counter is for tickets and paper?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which counter is for pens and pencils?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which counter is for a TV or a car?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which counter is for books and notebooks?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Please give me two tickets.”'
+          options:
+            - { text: 'きっぷを二枚ください。' }
+            - { text: 'きっぷを二本ください。' }
+            - { text: 'きっぷを二台ください。' }
+            - { text: 'きっぷを二冊ください。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Please give me two tickets.'
+          before: 'きっぷを二'
+          after: 'ください。'
+          accept: [{ text: '枚' }, { text: 'まい' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Please give me three pencils.'
+          before: 'えんぴつを三'
+          after: 'ください。'
+          accept: [{ text: '本' }, { text: 'ほん' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Please give me two notebooks.'
+          before: 'ノートを二'
+          after: 'ください。'
+          accept: [{ text: '冊' }, { text: 'さつ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'There is one TV.'
+          before: 'テレビが一'
+          after: 'あります。'
+          accept: [{ text: '台' }, { text: 'だい' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Please give me four stamps.'
+          before: 'きってを四'
+          after: 'ください。'
+          accept: [{ text: '枚' }, { text: 'まい' }]
+  - key: ja-en:n5:daytime-1:listening
+    type: listening
+    title: 'Listening'
+    status: published

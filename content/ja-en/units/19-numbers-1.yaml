@@ -1,0 +1,240 @@
+# N5 unit 9 (#91, batch 1): Numbers 1.
+key: ja-en:n5:numbers-1
+section: ja-en:n5
+title: 'Numbers 1'
+status: published
+lessons:
+  - key: ja-en:n5:numbers-1:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - 'ja:word:零:れい'
+      - 'ja:word:一:いち'
+      - 'ja:word:二:に'
+      - 'ja:word:三:さん'
+      - 'ja:word:四:し'
+      - 'ja:word:四:よん'
+      - 'ja:word:五:ご'
+  - key: ja-en:n5:numbers-1:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - 'ja:word:六:ろく'
+      - 'ja:word:七:しち'
+      - 'ja:word:七:なな'
+      - 'ja:word:八:はち'
+      - 'ja:word:九:きゅう'
+      - 'ja:word:九:く'
+      - 'ja:word:十:じゅう'
+  - key: ja-en:n5:numbers-1:kanji-1
+    type: kanji
+    title: 'Kanji 女 子 学 生 男'
+    status: published
+    items:
+      - 'ja:kanji:女'
+      - 'ja:kanji:子'
+      - 'ja:kanji:学'
+      - 'ja:kanji:生'
+      - 'ja:kanji:男'
+  - key: ja-en:n5:numbers-1:no-pronoun
+    type: grammar
+    title: 'mine, the one of (noun replaced by の)'
+    status: published
+    items:
+      - 'ja:grammar:no-pronoun'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“That is mine.” (the thing is clear)'
+          options:
+            - { text: 'それはわたしのです。' }
+            - { text: 'それはわたしがです。' }
+            - { text: 'それはわたしをです。' }
+            - { text: 'それはわたしでのです。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“Whose is this bag?”'
+          options:
+            - { text: 'このかばんはだれのですか。' }
+            - { text: 'このかばんはだれがですか。' }
+            - { text: 'このかばんはなんのですか。' }
+            - { text: 'このかばんはどれのですか。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does せんせいのです mean here?'
+          options:
+            - { text: "It is the teacher's." }
+            - { text: 'It is a teacher.' }
+            - { text: 'It is not the teacher.' }
+            - { text: 'It is for the teacher.' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: "“That pen is my friend's.”"
+          options:
+            - { text: 'そのペンはともだちのです。' }
+            - { text: 'そのペンはともだちがです。' }
+            - { text: 'そのペンはともだちをです。' }
+            - { text: 'そのペンはともだちへです。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Is this yours?”'
+          options:
+            - { text: 'これはあなたのですか。' }
+            - { text: 'これはあなたがですか。' }
+            - { text: 'これはあなたをですか。' }
+            - { text: 'これはあなたへですか。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This is mine.'
+          before: 'これはわたし'
+          after: 'です。'
+          accept: [{ text: 'の' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: "That bag is the teacher's."
+          before: 'そのかばんはせんせい'
+          after: 'です。'
+          accept: [{ text: 'の' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Whose is this pen?'
+          before: 'このペンはだれ'
+          after: 'ですか。'
+          accept: [{ text: 'の' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: "That car is my friend's."
+          before: 'あのくるまはともだち'
+          after: 'です。'
+          accept: [{ text: 'の' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Is this yours?'
+          before: 'これはあなた'
+          after: 'ですか。'
+          accept: [{ text: 'の' }]
+  - key: ja-en:n5:numbers-1:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - 'ja:word:十:とお'
+      - 'ja:word:百:ひゃく'
+      - 'ja:word:千:せん'
+      - 'ja:word:万:まん'
+      - 'ja:word:一つ:ひとつ'
+      - 'ja:word:二つ:ふたつ'
+      - 'ja:word:三つ:みっつ'
+  - key: ja-en:n5:numbers-1:ka-or
+    type: grammar
+    title: 'A or B'
+    status: published
+    items:
+      - 'ja:grammar:ka-or'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“bread or rice”'
+          options:
+            - { text: 'パンかごはん' }
+            - { text: 'パンとごはん' }
+            - { text: 'パンもごはん' }
+            - { text: 'パンのごはん' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“Is this a pen or a pencil?”'
+          options:
+            - { text: 'これはペンですか、えんぴつですか。' }
+            - { text: 'これはペンですか、えんぴつがですか。' }
+            - { text: 'これはペンのえんぴつですか。' }
+            - { text: 'これはペンをえんぴつですか。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“I drink milk or juice.”'
+          options:
+            - { text: 'ミルクかジュースを飲みます。' }
+            - { text: 'ミルクがジュースを飲みます。' }
+            - { text: 'ミルクへジュースを飲みます。' }
+            - { text: 'ミルクのジュースを飲みます。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which word means “or”?'
+          options:
+            - { text: 'か' }
+            - { text: 'と' }
+            - { text: 'も' }
+            - { text: 'の' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Is that person a teacher or a student?”'
+          options:
+            - { text: 'あのひとはせんせいですか、がくせいですか。' }
+            - { text: 'あのひとはせんせいがですか、がくせいですか。' }
+            - { text: 'あのひとはせんせいの、がくせいです。' }
+            - { text: 'あのひとはせんせいをがくせいですか。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I eat bread or rice.'
+          before: 'パン'
+          after: 'ごはんを食べます。'
+          accept: [{ text: 'か' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Is this a book or a magazine?'
+          before: 'これはほんです'
+          after: '、ざっしですか。'
+          accept: [{ text: 'か' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I drink tea or milk.'
+          before: 'おちゃ'
+          after: 'ミルクを飲みます。'
+          accept: [{ text: 'か' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I read a magazine or a book.'
+          before: 'ざっし'
+          after: 'ほんを読みます。'
+          accept: [{ text: 'か' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Is that person a doctor or a teacher?'
+          before: 'あのひとはいしゃです'
+          after: '、せんせいですか。'
+          accept: [{ text: 'か' }]
+  - key: ja-en:n5:numbers-1:listening
+    type: listening
+    title: 'Listening'
+    status: published
