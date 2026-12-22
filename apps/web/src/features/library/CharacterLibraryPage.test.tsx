@@ -187,14 +187,14 @@ describe('CharacterLibraryPage', () => {
   it("lists every kanji with its stage as text and ring, linking to the kanji's page", async () => {
     mount();
     await loaded('水', '火', '木', '海');
-    const water = screen.getByRole('link', { name: '水, water, Learning' });
+    const water = screen.getByRole('link', { name: '水, Learning, water' });
     expect(water.getAttribute('href')).toBe('/library/kanji/ja%3Akanji%3A%E6%B0%B4');
     // FR-102, NFR-31: the stage is in text, and the ring is drawn in the band's color.
     within(water).getByText('Learning');
     expect(water.querySelectorAll('circle')).toHaveLength(2);
-    within(screen.getByRole('link', { name: '火, fire, Not started' })).getByText('Not started');
+    within(screen.getByRole('link', { name: '火, Not started, fire' })).getByText('Not started');
     expect(
-      screen.getByRole('link', { name: '火, fire, Not started' }).querySelectorAll('circle'),
+      screen.getByRole('link', { name: '火, Not started, fire' }).querySelectorAll('circle'),
     ).toHaveLength(1);
   });
 
@@ -312,7 +312,7 @@ describe('CharacterLibraryPage', () => {
     expect(screen.queryByRole('spinbutton', { name: 'Strokes' })).toBeNull();
     expect(queries.at(-1)).toEqual(expect.objectContaining({ type: 'kana' }));
     expect(queries.at(-1)!.radical).toBeUndefined();
-    expect(screen.getByRole('link', { name: 'あ, a, Retired' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'あ, Retired, a' }).getAttribute('href')).toBe(
       '/library/kana/ja%3Akana%3A%E3%81%82',
     );
   });

@@ -142,7 +142,8 @@ export default function CharacterLibraryPage() {
   const tileName = (item: LibraryItem) => {
     const c = characterOf(item);
     const gloss = item.type === 'kanji' ? c.meanings?.[0] : c.romaji;
-    return [c.character, gloss, t(`stage.${bandOf(item.stage)}`)].filter(Boolean).join(', ');
+    // The visible text in its order first, so voice control finds the tile by what it shows.
+    return [c.character, t(`stage.${bandOf(item.stage)}`), gloss].filter(Boolean).join(', ');
   };
   const tile = (item: LibraryItem) => (
     <ItemTile

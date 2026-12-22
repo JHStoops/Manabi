@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUser, UpdateUserRequest } from '@manabi/core';
 import { useApi, useSession } from '../../state/session';
-import { Form, Section } from './ui';
+import { Form, Section, scrollable } from './ui';
 import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
@@ -65,7 +65,7 @@ export function UsersPanel() {
   }
 
   return (
-    <Section aria-labelledby="admin-users">
+    <Section aria-labelledby="admin-users" {...scrollable}>
       <h2 id="admin-users">{t('admin.users.title')}</h2>
       {message && <p role="status">{message}</p>}
       {tempFor && (

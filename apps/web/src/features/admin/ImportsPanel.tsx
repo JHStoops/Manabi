@@ -5,7 +5,7 @@ import { importerSchema } from '@manabi/core';
 import type { ImportRun, Importer } from '@manabi/core';
 import { ApiRequestError } from '@manabi/api-client';
 import { useApi } from '../../state/session';
-import { Form, Section } from './ui';
+import { Form, Section, scrollable } from './ui';
 import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
@@ -56,7 +56,7 @@ export function ImportsPanel() {
   }
 
   return (
-    <Section aria-labelledby="admin-imports">
+    <Section aria-labelledby="admin-imports" {...scrollable}>
       <h2 id="admin-imports">{t('admin.imports.title')}</h2>
       <Form onSubmit={start}>
         <label>

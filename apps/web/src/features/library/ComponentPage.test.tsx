@@ -112,7 +112,7 @@ describe('ComponentPage', () => {
     members.getByText('pond');
     expect(members.getAllByText('Learning')).toHaveLength(1);
     expect(members.getAllByText('Not started')).toHaveLength(1);
-    expect(members.getByRole('link', { name: '海, sea' }).getAttribute('href')).toBe(
+    expect(members.getByRole('link', { name: /^海, .*sea$/ }).getAttribute('href')).toBe(
       `/library/kanji/${encodeURIComponent('ja:kanji:海')}`,
     );
     expect(screen.getByRole('link', { name: 'Study by component' }).getAttribute('href')).toBe(

@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BlockedWord, SupplementaryWord } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { Form, Section } from './ui';
+import { Form, Section, scrollable } from './ui';
 import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
@@ -91,7 +91,7 @@ export function SupplementaryWordsPanel() {
   }
 
   return (
-    <Section aria-labelledby="admin-supplementary">
+    <Section aria-labelledby="admin-supplementary" {...scrollable}>
       <h2 id="admin-supplementary">{t('admin.wordLists.supplementaryTitle')}</h2>
       <p>{t('admin.wordLists.saveNote')}</p>
       <Form onSubmit={submit}>
@@ -155,7 +155,7 @@ export function SupplementaryWordsPanel() {
               <th>{t('admin.wordLists.written')}</th>
               <th>{t('admin.wordLists.reading')}</th>
               <th>{t('admin.wordLists.note')}</th>
-              <th />
+              <th>{t('admin.actions')}</th>
             </tr>
           </thead>
           <tbody>
@@ -237,7 +237,7 @@ export function BlockedWordsPanel() {
   }
 
   return (
-    <Section aria-labelledby="admin-blocked">
+    <Section aria-labelledby="admin-blocked" {...scrollable}>
       <h2 id="admin-blocked">{t('admin.wordLists.blockedTitle')}</h2>
       <Form onSubmit={add}>
         <label>
@@ -261,7 +261,7 @@ export function BlockedWordsPanel() {
             <tr>
               <th>{t('admin.wordLists.lang')}</th>
               <th>{t('admin.wordLists.word')}</th>
-              <th />
+              <th>{t('admin.actions')}</th>
             </tr>
           </thead>
           <tbody>

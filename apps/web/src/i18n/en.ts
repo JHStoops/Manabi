@@ -473,6 +473,7 @@ export const en = {
   social: {
     friends: {
       title: 'Friends',
+      actions: 'Actions',
       empty: "You are not following anyone yet. Follow learners from this week's board.",
       name: 'Name',
       streak: 'Streak',
@@ -717,6 +718,7 @@ export const en = {
     pinEntry: 'Pin generated exercise {{n}}',
   },
   admin: {
+    actions: 'Actions',
     roles: { admin: 'Admin', learner: 'Learner' },
     users: {
       title: 'Users',
