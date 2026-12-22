@@ -193,4 +193,22 @@ describe('parseTatoeba (FR-235, FR-238, DR-11)', () => {
     const bare = await parseTatoeba(variants, japanese, words, levels, []);
     expect(bare.dropped.unknownWords).toBe(2);
   });
+
+  // #100: listing くださる at a harder level must not take the ～てください sentences there.
+  it('keeps a ～てください sentence on ください when くださる is listed too', async () => {
+    const parsed = await parseTatoeba(
+      path.join(__dirname, '../fixtures/tatoeba'),
+      japanese,
+      [
+        ...wanted,
+        { level: 'N5', written: 'ください', reading: 'ください' },
+        { level: 'N3', written: 'くださる', reading: 'くださる' },
+      ],
+      levels,
+      [],
+    );
+    const words = parsed.sentences.flatMap((s) => s.tiles.map((t) => t.word));
+    expect(words).toContain('ja:word:ください:ください');
+    expect(words).not.toContain('ja:word:くださる:くださる');
+  });
 });
