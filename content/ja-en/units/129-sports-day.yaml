@@ -1,0 +1,1105 @@
+# N3 unit 37 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:sports-day
+section: ja-en:n3-3
+title: The big game
+status: published
+lessons:
+  - key: ja-en:n3:sports-day:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:チーム:チーム
+      - ja:word:選手:せんしゅ
+      - ja:word:キャプテン:キャプテン
+      - ja:word:コーチ:コーチ
+      - ja:word:メンバー:メンバー
+      - ja:word:ボール:ボール
+      - ja:word:ゴール:ゴール
+      - ja:word:グランド:グランド
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カード
+              match: card
+              item: ja:word:カード:カード
+            - term: ダイヤ
+              match: diamond
+              item: ja:word:ダイヤ:ダイヤ
+            - term: 芝居
+              match: play (theater)
+              item: ja:word:芝居:しばい
+            - term: 笛
+              match: flute, whistle
+              item: ja:word:笛:ふえ
+            - term: バイオリン
+              match: violin
+              item: ja:word:バイオリン:バイオリン
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しゃべる
+              match: to chat
+              item: ja:word:しゃべる:しゃべる
+            - term: ところで
+              match: by the way
+              item: ja:word:ところで:ところで
+            - term: さて
+              match: well then
+              item: ja:word:さて:さて
+            - term: だけど
+              match: but
+              item: ja:word:だけど:だけど
+            - term: だって
+              match: because (casual)
+              item: ja:word:だって:だって
+  - key: ja-en:n3:sports-day:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:優勝:ゆうしょう
+      - ja:word:勝ち:かち
+      - ja:word:負け:まけ
+      - ja:word:敵:てき
+      - ja:word:味方:みかた
+      - ja:word:審判:しんぱん
+      - ja:word:アウト:アウト
+      - ja:word:パス:パス
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: クラシック
+              match: classical music
+              item: ja:word:クラシック:クラシック
+            - term: グループ
+              match: group
+              item: ja:word:グループ:グループ
+            - term: 騒ぎ
+              match: commotion
+              item: ja:word:騒ぎ:さわぎ
+            - term: そのうち
+              match: before long
+              item: ja:word:そのうち:そのうち
+            - term: いつか
+              match: someday
+              item: ja:word:いつか:いつか
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ですから
+              match: therefore
+              item: ja:word:ですから:ですから
+            - term: できれば
+              match: if possible
+              item: ja:word:できれば:できれば
+            - term: できるだけ
+              match: as much as possible
+              item: ja:word:できるだけ:できるだけ
+            - term: 機械
+              match: machine
+              item: ja:word:機械:きかい
+            - term: 装置
+              match: device
+              item: ja:word:装置:そうち
+  - key: ja-en:n3:sports-day:ni-kakete
+    type: grammar
+    title: 'From ... through: から～にかけて'
+    status: published
+    items:
+      - ja:grammar:ni-kakete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It will rain from tonight through tomorrow.”?
+          options:
+            - text: 今夜から明日にかけて雨が降るでしょう。
+            - text: 今夜から明日へかけて雨が降るでしょう。
+            - text: 今夜を明日にかけて雨が降るでしょう。
+            - text: 今夜から明日をかけて雨が降るでしょう。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The cherry trees bloom from March through April.”?
+          options:
+            - text: 三月まで四月にかけて桜が咲きます。
+            - text: 三月から四月にかけた桜が咲きます。
+            - text: 三月から四月にかけて桜が咲きます。
+            - text: 三月に四月からかけて桜が咲きます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It snowed from the north to the east of the country.”?
+          options:
+            - text: 国の北を東にかけて雪が降りました。
+            - text: 国の北から東でかけて雪が降りました。
+            - text: 国の北から東にかけて雪が降りました。
+            - text: 国の北から東がかけて雪が降りました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「夏から秋にかけて、台風が多いです。」mean?
+          options:
+            - text: There is one typhoon in autumn.
+            - text: There are many typhoons from summer into autumn.
+            - text: There are no typhoons in summer.
+            - text: The typhoons are stronger in summer.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「肩から腕にかけて痛いです。」mean?
+          options:
+            - text: My shoulder hurts more than my arm.
+            - text: I hurt my shoulder with my arm.
+            - text: My arm hurts, but my shoulder does not.
+            - text: It hurts from my shoulder down my arm.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「週末にかけて寒くなります。」mean?
+          options:
+            - text: It will get colder toward the weekend.
+            - text: It was cold last weekend.
+            - text: It gets cold only on the weekend.
+            - text: It will be warm on the weekend.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is から〜にかけて different from から〜まで?
+          options:
+            - text: It is more exact.
+            - text: It is only for places.
+            - text: It is less exact about where it starts and ends.
+            - text: It is only for people.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which particle goes before かけて?
+          options:
+            - text: に
+            - text: を
+            - text: で
+            - text: と
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one needs から〜まで and NOT から〜にかけて?
+          options:
+            - text: 春から夏＿雨が多い。
+            - text: 夜から朝＿風が強い。
+            - text: 会議は九時から十時＿です。
+            - text: 冬から春＿咲く花。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What can go in 「A から B にかけて」?
+          options:
+            - text: times and places
+            - text: only people
+            - text: only things
+            - text: only verbs
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is hot from July through August.
+          before: 七月から八月
+          after: 、とても暑いです。
+          accept:
+            - text: にかけて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The wind is strong from evening into the night.
+          before: 夕方
+          after: 夜にかけて、風が強いです。
+          accept:
+            - text: から
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There was a traffic jam from the station to the bridge.
+          before: 駅から橋に
+          after: 道が込んでいた。
+          accept:
+            - text: かけて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It snows from winter into spring. (use 春)
+          before: 冬から
+          after: にかけて、雪が降ります。
+          accept:
+            - text: 春
+            - text: はる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I studied from last year through this year. (use 今年)
+          before: 去年から
+          after: にかけて、日本語を勉強した。
+          accept:
+            - text: 今年
+            - text: ことし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It hurts from my neck down my back. (use 首)
+          before: ''
+          after: から背中にかけて痛い。
+          accept:
+            - text: 首
+            - text: くび
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Many people come here from Friday through Sunday.
+          before: 金曜日から日曜日
+          after: 、人が多いです。
+          accept:
+            - text: にかけて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This bird is seen from autumn into winter. (use 秋)
+          before: この鳥は
+          after: から冬にかけて見られます。
+          accept:
+            - text: 秋
+            - text: あき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It rains a lot from June through July.
+          answer:
+            text: 六月から七月にかけて雨が多いです。
+            tiles:
+              - surface: 六月
+                base: 六月
+                reading: ろくがつ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 七月
+                base: 七月
+                reading: しちがつ
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 多い
+                base: 多い
+                reading: おおい
+                item: ja:word:多い:おおい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It will be cold from tonight through the morning.
+          answer:
+            text: 今夜から朝にかけて寒くなります。
+            tiles:
+              - surface: 今夜
+                base: 今夜
+                reading: こんや
+                item: ja:word:今夜:こんや
+              - surface: から
+                base: から
+                reading: から
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: 寒く
+                base: 寒い
+                reading: さむく
+                item: ja:word:寒い:さむい
+              - surface: なります
+                base: なる
+                reading: なります
+                item: ja:word:なる:なる
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The team trains from spring through summer.
+          answer:
+            text: チームは春から夏にかけて練習します。
+            tiles:
+              - surface: チーム
+                base: チーム
+                reading: ちーむ
+                item: ja:word:チーム:チーム
+              - surface: は
+                base: は
+                reading: は
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: から
+                base: から
+                reading: から
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: 練習します
+                base: 練習する
+                reading: れんしゅうします
+                item: ja:word:練習:れんしゅう
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: These flowers bloom from spring through summer.
+          answer:
+            text: この花は春から夏にかけて咲きます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: は
+                base: は
+                reading: は
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: から
+                base: から
+                reading: から
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: 咲きます
+                base: 咲く
+                reading: さきます
+                item: ja:word:咲く:さく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It hurts from my knee to my foot.
+          answer:
+            text: ひざから足にかけて痛いです。
+            tiles:
+              - surface: ひざ
+                base: ひざ
+                reading: ひざ
+                item: ja:word:膝:ひざ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 足
+                base: 足
+                reading: あし
+                item: ja:word:足:あし
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: 痛い
+                base: 痛い
+                reading: いたい
+                item: ja:word:痛い:いたい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:sports-day:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:競技:きょうぎ
+      - ja:word:大会:たいかい
+      - ja:word:スケート:スケート
+      - ja:word:ラケット:ラケット
+      - ja:word:ゴルフ:ゴルフ
+      - ja:word:トップ:トップ
+      - ja:word:盛り:さかり
+      - ja:word:プロ:プロ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いつでも
+              match: at any time
+              item: ja:word:いつでも:いつでも
+            - term: どこか
+              match: somewhere
+              item: ja:word:どこか:どこか
+            - term: なにも
+              match: nothing, not anything
+              item: ja:word:なにも:なにも
+            - term: なんでも
+              match: anything
+              item: ja:word:なんでも:なんでも
+            - term: あいにく
+              match: unfortunately
+              item: ja:word:あいにく:あいにく
+  - key: ja-en:n3:sports-day:kanji-1
+    type: kanji
+    title: Kanji 到 勝 負 選
+    status: published
+    items:
+      - ja:kanji:到
+      - ja:kanji:勝
+      - ja:kanji:負
+      - ja:kanji:選
+  - key: ja-en:n3:sports-day:sae
+    type: grammar
+    title: 'Even: さえ'
+    status: published
+    items:
+      - ja:grammar:sae
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He cannot even read hiragana.”?
+          options:
+            - text: 彼はひらがなをでさえ読めません。
+            - text: 彼はひらがながさえ読めません。
+            - text: 彼はひらがなさえ読めません。
+            - text: 彼さえひらがなは読めましたか。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even a child knows it.”?
+          options:
+            - text: 子供でさえ知っています。
+            - text: 子供にでさえを知っています。
+            - text: 子供をさえ知っています。
+            - text: 子供でがさえ知っています。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I had no time even to sleep.”?
+          options:
+            - text: 寝る時間ばかりなかった。
+            - text: 寝る時間ごろなかった。
+            - text: 寝る時間ずつなかった。
+            - text: 寝る時間さえなかった。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「水さえ飲めなかった。」mean?
+          options:
+            - text: I could not even drink water.
+            - text: I could only drink water.
+            - text: I did not want water.
+            - text: I drank too much water.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「先生でさえ分からない問題」mean?
+          options:
+            - text: a problem that only the teacher can solve
+            - text: a problem that even the teacher cannot solve
+            - text: a problem made by the teacher
+            - text: a problem the teacher likes
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「名前さえ忘れてしまった。」mean?
+          options:
+            - text: I forgot everything except the name.
+            - text: I even forgot the name.
+            - text: I only remember the name.
+            - text: I never knew the name.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does さえ show?
+          options:
+            - text: an extreme example, so the rest is clear
+            - text: that there is only one
+            - text: a guess
+            - text: a list of equal things
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word can say nearly the same as さえ in casual talk?
+          options:
+            - text: へ
+            - text: も
+            - text: しか
+            - text: より
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particles does さえ take the place of?
+          options:
+            - text: が and を
+            - text: に and で
+            - text: から and まで
+            - text: と and や
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is right for “I did not even tell my mother.”?
+          options:
+            - text: 母さえに言わなかった。
+            - text: 母にさえ言わなかった。
+            - text: 母をさえに言わなかった。
+            - text: 母がにさえ言わなかった。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot even boil water. (use 湯)
+          before: 私はお
+          after: さえわかせない。
+          accept:
+            - text: 湯
+            - text: ゆ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He did not even say goodbye.
+          before: 彼は「さようなら」
+          after: 言わなかった。
+          accept:
+            - text: さえ
+            - text: とさえ
+            - text: も
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not even have a hundred yen.
+          before: 百円
+          after: 持っていない。
+          accept:
+            - text: さえ
+            - text: も
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even a professional makes mistakes.
+          before: プロ
+          after: 間違えます。
+          accept:
+            - text: でさえ
+            - text: さえ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She did not even look at me.
+          before: 彼女は私の顔
+          after: 見なかった。
+          accept:
+            - text: さえ
+            - text: も
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is so tired he cannot even stand. (use 立つ)
+          before: 彼は
+          after: ことさえできない。
+          accept:
+            - text: 立つ
+            - text: たつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I could not even talk to my friends. (use 友達)
+          before: ''
+          after: にさえ話せなかった。
+          accept:
+            - text: 友達
+            - text: ともだち
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even the captain cried. (use キャプテン)
+          before: ''
+          after: でさえ泣いた。
+          accept:
+            - text: キャプテン
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't even know the rules.
+          answer:
+            text: 規則さえ知らない。
+            tiles:
+              - surface: 規則
+                base: 規則
+                reading: きそく
+                item: ja:word:規則:きそく
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even adults cannot do it.
+          answer:
+            text: 大人でさえできない。
+            tiles:
+              - surface: 大人
+                base: 大人
+                reading: おとな
+                item: ja:word:大人:おとな
+              - surface: で
+                base: で
+                reading: で
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I even forgot to eat.
+          answer:
+            text: 食べることさえ忘れていた。
+            tiles:
+              - surface: 食べる
+                base: 食べる
+                reading: たべる
+                item: ja:word:食べる:たべる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: 忘れていた
+                base: 忘れる
+                reading: わすれていた
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: だけ
+              base: だけ
+              reading: だけ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He does not even know my name.
+          answer:
+            text: 彼は私の名前さえ知らない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I had no money even for bread.
+          answer:
+            text: パンを買うお金さえなかった。
+            tiles:
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:sports-day:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:sports-day:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 諦める
+              match: to give up
+              item: ja:word:諦める:あきらめる
+            - term: 我慢
+              match: putting up with
+              item: ja:word:我慢:がまん
+            - term: 苦労
+              match: hardship
+              item: ja:word:苦労:くろう
+            - term: 疲れ
+              match: tiredness
+              item: ja:word:疲れ:つかれ
+            - term: 怠ける
+              match: to be lazy
+              item: ja:word:怠ける:なまける
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who decides if the ball is out?
+          options:
+            - text: 選手
+            - text: コーチ
+            - text: 敵
+            - text: 審判
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「私たちのチームが優勝しました。」mean?
+          options:
+            - text: Our team won the championship.
+            - text: Our team lost the game.
+            - text: Our team began the game.
+            - text: Our team has a new member.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「彼はプロのゴルフ選手です。」mean?
+          options:
+            - text: He is a golf coach.
+            - text: He wants to play golf.
+            - text: He watches golf.
+            - text: He is a professional golfer.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 逆らう
+              match: to go against
+              item: ja:word:逆らう:さからう
+            - term: 運
+              match: luck
+              item: ja:word:運:うん
+            - term: 勇気
+              match: courage
+              item: ja:word:勇気:ゆうき
+            - term: 自慢
+              match: boasting
+              item: ja:word:自慢:じまん
+            - term: 誇り
+              match: pride
+              item: ja:word:誇り:ほこり
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The tournament goes from July through August.
+          before: 大会は七月から八月
+          after: あります。
+          accept:
+            - text: にかけて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even the captain was late.
+          before: キャプテン
+          after: 遅れました。
+          accept:
+            - text: でさえ
+            - text: さえ
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What is the opposite of 味方?
+          options:
+            - text: 勝ち
+            - text: 選手
+            - text: トップ
+            - text: 敵
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 希望
+              match: hope
+              item: ja:word:希望:きぼう
+            - term: 望み
+              match: wish
+              item: ja:word:望み:のぞみ
+            - term: 望む
+              match: to wish for
+              item: ja:word:望む:のぞむ
+            - term: 願い
+              match: request, wish
+              item: ja:word:願い:ねがい
+            - term: 願う
+              match: to ask, to hope
+              item: ja:word:願う:ねがう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I caught the ball. (use 取る)
+          before: ボールを
+          after: 。
+          accept:
+            - text: 取った
+            - text: 取りました
+            - text: とった
+            - text: とりました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He passed the ball.
+          answer:
+            text: 彼はボールをパスしました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ボール
+                base: ボール
+                reading: ぼーる
+                item: ja:word:ボール:ボール
+              - surface: を
+                base: を
+                reading: を
+              - surface: パスしました
+                base: パスする
+                reading: ぱすしました
+                item: ja:word:パス:パス
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 試す
+              match: to try out
+              item: ja:word:試す:ためす
+            - term: 試し
+              match: trial
+              item: ja:word:試し:ためし
+            - term: 繰り返す
+              match: to repeat
+              item: ja:word:繰り返す:くりかえす
+            - term: 続き
+              match: the rest, continuation
+              item: ja:word:続き:つづき
+            - term: 冒険
+              match: adventure
+              item: ja:word:冒険:ぼうけん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I met the coach of the team.
+          answer:
+            text: チームのコーチに会いました。
+            tiles:
+              - surface: チーム
+                base: チーム
+                reading: ちーむ
+                item: ja:word:チーム:チーム
+              - surface: の
+                base: の
+                reading: の
+              - surface: コーチ
+                base: コーチ
+                reading: こーち
+                item: ja:word:コーチ:コーチ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会いました
+                base: 会う
+                reading: あいました
+                item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “racket”?
+          answerLanguage: target
+          accept:
+            - text: ラケット

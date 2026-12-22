@@ -1,0 +1,1402 @@
+# N3 unit 36 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:giving-up
+section: ja-en:n3-3
+title: Don't give up
+status: published
+lessons:
+  - key: ja-en:n3:giving-up:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:諦める:あきらめる
+      - ja:word:我慢:がまん
+      - ja:word:苦労:くろう
+      - ja:word:疲れ:つかれ
+      - ja:word:怠ける:なまける
+      - ja:word:逆らう:さからう
+      - ja:word:運:うん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 機械
+              match: machine
+              item: ja:word:機械:きかい
+            - term: 装置
+              match: device
+              item: ja:word:装置:そうち
+            - term: 設備
+              match: facilities
+              item: ja:word:設備:せつび
+            - term: 電子
+              match: electronic
+              item: ja:word:電子:でんし
+            - term: 自動
+              match: automatic
+              item: ja:word:自動:じどう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 管
+              match: pipe
+              item: ja:word:管:くだ
+            - term: 発明
+              match: invention
+              item: ja:word:発明:はつめい
+            - term: 実験
+              match: experiment
+              item: ja:word:実験:じっけん
+            - term: 技師
+              match: engineer
+              item: ja:word:技師:ぎし
+            - term: 設計
+              match: design (of a building)
+              item: ja:word:設計:せっけい
+  - key: ja-en:n3:giving-up:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:勇気:ゆうき
+      - ja:word:自慢:じまん
+      - ja:word:誇り:ほこり
+      - ja:word:希望:きぼう
+      - ja:word:望み:のぞみ
+      - ja:word:望む:のぞむ
+      - ja:word:願い:ねがい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: コード
+              match: cord, code
+              item: ja:word:コード:コード
+            - term: ロケット
+              match: rocket
+              item: ja:word:ロケット:ロケット
+            - term: 筋
+              match: tendon, plot
+              item: ja:word:筋:すじ
+            - term: 操作
+              match: operating (a machine)
+              item: ja:word:操作:そうさ
+            - term: 機能
+              match: function
+              item: ja:word:機能:きのう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 動かす
+              match: to move (something)
+              item: ja:word:動かす:うごかす
+            - term: 切れる
+              match: to break, run out
+              item: ja:word:切れる:きれる
+            - term: 組む
+              match: to put together, cross
+              item: ja:word:組む:くむ
+            - term: 加減
+              match: degree, adjusting
+              item: ja:word:加減:かげん
+            - term: 風景
+              match: scenery
+              item: ja:word:風景:ふうけい
+  - key: ja-en:n3:giving-up:kiru
+    type: grammar
+    title: 'Completely: きる, きれない'
+    status: published
+    items:
+      - ja:grammar:kiru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I read the whole book to the end.”?
+          options:
+            - text: 本を全部読むきりました。
+            - text: 本を全部読んできりました。
+            - text: 本を全部読ききりました。
+            - text: 本を全部読みきりました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot eat it all.”?
+          options:
+            - text: 全部は食べきれません。
+            - text: 全部は食べるきれません。
+            - text: 全部は食べてきれません。
+            - text: 全部は食べきられません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I ran the whole way.”?
+          options:
+            - text: 最後まで走りきりました。
+            - text: 最後まで走るきりました。
+            - text: 最後まで走ってきりました。
+            - text: 最後まで走れきりました。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お金を使いきってしまった。」mean?
+          options:
+            - text: I used a little of the money.
+            - text: I used up all the money.
+            - text: I could not use the money.
+            - text: I want to use the money.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この話は一日では話しきれない。」mean?
+          options:
+            - text: This story takes one day to tell.
+            - text: Nobody wants to tell this story.
+            - text: One day is not enough to tell this whole story.
+            - text: I will tell this story one day.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は疲れきっている。」mean?
+          options:
+            - text: He is a little tired.
+            - text: He is completely tired.
+            - text: He is not tired.
+            - text: He gets tired easily.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does きれない mean after a verb?
+          options:
+            - text: cannot do all of it
+            - text: do not want to do it
+            - text: must not do it
+            - text: did it by mistake
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before きる?
+          options:
+            - text: dictionary form
+            - text: て-form
+            - text: the ます-form without ます
+            - text: ない-form
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “cannot wait any longer”?
+          options:
+            - text: 待ってきれない
+            - text: 待つきれない
+            - text: 待ちきれない
+            - text: 待ちきらせない
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: There are twenty dishes for two people. What do you say?
+          options:
+            - text: 食べきれません。
+            - text: 食べすぎません。
+            - text: 食べてもいいです。
+            - text: 食べたことがありません。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot remember so many words. (use 覚える)
+          before: こんなに多い言葉は
+          after: きれない。
+          accept:
+            - text: 覚え
+            - text: おぼえ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We sold out of all the tickets. (use 売る)
+          before: 切符を全部
+          after: きった。
+          accept:
+            - text: 売り
+            - text: うり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I drank all of the milk. (use 飲む)
+          before: 牛乳を
+          after: きりました。
+          accept:
+            - text: 飲み
+            - text: のみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I could not wait and opened it. (use 待つ)
+          before: ''
+          after: きれなくて、開けてしまった。
+          accept:
+            - text: 待ち
+            - text: まち
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I used up the paper. (use 使う)
+          before: 紙を
+          after: きりました。
+          accept:
+            - text: 使い
+            - text: つかい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot carry all the bags.
+          before: 荷物が多くて持ち
+          after: 。
+          accept:
+            - text: きれない
+            - text: きれません
+            - text: 切れない
+            - text: 切れません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She cannot give up her dream. (use 諦める)
+          before: 彼女は夢を
+          after: きれない。
+          accept:
+            - text: 諦め
+            - text: あきらめ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: He swam all the way to the island. (use 泳ぐ)
+          before: 彼は島まで
+          after: きった。
+          accept:
+            - text: 泳ぎ
+            - text: およぎ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I climbed the stairs to the top.
+          answer:
+            text: 階段を登りきりました。
+            tiles:
+              - surface: 階段
+                base: 階段
+                reading: かいだん
+                item: ja:word:階段:かいだん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 登りきりました
+                base: 登る
+                reading: のぼりきりました
+                item: ja:word:登る:のぼる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I can't eat this much.
+          answer:
+            text: こんなに食べきれない。
+            tiles:
+              - surface: こんなに
+                base: こんなに
+                reading: こんなに
+                item: ja:word:こんな:こんな
+              - surface: 食べきれない
+                base: 食べる
+                reading: たべきれない
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: 食べて
+              base: 食べる
+              reading: たべて
+              item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He read a long letter to the end.
+          answer:
+            text: 彼は長い手紙を読みきった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みきった
+                base: 読む
+                reading: よみきった
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There are too many people to get in.
+          answer:
+            text: 人が多くて入りきれない。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 多くて
+                base: 多い
+                reading: おおくて
+                item: ja:word:多い:おおい
+              - surface: 入りきれない
+                base: 入る
+                reading: はいりきれない
+                item: ja:word:入る:はいる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I used up my money.
+          answer:
+            text: お金を使いきった。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使いきった
+                base: 使う
+                reading: つかいきった
+                item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n3:giving-up:nuku
+    type: grammar
+    title: 'To the very end: ぬく'
+    status: published
+    items:
+      - ja:grammar:nuku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He ran to the very end.”?
+          options:
+            - text: 彼は最後まで走るぬいた。
+            - text: 彼は最後まで走ってぬいた。
+            - text: 彼は最後まで走ろぬいた。
+            - text: 彼は最後まで走りぬいた。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will do this work to the very end.”?
+          options:
+            - text: この仕事をやるぬきます。
+            - text: この仕事をやりぬきます。
+            - text: この仕事をやってぬきます。
+            - text: この仕事をやれぬきます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I thought it through and decided.”?
+          options:
+            - text: 考えるぬいて決めました。
+            - text: 考えてぬいて決めました。
+            - text: 考えぬきて決めました。
+            - text: 考えぬいて決めました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「苦しい生活を生きぬいた。」mean?
+          options:
+            - text: They gave up a hard life.
+            - text: They had an easy life.
+            - text: They want to live an easy life.
+            - text: They lived through a hard life.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「最後までがんばりぬこう。」mean?
+          options:
+            - text: Let's stop at the end.
+            - text: Let's keep trying to the very end.
+            - text: We tried hard once.
+            - text: You do not need to try hard.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「悩みぬいた答え」mean?
+          options:
+            - text: an answer with no worry
+            - text: an answer nobody knows
+            - text: an answer that made people worry
+            - text: an answer found after a lot of worrying
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ぬく add that しまう does not?
+          options:
+            - text: doing it by mistake
+            - text: doing it fast
+            - text: doing it all through hardship
+            - text: doing it for someone
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before ぬく?
+          options:
+            - text: て-form
+            - text: た-form
+            - text: ない-form
+            - text: the ます-form without ます
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the て-form of やりぬく?
+          options:
+            - text: やりぬって
+            - text: やりぬきて
+            - text: やりぬいて
+            - text: やりぬんで
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one sounds natural?
+          options:
+            - text: つらくてもやりぬいた。
+            - text: 簡単に水を飲みぬいた。
+            - text: 急に転んで起きぬいた。
+            - text: 昨日少し寝ぬいた。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She sang to the very end. (use 歌う)
+          before: 彼女は最後まで
+          after: ぬいた。
+          accept:
+            - text: 歌い
+            - text: うたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I kept the promise to the very end. (use 守る)
+          before: 約束を
+          after: ぬきました。
+          accept:
+            - text: 守り
+            - text: まもり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He worked for the company to the very end. (use 働く)
+          before: 彼は最後まで会社のために
+          after: ぬいた。
+          accept:
+            - text: 働き
+            - text: はたらき
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I walked ten kilometers to the end. (use 歩く)
+          before: 十キロを
+          after: ぬきました。
+          accept:
+            - text: 歩き
+            - text: あるき
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You need courage to do it to the end. (use やる)
+          before: ''
+          after: ぬく勇気が必要です。
+          accept:
+            - text: やり
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will believe him to the end. (use 信じる)
+          before: 彼を
+          after: ぬくつもりです。
+          accept:
+            - text: 信じ
+            - text: しんじ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I thought it all through for a week.
+          before: 一週間考え
+          after: 。
+          accept:
+            - text: ぬいた
+            - text: ぬきました
+            - text: 抜いた
+            - text: 抜きました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They kept trying to the very end. (use がんばる)
+          before: 彼らは最後まで
+          after: ぬいた。
+          accept:
+            - text: がんばり
+            - text: 頑張り
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He ran three hours to the end.
+          answer:
+            text: 彼は三時間走りぬいた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三時間
+                base: 三時間
+                reading: さんじかん
+              - surface: 走りぬいた
+                base: 走る
+                reading: はしりぬいた
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: 走る
+              base: 走る
+              reading: はしる
+              item: ja:word:走る:はしる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I want to do it to the very end.
+          answer:
+            text: 最後までやりぬきたいです。
+            tiles:
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: やりぬきたい
+                base: やる
+                reading: やりぬきたい
+                item: ja:word:やる:やる
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: やって
+              base: やる
+              reading: やって
+              item: ja:word:やる:やる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This is a plan that we thought through.
+          answer:
+            text: これは考えぬいた計画です。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 考えぬいた
+                base: 考える
+                reading: かんがえぬいた
+                item: ja:word:考える:かんがえる
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She swam to the very end.
+          answer:
+            text: 彼女は最後まで泳ぎぬいた。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 泳ぎぬいた
+                base: 泳ぐ
+                reading: およぎぬいた
+                item: ja:word:泳ぐ:およぐ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I will do my work to the end.
+          answer:
+            text: 自分の仕事をやりぬきます。
+            tiles:
+              - surface: 自分
+                base: 自分
+                reading: じぶん
+                item: ja:word:自分:じぶん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: やりぬきます
+                base: やる
+                reading: やりぬきます
+                item: ja:word:やる:やる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:giving-up:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:願う:ねがう
+      - ja:word:試す:ためす
+      - ja:word:試し:ためし
+      - ja:word:繰り返す:くりかえす
+      - ja:word:続き:つづき
+      - ja:word:冒険:ぼうけん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: エネルギー
+              match: energy
+              item: ja:word:エネルギー:エネルギー
+            - term: 石油
+              match: oil
+              item: ja:word:石油:せきゆ
+            - term: 石炭
+              match: coal
+              item: ja:word:石炭:せきたん
+            - term: 衛星
+              match: satellite
+              item: ja:word:衛星:えいせい
+            - term: 宇宙
+              match: space
+              item: ja:word:宇宙:うちゅう
+  - key: ja-en:n3:giving-up:kanji-1
+    type: kanji
+    title: Kanji 掛 返 険 願 疲
+    status: published
+    items:
+      - ja:kanji:掛
+      - ja:kanji:返
+      - ja:kanji:険
+      - ja:kanji:願
+      - ja:kanji:疲
+  - key: ja-en:n3:giving-up:kaette
+    type: grammar
+    title: 'On the contrary: かえって'
+    status: published
+    items:
+      - ja:grammar:kaette
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I took a taxi, but it took more time instead.”?
+          options:
+            - text: タクシーに乗ったら、せっかく時間がかかった。
+            - text: タクシーに乗ったら、かえって時間がかかった。
+            - text: タクシーに乗ったら、わざわざ時間がかかった。
+            - text: タクシーに乗ったら、たとえ時間がかかった。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I took medicine, and it only got worse.”?
+          options:
+            - text: 薬を飲んだら、かえって悪くなった。
+            - text: 薬を飲んだら、かえって良くなってほしい。
+            - text: 薬を飲むと、いつか悪くなった。
+            - text: 薬を飲んでも、できれば悪くなった。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「安い靴は、かえって高くつく。」mean?
+          options:
+            - text: Cheap shoes end up costing more.
+            - text: Cheap shoes are always cheap.
+            - text: Expensive shoes are better to give.
+            - text: You should return cheap shoes.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「手伝ったら、かえって邪魔になった。」mean?
+          options:
+            - text: I helped, and it was useful.
+            - text: I did not help, so I was in the way.
+            - text: I helped, but I only got in the way.
+            - text: They helped me because I was in the way.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「休みの日のほうが、かえって疲れる。」mean?
+          options:
+            - text: I am never tired on my days off.
+            - text: I get more tired on my days off, if anything.
+            - text: I take days off because I am tired.
+            - text: I am tired, so I go home.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: When do you use かえって?
+          options:
+            - text: when the result is what you expected
+            - text: when you return home
+            - text: when you ask for a favor
+            - text: when the result is the opposite of what you expected
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where does かえって go?
+          options:
+            - text: at the end of the sentence
+            - text: after です
+            - text: before a noun with の
+            - text: before the unexpected result
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word is NOT the same かえって?
+          options:
+            - text: かえって迷惑だ。
+            - text: かえって難しい。
+            - text: かえって心配になった。
+            - text: 家にかえって寝た。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You gave a present to make her happy. She got angry. What do you say?
+          options:
+            - text: やっと怒らせてしまった。
+            - text: ちょうど怒らせてしまった。
+            - text: なるべく怒らせてしまった。
+            - text: かえって怒らせてしまった。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「説明を聞いたら、＿分からなくなった。」
+          options:
+            - text: はっきり
+            - text: もっとも
+            - text: ぜひ
+            - text: かえって
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was careful, but I failed all the more for it.
+          before: 気をつけたのに、
+          after: 失敗した。
+          accept:
+            - text: かえって
+            - text: 却って
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The short way took longer instead.
+          before: 近い道のほうが
+          after: 遠かった。
+          accept:
+            - text: かえって
+            - text: 却って
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you hurry, you will be late instead. (use 遅れる)
+          before: 急ぐと、かえって
+          after: よ。
+          accept:
+            - text: 遅れる
+            - text: おくれる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a bother instead, so please don't.
+          before: ''
+          after: 迷惑だから、やめてください。
+          accept:
+            - text: かえって
+            - text: 却って
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I slept too much and got tired instead. (use 疲れる)
+          before: 寝すぎて、かえって
+          after: 。
+          accept:
+            - text: 疲れた
+            - text: つかれた
+            - text: 疲れました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: His kindness hurt me instead. (use つらい)
+          before: 彼の親切が、かえって
+          after: 。
+          accept:
+            - text: つらかった
+            - text: つらい
+            - text: 辛かった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I failed, but it was good for me instead.
+          before: 失敗したことが、
+          after: 良かった。
+          accept:
+            - text: かえって
+            - text: 却って
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I repaired it, and it broke even more instead. (use 壊れる)
+          before: 直そうとして、かえって
+          after: しまった。
+          accept:
+            - text: 壊れて
+            - text: こわれて
+            - text: 壊して
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It became difficult instead.
+          answer:
+            text: かえって難しくなった。
+            tiles:
+              - surface: かえって
+                base: かえって
+                reading: かえって
+              - surface: 難しく
+                base: 難しい
+                reading: むずかしく
+                item: ja:word:難しい:むずかしい
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 難しい
+              base: 難しい
+              reading: むずかしい
+              item: ja:word:難しい:むずかしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I became worried instead.
+          answer:
+            text: かえって心配になりました。
+            tiles:
+              - surface: かえって
+                base: かえって
+                reading: かえって
+              - surface: 心配
+                base: 心配
+                reading: しんぱい
+                item: ja:word:心配:しんぱい
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The train was slower instead.
+          answer:
+            text: 電車のほうがかえって遅かった。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: かえって
+                base: かえって
+                reading: かえって
+              - surface: 遅かった
+                base: 遅い
+                reading: おそかった
+                item: ja:word:遅い:おそい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got sick instead.
+          answer:
+            text: かえって病気になりました。
+            tiles:
+              - surface: かえって
+                base: かえって
+                reading: かえって
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The cheap one was better instead.
+          answer:
+            text: 安いほうがかえって良かった。
+            tiles:
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: かえって
+                base: かえる
+                reading: かえって
+                item: ja:word:帰る:かえる
+              - surface: 良かった
+                base: 良い
+                reading: よかった
+                item: ja:word:よい:よい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+  - key: ja-en:n3:giving-up:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:giving-up:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: うわさ
+              match: rumor
+              item: ja:word:うわさ:うわさ
+            - term: 悪口
+              match: speaking ill of someone
+              item: ja:word:悪口:わるくち
+            - term: 文句
+              match: complaint
+              item: ja:word:文句:もんく
+            - term: からかう
+              match: to tease
+              item: ja:word:からかう:からかう
+            - term: いたずら
+              match: prank
+              item: ja:word:いたずら:いたずら
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you need to do something scary?
+          options:
+            - text: 勇気
+            - text: 自慢
+            - text: 疲れ
+            - text: 苦労
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「もう一度繰り返してください。」mean?
+          options:
+            - text: Please give it back once more.
+            - text: Please repeat it once more.
+            - text: Please stop it now.
+            - text: Please try to put up with it.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 裏切る
+              match: to betray
+              item: ja:word:裏切る:うらぎる
+            - term: 嫌う
+              match: to hate
+              item: ja:word:嫌う:きらう
+            - term: しまった
+              match: Oh no!
+              item: ja:word:しまった:しまった
+            - term: 責める
+              match: to blame
+              item: ja:word:責める:せめる
+            - term: しかる
+              match: to scold
+              item: ja:word:しかる:しかる
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「運がよかったです。」mean?
+          options:
+            - text: I was tired.
+            - text: I was lucky.
+            - text: I was brave.
+            - text: I was lazy.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot eat all of this cake. (use 食べる)
+          before: このケーキは
+          after: きれない。
+          accept:
+            - text: 食べ
+            - text: たべ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 殴る
+              match: to punch
+              item: ja:word:殴る:なぐる
+            - term: 叩く
+              match: to hit, to knock
+              item: ja:word:叩く:たたく
+            - term: 蹴る
+              match: to kick
+              item: ja:word:蹴る:ける
+            - term: 許す
+              match: to forgive, to allow
+              item: ja:word:許す:ゆるす
+            - term: 誤り
+              match: mistake
+              item: ja:word:誤り:あやまり
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did it to the very end. (use やる)
+          before: 最後まで
+          after: ぬいた。
+          accept:
+            - text: やり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you push it, it will not open instead.
+          before: 押すと、
+          after: 開かなくなる。
+          accept:
+            - text: かえって
+            - text: 却って
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 二度と
+              match: never again
+              item: ja:word:二度と:にどと
+            - term: お互い
+              match: each other
+              item: ja:word:お互い:おたがい
+            - term: 迷惑
+              match: trouble, bother
+              item: ja:word:迷惑:めいわく
+            - term: 申し訳
+              match: excuse
+              item: ja:word:申し訳:もうしわけ
+            - term: 失礼
+              match: rudeness
+              item: ja:word:失礼:しつれい
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「諦めるな。」mean?
+          options:
+            - text: Don't give up.
+            - text: Don't be lazy.
+            - text: Don't boast.
+            - text: Don't hope.
+          correct: 0
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to know the rest of the story.
+          answer:
+            text: 話の続きが知りたいです。
+            tiles:
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 続き
+                base: 続き
+                reading: つづき
+                item: ja:word:続き:つづき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 知りたい
+                base: 知る
+                reading: しりたい
+                item: ja:word:知る:しる
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: わざと
+              match: on purpose
+              item: ja:word:わざと:わざと
+            - term: 邪魔
+              match: being in the way
+              item: ja:word:邪魔:じゃま
+            - term: 厄介
+              match: a burden
+              item: ja:word:厄介:やっかい
+            - term: 愛
+              match: love
+              item: ja:word:愛:あい
+            - term: 愛情
+              match: affection
+              item: ja:word:愛情:あいじょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is still hope.
+          answer:
+            text: まだ希望があります。
+            tiles:
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: 希望
+                base: 希望
+                reading: きぼう
+                item: ja:word:希望:きぼう
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “to try out”?
+          answerLanguage: target
+          accept:
+            - text: 試す
+            - text: ためす

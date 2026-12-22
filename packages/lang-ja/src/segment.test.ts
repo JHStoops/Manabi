@@ -226,6 +226,20 @@ describe('segment (FR-238, rules R0 to R10)', () => {
     ]);
   });
 
+  it('reads 辛い as spicy, not painful (#102)', () => {
+    const adjective: AnalyzerToken = {
+      surface: '辛い',
+      pos: ['形容詞', '自立'],
+      conjugationType: null,
+      conjugationForm: null,
+      baseForm: '辛い',
+      reading: 'ツライ',
+    };
+    expect(segment([adjective])).toEqual([
+      { surface: '辛い', base: '辛い', reading: 'からい', counted: true },
+    ]);
+  });
+
   it('reads 金 alone as money, or as gold beside a word such as 銀 (#101)', () => {
     const noun = (surface: string, reading: string): AnalyzerToken => ({
       surface,

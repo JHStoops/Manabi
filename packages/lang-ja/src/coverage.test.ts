@@ -21,6 +21,12 @@ describe('wantedForms (FR-235, #147)', () => {
     ]);
   });
 
+  it('takes 度 after a verb as たび, not as degree (#102)', () => {
+    const tile = { surface: '度', base: '度', counted: true };
+    expect(tileForms({ ...tile, reading: 'たび' })).toEqual(['たび']);
+    expect(tileForms({ ...tile, reading: 'ど' })).toContain('度');
+  });
+
   it('leaves out the reading of a word whose kana is another word (#101)', () => {
     expect(wantedForms({ written: '玉', reading: 'たま' })).toEqual(['玉']);
     expect(wantedForms({ written: '瓶', reading: 'びん' })).toEqual(['瓶', 'びん']);

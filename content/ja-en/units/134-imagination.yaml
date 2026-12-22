@@ -1,0 +1,1561 @@
+# N3 unit 42 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:imagination
+section: ja-en:n3-3
+title: A strange dream
+status: published
+lessons:
+  - key: ja-en:n3:imagination:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:想像:そうぞう
+      - ja:word:不思議:ふしぎ
+      - ja:word:幽霊:ゆうれい
+      - ja:word:鬼:おに
+      - ja:word:悪魔:あくま
+      - ja:word:神:かみ
+      - ja:word:連想:れんそう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: チーム
+              match: team
+              item: ja:word:チーム:チーム
+            - term: 選手
+              match: player, athlete
+              item: ja:word:選手:せんしゅ
+            - term: キャプテン
+              match: captain
+              item: ja:word:キャプテン:キャプテン
+            - term: コーチ
+              match: coach
+              item: ja:word:コーチ:コーチ
+            - term: メンバー
+              match: member
+              item: ja:word:メンバー:メンバー
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: パス
+              match: pass
+              item: ja:word:パス:パス
+            - term: 競技
+              match: competition, sport
+              item: ja:word:競技:きょうぎ
+            - term: 大会
+              match: tournament
+              item: ja:word:大会:たいかい
+            - term: スケート
+              match: skating
+              item: ja:word:スケート:スケート
+            - term: ラケット
+              match: racket
+              item: ja:word:ラケット:ラケット
+  - key: ja-en:n3:imagination:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:王:おう
+      - ja:word:女王:じょおう
+      - ja:word:王子:おうじ
+      - ja:word:王様:おうさま
+      - ja:word:宝:たから
+      - ja:word:刀:かたな
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ボール
+              match: ball
+              item: ja:word:ボール:ボール
+            - term: ゴール
+              match: goal
+              item: ja:word:ゴール:ゴール
+            - term: グランド
+              match: sports ground
+              item: ja:word:グランド:グランド
+            - term: 優勝
+              match: winning the championship
+              item: ja:word:優勝:ゆうしょう
+            - term: 勝ち
+              match: win
+              item: ja:word:勝ち:かち
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ゴルフ
+              match: golf
+              item: ja:word:ゴルフ:ゴルフ
+            - term: トップ
+              match: top
+              item: ja:word:トップ:トップ
+            - term: 盛り
+              match: peak, height
+              item: ja:word:盛り:さかり
+            - term: プロ
+              match: professional
+              item: ja:word:プロ:プロ
+            - term: 諦める
+              match: to give up
+              item: ja:word:諦める:あきらめる
+  - key: ja-en:n3:imagination:ka-no-you-ni
+    type: grammar
+    title: 'As if: かのように'
+    status: published
+    items:
+      - ja:grammar:ka-no-you-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He talks as if he knew everything.”?
+          options:
+            - text: 彼は何でも知っていてかのように話す。
+            - text: 彼は何でも知っているのように話す。
+            - text: 彼は何でも知っているかをように話す。
+            - text: 彼は何でも知っているかのように話す。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It was as warm as if it were spring.”?
+          options:
+            - text: 春であるかのように暖かかった。
+            - text: 春なかのように暖かかった。
+            - text: 春をかのように暖かかった。
+            - text: 春にあるかのように暖かかった。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She laughed as if nothing had happened.”?
+          options:
+            - text: 何もなくてかのように笑った。
+            - text: 何もなかったかなように笑った。
+            - text: 何もなかったかのように笑った。
+            - text: 何もなかったのかように笑った。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼は王様であるかのように座っていた。」mean?
+          options:
+            - text: He sat next to the king.
+            - text: He sat there as if he were a king.
+            - text: He was a king and sat there.
+            - text: He asked the king to sit down.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「死んだかのように眠っている。」mean?
+          options:
+            - text: They died in their sleep.
+            - text: They may be dead.
+            - text: They are sleeping as if they were dead.
+            - text: They are pretending to sleep.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「見てきたかのように話す。」mean?
+          options:
+            - text: to talk about what you really saw
+            - text: to come and see it
+            - text: to talk as if you had seen it yourself
+            - text: to talk while looking
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does かのように tell you?
+          options:
+            - text: It is really so.
+            - text: It is not really so, it only seems so.
+            - text: It will be so soon.
+            - text: It was so before.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between a noun and かのように?
+          options:
+            - text: な
+            - text: を
+            - text: と
+            - text: である
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What do you say before a noun? 「夢を見ている＿気持ち」
+          options:
+            - text: かのように
+            - text: かのようだ
+            - text: かのような
+            - text: かのようで
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before かのように after a verb?
+          options:
+            - text: plain form
+            - text: て-form
+            - text: ます-form
+            - text: ば-form
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He acts as if he were a child.
+          before: 彼は子供である
+          after: 遊んでいる。
+          accept:
+            - text: かのように
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She was surprised as if she had seen a ghost. (use 見る)
+          before: 幽霊を
+          after: かのように驚いた。
+          accept:
+            - text: 見た
+            - text: みた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He talks as if he were my friend.
+          before: 彼は私の友達
+          after: かのように話す。
+          accept:
+            - text: である
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It rained as if it would never stop. (use やまない)
+          before: もう
+          after: かのように降った。
+          accept:
+            - text: やまない
+            - text: 止まない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I felt as if I were in a dream. (use いる)
+          before: 夢の中に
+          after: かのような気持ちだった。
+          accept:
+            - text: いる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They walked past as if they did not know me. (use 知らない)
+          before: 私を
+          after: かのように通りすぎた。
+          accept:
+            - text: 知らない
+            - text: しらない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: He eats as if he had not eaten for a week. (use 食べていない)
+          before: 一週間
+          after: かのように食べる。
+          accept:
+            - text: 食べていない
+            - text: たべていない
+            - text: 食べなかった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: She cried as if she were in pain. (use 痛い)
+          before: どこか
+          after: かのように泣いた。
+          accept:
+            - text: 痛い
+            - text: いたい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He spoke as if he were angry.
+          answer:
+            text: 彼は怒っているかのように話した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 怒っている
+                base: 怒る
+                reading: おこっている
+                item: ja:word:怒る:おこる
+              - surface: か
+                base: か
+                reading: か
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 話した
+                base: 話す
+                reading: はなした
+                item: ja:word:話す:はなす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He ran as if he were flying.
+          answer:
+            text: 彼は空を飛ぶかのように走った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 空
+                base: 空
+                reading: そら
+                item: ja:word:空:そら
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飛ぶ
+                base: 飛ぶ
+                reading: とぶ
+                item: ja:word:飛ぶ:とぶ
+              - surface: か
+                base: か
+                reading: か
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 走った
+                base: 走る
+                reading: はしった
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She sings as if she were a star.
+          answer:
+            text: 彼女はスターであるかのように歌う。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: スター
+                base: スター
+                reading: すたー
+                item: ja:word:スター:スター
+              - surface: である
+                base: だ
+                reading: である
+              - surface: か
+                base: か
+                reading: か
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 歌う
+                base: 歌う
+                reading: うたう
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He smiled as if he knew.
+          answer:
+            text: 彼は知っているかのように微笑んだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 知っている
+                base: 知る
+                reading: しっている
+                item: ja:word:知る:しる
+              - surface: か
+                base: か
+                reading: か
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 微笑んだ
+                base: 微笑む
+                reading: ほほえんだ
+                item: ja:word:微笑む:ほほえむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is as bright as if it were noon.
+          answer:
+            text: 昼であるかのように明るい。
+            tiles:
+              - surface: 昼
+                base: 昼
+                reading: ひる
+                item: ja:word:昼:ひる
+              - surface: である
+                base: だ
+                reading: である
+              - surface: か
+                base: か
+                reading: か
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 明るい
+                base: 明るい
+                reading: あかるい
+                item: ja:word:明るい:あかるい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:imagination:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:現れる:あらわれる
+      - ja:word:現れ:あらわれ
+      - ja:word:隠す:かくす
+      - ja:word:隠れる:かくれる
+      - ja:word:まるで:まるで
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 負け
+              match: loss, defeat
+              item: ja:word:負け:まけ
+            - term: 敵
+              match: enemy, opponent
+              item: ja:word:敵:てき
+            - term: 味方
+              match: ally
+              item: ja:word:味方:みかた
+            - term: 審判
+              match: referee
+              item: ja:word:審判:しんぱん
+            - term: アウト
+              match: out (sports)
+              item: ja:word:アウト:アウト
+  - key: ja-en:n3:imagination:marude
+    type: grammar
+    title: 'Just like: まるで～よう'
+    status: published
+    items:
+      - ja:grammar:marude
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is just like a dream.”?
+          options:
+            - text: まるで夢のようです。
+            - text: まるで夢ようです。
+            - text: まるで夢なようです。
+            - text: まるで夢をようです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She is just like a queen.”?
+          options:
+            - text: 彼女はまるで女王そうだ。
+            - text: 彼女はまるで女王のようだ。
+            - text: 彼女はまるで女王らしくだ。
+            - text: 彼女はまるで女王べきだ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cold, just like winter.”?
+          options:
+            - text: まるで冬のような寒い。
+            - text: まるで冬のように寒い。
+            - text: まるで冬のようで寒い。
+            - text: まるで冬のようだ寒い。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「まるで絵のような景色ですね。」mean?
+          options:
+            - text: The scenery is just like a picture.
+            - text: I want a picture of the scenery.
+            - text: This is a picture, not scenery.
+            - text: The scenery is not in the picture.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼の部屋はまるで図書館だ。」mean?
+          options:
+            - text: His room is in a library.
+            - text: His room is just like a library.
+            - text: He has no room for books.
+            - text: He studies at the library.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「まるで昨日のことのように覚えている。」mean?
+          options:
+            - text: I remember what I did yesterday.
+            - text: I forgot what happened yesterday.
+            - text: It happened yesterday.
+            - text: I remember it as if it were yesterday.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one can end a sentence with まるで in casual talk?
+          options:
+            - text: べき
+            - text: みたい
+            - text: はず
+            - text: つもり
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does まるで do?
+          options:
+            - text: It makes a question.
+            - text: It makes it a wish.
+            - text: It says that it is true.
+            - text: It makes the comparison stronger.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「まるで分からない」mean? (まるで with ない)
+          options:
+            - text: I understand well.
+            - text: I seem to understand.
+            - text: I understand a little.
+            - text: I do not understand at all.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is NOT a comparison to something else?
+          options:
+            - text: 彼は本当に王だ。
+            - text: 彼はまるで王のようだ。
+            - text: まるで王みたいな人だ。
+            - text: まるで王であるかのように話す。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: His hands are as cold as ice.
+          before: 彼の手は
+          after: 氷のように冷たい。
+          accept:
+            - text: まるで
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She is just like an actress.
+          before: 彼女はまるで女優
+          after: ようだ。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The sword shone just like the sun. (use 太陽)
+          before: 刀はまるで
+          after: のように光った。
+          accept:
+            - text: 太陽
+            - text: たいよう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The child is just like a doll. (use 人形)
+          before: その子はまるで
+          after: のようだ。
+          accept:
+            - text: 人形
+            - text: にんぎょう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is just like a movie. (casual)
+          before: まるで映画
+          after: だね。
+          accept:
+            - text: みたい
+            - text: のよう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is afraid of dogs, just like a child. (use 子供)
+          before: まるで
+          after: のように犬を怖がる。
+          accept:
+            - text: 子供
+            - text: こども
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is quiet, just as if nobody were there. (use いない)
+          before: まるで誰も
+          after: かのように静かだ。
+          accept:
+            - text: いない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Your room is just like a hotel.
+          before: あなたの部屋はまるでホテル
+          after: です。
+          accept:
+            - text: のよう
+            - text: みたい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is warm, just like spring.
+          answer:
+            text: まるで春のように暖かいです。
+            tiles:
+              - surface: まるで
+                base: まるで
+                reading: まるで
+                item: ja:word:まるで:まるで
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 暖かい
+                base: 暖かい
+                reading: あたたかい
+                item: ja:word:暖かい:あたたかい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He is just like a father to me.
+          answer:
+            text: 彼はまるで父のようです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: まるで
+                base: まるで
+                reading: まるで
+                item: ja:word:まるで:まるで
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She swims just like a fish.
+          answer:
+            text: 彼女はまるで魚のように泳ぐ。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: まるで
+                base: まるで
+                reading: まるで
+                item: ja:word:まるで:まるで
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 泳ぐ
+                base: 泳ぐ
+                reading: およぐ
+                item: ja:word:泳ぐ:およぐ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The moon is just like a boat.
+          answer:
+            text: 月はまるで舟のようです。
+            tiles:
+              - surface: 月
+                base: 月
+                reading: つき
+                item: ja:word:月:つき
+              - surface: は
+                base: は
+                reading: は
+              - surface: まるで
+                base: まるで
+                reading: まるで
+                item: ja:word:まるで:まるで
+              - surface: 舟
+                base: 舟
+                reading: ふね
+                item: ja:word:舟:ふね
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That man is just like a devil.
+          answer:
+            text: あの男はまるで悪魔のようだ。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 男
+                base: 男
+                reading: おとこ
+                item: ja:word:男:おとこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: まるで
+                base: まるで
+                reading: まるで
+                item: ja:word:まるで:まるで
+              - surface: 悪魔
+                base: 悪魔
+                reading: あくま
+                item: ja:word:悪魔:あくま
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n3:imagination:kanji-1
+    type: kanji
+    title: Kanji 吹 王 神 想
+    status: published
+    items:
+      - ja:kanji:吹
+      - ja:kanji:王
+      - ja:kanji:神
+      - ja:kanji:想
+  - key: ja-en:n3:imagination:tsumori-de
+    type: grammar
+    title: 'As if I had, meaning to: つもりで'
+    status: published
+    items:
+      - ja:grammar:tsumori-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will save the money, as if I had bought it.”?
+          options:
+            - text: 買ってつもりで貯金します。
+            - text: 買ったつもりで貯金します。
+            - text: 買いつもりで貯金します。
+            - text: 買ったつもりを貯金します。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I looked at the photos as if I had gone on a trip.”?
+          options:
+            - text: 旅行に行ってつもりで写真を見た。
+            - text: 旅行に行ったつもりで写真を見た。
+            - text: 旅行に行きつもりで写真を見た。
+            - text: 旅行に行ったつもりが写真を見た。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I practice as if it were the real game.”?
+          options:
+            - text: 本当の試合つもりで練習する。
+            - text: 本当の試合だつもりで練習する。
+            - text: 本当の試合なつもりで練習する。
+            - text: 本当の試合のつもりで練習する。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「食べたつもりで帰りました。」mean?
+          options:
+            - text: I ate and then went home.
+            - text: I went home telling myself I had eaten.
+            - text: I went home to eat.
+            - text: I plan to eat at home.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「分かったつもりだったが、違った。」mean?
+          options:
+            - text: I understood, but I forgot.
+            - text: I plan to understand.
+            - text: I thought I had understood, but I had not.
+            - text: I did not want to understand.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「冗談のつもりで言った。」mean?
+          options:
+            - text: I was told a joke.
+            - text: I did not joke.
+            - text: I meant it as a joke.
+            - text: I plan to tell a joke.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does たつもりで say?
+          options:
+            - text: You act with that idea, though it is not a fact.
+            - text: You really did it.
+            - text: You will do it tomorrow.
+            - text: You must do it.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does 行くつもりです (dictionary form) mean?
+          options:
+            - text: I went, in my mind.
+            - text: I plan to go.
+            - text: I pretended to go.
+            - text: I must go.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes between a noun and つもり?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: を
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You read a guidebook for fun at home. What do you say?
+          options:
+            - text: 外国へ行ったつもりで本を読んだ。
+            - text: 外国へ行ったばかりで本を読んだ。
+            - text: 外国へ行ったせいで本を読んだ。
+            - text: 外国へ行ったとたん本を読んだ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will clean as if a guest were coming. (use 来る)
+          before: お客さんが
+          after: つもりで掃除する。
+          accept:
+            - text: 来る
+            - text: くる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let’s try once more, as if it were our first time.
+          before: 初めての
+          after: でもう一度やろう。
+          accept:
+            - text: つもり
+            - text: 積もり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I meant to be kind, but she got angry.
+          before: 親切のつもり
+          after: したが、彼女は怒った。
+          accept:
+            - text: で
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I thought I had closed the door. (use 閉める)
+          before: ドアを
+          after: つもりだった。
+          accept:
+            - text: 閉めた
+            - text: しめた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will work as if I had been born again. (use 生まれる)
+          before: もう一度
+          after: つもりでがんばります。
+          accept:
+            - text: 生まれた
+            - text: うまれた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will work as if I had died once. (use 死ぬ)
+          before: ''
+          after: つもりで働きます。
+          accept:
+            - text: 死んだ
+            - text: しんだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I meant it as thanks.
+          before: お礼の
+          after: でした。
+          accept:
+            - text: つもり
+            - text: 積もり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Think of it as if you were the teacher. (use 先生)
+          before: ''
+          after: になったつもりで考えてください。
+          accept:
+            - text: 先生
+            - text: せんせい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I saved money as if I had drunk coffee.
+          answer:
+            text: コーヒーを飲んだつもりで貯金した。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: こーひー
+                item: ja:word:コーヒー:コーヒー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲んだ
+                base: 飲む
+                reading: のんだ
+                item: ja:word:飲む:のむ
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 貯金した
+                base: 貯金する
+                reading: ちょきんした
+                item: ja:word:貯金:ちょきん
+          distractors:
+            - surface: 飲む
+              base: 飲む
+              reading: のむ
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I meant it as a joke.
+          answer:
+            text: 冗談のつもりで言いました。
+            tiles:
+              - surface: 冗談
+                base: 冗談
+                reading: じょうだん
+                item: ja:word:冗談:じょうだん
+              - surface: の
+                base: の
+                reading: の
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 言いました
+                base: 言う
+                reading: いいました
+                item: ja:word:言う:いう
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I ran as if it were the last time.
+          answer:
+            text: 最後のつもりで走りました。
+            tiles:
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: の
+                base: の
+                reading: の
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 走りました
+                base: 走る
+                reading: はしりました
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I wrote it as if I were a poet.
+          answer:
+            text: 詩人になったつもりで書いた。
+            tiles:
+              - surface: 詩人
+                base: 詩人
+                reading: しじん
+                item: ja:word:詩人:しじん
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I thought I had told you.
+          answer:
+            text: あなたに言ったつもりでした。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: に
+                base: に
+                reading: に
+              - surface: 言った
+                base: 言う
+                reading: いった
+                item: ja:word:言う:いう
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: でした
+                base: です
+                reading: でした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:imagination:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:imagination:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物語
+              match: tale
+              item: ja:word:物語:ものがたり
+            - term: 作家
+              match: writer
+              item: ja:word:作家:さっか
+            - term: 著者
+              match: author (of a book)
+              item: ja:word:著者:ちょしゃ
+            - term: 出版
+              match: publishing
+              item: ja:word:出版:しゅっぱん
+            - term: 発行
+              match: issuing (of a paper)
+              item: ja:word:発行:はっこう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who is the son of a king?
+          options:
+            - text: 女王
+            - text: 悪魔
+            - text: 王子
+            - text: 鬼
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「月が雲に隠れました。」mean?
+          options:
+            - text: The moon came out of the clouds.
+            - text: The moon hid behind the clouds.
+            - text: The clouds went away.
+            - text: The moon was bright.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「不思議な夢を見ました。」mean?
+          options:
+            - text: I had a happy dream.
+            - text: I saw a strange movie.
+            - text: I could not sleep.
+            - text: I had a mysterious dream.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 論文
+              match: thesis, paper
+              item: ja:word:論文:ろんぶん
+            - term: 書物
+              match: book (formal)
+              item: ja:word:書物:しょもつ
+            - term: 記事
+              match: article
+              item: ja:word:記事:きじ
+            - term: 記者
+              match: reporter
+              item: ja:word:記者:きしゃ
+            - term: 読書
+              match: reading books
+              item: ja:word:読書:どくしょ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He walked as if he were a king.
+          before: 彼は王である
+          after: 歩いた。
+          accept:
+            - text: かのように
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is just like a dream.
+          before: ''
+          after: 夢のようだ。
+          accept:
+            - text: まるで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I saved money as if I had bought it. (use 買う)
+          before: 服を
+          after: つもりで貯金した。
+          accept:
+            - text: 買った
+            - text: かった
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引用
+              match: quotation
+              item: ja:word:引用:いんよう
+            - term: ライター
+              match: lighter
+              item: ja:word:ライター:ライター
+            - term: アルバム
+              match: album
+              item: ja:word:アルバム:アルバム
+            - term: ビデオ
+              match: video
+              item: ja:word:ビデオ:ビデオ
+            - term: 表
+              match: table, chart
+              item: ja:word:表:ひょう
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do people look for on an island in old tales?
+          options:
+            - text: 連想
+            - text: 宝
+            - text: 現れ
+            - text: 想像
+          correct: 1
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A ghost appeared.
+          answer:
+            text: 幽霊が現れました。
+            tiles:
+              - surface: 幽霊
+                base: 幽霊
+                reading: ゆうれい
+                item: ja:word:幽霊:ゆうれい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 現れました
+                base: 現れる
+                reading: あらわれました
+                item: ja:word:現れる:あらわれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 図
+              match: diagram
+              item: ja:word:図:ず
+            - term: 順
+              match: order
+              item: ja:word:順:じゅん
+            - term: 順番
+              match: turn
+              item: ja:word:順番:じゅんばん
+            - term: 謎
+              match: mystery, riddle
+              item: ja:word:謎:なぞ
+            - term: 曲
+              match: piece of music
+              item: ja:word:曲:きょく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He hid the letter in his desk.
+          answer:
+            text: 彼は手紙を机の中に隠した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 中
+                base: 中
+                reading: なか
+                item: ja:word:中:なか
+              - surface: に
+                base: に
+                reading: に
+              - surface: 隠した
+                base: 隠す
+                reading: かくした
+                item: ja:word:隠す:かくす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 2
+              - 3
+              - 8
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “king”?
+          answerLanguage: target
+          accept:
+            - text: 王
+            - text: おう
+            - text: 王様
+            - text: おうさま
