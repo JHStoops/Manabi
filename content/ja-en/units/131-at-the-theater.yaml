@@ -1,0 +1,1467 @@
+# N3 unit 39 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:at-the-theater
+section: ja-en:n3-3
+title: Curtain up
+status: published
+lessons:
+  - key: ja-en:n3:at-the-theater:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:舞台:ぶたい
+      - ja:word:劇:げき
+      - ja:word:幕:まく
+      - ja:word:演技:えんぎ
+      - ja:word:俳優:はいゆう
+      - ja:word:女優:じょゆう
+      - ja:word:場面:ばめん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 愛
+              match: love
+              item: ja:word:愛:あい
+            - term: 愛情
+              match: affection
+              item: ja:word:愛情:あいじょう
+            - term: 愛する
+              match: to love
+              item: ja:word:愛する:あいする
+            - term: 恋
+              match: being in love
+              item: ja:word:恋:こい
+            - term: 恋人
+              match: boyfriend, girlfriend
+              item: ja:word:恋人:こいびと
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 落ち着く
+              match: to calm down
+              item: ja:word:落ち着く:おちつく
+            - term: 抱く
+              match: to hold (a feeling)
+              item: ja:word:抱く:いだく
+            - term: 結ぶ
+              match: to tie
+              item: ja:word:結ぶ:むすぶ
+            - term: 別れ
+              match: parting
+              item: ja:word:別れ:わかれ
+            - term: 友情
+              match: friendship
+              item: ja:word:友情:ゆうじょう
+  - key: ja-en:n3:at-the-theater:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:観客:かんきゃく
+      - ja:word:拍手:はくしゅ
+      - ja:word:スター:スター
+      - ja:word:スタンド:スタンド
+      - ja:word:入場:にゅうじょう
+      - ja:word:人気:にんき
+      - ja:word:ドラマ:ドラマ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恋しい
+              match: missed, longed for
+              item: ja:word:恋しい:こいしい
+            - term: デート
+              match: date (outing)
+              item: ja:word:デート:デート
+            - term: 怖がる
+              match: to be afraid of
+              item: ja:word:怖がる:こわがる
+            - term: 婚約
+              match: engagement (to marry)
+              item: ja:word:婚約:こんやく
+            - term: 結婚式
+              match: wedding
+              item: ja:word:結婚式:けっこんしき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 永遠
+              match: eternity
+              item: ja:word:永遠:えいえん
+            - term: 永久
+              match: permanence
+              item: ja:word:永久:えいきゅう
+            - term: 互い
+              match: one another
+              item: ja:word:互い:たがい
+            - term: バラ
+              match: rose
+              item: ja:word:バラ:バラ
+            - term: 感情
+              match: emotion
+              item: ja:word:感情:かんじょう
+  - key: ja-en:n3:at-the-theater:toshitemo
+    type: grammar
+    title: 'Even if: としても'
+    status: published
+    items:
+      - ja:grammar:toshitemo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it rains, I will go.”?
+          options:
+            - text: 雨が降ったとしても、行きます。
+            - text: 雨が降ってとしても、行きます。
+            - text: 雨が降りとしても、行きます。
+            - text: 雨が降ろうにとしても、行きます。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it is true, it is all right.”?
+          options:
+            - text: 本当だとしても、大丈夫です。
+            - text: 本当なとしても、大丈夫です。
+            - text: 本当のとしても、大丈夫です。
+            - text: 本当でとしても、大丈夫です。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if I had money, I would not buy it.”?
+          options:
+            - text: お金があってとしても、買わない。
+            - text: お金があったとしても、買わない。
+            - text: お金がありとしても、買わない。
+            - text: お金があるにしたら、買わない。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今すぐ出たとしても、間に合わない。」mean?
+          options:
+            - text: Even if we leave right now, we will not be in time.
+            - text: If we leave right now, we will be in time.
+            - text: We left right away and were in time.
+            - text: We cannot leave now.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「失敗したとしても、いい経験になる。」mean?
+          options:
+            - text: You failed because you had no experience.
+            - text: You will not fail with experience.
+            - text: Even if you fail, it will be good experience.
+            - text: If you fail, it is the end.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「高いとしても、必要なら買う。」mean?
+          options:
+            - text: I will not buy it if it is expensive.
+            - text: It is expensive because we need it.
+            - text: I bought it because it was cheap.
+            - text: Even if it is expensive, I will buy it if I need it.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does としても do?
+          options:
+            - text: It gives a reason.
+            - text: It says what someone else said.
+            - text: It asks for advice.
+            - text: It supposes something, and says that the result does not change.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between a noun and としても in this use?
+          options:
+            - text: の
+            - text: な
+            - text: だ
+            - text: に
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word often comes at the start?
+          options:
+            - text: たとえ
+            - text: もう
+            - text: まだ
+            - text: とても
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「彼が来た＿、もう遅い。」
+          options:
+            - text: としても
+            - text: とたん
+            - text: として
+            - text: とおり
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if you are busy, please eat. (use 忙しい)
+          before: ''
+          after: としても、食べてください。
+          accept:
+            - text: 忙しい
+            - text: いそがしい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if he apologizes, I will not forgive him. (use 謝る)
+          before: 彼が
+          after: としても、許さない。
+          accept:
+            - text: 謝った
+            - text: あやまった
+            - text: 謝る
+            - text: あやまる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even if it is a dream, I am happy.
+          before: 夢
+          after: としても、うれしい。
+          accept:
+            - text: だ
+            - text: だった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even if I could go back, I would do the same. (use 戻れる)
+          before: 昔に
+          after: としても、同じことをする。
+          accept:
+            - text: 戻れた
+            - text: もどれた
+            - text: 戻れる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even if we lose, we will not give up.
+          before: 負けた
+          after: 、諦めない。
+          accept:
+            - text: としても
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if nobody comes, I will wait. (use 来る)
+          before: 誰も
+          after: としても、待ちます。
+          accept:
+            - text: 来ない
+            - text: こない
+            - text: 来なかった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even if it is cheap, I do not need it. (use 安い)
+          before: ''
+          after: としても、いらない。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if it takes ten years, I will do it. (use かかる)
+          before: 十年
+          after: としても、やります。
+          accept:
+            - text: かかった
+            - text: かかる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if I am late, I will go.
+          answer:
+            text: 遅れたとしても行きます。
+            tiles:
+              - surface: 遅れた
+                base: 遅れる
+                reading: おくれた
+                item: ja:word:遅れる:おくれる
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: 遅れて
+              base: 遅れる
+              reading: おくれて
+              item: ja:word:遅れる:おくれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even if it is a lie, I want to believe it.
+          answer:
+            text: うそだとしても信じたいです。
+            tiles:
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: 信じたい
+                base: 信じる
+                reading: しんじたい
+                item: ja:word:信じる:しんじる
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even if I say it, he will not listen.
+          answer:
+            text: 言ったとしても彼は聞かない。
+            tiles:
+              - surface: 言った
+                base: 言う
+                reading: いった
+                item: ja:word:言う:いう
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 聞かない
+                base: 聞く
+                reading: きかない
+                item: ja:word:聞く:きく
+          distractors:
+            - surface: ので
+              base: ので
+              reading: ので
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if it is difficult, I will do it.
+          answer:
+            text: 難しいとしてもやります。
+            tiles:
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: やります
+                base: やる
+                reading: やります
+                item: ja:word:やる:やる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even if I win, I am not glad.
+          answer:
+            text: 勝ったとしてもうれしくない。
+            tiles:
+              - surface: 勝った
+                base: 勝つ
+                reading: かった
+                item: ja:word:勝つ:かつ
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: うれしくない
+                base: うれしい
+                reading: うれしくない
+                item: ja:word:嬉しい:うれしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n3:at-the-theater:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:役:やく
+      - ja:word:ユーモア:ユーモア
+      - ja:word:手品:てじな
+      - ja:word:悲劇:ひげき
+      - ja:word:監督:かんとく
+      - ja:word:表情:ひょうじょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 離婚
+              match: divorce
+              item: ja:word:離婚:りこん
+            - term: 独身
+              match: single, not married
+              item: ja:word:独身:どくしん
+            - term: 魅力
+              match: charm
+              item: ja:word:魅力:みりょく
+            - term: 美人
+              match: beautiful woman
+              item: ja:word:美人:びじん
+            - term: ハンサム
+              match: handsome
+              item: ja:word:ハンサム:ハンサム
+  - key: ja-en:n3:at-the-theater:kanji-1
+    type: kanji
+    title: Kanji 御 客 舞 悲
+    status: published
+    items:
+      - ja:kanji:御
+      - ja:kanji:客
+      - ja:kanji:舞
+      - ja:kanji:悲
+  - key: ja-en:n3:at-the-theater:ni-shitara
+    type: grammar
+    title: 'From the point of view of: にしたら'
+    status: published
+    items:
+      - ja:grammar:ni-shitara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “For my mother, it must be a worry.”?
+          options:
+            - text: 母をしたら、心配でしょう。
+            - text: 母がしたら、心配でしょう。
+            - text: 母のしたら、心配でしょう。
+            - text: 母にしたら、心配でしょう。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “To the child, it was a big thing.”?
+          options:
+            - text: 子供でしたら、大きいことだった。
+            - text: 子供へしたら、大きいことだった。
+            - text: 子供もしたら、大きいことだった。
+            - text: 子供にしたら、大きいことだった。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “From his side, it is a bother.”?
+          options:
+            - text: 彼としたら、迷惑をかけろ。
+            - text: 彼にしたら、迷惑だろう。
+            - text: 彼をしたら、迷惑だろう。
+            - text: 彼へしたら、迷惑だろう。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「犬にしたら、地震は怖いです。」mean?
+          options:
+            - text: Earthquakes wake up dogs.
+            - text: For a dog, earthquakes are scary.
+            - text: A scary dog likes earthquakes.
+            - text: If I had a dog, I would not fear earthquakes.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「親にしたら、子供はいつまでも子供だ。」mean?
+          options:
+            - text: To a parent, a child is always a child.
+            - text: Parents were once children.
+            - text: A child wants to be a parent.
+            - text: If you are a parent, act like a child.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「店の人にしたら、困る話だ。」mean?
+          options:
+            - text: The shop people told a troubling story.
+            - text: It is a troubling story from the shop people's side.
+            - text: The shop is in trouble because of me.
+            - text: You should talk to the shop people.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes before にしたら?
+          options:
+            - text: a time
+            - text: a place
+            - text: a person or group
+            - text: a verb
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Whose feelings do you guess at with にしたら?
+          options:
+            - text: someone else's, by standing in their place
+            - text: the listener's orders
+            - text: nobody's
+            - text: a thing's price
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means nearly the same?
+          options:
+            - text: にすれば
+            - text: にしろと
+            - text: にしか
+            - text: になれば
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which ending is natural after 彼にしたら?
+          options:
+            - text: 行きなさい
+            - text: つらかっただろう
+            - text: 来てください
+            - text: 帰りましょうか
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: From the student's side, the test is hard.
+          before: 学生
+          after: 、試験は難しいことです。
+          accept:
+            - text: にしたら
+            - text: にすれば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For the audience, that is boring. (use 観客)
+          before: ''
+          after: にしたら、つまらないだろう。
+          accept:
+            - text: 観客
+            - text: かんきゃく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: For her, those words were painful.
+          before: 彼女
+          after: したら、その言葉はつらかっただろう。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: From the neighbors' side, the noise is a bother. (use 近所)
+          before: ''
+          after: の人にしたら、音が迷惑だ。
+          accept:
+            - text: 近所
+            - text: きんじょ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: For the cat, this box is a house. (use 猫)
+          before: ''
+          after: にしたら、この箱は家だ。
+          accept:
+            - text: 猫
+            - text: ねこ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: For my father, it was a happy day.
+          before: 父
+          after: 、うれしい日だったでしょう。
+          accept:
+            - text: にしたら
+            - text: にすれば
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: For an actor, applause is a joy. (use 俳優)
+          before: ''
+          after: にしたら、拍手は喜びだ。
+          accept:
+            - text: 俳優
+            - text: はいゆう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: For us it is cheap, but for him it is expensive.
+          before: 私たちには安い。でも、彼
+          after: 高い。
+          accept:
+            - text: にしたら
+            - text: にすれば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: For the teacher, it is a joy.
+          answer:
+            text: 先生にしたらうれしいことだ。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: したら
+                base: する
+                reading: したら
+                item: ja:word:する:する
+              - surface: うれしい
+                base: うれしい
+                reading: うれしい
+                item: ja:word:嬉しい:うれしい
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: For my little brother, it is an important thing.
+          answer:
+            text: 弟にしたら大切な物だ。
+            tiles:
+              - surface: 弟
+                base: 弟
+                reading: おとうと
+                item: ja:word:弟:おとうと
+              - surface: に
+                base: に
+                reading: に
+              - surface: したら
+                base: する
+                reading: したら
+                item: ja:word:する:する
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 物
+                base: 物
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: For a foreigner, this is difficult.
+          answer:
+            text: 外国人にしたらこれは難しいでしょう。
+            tiles:
+              - surface: 外国人
+                base: 外国人
+                reading: がいこくじん
+                item: ja:word:外国人:がいこくじん
+              - surface: に
+                base: に
+                reading: に
+              - surface: したら
+                base: する
+                reading: したら
+                item: ja:word:する:する
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: でしょう
+                base: です
+                reading: でしょう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: For my wife, it was a surprise.
+          answer:
+            text: 妻にしたらびっくりすることだった。
+            tiles:
+              - surface: 妻
+                base: 妻
+                reading: つま
+                item: ja:word:妻:つま
+              - surface: に
+                base: に
+                reading: に
+              - surface: したら
+                base: する
+                reading: したら
+                item: ja:word:する:する
+              - surface: びっくりする
+                base: びっくりする
+                reading: びっくりする
+                item: ja:word:びっくり:びっくり
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: For him, it is an easy job.
+          answer:
+            text: 彼にしたら簡単な仕事だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: したら
+                base: する
+                reading: したら
+                item: ja:word:する:する
+              - surface: 簡単
+                base: 簡単
+                reading: かんたん
+                item: ja:word:簡単:かんたん
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:at-the-theater:furi
+    type: grammar
+    title: 'Pretend to: ふりをする'
+    status: published
+    items:
+      - ja:grammar:furi
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He pretended to sleep.”?
+          options:
+            - text: 彼は寝ているのふりをした。
+            - text: 彼は寝ているふりをした。
+            - text: 彼は寝てふりをした。
+            - text: 彼は寝ているふりがした。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She pretended to be ill.”?
+          options:
+            - text: 彼女は病気ふりをした。
+            - text: 彼女は病気だふりをした。
+            - text: 彼女は病気のふりをした。
+            - text: 彼女は病気にふりをした。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I pretended not to see.”?
+          options:
+            - text: 見なくふりをした。
+            - text: 見なくてふりをした。
+            - text: 見ずにのふりをした。
+            - text: 見ないふりをした。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「知らないふりをしないで。」mean?
+          options:
+            - text: Don't tell me that you know.
+            - text: I don't know what to do.
+            - text: Don't pretend you don't know.
+            - text: You really don't know.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「分かったふりをしました。」mean?
+          options:
+            - text: I understood well.
+            - text: I tried to understand.
+            - text: I did not want to understand.
+            - text: I pretended to understand.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「元気なふりをしている。」mean?
+          options:
+            - text: They are really fine.
+            - text: They want to be fine.
+            - text: They were fine before.
+            - text: They are pretending to be fine.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ふりをする tell you?
+          options:
+            - text: What it looks like is the truth.
+            - text: Someone fell.
+            - text: What it looks like is not the truth.
+            - text: It is going to rain.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between a noun and ふり?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: を
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes between a な-adjective and ふり?
+          options:
+            - text: の
+            - text: な
+            - text: だ
+            - text: に
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The teacher asks who broke the window. A boy does not answer. What does he do?
+          options:
+            - text: 聞こえないくせにする。
+            - text: 聞こえないふりをする。
+            - text: 聞こえないうえにする。
+            - text: 聞こえないとたんにする。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He pretended to be a doctor.
+          before: 彼は医者
+          after: ふりをした。
+          accept:
+            - text: の
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She pretended to cry. (use 泣いている)
+          before: 彼女は
+          after: ふりをした。
+          accept:
+            - text: 泣いている
+            - text: 泣く
+            - text: ないている
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I pretended to be busy. (use 忙しい)
+          before: ''
+          after: ふりをした。
+          accept:
+            - text: 忙しい
+            - text: いそがしい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The child pretended to read a book.
+          before: 子供は本を読んでいる
+          after: 。
+          accept:
+            - text: ふりをした
+            - text: ふりをしました
+            - text: 振りをした
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The dog pretended to be dead. (use 死ぬ)
+          before: 犬は
+          after: ふりをした。
+          accept:
+            - text: 死んだ
+            - text: しんだ
+            - text: 死んでいる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He pretends to like it. (use 好き)
+          before: 彼は
+          after: ふりをしている。
+          accept:
+            - text: 好きな
+            - text: すきな
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She pretended that she had forgotten. (use 忘れる)
+          before: 彼女は
+          after: ふりをした。
+          accept:
+            - text: 忘れた
+            - text: わすれた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Don't pretend to be a friend.
+          before: 友達のふりを
+          after: ください。
+          accept:
+            - text: しないで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He pretended to be listening.
+          answer:
+            text: 彼は聞いているふりをした。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 聞いている
+                base: 聞く
+                reading: きいている
+                item: ja:word:聞く:きく
+              - surface: ふり
+                base: ふり
+                reading: ふり
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I pretended to be happy.
+          answer:
+            text: うれしいふりをしました。
+            tiles:
+              - surface: うれしい
+                base: うれしい
+                reading: うれしい
+                item: ja:word:嬉しい:うれしい
+              - surface: ふり
+                base: ふり
+                reading: ふり
+              - surface: を
+                base: を
+                reading: を
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: うれしく
+              base: うれしい
+              reading: うれしく
+              item: ja:word:嬉しい:うれしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She pretended to be a student.
+          answer:
+            text: 彼女は学生のふりをした。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: の
+                base: の
+                reading: の
+              - surface: ふり
+                base: ふり
+                reading: ふり
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I pretended not to know.
+          answer:
+            text: 知らないふりをした。
+            tiles:
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+              - surface: ふり
+                base: ふり
+                reading: ふり
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My brother pretended to study.
+          answer:
+            text: 弟は勉強しているふりをした。
+            tiles:
+              - surface: 弟
+                base: 弟
+                reading: おとうと
+                item: ja:word:弟:おとうと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 勉強している
+                base: 勉強する
+                reading: べんきょうしている
+                item: ja:word:勉強:べんきょう
+              - surface: ふり
+                base: ふり
+                reading: ふり
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:at-the-theater:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:at-the-theater:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 訓練
+              match: training, drill
+              item: ja:word:訓練:くんれん
+            - term: 運動
+              match: exercise
+              item: ja:word:運動:うんどう
+            - term: 汗
+              match: sweat
+              item: ja:word:汗:あせ
+            - term: 息
+              match: breath
+              item: ja:word:息:いき
+            - term: 呼吸
+              match: breathing
+              item: ja:word:呼吸:こきゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you do with your hands when the play was good?
+          options:
+            - text: 手品
+            - text: 入場
+            - text: 拍手
+            - text: 舞台
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この俳優は人気があります。」mean?
+          options:
+            - text: This actor is popular.
+            - text: This actor is new.
+            - text: This actor is on stage.
+            - text: This actor is funny.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「劇は悲劇でした。」mean?
+          options:
+            - text: The play was a tragedy.
+            - text: The play was funny.
+            - text: The play was long.
+            - text: The play was a success.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 当たる
+              match: to hit, be hit
+              item: ja:word:当たる:あたる
+            - term: 勢い
+              match: force, energy
+              item: ja:word:勢い:いきおい
+            - term: 速度
+              match: speed
+              item: ja:word:速度:そくど
+            - term: 秒
+              match: second (time)
+              item: ja:word:秒:びょう
+            - term: 度
+              match: degree
+              item: ja:word:度:ど
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if I forget my lines, I will not cry. (use 忘れる)
+          before: 言葉を
+          after: としても、泣かない。
+          accept:
+            - text: 忘れた
+            - text: わすれた
+            - text: 忘れる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For the director, it was a long day.
+          before: 監督
+          after: 、長い日だった。
+          accept:
+            - text: にしたら
+            - text: にすれば
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The actress pretended to be dead. (use 死ぬ)
+          before: 女優は
+          after: ふりをした。
+          accept:
+            - text: 死んだ
+            - text: しんだ
+            - text: 死ぬ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 差
+              match: difference
+              item: ja:word:差:さ
+            - term: 当てる
+              match: to hit (a target), to guess
+              item: ja:word:当てる:あてる
+            - term: 張る
+              match: to stretch, put up
+              item: ja:word:張る:はる
+            - term: 伸ばす
+              match: to stretch out
+              item: ja:word:伸ばす:のばす
+            - term: 伸びる
+              match: to grow longer
+              item: ja:word:伸びる:のびる
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What opens when a play begins?
+          options:
+            - text: 役
+            - text: スター
+            - text: 表情
+            - text: 幕
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like the last scene.
+          answer:
+            text: 最後の場面が好きです。
+            tiles:
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: の
+                base: の
+                reading: の
+              - surface: 場面
+                base: 場面
+                reading: ばめん
+                item: ja:word:場面:ばめん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 持ち上げる
+              match: to lift up
+              item: ja:word:持ち上げる:もちあげる
+            - term: 立ち上がる
+              match: to stand up
+              item: ja:word:立ち上がる:たちあがる
+            - term: 握る
+              match: to grip
+              item: ja:word:握る:にぎる
+            - term: 転ぶ
+              match: to fall over
+              item: ja:word:転ぶ:ころぶ
+            - term: チーム
+              match: team
+              item: ja:word:チーム:チーム
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He played the role of the father.
+          answer:
+            text: 彼は父親の役をした。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 父親
+                base: 父親
+                reading: ちちおや
+                item: ja:word:父親:ちちおや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 役
+                base: 役
+                reading: やく
+                item: ja:word:役:やく
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “popularity”?
+          answerLanguage: target
+          accept:
+            - text: 人気
+            - text: にんき
