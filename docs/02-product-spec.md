@@ -21,7 +21,7 @@ A course is a path of sections, units and lessons built from reusable learning i
 | Level | What it is | Japanese example |
 | --- | --- | --- |
 | Course | One target language taught from one base language | Japanese for English speakers |
-| Section | A stage of the course with its own color band on the path | Kana, N5 parts 1 to 3, N4 parts 1 to 3, N3 parts 1 to 5: a level can span several sections (N2 and N1 can be added later as more sections) |
+| Section | A stage of the course with its own color band on the path | Kana, N5 parts 1 to 3, N4 parts 1 to 3, N3 parts 1 to 5: a level can span several sections (N2 and N1 follow as more sections) |
 | Unit | A themed group of 4 to 8 lessons ending in a unit review | "Food and ordering" |
 | Lesson | One sitting of 10 to 15 exercises, 3 to 7 minutes | "Counting dishes" |
 | Item | The thing being learned; shared across lessons, reviews and reference pages | A kana, a kanji, a word, a grammar point |

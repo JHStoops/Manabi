@@ -7,7 +7,7 @@ import { readPack } from './packFiles';
 // This reads the files themselves: `readLevelLists` drops repeats without saying so.
 
 const ROOT = join(__dirname, '../../../../..');
-const LEVELS = ['N5', 'N4', 'N3'];
+const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 const rows = async (file: string) =>
   (await readFile(join(ROOT, 'packages/importers/data/tanos', file), 'utf8'))
