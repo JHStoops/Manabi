@@ -1,0 +1,1101 @@
+# N2 unit 15 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:a-day-off
+section: ja-en:n2-1
+title: A day off
+status: published
+lessons:
+  - key: ja-en:n2:a-day-off:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:昼寝:ひるね
+      - ja:word:一休み:ひとやすみ
+      - ja:word:休息:きゅうそく
+      - ja:word:休養:きゅうよう
+      - ja:word:休業:きゅうぎょう
+      - ja:word:定休日:ていきゅうび
+      - ja:word:平日:へいじつ
+      - ja:word:しあさって:しあさって
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たんす
+              match: chest of drawers
+              item: ja:word:たんす:たんす
+            - term: 戸棚
+              match: cupboard
+              item: ja:word:戸棚:とだな
+            - term: じゅうたん
+              match: carpet
+              item: ja:word:じゅうたん:じゅうたん
+            - term: シーツ
+              match: bed sheet
+              item: ja:word:シーツ:シーツ
+            - term: 枕
+              match: pillow
+              item: ja:word:枕:まくら
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飾り
+              match: decoration
+              item: ja:word:飾り:かざり
+            - term: 洗剤
+              match: detergent
+              item: ja:word:洗剤:せんざい
+            - term: 蛇口
+              match: faucet, tap
+              item: ja:word:蛇口:じゃぐち
+            - term: コンセント
+              match: wall socket
+              item: ja:word:コンセント:コンセント
+            - term: 蛍光灯
+              match: fluorescent light
+              item: ja:word:蛍光灯:けいこうとう
+  - key: ja-en:n2:a-day-off:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:日帰り:ひがえり
+      - ja:word:レジャー:レジャー
+      - ja:word:娯楽:ごらく
+      - ja:word:遊園地:ゆうえんち
+      - ja:word:サークル:サークル
+      - ja:word:待ち合わせる:まちあわせる
+      - ja:word:早め:はやめ
+      - ja:word:さきおととい:さきおととい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 座布団
+              match: floor cushion
+              item: ja:word:座布団:ざぶとん
+            - term: 寝間着
+              match: nightclothes
+              item: ja:word:寝間着:ねまき
+            - term: 換気
+              match: ventilation
+              item: ja:word:換気:かんき
+            - term: ほうき
+              match: broom
+              item: ja:word:ほうき:ほうき
+            - term: バケツ
+              match: bucket
+              item: ja:word:バケツ:バケツ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 電球
+              match: light bulb
+              item: ja:word:電球:でんきゅう
+            - term: 扇風機
+              match: electric fan
+              item: ja:word:扇風機:せんぷうき
+            - term: 栓
+              match: plug, stopper
+              item: ja:word:栓:せん
+            - term: 家屋
+              match: house, building
+              item: ja:word:家屋:かおく
+            - term: 住居
+              match: dwelling
+              item: ja:word:住居:じゅうきょ
+  - key: ja-en:n2:a-day-off:de-ii
+    type: grammar
+    title: '... will do: でいい'
+    status: published
+    items:
+      - ja:grammar:de-ii
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Tea will do.”?
+          options:
+            - text: お茶をいいです。
+            - text: お茶でいいです。
+            - text: お茶にいいです。
+            - text: お茶へいいです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Any time will do.”?
+          options:
+            - text: いつでもいいです。
+            - text: いつがいいですか。
+            - text: いつもいいをです。
+            - text: いつにいいです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This much will do.”?
+          options:
+            - text: これぐらいがいいか。
+            - text: これぐらいをいい。
+            - text: これぐらいでいい。
+            - text: これぐらいにいい。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「あしたでいいですよ。」mean?
+          options:
+            - text: It must be today.
+            - text: Tomorrow will be a fine day.
+            - text: Tomorrow is no good.
+            - text: Tomorrow will be fine.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一人でいいです。」mean, when they ask how many helpers you need?
+          options:
+            - text: One person is not enough.
+            - text: One person will do.
+            - text: I want to be alone.
+            - text: Nobody is needed.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「そのままでいいです。」mean?
+          options:
+            - text: Please change it.
+            - text: It is fine as it is.
+            - text: It is no good like that.
+            - text: Please do it once more.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is「お茶がいいです」different from「お茶でいいです」?
+          options:
+            - text: 'お茶が: tea is good enough. お茶で: I want tea.'
+            - text: 'お茶が: I want tea. お茶で: tea is good enough.'
+            - text: They mean exactly the same.
+            - text: お茶が is rude, お茶で is very polite.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Your host asks what you want to drink. Why take care with「お茶でいいです」?
+          options:
+            - text: It may sound as if you do not really want tea.
+            - text: It is an order.
+            - text: It means that you hate tea.
+            - text: It means that you want everything.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one asks if something will do?
+          options:
+            - text: これでいいですか。
+            - text: これはいくらですか。
+            - text: これがいいのにね。
+            - text: これはだれのですか。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone asks when to give back your book. You are in no hurry. What do you say?
+          options:
+            - text: 来週ではだめだよ。
+            - text: 来週でいいよ。
+            - text: 今すぐがいいよ。
+            - text: 来週もいいの？
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Water will do. (use 水)
+          before: ''
+          after: でいいです。
+          accept:
+            - text: 水
+            - text: みず
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Is this all right?
+          before: これ
+          after: いいですか。
+          accept:
+            - text: で
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A cheap one will do. (use 安い)
+          before: ''
+          after: のでいい。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The day after tomorrow will do. (use あさって)
+          before: ''
+          after: でいいですよ。
+          accept:
+            - text: あさって
+            - text: 明後日
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A short break will do. (use 一休み)
+          before: ''
+          after: でいい。
+          accept:
+            - text: 一休み
+            - text: ひとやすみ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You can sit anywhere.
+          before: 座るのはどこ
+          after: いいです。
+          accept:
+            - text: でも
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Only your name will do. (use 名前)
+          before: ''
+          after: だけでいいです。
+          accept:
+            - text: 名前
+            - text: なまえ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: A pencil will do.
+          before: 鉛筆で
+          after: 。
+          accept:
+            - text: いいです
+            - text: いい
+            - text: 結構です
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A small room will do.
+          answer:
+            text: 小さい部屋でいいです。
+            tiles:
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: で
+                base: だ
+                reading: で
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Will ten o'clock do?
+          answer:
+            text: 十時でいいですか。
+            tiles:
+              - surface: 十時
+                base: 十時
+                reading: じゅうじ
+              - surface: で
+                base: だ
+                reading: で
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Lunch can be bread.
+          answer:
+            text: 昼ご飯はパンでいい。
+            tiles:
+              - surface: 昼ご飯
+                base: 昼ご飯
+                reading: ひるごはん
+              - surface: は
+                base: は
+                reading: は
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: で
+                base: だ
+                reading: で
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A day trip will do.
+          answer:
+            text: 日帰りでいいです。
+            tiles:
+              - surface: 日帰り
+                base: 日帰り
+                reading: ひがえり
+                item: ja:word:日帰り:ひがえり
+              - surface: で
+                base: だ
+                reading: で
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It does not have to be new. An old one will do.
+          answer:
+            text: 古いのでいいです。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: ので
+                base: の
+                reading: ので
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:a-day-off:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:祝日:しゅくじつ
+      - ja:word:祭日:さいじつ
+      - ja:word:前後:ぜんご
+      - ja:word:先程:さきほど
+      - ja:word:先々週:せんせんしゅう
+      - ja:word:先々月:せんせんげつ
+      - ja:word:日にち:ひにち
+      - ja:word:翌日:よくじつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 雑巾
+              match: cleaning cloth
+              item: ja:word:雑巾:ぞうきん
+            - term: 清掃
+              match: cleaning (formal)
+              item: ja:word:清掃:せいそう
+            - term: 掃く
+              match: to sweep
+              item: ja:word:掃く:はく
+            - term: 拭く
+              match: to wipe
+              item: ja:word:拭く:ふく
+            - term: 洗濯機
+              match: washing machine
+              item: ja:word:洗濯機:せんたくき
+  - key: ja-en:n2:a-day-off:kanji-1
+    type: kanji
+    title: Kanji 営 署 骨 翌 祭
+    status: published
+    items:
+      - ja:kanji:営
+      - ja:kanji:署
+      - ja:kanji:骨
+      - ja:kanji:翌
+      - ja:kanji:祭
+  - key: ja-en:n2:a-day-off:semete
+    type: grammar
+    title: 'At least: せめて'
+    status: published
+    items:
+      - ja:grammar:semete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to sleep, at least on Sundays.”?
+          options:
+            - text: せめて日曜日ぐらいは寝たい。
+            - text: せめて日曜日も寝たくない。
+            - text: せいぜい日曜日しか寝たい。
+            - text: せめてに日曜日が寝たい。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please tell me at least your name.”?
+          options:
+            - text: せめて名前だけでも教えてください。
+            - text: せめて名前しか教えてください。
+            - text: せめて名前を教えないでください。
+            - text: せめての名前に教えてください。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I wish I had one more day at least.”?
+          options:
+            - text: せめてあと一日あったからなあ。
+            - text: せめてあと一日あればなあ。
+            - text: せめてあと一日があるそうだ。
+            - text: せめてあと一日もないらしい。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「せめて一度は会いたい。」mean?
+          options:
+            - text: I want to meet them at least once.
+            - text: I have met them only once.
+            - text: I do not want to meet them again.
+            - text: I met them once more.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「せめて電話ぐらいしてよ。」mean?
+          options:
+            - text: Do not call me.
+            - text: You could at least call me.
+            - text: You call me too much.
+            - text: Please call me at once.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「せめて五分だけ休ませて。」mean?
+          options:
+            - text: I rested for only five minutes.
+            - text: Let me rest for five minutes at least.
+            - text: You must not rest for five minutes.
+            - text: Five minutes is too long.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does せめて show?
+          options:
+            - text: The speaker wants nothing.
+            - text: The speaker wants more, but this little is enough.
+            - text: The speaker has more than enough.
+            - text: The speaker is quite sure.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is せめて different from 少なくとも?
+          options:
+            - text: せめて is only for numbers; 少なくとも is only for wishes.
+            - text: せめて means “at most”.
+            - text: せめて has a wish in it; 少なくとも also gives a plain number.
+            - text: There is no difference at all.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What often comes after the noun with せめて?
+          options:
+            - text: ぐらい or だけでも
+            - text: ほど or より
+            - text: ばかり or まで
+            - text: すら or さえも
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your son never cleans his room. What do you say?
+          options:
+            - text: せめて机の上ぐらい汚しなさい。
+            - text: せめて机の上ぐらい片付けなさい。
+            - text: せいぜい机の上しか片付けるな。
+            - text: せめて机の上も片付けるな。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want at least three days off. (use 三日)
+          before: せめて
+          after: は休みたい。
+          accept:
+            - text: 三日
+            - text: みっか
+            - text: ３日
+            - text: 3日
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please drink some water, at least.
+          before: ''
+          after: 水だけでも飲んでください。
+          accept:
+            - text: せめて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I wish they would at least write a letter. (use 手紙)
+          before: せめて
+          after: ぐらい書いてほしい。
+          accept:
+            - text: 手紙
+            - text: てがみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I want to see their face, at least.
+          before: せめて顔
+          after: 見たい。
+          accept:
+            - text: だけでも
+            - text: ぐらい
+            - text: だけは
+            - text: くらい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: On national holidays at least, I want to be with my family. (use 祝日)
+          before: せめて
+          after: ぐらいは家族と一緒にいたい。
+          accept:
+            - text: 祝日
+            - text: しゅくじつ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want to pass, at least this time. (use 今度)
+          before: せめて
+          after: だけは合格したい。
+          accept:
+            - text: 今度
+            - text: こんど
+            - text: 今回
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I wish it were a little warmer, at least. (use もう少し)
+          before: せめて
+          after: 暖かければいいのに。
+          accept:
+            - text: もう少し
+            - text: もうすこし
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please wait until tomorrow, at least.
+          before: ''
+          after: 明日まで待ってください。
+          accept:
+            - text: せめて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to go to the sea at least once a year.
+          answer:
+            text: せめて年に一度は海へ行きたい。
+            tiles:
+              - surface: せめて
+                base: せめて
+                reading: せめて
+              - surface: 年
+                base: 年
+                reading: とし
+                item: ja:word:年:とし
+              - surface: に
+                base: に
+                reading: に
+              - surface: 一度
+                base: 一度
+                reading: いちど
+              - surface: は
+                base: は
+                reading: は
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きたい
+                base: 行く
+                reading: いきたい
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please say sorry, at least.
+          answer:
+            text: せめて謝ってください。
+            tiles:
+              - surface: せめて
+                base: せめて
+                reading: せめて
+              - surface: 謝って
+                base: 謝る
+                reading: あやまって
+                item: ja:word:謝る:あやまる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I want at least one friend.
+          answer:
+            text: せめて一人は友達が欲しい。
+            tiles:
+              - surface: せめて
+                base: せめて
+                reading: せめて
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 欲しい
+                base: 欲しい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to eat breakfast, at least.
+          answer:
+            text: せめて朝ご飯ぐらいは食べたい。
+            tiles:
+              - surface: せめて
+                base: せめて
+                reading: せめて
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: ご飯
+                base: ご飯
+                reading: ごはん
+                item: ja:word:飯:めし
+              - surface: ぐらい
+                base: ぐらい
+                reading: ぐらい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べたい
+                base: 食べる
+                reading: たべたい
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want to take a nap, at least on weekends.
+          answer:
+            text: せめて週末ぐらいは昼寝したい。
+            tiles:
+              - surface: せめて
+                base: せめて
+                reading: せめて
+              - surface: 週末
+                base: 週末
+                reading: しゅうまつ
+                item: ja:word:週末:しゅうまつ
+              - surface: ぐらい
+                base: ぐらい
+                reading: ぐらい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 昼寝したい
+                base: 昼寝する
+                reading: ひるねしたい
+                item: ja:word:昼寝:ひるね
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:a-day-off:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:a-day-off:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ブラウス
+              match: blouse
+              item: ja:word:ブラウス:ブラウス
+            - term: ワンピース
+              match: dress
+              item: ja:word:ワンピース:ワンピース
+            - term: エプロン
+              match: apron
+              item: ja:word:エプロン:エプロン
+            - term: スカーフ
+              match: light scarf
+              item: ja:word:スカーフ:スカーフ
+            - term: マフラー
+              match: warm scarf
+              item: ja:word:マフラー:マフラー
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「定休日」mean?
+          options:
+            - text: the day when a shop opens for the first time
+            - text: the day when everything is cheap
+            - text: the day of the week when a shop is always closed
+            - text: the day when you get paid
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Today is Monday. What day is しあさって?
+          options:
+            - text: Wednesday
+            - text: Thursday
+            - text: Friday
+            - text: Tuesday
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: レインコート
+              match: raincoat
+              item: ja:word:レインコート:レインコート
+            - term: パンツ
+              match: underpants
+              item: ja:word:パンツ:パンツ
+            - term: クリーニング
+              match: dry cleaning
+              item: ja:word:クリーニング:クリーニング
+            - term: ストッキング
+              match: stockings
+              item: ja:word:ストッキング:ストッキング
+            - term: ネックレス
+              match: necklace
+              item: ja:word:ネックレス:ネックレス
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is NOT a holiday?
+          options:
+            - text: 平日
+            - text: 祝日
+            - text: 祭日
+            - text: 定休日
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We made a day trip to the sea.
+          before: 海へ
+          after: で行ってきた。
+          accept:
+            - text: 日帰り
+            - text: ひがえり
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ブローチ
+              match: brooch
+              item: ja:word:ブローチ:ブローチ
+            - term: リボン
+              match: ribbon
+              item: ja:word:リボン:リボン
+            - term: ファスナー
+              match: zipper
+              item: ja:word:ファスナー:ファスナー
+            - term: バンド
+              match: band, strap
+              item: ja:word:バンド:バンド
+            - term: 肌着
+              match: underwear
+              item: ja:word:肌着:はだぎ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let us meet up at the station. (use 待ち合わせる)
+          before: 駅で
+          after: 。
+          accept:
+            - text: 待ち合わせましょう
+            - text: まちあわせましょう
+            - text: 待ち合わせよう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Coffee will do.
+          before: コーヒー
+          after: いいです。
+          accept:
+            - text: で
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かぶせる
+              match: to cover with
+              item: ja:word:かぶせる:かぶせる
+            - term: 和服
+              match: Japanese clothes
+              item: ja:word:和服:わふく
+            - term: 浴衣
+              match: summer kimono
+              item: ja:word:浴衣:ゆかた
+            - term: 足袋
+              match: split-toe socks
+              item: ja:word:足袋:たび
+            - term: 草履
+              match: flat Japanese sandals
+              item: ja:word:草履:ぞうり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I want to rest, at least on Sundays.
+          before: ''
+          after: 日曜日ぐらいは休みたい。
+          accept:
+            - text: せめて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I took the children to an amusement park.
+          answer:
+            text: 子供を遊園地に連れていった。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: を
+                base: を
+                reading: を
+              - surface: 遊園地
+                base: 遊園地
+                reading: ゆうえんち
+                item: ja:word:遊園地:ゆうえんち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 連れていった
+                base: 連れる
+                reading: つれていった
+                item: ja:word:連れる:つれる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下駄
+              match: wooden sandals
+              item: ja:word:下駄:げた
+            - term: 着せる
+              match: to dress (someone)
+              item: ja:word:着せる:きせる
+            - term: 着替え
+              match: change of clothes
+              item: ja:word:着替え:きがえ
+            - term: 風呂敷
+              match: wrapping cloth
+              item: ja:word:風呂敷:ふろしき
+            - term: 縫う
+              match: to sew
+              item: ja:word:縫う:ぬう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The next day, it was fine.
+          answer:
+            text: 翌日は晴れだった。
+            tiles:
+              - surface: 翌日
+                base: 翌日
+                reading: よくじつ
+                item: ja:word:翌日:よくじつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 晴れ
+                base: 晴れ
+                reading: はれ
+                item: ja:word:晴れ:はれ
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “a little while ago” politely?
+          answerLanguage: target
+          accept:
+            - text: 先程
+            - text: さきほど
+            - text: 先ほど

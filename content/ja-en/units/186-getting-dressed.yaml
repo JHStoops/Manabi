@@ -1,0 +1,1126 @@
+# N2 unit 14 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:getting-dressed
+section: ja-en:n2-1
+title: What to wear
+status: published
+lessons:
+  - key: ja-en:n2:getting-dressed:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:ブラウス:ブラウス
+      - ja:word:ワンピース:ワンピース
+      - ja:word:エプロン:エプロン
+      - ja:word:スカーフ:スカーフ
+      - ja:word:マフラー:マフラー
+      - ja:word:レインコート:レインコート
+      - ja:word:パンツ:パンツ
+      - ja:word:クリーニング:クリーニング
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 家屋
+              match: house, building
+              item: ja:word:家屋:かおく
+            - term: 住居
+              match: dwelling
+              item: ja:word:住居:じゅうきょ
+            - term: マンション
+              match: apartment building
+              item: ja:word:マンション:マンション
+            - term: 団地
+              match: housing complex
+              item: ja:word:団地:だんち
+            - term: 別荘
+              match: vacation home
+              item: ja:word:別荘:べっそう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 寮
+              match: dormitory
+              item: ja:word:寮:りょう
+            - term: ろうそく
+              match: candle
+              item: ja:word:ろうそく:ろうそく
+            - term: 瓦
+              match: roof tile
+              item: ja:word:瓦:かわら
+            - term: 垣根
+              match: hedge, fence
+              item: ja:word:垣根:かきね
+            - term: 屋外
+              match: outdoors
+              item: ja:word:屋外:おくがい
+  - key: ja-en:n2:getting-dressed:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ストッキング:ストッキング
+      - ja:word:ネックレス:ネックレス
+      - ja:word:ブローチ:ブローチ
+      - ja:word:リボン:リボン
+      - ja:word:ファスナー:ファスナー
+      - ja:word:バンド:バンド
+      - ja:word:肌着:はだぎ
+      - ja:word:かぶせる:かぶせる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貸家
+              match: house for rent
+              item: ja:word:貸家:かしや
+            - term: 家主
+              match: landlord
+              item: ja:word:家主:やぬし
+            - term: れんが
+              match: brick
+              item: ja:word:れんが:れんが
+            - term: 便所
+              match: toilet
+              item: ja:word:便所:べんじょ
+            - term: 座敷
+              match: tatami room
+              item: ja:word:座敷:ざしき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 煙突
+              match: chimney
+              item: ja:word:煙突:えんとつ
+            - term: 裏口
+              match: back door
+              item: ja:word:裏口:うらぐち
+            - term: 物置
+              match: storeroom
+              item: ja:word:物置:ものおき
+            - term: 車庫
+              match: garage
+              item: ja:word:車庫:しゃこ
+            - term: 手洗い
+              match: hand washing, restroom
+              item: ja:word:手洗い:てあらい
+  - key: ja-en:n2:getting-dressed:muke
+    type: grammar
+    title: 'Made for: 向け'
+    status: published
+    items:
+      - ja:grammar:muke
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a program for children.”?
+          options:
+            - text: これは子供を向けの番組だ。
+            - text: これは子供が向け番組だ。
+            - text: これは子供向けの番組だ。
+            - text: これは子供に向けの番組をだ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This car is made for America.”?
+          options:
+            - text: この車はアメリカを向けだ。
+            - text: この車はアメリカの向けるだ。
+            - text: この車はアメリカで向けだ。
+            - text: この車はアメリカ向けだ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We sell clothes for women.”?
+          options:
+            - text: 女性向けな服が売っています。
+            - text: 女性の向けは服を売っています。
+            - text: 女性向けの服を売っています。
+            - text: 女性へ向けの服に売っています。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「若い人向けの雑誌」mean?
+          options:
+            - text: a magazine made by young people
+            - text: a magazine about old people
+            - text: a magazine that young people hate
+            - text: a magazine made for young people
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「外国人向けに書かれた本」mean?
+          options:
+            - text: a book written for foreigners
+            - text: a book written by foreigners
+            - text: a book about foreigners
+            - text: a book written in a foreign language
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「これは家庭向けの洗濯機です。」mean?
+          options:
+            - text: This is a washing machine for home use.
+            - text: This is a washing machine for factories.
+            - text: This washing machine was made at home.
+            - text: This washing machine is too big for a home.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does 向け say about a thing?
+          options:
+            - text: who made it
+            - text: where it was found
+            - text: how old it is
+            - text: who it is made for
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: A dish made for adults turns out to suit children too. What do you say of it?
+          options:
+            - text: 子供向けだ
+            - text: 子供抜きだ
+            - text: 子供向きだ
+            - text: 子供だけだ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes after 向け before a verb, as in “made for children”?
+          options:
+            - text: を
+            - text: に
+            - text: が
+            - text: から
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You want a book that is made for people who are learning Japanese. Which one do you take?
+          options:
+            - text: 日本語の先生向けの本
+            - text: 日本語を知らない人が書いた本
+            - text: 日本語を習う人向けの本
+            - text: 日本人向けの英語の本
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is a movie for adults. (use 大人)
+          before: これは
+          after: 向けの映画だ。
+          accept:
+            - text: 大人
+            - text: おとな
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They make toys for small children.
+          before: 小さい子供
+          after: のおもちゃを作っている。
+          accept:
+            - text: 向け
+            - text: むけ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This room is for students. (use 学生)
+          before: この部屋は
+          after: 向けです。
+          accept:
+            - text: 学生
+            - text: がくせい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This product is made for foreign countries. (use 外国)
+          before: この製品は
+          after: 向けに作られた。
+          accept:
+            - text: 外国
+            - text: がいこく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They write novels for women. (use 女性)
+          before: 彼は
+          after: 向けの小説を書いている。
+          accept:
+            - text: 女性
+            - text: じょせい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This dictionary was made for elementary school students.
+          before: この辞書は小学生向け
+          after: 作られた。
+          accept:
+            - text: に
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is a game for families.
+          before: 家族
+          after: のゲームです。
+          accept:
+            - text: 向け
+            - text: むけ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This is a class for beginners. It is easy.
+          before: これは初めての人向け
+          after: クラスです。易しいですよ。
+          accept:
+            - text: の
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I bought a book for children.
+          answer:
+            text: 子供向けの本を買った。
+            tiles:
+              - surface: 子供向け
+                base: 子供向け
+                reading: こどもむけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This news is for foreigners.
+          answer:
+            text: このニュースは外国人向けだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ニュース
+                base: ニュース
+                reading: にゅーす
+                item: ja:word:ニュース:ニュース
+              - surface: は
+                base: は
+                reading: は
+              - surface: 外国人向け
+                base: 外国人向け
+                reading: がいこくじんむけ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They make shoes for men.
+          answer:
+            text: 男性向けの靴を作っている。
+            tiles:
+              - surface: 男性向け
+                base: 男性向け
+                reading: だんせいむけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作っている
+                base: 作る
+                reading: つくっている
+                item: ja:word:作る:つくる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This menu is for people who do not eat meat.
+          answer:
+            text: このメニューは肉を食べない人向けだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: メニュー
+                base: メニュー
+                reading: めにゅー
+                item: ja:word:メニュー:メニュー
+              - surface: は
+                base: は
+                reading: は
+              - surface: 肉
+                base: 肉
+                reading: にく
+                item: ja:word:肉:にく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べない
+                base: 食べる
+                reading: たべない
+                item: ja:word:食べる:たべる
+              - surface: 人向け
+                base: 人向け
+                reading: ひとむけ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There is also a dress for children.
+          answer:
+            text: 子供向けのワンピースもあります。
+            tiles:
+              - surface: 子供向け
+                base: 子供向け
+                reading: こどもむけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ワンピース
+                base: ワンピース
+                reading: わんぴーす
+                item: ja:word:ワンピース:ワンピース
+              - surface: も
+                base: も
+                reading: も
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:getting-dressed:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:和服:わふく
+      - ja:word:浴衣:ゆかた
+      - ja:word:足袋:たび
+      - ja:word:草履:ぞうり
+      - ja:word:下駄:げた
+      - ja:word:着せる:きせる
+      - ja:word:着替え:きがえ
+      - ja:word:風呂敷:ふろしき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 床の間
+              match: alcove (in a tatami room)
+              item: ja:word:床の間:とこのま
+            - term: ふすま
+              match: sliding door (thick paper)
+              item: ja:word:ふすま:ふすま
+            - term: 障子
+              match: paper sliding screen
+              item: ja:word:障子:しょうじ
+            - term: 客間
+              match: guest room
+              item: ja:word:客間:きゃくま
+            - term: 雨戸
+              match: storm shutter
+              item: ja:word:雨戸:あまど
+  - key: ja-en:n2:getting-dressed:kanji-1
+    type: kanji
+    title: Kanji 浴 億 札 替 袋
+    status: published
+    items:
+      - ja:kanji:浴
+      - ja:kanji:億
+      - ja:kanji:札
+      - ja:kanji:替
+      - ja:kanji:袋
+  - key: ja-en:n2:getting-dressed:wa-ni-kagiru
+    type: grammar
+    title: 'Nothing beats: は～に限る'
+    status: published
+    items:
+      - ja:grammar:wa-ni-kagiru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In summer, nothing beats cold beer.”?
+          options:
+            - text: 夏は冷たいビールを限る。
+            - text: 夏は冷たいビールが限る。
+            - text: 夏は冷たいビールに限る。
+            - text: 夏は冷たいビールで限る。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When you are tired, it is best to sleep.”?
+          options:
+            - text: 疲れたときは、寝るに限る。
+            - text: 疲れたときは、寝てに限る。
+            - text: 疲れたときは、寝たに限る。
+            - text: 疲れたときは、寝るを限る。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “On a cold day, nothing beats a hot bath.”?
+          options:
+            - text: 寒い日は、熱いお風呂しか限る。
+            - text: 寒い日は、熱いお風呂が限る。
+            - text: 寒い日は、熱いお風呂へ限る。
+            - text: 寒い日は、熱いお風呂に限る。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「旅行は一人に限る。」mean?
+          options:
+            - text: Only one person may travel.
+            - text: Traveling alone is best.
+            - text: I have traveled only once.
+            - text: I do not want to travel alone.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「風邪のときは、休むに限る。」mean?
+          options:
+            - text: You may rest only when you have a cold.
+            - text: When you have a cold, rest is the best thing.
+            - text: You cannot rest when you have a cold.
+            - text: When you rest, you catch a cold.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「危ない所へは行かないに限る。」mean?
+          options:
+            - text: It is best not to go to dangerous places.
+            - text: You can go only to dangerous places.
+            - text: Dangerous places are the best.
+            - text: I never go anywhere.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Whose opinion is it?
+          options:
+            - text: a doctor's only
+            - text: the law's
+            - text: the speaker's own
+            - text: nobody's
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In「お一人様一つに限ります」on a sign, what does に限る mean?
+          options:
+            - text: It is the best.
+            - text: It is not allowed.
+            - text: It is free.
+            - text: It is limited to that.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning to 夏は海に限る?
+          options:
+            - text: 夏は海が一番だ
+            - text: 夏は海だけがない
+            - text: 夏でも海へ行かない
+            - text: 夏しか海へ行けない
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks what to drink after a bath. You love milk. What do you say?
+          options:
+            - text: お風呂の後は牛乳に限らないよ。
+            - text: お風呂の後は牛乳も飲めないよ。
+            - text: お風呂の後は牛乳に限るよ。
+            - text: お風呂の後は牛乳抜きだよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: On a hot day, nothing beats a cold bath. (use 暑い)
+          before: ''
+          after: 日は、冷たいお風呂に限る。
+          accept:
+            - text: 暑い
+            - text: あつい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For fish, nothing beats sashimi. (use 刺身)
+          before: 魚は
+          after: に限る。
+          accept:
+            - text: 刺身
+            - text: さしみ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When you are sad, it is best to cry. (use 泣く)
+          before: 悲しいときは、
+          after: に限る。
+          accept:
+            - text: 泣く
+            - text: なく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: For breakfast, nothing beats rice.
+          before: 朝はご飯
+          after: 。
+          accept:
+            - text: に限る
+            - text: に限ります
+            - text: にかぎる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is best not to say anything. (use 言う)
+          before: 何も
+          after: に限る。
+          accept:
+            - text: 言わない
+            - text: いわない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: In winter, nothing beats wool. (use ウール)
+          before: 冬は
+          after: に限る。
+          accept:
+            - text: ウール
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When it is raining, it is best to be at home. (use いる)
+          before: 雨の日は家に
+          after: に限る。
+          accept:
+            - text: いる
+            - text: 居る
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: For the summer festival, nothing beats a yukata. (use 浴衣)
+          before: 夏祭りは
+          after: に限る。
+          accept:
+            - text: 浴衣
+            - text: ゆかた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In spring, nothing beats cherry blossoms.
+          answer:
+            text: 春は桜に限る。
+            tiles:
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: は
+                base: は
+                reading: は
+              - surface: 桜
+                base: 桜
+                reading: さくら
+                item: ja:word:桜:さくら
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限る
+                base: 限る
+                reading: かぎる
+                item: ja:word:限る:かぎる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When you are sleepy, it is best to sleep.
+          answer:
+            text: 眠いときは寝るに限る。
+            tiles:
+              - surface: 眠い
+                base: 眠い
+                reading: ねむい
+                item: ja:word:眠い:ねむい
+              - surface: とき
+                base: とき
+                reading: とき
+                item: ja:word:時:とき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限る
+                base: 限る
+                reading: かぎる
+                item: ja:word:限る:かぎる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: For a present, nothing beats flowers.
+          answer:
+            text: プレゼントは花に限る。
+            tiles:
+              - surface: プレゼント
+                base: プレゼント
+                reading: ぷれぜんと
+                item: ja:word:プレゼント:プレゼント
+              - surface: は
+                base: は
+                reading: は
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限る
+                base: 限る
+                reading: かぎる
+                item: ja:word:限る:かぎる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: For travel, nothing beats the train.
+          answer:
+            text: 旅行は電車に限る。
+            tiles:
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限る
+                base: 限る
+                reading: かぎる
+                item: ja:word:限る:かぎる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is best to do homework early.
+          answer:
+            text: 宿題は早くやるに限る。
+            tiles:
+              - surface: 宿題
+                base: 宿題
+                reading: しゅくだい
+                item: ja:word:宿題:しゅくだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: やる
+                base: やる
+                reading: やる
+                item: ja:word:やる:やる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限る
+                base: 限る
+                reading: かぎる
+                item: ja:word:限る:かぎる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:getting-dressed:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:getting-dressed:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 縫う
+              match: to sew
+              item: ja:word:縫う:ぬう
+            - term: 編む
+              match: to knit
+              item: ja:word:編む:あむ
+            - term: 編み物
+              match: knitting
+              item: ja:word:編み物:あみもの
+            - term: 裁縫
+              match: sewing, needlework
+              item: ja:word:裁縫:さいほう
+            - term: ミシン
+              match: sewing machine
+              item: ja:word:ミシン:ミシン
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you wear on a cold day around your neck?
+          options:
+            - text: マフラー
+            - text: 足袋
+            - text: 下駄
+            - text: ブローチ
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you wear at a summer festival?
+          options:
+            - text: 浴衣
+            - text: エプロン
+            - text: レインコート
+            - text: 毛皮
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毛糸
+              match: knitting wool
+              item: ja:word:毛糸:けいと
+            - term: 羊毛
+              match: sheep's wool
+              item: ja:word:羊毛:ようもう
+            - term: カバー
+              match: cover
+              item: ja:word:カバー:カバー
+            - term: ウール
+              match: wool (cloth)
+              item: ja:word:ウール:ウール
+            - term: ナイロン
+              match: nylon
+              item: ja:word:ナイロン:ナイロン
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which ones do you wear on your feet?
+          options:
+            - text: ネックレス
+            - text: スカーフ
+            - text: リボン
+            - text: 草履
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I brought a change of clothes.
+          before: ''
+          after: を持ってきた。
+          accept:
+            - text: 着替え
+            - text: きがえ
+            - text: 着替
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毛皮
+              match: fur
+              item: ja:word:毛皮:けがわ
+            - term: 無地
+              match: plain, without a pattern
+              item: ja:word:無地:むじ
+            - term: 縞
+              match: stripe
+              item: ja:word:縞:しま
+            - term: 紺
+              match: navy blue
+              item: ja:word:紺:こん
+            - term: 紫
+              match: purple
+              item: ja:word:紫:むらさき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I put the child's clothes on. (use 着せる)
+          before: 子供に服を
+          after: 。
+          accept:
+            - text: 着せた
+            - text: きせた
+            - text: 着せました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a book for children.
+          before: これは子供
+          after: の本だ。
+          accept:
+            - text: 向け
+            - text: むけ
+            - text: 向き
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ダブル
+              match: double
+              item: ja:word:ダブル:ダブル
+            - term: ほどく
+              match: to untie
+              item: ja:word:ほどく:ほどく
+            - term: くるむ
+              match: to wrap up
+              item: ja:word:くるむ:くるむ
+            - term: 寸法
+              match: measurements
+              item: ja:word:寸法:すんぽう
+            - term: そろばん
+              match: abacus
+              item: ja:word:そろばん:そろばん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In summer, nothing beats the sea.
+          before: 夏は海
+          after: 。
+          accept:
+            - text: に限る
+            - text: に限ります
+            - text: にかぎる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I took my coat to the cleaner's.
+          answer:
+            text: コートをクリーニングに出した。
+            tiles:
+              - surface: コート
+                base: コート
+                reading: こーと
+                item: ja:word:コート:コート
+              - surface: を
+                base: を
+                reading: を
+              - surface: クリーニング
+                base: クリーニング
+                reading: くりーにんぐ
+                item: ja:word:クリーニング:クリーニング
+              - surface: に
+                base: に
+                reading: に
+              - surface: 出した
+                base: 出す
+                reading: だした
+                item: ja:word:出す:だす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はめる
+              match: to put on (a ring), to fit in
+              item: ja:word:はめる:はめる
+            - term: 巻く
+              match: to wind, to roll
+              item: ja:word:巻く:まく
+            - term: つるす
+              match: to hang
+              item: ja:word:つるす:つるす
+            - term: 味わう
+              match: to taste, to enjoy
+              item: ja:word:味わう:あじわう
+            - term: 刺身
+              match: sliced raw fish
+              item: ja:word:刺身:さしみ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She is wearing a red dress.
+          answer:
+            text: 彼女は赤いワンピースを着ている。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 赤い
+                base: 赤い
+                reading: あかい
+                item: ja:word:赤い:あかい
+              - surface: ワンピース
+                base: ワンピース
+                reading: わんぴーす
+                item: ja:word:ワンピース:ワンピース
+              - surface: を
+                base: を
+                reading: を
+              - surface: 着ている
+                base: 着る
+                reading: きている
+                item: ja:word:着る:きる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “zipper”?
+          answerLanguage: target
+          accept:
+            - text: ファスナー

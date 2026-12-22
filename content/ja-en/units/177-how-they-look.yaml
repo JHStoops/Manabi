@@ -1,0 +1,1076 @@
+# N2 unit 5 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:how-they-look
+section: ja-en:n2-1
+title: How they look
+status: published
+lessons:
+  - key: ja-en:n2:how-they-look:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:おしゃれ:おしゃれ
+      - ja:word:スマート:スマート
+      - ja:word:派手:はで
+      - ja:word:地味:じみ
+      - ja:word:下品:げひん
+      - ja:word:醜い:みにくい
+      - ja:word:艶:つや
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 振る
+              match: to wave, shake
+              item: ja:word:振る:ふる
+            - term: 経つ
+              match: to pass (time)
+              item: ja:word:経つ:たつ
+            - term: 一生
+              match: whole life
+              item: ja:word:一生:いっしょう
+            - term: 浮かぶ
+              match: to float
+              item: ja:word:浮かぶ:うかぶ
+            - term: 方々
+              match: people (polite)
+              item: ja:word:方々:かたがた
+  - key: ja-en:n2:how-they-look:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:青白い:あおじろい
+      - ja:word:白髪:しらが
+      - ja:word:瞳:ひとみ
+      - ja:word:まぶた:まぶた
+      - ja:word:唇:くちびる
+      - ja:word:肘:ひじ
+      - ja:word:美容:びよう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物音
+              match: sound, noise
+              item: ja:word:物音:ものおと
+            - term: 叶う
+              match: to come true (wish)
+              item: ja:word:叶う:かなう
+            - term: 真実
+              match: truth
+              item: ja:word:真実:しんじつ
+            - term: 本気
+              match: seriousness
+              item: ja:word:本気:ほんき
+            - term: 信用
+              match: trust, credit
+              item: ja:word:信用:しんよう
+  - key: ja-en:n2:how-they-look:to-mirareru
+    type: grammar
+    title: 'Is believed to: とみられる'
+    status: published
+    items:
+      - ja:grammar:to-mirareru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The price is expected to go up.”?
+          options:
+            - text: ねだんは上がるとみられる。
+            - text: ねだんは上がるにみられる。
+            - text: ねだんは上がってみられる。
+            - text: ねだんは上がるをみられる。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The cause is believed to be a cigarette.”?
+          options:
+            - text: 原因はたばことみられる。
+            - text: 原因はたばこがみられる。
+            - text: 原因はたばこをみられる。
+            - text: 原因はたばこへみられる。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They are believed to have run away abroad.”?
+          options:
+            - text: 犯人は外国へ逃げてみられている。
+            - text: 犯人は外国へ逃げたとみられている。
+            - text: 犯人は外国へ逃げようみられている。
+            - text: 犯人は外国へ逃げたをみられている。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「雨は明日まで続くとみられる。」mean?
+          options:
+            - text: We can see the rain until tomorrow.
+            - text: The rain stopped yesterday.
+            - text: The rain is expected to go on until tomorrow.
+            - text: I want to see the rain tomorrow.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「事故でけがをしたのは五人とみられます。」mean?
+          options:
+            - text: Five people saw the accident.
+            - text: Five people are believed to have been hurt in the accident.
+            - text: Five people caused the accident.
+            - text: Five people were looked at after the accident.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この絵は百年前のものとみられている。」mean?
+          options:
+            - text: This picture is thought to be a hundred years old.
+            - text: People have looked at this picture for a hundred years.
+            - text: This picture will last a hundred years.
+            - text: You can see a hundred pictures here.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where do you often find とみられる?
+          options:
+            - text: in talk between small children
+            - text: in songs for babies
+            - text: in the news
+            - text: on a menu
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Whose view does it give?
+          options:
+            - text: only that of the speaker
+            - text: that of the listener
+            - text: that of experts, the police and so on
+            - text: that of nobody
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one has a similar meaning?
+          options:
+            - text: と考えられる
+            - text: ておく
+            - text: てもいい
+            - text: ばよかった
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is about something that you can see?
+          options:
+            - text: 犯人は男とみられる。
+            - text: 事故の原因は雪とみられる。
+            - text: ねだんは下がるとみられる。
+            - text: ここから海が見られる。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The job is expected to take three years. (use かかる)
+          before: 仕事は三年
+          after: とみられる。
+          accept:
+            - text: かかる
+            - text: 掛かる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The criminal is believed to be a young man.
+          before: 犯人は若い男
+          after: みられる。
+          accept:
+            - text: と
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The number of people is expected to go down. (use 減る)
+          before: 人口は
+          after: とみられている。
+          accept:
+            - text: 減る
+            - text: へる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The fire is believed to have started in the kitchen. (use 始まる)
+          before: 火事は台所から
+          after: とみられる。
+          accept:
+            - text: 始まった
+            - text: はじまった
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are believed to be still in this town. (use いる)
+          before: 彼はまだこの町に
+          after: とみられる。
+          accept:
+            - text: いる
+            - text: 居る
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is expected that many people will vote for it. (use 賛成する)
+          before: 多くの人が
+          after: とみられる。
+          accept:
+            - text: 賛成する
+            - text: さんせいする
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The letter is thought to be a real one. (use 本物)
+          before: その手紙は
+          after: とみられている。
+          accept:
+            - text: 本物
+            - text: ほんもの
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The cause is believed to be the snow. (use 雪)
+          before: 事故の原因は
+          after: とみられる。
+          accept:
+            - text: 雪
+            - text: ゆき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Prices are expected to go up.
+          answer:
+            text: 物価は上がるとみられる。
+            tiles:
+              - surface: 物価
+                base: 物価
+                reading: ぶっか
+                item: ja:word:物価:ぶっか
+              - surface: は
+                base: は
+                reading: は
+              - surface: 上がる
+                base: 上がる
+                reading: あがる
+                item: ja:word:上がる:あがる
+              - surface: と
+                base: と
+                reading: と
+              - surface: みられる
+                base: みる
+                reading: みられる
+                item: ja:word:見る:みる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The criminal is believed to be a woman.
+          answer:
+            text: 犯人は女性とみられる。
+            tiles:
+              - surface: 犯人
+                base: 犯人
+                reading: はんにん
+                item: ja:word:犯人:はんにん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 女性
+                base: 女性
+                reading: じょせい
+                item: ja:word:女性:じょせい
+              - surface: と
+                base: と
+                reading: と
+              - surface: みられる
+                base: みる
+                reading: みられる
+                item: ja:word:見る:みる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The snow is expected to go on until tonight.
+          answer:
+            text: 雪は今夜まで続くとみられる。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 今夜
+                base: 今夜
+                reading: こんや
+                item: ja:word:今夜:こんや
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 続く
+                base: 続く
+                reading: つづく
+                item: ja:word:続く:つづく
+              - surface: と
+                base: と
+                reading: と
+              - surface: みられる
+                base: みる
+                reading: みられる
+                item: ja:word:見る:みる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The meeting is expected to go on until evening.
+          answer:
+            text: 会議は夕方まで続くとみられる。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夕方
+                base: 夕方
+                reading: ゆうがた
+                item: ja:word:夕方:ゆうがた
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 続く
+                base: 続く
+                reading: つづく
+                item: ja:word:続く:つづく
+              - surface: と
+                base: と
+                reading: と
+              - surface: みられる
+                base: みる
+                reading: みられる
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The cause is believed to be the wind.
+          answer:
+            text: 原因は風とみられる。
+            tiles:
+              - surface: 原因
+                base: 原因
+                reading: げんいん
+                item: ja:word:原因:げんいん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: と
+                base: と
+                reading: と
+              - surface: みられる
+                base: みる
+                reading: みられる
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:how-they-look:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:若々しい:わかわかしい
+      - ja:word:みっともない:みっともない
+      - ja:word:見かけ:みかけ
+      - ja:word:姿勢:しせい
+      - ja:word:口紅:くちべに
+      - ja:word:香水:こうすい
+      - ja:word:モダン:モダン
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 信頼
+              match: reliance, trust
+              item: ja:word:信頼:しんらい
+            - term: 記入
+              match: filling in
+              item: ja:word:記入:きにゅう
+            - term: 署名
+              match: signature
+              item: ja:word:署名:しょめい
+            - term: 書類
+              match: documents
+              item: ja:word:書類:しょるい
+            - term: 氏
+              match: Mr., Ms. (formal)
+              item: ja:word:氏:し
+  - key: ja-en:n2:how-they-look:kanji-1
+    type: kanji
+    title: Kanji 府 勢 香 浅 紅
+    status: published
+    items:
+      - ja:kanji:府
+      - ja:kanji:勢
+      - ja:kanji:香
+      - ja:kanji:浅
+      - ja:kanji:紅
+  - key: ja-en:n2:how-they-look:muki
+    type: grammar
+    title: 'Suited to, facing: 向き'
+    status: published
+    items:
+      - ja:grammar:muki
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This book is suited to children.”?
+          options:
+            - text: この本は子供の向きをだ。
+            - text: この本は子供向きだ。
+            - text: この本は子供に向きをする。
+            - text: この本を子供向きがある。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I want a room that faces south.”?
+          options:
+            - text: 南向きを部屋が欲しい。
+            - text: 南が向き部屋が欲しい。
+            - text: 南に向きな部屋が欲しい。
+            - text: 南向きの部屋が欲しい。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “These shoes are right for summer.”?
+          options:
+            - text: この靴は夏が向きをだ。
+            - text: この靴は夏を向きに。
+            - text: この靴の向きは夏にする。
+            - text: この靴は夏向きだ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この料理はお年寄り向きです。」mean?
+          options:
+            - text: An old person made this dish.
+            - text: This dish suits old people.
+            - text: Old people cannot eat this dish.
+            - text: This dish is very old.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「北向きの窓」mean?
+          options:
+            - text: a window from the north
+            - text: a window that is closed in the north
+            - text: a window suited to a tall person
+            - text: a window that faces north
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼の性格は先生向きだ。」mean?
+          options:
+            - text: They do not like teachers.
+            - text: They face the teacher.
+            - text: They have the right character for a teacher.
+            - text: Their teacher has a good character.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes before 向き?
+          options:
+            - text: a verb in the て-form
+            - text: a noun with を
+            - text: a sentence with から
+            - text: a noun, without の
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is 向き different from 向け?
+          options:
+            - text: '向き: it is made for them. 向け: it is bad for them.'
+            - text: 向き is for people, 向け is for places.
+            - text: '向き: it happens to suit them. 向け: it is made for them.'
+            - text: They are opposites.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「前向きな人」mean?
+          options:
+            - text: a positive person
+            - text: a person in front
+            - text: an old-fashioned person
+            - text: a person who looks back
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You want to climb a mountain with small children. Which one do you choose?
+          options:
+            - text: プロ向きの山
+            - text: 子供向きの山
+            - text: 北向きの山
+            - text: 冬向きの山
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This coat is right for spring. (use 春)
+          before: このコートは
+          after: 向きだ。
+          accept:
+            - text: 春
+            - text: はる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The room faces east. (use 東)
+          before: 部屋は
+          after: 向きです。
+          accept:
+            - text: 東
+            - text: ひがし
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This movie is not suited to children.
+          before: この映画は子供
+          after: ではない。
+          accept:
+            - text: 向き
+            - text: むき
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This job suits young people. (use 若い人)
+          before: この仕事は
+          after: 向きだ。
+          accept:
+            - text: 若い人
+            - text: わかいひと
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: These showy clothes suit young people.
+          before: この派手な服は若い人
+          after: だ。
+          accept:
+            - text: 向き
+            - text: むき
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Is there a bag suited to women? (use 女性)
+          before: ''
+          after: 向きのかばんはありますか。
+          accept:
+            - text: 女性
+            - text: じょせい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Rooms that face south are warm.
+          before: 南向き
+          after: 部屋は暖かい。
+          accept:
+            - text: の
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This is a game for two. It suits a rainy day. (use 雨の日)
+          before: これは二人でするゲームだ。
+          after: 向きだ。
+          accept:
+            - text: 雨の日
+            - text: あめのひ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This house faces south.
+          answer:
+            text: この家は南向きだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 南向き
+                base: 南向き
+                reading: みなみむき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This plain color suits men.
+          answer:
+            text: この地味な色は男性向きだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 地味
+                base: 地味
+                reading: じみ
+                item: ja:word:地味:じみ
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 男性向き
+                base: 男性向き
+                reading: だんせいむき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am looking for a book that suits children.
+          answer:
+            text: 子供向きの本を探している。
+            tiles:
+              - surface: 子供向き
+                base: 子供向き
+                reading: こどもむき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 探している
+                base: 探す
+                reading: さがしている
+                item: ja:word:探す:さがす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This cloth is right for winter.
+          answer:
+            text: この布は冬向きだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 布
+                base: 布
+                reading: ぬの
+                item: ja:word:布:ぬの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 冬向き
+                base: 冬向き
+                reading: ふゆむき
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My room faces west.
+          answer:
+            text: 私の部屋は西向きです。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: は
+                base: は
+                reading: は
+              - surface: 西向き
+                base: 西向き
+                reading: にしむき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:how-they-look:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:how-they-look:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 素直
+              match: honest and gentle
+              item: ja:word:素直:すなお
+            - term: おとなしい
+              match: quiet, well-behaved
+              item: ja:word:おとなしい:おとなしい
+            - term: 朗らか
+              match: cheerful
+              item: ja:word:朗らか:ほがらか
+            - term: 頼もしい
+              match: reliable
+              item: ja:word:頼もしい:たのもしい
+            - term: そそっかしい
+              match: careless, hasty
+              item: ja:word:そそっかしい:そそっかしい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which color is 派手?
+          options:
+            - text: bright pink
+            - text: gray
+            - text: light brown
+            - text: dark blue
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「みっともないことをするな。」mean?
+          options:
+            - text: Do not do anything shameful.
+            - text: Do not do anything expensive.
+            - text: Do something great.
+            - text: Do not do it alone.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: だらしない
+              match: sloppy
+              item: ja:word:だらしない:だらしない
+            - term: 勇ましい
+              match: brave
+              item: ja:word:勇ましい:いさましい
+            - term: 威張る
+              match: to act big
+              item: ja:word:威張る:いばる
+            - term: 性質
+              match: nature, character
+              item: ja:word:性質:せいしつ
+            - term: ずうずうしい
+              match: shameless, cheeky
+              item: ja:word:ずうずうしい:ずうずうしい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one do you put on your lips?
+          options:
+            - text: 香水
+            - text: 白髪
+            - text: 口紅
+            - text: 姿勢
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please sit with good posture. (use 姿勢)
+          before: いい
+          after: で座ってください。
+          accept:
+            - text: 姿勢
+            - text: しせい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 厚かましい
+              match: impudent
+              item: ja:word:厚かましい:あつかましい
+            - term: 生意気
+              match: cocky
+              item: ja:word:生意気:なまいき
+            - term: 意地悪
+              match: mean, nasty
+              item: ja:word:意地悪:いじわる
+            - term: ずるい
+              match: sly, unfair
+              item: ja:word:ずるい:ずるい
+            - term: しつこい
+              match: persistent
+              item: ja:word:しつこい:しつこい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My father's gray hair has increased.
+          before: 父は
+          after: が増えた。
+          accept:
+            - text: 白髪
+            - text: しらが
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The cause is believed to be the fire.
+          before: 原因は火事
+          after: みられる。
+          accept:
+            - text: と
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: くどい
+              match: long-winded
+              item: ja:word:くどい:くどい
+            - term: 強気
+              match: confident, bold
+              item: ja:word:強気:つよき
+            - term: のんき
+              match: easygoing
+              item: ja:word:のんき:のんき
+            - term: 謙虚
+              match: modest
+              item: ja:word:謙虚:けんきょ
+            - term: 謙遜
+              match: being humble
+              item: ja:word:謙遜:けんそん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This book is suited to elementary school students.
+          before: この本は小学生
+          after: だ。
+          accept:
+            - text: 向き
+            - text: むき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not judge people by how they look.
+          answer:
+            text: 人を見かけで判断してはいけない。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見かけ
+                base: 見かけ
+                reading: みかけ
+                item: ja:word:見かけ:みかけ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 判断して
+                base: 判断する
+                reading: はんだんして
+                item: ja:word:判断:はんだん
+              - surface: は
+                base: は
+                reading: は
+              - surface: いけない
+                base: いける
+                reading: いけない
+                item: ja:word:いけない:いけない
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 率直
+              match: frank
+              item: ja:word:率直:そっちょく
+            - term: 純情
+              match: pure-hearted
+              item: ja:word:純情:じゅんじょう
+            - term: 純粋
+              match: pure, genuine
+              item: ja:word:純粋:じゅんすい
+            - term: 偉い
+              match: great, admirable
+              item: ja:word:偉い:えらい
+            - term: 消極的
+              match: passive
+              item: ja:word:消極的:しょうきょくてき
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My mother looks young. She is youthful.
+          answer:
+            text: 母はとても若々しい。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 若々しい
+                base: 若々しい
+                reading: わかわかしい
+                item: ja:word:若々しい:わかわかしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “elbow”?
+          answerLanguage: target
+          accept:
+            - text: 肘
+            - text: ひじ

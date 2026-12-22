@@ -1,0 +1,1181 @@
+# N2 unit 12 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:good-taste
+section: ja-en:n2-1
+title: A matter of taste
+status: published
+lessons:
+  - key: ja-en:n2:good-taste:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:味わう:あじわう
+      - ja:word:刺身:さしみ
+      - ja:word:うどん:うどん
+      - ja:word:餅:もち
+      - ja:word:汁:しる
+      - ja:word:おかず:おかず
+      - ja:word:おやつ:おやつ
+      - ja:word:おかわり:おかわり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 内科
+              match: internal medicine
+              item: ja:word:内科:ないか
+            - term: 外科
+              match: surgery (department)
+              item: ja:word:外科:げか
+            - term: 診断
+              match: diagnosis
+              item: ja:word:診断:しんだん
+            - term: 診る
+              match: to examine (a patient)
+              item: ja:word:診る:みる
+            - term: 治す
+              match: to cure
+              item: ja:word:治す:なおす
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不潔
+              match: unclean
+              item: ja:word:不潔:ふけつ
+            - term: 包帯
+              match: bandage
+              item: ja:word:包帯:ほうたい
+            - term: 薬品
+              match: drug, chemical
+              item: ja:word:薬品:やくひん
+            - term: 薬局
+              match: pharmacy
+              item: ja:word:薬局:やっきょく
+            - term: 看病
+              match: nursing (a sick person)
+              item: ja:word:看病:かんびょう
+  - key: ja-en:n2:good-taste:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:酢:す
+      - ja:word:胡椒:こしょう
+      - ja:word:食塩:しょくえん
+      - ja:word:調味料:ちょうみりょう
+      - ja:word:塩辛い:しおからい
+      - ja:word:すっぱい:すっぱい
+      - ja:word:冷凍:れいとう
+      - ja:word:メニュー:メニュー
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 吐き気
+              match: nausea
+              item: ja:word:吐き気:はきけ
+            - term: めまい
+              match: dizziness
+              item: ja:word:めまい:めまい
+            - term: 消毒
+              match: disinfection
+              item: ja:word:消毒:しょうどく
+            - term: かゆい
+              match: itchy
+              item: ja:word:かゆい:かゆい
+            - term: しびれる
+              match: to go numb
+              item: ja:word:しびれる:しびれる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 輸血
+              match: blood transfusion
+              item: ja:word:輸血:ゆけつ
+            - term: 伝染
+              match: infection, spreading
+              item: ja:word:伝染:でんせん
+            - term: 救急車
+              match: ambulance
+              item: ja:word:救急車:きゅうきゅうしゃ
+            - term: 湿る
+              match: to get damp
+              item: ja:word:湿る:しめる
+            - term: 手首
+              match: wrist
+              item: ja:word:手首:てくび
+  - key: ja-en:n2:good-taste:ni-koshita-koto-wa-nai
+    type: grammar
+    title: 'Nothing is better than: に越したことはない'
+    status: published
+    items:
+      - ja:grammar:ni-koshita-koto-wa-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is best to be careful.”?
+          options:
+            - text: 注意するを越したことはない。
+            - text: 注意するが越したことはない。
+            - text: 注意するに越すことがある。
+            - text: 注意するに越したことはない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The cheaper, the better.”?
+          options:
+            - text: 安くに越したことはない。
+            - text: 安いを越したことはない。
+            - text: 安いに越したことだ。
+            - text: 安いに越したことはない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is best to be healthy.”?
+          options:
+            - text: 健康であるに越したことはない。
+            - text: 健康でに越したことはない。
+            - text: 健康をに越したことはない。
+            - text: 健康なに越したこともある。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「早く行くに越したことはない。」mean?
+          options:
+            - text: It is no good to go early.
+            - text: It is best to go early.
+            - text: I have never gone early.
+            - text: You do not need to go early.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お金はあるに越したことはない。」mean?
+          options:
+            - text: Nobody needs money.
+            - text: It is better to have money than not.
+            - text: I have never had money.
+            - text: Money is the most important thing.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「何もないに越したことはない。」mean?
+          options:
+            - text: Nothing is worse than that.
+            - text: There is nothing that I want.
+            - text: Nothing ever happens.
+            - text: It would be best if nothing happened.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the phrase say?
+          options:
+            - text: It must be done.
+            - text: It is of course best, though it is not a must.
+            - text: It has never happened.
+            - text: It is a bad idea.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form does a verb take before it?
+          options:
+            - text: the て-form
+            - text: the た-form
+            - text: the dictionary form or ない
+            - text: the ます-stem
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: 早いはずがない
+            - text: 早すぎる
+            - text: 早いほうがいい
+            - text: 早くてたまらない
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks if they should take an umbrella. It may rain. What do you say?
+          options:
+            - text: 持っていくに越したことはないよ。
+            - text: 持っていってはいけないよ。
+            - text: 持っていったことはないよ。
+            - text: 持っていくはずがないよ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is best to have many friends. (use 多い)
+          before: 友達は
+          after: に越したことはない。
+          accept:
+            - text: 多い
+            - text: おおい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is best to check. (use 確かめる)
+          before: ''
+          after: に越したことはない。
+          accept:
+            - text: 確かめる
+            - text: たしかめる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is best to start early.
+          before: 早く始めるに
+          after: ことはない。
+          accept:
+            - text: 越した
+            - text: こした
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is best not to be ill. (use なる)
+          before: 病気に
+          after: に越したことはない。
+          accept:
+            - text: ならない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is best to save money. (use 貯金する)
+          before: ''
+          after: に越したことはない。
+          accept:
+            - text: 貯金する
+            - text: ちょきんする
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The nearer the station, the better. (use 近い)
+          before: 駅に
+          after: に越したことはない。
+          accept:
+            - text: 近い
+            - text: ちかい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is best to sleep well. (use 寝る)
+          before: よく
+          after: に越したことはない。
+          accept:
+            - text: 寝る
+            - text: ねる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is best to be able to speak English. (use 話せる)
+          before: 英語が
+          after: に越したことはない。
+          accept:
+            - text: 話せる
+            - text: はなせる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The newer the fish, the better.
+          answer:
+            text: 魚は新しいに越したことはない。
+            tiles:
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: は
+                base: は
+                reading: は
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 越した
+                base: 越す
+                reading: こした
+                item: ja:word:越す:こす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is best to practice every day.
+          answer:
+            text: 毎日練習するに越したことはない。
+            tiles:
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 練習する
+                base: 練習する
+                reading: れんしゅうする
+                item: ja:word:練習:れんしゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 越した
+                base: 越す
+                reading: こした
+                item: ja:word:越す:こす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is best not to quarrel.
+          answer:
+            text: けんかはしないに越したことはない。
+            tiles:
+              - surface: けんか
+                base: けんか
+                reading: けんか
+                item: ja:word:けんか:けんか
+              - surface: は
+                base: は
+                reading: は
+              - surface: しない
+                base: する
+                reading: しない
+                item: ja:word:する:する
+              - surface: に
+                base: に
+                reading: に
+              - surface: 越した
+                base: 越す
+                reading: こした
+                item: ja:word:越す:こす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is best for a room to be wide.
+          answer:
+            text: 部屋は広いに越したことはない。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: は
+                base: は
+                reading: は
+              - surface: 広い
+                base: 広い
+                reading: ひろい
+                item: ja:word:広い:ひろい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 越した
+                base: 越す
+                reading: こした
+                item: ja:word:越す:こす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is best to ask a doctor.
+          answer:
+            text: 医者に聞くに越したことはない。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 聞く
+                base: 聞く
+                reading: きく
+                item: ja:word:聞く:きく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 越した
+                base: 越す
+                reading: こした
+                item: ja:word:越す:こす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:good-taste:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:チョコ:チョコ
+      - ja:word:パイ:パイ
+      - ja:word:いちご:いちご
+      - ja:word:バナナ:バナナ
+      - ja:word:貝:かい
+      - ja:word:湯気:ゆげ
+      - ja:word:缶詰:かんづめ
+      - ja:word:ガム:ガム
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: やけど
+              match: burn, scald
+              item: ja:word:やけど:やけど
+            - term: しゃっくり
+              match: hiccup
+              item: ja:word:しゃっくり:しゃっくり
+            - term: くしゃみ
+              match: sneeze
+              item: ja:word:くしゃみ:くしゃみ
+            - term: あくび
+              match: yawn
+              item: ja:word:あくび:あくび
+            - term: 重体
+              match: critical condition
+              item: ja:word:重体:じゅうたい
+  - key: ja-en:n2:good-taste:kanji-1
+    type: kanji
+    title: Kanji 貝 均 依 詰 刺
+    status: published
+    items:
+      - ja:kanji:貝
+      - ja:kanji:均
+      - ja:kanji:依
+      - ja:kanji:詰
+      - ja:kanji:刺
+  - key: ja-en:n2:good-taste:dake-no-koto-wa-aru
+    type: grammar
+    title: 'No wonder, worth it: だけのことはある'
+    status: published
+    items:
+      - ja:grammar:dake-no-koto-wa-aru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is expensive, but it is worth it.”?
+          options:
+            - text: 高くだけのことはある。
+            - text: 高いだけのことはある。
+            - text: 高いだけをことはある。
+            - text: 高いだけにことがある。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “They are good. No wonder: they practiced every day.”?'
+          options:
+            - text: 上手だね。毎日練習するだけでいい。
+            - text: 上手だね。毎日練習しただけのことはある。
+            - text: 上手だね。毎日練習しただけのことはない。
+            - text: 上手だね。毎日練習しなかっただけだ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As you would expect of a professional!”?
+          options:
+            - text: さすがプロだけのことはある。
+            - text: さすがプロをだけのことはある。
+            - text: さすがプロでだけのことはある。
+            - text: さすがプロだけことのはある。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この料理は、待っただけのことはある。」mean?
+          options:
+            - text: I only waited for this dish.
+            - text: I did not have to wait for this dish.
+            - text: This dish was worth the wait.
+            - text: I waited, but the dish did not come.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「有名なだけのことはあるね。」mean?
+          options:
+            - text: It is only famous, and nothing else.
+            - text: It is good, as you would expect from its fame.
+            - text: It is not as famous as I thought.
+            - text: Being famous is not everything.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「十年もいただけのことはあって、彼は道に詳しい。」mean?
+          options:
+            - text: They were here for only ten years, so they do not know the roads.
+            - text: They want to be here for ten years.
+            - text: It took ten years to make the roads.
+            - text: They were here for ten years, so of course they know the roads well.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does the speaker feel?
+          options:
+            - text: angry
+            - text: impressed
+            - text: bored
+            - text: worried
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word often comes at the start?
+          options:
+            - text: まさか
+            - text: さすが
+            - text: もし
+            - text: めったに
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes between 有名 and だけのことはある?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: に
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You eat at an expensive restaurant, and it is wonderful. What do you say?
+          options:
+            - text: 高いだけのことはあるね。
+            - text: 高いだけでおいしくないね。
+            - text: 高くなければおいしいね。
+            - text: 高いとは限らないね。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It was worth going. (use 行く)
+          before: ''
+          after: だけのことはあった。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They speak well. It shows that they lived in America. (use 住む)
+          before: 英語がうまい。アメリカに
+          after: だけのことはある。
+          accept:
+            - text: 住んでいた
+            - text: すんでいた
+            - text: 住んだ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As you would expect of a doctor, they know a lot about the body.
+          before: さすが医者だけの
+          after: あって、体に詳しい。
+          accept:
+            - text: ことは
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It was worth studying so hard. (use 勉強する)
+          before: あんなに
+          after: だけのことはあった。
+          accept:
+            - text: 勉強した
+            - text: べんきょうした
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: No wonder it is popular. (use 人気がある)
+          before: おいしい。
+          after: だけのことはある。
+          accept:
+            - text: 人気がある
+            - text: にんきがある
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: These shoes are strong. They are worth the price. (use 高い)
+          before: この靴は丈夫だ。
+          after: だけのことはある。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As you would expect of a teacher, they explain well.
+          before: さすが先生
+          after: のことはある。説明がうまい。
+          accept:
+            - text: だけ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: 'No wonder it is beautiful: it is new. (use 新しい)'
+          before: きれいだね。
+          after: だけのことはある。
+          accept:
+            - text: 新しい
+            - text: あたらしい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It was worth the effort.
+          answer:
+            text: 努力しただけのことはあった。
+            tiles:
+              - surface: 努力した
+                base: 努力する
+                reading: どりょくした
+                item: ja:word:努力:どりょく
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As you would expect of Mother, it is delicious.
+          answer:
+            text: さすが母だけのことはある。
+            tiles:
+              - surface: さすが
+                base: さすが
+                reading: さすが
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It was worth buying.
+          answer:
+            text: 買っただけのことはあった。
+            tiles:
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It was worth getting up early.
+          answer:
+            text: 早く起きただけのことはあった。
+            tiles:
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 起きた
+                base: 起きる
+                reading: おきた
+                item: ja:word:起きる:おきる
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: 'No wonder they are strong: they are young.'
+          answer:
+            text: 若いだけのことはある。
+            tiles:
+              - surface: 若い
+                base: 若い
+                reading: わかい
+                item: ja:word:若い:わかい
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:good-taste:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:good-taste:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 包丁
+              match: kitchen knife
+              item: ja:word:包丁:ほうちょう
+            - term: フライパン
+              match: frying pan
+              item: ja:word:フライパン:フライパン
+            - term: 薬缶
+              match: kettle
+              item: ja:word:薬缶:やかん
+            - term: 釜
+              match: iron pot
+              item: ja:word:釜:かま
+            - term: 丼
+              match: large rice bowl
+              item: ja:word:丼:どんぶり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What taste does 酢 have?
+          options:
+            - text: 塩辛い
+            - text: すっぱい
+            - text: 甘い
+            - text: 苦い
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「おかわりをください。」mean?
+          options:
+            - text: May I have the bill?
+            - text: May I have the menu?
+            - text: May I have something else?
+            - text: May I have some more?
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 椀
+              match: wooden bowl
+              item: ja:word:椀:わん
+            - term: 鉢
+              match: bowl, pot
+              item: ja:word:鉢:はち
+            - term: 皿洗い
+              match: dish-washing
+              item: ja:word:皿洗い:さらあらい
+            - term: 湯飲み
+              match: teacup
+              item: ja:word:湯飲み:ゆのみ
+            - term: 食器
+              match: tableware
+              item: ja:word:食器:しょっき
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a fruit?
+          options:
+            - text: いちご
+            - text: うどん
+            - text: 餅
+            - text: 胡椒
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please show me the menu.
+          before: ''
+          after: を見せてください。
+          accept:
+            - text: メニュー
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さじ
+              match: spoon
+              item: ja:word:さじ:さじ
+            - term: 炊く
+              match: to cook (rice)
+              item: ja:word:炊く:たく
+            - term: 煮る
+              match: to boil, to simmer
+              item: ja:word:煮る:にる
+            - term: 煮える
+              match: to be cooked (by boiling)
+              item: ja:word:煮える:にえる
+            - term: 蒸す
+              match: to steam
+              item: ja:word:蒸す:むす
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This soup is salty. (use 塩辛い)
+          before: この汁は
+          after: 。
+          accept:
+            - text: 塩辛い
+            - text: しおからい
+            - text: 塩辛いです
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is best to go early.
+          before: 早く行くに
+          after: ことはない。
+          accept:
+            - text: 越した
+            - text: こした
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ゆでる
+              match: to boil (in hot water)
+              item: ja:word:ゆでる:ゆでる
+            - term: 容器
+              match: container
+              item: ja:word:容器:ようき
+            - term: 炒る
+              match: to roast (in a dry pan)
+              item: ja:word:炒る:いる
+            - term: 揚げる
+              match: to deep-fry
+              item: ja:word:揚げる:あげる
+            - term: あぶる
+              match: to warm over a fire
+              item: ja:word:あぶる:あぶる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It was worth waiting for.
+          before: 待った
+          after: のことはあった。
+          accept:
+            - text: だけ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to eat fresh sashimi.
+          answer:
+            text: 新しい刺身を食べたい。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 刺身
+                base: 刺身
+                reading: さしみ
+                item: ja:word:刺身:さしみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べたい
+                base: 食べる
+                reading: たべたい
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 焦げる
+              match: to get burned
+              item: ja:word:焦げる:こげる
+            - term: 焦がす
+              match: to burn (something)
+              item: ja:word:焦がす:こがす
+            - term: 炊事
+              match: cooking, kitchen work
+              item: ja:word:炊事:すいじ
+            - term: 献立
+              match: menu (of a meal)
+              item: ja:word:献立:こんだて
+            - term: 剥く
+              match: to peel
+              item: ja:word:剥く:むく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Mother made a strawberry pie.
+          answer:
+            text: 母はいちごのパイを作った。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: は
+                base: は
+                reading: は
+              - surface: いちご
+                base: いちご
+                reading: いちご
+                item: ja:word:いちご:いちご
+              - surface: の
+                base: の
+                reading: の
+              - surface: パイ
+                base: パイ
+                reading: ぱい
+                item: ja:word:パイ:パイ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作った
+                base: 作る
+                reading: つくった
+                item: ja:word:作る:つくる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “canned food”?
+          answerLanguage: target
+          accept:
+            - text: 缶詰
+            - text: かんづめ
