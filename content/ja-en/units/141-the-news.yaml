@@ -1,0 +1,1144 @@
+# N3 unit 49 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:the-news
+section: ja-en:n3-4
+title: Today's headlines
+status: published
+lessons:
+  - key: ja-en:n3:the-news:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:放送:ほうそう
+      - ja:word:報告:ほうこく
+      - ja:word:発表:はっぴょう
+      - ja:word:情報:じょうほう
+      - ja:word:事件:じけん
+      - ja:word:出来事:できごと
+      - ja:word:事態:じたい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 礼儀
+              match: courtesy
+              item: ja:word:礼儀:れいぎ
+            - term: 行儀
+              match: behavior
+              item: ja:word:行儀:ぎょうぎ
+            - term: 作法
+              match: etiquette
+              item: ja:word:作法:さほう
+            - term: 礼
+              match: thanks, bow
+              item: ja:word:礼:れい
+            - term: 敬意
+              match: respect (shown)
+              item: ja:word:敬意:けいい
+  - key: ja-en:n3:the-news:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:現象:げんしょう
+      - ja:word:異常:いじょう
+      - ja:word:現場:げんば
+      - ja:word:状況:じょうきょう
+      - ja:word:状態:じょうたい
+      - ja:word:現状:げんじょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 尊敬
+              match: looking up to
+              item: ja:word:尊敬:そんけい
+            - term: 尊重
+              match: valuing, respecting
+              item: ja:word:尊重:そんちょう
+            - term: 感謝
+              match: gratitude
+              item: ja:word:感謝:かんしゃ
+            - term: 気の毒
+              match: pitiable, unfortunate
+              item: ja:word:気の毒:きのどく
+            - term: 恩
+              match: debt of gratitude
+              item: ja:word:恩:おん
+  - key: ja-en:n3:the-news:to-no-koto
+    type: grammar
+    title: 'It is reported that: とのことだ'
+    status: published
+    items:
+      - ja:grammar:to-no-koto
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They say that he will be late.” (a message)?
+          options:
+            - text: 彼は遅れるとのことです。
+            - text: 彼は遅れてとのことです。
+            - text: 彼は遅れるのとのことです。
+            - text: 彼は遅れるをとのことです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We hear the trains have stopped.”?
+          options:
+            - text: 電車が止まりとのことです。
+            - text: 電車が止まったのにことです。
+            - text: 電車が止まったとをことです。
+            - text: 電車が止まったとのことです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I hear that the meeting is tomorrow.”?
+          options:
+            - text: 会議は明日なとのことです。
+            - text: 会議は明日をとのことです。
+            - text: 会議は明日だとのことです。
+            - text: 会議は明日にとのことです。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「社長は来られないとのことです。」mean?
+          options:
+            - text: The president told us to come.
+            - text: We are told that the president cannot come.
+            - text: We told the president not to come.
+            - text: The president may come later.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「けがはなかったとのことだ。」mean?
+          options:
+            - text: It is reported that many were hurt.
+            - text: It is reported that nobody was hurt.
+            - text: They were hurt by the report.
+            - text: Nobody reported it.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お元気とのこと、安心しました。」in a letter mean?
+          options:
+            - text: I am well, so please do not worry.
+            - text: Please tell me if you are well.
+            - text: I was worried because you are ill.
+            - text: I am relieved to hear that you are well.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does とのことだ do?
+          options:
+            - text: It passes on what you were told.
+            - text: It says what you want.
+            - text: It gives an order.
+            - text: It tells your own plan.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does とのことだ sound?
+          options:
+            - text: casual, for friends
+            - text: formal, as in business or news
+            - text: childish
+            - text: rude
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means nearly the same in everyday talk?
+          options:
+            - text: たい
+            - text: べきだ
+            - text: そうだ
+            - text: つもりだ
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A customer left a message for your boss. What do you say?
+          options:
+            - text: 明日電話をくださるくせにです。
+            - text: 明日電話をくださるとたんです。
+            - text: 明日電話をくださるとのことです。
+            - text: 明日電話をくださるふりです。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He says that he will arrive at three. (use 着く)
+          before: 彼は三時に
+          after: とのことです。
+          accept:
+            - text: 着く
+            - text: つく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We hear that the cause is not known. (use 分からない)
+          before: 原因はまだ
+          after: とのことだ。
+          accept:
+            - text: 分からない
+            - text: わからない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They say that the game will be tomorrow.
+          before: 試合は明日になった
+          after: 。
+          accept:
+            - text: とのことです
+            - text: とのことだ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are told that the road is closed. (use 通れない)
+          before: 道は
+          after: とのことです。
+          accept:
+            - text: 通れない
+            - text: とおれない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She says that she is ill and will rest. (use 休む)
+          before: 彼女は病気で
+          after: とのことです。
+          accept:
+            - text: 休む
+            - text: やすむ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They say that everyone is fine.
+          before: みんな元気だ
+          after: ことです。
+          accept:
+            - text: との
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The teacher says that there is no homework. (use ない)
+          before: 先生によると、宿題は
+          after: とのことです。
+          accept:
+            - text: ない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We hear that the price will go up. (use 上がる)
+          before: 料金が
+          after: とのことです。
+          accept:
+            - text: 上がる
+            - text: あがる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He says that he cannot come today.
+          answer:
+            text: 彼は今日来られないとのことです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: 来られない
+                base: 来る
+                reading: こられない
+                item: ja:word:来る:くる
+              - surface: と
+                base: と
+                reading: と
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They say that the bridge is broken.
+          answer:
+            text: 橋が壊れたとのことです。
+            tiles:
+              - surface: 橋
+                base: 橋
+                reading: はし
+                item: ja:word:橋:はし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 壊れた
+                base: 壊れる
+                reading: こわれた
+                item: ja:word:壊れる:こわれる
+              - surface: と
+                base: と
+                reading: と
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We are told to wait a little.
+          answer:
+            text: 少し待ってほしいとのことです。
+            tiles:
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: 待って
+                base: 待つ
+                reading: まって
+                item: ja:word:待つ:まつ
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: と
+                base: と
+                reading: と
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They say that the broadcast is at nine.
+          answer:
+            text: 放送は九時からだとのことです。
+            tiles:
+              - surface: 放送
+                base: 放送
+                reading: ほうそう
+                item: ja:word:放送:ほうそう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 九時
+                base: 九時
+                reading: きゅうじ
+              - surface: から
+                base: から
+                reading: から
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We hear that the situation is bad.
+          answer:
+            text: 状況は悪いとのことだ。
+            tiles:
+              - surface: 状況
+                base: 状況
+                reading: じょうきょう
+                item: ja:word:状況:じょうきょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 悪い
+                base: 悪い
+                reading: わるい
+                item: ja:word:悪い:わるい
+              - surface: と
+                base: と
+                reading: と
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:the-news:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:影響:えいきょう
+      - ja:word:結果:けっか
+      - ja:word:事実:じじつ
+      - ja:word:行動:こうどう
+      - ja:word:明らか:あきらか
+      - ja:word:話題:わだい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: くださる
+              match: to give (honorific)
+              item: ja:word:くださる:くださる
+            - term: おる
+              match: to be (humble)
+              item: ja:word:おる:おる
+            - term: 少々
+              match: a little (polite)
+              item: ja:word:少々:しょうしょう
+            - term: 常識
+              match: common sense
+              item: ja:word:常識:じょうしき
+            - term: 道徳
+              match: morals
+              item: ja:word:道徳:どうとく
+  - key: ja-en:n3:the-news:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:注目:ちゅうもく
+      - ja:word:強調:きょうちょう
+      - ja:word:意外:いがい
+      - ja:word:重大:じゅうだい
+      - ja:word:深刻:しんこく
+      - ja:word:非常:ひじょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 正式
+              match: official
+              item: ja:word:正式:せいしき
+            - term: 上等
+              match: first-class
+              item: ja:word:上等:じょうとう
+            - term: 様子
+              match: state, look
+              item: ja:word:様子:ようす
+            - term: 式
+              match: ceremony, style
+              item: ja:word:式:しき
+            - term: 立場
+              match: position, standpoint
+              item: ja:word:立場:たちば
+  - key: ja-en:n3:the-news:kanji-1
+    type: kanji
+    title: Kanji 泳 深 刻 果
+    status: published
+    items:
+      - ja:kanji:泳
+      - ja:kanji:深
+      - ja:kanji:刻
+      - ja:kanji:果
+  - key: ja-en:n3:the-news:to-iu-noun
+    type: grammar
+    title: 'The fact that, the news that: という'
+    status: published
+    items:
+      - ja:grammar:to-iu-noun
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I heard the news that he died.”?
+          options:
+            - text: 彼が死んだのニュースというを聞いた。
+            - text: 彼が死んでというニュースを聞いた。
+            - text: 彼が死んだをいうニュースを聞いた。
+            - text: 彼が死んだというニュースを聞いた。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one means “the fact that the moon is round”?
+          options:
+            - text: 月は丸いの事実という
+            - text: 月は丸いという事実
+            - text: 月は丸くという事実
+            - text: 月は丸いをいう事実
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “a rumor that the shop will close”?
+          options:
+            - text: 店がなくなってといううわさ
+            - text: 店がなくなるといううわさ
+            - text: 店がなくなるのいううわさ
+            - text: 店がなくなるうわさという
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「会社を辞めたいという相談を受けた。」mean?
+          options:
+            - text: I want to quit the company.
+            - text: I asked to quit the company.
+            - text: Someone came to me, saying that they want to quit.
+            - text: They told me to quit.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「英語が話せるという話」mean?
+          options:
+            - text: a book about English
+            - text: someone who speaks English well
+            - text: a word written in English
+            - text: word that someone can speak English
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「誰も来ないという結果になった。」mean?
+          options:
+            - text: Nobody knew the result.
+            - text: The result was that nobody came.
+            - text: The result did not come.
+            - text: Someone came for the result.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does という do between a sentence and a noun?
+          options:
+            - text: It tells what is in the news, fact, idea or rumor.
+            - text: It tells who the noun belongs to.
+            - text: It makes the noun plural.
+            - text: It makes a question.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which nouns often come after という in this use?
+          options:
+            - text: 机 or いす
+            - text: 赤 or 青
+            - text: 朝 or 夜
+            - text: 話 or うわさ
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes after a noun or な-adjective before という here?
+          options:
+            - text: な
+            - text: だ
+            - text: の
+            - text: で
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is right for “the idea that money is everything”?
+          options:
+            - text: お金が全部なという考え
+            - text: お金が全部のという考え
+            - text: お金が全部だという考え
+            - text: お金が全部にという考え
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I heard a rumor that they divorced.
+          before: 二人が離婚した
+          after: うわさを聞いた。
+          accept:
+            - text: という
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you know the fact that he is a doctor?
+          before: 彼が医者だという
+          after: を知っていますか。
+          accept:
+            - text: 事実
+            - text: じじつ
+            - text: こと
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There was a report that nobody was hurt. (use いない)
+          before: けがをした人は
+          after: という報告があった。
+          accept:
+            - text: いない
+            - text: いなかった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I got a letter saying that he got married. (use 結婚する)
+          before: 彼が
+          after: という手紙をもらった。
+          accept:
+            - text: 結婚した
+            - text: けっこんした
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is an opinion that it is too expensive.
+          before: 高すぎる
+          after: 意見がある。
+          accept:
+            - text: という
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The news that he won surprised us. (use 勝つ)
+          before: 彼が
+          after: というニュースに驚いた。
+          accept:
+            - text: 勝った
+            - text: かった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I had a feeling that something was strange. (use 変)
+          before: 何か
+          after: という感じがした。
+          accept:
+            - text: 変だ
+            - text: へんだ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is a rule that you must not run.
+          before: 走ってはいけない
+          after: 規則がある。
+          accept:
+            - text: という
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I heard the news that the train stopped.
+          answer:
+            text: 電車が止まったというニュースを聞いた。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 止まった
+                base: 止まる
+                reading: とまった
+                item: ja:word:止まる:とまる
+              - surface: という
+                base: という
+                reading: という
+              - surface: ニュース
+                base: ニュース
+                reading: にゅーす
+                item: ja:word:ニュース:ニュース
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞いた
+                base: 聞く
+                reading: きいた
+                item: ja:word:聞く:きく
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have a dream of becoming a singer.
+          answer:
+            text: 歌手になるという夢がある。
+            tiles:
+              - surface: 歌手
+                base: 歌手
+                reading: かしゅ
+                item: ja:word:歌手:かしゅ
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: という
+                base: という
+                reading: という
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There is a rumor that the shop will close.
+          answer:
+            text: 店が閉まるといううわさがある。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 閉まる
+                base: 閉まる
+                reading: しまる
+                item: ja:word:閉まる:しまる
+              - surface: という
+                base: という
+                reading: という
+              - surface: うわさ
+                base: うわさ
+                reading: うわさ
+                item: ja:word:うわさ:うわさ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a fact that he lied.
+          answer:
+            text: 彼がうそをついたというのは事実だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ついた
+                base: つく
+                reading: ついた
+                item: ja:word:着く:つく
+              - surface: という
+                base: という
+                reading: という
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 事実
+                base: 事実
+                reading: じじつ
+                item: ja:word:事実:じじつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There was a call saying that he will be late.
+          answer:
+            text: 遅れるという電話があった。
+            tiles:
+              - surface: 遅れる
+                base: 遅れる
+                reading: おくれる
+                item: ja:word:遅れる:おくれる
+              - surface: という
+                base: という
+                reading: という
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:the-news:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:the-news:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ヨット
+              match: yacht
+              item: ja:word:ヨット:ヨット
+            - term: ボート
+              match: boat
+              item: ja:word:ボート:ボート
+            - term: 船
+              match: ship
+              item: ja:word:船:ふね
+            - term: 波
+              match: wave
+              item: ja:word:波:なみ
+            - term: プラン
+              match: plan
+              item: ja:word:プラン:プラン
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「この事件の影響は大きかった。」mean?
+          options:
+            - text: The influence of this incident was big.
+            - text: The cause of this incident was small.
+            - text: This incident was a big success.
+            - text: Nobody noticed this incident.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「意外な結果でした。」mean?
+          options:
+            - text: It was the usual result.
+            - text: It was a bad result.
+            - text: There was no result.
+            - text: It was an unexpected result.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「非常の時は、このドアから出てください。」mean?
+          options:
+            - text: Please always use this door.
+            - text: Please do not use this door in an emergency.
+            - text: In an emergency, please go out by this door.
+            - text: This door is broken.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ボーイ
+              match: waiter, bellboy
+              item: ja:word:ボーイ:ボーイ
+            - term: 流行
+              match: fashion, trend
+              item: ja:word:流行:りゅうこう
+            - term: 退屈
+              match: boring
+              item: ja:word:退屈:たいくつ
+            - term: 年中
+              match: all year round
+              item: ja:word:年中:ねんじゅう
+            - term: 年間
+              match: a year (period)
+              item: ja:word:年間:ねんかん
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They say that the scene is dangerous.
+          before: 現場は危ない
+          after: です。
+          accept:
+            - text: とのこと
+            - text: ということ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I heard the news that he was fine.
+          before: 彼は大丈夫だ
+          after: ニュースを聞いた。
+          accept:
+            - text: という
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do people do at a 発表?
+          options:
+            - text: sleep
+            - text: buy tickets
+            - text: take a picture
+            - text: tell others about something
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 芝生
+              match: lawn
+              item: ja:word:芝生:しばふ
+            - term: ノー
+              match: no
+              item: ja:word:ノー:ノー
+            - term: マスター
+              match: bar owner, mastering
+              item: ja:word:マスター:マスター
+            - term: ドライブ
+              match: drive
+              item: ja:word:ドライブ:ドライブ
+            - term: ノック
+              match: knock
+              item: ja:word:ノック:ノック
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The problem is serious. (use 深刻)
+          before: 問題は
+          after: です。
+          accept:
+            - text: 深刻
+            - text: しんこく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to know the facts.
+          answer:
+            text: 事実を知りたいです。
+            tiles:
+              - surface: 事実
+                base: 事実
+                reading: じじつ
+                item: ja:word:事実:じじつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 知りたい
+                base: 知る
+                reading: しりたい
+                item: ja:word:知る:しる
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ベンチ
+              match: bench
+              item: ja:word:ベンチ:ベンチ
+            - term: ペンキ
+              match: paint
+              item: ja:word:ペンキ:ペンキ
+            - term: パイプ
+              match: pipe
+              item: ja:word:パイプ:パイプ
+            - term: トン
+              match: ton
+              item: ja:word:トン:トン
+            - term: ピン
+              match: pin
+              item: ja:word:ピン:ピン
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The cause is clear.
+          answer:
+            text: 原因は明らかです。
+            tiles:
+              - surface: 原因
+                base: 原因
+                reading: げんいん
+                item: ja:word:原因:げんいん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 明らか
+                base: 明らか
+                reading: あきらか
+                item: ja:word:明らか:あきらか
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “information”?
+          answerLanguage: target
+          accept:
+            - text: 情報
+            - text: じょうほう

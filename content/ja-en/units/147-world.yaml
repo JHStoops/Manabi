@@ -1,0 +1,1092 @@
+# N3 unit 55 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:world
+section: ja-en:n3-4
+title: Countries of the world
+status: published
+lessons:
+  - key: ja-en:n3:world:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:国家:こっか
+      - ja:word:国民:こくみん
+      - ja:word:人種:じんしゅ
+      - ja:word:人類:じんるい
+      - ja:word:宗教:しゅうきょう
+      - ja:word:信仰:しんこう
+      - ja:word:文明:ぶんめい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 犯罪
+              match: crime
+              item: ja:word:犯罪:はんざい
+            - term: 犯人
+              match: criminal
+              item: ja:word:犯人:はんにん
+            - term: 強盗
+              match: robber
+              item: ja:word:強盗:ごうとう
+            - term: 刑事
+              match: police detective
+              item: ja:word:刑事:けいじ
+            - term: 逮捕
+              match: arrest
+              item: ja:word:逮捕:たいほ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 跡
+              match: mark, trace
+              item: ja:word:跡:あと
+            - term: 捕まる
+              match: to be caught
+              item: ja:word:捕まる:つかまる
+            - term: 裁判
+              match: trial (court)
+              item: ja:word:裁判:さいばん
+            - term: 証明
+              match: proof
+              item: ja:word:証明:しょうめい
+            - term: 訴える
+              match: to sue, to appeal
+              item: ja:word:訴える:うったえる
+  - key: ja-en:n3:world:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:外交:がいこう
+      - ja:word:交際:こうさい
+      - ja:word:共同:きょうどう
+      - ja:word:協力:きょうりょく
+      - ja:word:援助:えんじょ
+      - ja:word:貢献:こうけん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 殺す
+              match: to kill
+              item: ja:word:殺す:ころす
+            - term: 奪う
+              match: to take by force
+              item: ja:word:奪う:うばう
+            - term: つかむ
+              match: to grab
+              item: ja:word:つかむ:つかむ
+            - term: 罪
+              match: guilt, sin
+              item: ja:word:罪:つみ
+            - term: 罰する
+              match: to punish
+              item: ja:word:罰する:ばっする
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 救う
+              match: to save
+              item: ja:word:救う:すくう
+            - term: 被害
+              match: damage
+              item: ja:word:被害:ひがい
+            - term: 破る
+              match: to tear, to break
+              item: ja:word:破る:やぶる
+            - term: 弁護士
+              match: lawyer
+              item: ja:word:弁護士:べんごし
+            - term: 放送
+              match: broadcast
+              item: ja:word:放送:ほうそう
+  - key: ja-en:n3:world:wo-towazu
+    type: grammar
+    title: 'Regardless of: を問わず'
+    status: published
+    items:
+      - ja:grammar:wo-towazu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Anyone can take part, regardless of age.”?
+          options:
+            - text: 年齢を問わず、誰でも参加できます。
+            - text: 年齢に問わず、誰でも参加できます。
+            - text: 年齢が問わず、誰でも参加できます。
+            - text: 年齢の問わず、誰でも参加できます。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This shop is open in every season.”?
+          options:
+            - text: この店は季節を問って開いている。
+            - text: この店は季節を問わず開いている。
+            - text: この店は昼夜に問わず開いている。
+            - text: この店は季節を問いず開いている。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This sport is enjoyed by people of any age.”?
+          options:
+            - text: このスポーツは年が問わず楽しまれている。
+            - text: このスポーツは年を問わず楽しまれている。
+            - text: このスポーツは年で問わず楽しまれている。
+            - text: このスポーツは年へ問わず楽しまれている。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「経験を問わず、働く人を探しています。」mean?
+          options:
+            - text: We are looking for workers, with or without experience.
+            - text: We are looking for workers with much experience.
+            - text: We ask workers about their experience.
+            - text: We do not want workers with experience.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「国を問わず」mean on a notice?
+          options:
+            - text: only people from Japan
+            - text: people with no country
+            - text: please ask about the country
+            - text: people of any nationality
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「季節を問わず、人が多い。」mean?
+          options:
+            - text: There are many people in every season.
+            - text: There are many people only in summer.
+            - text: People ask about the seasons.
+            - text: There are few people in any season.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does を問わず say about the thing before it?
+          options:
+            - text: It does not matter.
+            - text: It matters most.
+            - text: It is not known.
+            - text: It is not true.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often comes before を問わず?
+          options:
+            - text: one person's name
+            - text: a verb in the て-form
+            - text: things such as age or season
+            - text: an exact time such as three o'clock
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where do you often see it?
+          options:
+            - text: in talk between small children
+            - text: in notices and job ads
+            - text: in songs for babies
+            - text: in orders at a café
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: に関係なく
+            - text: に応じて
+            - text: に限って
+            - text: に比べて
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Anyone can join, with or without experience. (use 経験)
+          before: ''
+          after: を問わず、誰でも入れます。
+          accept:
+            - text: 経験
+            - text: けいけん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He trains whatever the weather. (use 天気)
+          before: 彼は
+          after: を問わず練習する。
+          accept:
+            - text: 天気
+            - text: てんき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The police work at any hour.
+          before: 警察は時間
+          after: 問わず働いている。
+          accept:
+            - text: を
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This faith is open to people of any country. (use 国)
+          before: この信仰は
+          after: を問わず、誰でも入れる。
+          accept:
+            - text: 国
+            - text: くに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We will help you at any time of the day.
+          before: 時間を
+          after: 、お手伝いします。
+          accept:
+            - text: 問わず
+            - text: とわず
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Regardless of age, everyone likes this song. (use 年齢)
+          before: ''
+          after: を問わず、みんなこの歌が好きだ。
+          accept:
+            - text: 年齢
+            - text: ねんれい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: We buy cars, old or new.
+          before: 新しいか古いか
+          after: 、車を買います。
+          accept:
+            - text: を問わず
+            - text: をとわず
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This fish is eaten in every season. (use 季節)
+          before: この魚は
+          after: を問わず食べられる。
+          accept:
+            - text: 季節
+            - text: きせつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: People gather, regardless of age.
+          answer:
+            text: 年齢を問わず人が集まります。
+            tiles:
+              - surface: 年齢
+                base: 年齢
+                reading: ねんれい
+                item: ja:word:年齢:ねんれい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 問わず
+                base: 問う
+                reading: とわず
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 集まります
+                base: 集まる
+                reading: あつまります
+                item: ja:word:集まる:あつまる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Anyone can work here, with or without experience.
+          answer:
+            text: 経験を問わず誰でも働けます。
+            tiles:
+              - surface: 経験
+                base: 経験
+                reading: けいけん
+                item: ja:word:経験:けいけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 問わず
+                base: 問う
+                reading: とわず
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: でも
+                base: でも
+                reading: でも
+              - surface: 働けます
+                base: 働ける
+                reading: はたらけます
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They worked in any weather.
+          answer:
+            text: 彼らは天気を問わず働いた。
+            tiles:
+              - surface: 彼ら
+                base: 彼ら
+                reading: かれら
+                item: ja:word:彼ら:かれら
+              - surface: は
+                base: は
+                reading: は
+              - surface: 天気
+                base: 天気
+                reading: てんき
+                item: ja:word:天気:てんき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 問わず
+                base: 問う
+                reading: とわず
+              - surface: 働いた
+                base: 働く
+                reading: はたらいた
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everyone cooperates, whatever their country.
+          answer:
+            text: 国を問わずみんなが協力する。
+            tiles:
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: を
+                base: を
+                reading: を
+              - surface: 問わず
+                base: 問う
+                reading: とわず
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 協力する
+                base: 協力する
+                reading: きょうりょくする
+                item: ja:word:協力:きょうりょく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I run every day, regardless of the season.
+          answer:
+            text: 季節を問わず毎日走ります。
+            tiles:
+              - surface: 季節
+                base: 季節
+                reading: きせつ
+                item: ja:word:季節:きせつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 問わず
+                base: 問う
+                reading: とわず
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 走ります
+                base: 走る
+                reading: はしります
+                item: ja:word:走る:はしる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:world:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:地球:ちきゅう
+      - ja:word:大陸:たいりく
+      - ja:word:州:しゅう
+      - ja:word:県:けん
+      - ja:word:地方:ちほう
+      - ja:word:地域:ちいき
+      - ja:word:全国:ぜんこく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毒
+              match: poison
+              item: ja:word:毒:どく
+            - term: 銃
+              match: gun
+              item: ja:word:銃:じゅう
+            - term: 撃つ
+              match: to shoot
+              item: ja:word:撃つ:うつ
+            - term: 武器
+              match: weapon
+              item: ja:word:武器:ぶき
+            - term: 警告
+              match: warning
+              item: ja:word:警告:けいこく
+  - key: ja-en:n3:world:kanji-1
+    type: kanji
+    title: Kanji 晩 球 共 交 際
+    status: published
+    items:
+      - ja:kanji:晩
+      - ja:kanji:球
+      - ja:kanji:共
+      - ja:kanji:交
+      - ja:kanji:際
+  - key: ja-en:n3:world:ni-watatte
+    type: grammar
+    title: 'Over, throughout: にわたって'
+    status: published
+    items:
+      - ja:grammar:ni-watatte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The meeting went on for three days.”?
+          options:
+            - text: 会議は三日間をわたって行われた。
+            - text: 会議は三日間にわたって行われた。
+            - text: 会議は三日間がわたって行われた。
+            - text: 会議は三日間でわたって行われた。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It snowed over the whole country.”?
+          options:
+            - text: 全国をわたって雪が降った。
+            - text: 全国のわたって雪が降った。
+            - text: 全国にわたって雪が降った。
+            - text: 全国からわたって雪が降った。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “ten years of study”?
+          options:
+            - text: 十年にわたる勉強
+            - text: 十年にわたって勉強の
+            - text: 十年をわたる勉強
+            - text: 十年のわたる勉強
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二時間にわたって話した。」tell you?
+          options:
+            - text: The talk started at two.
+            - text: The talk was too short.
+            - text: The talk went on for as long as two hours.
+            - text: They talked two hours ago.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「広い地域にわたって電気が消えた。」mean?
+          options:
+            - text: The lights went out in one house.
+            - text: The lights came on in the area.
+            - text: The lights went out over a wide area.
+            - text: The area is wide and bright.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は三十年にわたって会社を経営した。」mean?
+          options:
+            - text: He ran the company at the age of thirty.
+            - text: He worked there for a year.
+            - text: He ran the company for as long as thirty years.
+            - text: He left the company thirty years ago.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does にわたって tell you about time or space?
+          options:
+            - text: that it is short or small
+            - text: that it is not certain
+            - text: that it covers all of a long time or a wide area
+            - text: that it begins now
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before にわたって?
+          options:
+            - text: a person
+            - text: a length of time, a number of times or an area
+            - text: a feeling
+            - text: a reason
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one sounds strange?
+          options:
+            - text: 一秒にわたって待った。
+            - text: 五年にわたって待った。
+            - text: 三日間にわたって降った。
+            - text: 全国にわたって調べた。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does it differ from にかけて?
+          options:
+            - text: It is less certain.
+            - text: It covers the whole length, and needs no から.
+            - text: It needs から before it.
+            - text: It is for small things.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The war went on for four years.
+          before: 戦争は四年間に
+          after: 続いた。
+          accept:
+            - text: わたって
+            - text: 渡って
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The typhoon did damage all over the country. (use 全国)
+          before: 台風で、
+          after: にわたって被害が出た。
+          accept:
+            - text: 全国
+            - text: ぜんこく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He explained it three times over.
+          before: 彼は三回
+          after: 説明した。
+          accept:
+            - text: にわたって
+            - text: に渡って
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a history of a thousand years.
+          before: 千年に
+          after: 歴史がある。
+          accept:
+            - text: わたる
+            - text: 渡る
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The tournament goes on for a week. (use 一週間)
+          before: 大会は
+          after: にわたって行われます。
+          accept:
+            - text: 一週間
+            - text: いっしゅうかん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They helped the country over a long time. (use 長い間)
+          before: 彼らは
+          after: にわたって、その国を助けた。
+          accept:
+            - text: 長い間
+            - text: ながいあいだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The traffic jam went on for ten kilometers.
+          before: 十キロに
+          after: 車が並んだ。
+          accept:
+            - text: わたって
+            - text: 渡って
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It rained over a wide area. (use 地域)
+          before: 広い
+          after: にわたって雨が降った。
+          accept:
+            - text: 地域
+            - text: ちいき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The game went on for five hours.
+          answer:
+            text: 試合は五時間にわたって続いた。
+            tiles:
+              - surface: 試合
+                base: 試合
+                reading: しあい
+                item: ja:word:試合:しあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 五時間
+                base: 五時間
+                reading: ごじかん
+              - surface: にわたって
+                base: にわたって
+                reading: にわたって
+              - surface: 続いた
+                base: 続く
+                reading: つづいた
+                item: ja:word:続く:つづく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They were friends for thirty years.
+          answer:
+            text: 三十年にわたって二人は友達だった。
+            tiles:
+              - surface: 三十年
+                base: 三十年
+                reading: さんじゅうねん
+              - surface: にわたって
+                base: にわたって
+                reading: にわたって
+              - surface: 二人
+                base: 二人
+                reading: ににん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It was hot over the whole country.
+          answer:
+            text: 全国にわたって暑くなった。
+            tiles:
+              - surface: 全国
+                base: 全国
+                reading: ぜんこく
+                item: ja:word:全国:ぜんこく
+              - surface: にわたって
+                base: にわたって
+                reading: にわたって
+              - surface: 暑く
+                base: 暑い
+                reading: あつく
+                item: ja:word:暑い:あつい
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The trial went on for ten years.
+          answer:
+            text: 裁判は十年にわたって続いた。
+            tiles:
+              - surface: 裁判
+                base: 裁判
+                reading: さいばん
+                item: ja:word:裁判:さいばん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 十年
+                base: 十年
+                reading: じゅうねん
+              - surface: にわたって
+                base: にわたって
+                reading: にわたって
+              - surface: 続いた
+                base: 続く
+                reading: つづいた
+                item: ja:word:続く:つづく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The aid went on for a long time.
+          answer:
+            text: 援助は長い間にわたって続いた。
+            tiles:
+              - surface: 援助
+                base: 援助
+                reading: えんじょ
+                item: ja:word:援助:えんじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: 間
+                base: 間
+                reading: ま
+                item: ja:word:間:あいだ
+              - surface: にわたって
+                base: にわたって
+                reading: にわたって
+              - surface: 続いた
+                base: 続く
+                reading: つづいた
+                item: ja:word:続く:つづく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:world:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:world:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 平和
+              match: peace
+              item: ja:word:平和:へいわ
+            - term: 軍
+              match: army
+              item: ja:word:軍:ぐん
+            - term: 軍隊
+              match: troops
+              item: ja:word:軍隊:ぐんたい
+            - term: 戦い
+              match: battle
+              item: ja:word:戦い:たたかい
+            - term: 戦う
+              match: to fight
+              item: ja:word:戦う:たたかう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do we live on?
+          options:
+            - text: 地球
+            - text: 太陽
+            - text: 月
+            - text: 星
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「全国の人が見ています。」mean?
+          options:
+            - text: People all over the country are watching.
+            - text: People in one town are watching.
+            - text: People from abroad are watching.
+            - text: All the people are asleep.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「みんなで協力しましょう。」mean?
+          options:
+            - text: Let's all go home.
+            - text: Let's all work together.
+            - text: Let's all vote.
+            - text: Let's all give up.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大戦
+              match: world war
+              item: ja:word:大戦:たいせん
+            - term: 攻撃
+              match: attack
+              item: ja:word:攻撃:こうげき
+            - term: 旗
+              match: flag
+              item: ja:word:旗:はた
+            - term: 失う
+              match: to lose
+              item: ja:word:失う:うしなう
+            - term: 及ぼす
+              match: to exert, to cause
+              item: ja:word:及ぼす:およぼす
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Anyone can join, regardless of age.
+          before: 年齢
+          after: 、参加できます。
+          accept:
+            - text: を問わず
+            - text: をとわず
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The meeting went on for two days.
+          before: 会議は二日間に
+          after: 続いた。
+          accept:
+            - text: わたって
+            - text: 渡って
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is a very large piece of land?
+          options:
+            - text: 大陸
+            - text: 県
+            - text: 池
+            - text: 堀
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 害
+              match: harm
+              item: ja:word:害:がい
+            - term: 占める
+              match: to make up, to occupy
+              item: ja:word:占める:しめる
+            - term: 独立
+              match: independence
+              item: ja:word:独立:どくりつ
+            - term: 抵抗
+              match: resistance
+              item: ja:word:抵抗:ていこう
+            - term: 前進
+              match: moving forward
+              item: ja:word:前進:ぜんしん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Which prefecture are you from?
+          before: 出身は何
+          after: ですか。
+          accept:
+            - text: 県
+            - text: けん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like the food of this region.
+          answer:
+            text: この地方の料理が好きです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 地方
+                base: 地方
+                reading: ちほう
+                item: ja:word:地方:ちほう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 混乱
+              match: confusion
+              item: ja:word:混乱:こんらん
+            - term: 憲法
+              match: constitution
+              item: ja:word:憲法:けんぽう
+            - term: 法
+              match: law (ほう)
+              item: ja:word:法:ほう
+            - term: 権利
+              match: right
+              item: ja:word:権利:けんり
+            - term: 義務
+              match: duty
+              item: ja:word:義務:ぎむ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Mankind has gone to the moon.
+          answer:
+            text: 人類は月へ行った。
+            tiles:
+              - surface: 人類
+                base: 人類
+                reading: じんるい
+                item: ja:word:人類:じんるい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 月
+                base: 月
+                reading: つき
+                item: ja:word:月:つき
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “the Earth”?
+          answerLanguage: target
+          accept:
+            - text: 地球
+            - text: ちきゅう

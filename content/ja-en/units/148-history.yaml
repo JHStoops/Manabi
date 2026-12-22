@@ -1,0 +1,1119 @@
+# N3 unit 56 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:history
+section: ja-en:n3-4
+title: Long ago
+status: published
+lessons:
+  - key: ja-en:n3:history:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:世紀:せいき
+      - ja:word:近代:きんだい
+      - ja:word:現代:げんだい
+      - ja:word:年代:ねんだい
+      - ja:word:当時:とうじ
+      - ja:word:堀:ほり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 火災
+              match: fire (disaster)
+              item: ja:word:火災:かさい
+            - term: 消防
+              match: firefighting
+              item: ja:word:消防:しょうぼう
+            - term: 炎
+              match: flame
+              item: ja:word:炎:ほのお
+            - term: 爆発
+              match: explosion
+              item: ja:word:爆発:ばくはつ
+            - term: 救助
+              match: rescue
+              item: ja:word:救助:きゅうじょ
+  - key: ja-en:n3:history:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:伝統:でんとう
+      - ja:word:発展:はってん
+      - ja:word:進歩:しんぽ
+      - ja:word:発見:はっけん
+      - ja:word:変化:へんか
+      - ja:word:変更:へんこう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 溺れる
+              match: to drown
+              item: ja:word:溺れる:おぼれる
+            - term: 予防
+              match: prevention
+              item: ja:word:予防:よぼう
+            - term: 用心
+              match: taking care
+              item: ja:word:用心:ようじん
+            - term: 備える
+              match: to prepare for
+              item: ja:word:備える:そなえる
+            - term: 苦痛
+              match: pain, agony
+              item: ja:word:苦痛:くつう
+  - key: ja-en:n3:history:koto-wa-ga
+    type: grammar
+    title: 'It is true that, but: ことは～が'
+    status: published
+    items:
+      - ja:grammar:koto-wa-ga
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is good, but it is expensive.” (I admit it is good)?
+          options:
+            - text: おいしくことはおいしいが、高い。
+            - text: おいしいのはことが、高い。
+            - text: おいしいことはおいしいが、高い。
+            - text: おいしいことにおいしいが、高い。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I did read it, but I did not understand.”?
+          options:
+            - text: 読んでことは読んだが、分からなかった。
+            - text: 読みことは読んだが、分からなかった。
+            - text: 読んだことが読んだは、分からなかった。
+            - text: 読んだことは読んだが、分からなかった。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is convenient, but it is not needed.”?
+          options:
+            - text: 便利ことは便利だが、いらない。
+            - text: 便利だことは便利だが、いらない。
+            - text: 便利のことは便利なが、いらない。
+            - text: 便利なことは便利だが、いらない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「行くことは行くが、遅れるよ。」mean?
+          options:
+            - text: I will not go, because I am late.
+            - text: I went, but I was late.
+            - text: I will go, but I will be late.
+            - text: I must go and not be late.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「日本語は話せることは話せますが、下手です。」mean?
+          options:
+            - text: I can speak Japanese, but I am bad at it.
+            - text: I cannot speak Japanese at all.
+            - text: I speak Japanese very well.
+            - text: I want to speak Japanese.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「広いことは広いけど、駅から遠い。」mean?
+          options:
+            - text: It is big, I admit, but it is far from the station.
+            - text: It is big because it is far.
+            - text: It is not big, and it is far.
+            - text: It is big and near the station.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ことは〜が do?
+          options:
+            - text: It praises everything.
+            - text: It denies the first thing.
+            - text: It asks a question.
+            - text: It admits one thing, then adds a problem.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is it made?
+          options:
+            - text: Say two opposite words.
+            - text: Put こと at the end.
+            - text: Use two questions.
+            - text: Say the same word twice, with ことは between.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes between a な-adjective and ことは?
+          options:
+            - text: だ
+            - text: な
+            - text: の
+            - text: に
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend asks “Did you do the homework?” You did, but badly. What do you say?
+          options:
+            - text: したことがないけど、下手だよ。
+            - text: したことはしたけど、下手だよ。
+            - text: しないことにしたけど、下手だよ。
+            - text: することになったけど、下手だよ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The room is cheap, but it is old. (use 安い)
+          before: 部屋は
+          after: ことは安いが、古い。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did eat, but only a little. (use 食べる)
+          before: ''
+          after: ことは食べたが、少しだけだ。
+          accept:
+            - text: 食べた
+            - text: たべた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I can swim, but not fast. (use 泳げる)
+          before: 泳げる
+          after: 泳げるが、速くない。
+          accept:
+            - text: ことは
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He is kind, but he is late every time. (use 親切)
+          before: 彼は
+          after: ことは親切だが、いつも遅れる。
+          accept:
+            - text: 親切な
+            - text: しんせつな
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do have the money, but I will not lend it. (use ある)
+          before: お金は
+          after: ことはあるが、貸さない。
+          accept:
+            - text: ある
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I did hear it, but I forgot. (use 聞く)
+          before: 聞いたことは
+          after: が、忘れた。
+          accept:
+            - text: 聞いた
+            - text: きいた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is pretty, but the color is too strong. (use きれい)
+          before: ''
+          after: ことはきれいだが、色が強すぎる。
+          accept:
+            - text: きれいな
+            - text: 綺麗な
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I do understand, but I do not agree. (use 分かる)
+          before: ''
+          after: ことは分かるが、賛成できない。
+          accept:
+            - text: 分かる
+            - text: わかる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is hot, but I like summer.
+          answer:
+            text: 暑いことは暑いが夏が好きだ。
+            tiles:
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I did write it, but I did not send it.
+          answer:
+            text: 書いたことは書いたが送らなかった。
+            tiles:
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 送らなかった
+                base: 送る
+                reading: おくらなかった
+                item: ja:word:送る:おくる
+          distractors:
+            - surface: 書いて
+              base: 書く
+              reading: かいて
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is difficult, but it is interesting.
+          answer:
+            text: 難しいことは難しいがおもしろい。
+            tiles:
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: が
+                base: が
+                reading: が
+              - surface: おもしろい
+                base: おもしろい
+                reading: おもしろい
+                item: ja:word:おもしろい:おもしろい
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do drink, but not every day.
+          answer:
+            text: 飲むことは飲むが毎日ではない。
+            tiles:
+              - surface: 飲む
+                base: 飲む
+                reading: のむ
+                item: ja:word:飲む:のむ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 飲む
+                base: 飲む
+                reading: のむ
+                item: ja:word:飲む:のむ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: ではない
+                base: だ
+                reading: ではない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is quiet, but it is inconvenient.
+          answer:
+            text: 静かなことは静かだが不便だ。
+            tiles:
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: な
+                base: だ
+                reading: な
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 不便
+                base: 不便
+                reading: ふべん
+                item: ja:word:不便:ふべん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n3:history:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:元:もと
+      - ja:word:旧:きゅう
+      - ja:word:中古:ちゅうこ
+      - ja:word:年月:ねんげつ
+      - ja:word:都:みやこ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 倒す
+              match: to knock down
+              item: ja:word:倒す:たおす
+            - term: 燃える
+              match: to burn
+              item: ja:word:燃える:もえる
+            - term: 灰
+              match: ash
+              item: ja:word:灰:はい
+            - term: 無事
+              match: safe, unharmed
+              item: ja:word:無事:ぶじ
+            - term: 犯罪
+              match: crime
+              item: ja:word:犯罪:はんざい
+  - key: ja-en:n3:history:kanji-1
+    type: kanji
+    title: Kanji 寒 変 更 末
+    status: published
+    items:
+      - ja:kanji:寒
+      - ja:kanji:変
+      - ja:kanji:更
+      - ja:kanji:末
+  - key: ja-en:n3:history:ni-kuwaete
+    type: grammar
+    title: 'In addition to: に加えて'
+    status: published
+    items:
+      - ja:grammar:ni-kuwaete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In addition to English, she speaks French.”?
+          options:
+            - text: 英語に加えて、フランス語も話せる。
+            - text: 英語を加えて、フランス語も話せる。
+            - text: 英語が加えて、フランス語も話せる。
+            - text: 英語の加えて、フランス語も話せる。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “In addition to rain, the wind got strong.”?
+          options:
+            - text: 雨で加えて、風も強くなった。
+            - text: 雨に加えて、風も強くなった。
+            - text: 雨へ加えて、風も強くなった。
+            - text: 雨と加えて、風も強くなった。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “In addition to work, I have housework.”?
+          options:
+            - text: 仕事に加えるて、家の仕事もある。
+            - text: 仕事に加わりて、家の仕事もある。
+            - text: 仕事に加えて、家の仕事もある。
+            - text: 仕事に加えたり、家の仕事もある。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「経験に加えて、勇気も必要だ。」mean?
+          options:
+            - text: You need courage as well as experience.
+            - text: You need courage instead of experience.
+            - text: Experience gives you courage.
+            - text: You need neither courage nor experience.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「頭痛に加えて、熱も出てきた。」mean?
+          options:
+            - text: On top of a headache, I now have a fever.
+            - text: My headache went away with the fever.
+            - text: I have a fever, but no headache.
+            - text: The fever gave me a headache.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「料金に加えて、税金がかかります。」mean?
+          options:
+            - text: The fee is tax free.
+            - text: Tax is added to the fee.
+            - text: You pay the tax and not the fee.
+            - text: The tax went down with the fee.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does に加えて do?
+          options:
+            - text: It takes away one thing.
+            - text: It adds one more thing to the first.
+            - text: It compares two things.
+            - text: It changes one thing into another.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word often comes in the second part?
+          options:
+            - text: しか
+            - text: へ
+            - text: も
+            - text: か
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning, but more casual?
+          options:
+            - text: に比べて
+            - text: のせいで
+            - text: の代わりに
+            - text: だけでなく
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does に加えて sound?
+          options:
+            - text: very casual
+            - text: rude
+            - text: a little formal
+            - text: childish
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In addition to tradition, new things are needed. (use 伝統)
+          before: ''
+          after: に加えて、新しい物も必要だ。
+          accept:
+            - text: 伝統
+            - text: でんとう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In addition to vegetables, please eat fruit.
+          before: 野菜に
+          after: 、果物も食べてください。
+          accept:
+            - text: 加えて
+            - text: くわえて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In addition to the teachers, the students came too. (use 先生)
+          before: ''
+          after: に加えて、学生も来た。
+          accept:
+            - text: 先生
+            - text: せんせい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He has money, and power too.
+          before: 彼はお金
+          after: 、力もある。
+          accept:
+            - text: に加えて
+            - text: にくわえて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In addition to the wind, snow began to fall. (use 風)
+          before: ''
+          after: に加えて、雪も降り出した。
+          accept:
+            - text: 風
+            - text: かぜ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: In addition to the shop here, they have one abroad.
+          before: ここの店に加えて、外国に
+          after: 店がある。
+          accept:
+            - text: も
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: In addition to reading, I like music. (use 読書)
+          before: ''
+          after: に加えて、音楽も好きだ。
+          accept:
+            - text: 読書
+            - text: どくしょ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: On top of being busy, he became ill. (use 忙しさ)
+          before: ''
+          after: に加えて、彼は病気になった。
+          accept:
+            - text: 忙しさ
+            - text: いそがしさ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In addition to meat, I bought fish.
+          answer:
+            text: 肉に加えて魚も買いました。
+            tiles:
+              - surface: 肉
+                base: 肉
+                reading: にく
+                item: ja:word:肉:にく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 加えて
+                base: 加える
+                reading: くわえて
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: も
+                base: も
+                reading: も
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In addition to the piano, she plays the violin.
+          answer:
+            text: ピアノに加えて彼女はバイオリンもできます。
+            tiles:
+              - surface: ピアノ
+                base: ピアノ
+                reading: ぴあの
+                item: ja:word:ピアノ:ピアノ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 加えて
+                base: 加える
+                reading: くわえて
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: バイオリン
+                base: バイオリン
+                reading: ばいおりん
+                item: ja:word:バイオリン:バイオリン
+              - surface: も
+                base: も
+                reading: も
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In addition to the heat, there is no water.
+          answer:
+            text: 暑さに加えて水もない。
+            tiles:
+              - surface: 暑
+                base: 暑い
+                reading: あつ
+                item: ja:word:暑い:あつい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 加えて
+                base: 加える
+                reading: くわえて
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In addition to the change of plan, the head changed.
+          answer:
+            text: 計画の変更に加えて社長も変わった。
+            tiles:
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 変更
+                base: 変更
+                reading: へんこう
+                item: ja:word:変更:へんこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 加えて
+                base: 加える
+                reading: くわえて
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 変わった
+                base: 変わる
+                reading: かわった
+                item: ja:word:変わる:かわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In addition to money, we need time.
+          answer:
+            text: お金に加えて時間も必要です。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: に
+                base: に
+                reading: に
+              - surface: 加えて
+                base: 加える
+                reading: くわえて
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: も
+                base: も
+                reading: も
+              - surface: 必要
+                base: 必要
+                reading: ひつよう
+                item: ja:word:必要:ひつよう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:history:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:history:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国家
+              match: nation, state
+              item: ja:word:国家:こっか
+            - term: 国民
+              match: citizens
+              item: ja:word:国民:こくみん
+            - term: 人種
+              match: race (of people)
+              item: ja:word:人種:じんしゅ
+            - term: 人類
+              match: mankind
+              item: ja:word:人類:じんるい
+            - term: 宗教
+              match: religion
+              item: ja:word:宗教:しゅうきょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: How many years are in one 世紀?
+          options:
+            - text: 十年
+            - text: 千年
+            - text: 一年
+            - text: 百年
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「新しい星が発見された。」mean?
+          options:
+            - text: A new star was lost.
+            - text: A new star was drawn.
+            - text: A star changed.
+            - text: A new star was discovered.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「予定を変更しました。」mean?
+          options:
+            - text: I forgot my schedule.
+            - text: I wrote my schedule.
+            - text: I changed my schedule.
+            - text: I kept my schedule.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 信仰
+              match: faith
+              item: ja:word:信仰:しんこう
+            - term: 文明
+              match: civilization
+              item: ja:word:文明:ぶんめい
+            - term: 外交
+              match: diplomacy
+              item: ja:word:外交:がいこう
+            - term: 交際
+              match: keeping company, dating
+              item: ja:word:交際:こうさい
+            - term: 共同
+              match: doing together
+              item: ja:word:共同:きょうどう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I did go, but it was closed. (use 行く)
+          before: ''
+          after: ことは行ったが、閉まっていた。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In addition to the rain, the wind is strong.
+          before: 雨に
+          after: 、風も強い。
+          accept:
+            - text: 加えて
+            - text: くわえて
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you call a car that someone else used before you?
+          options:
+            - text: 伝統
+            - text: 中古
+            - text: 世紀
+            - text: 都
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 協力
+              match: cooperation
+              item: ja:word:協力:きょうりょく
+            - term: 援助
+              match: aid
+              item: ja:word:援助:えんじょ
+            - term: 貢献
+              match: contribution
+              item: ja:word:貢献:こうけん
+            - term: 地球
+              match: the Earth
+              item: ja:word:地球:ちきゅう
+            - term: 大陸
+              match: continent
+              item: ja:word:大陸:たいりく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In those days, there was no phone. (use 当時)
+          before: ''
+          after: は電話がなかった。
+          accept:
+            - text: 当時
+            - text: とうじ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Science made progress.
+          answer:
+            text: 科学が進歩した。
+            tiles:
+              - surface: 科学
+                base: 科学
+                reading: かがく
+                item: ja:word:科学:かがく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 進歩した
+                base: 進歩する
+                reading: しんぽした
+                item: ja:word:進歩:しんぽ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 州
+              match: state (of a country)
+              item: ja:word:州:しゅう
+            - term: 県
+              match: prefecture
+              item: ja:word:県:けん
+            - term: 地方
+              match: region
+              item: ja:word:地方:ちほう
+            - term: 地域
+              match: area
+              item: ja:word:地域:ちいき
+            - term: 全国
+              match: the whole country
+              item: ja:word:全国:ぜんこく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The town changed little by little.
+          answer:
+            text: 町は少しずつ変化した。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: ずつ
+                base: ずつ
+                reading: ずつ
+              - surface: 変化した
+                base: 変化する
+                reading: へんかした
+                item: ja:word:変化:へんか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “tradition”?
+          answerLanguage: target
+          accept:
+            - text: 伝統
+            - text: でんとう
