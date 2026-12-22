@@ -83,7 +83,7 @@ A lesson teaches its items on teaching cards, drills them, repeats whatever was 
 4. **Retry round.** Missed exercises return at the end until answered correctly.
 5. **Results.** XP earned, accuracy, new items added to reviews, streak update, and any achievement unlocked.
 
-Leaving mid-lesson saves progress for 24 hours. A "my answer should be accepted" button on the feedback bar files a report for the author.
+Leaving mid-lesson saves every answer for 24 hours: coming back, also after a refresh, says how many exercises are done and goes on with the next one. The same holds for challenges and every kind of practice (a test-out: for one hour). A "my answer should be accepted" button on the feedback bar files a report for the author.
 
 **Exercise catalog**
 

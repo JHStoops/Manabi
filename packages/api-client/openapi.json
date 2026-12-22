@@ -4397,6 +4397,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -4716,6 +4742,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -5297,6 +5349,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -7956,6 +8034,221 @@
         }
       }
     },
+    "/api/v1/lesson-sessions/{id}/answers/{index}": {
+      "put": {
+        "summary": "Save one answer of a lesson, challenge or practice session in progress",
+        "tags": ["lessons"],
+        "description": "Keeps the response to the exercise at this index, so starting the session again resumes after it. The first response saved for an exercise counts; a later one changes nothing.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "attempts": { "minItems": 1, "maxItems": 2, "type": "array", "items": {} }
+                    },
+                    "required": ["attempts"]
+                  },
+                  {
+                    "type": "object",
+                    "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                    "required": ["skipped"],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": { "type": "integer", "minimum": 0, "maximum": 39 },
+            "in": "path",
+            "name": "index",
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": { "type": "string", "nullable": true, "enum": [null] }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/test-out-sessions/{id}/complete": {
       "post": {
         "summary": "Complete a unit or section test-out",
@@ -8754,6 +9047,32 @@
                     },
                     "sectionLevel": { "type": "string" },
                     "plugin": { "type": "string" },
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "exercises": {
                       "minItems": 10,
                       "maxItems": 15,
@@ -9030,6 +9349,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -12800,6 +13145,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -13981,6 +14352,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -16280,6 +16677,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -17251,6 +17674,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -17963,6 +18412,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {
@@ -30638,6 +31113,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "round": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "rounds": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
                     "teachingCards": {

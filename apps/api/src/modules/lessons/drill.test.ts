@@ -183,7 +183,19 @@ describeWithDb('drill API', () => {
       'w1-2',
       'w1-3',
     ]);
-    expect((await start('w1', session)).json<DrillSession>().id).toBe(body.id);
+    // FR-262: started again, it is the same session, with the answers so far.
+    expect(body.answers).toBeUndefined();
+    const saved = await app.inject({
+      method: 'PUT',
+      url: `/api/v1/lesson-sessions/${body.id}/answers/0`,
+      ...session,
+      payload: { attempts: ['Water'] },
+    });
+    expect(saved.statusCode).toBe(204);
+    expect((await start('w1', session)).json<DrillSession>()).toMatchObject({
+      id: body.id,
+      answers: { 0: { attempts: ['Water'] } },
+    });
   });
 
   it('does not lock an item not learned yet: it says where and teaches it first', async () => {

@@ -329,8 +329,16 @@ export const RECOGNITION_EXERCISE_TYPES: readonly string[] = [
   'stroke_trace',
 ];
 
+/**
+ * FR-260, FR-262 (#456, #477): the answers checked so far, by exercise index: each exercise's
+ * response as completion takes it. The first one saved for an exercise counts; it is never
+ * replaced.
+ */
+export const sessionAnswersSchema = z.record(z.string().regex(/^\d+$/), completionResponseSchema);
+
 /** What `lesson_sessions.state` holds (FR-050). */
 export const lessonSessionStateSchema = z.object({
+  answers: sessionAnswersSchema.optional(),
   /**
    * FR-257: the round this session plays, from 1, and the lesson's rounds when it was built.
    * Absent for sessions that are no round: a replay, or one that is not a lesson's.
@@ -411,15 +419,9 @@ export const unitIdParamsSchema = z.object({ id: idParamSchema });
 /** FR-260: how long an unfinished test-out is kept after the learner last started or answered. */
 export const TEST_OUT_RESUME_HOURS = 1;
 
-/**
- * FR-260 (#456): the answers checked so far, by exercise index: each exercise's response as
- * completion takes it. The first one saved for an exercise counts; it is never replaced.
- */
-const testOutAnswersSchema = z.record(z.string().regex(/^\d+$/), completionResponseSchema);
-
 /** What `lesson_sessions.state` holds for a test-out: exercises only, no teaching cards. */
 export const testOutStateSchema = z.object({
-  answers: testOutAnswersSchema.optional(),
+  answers: sessionAnswersSchema.optional(),
   exercises: z.array(sessionExerciseSchema).length(TEST_OUT_EXERCISES),
 });
 export type TestOutState = z.infer<typeof testOutStateSchema>;
@@ -437,7 +439,7 @@ export type TestOutSession = z.infer<typeof testOutSessionSchema>;
 
 /** FR-259: a section test-out's state also names the units it tests, which a pass completes. */
 export const sectionTestOutStateSchema = z.object({
-  answers: testOutAnswersSchema.optional(),
+  answers: sessionAnswersSchema.optional(),
   unitIds: z.array(idSchema).min(1),
   exercises: z.array(sessionExerciseSchema).length(SECTION_TEST_OUT_EXERCISES),
 });
@@ -469,8 +471,8 @@ export const testOutCompletionRequestSchema = z.object({
 });
 export type TestOutCompletionRequest = z.infer<typeof testOutCompletionRequestSchema>;
 
-/** FR-260: `/test-out-sessions/:id/answers/:index`, one exercise of a test-out in progress. */
-export const testOutAnswerParamsSchema = z.object({
+/** FR-260, FR-262: `/test-out-sessions/:id/answers/:index` and the same for lesson sessions. */
+export const sessionAnswerParamsSchema = z.object({
   id: idParamSchema,
   index: z.coerce
     .number()

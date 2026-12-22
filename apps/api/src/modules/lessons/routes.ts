@@ -13,7 +13,7 @@ import {
   lessonSessionIdParamsSchema,
   lessonSessionSchema,
   libraryItemKeyParamsSchema,
-  testOutAnswerParamsSchema,
+  sessionAnswerParamsSchema,
   testOutCompletionRequestSchema,
   sectionIdParamsSchema,
   sectionTestOutSessionSchema,
@@ -179,7 +179,7 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
           'changes nothing.',
         tags: ['lessons'],
         querystring: emptyQuerySchema,
-        params: testOutAnswerParamsSchema,
+        params: sessionAnswerParamsSchema,
         body: completionResponseSchema,
         response: {
           204: z.null(),
@@ -192,7 +192,36 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     async (request, reply) => {
       const { id, index } = request.params;
-      await lessons.saveTestOutAnswer(app.db, scopedUserId(request), id, index, request.body);
+      await lessons.saveAnswer(app.db, scopedUserId(request), 'testOut', id, index, request.body);
+      return reply.status(204).send(null);
+    },
+  );
+  // FR-262
+  app.put(
+    '/lesson-sessions/:id/answers/:index',
+    {
+      schema: {
+        summary: 'Save one answer of a lesson, challenge or practice session in progress',
+        description:
+          'Keeps the response to the exercise at this index, so starting the session again ' +
+          'resumes after it. The first response saved for an exercise counts; a later one ' +
+          'changes nothing.',
+        tags: ['lessons'],
+        querystring: emptyQuerySchema,
+        params: sessionAnswerParamsSchema,
+        body: completionResponseSchema,
+        response: {
+          204: z.null(),
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id, index } = request.params;
+      await lessons.saveAnswer(app.db, scopedUserId(request), 'lesson', id, index, request.body);
       return reply.status(204).send(null);
     },
   );
