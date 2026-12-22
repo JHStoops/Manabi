@@ -17,6 +17,7 @@ describe('XP_RULES (Product Spec section 9)', () => {
       review_correct: 1,
       unit_review: 20,
       test_out: 30,
+      section_test_out: 60,
       drill: 5,
     });
   });

@@ -6,6 +6,7 @@ import type {
   ListeningState,
   LessonType,
   PracticeModeState,
+  SectionTestOutState,
   SentenceCredit,
   StoryState,
   StudyListState,
@@ -92,6 +93,79 @@ export function findUnit(db: Queryable, unitId: number): Promise<UnitContextRow 
        JOIN courses c ON c.id = s.course_id
       WHERE u.id = $1`,
     [unitId],
+  );
+}
+
+/** FR-259: a section with what building its test-out needs, shaped like a unit. */
+export function findSection(db: Queryable, sectionId: number): Promise<UnitContextRow | null> {
+  return queryOne<UnitContextRow>(
+    db,
+    `SELECT s.id, s.title, s.course_id, c.plugin, s.level_code
+       FROM sections s JOIN courses c ON c.id = s.course_id
+      WHERE s.id = $1`,
+    [sectionId],
+  );
+}
+
+/** FR-259: the section's units on the path that the learner has not finished, in path order. */
+export async function listUnfinishedUnitIds(
+  db: Queryable,
+  userId: number,
+  sectionId: number,
+): Promise<number[]> {
+  const rows = await query<{ id: number }>(
+    db,
+    `SELECT u.id FROM units u
+      WHERE u.section_id = $2 AND u.status = 'published' AND u.archived_at IS NULL
+        AND EXISTS (SELECT 1 FROM lessons l
+                     WHERE l.unit_id = u.id AND l.status = 'published' AND l.archived_at IS NULL)
+        AND NOT EXISTS (SELECT 1 FROM unit_completions uc
+                         WHERE uc.user_id = $1 AND uc.unit_id = u.id)
+      ORDER BY u.position`,
+    [userId, sectionId],
+  );
+  return rows.map((r) => r.id);
+}
+
+/** Serializes section test-out start-or-resume per learner and section, so two starts make one. */
+export async function lockSectionSessions(db: Queryable, userId: number, sectionId: number) {
+  await query(db, `SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `section_session:${userId}:${sectionId}`,
+  ]);
+}
+
+/** FR-259, FR-050: the learner's newest unexpired test-out of the section, kept 24 more hours. */
+export function resumeOpenSectionSession(
+  db: Queryable,
+  userId: number,
+  sectionId: number,
+): Promise<LessonSessionRow | null> {
+  return queryOne<LessonSessionRow>(
+    db,
+    `UPDATE lesson_sessions
+        SET expires_at = now() + interval '24 hours', updated_at = now()
+      WHERE id = (SELECT id FROM lesson_sessions
+                   WHERE user_id = $1 AND section_id = $2 AND expires_at > now()
+                   ORDER BY id DESC
+                   LIMIT 1)
+      RETURNING *`,
+    [userId, sectionId],
+  );
+}
+
+/** FR-259, FR-050: a new section test-out session, resumable for 24 hours. */
+export function insertSectionSession(
+  db: Queryable,
+  userId: number,
+  sectionId: number,
+  state: SectionTestOutState,
+): Promise<LessonSessionRow> {
+  return insertReturning<LessonSessionRow>(
+    db,
+    `INSERT INTO lesson_sessions (user_id, section_id, state, expires_at)
+     VALUES ($1, $2, $3, now() + interval '24 hours')
+     RETURNING *`,
+    [userId, sectionId, state],
   );
 }
 

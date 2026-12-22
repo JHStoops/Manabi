@@ -123,6 +123,7 @@ export async function getPath(
         key: first.section_key,
         title: first.section_title,
         levelCode: first.level_code,
+        testOutAvailable: false,
         units: [],
       });
     }
@@ -152,6 +153,13 @@ export async function getPath(
       })),
     });
   });
+  // FR-259: the section is open where its first unit still to finish is, and has another after it.
+  // One unit left has its own test-out.
+  const finished = new Set(units.filter((u) => u[0]!.unit_completed).map((u) => u[0]!.unit_id));
+  for (const section of sections) {
+    const left = section.units.filter((u) => !finished.has(u.id));
+    section.testOutAvailable = left.length > 1 && left[0]!.lessons[0]!.state !== 'locked';
+  }
   return { course: toCourse(course), sections };
 }
 
@@ -385,24 +393,35 @@ export async function awardChallengeXp(
 }
 
 /**
- * FR-024, FR-021: the XP side of a finished test-out, inside its transaction. A pass records the
- * unit as finished by test-out and awards test-out XP; a unit already finished (by its lessons or
- * an earlier pass) gets neither, and a fail changes nothing. Returns the course XP either way.
+ * FR-024, FR-259, FR-021: the XP side of a finished test-out of a unit or a section, inside its
+ * transaction. A pass records the tested units as finished by test-out and makes one award
+ * (`refId` is the unit or section). Units already finished (by their lessons or an earlier pass)
+ * are left alone, with no award when that is all of them, and a fail changes nothing. Returns the
+ * course XP either way.
  */
 export async function recordTestOut(
   db: Queryable,
-  award: { userId: number; courseId: number; unitId: number; passed: boolean },
+  award: {
+    userId: number;
+    courseId: number;
+    unitIds: readonly number[];
+    passed: boolean;
+    reason: 'test_out' | 'section_test_out';
+    refId: number;
+  },
 ): Promise<XpAward> {
-  const { userId, courseId, unitId, passed } = award;
+  const { userId, courseId, unitIds, passed, reason, refId } = award;
   const at = new Date();
   const enrollment = await q.lockEnrollmentForAward(db, userId, courseId, at);
   if (!enrollment) throw new AppError('conflict', 'Not enrolled in this course');
   // Issue #359: user_stats before the caller writes item_progress (`lockForProgress`).
   await lockUserStats(db, userId);
   // The completion row is the once-only guard: a concurrent second pass waits on it, then skips.
-  if (passed && (await q.insertUnitCompletion(db, userId, unitId, true))) {
-    return awardXp(db, { userId, courseId, reason: 'test_out', refId: unitId, at });
+  let finished = false;
+  for (const unitId of passed ? unitIds : []) {
+    if (await q.insertUnitCompletion(db, userId, unitId, true)) finished = true;
   }
+  if (finished) return awardXp(db, { userId, courseId, reason, refId, at });
   return { xpEarned: 0, totalXp: enrollment.total_xp, level: levelForXp(enrollment.total_xp) };
 }
 

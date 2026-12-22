@@ -42,7 +42,9 @@ import {
   practiceModeStateSchema,
   studyListSessionSchema,
   studyListStateSchema,
-  testOutCompletionSchema,
+  SECTION_TEST_OUT_EXERCISES,
+  sectionTestOutStateSchema,
+  unitOrSectionTestOutCompletionSchema,
   testOutStateSchema,
   drillStateSchema,
   teachingCardSchema,
@@ -76,6 +78,7 @@ import type {
   LessonFlowStep,
   LessonSession,
   LessonPreview,
+  LessonType,
   LessonSessionState,
   ListeningCompletion,
   ListeningSession,
@@ -90,6 +93,9 @@ import type {
   StudyListSession,
   StudyListState,
   TeachingCardFacet,
+  SectionTestOutCompletion,
+  SectionTestOutSession,
+  SectionTestOutState,
   TestOutCompletion,
   TestOutCompletionRequest,
   TestOutSession,
@@ -746,59 +752,119 @@ export async function generateExercises(
   );
 }
 
-/**
- * FR-024: 20 exercises drawn from the unit's items, built like a lesson's: the stored exercises
- * of its lessons taken in turn (each lesson's first, then each one's second, ...), then the
- * generators of every lesson type in the unit over all of its items.
- */
+/** FR-024: 20 exercises drawn from the unit's items. */
 async function buildTestOutState(
   db: Queryable,
   unit: q.UnitContextRow,
   drawing: boolean,
 ): Promise<TestOutState> {
-  const plugin = languagePlugins.get(unit.plugin);
-  const lessons = await q.listUnitLessons(db, unit.id);
-  const newItems = new Map<number, Item>();
-  const stored: { turn: number; exercise: ExerciseRow }[] = [];
-  for (const lesson of lessons) {
-    for (const row of await q.listLessonItems(db, lesson.id)) newItems.set(row.id, toItem(row));
-    (await q.listStoredExercises(db, lesson.id)).forEach((exercise, turn) =>
-      stored.push({ turn, exercise }),
-    );
+  return testOutStateSchema.parse({
+    exercises: await testOutExercises(db, unit, [unit.id], TEST_OUT_EXERCISES, drawing, 'unit'),
+  });
+}
+
+/**
+ * FR-259: 40 exercises drawn from the items of the section's units still to finish, the units in
+ * turn, so every one of them is tested. They are picked at random, so a second try differs.
+ */
+async function buildSectionTestOutState(
+  db: Queryable,
+  section: q.UnitContextRow,
+  unitIds: number[],
+  drawing: boolean,
+): Promise<SectionTestOutState> {
+  const count = SECTION_TEST_OUT_EXERCISES;
+  return sectionTestOutStateSchema.parse({
+    unitIds,
+    exercises: await testOutExercises(db, section, unitIds, count, drawing, 'section'),
+  });
+}
+
+/** The lists' first entries, then their second ones, and so on. */
+function inTurn<T>(lists: readonly (readonly T[])[]): T[] {
+  const longest = Math.max(0, ...lists.map((list) => list.length));
+  return Array.from({ length: longest }, (_, k) =>
+    lists.flatMap((list) => (k < list.length ? [list[k]!] : [])),
+  ).flat();
+}
+
+/** In random order, with the exercise types in turn. */
+function mixedTypes(exercises: readonly ExerciseRow[]): ExerciseRow[] {
+  const byType = new Map<string, ExerciseRow[]>();
+  for (const e of shuffled(exercises)) byType.set(e.type, [...(byType.get(e.type) ?? []), e]);
+  return inTurn([...byType.values()]);
+}
+
+/**
+ * A test-out's exercises, built like a lesson's: the stored exercises of the units' lessons, the
+ * units in turn, then the generators of every lesson type in the units over all of their items.
+ * One unit's exercises come from its lessons in turn. In a section a unit gets only a few, so they
+ * are random ones of different types.
+ */
+async function testOutExercises(
+  db: Queryable,
+  { plugin: pluginId, course_id: courseId, level_code: levelCode }: q.UnitContextRow,
+  unitIds: readonly number[],
+  count: number,
+  drawing: boolean,
+  of: 'unit' | 'section',
+): Promise<SessionExercise[]> {
+  const plugin = languagePlugins.get(pluginId);
+  const types = new Set<LessonType>();
+  const seenItems = new Set<number>();
+  const stored: ExerciseRow[][] = [];
+  const items: Item[][] = [];
+  let lastLessonId: number | undefined;
+  for (const unitId of unitIds) {
+    const unitStored: ExerciseRow[][] = [];
+    const unitItems: Item[] = [];
+    for (const lesson of await q.listUnitLessons(db, unitId)) {
+      types.add(lesson.type);
+      lastLessonId = lesson.id;
+      for (const row of await q.listLessonItems(db, lesson.id)) {
+        if (!seenItems.has(row.id)) unitItems.push(toItem(row));
+        seenItems.add(row.id);
+      }
+      unitStored.push(await q.listStoredExercises(db, lesson.id));
+    }
+    stored.push(of === 'section' ? mixedTypes(unitStored.flat()) : inTurn(unitStored));
+    items.push(of === 'section' ? shuffled(unitItems) : unitItems);
   }
-  const last = lessons.at(-1);
-  const taughtItems = last ? (await q.listTaughtItems(db, last.id)).map(toItem) : [];
-  const sentences = await q.listSentences(
-    db,
-    unit.course_id,
-    unit.level_code,
-    [...newItems.keys()],
-    taughtItems.map((i) => i.id),
-  );
+  const newItems = inTurn(items);
+  const taughtItems =
+    lastLessonId === undefined ? [] : (await q.listTaughtItems(db, lastLessonId)).map(toItem);
+  const taughtIds = taughtItems.map((i) => i.id);
   const exercises = fillExercises(
     plugin,
-    { sectionLevel: unit.level_code, taughtItems, sentences },
-    [...newItems.values()],
-    stored.sort((a, b) => a.turn - b.turn).map((s) => s.exercise),
+    {
+      sectionLevel: levelCode,
+      taughtItems,
+      sentences: await q.listSentences(
+        db,
+        courseId,
+        levelCode,
+        newItems.map((i) => i.id),
+        taughtIds,
+      ),
+    },
+    newItems,
+    inTurn(stored),
     // A guided trace (EX-11) tests nothing a test-out should: it shows every stroke.
-    [...new Set(lessons.flatMap((l) => lessonRecipes[l.type]))].filter(
+    [...new Set([...types].flatMap((type) => lessonRecipes[type]))].filter(
       (type) => type !== STROKE_TRACE_TYPE,
     ),
-    TEST_OUT_EXERCISES,
-    TEST_OUT_EXERCISES,
+    count,
+    count,
     drawing,
-    await q.listStrokeItemKeys(
-      db,
-      taughtItems.map((i) => i.id),
-    ),
+    await q.listStrokeItemKeys(db, taughtIds),
   );
-  if (exercises.length < TEST_OUT_EXERCISES) {
-    throw new AppError('conflict', 'This unit does not have enough exercises for a test-out yet', {
+  if (exercises.length < count) {
+    throw new AppError('conflict', `This ${of} does not have enough exercises for a test-out yet`, {
       exercises: exercises.length,
-      required: TEST_OUT_EXERCISES,
+      required: count,
     });
   }
-  return testOutStateSchema.parse({ exercises });
+  return exercises;
 }
 
 /**
@@ -918,6 +984,7 @@ function fillExercises(
   const fits = storedFits(context);
   const swapped = new Set<number>();
   for (const e of stored) {
+    if (exercises.length >= max) break;
     if (!fits(e)) continue;
     if (!offDrawing(e.type) && drawable(e)) {
       add({ type: e.type, payload: e.payload }, false);
@@ -1402,9 +1469,83 @@ export async function startTestOut(
 }
 
 /**
- * FR-024, FR-021, FR-052, NFR-20: completes a test-out in one transaction, re-graded on the
- * server. At 85% or better the unit is finished by test-out (its lessons open, the next unit
- * unlocks) and earns test-out XP; below, nothing changes. Either way the session is used up.
+ * FR-259, FR-050: the learner's unexpired test-out session for the section, or a new one over its
+ * units not finished yet. Only a section the path offers a test-out for can be started.
+ */
+export async function startSectionTestOut(
+  db: Pool,
+  userId: ScopedUserId,
+  sectionId: number,
+  challengeMinSentences: number,
+): Promise<SectionTestOutSession> {
+  const section = await q.findSection(db, sectionId);
+  if (!section) throw new AppError('not_found', 'Section not found');
+  const pathSection = (
+    await getPath(db, userId, section.course_id, false, challengeMinSentences)
+  ).sections.find((s) => s.id === sectionId);
+  if (!pathSection) throw new AppError('not_found', 'Section not found');
+  if (pathSection.units[0]!.lessons[0]!.state === 'locked') {
+    throw new AppError('forbidden', 'This section is still locked');
+  }
+  if (!pathSection.testOutAvailable) {
+    throw new AppError('conflict', 'This section has fewer than two units left to test out of');
+  }
+  if (!(await q.isEnrolled(db, userId, section.course_id))) {
+    throw new AppError('conflict', 'Not enrolled in this course');
+  }
+
+  const row = await withTransaction(db, async (client) => {
+    await q.lockSectionSessions(client, userId, sectionId);
+    return (
+      (await q.resumeOpenSectionSession(client, userId, sectionId)) ??
+      q.insertSectionSession(
+        client,
+        userId,
+        sectionId,
+        await buildSectionTestOutState(
+          client,
+          section,
+          await q.listUnfinishedUnitIds(client, userId, sectionId),
+          await drawingOn(client, userId),
+        ),
+      )
+    );
+  });
+  return {
+    id: row.id,
+    sectionId,
+    sectionTitle: section.title,
+    expiresAt: row.expires_at.toISOString(),
+    sectionLevel: section.level_code,
+    plugin: section.plugin,
+    ...sectionTestOutStateSchema.parse(row.state),
+  };
+}
+
+/** What a test-out session tests: its unit, or the units its section's state names (FR-259). */
+async function testedOutOf(client: Queryable, session: LessonSessionRow | null) {
+  if (session?.section_id) {
+    const context = await q.findSection(client, session.section_id);
+    if (!context) throw new AppError('not_found', 'Section not found');
+    const { exercises, unitIds } = sectionTestOutStateSchema.parse(session.state);
+    const reason = 'section_test_out' as const;
+    return { context, exercises, unitIds, reason, result: { sectionId: context.id } };
+  }
+  if (!session?.unit_id || isChallenge(session)) {
+    throw new AppError('not_found', 'Test-out session not found');
+  }
+  const context = await q.findUnit(client, session.unit_id);
+  if (!context) throw new AppError('not_found', 'Unit not found');
+  const { exercises } = testOutStateSchema.parse(session.state);
+  const reason = 'test_out' as const;
+  return { context, exercises, unitIds: [context.id], reason, result: { unitId: context.id } };
+}
+
+/**
+ * FR-024, FR-259, FR-021, FR-052, NFR-20: completes a unit or section test-out in one transaction,
+ * re-graded on the server. At 85% or better the units tested are finished by test-out (their
+ * lessons open, the next unit unlocks) and it earns test-out XP; below, nothing changes. Either
+ * way the session is used up.
  */
 export async function completeTestOut(
   db: Pool,
@@ -1414,22 +1555,19 @@ export async function completeTestOut(
   idempotencyKey: string | undefined,
   srsIntervalHours: readonly number[],
   challengeMinSentences: number,
-): Promise<TestOutCompletion> {
+): Promise<TestOutCompletion | SectionTestOutCompletion> {
   return completeOnce(
     db,
     userId,
     idempotencyKey,
     { testOutSessionId: sessionId, body },
-    (saved) => testOutCompletionSchema.parse({ achievements: [], ...(saved as object) }),
+    (saved) =>
+      unitOrSectionTestOutCompletionSchema.parse({ achievements: [], ...(saved as object) }),
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
-      if (!session?.unit_id || isChallenge(session)) {
-        throw new AppError('not_found', 'Test-out session not found');
-      }
-      const unit = await q.findUnit(client, session.unit_id);
-      if (!unit) throw new AppError('not_found', 'Unit not found');
-      const { exercises } = testOutStateSchema.parse(session.state);
-      const graded = gradeAll(exercises, body.responses, languagePlugins.get(unit.plugin));
+      const { context, exercises, unitIds, reason, result } = await testedOutOf(client, session);
+      const plugin = languagePlugins.get(context.plugin);
+      const graded = gradeAll(exercises, body.responses, plugin);
       const accuracy = accuracyOf(graded);
       // #382: pass on the exact ratio; the rounded accuracy is for display (11/13 rounds to 85).
       const answered = graded.filter((g) => g !== null);
@@ -1439,27 +1577,29 @@ export async function completeTestOut(
 
       const xp = await recordTestOut(client, {
         userId,
-        courseId: unit.course_id,
-        unitId: unit.id,
+        courseId: context.course_id,
+        unitIds,
         passed,
+        reason,
+        refId: context.id,
       });
-      // FR-110: a pass puts the unit's items into reviews, as completing its lessons would.
-      if (passed) {
-        for (const lesson of await q.listUnitLessons(client, unit.id)) {
+      // FR-110: a pass puts the units' items into reviews, as completing their lessons would.
+      for (const unitId of passed ? unitIds : []) {
+        for (const lesson of await q.listUnitLessons(client, unitId)) {
           await createReviewEntries(
             client,
             userId,
             lesson.type,
             await q.listLessonItems(client, lesson.id),
-            languagePlugins.get(unit.plugin),
+            plugin,
             srsIntervalHours,
           );
         }
       }
       // FR-165: a failed test-out changes no progress, its drawings included.
       if (passed) await recordDrawnCharacters(client, userId, drawnItemKeys(exercises));
-      await q.deleteSession(client, session.id);
-      // FR-169: a pass that finished the unit (and so earned test-out XP) completes it.
+      await q.deleteSession(client, sessionId);
+      // FR-169: a pass that finished a unit (and so earned test-out XP) completes it.
       await grantEarnedBoosters(
         client,
         userId,
@@ -1471,15 +1611,15 @@ export async function completeTestOut(
         client,
         userId,
         TEST_OUT_METRICS,
-        unit.course_id,
+        context.course_id,
       );
 
       return {
-        unitId: unit.id,
+        ...result,
         accuracy,
         passed,
         ...xp,
-        path: await getPath(client, userId, unit.course_id, false, challengeMinSentences),
+        path: await getPath(client, userId, context.course_id, false, challengeMinSentences),
         achievements,
       };
     },

@@ -259,6 +259,7 @@ export function App() {
           {/* Full screen, outside the tab layout (Product Spec section 2). */}
           <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
           <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
+          <Route path="/section/:sectionId/test-out" element={<LessonPlayerPage />} />
           <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
           <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
           <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />

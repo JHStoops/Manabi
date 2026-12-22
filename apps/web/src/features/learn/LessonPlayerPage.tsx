@@ -417,7 +417,8 @@ function answerText(payload: unknown): AnswerText | undefined {
 
 /**
  * FR-046, FR-047, FR-168, Product Spec section 4: the full-screen lesson player. At
- * `/unit/:unitId/test-out` it plays the unit's test-out instead (FR-024), and at
+ * `/unit/:unitId/test-out` it plays the unit's test-out instead (FR-024), at
+ * `/section/:sectionId/test-out` the section's (FR-259), and at
  * `/unit/:unitId/challenge` the unit's challenge (FR-057, FR-058).
  */
 /**
@@ -495,6 +496,7 @@ export default function LessonPlayerPage({
   const {
     lessonId = '',
     unitId = '',
+    sectionId = '',
     itemKey = '',
     topicKey = '',
     storyKey = '',
@@ -584,7 +586,12 @@ export default function LessonPlayerPage({
                           ? api.POST('/api/v1/units/{id}/challenge', { params, body: {} })
                           : unitId
                             ? api.POST('/api/v1/units/{id}/test-out', { params, body: {} })
-                            : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
+                            : sectionId
+                              ? api.POST('/api/v1/sections/{id}/test-out', {
+                                  params: { path: { id: sectionId } },
+                                  body: {},
+                                })
+                              : api.POST('/api/v1/lessons/{id}/sessions', { params, body: {} });
     load.then(
       (loaded) => {
         if (!current) return;
@@ -605,6 +612,7 @@ export default function LessonPlayerPage({
     playing,
     lessonId,
     unitId,
+    sectionId,
     itemKey,
     topicKey,
     storyKey,
@@ -641,7 +649,7 @@ export default function LessonPlayerPage({
     const params = { path: { id: String(session.id) } };
     // FR-058: a challenge completes like a lesson.
     const done: Promise<PlayerCompletion> =
-      'unitId' in session && !('challenge' in session)
+      'sectionId' in session || ('unitId' in session && !('challenge' in session))
         ? api.POST('/api/v1/test-out-sessions/{id}/complete', {
             params,
             body,
@@ -1042,6 +1050,21 @@ export default function LessonPlayerPage({
       </>
     );
     actionLabel = t('player.start');
+  } else if (phase === 'intro' && session && 'sectionId' in session) {
+    // FR-259: a section test-out also says how many units it covers.
+    content = (
+      <>
+        <h1>{t('testOut.title', { unit: session.sectionTitle })}</h1>
+        <p>
+          {t('testOut.sectionIntro', {
+            count: session.unitIds.length,
+            exercises: session.exercises.length,
+            pass: TEST_OUT_PASS_ACCURACY,
+          })}
+        </p>
+      </>
+    );
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'lessonTitle' in session && plugin) {
     // Product Spec section 4: the lesson's title, type and the items it will teach (a kanji has
     // two cards, one item).
@@ -1215,9 +1238,14 @@ export default function LessonPlayerPage({
         {(!('passed' in completion) || completion.passed) && <Confetti />}
         <h1>
           {'passed' in completion
-            ? t(completion.passed ? 'testOut.passed' : 'testOut.failed', {
-                pass: TEST_OUT_PASS_ACCURACY,
-              })
+            ? t(
+                !completion.passed
+                  ? 'testOut.failed'
+                  : 'sectionId' in completion
+                    ? 'testOut.sectionPassed'
+                    : 'testOut.passed',
+                { pass: TEST_OUT_PASS_ACCURACY },
+              )
             : 'unitId' in completion
               ? t('challenge.done')
               : 'itemKey' in completion ||
@@ -1304,7 +1332,10 @@ export default function LessonPlayerPage({
     // A test-out has no lesson to pin into: a generated exercise there needs an item to pin at.
     // shortcut: this also hides authored test-out exercises that name no item; keep each
     // exercise's lesson in the test-out state if those need reports.
-    !('unitId' in session && payloadItemIds(exercise.payload).length === 0) &&
+    !(
+      ('unitId' in session || 'sectionId' in session) &&
+      payloadItemIds(exercise.payload).length === 0
+    ) &&
     // A practice mode's exercises are plugin-generated with no stored exercise, item or lesson.
     !('practiceMode' in session);
 
