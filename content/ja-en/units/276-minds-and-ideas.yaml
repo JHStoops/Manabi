@@ -1,0 +1,801 @@
+# N1 unit 24 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:minds-and-ideas
+section: ja-en:n1-2
+title: A train of thought
+status: published
+lessons:
+  - key: ja-en:n1:minds-and-ideas:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:思考:しこう
+      - ja:word:思い付き:おもいつき
+      - ja:word:構想:こうそう
+      - ja:word:着目:ちゃくもく
+      - ja:word:直感:ちょっかん
+      - ja:word:推測:すいそく
+      - ja:word:推理:すいり
+      - ja:word:創造:そうぞう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お世辞
+              match: flattery
+              item: ja:word:お世辞:おせじ
+            - term: 詫び
+              match: apology
+              item: ja:word:詫び:わび
+            - term: 敬具
+              match: yours sincerely
+              item: ja:word:敬具:けいぐ
+            - term: 拝啓
+              match: dear (in a letter)
+              item: ja:word:拝啓:はいけい
+            - term: 何卒
+              match: kindly, please
+              item: ja:word:何卒:なにとぞ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 扱い
+              match: treatment, handling
+              item: ja:word:扱い:あつかい
+            - term: 諦め
+              match: giving up
+              item: ja:word:諦め:あきらめ
+            - term: お医者さん
+              match: doctor
+              item: ja:word:お医者さん:おいしゃさん
+            - term: 何気ない
+              match: casual, unconcerned
+              item: ja:word:何気ない:なにげない
+            - term: 恵む
+              match: to bless, to give (charity)
+              item: ja:word:恵む:めぐむ
+  - key: ja-en:n1:minds-and-ideas:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:独創:どくそう
+      - ja:word:概念:がいねん
+      - ja:word:観点:かんてん
+      - ja:word:視点:してん
+      - ja:word:悟る:さとる
+      - ja:word:覚え:おぼえ
+      - ja:word:錯覚:さっかく
+      - ja:word:度忘れ:どわすれ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恐れ入る
+              match: to be much obliged
+              item: ja:word:恐れ入る:おそれいる
+            - term: 参上
+              match: calling on (humble)
+              item: ja:word:参上:さんじょう
+            - term: 行い
+              match: deed, conduct
+              item: ja:word:行い:おこない
+            - term: 娘さん
+              match: (someone's) daughter
+              item: ja:word:娘さん:むすめさん
+            - term: 拝借
+              match: borrowing (humble)
+              item: ja:word:拝借:はいしゃく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恵み
+              match: blessing
+              item: ja:word:恵み:めぐみ
+            - term: 慎む
+              match: to refrain from
+              item: ja:word:慎む:つつしむ
+            - term: へりくだる
+              match: to be humble
+              item: ja:word:へりくだる:へりくだる
+            - term: 待遇
+              match: treatment, working conditions
+              item: ja:word:待遇:たいぐう
+            - term: こまやか
+              match: tender, thoughtful
+              item: ja:word:こまやか:こまやか
+  - key: ja-en:n1:minds-and-ideas:kanji-1
+    type: kanji
+    title: Kanji 錯 視 推 創 概 悟
+    status: published
+    items:
+      - ja:kanji:錯
+      - ja:kanji:視
+      - ja:kanji:推
+      - ja:kanji:創
+      - ja:kanji:概
+      - ja:kanji:悟
+  - key: ja-en:n1:minds-and-ideas:mono-wo
+    type: grammar
+    title: 'If only: ものを'
+    status: published
+    items:
+      - ja:grammar:mono-wo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you had only told me, I would have helped.”?
+          options:
+            - text: 言ってくれれば、手伝ったものを。
+            - text: 言ってくれれば、手伝ったものが。
+            - text: 言ってくれれば、手伝ったものに。
+            - text: 言ってくれれば、手伝ったものと。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They would have got well if they had only gone to the hospital early.”?
+          options:
+            - text: 早く病院に行けば治ったものを。
+            - text: 早く病院に行けば治って限りを。
+            - text: 早く病院に行けば治るべくを。
+            - text: 早く病院に行けば治り始末を。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 正直に言えばいいものを、彼は正直に言った。
+            - text: 正直に言えばいいものを、言ってください。
+            - text: 正直に言えばいいものを、言いましょう。
+            - text: 正直に言えばいいものを、彼は嘘をついた。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「電話をくれれば、迎えに行ったものを。」mean?
+          options:
+            - text: You called me, so I came to pick you up.
+            - text: Call me and I will come.
+            - text: I called you, but you did not come.
+            - text: If you had only called me, I would have come to pick you up.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「黙っていればいいものを、彼は話してしまった。」mean?
+          options:
+            - text: They should have kept quiet, but they talked.
+            - text: They kept quiet, which was good.
+            - text: It was good that they talked.
+            - text: They want to talk, but cannot.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「もっと早く来ればよかったものを。」say?
+          options:
+            - text: They came early.
+            - text: They will come soon.
+            - text: They came too late.
+            - text: They never wanted to come.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ものを carry?
+          options:
+            - text: regret or blame
+            - text: joy
+            - text: a request
+            - text: thanks
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does the sentence say about the past?
+          options:
+            - text: Things went well.
+            - text: Nothing happened.
+            - text: Things went otherwise than they should have.
+            - text: Nobody remembers it.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What often comes before it?
+          options:
+            - text: 〜ば
+            - text: 〜たり
+            - text: 〜ながら
+            - text: 〜まで
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: のに
+            - text: から
+            - text: ので
+            - text: まで
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If you had only asked me, I would have told you. (use 教える)
+          before: 聞いてくれれば、
+          after: ものを。
+          accept:
+            - text: 教えた
+            - text: おしえた
+            - text: 教えてあげた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you had started earlier, you would have been in time. (use 間に合う)
+          before: もっと早く出れば、
+          after: ものを。
+          accept:
+            - text: 間に合った
+            - text: まにあった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They should have rested, but they went to work.
+          before: 休めばいい
+          after: 、彼は会社に行った。
+          accept:
+            - text: ものを
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you had told me, I would have lent you money. (use 貸す)
+          before: 言ってくれれば、お金を
+          after: ものを。
+          accept:
+            - text: 貸した
+            - text: かした
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They should have apologized at once. (use 謝る)
+          before: すぐに
+          after: ばいいものを。
+          accept:
+            - text: 謝れ
+            - text: あやまれ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If they had studied, they would have passed. (use 合格する)
+          before: 勉強していれば、
+          after: ものを。
+          accept:
+            - text: 合格した
+            - text: ごうかくした
+            - text: 受かった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You should have thrown it away, but you kept it. (use 捨てる)
+          before: ''
+          after: ばいいものを、取っておいた。
+          accept:
+            - text: 捨てれ
+            - text: すてれ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If you had only waited a little, you could have met them. (use 会える)
+          before: 少し待てば、
+          after: ものを。
+          accept:
+            - text: 会えた
+            - text: あえた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you had only called, I would have waited.
+          answer:
+            text: 電話してくれれば待ったものを。
+            tiles:
+              - surface: 電話してくれれば
+                base: 電話する
+                reading: でんわしてくれれば
+                item: ja:word:電話:でんわ
+              - surface: 待った
+                base: 待つ
+                reading: まった
+                item: ja:word:待つ:まつ
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: を
+                base: を
+                reading: を
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They should have stopped, but they went on.
+          answer:
+            text: やめればいいものを彼は続けた。
+            tiles:
+              - surface: やめれば
+                base: やめる
+                reading: やめれば
+                item: ja:word:止める:やめる
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 続けた
+                base: 続ける
+                reading: つづけた
+                item: ja:word:続ける:つづける
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If you had taken the medicine, you would have got well.
+          answer:
+            text: 薬を飲めば治ったものを。
+            tiles:
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲めば
+                base: 飲む
+                reading: のめば
+                item: ja:word:飲む:のむ
+              - surface: 治った
+                base: 治る
+                reading: なおった
+                item: ja:word:治る:なおる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: を
+                base: を
+                reading: を
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If you had only said so, I would have bought it.
+          answer:
+            text: そう言えば買ったものを。
+            tiles:
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: 言えば
+                base: 言う
+                reading: いえば
+                item: ja:word:言う:いう
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: を
+                base: を
+                reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They should have gone home, but they stayed.
+          answer:
+            text: 帰ればいいものを彼は残った。
+            tiles:
+              - surface: 帰れば
+                base: 帰る
+                reading: かえれば
+                item: ja:word:帰る:かえる
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 残った
+                base: 残る
+                reading: のこった
+                item: ja:word:残る:のこる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:minds-and-ideas:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:錯誤:さくご
+      - ja:word:見落とす:みおとす
+      - ja:word:理性:りせい
+      - ja:word:知性:ちせい
+      - ja:word:類推:るいすい
+      - ja:word:ヒント:ヒント
+      - ja:word:見方:みかた
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 召す
+              match: to wear, to eat (honorific)
+              item: ja:word:召す:めす
+            - term: 賜る
+              match: to be granted
+              item: ja:word:賜る:たまわる
+            - term: 奉る
+              match: to offer up
+              item: ja:word:奉る:たてまつる
+            - term: 謝絶
+              match: refusal
+              item: ja:word:謝絶:しゃぜつ
+            - term: 承諾
+              match: consent
+              item: ja:word:承諾:しょうだく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 奥様
+              match: (someone's) wife, madam
+              item: ja:word:奥様:おくさま
+            - term: お手伝い
+              match: help
+              item: ja:word:お手伝い:おてつだい
+            - term: 間柄
+              match: relationship
+              item: ja:word:間柄:あいだがら
+            - term: 相対
+              match: between the two parties only
+              item: ja:word:相対:あいたい
+            - term: 食い違う
+              match: to differ, to clash
+              item: ja:word:食い違う:くいちがう
+  - key: ja-en:n1:minds-and-ideas:kanji-2
+    type: kanji
+    title: Kanji 髄 舌 詠 逐 吏
+    status: published
+    items:
+      - ja:kanji:髄
+      - ja:kanji:舌
+      - ja:kanji:詠
+      - ja:kanji:逐
+      - ja:kanji:吏
+  - key: ja-en:n1:minds-and-ideas:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:minds-and-ideas:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 意欲
+              match: will, motivation
+              item: ja:word:意欲:いよく
+            - term: 意地
+              match: stubbornness, pride
+              item: ja:word:意地:いじ
+            - term: 熱意
+              match: enthusiasm
+              item: ja:word:熱意:ねつい
+            - term: 意気込む
+              match: to be eager
+              item: ja:word:意気込む:いきごむ
+            - term: 根気
+              match: patience, persistence
+              item: ja:word:根気:こんき
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「度忘れする」mean?
+          options:
+            - text: to forget everything forever
+            - text: to forget on purpose
+            - text: to forget something for a moment that one knows well
+            - text: to forget many times a day
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「間違いを見落とす」mean?
+          options:
+            - text: to miss a mistake
+            - text: to find a mistake
+            - text: to correct a mistake
+            - text: to laugh at a mistake
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 辛抱
+              match: endurance, patience
+              item: ja:word:辛抱:しんぼう
+            - term: 全力
+              match: all one's strength
+              item: ja:word:全力:ぜんりょく
+            - term: 粘り
+              match: stickiness, tenacity
+              item: ja:word:粘り:ねばり
+            - term: 粘る
+              match: to be sticky, to persevere
+              item: ja:word:粘る:ねばる
+            - term: 励む
+              match: to work hard at
+              item: ja:word:励む:はげむ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you use when the answer will not come?
+          options:
+            - text: 錯覚
+            - text: 独創
+            - text: ヒント
+            - text: 理性
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「視点を変える」mean?
+          options:
+            - text: to change one's glasses
+            - text: to look at it from another side
+            - text: to look away
+            - text: to change one's seat
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 励ます
+              match: to encourage
+              item: ja:word:励ます:はげます
+            - term: 奮闘
+              match: hard struggle
+              item: ja:word:奮闘:ふんとう
+            - term: 志す
+              match: to aim at
+              item: ja:word:志す:こころざす
+            - term: 志
+              match: ambition, will
+              item: ja:word:志:こころざし
+            - term: 挑む
+              match: to challenge
+              item: ja:word:挑む:いどむ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whose idea was that? A passing one of mine. (use 思い付き)
+          before: それは私の
+          after: です。
+          accept:
+            - text: 思い付き
+            - text: おもいつき
+            - text: 思いつき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you had only told me, I would have helped.
+          before: 言ってくれれば、手伝った
+          after: 。
+          accept:
+            - text: ものを
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 挑戦
+              match: challenge
+              item: ja:word:挑戦:ちょうせん
+            - term: 打ち込む
+              match: to devote oneself to
+              item: ja:word:打ち込む:うちこむ
+            - term: やり遂げる
+              match: to accomplish
+              item: ja:word:やり遂げる:やりとげる
+            - term: やりとおす
+              match: to carry through to the end
+              item: ja:word:やりとおす:やりとおす
+            - term: 遂げる
+              match: to achieve
+              item: ja:word:遂げる:とげる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I guessed the reason. (use 推測)
+          before: 理由を
+          after: した。
+          accept:
+            - text: 推測
+            - text: すいそく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They realized that it was too late.
+          answer:
+            text: 彼はもう遅いと悟った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 遅い
+                base: 遅い
+                reading: おそい
+                item: ja:word:遅い:おそい
+              - surface: と
+                base: と
+                reading: と
+              - surface: 悟った
+                base: 悟る
+                reading: さとった
+                item: ja:word:悟る:さとる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貫く
+              match: to pierce, to carry through
+              item: ja:word:貫く:つらぬく
+            - term: 耐える
+              match: to bear, to endure
+              item: ja:word:耐える:たえる
+            - term: ファイト
+              match: fighting spirit
+              item: ja:word:ファイト:ファイト
+            - term: 果たす
+              match: to fulfill
+              item: ja:word:果たす:はたす
+            - term: 快い
+              match: pleasant
+              item: ja:word:快い:こころよい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: People have different ways of looking at things.
+          answer:
+            text: 人によって見方が違う。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: 見方
+                base: 見方
+                reading: みかた
+                item: ja:word:見方:みかた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 違う
+                base: 違う
+                reading: ちがう
+                item: ja:word:違う:ちがう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “intuition”?
+          answerLanguage: target
+          accept:
+            - text: 直感
+            - text: ちょっかん

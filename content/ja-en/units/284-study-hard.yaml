@@ -1,0 +1,760 @@
+# N1 unit 32 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:study-hard
+section: ja-en:n1-2
+title: Hitting the books
+status: published
+lessons:
+  - key: ja-en:n1:study-hard:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:学歴:がくれき
+      - ja:word:学士:がくし
+      - ja:word:学説:がくせつ
+      - ja:word:修学:しゅうがく
+      - ja:word:必修:ひっしゅう
+      - ja:word:専修:せんしゅう
+      - ja:word:休学:きゅうがく
+      - ja:word:教科:きょうか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 診療
+              match: medical examination and treatment
+              item: ja:word:診療:しんりょう
+            - term: 治療
+              match: medical treatment
+              item: ja:word:治療:ちりょう
+            - term: 看護
+              match: nursing
+              item: ja:word:看護:かんご
+            - term: 手当て
+              match: treatment, allowance
+              item: ja:word:手当て:てあて
+            - term: 応急
+              match: emergency, first-aid
+              item: ja:word:応急:おうきゅう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 細菌
+              match: bacteria
+              item: ja:word:細菌:さいきん
+            - term: ウイルス
+              match: virus
+              item: ja:word:ウイルス:ウイルス
+            - term: 結核
+              match: tuberculosis
+              item: ja:word:結核:けっかく
+            - term: 感染
+              match: infection
+              item: ja:word:感染:かんせん
+            - term: 大便
+              match: stool, feces
+              item: ja:word:大便:だいべん
+  - key: ja-en:n1:study-hard:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:教材:きょうざい
+      - ja:word:教員:きょういん
+      - ja:word:教職:きょうしょく
+      - ja:word:教習:きょうしゅう
+      - ja:word:課題:かだい
+      - ja:word:課外:かがい
+      - ja:word:塾:じゅく
+      - ja:word:共学:きょうがく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 麻酔
+              match: anesthesia
+              item: ja:word:麻酔:ますい
+            - term: 切開
+              match: cutting open (surgery)
+              item: ja:word:切開:せっかい
+            - term: 解剖
+              match: dissection
+              item: ja:word:解剖:かいぼう
+            - term: 担架
+              match: stretcher
+              item: ja:word:担架:たんか
+            - term: 眼科
+              match: eye clinic
+              item: ja:word:眼科:がんか
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 尿
+              match: urine
+              item: ja:word:尿:にょう
+            - term: 介抱
+              match: looking after (a sick person)
+              item: ja:word:介抱:かいほう
+            - term: 寒気
+              match: cold air
+              item: ja:word:寒気:かんき
+            - term: 下痢
+              match: diarrhea
+              item: ja:word:下痢:げり
+            - term: だるい
+              match: heavy and tired
+              item: ja:word:だるい:だるい
+  - key: ja-en:n1:study-hard:kanji-1
+    type: kanji
+    title: Kanji 塾 修 逮 堅 巡 暑
+    status: published
+    items:
+      - ja:kanji:塾
+      - ja:kanji:修
+      - ja:kanji:逮
+      - ja:kanji:堅
+      - ja:kanji:巡
+      - ja:kanji:暑
+  - key: ja-en:n1:study-hard:sazo-darou
+    type: grammar
+    title: 'It surely must be: さぞ〜だろう'
+    status: published
+    items:
+      - ja:grammar:sazo-darou
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “After the long trip, you must surely be tired.”?
+          options:
+            - text: 長い旅で、さぞ疲れた。
+            - text: 長い旅で、さぞ疲れただろう。
+            - text: 長い旅で、さぞ疲れろう。
+            - text: 長い旅で、さぞ疲れてください。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It must surely be cold on top of the mountain.”?
+          options:
+            - text: 山の上はさぞかし寒いか。
+            - text: 山の上はさぞかし寒くない。
+            - text: 山の上はさぞかし寒いな。
+            - text: 山の上はさぞかし寒いだろう。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: あなたはさぞうれしいでしょう。
+            - text: 私はさぞうれしいです。
+            - text: 私はさぞうれしいでしょう。
+            - text: さぞうれしいですか。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ご両親はさぞお喜びでしょう。」mean?
+          options:
+            - text: Your parents were a little glad.
+            - text: Are your parents glad?
+            - text: Your parents should be more glad.
+            - text: Your parents must surely be delighted.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一人でさぞ寂しかっただろう。」mean?
+          options:
+            - text: You were not lonely at all.
+            - text: I was lonely by myself.
+            - text: Do not be lonely by yourself.
+            - text: You must have been so lonely all by yourself.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「さぞ高かったでしょうね。」mean?
+          options:
+            - text: It was not expensive.
+            - text: It must have been very expensive.
+            - text: How much was it?
+            - text: I wish it had been cheaper.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Whose feelings is it about?
+          options:
+            - text: the speaker's own
+            - text: nobody's
+            - text: someone else's
+            - text: always a child's
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is stronger than さぞ?
+          options:
+            - text: さっぱり
+            - text: さぞかし
+            - text: せっかく
+            - text: せめて
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What ends the sentence?
+          options:
+            - text: ください
+            - text: ましょう
+            - text: なさい
+            - text: だろう or でしょう
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend took care of a sick child all night. What do you say?
+          options:
+            - text: さぞたいへんだったでしょう。
+            - text: さぞたいへんだったものを。
+            - text: さぞたいへんな限りだ。
+            - text: さぞたいへんな始末だ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You must surely be hungry.
+          before: ''
+          after: おなかがすいたでしょう。
+          accept:
+            - text: さぞ
+            - text: さぞかし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It must have hurt a lot. (use 痛い)
+          before: さぞ
+          after: だろう。
+          accept:
+            - text: 痛かった
+            - text: いたかった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The view from there must be beautiful. (use 美しい)
+          before: そこからの景色はさぞ
+          after: だろう。
+          accept:
+            - text: 美しい
+            - text: うつくしい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They must surely be disappointed. (use がっかりする)
+          before: 彼はさぞ
+          after: だろう。
+          accept:
+            - text: がっかりした
+            - text: がっかりしている
+            - text: がっかりする
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It must be hot in the south. (use 暑い)
+          before: 南の国はさぞ
+          after: でしょう。
+          accept:
+            - text: 暑い
+            - text: あつい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You must have been surprised. (use 驚く)
+          before: さぞ
+          after: でしょう。
+          accept:
+            - text: 驚いた
+            - text: おどろいた
+            - text: 驚かれた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It must have been a hard job.
+          before: さぞ難しい仕事だった
+          after: 。
+          accept:
+            - text: だろう
+            - text: でしょう
+            - text: に違いない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Your grandmother must have been glad. (use 喜ぶ)
+          before: おばあさんはさぞ
+          after: だろう。
+          accept:
+            - text: 喜んだ
+            - text: よろこんだ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It must be a very good book.
+          answer:
+            text: さぞいい本なのでしょう。
+            tiles:
+              - surface: さぞ
+                base: さぞ
+                reading: さぞ
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: な
+                base: だ
+                reading: な
+              - surface: の
+                base: の
+                reading: の
+              - surface: でしょう
+                base: です
+                reading: でしょう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The children must be so happy.
+          answer:
+            text: 子供たちはさぞうれしいだろう。
+            tiles:
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: さぞ
+                base: さぞ
+                reading: さぞ
+              - surface: うれしい
+                base: うれしい
+                reading: うれしい
+                item: ja:word:嬉しい:うれしい
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It must have been so sad to part.
+          answer:
+            text: 別れるのはさぞ悲しかっただろう。
+            tiles:
+              - surface: 別れる
+                base: 別れる
+                reading: わかれる
+                item: ja:word:別れる:わかれる
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: さぞ
+                base: さぞ
+                reading: さぞ
+              - surface: 悲しかった
+                base: 悲しい
+                reading: かなしかった
+                item: ja:word:悲しい:かなしい
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You must be so busy.
+          answer:
+            text: さぞ忙しいでしょう。
+            tiles:
+              - surface: さぞ
+                base: さぞ
+                reading: さぞ
+              - surface: 忙しい
+                base: 忙しい
+                reading: いそがしい
+                item: ja:word:忙しい:いそがしい
+              - surface: でしょう
+                base: です
+                reading: でしょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The sea must be cold in winter.
+          answer:
+            text: 冬の海はさぞ冷たいだろう。
+            tiles:
+              - surface: 冬
+                base: 冬
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: さぞ
+                base: さぞ
+                reading: さぞ
+              - surface: 冷たい
+                base: 冷たい
+                reading: つめたい
+                item: ja:word:冷たい:つめたい
+              - surface: だろう
+                base: だ
+                reading: だろう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:study-hard:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:新入生:しんにゅうせい
+      - ja:word:母校:ぼこう
+      - ja:word:転校:てんこう
+      - ja:word:退学:たいがく
+      - ja:word:聴講:ちょうこう
+      - ja:word:選考:せんこう
+      - ja:word:講習:こうしゅう
+      - ja:word:志望:しぼう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歯科
+              match: dentistry
+              item: ja:word:歯科:しか
+            - term: 耳鼻科
+              match: ear and nose clinic
+              item: ja:word:耳鼻科:じびか
+            - term: 小児科
+              match: children's clinic
+              item: ja:word:小児科:しょうにか
+            - term: 負傷
+              match: injury
+              item: ja:word:負傷:ふしょう
+            - term: 全快
+              match: complete recovery
+              item: ja:word:全快:ぜんかい
+  - key: ja-en:n1:study-hard:kanji-2
+    type: kanji
+    title: Kanji 晃 弔 逝 佑 澪
+    status: published
+    items:
+      - ja:kanji:晃
+      - ja:kanji:弔
+      - ja:kanji:逝
+      - ja:kanji:佑
+      - ja:kanji:澪
+  - key: ja-en:n1:study-hard:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:study-hard:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 賭け
+              match: bet
+              item: ja:word:賭け:かけ
+            - term: 賭ける
+              match: to bet
+              item: ja:word:賭ける:かける
+            - term: 籤引
+              match: drawing lots
+              item: ja:word:籤引:くじびき
+            - term: パチンコ
+              match: pachinko
+              item: ja:word:パチンコ:パチンコ
+            - term: クイズ
+              match: quiz
+              item: ja:word:クイズ:クイズ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「必修科目」mean?
+          options:
+            - text: a subject that is easy
+            - text: a subject that everyone must take
+            - text: a subject that nobody takes
+            - text: a subject outside school
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do children go after school to study more?
+          options:
+            - text: 教職
+            - text: 塾
+            - text: 学士
+            - text: 学歴
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物好き
+              match: curious person
+              item: ja:word:物好き:ものずき
+            - term: 時刻表
+              match: timetable
+              item: ja:word:時刻表:じこくひょう
+            - term: 観覧
+              match: viewing
+              item: ja:word:観覧:かんらん
+            - term: 見せ物
+              match: show, spectacle
+              item: ja:word:見せ物:みせもの
+            - term: サボる
+              match: to skip (class, work)
+              item: ja:word:サボる:サボる
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「母校」mean?
+          options:
+            - text: the school from which one graduated
+            - text: a school for mothers
+            - text: the largest school
+            - text: a school far away
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They changed schools in spring. (use 転校)
+          before: 春に
+          after: した。
+          accept:
+            - text: 転校
+            - text: てんこう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぶらぶら
+              match: strolling, idly
+              item: ja:word:ぶらぶら:ぶらぶら
+            - term: センス
+              match: good sense, taste
+              item: ja:word:センス:センス
+            - term: マッサージ
+              match: massage
+              item: ja:word:マッサージ:マッサージ
+            - term: 展望
+              match: view, outlook
+              item: ja:word:展望:てんぼう
+            - term: 見晴らし
+              match: view (from a height)
+              item: ja:word:見晴らし:みはらし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You must surely be tired.
+          before: ''
+          after: 疲れたでしょう。
+          accept:
+            - text: さぞ
+            - text: さぞかし
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The new students came into the hall. (use 新入生)
+          before: ''
+          after: が会場に入った。
+          accept:
+            - text: 新入生
+            - text: しんにゅうせい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見渡す
+              match: to look out over
+              item: ja:word:見渡す:みわたす
+            - term: 旅客
+              match: passenger
+              item: ja:word:旅客:りょかく
+            - term: サンタクロース
+              match: Santa Claus
+              item: ja:word:サンタクロース:サンタクロース
+            - term: セレモニー
+              match: ceremony
+              item: ja:word:セレモニー:セレモニー
+            - term: 催す
+              match: to hold (an event)
+              item: ja:word:催す:もよおす
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We have a difficult task. (use 課題)
+          before: 難しい
+          after: がある。
+          accept:
+            - text: 課題
+            - text: かだい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This company does not look at one's academic background.
+          answer:
+            text: この会社は学歴を見ない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 学歴
+                base: 学歴
+                reading: がくれき
+                item: ja:word:学歴:がくれき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見ない
+                base: 見る
+                reading: みない
+                item: ja:word:見る:みる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 余興
+              match: entertainment (at a party)
+              item: ja:word:余興:よきょう
+            - term: クラブ
+              match: club
+              item: ja:word:クラブ:クラブ
+            - term: レディー
+              match: lady
+              item: ja:word:レディー:レディー
+            - term: 決勝
+              match: final (match)
+              item: ja:word:決勝:けっしょう
+            - term: 逆転
+              match: reversal
+              item: ja:word:逆転:ぎゃくてん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I took a year off from university.
+          answer:
+            text: 大学を一年休学した。
+            tiles:
+              - surface: 大学
+                base: 大学
+                reading: だいがく
+                item: ja:word:大学:だいがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 一年
+                base: 一年
+                reading: いちねん
+              - surface: 休学した
+                base: 休学する
+                reading: きゅうがくした
+                item: ja:word:休学:きゅうがく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “teaching materials”?
+          answerLanguage: target
+          accept:
+            - text: 教材
+            - text: きょうざい

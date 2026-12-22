@@ -1,0 +1,798 @@
+# N1 unit 29 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:handle-with-care
+section: ja-en:n1-2
+title: Hands at work
+status: published
+lessons:
+  - key: ja-en:n1:handle-with-care:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:むしる:むしる
+      - ja:word:ねじれる:ねじれる
+      - ja:word:緩める:ゆるめる
+      - ja:word:緩む:ゆるむ
+      - ja:word:丸める:まるめる
+      - ja:word:動き:うごき
+      - ja:word:チェンジ:チェンジ
+      - ja:word:ばらまく:ばらまく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 思考
+              match: thinking, thought
+              item: ja:word:思考:しこう
+            - term: 思い付き
+              match: passing idea
+              item: ja:word:思い付き:おもいつき
+            - term: 構想
+              match: plan, conception
+              item: ja:word:構想:こうそう
+            - term: 着目
+              match: paying attention to
+              item: ja:word:着目:ちゃくもく
+            - term: 直感
+              match: intuition
+              item: ja:word:直感:ちょっかん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 度忘れ
+              match: sudden slip of memory
+              item: ja:word:度忘れ:どわすれ
+            - term: 錯誤
+              match: mistake, error
+              item: ja:word:錯誤:さくご
+            - term: 見落とす
+              match: to overlook
+              item: ja:word:見落とす:みおとす
+            - term: 理性
+              match: reason
+              item: ja:word:理性:りせい
+            - term: 知性
+              match: intelligence
+              item: ja:word:知性:ちせい
+  - key: ja-en:n1:handle-with-care:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:揺さぶる:ゆさぶる
+      - ja:word:破損:はそん
+      - ja:word:割り込む:わりこむ
+      - ja:word:差し出す:さしだす
+      - ja:word:傾ける:かたむける
+      - ja:word:研ぐ:とぐ
+      - ja:word:切り替える:きりかえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 推測
+              match: guess
+              item: ja:word:推測:すいそく
+            - term: 推理
+              match: reasoning
+              item: ja:word:推理:すいり
+            - term: 創造
+              match: creation
+              item: ja:word:創造:そうぞう
+            - term: 独創
+              match: originality
+              item: ja:word:独創:どくそう
+            - term: 概念
+              match: concept
+              item: ja:word:概念:がいねん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 類推
+              match: analogy
+              item: ja:word:類推:るいすい
+            - term: ヒント
+              match: hint
+              item: ja:word:ヒント:ヒント
+            - term: 見方
+              match: way of looking at things
+              item: ja:word:見方:みかた
+            - term: 意欲
+              match: will, motivation
+              item: ja:word:意欲:いよく
+            - term: 意地
+              match: stubbornness, pride
+              item: ja:word:意地:いじ
+  - key: ja-en:n1:handle-with-care:kanji-1
+    type: kanji
+    title: Kanji 張 緩 揺 垂 炎 披
+    status: published
+    items:
+      - ja:kanji:張
+      - ja:kanji:緩
+      - ja:kanji:揺
+      - ja:kanji:垂
+      - ja:kanji:炎
+      - ja:kanji:披
+  - key: ja-en:n1:handle-with-care:ni-tomarazu
+    type: grammar
+    title: 'It does not stop there: にとどまらず'
+    status: published
+    items:
+      - ja:grammar:ni-tomarazu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The song's popularity did not stop at Japan, but spread to the world.”?
+          options:
+            - text: その歌の人気は日本をとどまらず、世界に広がった。
+            - text: その歌の人気は日本にとどまらず、世界に広がった。
+            - text: その歌の人気は日本がとどまらず、世界に広がった。
+            - text: その歌の人気は日本とどまらず、世界に広がった。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They are not only a singer, but are also famous as a writer.”?
+          options:
+            - text: 彼は歌手にすぎず、作家としても有名だ。
+            - text: 彼は歌手にはじまり、作家としても有名だ。
+            - text: 彼は歌手によらず、作家としても有名だ。
+            - text: 彼は歌手にとどまらず、作家としても有名だ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 影響は国全体にとどまらず、一つの町だけだった。
+            - text: 影響は一つの町にとどまらず、ありませんでした。
+            - text: 影響は一つの町にとどまらず、国全体に及んだ。
+            - text: 影響は一つの町にとどまらず、見てください。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「被害は家の中にとどまらない。」mean?
+          options:
+            - text: The damage is only inside the house.
+            - text: There is no damage in the house.
+            - text: The damage stops at the door.
+            - text: The damage is not limited to the inside of the house.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この問題は日本にとどまらず、世界の問題だ。」mean?
+          options:
+            - text: This is Japan's problem, not the world's.
+            - text: The world has no such problem.
+            - text: This is not only Japan's problem, but the world's.
+            - text: Japan cannot solve this problem.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「練習は二時間にとどまらず、夜まで続いた。」mean?
+          options:
+            - text: Practice did not stop at two hours, but went on into the night.
+            - text: Practice stopped after two hours.
+            - text: Practice began two hours late.
+            - text: Practice was held every two nights.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: くせに
+            - text: だけでなく
+            - text: ばかりに
+            - text: ところで
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does the second part name?
+          options:
+            - text: a wider area
+            - text: a smaller area
+            - text: the same area
+            - text: a wrong area
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: formal, like the news
+            - text: casual
+            - text: rude
+            - text: like a child
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A company sells in Japan and now also in Asia. What does the news say?
+          options:
+            - text: 日本にあたらず、アジアでも売っている。
+            - text: 日本にもかかわらず、アジアでも売っている。
+            - text: 日本にとどまらず、アジアでも売っている。
+            - text: 日本をものともせず、アジアでも売っている。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The rumor did not stop at the school, but spread to the whole town.
+          before: うわさは学校に
+          after: 、町全体に広がった。
+          accept:
+            - text: とどまらず
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is popular not only with children, but also with adults. (use 子供)
+          before: ''
+          after: にとどまらず、大人にも人気がある。
+          accept:
+            - text: 子供
+            - text: こども
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The rain was not limited to the south, but fell in the whole country.
+          before: 雨は南
+          after: とどまらず、全国で降った。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They do not only read, but also write. (use 読む)
+          before: 彼は
+          after: にとどまらず、自分でも書く。
+          accept:
+            - text: 読む
+            - text: よむ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The effect of the snow went beyond the trains. (use 電車)
+          before: 雪の影響は
+          after: にとどまらず、バスにも及んだ。
+          accept:
+            - text: 電車
+            - text: でんしゃ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The fire did not stop at one house. (use 一軒)
+          before: 火事は
+          after: にとどまらず、隣の家にも広がった。
+          accept:
+            - text: 一軒
+            - text: いっけん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Their interest is not limited to music.
+          before: 彼の興味は音楽に
+          after: 、絵にも及ぶ。
+          accept:
+            - text: とどまらず
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is a problem not only of money, but also of time. (use お金)
+          before: ''
+          after: にとどまらず、時間の問題でもある。
+          accept:
+            - text: お金
+            - text: おかね
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The news spread beyond the town.
+          answer:
+            text: ニュースは町にとどまらず国中に広がった。
+            tiles:
+              - surface: ニュース
+                base: ニュース
+                reading: にゅーす
+                item: ja:word:ニュース:ニュース
+              - surface: は
+                base: は
+                reading: は
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: に
+                base: に
+                reading: に
+              - surface: とどまらず
+                base: とどまる
+                reading: とどまらず
+                item: ja:word:とどまる:とどまる
+              - surface: 国中
+                base: 国中
+                reading: くにちゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 広がった
+                base: 広がる
+                reading: ひろがった
+                item: ja:word:広がる:ひろがる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They are famous not only in Japan, but in the world.
+          answer:
+            text: 彼は日本にとどまらず世界で有名だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: に
+                base: に
+                reading: に
+              - surface: とどまらず
+                base: とどまる
+                reading: とどまらず
+                item: ja:word:とどまる:とどまる
+              - surface: 世界
+                base: 世界
+                reading: せかい
+                item: ja:word:世界:せかい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The damage went beyond the houses to the fields.
+          answer:
+            text: 被害は家にとどまらず畑にも及んだ。
+            tiles:
+              - surface: 被害
+                base: 被害
+                reading: ひがい
+                item: ja:word:被害:ひがい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: とどまらず
+                base: とどまる
+                reading: とどまらず
+                item: ja:word:とどまる:とどまる
+              - surface: 畑
+                base: 畑
+                reading: はたけ
+                item: ja:word:畑:はたけ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 及んだ
+                base: 及ぶ
+                reading: およんだ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The effect is not limited to children.
+          answer:
+            text: 影響は子供にとどまらない。
+            tiles:
+              - surface: 影響
+                base: 影響
+                reading: えいきょう
+                item: ja:word:影響:えいきょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: に
+                base: に
+                reading: に
+              - surface: とどまらない
+                base: とどまる
+                reading: とどまらない
+                item: ja:word:とどまる:とどまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They study not only English, but also history.
+          answer:
+            text: 英語にとどまらず歴史も学んでいる。
+            tiles:
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: に
+                base: に
+                reading: に
+              - surface: とどまらず
+                base: とどまる
+                reading: とどまらず
+                item: ja:word:とどまる:とどまる
+              - surface: 歴史
+                base: 歴史
+                reading: れきし
+                item: ja:word:歴史:れきし
+              - surface: も
+                base: も
+                reading: も
+              - surface: 学んでいる
+                base: 学ぶ
+                reading: まなんでいる
+                item: ja:word:学ぶ:まなぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:handle-with-care:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:組み合わせる:くみあわせる
+      - ja:word:組み込む:くみこむ
+      - ja:word:突っ張る:つっぱる
+      - ja:word:引きずる:ひきずる
+      - ja:word:引っ掛ける:ひっかける
+      - ja:word:垂れる:たれる
+      - ja:word:まくる:まくる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 観点
+              match: point of view
+              item: ja:word:観点:かんてん
+            - term: 視点
+              match: viewpoint
+              item: ja:word:視点:してん
+            - term: 悟る
+              match: to realize
+              item: ja:word:悟る:さとる
+            - term: 覚え
+              match: memory
+              item: ja:word:覚え:おぼえ
+            - term: 錯覚
+              match: illusion
+              item: ja:word:錯覚:さっかく
+  - key: ja-en:n1:handle-with-care:kanji-2
+    type: kanji
+    title: Kanji 飢 圭 隷 皐 琳
+    status: published
+    items:
+      - ja:kanji:飢
+      - ja:kanji:圭
+      - ja:kanji:隷
+      - ja:kanji:皐
+      - ja:kanji:琳
+  - key: ja-en:n1:handle-with-care:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:handle-with-care:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 蹴飛ばす
+              match: to kick away
+              item: ja:word:蹴飛ばす:けとばす
+            - term: つねる
+              match: to pinch (skin)
+              item: ja:word:つねる:つねる
+            - term: 突く
+              match: to poke
+              item: ja:word:突く:つつく
+            - term: 寄り掛かる
+              match: to lean against
+              item: ja:word:寄り掛かる:よりかかる
+            - term: またがる
+              match: to straddle
+              item: ja:word:またがる:またがる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「列に割り込む」mean?
+          options:
+            - text: to stand at the end of a line
+            - text: to cut into a line
+            - text: to leave a line
+            - text: to draw a line
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「気が緩む」mean?
+          options:
+            - text: to get angry
+            - text: to faint
+            - text: to be in a good mood
+            - text: to let one's guard down
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歩み
+              match: walking, progress
+              item: ja:word:歩み:あゆみ
+            - term: もがく
+              match: to struggle, to writhe
+              item: ja:word:もがく:もがく
+            - term: 逆立ち
+              match: handstand
+              item: ja:word:逆立ち:さかだち
+            - term: 駆ける
+              match: to run, to gallop
+              item: ja:word:駆ける:かける
+            - term: かけっこ
+              match: running race (children)
+              item: ja:word:かけっこ:かけっこ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「部品を組み合わせる」mean?
+          options:
+            - text: to sell parts
+            - text: to lose parts
+            - text: to break parts
+            - text: to put parts together
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I loosened my belt. (use 緩める)
+          before: ベルトを
+          after: 。
+          accept:
+            - text: 緩めた
+            - text: ゆるめた
+            - text: 緩めました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 駆け足
+              match: running, double time
+              item: ja:word:駆け足:かけあし
+            - term: 歩む
+              match: to walk (literary)
+              item: ja:word:歩む:あゆむ
+            - term: 指差す
+              match: to point at
+              item: ja:word:指差す:ゆびさす
+            - term: 投げ出す
+              match: to throw down, to give up
+              item: ja:word:投げ出す:なげだす
+            - term: 放り込む
+              match: to throw into
+              item: ja:word:放り込む:ほうりこむ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They held out their hand. (use 差し出す)
+          before: 手を
+          after: 。
+          accept:
+            - text: 差し出した
+            - text: さしだした
+            - text: 差し出しました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Its popularity did not stop at Japan.
+          before: 人気は日本に
+          after: 、世界に広がった。
+          accept:
+            - text: とどまらず
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 放り出す
+              match: to throw out
+              item: ja:word:放り出す:ほうりだす
+            - term: 担う
+              match: to bear, to carry
+              item: ja:word:担う:になう
+            - term: ばてる
+              match: to be exhausted
+              item: ja:word:ばてる:ばてる
+            - term: 抜け出す
+              match: to slip out
+              item: ja:word:抜け出す:ぬけだす
+            - term: 逃げ出す
+              match: to run away
+              item: ja:word:逃げ出す:にげだす
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I sharpened the knife. (use 研ぐ)
+          before: ナイフを
+          after: 。
+          accept:
+            - text: 研いだ
+            - text: といだ
+            - text: 研ぎました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I switched the machine to night use.
+          answer:
+            text: 機械を夜用に切り替えた。
+            tiles:
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 夜用
+                base: 夜用
+                reading: よるよう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 切り替えた
+                base: 切り替える
+                reading: きりかえた
+                item: ja:word:切り替える:きりかえる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 宙返り
+              match: somersault
+              item: ja:word:宙返り:ちゅうがえり
+            - term: ジャンプ
+              match: jump
+              item: ja:word:ジャンプ:ジャンプ
+            - term: 診療
+              match: medical examination and treatment
+              item: ja:word:診療:しんりょう
+            - term: 治療
+              match: medical treatment
+              item: ja:word:治療:ちりょう
+            - term: 看護
+              match: nursing
+              item: ja:word:看護:かんご
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They walk dragging their feet.
+          answer:
+            text: 足を引きずって歩く。
+            tiles:
+              - surface: 足
+                base: 足
+                reading: あし
+                item: ja:word:足:あし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 引きずって
+                base: 引きずる
+                reading: ひきずって
+                item: ja:word:引きずる:ひきずる
+              - surface: 歩く
+                base: 歩く
+                reading: あるく
+                item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “damage”, as in damage to goods?
+          answerLanguage: target
+          accept:
+            - text: 破損
+            - text: はそん

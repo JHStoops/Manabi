@@ -1,0 +1,800 @@
+# N1 unit 36 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:storytime
+section: ja-en:n1-2
+title: Once upon a time
+status: published
+lessons:
+  - key: ja-en:n1:storytime:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:伝説:でんせつ
+      - ja:word:怪獣:かいじゅう
+      - ja:word:化ける:ばける
+      - ja:word:殿様:とのさま
+      - ja:word:演習:えんしゅう
+      - ja:word:侍:さむらい
+      - ja:word:英雄:えいゆう
+      - ja:word:富豪:ふごう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 賭け
+              match: bet
+              item: ja:word:賭け:かけ
+            - term: 賭ける
+              match: to bet
+              item: ja:word:賭ける:かける
+            - term: 籤引
+              match: drawing lots
+              item: ja:word:籤引:くじびき
+            - term: パチンコ
+              match: pachinko
+              item: ja:word:パチンコ:パチンコ
+            - term: クイズ
+              match: quiz
+              item: ja:word:クイズ:クイズ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見渡す
+              match: to look out over
+              item: ja:word:見渡す:みわたす
+            - term: 旅客
+              match: passenger
+              item: ja:word:旅客:りょかく
+            - term: サンタクロース
+              match: Santa Claus
+              item: ja:word:サンタクロース:サンタクロース
+            - term: セレモニー
+              match: ceremony
+              item: ja:word:セレモニー:セレモニー
+            - term: 催す
+              match: to hold (an event)
+              item: ja:word:催す:もよおす
+  - key: ja-en:n1:storytime:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:貴族:きぞく
+      - ja:word:家来:けらい
+      - ja:word:玄人:くろうと
+      - ja:word:名高い:なだかい
+      - ja:word:長編:ちょうへん
+      - ja:word:短歌:たんか
+      - ja:word:主題:しゅだい
+      - ja:word:趣旨:しゅし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物好き
+              match: curious person
+              item: ja:word:物好き:ものずき
+            - term: 時刻表
+              match: timetable
+              item: ja:word:時刻表:じこくひょう
+            - term: 観覧
+              match: viewing
+              item: ja:word:観覧:かんらん
+            - term: 見せ物
+              match: show, spectacle
+              item: ja:word:見せ物:みせもの
+            - term: サボる
+              match: to skip (class, work)
+              item: ja:word:サボる:サボる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 余興
+              match: entertainment (at a party)
+              item: ja:word:余興:よきょう
+            - term: クラブ
+              match: club
+              item: ja:word:クラブ:クラブ
+            - term: レディー
+              match: lady
+              item: ja:word:レディー:レディー
+            - term: 決勝
+              match: final (match)
+              item: ja:word:決勝:けっしょう
+            - term: 逆転
+              match: reversal
+              item: ja:word:逆転:ぎゃくてん
+  - key: ja-en:n1:storytime:kanji-1
+    type: kanji
+    title: Kanji 雄 獣 侍 貴 豪 趣
+    status: published
+    items:
+      - ja:kanji:雄
+      - ja:kanji:獣
+      - ja:kanji:侍
+      - ja:kanji:貴
+      - ja:kanji:豪
+      - ja:kanji:趣
+  - key: ja-en:n1:storytime:to-atte
+    type: grammar
+    title: 'What you would expect then: とあって'
+    status: published
+    items:
+      - ja:grammar:to-atte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As it is a long weekend, the station is full of people.”?
+          options:
+            - text: 連休にあって、駅は人でいっぱいだ。
+            - text: 連休があって、駅は人でいっぱいだ。
+            - text: 連休をあって、駅は人でいっぱいだ。
+            - text: 連休とあって、駅は人でいっぱいだ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As it is their first trip, the children are excited.”?
+          options:
+            - text: 初めての旅行といえども、子供たちは興奮している。
+            - text: 初めての旅行はおろか、子供たちは興奮している。
+            - text: 初めての旅行なしに、子供たちは興奮している。
+            - text: 初めての旅行とあって、子供たちは興奮している。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 祭りとあって、行きましょう。
+            - text: 祭りとあって、来てください。
+            - text: 祭りとあって、私は行きたい。
+            - text: 祭りとあって、町はにぎやかだ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「無料とあって、長い列ができた。」mean?
+          options:
+            - text: It was free, but nobody came.
+            - text: If it is free, a line will form.
+            - text: As it was free, a long line formed.
+            - text: It was not free, so there was no line.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ひどい雪とあって、電車が止まっている。」mean?
+          options:
+            - text: The trains are running in spite of the snow.
+            - text: Because of the heavy snow, the trains have stopped.
+            - text: If it snows, the trains will stop.
+            - text: The trains stopped before the snow.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「人気の歌手が来るとあって、大勢の人が集まった。」mean?
+          options:
+            - text: A popular singer came because many people gathered.
+            - text: Many people came, but the singer did not.
+            - text: As a popular singer was coming, many people gathered.
+            - text: A popular singer met many people.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does とあって give?
+          options:
+            - text: a wish
+            - text: a condition
+            - text: the opposite
+            - text: a special situation as the reason
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Whose action does NOT follow it?
+          options:
+            - text: the crowd's
+            - text: the speaker's own
+            - text: the children's
+            - text: the town's
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where do you often hear it?
+          options:
+            - text: in a quarrel
+            - text: in a recipe
+            - text: in a prayer
+            - text: in the news
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: It is New Year and the shops are shut. What does the news say?
+          options:
+            - text: お正月ときたら、店は閉まっている。
+            - text: お正月とあって、店は閉まっている。
+            - text: お正月ものを、店は閉まっている。
+            - text: お正月べく、店は閉まっている。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As it is Sunday, the park is full of families. (use 日曜日)
+          before: ''
+          after: とあって、公園は家族でいっぱいだ。
+          accept:
+            - text: 日曜日
+            - text: にちようび
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As the exam is near, everyone is studying.
+          before: 試験が近い
+          after: 、みんな勉強している。
+          accept:
+            - text: とあって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As it is the final, everyone is excited. (use 決勝)
+          before: ''
+          after: とあって、みんな興奮している。
+          accept:
+            - text: 決勝
+            - text: けっしょう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As it is spring, many people come to see the flowers. (use 春)
+          before: ''
+          after: とあって、大勢の人が花を見に来る。
+          accept:
+            - text: 春
+            - text: はる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: As it is cheap, it sells well. (use 安い)
+          before: ''
+          after: とあって、よく売れている。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As it is their first child, they love it dearly.
+          before: 初めての子と
+          after: 、とても大切にしている。
+          accept:
+            - text: あって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As it is a famous shop, one has to wait an hour. (use 有名な店)
+          before: ''
+          after: とあって、一時間待たなければならない。
+          accept:
+            - text: 有名な店
+            - text: ゆうめいなみせ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As it is summer, the beach is full of people.
+          before: 夏
+          after: 、海は人でいっぱいだ。
+          accept:
+            - text: とあって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As it is a holiday, the shops are closed.
+          answer:
+            text: 休みとあって店は閉まっている。
+            tiles:
+              - surface: 休み
+                base: 休み
+                reading: やすみ
+                item: ja:word:休み:やすみ
+              - surface: と
+                base: と
+                reading: と
+              - surface: あって
+                base: ある
+                reading: あって
+                item: ja:word:ある:ある
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 閉まっている
+                base: 閉まる
+                reading: しまっている
+                item: ja:word:閉まる:しまる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As it was the last day, many people came.
+          answer:
+            text: 最後の日とあって大勢の人が来た。
+            tiles:
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: の
+                base: の
+                reading: の
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: と
+                base: と
+                reading: と
+              - surface: あって
+                base: ある
+                reading: あって
+                item: ja:word:ある:ある
+              - surface: 大勢
+                base: 大勢
+                reading: たいせい
+                item: ja:word:大勢:おおぜい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As it was their first time, they were nervous.
+          answer:
+            text: 初めてとあって彼は緊張していた。
+            tiles:
+              - surface: 初めて
+                base: 初めて
+                reading: はじめて
+                item: ja:word:初めて:はじめて
+              - surface: と
+                base: と
+                reading: と
+              - surface: あって
+                base: ある
+                reading: あって
+                item: ja:word:ある:ある
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 緊張していた
+                base: 緊張する
+                reading: きんちょうしていた
+                item: ja:word:緊張:きんちょう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As it is a rainy day, there are few people.
+          answer:
+            text: 雨の日とあって人が少ない。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: と
+                base: と
+                reading: と
+              - surface: あって
+                base: ある
+                reading: あって
+                item: ja:word:ある:ある
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 少ない
+                base: 少ない
+                reading: すくない
+                item: ja:word:少ない:すくない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As it is winter, the days are short.
+          answer:
+            text: 冬とあって日が短い。
+            tiles:
+              - surface: 冬
+                base: 冬
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: と
+                base: と
+                reading: と
+              - surface: あって
+                base: ある
+                reading: あって
+                item: ja:word:ある:ある
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 短い
+                base: 短い
+                reading: みじかい
+                item: ja:word:短い:みじかい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:storytime:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:原作:げんさく
+      - ja:word:初版:しょはん
+      - ja:word:絶版:ぜっぱん
+      - ja:word:刊行:かんこう
+      - ja:word:シナリオ:シナリオ
+      - ja:word:ジャンル:ジャンル
+      - ja:word:タイトル:タイトル
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぶらぶら
+              match: strolling, idly
+              item: ja:word:ぶらぶら:ぶらぶら
+            - term: センス
+              match: good sense, taste
+              item: ja:word:センス:センス
+            - term: マッサージ
+              match: massage
+              item: ja:word:マッサージ:マッサージ
+            - term: 展望
+              match: view, outlook
+              item: ja:word:展望:てんぼう
+            - term: 見晴らし
+              match: view (from a height)
+              item: ja:word:見晴らし:みはらし
+  - key: ja-en:n1:storytime:kanji-2
+    type: kanji
+    title: Kanji 旨 玄 怪 宵 凪
+    status: published
+    items:
+      - ja:kanji:旨
+      - ja:kanji:玄
+      - ja:kanji:怪
+      - ja:kanji:宵
+      - ja:kanji:凪
+  - key: ja-en:n1:storytime:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:storytime:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 朗読
+              match: reading aloud
+              item: ja:word:朗読:ろうどく
+            - term: 読み上げる
+              match: to read out
+              item: ja:word:読み上げる:よみあげる
+            - term: 書き取る
+              match: to write down (what is said)
+              item: ja:word:書き取る:かきとる
+            - term: 文書
+              match: document
+              item: ja:word:文書:ぶんしょ
+            - term: 本文
+              match: main text
+              item: ja:word:本文:ほんぶん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「この本は絶版だ」mean?
+          options:
+            - text: This book is no longer printed.
+            - text: This book is new.
+            - text: This book is very good.
+            - text: This book is too long.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「玄人」mean?
+          options:
+            - text: a person who has just begun
+            - text: a person from abroad
+            - text: a person who is expert in something
+            - text: a person who likes black
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「猫が人に化ける」mean?
+          options:
+            - text: The cat takes the shape of a person.
+            - text: The cat bites a person.
+            - text: The cat runs from a person.
+            - text: The cat likes people.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 原文
+              match: original text
+              item: ja:word:原文:げんぶん
+            - term: 箇条書き
+              match: itemized list
+              item: ja:word:箇条書き:かじょうがき
+            - term: 前置き
+              match: introductory remarks
+              item: ja:word:前置き:まえおき
+            - term: 冒頭
+              match: beginning, opening
+              item: ja:word:冒頭:ぼうとう
+            - term: 付録
+              match: appendix, supplement
+              item: ja:word:付録:ふろく
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Who served a「殿様」?
+          options:
+            - text: 怪獣
+            - text: 富豪
+            - text: 家来
+            - text: 読者
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This film has an original book. (use 原作)
+          before: この映画には
+          after: がある。
+          accept:
+            - text: 原作
+            - text: げんさく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As it is a long weekend, the station is crowded.
+          before: 連休
+          after: 、駅は込んでいる。
+          accept:
+            - text: とあって
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 脚本
+              match: script
+              item: ja:word:脚本:きゃくほん
+            - term: 記述
+              match: description
+              item: ja:word:記述:きじゅつ
+            - term: 写し
+              match: copy
+              item: ja:word:写し:うつし
+            - term: 字体
+              match: letter form, typeface
+              item: ja:word:字体:じたい
+            - term: 点線
+              match: dotted line
+              item: ja:word:点線:てんせん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have forgotten the title of the book. (use タイトル)
+          before: 本の
+          after: を忘れた。
+          accept:
+            - text: タイトル
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is an old legend in this village.
+          answer:
+            text: この村には古い伝説がある。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 村
+                base: 村
+                reading: むら
+                item: ja:word:村:むら
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 伝説
+                base: 伝説
+                reading: でんせつ
+                item: ja:word:伝説:でんせつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 書評
+              match: book review
+              item: ja:word:書評:しょひょう
+            - term: 読者
+              match: reader
+              item: ja:word:読者:どくしゃ
+            - term: 著書
+              match: book (that someone wrote)
+              item: ja:word:著書:ちょしょ
+            - term: 著名
+              match: well-known
+              item: ja:word:著名:ちょめい
+            - term: 閲覧
+              match: reading (in a library), browsing
+              item: ja:word:閲覧:えつらん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They are a hero of the country.
+          answer:
+            text: 彼は国の英雄だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: の
+                base: の
+                reading: の
+              - surface: 英雄
+                base: 英雄
+                reading: えいゆう
+                item: ja:word:英雄:えいゆう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “samurai”?
+          answerLanguage: target
+          accept:
+            - text: 侍
+            - text: さむらい

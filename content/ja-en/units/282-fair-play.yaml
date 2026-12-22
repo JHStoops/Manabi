@@ -1,0 +1,773 @@
+# N1 unit 30 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:fair-play
+section: ja-en:n1-2
+title: Fair play
+status: published
+lessons:
+  - key: ja-en:n1:fair-play:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:決勝:けっしょう
+      - ja:word:逆転:ぎゃくてん
+      - ja:word:当たり:あたり
+      - ja:word:守備:しゅび
+      - ja:word:ルール:ルール
+      - ja:word:命中:めいちゅう
+      - ja:word:あっさり:あっさり
+      - ja:word:得点:とくてん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 健在
+              match: being alive and well
+              item: ja:word:健在:けんざい
+            - term: 健全
+              match: healthy, sound
+              item: ja:word:健全:けんぜん
+            - term: 健やか
+              match: healthy (growth)
+              item: ja:word:健やか:すこやか
+            - term: 体力
+              match: physical strength
+              item: ja:word:体力:たいりょく
+            - term: 肉体
+              match: the body, flesh
+              item: ja:word:肉体:にくたい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カルテ
+              match: medical chart
+              item: ja:word:カルテ:カルテ
+            - term: 聴診器
+              match: stethoscope
+              item: ja:word:聴診器:ちょうしんき
+            - term: 血管
+              match: blood vessel
+              item: ja:word:血管:けっかん
+            - term: 肺
+              match: lung
+              item: ja:word:肺:はい
+            - term: 腸
+              match: intestines
+              item: ja:word:腸:ちょう
+  - key: ja-en:n1:fair-play:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:減点:げんてん
+      - ja:word:敗戦:はいせん
+      - ja:word:勝利:しょうり
+      - ja:word:勝る:まさる
+      - ja:word:匹敵:ひってき
+      - ja:word:アマチュア:アマチュア
+      - ja:word:ナイター:ナイター
+      - ja:word:ポジション:ポジション
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 体付き
+              match: figure, build
+              item: ja:word:体付き:からだつき
+            - term: 体格
+              match: physique
+              item: ja:word:体格:たいかく
+            - term: 小柄
+              match: small build
+              item: ja:word:小柄:こがら
+            - term: 大柄
+              match: large build
+              item: ja:word:大柄:おおがら
+            - term: 近視
+              match: nearsightedness
+              item: ja:word:近視:きんし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 内臓
+              match: internal organs
+              item: ja:word:内臓:ないぞう
+            - term: 脈
+              match: pulse
+              item: ja:word:脈:みゃく
+            - term: 思考
+              match: thinking, thought
+              item: ja:word:思考:しこう
+            - term: 思い付き
+              match: passing idea
+              item: ja:word:思い付き:おもいつき
+            - term: 構想
+              match: plan, conception
+              item: ja:word:構想:こうそう
+  - key: ja-en:n1:fair-play:kanji-1
+    type: kanji
+    title: Kanji 綱 影 康 仮 摩 錦
+    status: published
+    items:
+      - ja:kanji:綱
+      - ja:kanji:影
+      - ja:kanji:康
+      - ja:kanji:仮
+      - ja:kanji:摩
+      - ja:kanji:錦
+  - key: ja-en:n1:fair-play:taru
+    type: grammar
+    title: "A duty of one's position: たる"
+    status: published
+    items:
+      - ja:grammar:taru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “One who is a teacher must protect the students.”?
+          options:
+            - text: 教師な者は、生徒を守らなければならない。
+            - text: 教師だる者は、生徒を守らなければならない。
+            - text: 教師くせに者は、生徒を守らなければならない。
+            - text: 教師たる者は、生徒を守らなければならない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “A doctor, of all people, must not say such a thing.”?
+          options:
+            - text: 医者たり者が、そんなことを言ってはならない。
+            - text: 医者まみれが、そんなことを言ってはならない。
+            - text: 医者ずくめが、そんなことを言ってはならない。
+            - text: 医者たる者が、そんなことを言ってはならない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 親たる者は、昨日来た。
+            - text: 親たる者は、背が高い。
+            - text: 親たる者は、りんごが好きだ。
+            - text: 親たる者は、子供を大切にするべきだ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「学生たる者の仕事は勉強だ。」mean?
+          options:
+            - text: The job of one who is a student is to study.
+            - text: The student wants to study.
+            - text: Every student likes to study.
+            - text: The student does not have to study.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「大統領たる者は、国民の声を聞くべきだ。」mean?
+          options:
+            - text: The president heard the people's voices.
+            - text: One who is president should listen to the people.
+            - text: The people should listen to the president.
+            - text: The president does not want to listen.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「親たる者の責任は重い。」mean?
+          options:
+            - text: The parents are heavy.
+            - text: The responsibility of being a parent is heavy.
+            - text: The parents have no responsibility.
+            - text: The child has a heavy responsibility.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What often follows たる者?
+          options:
+            - text: べきだ or なければならない
+            - text: ましょう
+            - text: たい
+            - text: そうだ
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: stiff, like a speech
+            - text: casual
+            - text: like a child
+            - text: like a joke
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is 者 read in 教師たる者?
+          options:
+            - text: しゃ
+            - text: じゃ
+            - text: もの
+            - text: ひと
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You give a speech to new policemen. What do you say?
+          options:
+            - text: 警官つつ者は、市民を守らなければならない。
+            - text: 警官べく者は、市民を守らなければならない。
+            - text: 警官たる者は、市民を守らなければならない。
+            - text: 警官ものを者は、市民を守らなければならない。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: One who is a leader must not run away.
+          before: 指導者
+          after: 者は、逃げてはならない。
+          accept:
+            - text: たる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A parent should listen to their child. (use 親)
+          before: ''
+          after: たる者は、子供の話を聞くべきだ。
+          accept:
+            - text: 親
+            - text: おや
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: One who is a politician must not lie. (use 政治家)
+          before: ''
+          after: たる者は、嘘をついてはならない。
+          accept:
+            - text: 政治家
+            - text: せいじか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: One who is a scholar should seek the truth.
+          before: 学者
+          after: 者は、真実を求めるべきだ。
+          accept:
+            - text: たる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: One who is an athlete must take care of their body.
+          before: 選手たる
+          after: は、体を大切にしなければならない。
+          accept:
+            - text: 者
+            - text: もの
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: A teacher must be fair. (use 公平)
+          before: 教師たる者は、
+          after: でなければならない。
+          accept:
+            - text: 公平
+            - text: こうへい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: A king must love his people. (use 王)
+          before: ''
+          after: たる者は、国民を愛さなければならない。
+          accept:
+            - text: 王
+            - text: おう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: A teacher must not do such a thing.
+          before: 教師たる者が、そんなことをして
+          after: ならない。
+          accept:
+            - text: は
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: One who is a doctor must save lives.
+          answer:
+            text: 医者たる者は命を救わなければならない。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: たる者
+                base: たる者
+                reading: たるしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 命
+                base: 命
+                reading: いのち
+                item: ja:word:命:いのち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 救わなければならない
+                base: 救う
+                reading: すくわなければならない
+                item: ja:word:救う:すくう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: A parent must not say such a thing.
+          answer:
+            text: 親たる者がそんなことを言ってはならない。
+            tiles:
+              - surface: 親たる者
+                base: 親たる者
+                reading: しんたるしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ならない
+                base: なる
+                reading: ならない
+                item: ja:word:なる:なる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: One who is a student should read books.
+          answer:
+            text: 学生たる者は本を読むべきだ。
+            tiles:
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: たる者
+                base: たる者
+                reading: たるしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A teacher should be kind.
+          answer:
+            text: 教師たる者は親切であるべきだ。
+            tiles:
+              - surface: 教師
+                base: 教師
+                reading: きょうし
+                item: ja:word:教師:きょうし
+              - surface: たる者
+                base: たる者
+                reading: たるしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 親切
+                base: 親切
+                reading: しんせつ
+                item: ja:word:親切:しんせつ
+              - surface: である
+                base: だ
+                reading: である
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: One who is a leader must be strong.
+          answer:
+            text: 指導者たる者は強くなければならない。
+            tiles:
+              - surface: 指導者
+                base: 指導者
+                reading: しどうしゃ
+              - surface: たる者
+                base: たる者
+                reading: たるしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 強くなければならない
+                base: 強い
+                reading: つよくなければならない
+                item: ja:word:強い:つよい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:fair-play:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:ポイント:ポイント
+      - ja:word:コンテスト:コンテスト
+      - ja:word:レース:レース
+      - ja:word:チームワーク:チームワーク
+      - ja:word:スポーツカー:スポーツカー
+      - ja:word:横綱:よこづな
+      - ja:word:行進:こうしん
+      - ja:word:団結:だんけつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 近眼
+              match: nearsighted eyes
+              item: ja:word:近眼:きんがん
+            - term: 聴覚
+              match: sense of hearing
+              item: ja:word:聴覚:ちょうかく
+            - term: 感度
+              match: sensitivity
+              item: ja:word:感度:かんど
+            - term: 保養
+              match: recuperation
+              item: ja:word:保養:ほよう
+            - term: レントゲン
+              match: X-ray
+              item: ja:word:レントゲン:レントゲン
+  - key: ja-en:n1:fair-play:kanji-2
+    type: kanji
+    title: Kanji 疫 醸 禍 雛 梧
+    status: published
+    items:
+      - ja:kanji:疫
+      - ja:kanji:醸
+      - ja:kanji:禍
+      - ja:kanji:雛
+      - ja:kanji:梧
+  - key: ja-en:n1:fair-play:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:fair-play:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: むしる
+              match: to pluck, to tear off
+              item: ja:word:むしる:むしる
+            - term: ねじれる
+              match: to be twisted
+              item: ja:word:ねじれる:ねじれる
+            - term: 緩める
+              match: to loosen
+              item: ja:word:緩める:ゆるめる
+            - term: 緩む
+              match: to become loose
+              item: ja:word:緩む:ゆるむ
+            - term: 丸める
+              match: to roll into a ball
+              item: ja:word:丸める:まるめる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「逆転勝ち」mean?
+          options:
+            - text: to win from the start
+            - text: to win after having been behind
+            - text: to lose at the end
+            - text: to win without playing
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: When is a「ナイター」played?
+          options:
+            - text: in the early morning
+            - text: at noon
+            - text: in winter only
+            - text: at night
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 動き
+              match: movement
+              item: ja:word:動き:うごき
+            - term: チェンジ
+              match: change
+              item: ja:word:チェンジ:チェンジ
+            - term: ばらまく
+              match: to scatter
+              item: ja:word:ばらまく:ばらまく
+            - term: 揺さぶる
+              match: to shake
+              item: ja:word:揺さぶる:ゆさぶる
+            - term: 破損
+              match: damage
+              item: ja:word:破損:はそん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「彼に匹敵する選手はいない」mean?
+          options:
+            - text: No player is as good as they are.
+            - text: No player likes them.
+            - text: They are not a player.
+            - text: They have no opponent today.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We learned the rules of the game. (use ルール)
+          before: 試合の
+          after: を覚えた。
+          accept:
+            - text: ルール
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 割り込む
+              match: to cut in
+              item: ja:word:割り込む:わりこむ
+            - term: 差し出す
+              match: to hold out
+              item: ja:word:差し出す:さしだす
+            - term: 傾ける
+              match: to tilt
+              item: ja:word:傾ける:かたむける
+            - term: 研ぐ
+              match: to sharpen
+              item: ja:word:研ぐ:とぐ
+            - term: 切り替える
+              match: to switch
+              item: ja:word:切り替える:きりかえる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They won the final. (use 決勝)
+          before: ''
+          after: で勝った。
+          accept:
+            - text: 決勝
+            - text: けっしょう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A teacher must protect the students.
+          before: 教師
+          after: 者は、生徒を守らなければならない。
+          accept:
+            - text: たる
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 組み合わせる
+              match: to combine
+              item: ja:word:組み合わせる:くみあわせる
+            - term: 組み込む
+              match: to build in
+              item: ja:word:組み込む:くみこむ
+            - term: 突っ張る
+              match: to become stiff, to brace
+              item: ja:word:突っ張る:つっぱる
+            - term: 引きずる
+              match: to drag
+              item: ja:word:引きずる:ひきずる
+            - term: 引っ掛ける
+              match: to hang, to catch on
+              item: ja:word:引っ掛ける:ひっかける
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The two teams have the same score. (use 得点)
+          before: 二つのチームは
+          after: が同じだ。
+          accept:
+            - text: 得点
+            - text: とくてん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The ball hit the target.
+          answer:
+            text: ボールは的に命中した。
+            tiles:
+              - surface: ボール
+                base: ボール
+                reading: ぼーる
+                item: ja:word:ボール:ボール
+              - surface: は
+                base: は
+                reading: は
+              - surface: 的
+                base: 的
+                reading: てき
+              - surface: に
+                base: に
+                reading: に
+              - surface: 命中した
+                base: 命中する
+                reading: めいちゅうした
+                item: ja:word:命中:めいちゅう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 垂れる
+              match: to hang down, to drip
+              item: ja:word:垂れる:たれる
+            - term: まくる
+              match: to roll up (sleeves)
+              item: ja:word:まくる:まくる
+            - term: 蹴飛ばす
+              match: to kick away
+              item: ja:word:蹴飛ばす:けとばす
+            - term: つねる
+              match: to pinch (skin)
+              item: ja:word:つねる:つねる
+            - term: 突く
+              match: to poke
+              item: ja:word:突く:つつく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Teamwork is important.
+          answer:
+            text: チームワークが大切だ。
+            tiles:
+              - surface: チームワーク
+                base: チームワーク
+                reading: ちーむわーく
+                item: ja:word:チームワーク:チームワーク
+              - surface: が
+                base: が
+                reading: が
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “victory”?
+          answerLanguage: target
+          accept:
+            - text: 勝利
+            - text: しょうり

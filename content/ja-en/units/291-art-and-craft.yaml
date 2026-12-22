@@ -1,0 +1,764 @@
+# N1 unit 39 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:art-and-craft
+section: ja-en:n1-2
+title: Works of art
+status: published
+lessons:
+  - key: ja-en:n1:art-and-craft:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:美術:びじゅつ
+      - ja:word:版画:はんが
+      - ja:word:油絵:あぶらえ
+      - ja:word:仏像:ぶつぞう
+      - ja:word:デッサン:デッサン
+      - ja:word:色彩:しきさい
+      - ja:word:手法:しゅほう
+      - ja:word:手芸:しゅげい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 語彙
+              match: vocabulary
+              item: ja:word:語彙:ごい
+            - term: 語句
+              match: words and phrases
+              item: ja:word:語句:ごく
+            - term: 語源
+              match: word origin
+              item: ja:word:語源:ごげん
+            - term: 漢語
+              match: word of Chinese origin
+              item: ja:word:漢語:かんご
+            - term: 略語
+              match: abbreviation
+              item: ja:word:略語:りゃくご
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スペイン語
+              match: Spanish (language)
+              item: ja:word:スペイン語:スペインご
+            - term: 修飾
+              match: modification (grammar)
+              item: ja:word:修飾:しゅうしょく
+            - term: 用法
+              match: usage
+              item: ja:word:用法:ようほう
+            - term: 慣用
+              match: common usage
+              item: ja:word:慣用:かんよう
+            - term: 英字
+              match: English letters
+              item: ja:word:英字:えいじ
+  - key: ja-en:n1:art-and-craft:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:細工:さいく
+      - ja:word:陶器:とうき
+      - ja:word:刷り:すり
+      - ja:word:華やか:はなやか
+      - ja:word:あつらえる:あつらえる
+      - ja:word:何色:なにいろ
+      - ja:word:賛美:さんび
+      - ja:word:展示:てんじ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 当て字
+              match: kanji used for their sound
+              item: ja:word:当て字:あてじ
+            - term: 文語
+              match: literary language
+              item: ja:word:文語:ぶんご
+            - term: ロシア語
+              match: Russian (language)
+              item: ja:word:ロシア語:ロシアご
+            - term: 助詞
+              match: particle
+              item: ja:word:助詞:じょし
+            - term: 助動詞
+              match: auxiliary verb
+              item: ja:word:助動詞:じょどうし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: えい
+              match: there!, hah!
+              item: ja:word:えい:えい
+            - term: ニュアンス
+              match: nuance
+              item: ja:word:ニュアンス:ニュアンス
+            - term: 云々
+              match: and so on
+              item: ja:word:云々:うんぬん
+            - term: 例え
+              match: example, comparison
+              item: ja:word:例え:たとえ
+            - term: 称する
+              match: to call oneself
+              item: ja:word:称する:しょうする
+  - key: ja-en:n1:art-and-craft:kanji-1
+    type: kanji
+    title: Kanji 沢 彩 陳 巧 陶 鮮
+    status: published
+    items:
+      - ja:kanji:沢
+      - ja:kanji:彩
+      - ja:kanji:陳
+      - ja:kanji:巧
+      - ja:kanji:陶
+      - ja:kanji:鮮
+  - key: ja-en:n1:art-and-craft:wo-motte
+    type: grammar
+    title: 'By this means, from this day: をもって'
+    status: published
+    items:
+      - ja:grammar:wo-motte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please answer with confidence.”?
+          options:
+            - text: 自信をもって答えてください。
+            - text: 自信がもって答えてください。
+            - text: 自信はもって答えてください。
+            - text: 自信ともって答えてください。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We close our shop as of today.”?
+          options:
+            - text: 本日にもまして店を閉めます。
+            - text: 本日とあって店を閉めます。
+            - text: 本日をもって店を閉めます。
+            - text: 本日なしに店を閉めます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We will let you know the result by letter.”?
+          options:
+            - text: 結果は手紙をおしてお知らせします。
+            - text: 結果は手紙をもってお知らせします。
+            - text: 結果は手紙をひかえてお知らせします。
+            - text: 結果は手紙をめぐってお知らせします。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「六時をもって受付を終わります。」mean?
+          options:
+            - text: We open the desk for six hours.
+            - text: We need six people at the desk.
+            - text: We close the desk at six.
+            - text: We have been open since six.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「身をもって知る」mean?
+          options:
+            - text: to learn from a book
+            - text: to know someone by sight
+            - text: to learn from one's own experience
+            - text: to carry something oneself
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼の力をもってしても、解決できなかった。」mean?
+          options:
+            - text: With their power, it was solved.
+            - text: Even with their power, it could not be solved.
+            - text: They had no power to solve it.
+            - text: They did not want to solve it.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday form for the means?
+          options:
+            - text: は
+            - text: が
+            - text: よ
+            - text: で
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it say with a time?
+          options:
+            - text: how long something takes
+            - text: how often something happens
+            - text: when something ends or begins
+            - text: that one is late
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where do you hear it?
+          options:
+            - text: in notices and speeches
+            - text: among children
+            - text: in a quarrel
+            - text: in songs only
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A notice says that a teacher leaves the school on March 31. What does it say?
+          options:
+            - text: 三月三十一日をもって学校をやめます。
+            - text: 三月三十一日をものともせず学校をやめます。
+            - text: 三月三十一日はおろか学校をやめます。
+            - text: 三月三十一日ならでは学校をやめます。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They did the work with great skill.
+          before: 高い技術
+          after: 仕事をした。
+          accept:
+            - text: をもって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The shop closes as of this month. (use 今月)
+          before: ''
+          after: をもって店を閉めます。
+          accept:
+            - text: 今月
+            - text: こんげつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We inform you by this letter. (use 手紙)
+          before: この
+          after: をもってお知らせします。
+          accept:
+            - text: 手紙
+            - text: てがみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We end the meeting with this.
+          before: これを
+          after: 会を終わります。
+          accept:
+            - text: もって
+            - text: 以て
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They faced the problem with courage. (use 勇気)
+          before: ''
+          after: をもって問題に向かった。
+          accept:
+            - text: 勇気
+            - text: ゆうき
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I learned the fear of war from my own experience. (use 身)
+          before: 戦争の怖さを
+          after: をもって知った。
+          accept:
+            - text: 身
+            - text: み
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The contract ends as of tomorrow. (use 明日)
+          before: 契約は
+          after: をもって終わる。
+          accept:
+            - text: 明日
+            - text: あした
+            - text: あす
+            - text: みょうにち
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I can say it with confidence.
+          before: 自信
+          after: 言うことができる。
+          accept:
+            - text: をもって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We close the desk at five.
+          answer:
+            text: 五時をもって受付を終わります。
+            tiles:
+              - surface: 五時
+                base: 五時
+                reading: ごじ
+              - surface: をもって
+                base: をもって
+                reading: をもって
+              - surface: 受付
+                base: 受付
+                reading: うけつけ
+                item: ja:word:受付:うけつけ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 終わります
+                base: 終わる
+                reading: おわります
+                item: ja:word:終わる:おわる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They treat everyone with kindness.
+          answer:
+            text: 親切をもって人に接する。
+            tiles:
+              - surface: 親切
+                base: 親切
+                reading: しんせつ
+                item: ja:word:親切:しんせつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 接する
+                base: 接する
+                reading: せっする
+                item: ja:word:接する:せっする
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: With this, the party is over.
+          answer:
+            text: これをもってパーティーを終わります。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: パーティー
+                base: パーティー
+                reading: ぱーてぃー
+                item: ja:word:パーティー:パーティー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 終わります
+                base: 終わる
+                reading: おわります
+                item: ja:word:終わる:おわる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They did it with confidence.
+          answer:
+            text: 自信をもってやった。
+            tiles:
+              - surface: 自信
+                base: 自信
+                reading: じしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: もってやった
+                base: もつ
+                reading: もってやった
+                item: ja:word:持つ:もつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We thank you by this letter.
+          answer:
+            text: 手紙をもってお礼を申し上げます。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: お礼
+                base: お礼
+                reading: おれい
+                item: ja:word:お礼:おれい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 申し上げます
+                base: 申し上げる
+                reading: もうしあげます
+                item: ja:word:申し上げる:もうしあげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:art-and-craft:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:陳列:ちんれつ
+      - ja:word:優美:ゆうび
+      - ja:word:巧妙:こうみょう
+      - ja:word:精巧:せいこう
+      - ja:word:象徴:しょうちょう
+      - ja:word:創刊:そうかん
+      - ja:word:光沢:こうたく
+      - ja:word:鮮やか:あざやか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 自動詞
+              match: intransitive verb
+              item: ja:word:自動詞:じどうし
+            - term: 他動詞
+              match: transitive verb
+              item: ja:word:他動詞:たどうし
+            - term: 接続詞
+              match: conjunction
+              item: ja:word:接続詞:せつぞくし
+            - term: 複合
+              match: compound
+              item: ja:word:複合:ふくごう
+            - term: 言い方
+              match: way of saying
+              item: ja:word:言い方:いいかた
+  - key: ja-en:n1:art-and-craft:kanji-2
+    type: kanji
+    title: Kanji 徴 妙 琉 脩 颯
+    status: published
+    items:
+      - ja:kanji:徴
+      - ja:kanji:妙
+      - ja:kanji:琉
+      - ja:kanji:脩
+      - ja:kanji:颯
+  - key: ja-en:n1:art-and-craft:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:art-and-craft:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合唱
+              match: chorus
+              item: ja:word:合唱:がっしょう
+            - term: 吹奏
+              match: playing wind instruments
+              item: ja:word:吹奏:すいそう
+            - term: 楽譜
+              match: sheet music
+              item: ja:word:楽譜:がくふ
+            - term: 音色
+              match: tone color
+              item: ja:word:音色:ねいろ
+            - term: 弾く
+              match: to flick, to repel
+              item: ja:word:弾く:はじく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What is a「仏像」?
+          options:
+            - text: a painting of a flower
+            - text: a statue of Buddha
+            - text: a photo of a temple
+            - text: a book of prayers
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「服をあつらえる」mean?
+          options:
+            - text: to wash clothes
+            - text: to have clothes made to order
+            - text: to throw clothes away
+            - text: to borrow clothes
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 唱える
+              match: to chant, to recite
+              item: ja:word:唱える:となえる
+            - term: 三味線
+              match: shamisen
+              item: ja:word:三味線:しゃみせん
+            - term: ソロ
+              match: solo
+              item: ja:word:ソロ:ソロ
+            - term: メロディー
+              match: melody
+              item: ja:word:メロディー:メロディー
+            - term: ミュージック
+              match: music
+              item: ja:word:ミュージック:ミュージック
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「はとは平和の象徴だ」say about the dove?
+          options:
+            - text: It stands for peace.
+            - text: It fights for peace.
+            - text: It is afraid of peace.
+            - text: It has no peace.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Pictures by children are on display. (use 展示)
+          before: 子供たちの絵が
+          after: されている。
+          accept:
+            - text: 展示
+            - text: てんじ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ジャズ
+              match: jazz
+              item: ja:word:ジャズ:ジャズ
+            - term: 短波
+              match: shortwave
+              item: ja:word:短波:たんぱ
+            - term: トーン
+              match: tone
+              item: ja:word:トーン:トーン
+            - term: 指揮
+              match: conducting, command
+              item: ja:word:指揮:しき
+            - term: レギュラー
+              match: regular
+              item: ja:word:レギュラー:レギュラー
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please answer with confidence.
+          before: 自信を
+          after: 答えてください。
+          accept:
+            - text: もって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The red of this kimono is vivid. (use 鮮やか)
+          before: この着物の赤は
+          after: だ。
+          accept:
+            - text: 鮮やか
+            - text: あざやか
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ベース
+              match: bass, base
+              item: ja:word:ベース:ベース
+            - term: ストロボ
+              match: strobe light
+              item: ja:word:ストロボ:ストロボ
+            - term: ネガ
+              match: negative (photo)
+              item: ja:word:ネガ:ネガ
+            - term: スプリング
+              match: spring (coil)
+              item: ja:word:スプリング:スプリング
+            - term: 現像
+              match: developing (film)
+              item: ja:word:現像:げんぞう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I bought a pottery dish. (use 陶器)
+          before: ''
+          after: の皿を買った。
+          accept:
+            - text: 陶器
+            - text: とうき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What color is your car?
+          answer:
+            text: あなたの車は何色ですか。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何色
+                base: 何色
+                reading: なんしょく
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 描写
+              match: depiction
+              item: ja:word:描写:びょうしゃ
+            - term: 演出
+              match: direction (of a play)
+              item: ja:word:演出:えんしゅつ
+            - term: 演じる
+              match: to act, to play
+              item: ja:word:演じる:えんじる
+            - term: 演ずる
+              match: to act (older form)
+              item: ja:word:演ずる:えんずる
+            - term: 主演
+              match: leading role
+              item: ja:word:主演:しゅえん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I study the fine arts at university.
+          answer:
+            text: 大学で美術を勉強している。
+            tiles:
+              - surface: 大学
+                base: 大学
+                reading: だいがく
+                item: ja:word:大学:だいがく
+              - surface: で
+                base: で
+                reading: で
+              - surface: 美術
+                base: 美術
+                reading: びじゅつ
+                item: ja:word:美術:びじゅつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 勉強している
+                base: 勉強する
+                reading: べんきょうしている
+                item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “oil painting”?
+          answerLanguage: target
+          accept:
+            - text: 油絵
+            - text: あぶらえ

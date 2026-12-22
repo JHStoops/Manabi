@@ -1,0 +1,789 @@
+# N1 unit 33 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:exam-season
+section: ja-en:n1-2
+title: Pass or fail
+status: published
+lessons:
+  - key: ja-en:n1:exam-season:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:受かる:うかる
+      - ja:word:カンニング:カンニング
+      - ja:word:暗算:あんざん
+      - ja:word:正解:せいかい
+      - ja:word:修了:しゅうりょう
+      - ja:word:短大:たんだい
+      - ja:word:修士:しゅうし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 蹴飛ばす
+              match: to kick away
+              item: ja:word:蹴飛ばす:けとばす
+            - term: つねる
+              match: to pinch (skin)
+              item: ja:word:つねる:つねる
+            - term: 突く
+              match: to poke
+              item: ja:word:突く:つつく
+            - term: 寄り掛かる
+              match: to lean against
+              item: ja:word:寄り掛かる:よりかかる
+            - term: またがる
+              match: to straddle
+              item: ja:word:またがる:またがる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 宙返り
+              match: somersault
+              item: ja:word:宙返り:ちゅうがえり
+            - term: ジャンプ
+              match: jump
+              item: ja:word:ジャンプ:ジャンプ
+            - term: 診療
+              match: medical examination and treatment
+              item: ja:word:診療:しんりょう
+            - term: 治療
+              match: medical treatment
+              item: ja:word:治療:ちりょう
+            - term: 看護
+              match: nursing
+              item: ja:word:看護:かんご
+  - key: ja-en:n1:exam-season:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:腕前:うでまえ
+      - ja:word:進路:しんろ
+      - ja:word:願書:がんしょ
+      - ja:word:出題:しゅつだい
+      - ja:word:出直し:でなおし
+      - ja:word:教訓:きょうくん
+      - ja:word:同級:どうきゅう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歩み
+              match: walking, progress
+              item: ja:word:歩み:あゆみ
+            - term: もがく
+              match: to struggle, to writhe
+              item: ja:word:もがく:もがく
+            - term: 逆立ち
+              match: handstand
+              item: ja:word:逆立ち:さかだち
+            - term: 駆ける
+              match: to run, to gallop
+              item: ja:word:駆ける:かける
+            - term: かけっこ
+              match: running race (children)
+              item: ja:word:かけっこ:かけっこ
+  - key: ja-en:n1:exam-season:kanji-1
+    type: kanji
+    title: Kanji 授 模 級 範 瞬 磯
+    status: published
+    items:
+      - ja:kanji:授
+      - ja:kanji:模
+      - ja:kanji:級
+      - ja:kanji:範
+      - ja:kanji:瞬
+      - ja:kanji:磯
+  - key: ja-en:n1:exam-season:nagara-ni
+    type: grammar
+    title: 'Just as it was: ながらに'
+    status: published
+    items:
+      - ja:grammar:nagara-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They have been weak from birth.”?
+          options:
+            - text: 彼は生まれるながらに体が弱い。
+            - text: 彼は生まれてながらに体が弱い。
+            - text: 彼は生まれたながらに体が弱い。
+            - text: 彼は生まれながらに体が弱い。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She told the story in tears.”?
+          options:
+            - text: 彼女は涙ながらに話した。
+            - text: 彼女は涙なりに話した。
+            - text: 彼女は涙までに話した。
+            - text: 彼女は涙ごとに話した。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Shops just like in the old days remain.”?
+          options:
+            - text: 昔ながらの店が残っている。
+            - text: 昔なりはの店が残っている。
+            - text: 昔ばかりの店が残っている。
+            - text: 昔たるの店が残っている。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「家にいながらにして買い物ができる」mean?
+          options:
+            - text: One cannot shop at home.
+            - text: One must go home after shopping.
+            - text: One can shop without leaving home.
+            - text: One shops while cooking at home.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「昔ながらの町」mean?
+          options:
+            - text: a town that was lost long ago
+            - text: a town that is as it was long ago
+            - text: a brand-new town
+            - text: a town that one left long ago
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は生まれながらの歌手だ。」mean?
+          options:
+            - text: They are a born singer.
+            - text: They were born to a singer.
+            - text: They sang when they were born.
+            - text: They are not a singer yet.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ながらに say?
+          options:
+            - text: Two things are done at once.
+            - text: A state goes on unchanged.
+            - text: Something has ended.
+            - text: Something is a pity.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which ながら is “while doing”?
+          options:
+            - text: 生まれながらに
+            - text: 涙ながらに
+            - text: 歩きながら話す
+            - text: 昔ながらの
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is it used?
+          options:
+            - text: in a few set phrases
+            - text: with any noun
+            - text: only in questions
+            - text: only with numbers
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You love a soup that tastes just as it did long ago. What do you say?
+          options:
+            - text: 昔だらけの味ですね。
+            - text: 昔まみれの味ですね。
+            - text: 昔ながらの味ですね。
+            - text: 昔ずくめの味ですね。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They asked for help in tears. (use 涙)
+          before: ''
+          after: ながらに助けを求めた。
+          accept:
+            - text: 涙
+            - text: なみだ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They have a talent for music from birth. (use 生まれ)
+          before: ''
+          after: ながらに音楽の才能がある。
+          accept:
+            - text: 生まれ
+            - text: うまれ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a house built in the old way. (use 昔)
+          before: ''
+          after: ながらの家だ。
+          accept:
+            - text: 昔
+            - text: むかし
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: On the internet, one can see the world without leaving home.
+          before: 家にい
+          after: にして世界を見ることができる。
+          accept:
+            - text: ながら
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Everyone has rights from birth.
+          before: 人は生まれ
+          after: 権利を持っている。
+          accept:
+            - text: ながらに
+            - text: ながらにして
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They told us about the war in tears.
+          before: 涙
+          after: 戦争の話をした。
+          accept:
+            - text: ながらに
+            - text: ながらにして
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They make bread in the old way.
+          before: 昔
+          after: の方法でパンを作る。
+          accept:
+            - text: ながら
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This child was clever from birth. (use 生まれる)
+          before: この子は
+          after: ながらに賢い。
+          accept:
+            - text: 生まれ
+            - text: うまれ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They thanked us in tears.
+          answer:
+            text: 涙ながらにお礼を言った。
+            tiles:
+              - surface: 涙
+                base: 涙
+                reading: なみだ
+                item: ja:word:涙:なみだ
+              - surface: ながら
+                base: ながら
+                reading: ながら
+              - surface: に
+                base: に
+                reading: に
+              - surface: お礼
+                base: お礼
+                reading: おれい
+                item: ja:word:お礼:おれい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言った
+                base: 言う
+                reading: いった
+                item: ja:word:言う:いう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The town still has streets from the old days.
+          answer:
+            text: 町には昔ながらの道が残っている。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 昔ながら
+                base: 昔ながら
+                reading: むかしながら
+              - surface: の
+                base: の
+                reading: の
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 残っている
+                base: 残る
+                reading: のこっている
+                item: ja:word:残る:のこる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They have been strong from birth.
+          answer:
+            text: 彼は生まれながらに強い。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 生まれながら
+                base: 生まれながら
+                reading: うまれながら
+              - surface: に
+                base: に
+                reading: に
+              - surface: 強い
+                base: 強い
+                reading: つよい
+                item: ja:word:強い:つよい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She said goodbye in tears.
+          answer:
+            text: 彼女は涙ながらに別れた。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 涙
+                base: 涙
+                reading: なみだ
+                item: ja:word:涙:なみだ
+              - surface: ながら
+                base: ながら
+                reading: ながら
+              - surface: に
+                base: に
+                reading: に
+              - surface: 別れた
+                base: 別れる
+                reading: わかれた
+                item: ja:word:別れる:わかれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I like the old kind of bath.
+          answer:
+            text: 昔ながらのお風呂が好きだ。
+            tiles:
+              - surface: 昔ながら
+                base: 昔ながら
+                reading: むかしながら
+              - surface: の
+                base: の
+                reading: の
+              - surface: お風呂
+                base: お風呂
+                reading: おふろ
+                item: ja:word:お風呂:おふろ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:exam-season:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:年生:ねんせい
+      - ja:word:技能:ぎのう
+      - ja:word:アップ:アップ
+      - ja:word:授業中:じゅぎょうちゅう
+      - ja:word:模範:もはん
+      - ja:word:手本:てほん
+      - ja:word:ドリル:ドリル
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 駆け足
+              match: running, double time
+              item: ja:word:駆け足:かけあし
+            - term: 歩む
+              match: to walk (literary)
+              item: ja:word:歩む:あゆむ
+            - term: 指差す
+              match: to point at
+              item: ja:word:指差す:ゆびさす
+            - term: 投げ出す
+              match: to throw down, to give up
+              item: ja:word:投げ出す:なげだす
+            - term: 放り込む
+              match: to throw into
+              item: ja:word:放り込む:ほうりこむ
+  - key: ja-en:n1:exam-season:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:レッスン:レッスン
+      - ja:word:期末:きまつ
+      - ja:word:下調べ:したしらべ
+      - ja:word:足し算:たしざん
+      - ja:word:修行:しゅぎょう
+      - ja:word:生物学:せいぶつがく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 放り出す
+              match: to throw out
+              item: ja:word:放り出す:ほうりだす
+            - term: 担う
+              match: to bear, to carry
+              item: ja:word:担う:になう
+            - term: ばてる
+              match: to be exhausted
+              item: ja:word:ばてる:ばてる
+            - term: 抜け出す
+              match: to slip out
+              item: ja:word:抜け出す:ぬけだす
+            - term: 逃げ出す
+              match: to run away
+              item: ja:word:逃げ出す:にげだす
+  - key: ja-en:n1:exam-season:kanji-2
+    type: kanji
+    title: Kanji 癒 乙 琢 耀 匁
+    status: published
+    items:
+      - ja:kanji:癒
+      - ja:kanji:乙
+      - ja:kanji:琢
+      - ja:kanji:耀
+      - ja:kanji:匁
+  - key: ja-en:n1:exam-season:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:exam-season:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 学歴
+              match: academic background
+              item: ja:word:学歴:がくれき
+            - term: 学士
+              match: bachelor's degree holder
+              item: ja:word:学士:がくし
+            - term: 学説
+              match: theory
+              item: ja:word:学説:がくせつ
+            - term: 修学
+              match: pursuing studies
+              item: ja:word:修学:しゅうがく
+            - term: 必修
+              match: required (subject)
+              item: ja:word:必修:ひっしゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「カンニングをする」mean?
+          options:
+            - text: to pass an exam
+            - text: to be clever
+            - text: to cheat in an exam
+            - text: to set an exam
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What is「足し算」?
+          options:
+            - text: 5 - 3 = 2
+            - text: 2 × 3 = 6
+            - text: 2 + 3 = 5
+            - text: 6 ÷ 2 = 3
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 専修
+              match: specializing in
+              item: ja:word:専修:せんしゅう
+            - term: 休学
+              match: leave from school
+              item: ja:word:休学:きゅうがく
+            - term: 教科
+              match: school subject
+              item: ja:word:教科:きょうか
+            - term: 教材
+              match: teaching materials
+              item: ja:word:教材:きょうざい
+            - term: 教員
+              match: teaching staff member
+              item: ja:word:教員:きょういん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「出直し」mean?
+          options:
+            - text: an early finish
+            - text: a way out
+            - text: a fresh start
+            - text: a repair
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They passed the exam. (use 受かる)
+          before: 試験に
+          after: 。
+          accept:
+            - text: 受かった
+            - text: うかった
+            - text: 受かりました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 教職
+              match: teaching profession
+              item: ja:word:教職:きょうしょく
+            - term: 教習
+              match: training (driving, etc.)
+              item: ja:word:教習:きょうしゅう
+            - term: 課題
+              match: task, issue
+              item: ja:word:課題:かだい
+            - term: 課外
+              match: extracurricular
+              item: ja:word:課外:かがい
+            - term: 塾
+              match: cram school
+              item: ja:word:塾:じゅく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am a third-year student. (use 年生)
+          before: 私は三
+          after: です。
+          accept:
+            - text: 年生
+            - text: ねんせい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She told the story in tears.
+          before: 彼女は涙
+          after: 話した。
+          accept:
+            - text: ながらに
+            - text: ながらにして
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 共学
+              match: coeducation
+              item: ja:word:共学:きょうがく
+            - term: 新入生
+              match: new student
+              item: ja:word:新入生:しんにゅうせい
+            - term: 母校
+              match: one's old school
+              item: ja:word:母校:ぼこう
+            - term: 転校
+              match: changing schools
+              item: ja:word:転校:てんこう
+            - term: 退学
+              match: leaving school
+              item: ja:word:退学:たいがく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Learn from this failure. (use 教訓)
+          before: この失敗を
+          after: にしなさい。
+          accept:
+            - text: 教訓
+            - text: きょうくん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I take a piano lesson every week.
+          answer:
+            text: 毎週ピアノのレッスンを受けている。
+            tiles:
+              - surface: 毎週
+                base: 毎週
+                reading: まいしゅう
+                item: ja:word:毎週:まいしゅう
+              - surface: ピアノ
+                base: ピアノ
+                reading: ぴあの
+                item: ja:word:ピアノ:ピアノ
+              - surface: の
+                base: の
+                reading: の
+              - surface: レッスン
+                base: レッスン
+                reading: れっすん
+                item: ja:word:レッスン:レッスン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 受けている
+                base: 受ける
+                reading: うけている
+                item: ja:word:受ける:うける
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 聴講
+              match: auditing (a lecture)
+              item: ja:word:聴講:ちょうこう
+            - term: 選考
+              match: selection
+              item: ja:word:選考:せんこう
+            - term: 講習
+              match: short course
+              item: ja:word:講習:こうしゅう
+            - term: 志望
+              match: wish, choice (school, job)
+              item: ja:word:志望:しぼう
+            - term: 賭け
+              match: bet
+              item: ja:word:賭け:かけ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Their cooking skill has improved.
+          answer:
+            text: 料理の腕前が上がった。
+            tiles:
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: の
+                base: の
+                reading: の
+              - surface: 腕前
+                base: 腕前
+                reading: うでまえ
+                item: ja:word:腕前:うでまえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 上がった
+                base: 上がる
+                reading: あがった
+                item: ja:word:上がる:あがる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “correct answer”?
+          answerLanguage: target
+          accept:
+            - text: 正解
+            - text: せいかい

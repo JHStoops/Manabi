@@ -1,0 +1,754 @@
+# N1 unit 28 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:motion
+section: ja-en:n1-2
+title: In motion
+status: published
+lessons:
+  - key: ja-en:n1:motion:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:蹴飛ばす:けとばす
+      - ja:word:つねる:つねる
+      - ja:word:突く:つつく
+      - ja:word:寄り掛かる:よりかかる
+      - ja:word:またがる:またがる
+      - ja:word:歩み:あゆみ
+      - ja:word:もがく:もがく
+      - ja:word:逆立ち:さかだち
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 意欲
+              match: will, motivation
+              item: ja:word:意欲:いよく
+            - term: 意地
+              match: stubbornness, pride
+              item: ja:word:意地:いじ
+            - term: 熱意
+              match: enthusiasm
+              item: ja:word:熱意:ねつい
+            - term: 意気込む
+              match: to be eager
+              item: ja:word:意気込む:いきごむ
+            - term: 根気
+              match: patience, persistence
+              item: ja:word:根気:こんき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 挑戦
+              match: challenge
+              item: ja:word:挑戦:ちょうせん
+            - term: 打ち込む
+              match: to devote oneself to
+              item: ja:word:打ち込む:うちこむ
+            - term: やり遂げる
+              match: to accomplish
+              item: ja:word:やり遂げる:やりとげる
+            - term: やりとおす
+              match: to carry through to the end
+              item: ja:word:やりとおす:やりとおす
+            - term: 遂げる
+              match: to achieve
+              item: ja:word:遂げる:とげる
+  - key: ja-en:n1:motion:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:駆ける:かける
+      - ja:word:かけっこ:かけっこ
+      - ja:word:駆け足:かけあし
+      - ja:word:歩む:あゆむ
+      - ja:word:指差す:ゆびさす
+      - ja:word:投げ出す:なげだす
+      - ja:word:放り込む:ほうりこむ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 辛抱
+              match: endurance, patience
+              item: ja:word:辛抱:しんぼう
+            - term: 全力
+              match: all one's strength
+              item: ja:word:全力:ぜんりょく
+            - term: 粘り
+              match: stickiness, tenacity
+              item: ja:word:粘り:ねばり
+            - term: 粘る
+              match: to be sticky, to persevere
+              item: ja:word:粘る:ねばる
+            - term: 励む
+              match: to work hard at
+              item: ja:word:励む:はげむ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貫く
+              match: to pierce, to carry through
+              item: ja:word:貫く:つらぬく
+            - term: 耐える
+              match: to bear, to endure
+              item: ja:word:耐える:たえる
+            - term: ファイト
+              match: fighting spirit
+              item: ja:word:ファイト:ファイト
+            - term: 果たす
+              match: to fulfill
+              item: ja:word:果たす:はたす
+            - term: 快い
+              match: pleasant
+              item: ja:word:快い:こころよい
+  - key: ja-en:n1:motion:kanji-1
+    type: kanji
+    title: Kanji 駆 宙 儀 壁 桜 径
+    status: published
+    items:
+      - ja:kanji:駆
+      - ja:kanji:宙
+      - ja:kanji:儀
+      - ja:kanji:壁
+      - ja:kanji:桜
+      - ja:kanji:径
+  - key: ja-en:n1:motion:aguneru
+    type: grammar
+    title: 'Getting nowhere: あぐねる'
+    status: published
+    items:
+      - ja:grammar:aguneru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They are at a loss how to answer.”?
+          options:
+            - text: 彼は返事を考えあぐねている。
+            - text: 彼は返事を考えこなしている。
+            - text: 彼は返事を考えてあぐねている。
+            - text: 彼は返事を考えるあぐねている。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I grew tired of waiting for my friend and went home first.”?
+          options:
+            - text: 友達を待ちあぐねて、先に帰った。
+            - text: 友達を待ちこなして、先に帰った。
+            - text: 友達を待ってあぐねて、先に帰った。
+            - text: 友達を待ったあぐねて、先に帰った。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: お茶を飲みあぐねている。
+            - text: いい方法を探しあぐねている。
+            - text: 雨が降りあぐねている。
+            - text: 家を出あぐねている。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「どう言おうかと考えあぐねた。」mean?
+          options:
+            - text: I said it without thinking.
+            - text: I knew at once how to say it.
+            - text: I racked my brains over how to say it.
+            - text: I did not want to think about it.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「答えを出しあぐねている。」mean?
+          options:
+            - text: They have given a good answer.
+            - text: They cannot come up with an answer.
+            - text: They do not want an answer.
+            - text: They always give the same answer.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「攻めあぐねる」say about a team?
+          options:
+            - text: It attacks, but gets nowhere.
+            - text: It wins easily.
+            - text: It does not attack at all.
+            - text: It gives up the match.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does あぐねる add to a verb?
+          options:
+            - text: doing it with full skill
+            - text: doing it for the first time
+            - text: doing it for long without getting anywhere
+            - text: doing it too quickly
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What form goes before あぐねる?
+          options:
+            - text: the て-form
+            - text: the た-form
+            - text: the verb stem
+            - text: the dictionary form
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: like written language
+            - text: like a child
+            - text: like slang
+            - text: like a greeting
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You have looked for a present for weeks and found nothing. What do you say?
+          options:
+            - text: プレゼントを探しこなしている。
+            - text: プレゼントを探しつ探されつしている。
+            - text: プレゼントを探したが最後だ。
+            - text: プレゼントを探しあぐねている。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am at a loss for a good name. (use 考える)
+          before: いい名前を
+          after: あぐねている。
+          accept:
+            - text: 考え
+            - text: かんがえ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Tired of waiting for spring, I went south. (use 待つ)
+          before: 春を
+          after: あぐねて、南へ行った。
+          accept:
+            - text: 待ち
+            - text: まち
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I looked for the reason and got nowhere. (use 探す)
+          before: 理由を
+          after: あぐねた。
+          accept:
+            - text: 探し
+            - text: さがし
+            - text: 捜し
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am at a loss what to write.
+          before: 何を書こうかと考え
+          after: いる。
+          accept:
+            - text: あぐねて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They cannot find a way to solve it. (use 探す)
+          before: 解決の道を
+          after: あぐねている。
+          accept:
+            - text: 探し
+            - text: さがし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Tired of waiting for a reply, I telephoned.
+          before: 返事を待ち
+          after: 、電話した。
+          accept:
+            - text: あぐねて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They racked their brains all night. (use 考える)
+          before: 一晩中
+          after: あぐねた。
+          accept:
+            - text: 考え
+            - text: かんがえ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am at a loss which to choose. (use 選ぶ)
+          before: どれを買うか
+          after: あぐねている。
+          accept:
+            - text: 選び
+            - text: えらび
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am at a loss how to answer the letter.
+          answer:
+            text: 手紙の返事を考えあぐねている。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 返事
+                base: 返事
+                reading: へんじ
+                item: ja:word:返事:へんじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 考え
+                base: 考える
+                reading: かんがえ
+                item: ja:word:考える:かんがえる
+              - surface: あぐねている
+                base: あぐねる
+                reading: あぐねている
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I grew tired of waiting for the bus and walked.
+          answer:
+            text: バスを待ちあぐねて歩いた。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: を
+                base: を
+                reading: を
+              - surface: 待ち
+                base: 待つ
+                reading: まち
+                item: ja:word:待つ:まつ
+              - surface: あぐねて
+                base: あぐねる
+                reading: あぐねて
+              - surface: 歩いた
+                base: 歩く
+                reading: あるいた
+                item: ja:word:歩く:あるく
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am at a loss for a present for my mother.
+          answer:
+            text: 母へのプレゼントを考えあぐねている。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: の
+                base: の
+                reading: の
+              - surface: プレゼント
+                base: プレゼント
+                reading: ぷれぜんと
+                item: ja:word:プレゼント:プレゼント
+              - surface: を
+                base: を
+                reading: を
+              - surface: 考え
+                base: 考える
+                reading: かんがえ
+                item: ja:word:考える:かんがえる
+              - surface: あぐねている
+                base: あぐねる
+                reading: あぐねている
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I racked my brains over what to do.
+          answer:
+            text: どうしようかと考えあぐねた。
+            tiles:
+              - surface: どう
+                base: どう
+                reading: どう
+                item: ja:word:どう:どう
+              - surface: しよう
+                base: する
+                reading: しよう
+                item: ja:word:する:する
+              - surface: か
+                base: か
+                reading: か
+              - surface: と
+                base: と
+                reading: と
+              - surface: 考え
+                base: 考える
+                reading: かんがえ
+                item: ja:word:考える:かんがえる
+              - surface: あぐねた
+                base: あぐねる
+                reading: あぐねた
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They are looking in vain for work.
+          answer:
+            text: 仕事を探しあぐねている。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 探し
+                base: 探す
+                reading: さがし
+                item: ja:word:探す:さがす
+              - surface: あぐねている
+                base: あぐねる
+                reading: あぐねている
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:motion:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:放り出す:ほうりだす
+      - ja:word:担う:になう
+      - ja:word:ばてる:ばてる
+      - ja:word:抜け出す:ぬけだす
+      - ja:word:逃げ出す:にげだす
+      - ja:word:宙返り:ちゅうがえり
+      - ja:word:ジャンプ:ジャンプ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 励ます
+              match: to encourage
+              item: ja:word:励ます:はげます
+            - term: 奮闘
+              match: hard struggle
+              item: ja:word:奮闘:ふんとう
+            - term: 志す
+              match: to aim at
+              item: ja:word:志す:こころざす
+            - term: 志
+              match: ambition, will
+              item: ja:word:志:こころざし
+            - term: 挑む
+              match: to challenge
+              item: ja:word:挑む:いどむ
+  - key: ja-en:n1:motion:kanji-2
+    type: kanji
+    title: Kanji 晋 厘 槻 詔 楓
+    status: published
+    items:
+      - ja:kanji:晋
+      - ja:kanji:厘
+      - ja:kanji:槻
+      - ja:kanji:詔
+      - ja:kanji:楓
+  - key: ja-en:n1:motion:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:motion:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 診療
+              match: medical examination and treatment
+              item: ja:word:診療:しんりょう
+            - term: 治療
+              match: medical treatment
+              item: ja:word:治療:ちりょう
+            - term: 看護
+              match: nursing
+              item: ja:word:看護:かんご
+            - term: 手当て
+              match: treatment, allowance
+              item: ja:word:手当て:てあて
+            - term: 応急
+              match: emergency, first-aid
+              item: ja:word:応急:おうきゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「逆立ちする」mean?
+          options:
+            - text: to stand in a line
+            - text: to stand on one's hands
+            - text: to stand up angrily
+            - text: to stand still
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「かけっこ」mean?
+          options:
+            - text: a hiding game
+            - text: a song
+            - text: a quarrel
+            - text: a running race among children
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 麻酔
+              match: anesthesia
+              item: ja:word:麻酔:ますい
+            - term: 切開
+              match: cutting open (surgery)
+              item: ja:word:切開:せっかい
+            - term: 解剖
+              match: dissection
+              item: ja:word:解剖:かいぼう
+            - term: 担架
+              match: stretcher
+              item: ja:word:担架:たんか
+            - term: 眼科
+              match: eye clinic
+              item: ja:word:眼科:がんか
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「自転車にまたがる」mean?
+          options:
+            - text: to push a bicycle
+            - text: to fall off a bicycle
+            - text: to wash a bicycle
+            - text: to get on a bicycle
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I pinched my arm to see if it was a dream. (use つねる)
+          before: 夢かと思って腕を
+          after: 。
+          accept:
+            - text: つねった
+            - text: つねりました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歯科
+              match: dentistry
+              item: ja:word:歯科:しか
+            - term: 耳鼻科
+              match: ear and nose clinic
+              item: ja:word:耳鼻科:じびか
+            - term: 小児科
+              match: children's clinic
+              item: ja:word:小児科:しょうにか
+            - term: 負傷
+              match: injury
+              item: ja:word:負傷:ふしょう
+            - term: 全快
+              match: complete recovery
+              item: ja:word:全快:ぜんかい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They leaned against the wall. (use 寄り掛かる)
+          before: 壁に
+          after: 。
+          accept:
+            - text: 寄り掛かった
+            - text: よりかかった
+            - text: 寄りかかった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am at a loss how to answer.
+          before: 返事を考え
+          after: いる。
+          accept:
+            - text: あぐねて
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 細菌
+              match: bacteria
+              item: ja:word:細菌:さいきん
+            - term: ウイルス
+              match: virus
+              item: ja:word:ウイルス:ウイルス
+            - term: 結核
+              match: tuberculosis
+              item: ja:word:結核:けっかく
+            - term: 感染
+              match: infection
+              item: ja:word:感染:かんせん
+            - term: 大便
+              match: stool, feces
+              item: ja:word:大便:だいべん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do not point at people. (use 指差す)
+          before: 人を
+          after: な。
+          accept:
+            - text: 指差す
+            - text: ゆびさす
+            - text: 指さす
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cat ran away from the house.
+          answer:
+            text: 猫が家から逃げ出した。
+            tiles:
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 逃げ出した
+                base: 逃げ出す
+                reading: にげだした
+                item: ja:word:逃げ出す:にげだす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 尿
+              match: urine
+              item: ja:word:尿:にょう
+            - term: 介抱
+              match: looking after (a sick person)
+              item: ja:word:介抱:かいほう
+            - term: 寒気
+              match: cold air
+              item: ja:word:寒気:かんき
+            - term: 下痢
+              match: diarrhea
+              item: ja:word:下痢:げり
+            - term: だるい
+              match: heavy and tired
+              item: ja:word:だるい:だるい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They slipped out of the meeting.
+          answer:
+            text: 会議を抜け出した。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 抜け出した
+                base: 抜け出す
+                reading: ぬけだした
+                item: ja:word:抜け出す:ぬけだす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “somersault”?
+          answerLanguage: target
+          accept:
+            - text: 宙返り
+            - text: ちゅうがえり

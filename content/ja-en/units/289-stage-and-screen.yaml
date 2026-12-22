@@ -1,0 +1,782 @@
+# N1 unit 37 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:stage-and-screen
+section: ja-en:n1-2
+title: Lights, camera
+status: published
+lessons:
+  - key: ja-en:n1:stage-and-screen:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:演出:えんしゅつ
+      - ja:word:演じる:えんじる
+      - ja:word:演ずる:えんずる
+      - ja:word:主演:しゅえん
+      - ja:word:出演:しゅつえん
+      - ja:word:上演:じょうえん
+      - ja:word:公演:こうえん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 学歴
+              match: academic background
+              item: ja:word:学歴:がくれき
+            - term: 学士
+              match: bachelor's degree holder
+              item: ja:word:学士:がくし
+            - term: 学説
+              match: theory
+              item: ja:word:学説:がくせつ
+            - term: 修学
+              match: pursuing studies
+              item: ja:word:修学:しゅうがく
+            - term: 必修
+              match: required (subject)
+              item: ja:word:必修:ひっしゅう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 聴講
+              match: auditing (a lecture)
+              item: ja:word:聴講:ちょうこう
+            - term: 選考
+              match: selection
+              item: ja:word:選考:せんこう
+            - term: 講習
+              match: short course
+              item: ja:word:講習:こうしゅう
+            - term: 志望
+              match: wish, choice (school, job)
+              item: ja:word:志望:しぼう
+            - term: 賭け
+              match: bet
+              item: ja:word:賭け:かけ
+  - key: ja-en:n1:stage-and-screen:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:天才:てんさい
+      - ja:word:脚色:きゃくしょく
+      - ja:word:喜劇:きげき
+      - ja:word:戯曲:ぎきょく
+      - ja:word:劇団:げきだん
+      - ja:word:映写:えいしゃ
+      - ja:word:台本:だいほん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 専修
+              match: specializing in
+              item: ja:word:専修:せんしゅう
+            - term: 休学
+              match: leave from school
+              item: ja:word:休学:きゅうがく
+            - term: 教科
+              match: school subject
+              item: ja:word:教科:きょうか
+            - term: 教材
+              match: teaching materials
+              item: ja:word:教材:きょうざい
+            - term: 教員
+              match: teaching staff member
+              item: ja:word:教員:きょういん
+  - key: ja-en:n1:stage-and-screen:kanji-1
+    type: kanji
+    title: Kanji 戯 衆 紀 閥 祥 虚
+    status: published
+    items:
+      - ja:kanji:戯
+      - ja:kanji:衆
+      - ja:kanji:紀
+      - ja:kanji:閥
+      - ja:kanji:祥
+      - ja:kanji:虚
+  - key: ja-en:n1:stage-and-screen:ni-sokushite
+    type: grammar
+    title: 'Close to the facts: に即して'
+    status: published
+    items:
+      - ja:grammar:ni-sokushite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please speak in line with the facts.”?
+          options:
+            - text: 事実を即して話してください。
+            - text: 事実に即して話してください。
+            - text: 事実が即して話してください。
+            - text: 事実は即して話してください。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We decide in line with the rules.”?
+          options:
+            - text: 規則にもまして決めます。
+            - text: 規則とあって決めます。
+            - text: 規則はおろか決めます。
+            - text: 規則に即して決めます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We need a plan that fits reality.”?
+          options:
+            - text: 現実に即した計画が必要だ。
+            - text: 現実に即しての計画が必要だ。
+            - text: 現実に即す計画が必要だ。
+            - text: 現実に即した計画を必要だ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「経験に即して話す」mean?
+          options:
+            - text: to speak from one's own experience
+            - text: to speak without experience
+            - text: to speak before one has tried it
+            - text: to speak of someone else's experience
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「時代に即した教育」mean?
+          options:
+            - text: education of old times
+            - text: education that fits the times
+            - text: education that takes a long time
+            - text: education about history
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この映画は事実に即していない。」mean?
+          options:
+            - text: This film is about facts.
+            - text: This film does not follow the facts.
+            - text: This film is a true story.
+            - text: This film is not finished.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which noun goes with it?
+          options:
+            - text: りんご
+            - text: 事実
+            - text: 友達
+            - text: 椅子
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: rude
+            - text: formal
+            - text: like a child
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes before a noun?
+          options:
+            - text: に即した
+            - text: に即して
+            - text: に即し
+            - text: に即する
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A policeman asks you to say only what happened. What do they say?
+          options:
+            - text: 事実なしに答えてください。
+            - text: 事実にとどまらず答えてください。
+            - text: 事実ならでは答えてください。
+            - text: 事実に即して答えてください。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We judge in line with the law. (use 法律)
+          before: ''
+          after: に即して判断する。
+          accept:
+            - text: 法律
+            - text: ほうりつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They wrote the book in line with the facts. (use 事実)
+          before: 彼は
+          after: に即して本を書いた。
+          accept:
+            - text: 事実
+            - text: じじつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Let's think in line with reality.
+          before: 現実に
+          after: 考えよう。
+          accept:
+            - text: 即して
+            - text: そくして
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We need rules that fit the times. (use 時代)
+          before: ''
+          after: に即した規則が必要だ。
+          accept:
+            - text: 時代
+            - text: じだい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They changed the plan in line with the situation. (use 状況)
+          before: ''
+          after: に即して計画を変えた。
+          accept:
+            - text: 状況
+            - text: じょうきょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is a method that fits the aim.
+          before: 目的に
+          after: 方法だ。
+          accept:
+            - text: 即した
+            - text: そくした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She teaches from her own experience. (use 経験)
+          before: 彼女は自分の
+          after: に即して教える。
+          accept:
+            - text: 経験
+            - text: けいけん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please explain it in line with the text.
+          before: 本文
+          after: 即して説明してください。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They speak in line with the facts.
+          answer:
+            text: 彼は事実に即して話す。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 事実
+                base: 事実
+                reading: じじつ
+                item: ja:word:事実:じじつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 即して
+                base: 即す
+                reading: そくして
+              - surface: 話す
+                base: 話す
+                reading: はなす
+                item: ja:word:話す:はなす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We work in line with the plan.
+          answer:
+            text: 計画に即して仕事をする。
+            tiles:
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 即して
+                base: 即す
+                reading: そくして
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Everything is decided in line with the rules.
+          answer:
+            text: すべて規則に即して決める。
+            tiles:
+              - surface: すべて
+                base: すべて
+                reading: すべて
+                item: ja:word:全て:すべて
+              - surface: 規則
+                base: 規則
+                reading: きそく
+                item: ja:word:規則:きそく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 即して
+                base: 即す
+                reading: そくして
+              - surface: 決める
+                base: 決める
+                reading: きめる
+                item: ja:word:決める:きめる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please answer in line with the facts.
+          answer:
+            text: 事実に即して答えてください。
+            tiles:
+              - surface: 事実
+                base: 事実
+                reading: じじつ
+                item: ja:word:事実:じじつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 即して
+                base: 即す
+                reading: そくして
+              - surface: 答えて
+                base: 答える
+                reading: こたえて
+                item: ja:word:答える:こたえる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is a story that follows history.
+          answer:
+            text: 歴史に即した物語だ。
+            tiles:
+              - surface: 歴史
+                base: 歴史
+                reading: れきし
+                item: ja:word:歴史:れきし
+              - surface: に
+                base: に
+                reading: に
+              - surface: 即した
+                base: 即す
+                reading: そくした
+              - surface: 物語
+                base: 物語
+                reading: ものがたり
+                item: ja:word:物語:ものがたり
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:stage-and-screen:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:映像:えいぞう
+      - ja:word:台詞:せりふ
+      - ja:word:舞う:まう
+      - ja:word:観衆:かんしゅう
+      - ja:word:満場:まんじょう
+      - ja:word:アンコール:アンコール
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 教職
+              match: teaching profession
+              item: ja:word:教職:きょうしょく
+            - term: 教習
+              match: training (driving, etc.)
+              item: ja:word:教習:きょうしゅう
+            - term: 課題
+              match: task, issue
+              item: ja:word:課題:かだい
+            - term: 課外
+              match: extracurricular
+              item: ja:word:課外:かがい
+            - term: 塾
+              match: cram school
+              item: ja:word:塾:じゅく
+  - key: ja-en:n1:stage-and-screen:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:スタジオ:スタジオ
+      - ja:word:タレント:タレント
+      - ja:word:カメラマン:カメラマン
+      - ja:word:ショー:ショー
+      - ja:word:ゲスト:ゲスト
+      - ja:word:モニター:モニター
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 共学
+              match: coeducation
+              item: ja:word:共学:きょうがく
+            - term: 新入生
+              match: new student
+              item: ja:word:新入生:しんにゅうせい
+            - term: 母校
+              match: one's old school
+              item: ja:word:母校:ぼこう
+            - term: 転校
+              match: changing schools
+              item: ja:word:転校:てんこう
+            - term: 退学
+              match: leaving school
+              item: ja:word:退学:たいがく
+  - key: ja-en:n1:stage-and-screen:kanji-2
+    type: kanji
+    title: Kanji 吐 薫 蕉 妄 梢
+    status: published
+    items:
+      - ja:kanji:吐
+      - ja:kanji:薫
+      - ja:kanji:蕉
+      - ja:kanji:妄
+      - ja:kanji:梢
+  - key: ja-en:n1:stage-and-screen:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:stage-and-screen:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 伝説
+              match: legend
+              item: ja:word:伝説:でんせつ
+            - term: 怪獣
+              match: monster
+              item: ja:word:怪獣:かいじゅう
+            - term: 化ける
+              match: to turn into, to take the shape of
+              item: ja:word:化ける:ばける
+            - term: 殿様
+              match: feudal lord
+              item: ja:word:殿様:とのさま
+            - term: 演習
+              match: seminar, exercise
+              item: ja:word:演習:えんしゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does an actor learn by heart?
+          options:
+            - text: 観衆
+            - text: 満場
+            - text: 台詞
+            - text: 映写
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do people shout for when they want one more song?
+          options:
+            - text: モニター
+            - text: スタジオ
+            - text: アンコール
+            - text: ゲスト
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 侍
+              match: samurai
+              item: ja:word:侍:さむらい
+            - term: 英雄
+              match: hero
+              item: ja:word:英雄:えいゆう
+            - term: 富豪
+              match: very rich person
+              item: ja:word:富豪:ふごう
+            - term: 貴族
+              match: noble, aristocrat
+              item: ja:word:貴族:きぞく
+            - term: 家来
+              match: retainer
+              item: ja:word:家来:けらい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「喜劇」make people do?
+          options:
+            - text: cry
+            - text: sleep
+            - text: laugh
+            - text: run
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「雪が舞う」mean?
+          options:
+            - text: Snow dances in the air.
+            - text: Snow melts.
+            - text: Snow piles up.
+            - text: Snow stops.
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 玄人
+              match: expert, professional
+              item: ja:word:玄人:くろうと
+            - term: 名高い
+              match: famous
+              item: ja:word:名高い:なだかい
+            - term: 長編
+              match: long (novel, film)
+              item: ja:word:長編:ちょうへん
+            - term: 短歌
+              match: tanka (31-syllable poem)
+              item: ja:word:短歌:たんか
+            - term: 主題
+              match: subject, theme
+              item: ja:word:主題:しゅだい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They play a doctor in that film. (use 演じる)
+          before: 彼はその映画で医者を
+          after: 。
+          accept:
+            - text: 演じる
+            - text: えんじる
+            - text: 演じます
+            - text: 演じている
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please speak in line with the facts.
+          before: 事実に
+          after: 話してください。
+          accept:
+            - text: 即して
+            - text: そくして
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 趣旨
+              match: aim, point
+              item: ja:word:趣旨:しゅし
+            - term: 原作
+              match: original work
+              item: ja:word:原作:げんさく
+            - term: 初版
+              match: first edition
+              item: ja:word:初版:しょはん
+            - term: 絶版
+              match: out of print
+              item: ja:word:絶版:ぜっぱん
+            - term: 刊行
+              match: publication
+              item: ja:word:刊行:かんこう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Her brother is a genius. (use 天才)
+          before: 彼女の弟は
+          after: だ。
+          accept:
+            - text: 天才
+            - text: てんさい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The studio is on the second floor.
+          answer:
+            text: スタジオは二階にある。
+            tiles:
+              - surface: スタジオ
+                base: スタジオ
+                reading: すたじお
+                item: ja:word:スタジオ:スタジオ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 二階
+                base: 二階
+                reading: にかい
+              - surface: に
+                base: に
+                reading: に
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: シナリオ
+              match: scenario
+              item: ja:word:シナリオ:シナリオ
+            - term: ジャンル
+              match: genre
+              item: ja:word:ジャンル:ジャンル
+            - term: タイトル
+              match: title
+              item: ja:word:タイトル:タイトル
+            - term: 朗読
+              match: reading aloud
+              item: ja:word:朗読:ろうどく
+            - term: 読み上げる
+              match: to read out
+              item: ja:word:読み上げる:よみあげる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tonight's guest is a famous writer.
+          answer:
+            text: 今夜のゲストは有名な作家です。
+            tiles:
+              - surface: 今夜
+                base: 今夜
+                reading: こんや
+                item: ja:word:今夜:こんや
+              - surface: の
+                base: の
+                reading: の
+              - surface: ゲスト
+                base: ゲスト
+                reading: げすと
+                item: ja:word:ゲスト:ゲスト
+              - surface: は
+                base: は
+                reading: は
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 作家
+                base: 作家
+                reading: さっか
+                item: ja:word:作家:さっか
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “cameraman”?
+          answerLanguage: target
+          accept:
+            - text: カメラマン

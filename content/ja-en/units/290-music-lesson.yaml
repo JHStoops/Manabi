@@ -1,0 +1,1148 @@
+# N1 unit 38 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:music-lesson
+section: ja-en:n1-2
+title: In tune
+status: published
+lessons:
+  - key: ja-en:n1:music-lesson:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:合唱:がっしょう
+      - ja:word:吹奏:すいそう
+      - ja:word:楽譜:がくふ
+      - ja:word:音色:ねいろ
+      - ja:word:弾く:はじく
+      - ja:word:唱える:となえる
+      - ja:word:三味線:しゃみせん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 受かる
+              match: to pass (an exam)
+              item: ja:word:受かる:うかる
+            - term: カンニング
+              match: cheating (in an exam)
+              item: ja:word:カンニング:カンニング
+            - term: 暗算
+              match: mental arithmetic
+              item: ja:word:暗算:あんざん
+            - term: 正解
+              match: correct answer
+              item: ja:word:正解:せいかい
+            - term: 修了
+              match: completion (of a course)
+              item: ja:word:修了:しゅうりょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 技能
+              match: technical skill
+              item: ja:word:技能:ぎのう
+            - term: アップ
+              match: raising, increase
+              item: ja:word:アップ:アップ
+            - term: 授業中
+              match: during class
+              item: ja:word:授業中:じゅぎょうちゅう
+            - term: 模範
+              match: model, example
+              item: ja:word:模範:もはん
+            - term: 手本
+              match: example to copy
+              item: ja:word:手本:てほん
+  - key: ja-en:n1:music-lesson:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ソロ:ソロ
+      - ja:word:メロディー:メロディー
+      - ja:word:ミュージック:ミュージック
+      - ja:word:ジャズ:ジャズ
+      - ja:word:短波:たんぱ
+      - ja:word:トーン:トーン
+      - ja:word:指揮:しき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 短大
+              match: junior college
+              item: ja:word:短大:たんだい
+            - term: 修士
+              match: master's degree
+              item: ja:word:修士:しゅうし
+            - term: 腕前
+              match: skill
+              item: ja:word:腕前:うでまえ
+            - term: 進路
+              match: path ahead, course
+              item: ja:word:進路:しんろ
+            - term: 願書
+              match: application form
+              item: ja:word:願書:がんしょ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ドリル
+              match: drill
+              item: ja:word:ドリル:ドリル
+            - term: レッスン
+              match: lesson
+              item: ja:word:レッスン:レッスン
+            - term: 期末
+              match: end of term
+              item: ja:word:期末:きまつ
+            - term: 下調べ
+              match: research beforehand
+              item: ja:word:下調べ:したしらべ
+            - term: 足し算
+              match: addition
+              item: ja:word:足し算:たしざん
+  - key: ja-en:n1:music-lesson:kanji-1
+    type: kanji
+    title: Kanji 唱 譜 描 揮 奏 霊
+    status: published
+    items:
+      - ja:kanji:唱
+      - ja:kanji:譜
+      - ja:kanji:描
+      - ja:kanji:揮
+      - ja:kanji:奏
+      - ja:kanji:霊
+  - key: ja-en:n1:music-lesson:you-ni-mo-nai
+    type: grammar
+    title: 'Even if I wanted to: ようにも〜ない'
+    status: published
+    items:
+      - ja:grammar:you-ni-mo-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot go home even if I want to.”?
+          options:
+            - text: 帰ろうにも帰れない。
+            - text: 帰ろうにも帰らない。
+            - text: 帰るにも帰れない。
+            - text: 帰ってにも帰れない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have no tools, so I cannot fix it even if I want to.”?
+          options:
+            - text: 道具がなくて、直すにも直そう。
+            - text: 道具がなくて、直そうが直す。
+            - text: 道具がなくて、直そうには直そう。
+            - text: 道具がなくて、直そうにも直せない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 電話番号が分かって、連絡しようにもできる。
+            - text: 電話番号が分からなくて、連絡しようにもしたい。
+            - text: 電話番号が分からなくて、連絡しようにもした。
+            - text: 電話番号が分からなくて、連絡しようにもできない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「声が出なくて、話そうにも話せない。」mean?
+          options:
+            - text: I can speak, but I do not want to.
+            - text: I speak in a low voice.
+            - text: I will speak when my voice is back.
+            - text: I have lost my voice, so I cannot speak even if I want to.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「忘れようにも忘れられない」mean?
+          options:
+            - text: I forgot it at once.
+            - text: I want to remember it, but cannot.
+            - text: I must not forget it.
+            - text: I cannot forget it even if I try.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「眠ろうにも、うるさくて眠れない。」mean?
+          options:
+            - text: I sleep well even if it is noisy.
+            - text: It is so noisy that I cannot sleep even if I want to.
+            - text: I do not want to sleep because it is quiet.
+            - text: It got noisy because I slept.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the first verb form?
+          options:
+            - text: the volitional (行こう)
+            - text: the て-form (行って)
+            - text: the た-form (行った)
+            - text: the dictionary form (行く)
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the second verb form?
+          options:
+            - text: the plain negative (行かない)
+            - text: the past (行った)
+            - text: the negative potential (行けない)
+            - text: the passive (行かれる)
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is する like in this pattern?
+          options:
+            - text: するにもしない
+            - text: しようにもできない
+            - text: しようにもしない
+            - text: したにもできない
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Snow blocks the road and you cannot leave. What do you say?
+          options:
+            - text: 出ようにも出ない。
+            - text: 出ようにも出られない。
+            - text: 出るべく出られない。
+            - text: 出たが最後出られない。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have no money, so I cannot buy it even if I want to. (use 買う)
+          before: お金がなくて、
+          after: にも買えない。
+          accept:
+            - text: 買おう
+            - text: かおう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My foot hurts, so I cannot walk even if I want to. (use 歩く)
+          before: 足が痛くて、歩こうにも
+          after: 。
+          accept:
+            - text: 歩けない
+            - text: あるけない
+            - text: 歩けません
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The door is locked, so I cannot get in even if I want to. (use 入る)
+          before: かぎがかかっていて、
+          after: にも入れない。
+          accept:
+            - text: 入ろう
+            - text: はいろう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is too dark to read even if I want to. (use 読む)
+          before: 暗くて、読もうにも
+          after: 。
+          accept:
+            - text: 読めない
+            - text: よめない
+            - text: 読めません
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not know the reason, so I cannot explain it. (use 説明する)
+          before: 理由が分からず、説明
+          after: にもできない。
+          accept:
+            - text: しよう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have a cold, so I cannot go even if I want to. (use 行く)
+          before: 風邪で、行こうにも
+          after: 。
+          accept:
+            - text: 行けない
+            - text: いけない
+            - text: 行けません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is no pen, so I cannot write even if I want to. (use 書く)
+          before: ペンがなくて、
+          after: にも書けない。
+          accept:
+            - text: 書こう
+            - text: かこう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Everyone is busy, so I cannot ask even if I want to. (use 頼む)
+          before: みんな忙しくて、
+          after: にも頼めない。
+          accept:
+            - text: 頼もう
+            - text: たのもう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is no time, so I cannot rest even if I want to.
+          answer:
+            text: 時間がなくて休もうにも休めない。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: が
+                base: が
+                reading: が
+              - surface: なくて
+                base: ない
+                reading: なくて
+                item: ja:word:ない:ない
+              - surface: 休もう
+                base: 休む
+                reading: やすもう
+                item: ja:word:休む:やすむ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 休めない
+                base: 休める
+                reading: やすめない
+                item: ja:word:休める:やすめる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is so hot that I cannot drink it even if I want to.
+          answer:
+            text: 熱くて飲もうにも飲めない。
+            tiles:
+              - surface: 熱くて
+                base: 熱い
+                reading: あつくて
+                item: ja:word:熱い:あつい
+              - surface: 飲もう
+                base: 飲む
+                reading: のもう
+                item: ja:word:飲む:のむ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 飲めない
+                base: 飲める
+                reading: のめない
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is too heavy to carry even if I want to.
+          answer:
+            text: 重くて運ぼうにも運べない。
+            tiles:
+              - surface: 重くて
+                base: 重い
+                reading: おもくて
+                item: ja:word:重い:おもい
+              - surface: 運
+                base: 運
+                reading: うん
+                item: ja:word:運:うん
+              - surface: ぼう
+                base: ぼう
+                reading: ぼう
+                item: ja:word:棒:ぼう
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 運べない
+                base: 運べる
+                reading: はこべない
+                item: ja:word:運ぶ:はこぶ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot forget it even if I try.
+          answer:
+            text: 忘れようにも忘れられない。
+            tiles:
+              - surface: 忘れ
+                base: 忘れる
+                reading: わすれ
+                item: ja:word:忘れる:わすれる
+              - surface: よう
+                base: よう
+                reading: よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 忘れられない
+                base: 忘れる
+                reading: わすれられない
+                item: ja:word:忘れる:わすれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There is no bus, so I cannot go home.
+          answer:
+            text: バスがなくて帰ろうにも帰れない。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: が
+                base: が
+                reading: が
+              - surface: なくて
+                base: ない
+                reading: なくて
+                item: ja:word:ない:ない
+              - surface: 帰ろう
+                base: 帰る
+                reading: かえろう
+                item: ja:word:帰る:かえる
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 帰れない
+                base: 帰れる
+                reading: かえれない
+                item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:music-lesson:nashi-ni
+    type: grammar
+    title: 'Without it: なしに'
+    status: published
+    items:
+      - ja:grammar:nashi-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They went into the room without permission.”?
+          options:
+            - text: 彼は断りないに部屋に入った。
+            - text: 彼は断りなくてに部屋に入った。
+            - text: 彼は断りなしに部屋に入った。
+            - text: 彼は断りをなしに部屋に入った。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “One cannot read this story without tears.”?
+          options:
+            - text: この話は涙なしには読める。
+            - text: この話は涙ながらには読めない。
+            - text: この話は涙なしには読めない。
+            - text: この話は涙あっては読めない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no success without effort.”?
+          options:
+            - text: 努力するなしに成功はない。
+            - text: 努力してなしに成功はない。
+            - text: 努力することなしに成功はない。
+            - text: 努力したなしに成功はない。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼は休みなしに働いた。」mean?
+          options:
+            - text: They worked without a rest.
+            - text: They had no work.
+            - text: They did not work on holidays.
+            - text: They rested without working.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「許可なしに写真を撮らないでください。」mean?
+          options:
+            - text: You may take photos without permission.
+            - text: Please give me permission.
+            - text: Please do not take photos without permission.
+            - text: Photos are not allowed at all.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「水なしには生きられない。」mean?
+          options:
+            - text: We can live without water.
+            - text: We cannot live without water.
+            - text: There is no water to drink.
+            - text: We live in the water.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What form is used after a verb?
+          options:
+            - text: のなしに
+            - text: ものなしに
+            - text: までなしに
+            - text: ことなしに
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: とあって
+            - text: ならでは
+            - text: べく
+            - text: なしで
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What follows なしには?
+          options:
+            - text: something easy
+            - text: a request
+            - text: something impossible
+            - text: a greeting
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone took your bike and did not ask. What do you say?
+          options:
+            - text: 断りはおろか使わないでください。
+            - text: 断りなしに使わないでください。
+            - text: 断りとあって使わないでください。
+            - text: 断りにもまして使わないでください。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They left without a word. (use あいさつ)
+          before: 彼は
+          after: もなしに帰った。
+          accept:
+            - text: あいさつ
+            - text: 挨拶
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We cannot win without your help. (use 協力)
+          before: あなたの
+          after: なしには勝てない。
+          accept:
+            - text: 協力
+            - text: きょうりょく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The meeting went on without a break. (use 休み)
+          before: 会議は
+          after: なしに続いた。
+          accept:
+            - text: 休み
+            - text: やすみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They quit the company without notice. (use 連絡)
+          before: 彼は
+          after: なしに会社をやめた。
+          accept:
+            - text: 連絡
+            - text: れんらく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: One cannot live without friends.
+          before: 友達
+          after: は生きられない。
+          accept:
+            - text: なしに
+            - text: なしで
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You must not go in without permission. (use 許可)
+          before: ''
+          after: なしに入ってはいけない。
+          accept:
+            - text: 許可
+            - text: きょか
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They went on working without sleeping.
+          before: 寝る
+          after: なしに働き続けた。
+          accept:
+            - text: こと
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They bought it without asking the price. (use 聞く)
+          before: ねだんを
+          after: ことなしに買った。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They came in without a knock.
+          answer:
+            text: ノックなしに入ってきた。
+            tiles:
+              - surface: ノック
+                base: ノック
+                reading: のっく
+                item: ja:word:ノック:ノック
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入ってきた
+                base: 入る
+                reading: はいってきた
+                item: ja:word:入る:はいる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I cannot work without coffee.
+          answer:
+            text: コーヒーなしには仕事ができない。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: こーひー
+                item: ja:word:コーヒー:コーヒー
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They were late without a reason.
+          answer:
+            text: 彼は理由なしに遅れた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: 遅れた
+                base: 遅れる
+                reading: おくれた
+                item: ja:word:遅れる:おくれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please do not touch it without permission.
+          answer:
+            text: 許可なしに触らないでください。
+            tiles:
+              - surface: 許可なし
+                base: 許可ない
+                reading: きょかなし
+              - surface: に
+                base: に
+                reading: に
+              - surface: 触らないで
+                base: 触る
+                reading: さわらないで
+                item: ja:word:触る:さわる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I cannot live without music.
+          answer:
+            text: 音楽なしには生きられない。
+            tiles:
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: なし
+                base: ない
+                reading: なし
+                item: ja:word:ない:ない
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 生きられない
+                base: 生きる
+                reading: いきられない
+                item: ja:word:生きる:いきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:music-lesson:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:レギュラー:レギュラー
+      - ja:word:ベース:ベース
+      - ja:word:ストロボ:ストロボ
+      - ja:word:ネガ:ネガ
+      - ja:word:スプリング:スプリング
+      - ja:word:現像:げんぞう
+      - ja:word:描写:びょうしゃ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出題
+              match: setting questions
+              item: ja:word:出題:しゅつだい
+            - term: 出直し
+              match: fresh start
+              item: ja:word:出直し:でなおし
+            - term: 教訓
+              match: lesson, moral
+              item: ja:word:教訓:きょうくん
+            - term: 同級
+              match: same class
+              item: ja:word:同級:どうきゅう
+            - term: 年生
+              match: -year student
+              item: ja:word:年生:ねんせい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 修行
+              match: training, practice
+              item: ja:word:修行:しゅぎょう
+            - term: 生物学
+              match: biology
+              item: ja:word:生物学:せいぶつがく
+            - term: 学歴
+              match: academic background
+              item: ja:word:学歴:がくれき
+            - term: 学士
+              match: bachelor's degree holder
+              item: ja:word:学士:がくし
+            - term: 学説
+              match: theory
+              item: ja:word:学説:がくせつ
+  - key: ja-en:n1:music-lesson:kanji-2
+    type: kanji
+    title: Kanji 宴 猟 寡 惇 丙
+    status: published
+    items:
+      - ja:kanji:宴
+      - ja:kanji:猟
+      - ja:kanji:寡
+      - ja:kanji:惇
+      - ja:kanji:丙
+  - key: ja-en:n1:music-lesson:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:music-lesson:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 演出
+              match: direction (of a play)
+              item: ja:word:演出:えんしゅつ
+            - term: 演じる
+              match: to act, to play
+              item: ja:word:演じる:えんじる
+            - term: 演ずる
+              match: to act (older form)
+              item: ja:word:演ずる:えんずる
+            - term: 主演
+              match: leading role
+              item: ja:word:主演:しゅえん
+            - term: 出演
+              match: appearing (on stage, TV)
+              item: ja:word:出演:しゅつえん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do musicians read?
+          options:
+            - text: 三味線
+            - text: 短波
+            - text: 楽譜
+            - text: 現像
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「おもちゃのピアノは音色がいい」praise?
+          options:
+            - text: the color
+            - text: the price
+            - text: the size
+            - text: the sound
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 上演
+              match: staging a play
+              item: ja:word:上演:じょうえん
+            - term: 公演
+              match: public performance
+              item: ja:word:公演:こうえん
+            - term: 天才
+              match: genius
+              item: ja:word:天才:てんさい
+            - term: 脚色
+              match: dramatization
+              item: ja:word:脚色:きゃくしょく
+            - term: 喜劇
+              match: comedy
+              item: ja:word:喜劇:きげき
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They sang in a chorus at school. (use 合唱)
+          before: 学校で
+          after: をした。
+          accept:
+            - text: 合唱
+            - text: がっしょう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The trains have stopped, so I cannot go home even if I want to. (use 帰る)
+          before: 電車が止まって、
+          after: にも帰れない。
+          accept:
+            - text: 帰ろう
+            - text: かえろう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 戯曲
+              match: drama, play text
+              item: ja:word:戯曲:ぎきょく
+            - term: 劇団
+              match: theater company
+              item: ja:word:劇団:げきだん
+            - term: 映写
+              match: projection (of a film)
+              item: ja:word:映写:えいしゃ
+            - term: 台本
+              match: script (for actors)
+              item: ja:word:台本:だいほん
+            - term: 映像
+              match: picture, footage
+              item: ja:word:映像:えいぞう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They went into the room without permission.
+          before: 断り
+          after: 部屋に入った。
+          accept:
+            - text: なしに
+            - text: なしで
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I like listening to jazz. (use ジャズ)
+          before: ''
+          after: を聞くのが好きだ。
+          accept:
+            - text: ジャズ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 台詞
+              match: lines (in a play)
+              item: ja:word:台詞:せりふ
+            - term: 舞う
+              match: to dance, to flutter
+              item: ja:word:舞う:まう
+            - term: 観衆
+              match: spectators
+              item: ja:word:観衆:かんしゅう
+            - term: 満場
+              match: the whole house
+              item: ja:word:満場:まんじょう
+            - term: アンコール
+              match: encore
+              item: ja:word:アンコール:アンコール
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cannot forget that melody.
+          answer:
+            text: あのメロディーが忘れられない。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: メロディー
+                base: メロディー
+                reading: めろでぃー
+                item: ja:word:メロディー:メロディー
+              - surface: が
+                base: が
+                reading: が
+              - surface: 忘れられない
+                base: 忘れる
+                reading: わすれられない
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スタジオ
+              match: studio
+              item: ja:word:スタジオ:スタジオ
+            - term: タレント
+              match: TV personality
+              item: ja:word:タレント:タレント
+            - term: カメラマン
+              match: cameraman
+              item: ja:word:カメラマン:カメラマン
+            - term: ショー
+              match: show
+              item: ja:word:ショー:ショー
+            - term: ゲスト
+              match: guest
+              item: ja:word:ゲスト:ゲスト
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The novel depicts the war.
+          answer:
+            text: 小説は戦争を描写している。
+            tiles:
+              - surface: 小説
+                base: 小説
+                reading: しょうせつ
+                item: ja:word:小説:しょうせつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 戦争
+                base: 戦争
+                reading: せんそう
+                item: ja:word:戦争:せんそう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 描写している
+                base: 描写する
+                reading: びょうしゃしている
+                item: ja:word:描写:びょうしゃ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: モニター
+              match: monitor
+              item: ja:word:モニター:モニター
+            - term: 伝説
+              match: legend
+              item: ja:word:伝説:でんせつ
+            - term: 怪獣
+              match: monster
+              item: ja:word:怪獣:かいじゅう
+            - term: 化ける
+              match: to turn into, to take the shape of
+              item: ja:word:化ける:ばける
+            - term: 殿様
+              match: feudal lord
+              item: ja:word:殿様:とのさま
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “shamisen”?
+          answerLanguage: target
+          accept:
+            - text: 三味線
+            - text: しゃみせん

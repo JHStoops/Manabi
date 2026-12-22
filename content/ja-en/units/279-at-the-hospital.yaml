@@ -1,0 +1,806 @@
+# N1 unit 27 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:at-the-hospital
+section: ja-en:n1-2
+title: In good hands
+status: published
+lessons:
+  - key: ja-en:n1:at-the-hospital:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:診療:しんりょう
+      - ja:word:治療:ちりょう
+      - ja:word:看護:かんご
+      - ja:word:手当て:てあて
+      - ja:word:応急:おうきゅう
+      - ja:word:麻酔:ますい
+      - ja:word:切開:せっかい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 快い
+              match: pleasant
+              item: ja:word:快い:こころよい
+            - term: 清々しい
+              match: fresh, refreshing
+              item: ja:word:清々しい:すがすがしい
+            - term: 楽観
+              match: optimism
+              item: ja:word:楽観:らっかん
+            - term: 心強い
+              match: reassuring
+              item: ja:word:心強い:こころづよい
+            - term: 歓声
+              match: shout of joy
+              item: ja:word:歓声:かんせい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 享受
+              match: enjoying (a right, a benefit)
+              item: ja:word:享受:きょうじゅ
+            - term: お気に入り
+              match: favorite
+              item: ja:word:お気に入り:おきにいり
+            - term: 好ましい
+              match: likable, desirable
+              item: ja:word:好ましい:このましい
+            - term: 望ましい
+              match: desirable, advisable
+              item: ja:word:望ましい:のぞましい
+            - term: 好意
+              match: goodwill, kindness
+              item: ja:word:好意:こうい
+  - key: ja-en:n1:at-the-hospital:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:解剖:かいぼう
+      - ja:word:担架:たんか
+      - ja:word:眼科:がんか
+      - ja:word:歯科:しか
+      - ja:word:耳鼻科:じびか
+      - ja:word:小児科:しょうにか
+      - ja:word:負傷:ふしょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 待望
+              match: long-awaited
+              item: ja:word:待望:たいぼう
+            - term: 活発
+              match: lively, active
+              item: ja:word:活発:かっぱつ
+            - term: 福
+              match: good fortune
+              item: ja:word:福:ふく
+            - term: リラックス
+              match: relaxing
+              item: ja:word:リラックス:リラックス
+            - term: ほっと
+              match: with relief
+              item: ja:word:ほっと:ほっと
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 好評
+              match: good reviews
+              item: ja:word:好評:こうひょう
+            - term: 好調
+              match: being in good shape
+              item: ja:word:好調:こうちょう
+            - term: ゆとり
+              match: room to spare
+              item: ja:word:ゆとり:ゆとり
+            - term: 興奮
+              match: excitement
+              item: ja:word:興奮:こうふん
+            - term: 祝賀
+              match: celebration
+              item: ja:word:祝賀:しゅくが
+  - key: ja-en:n1:at-the-hospital:kanji-1
+    type: kanji
+    title: Kanji 核 尿 剖 結 応 看
+    status: published
+    items:
+      - ja:kanji:核
+      - ja:kanji:尿
+      - ja:kanji:剖
+      - ja:kanji:結
+      - ja:kanji:応
+      - ja:kanji:看
+  - key: ja-en:n1:at-the-hospital:nai-made-mo
+    type: grammar
+    title: 'A little less, at least: ないまでも'
+    status: published
+    items:
+      - ja:grammar:nai-made-mo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if I cannot run, I can walk.”?
+          options:
+            - text: 走れるまでも、歩くことはできる。
+            - text: 走れないまでも、歩くことはできる。
+            - text: 走れなくまでも、歩くことはできる。
+            - text: 走れずまでも、歩くことはできる。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not say every day, but I would like you to call once a week.”?
+          options:
+            - text: 毎日とは言うまでもなく、週に一度は電話してほしい。
+            - text: 毎日とは言ったが最後、週に一度は電話してほしい。
+            - text: 毎日とは言わないまでも、週に一度は電話してほしい。
+            - text: 毎日とは言いつつも、週に一度は電話してほしい。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 優勝はできないまでも、優勝した。
+            - text: 一度も勝てないまでも、優勝したい。
+            - text: 優勝はできないまでも、一度は勝ちたい。
+            - text: 優勝はできないまでも、試合は嫌いだ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「完璧ではないまでも、よくできている。」mean?
+          options:
+            - text: It is perfect and well done.
+            - text: It is not perfect, but it is well done.
+            - text: It is not well done, because it is not perfect.
+            - text: It must be perfect to be well done.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「手伝わないまでも、邪魔はしないでほしい。」mean?
+          options:
+            - text: You need not help, but please do not get in the way.
+            - text: You must help and not get in the way.
+            - text: You need not help, because you get in the way.
+            - text: Please help, even if you get in the way.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「嫌いだとは言わないまでも、好きではない。」mean?
+          options:
+            - text: I say that I hate it, but I like it.
+            - text: I neither hate it nor know it.
+            - text: I would not go so far as to say that I hate it, but I do not like it.
+            - text: I hate it more than anything.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the first part name?
+          options:
+            - text: a thing that is certain
+            - text: the reason
+            - text: the place
+            - text: a high goal that is given up
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does the second part name?
+          options:
+            - text: a higher goal
+            - text: the same goal
+            - text: no goal
+            - text: a lower goal
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is 言うまでもない different?
+          options:
+            - text: It means “I do not say it”.
+            - text: It means “until I say it”.
+            - text: It is the same.
+            - text: It means “it goes without saying”.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You cannot visit your sick friend. What do you say to yourself?
+          options:
+            - text: 会いに行くまでもなく、電話はしよう。
+            - text: 会いに行くそばから、電話はしよう。
+            - text: 会いに行けないまでも、電話はしよう。
+            - text: 会いに行く始末で、電話はしよう。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if you cannot forgive me, please listen to me. (use 許す)
+          before: ''
+          after: ないまでも、話は聞いてください。
+          accept:
+            - text: 許せ
+            - text: ゆるせ
+            - text: 許さ
+            - text: ゆるさ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if we cannot win, I do not want to lose. (use 勝てる)
+          before: ''
+          after: までも、負けたくない。
+          accept:
+            - text: 勝てない
+            - text: かてない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not say that it is the best, but it is good.
+          before: 一番とは言わない
+          after: 、いい店だ。
+          accept:
+            - text: までも
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even if you cannot buy it, you can look at it. (use 買える)
+          before: ''
+          after: までも、見ることはできる。
+          accept:
+            - text: 買えない
+            - text: かえない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not say all of it, but I want to read half. (use 言う)
+          before: 全部とは
+          after: までも、半分は読みたい。
+          accept:
+            - text: 言わない
+            - text: いわない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if it is not cured, the pain will go away. (use 治る)
+          before: ''
+          after: までも、痛みはなくなる。
+          accept:
+            - text: 治らない
+            - text: なおらない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You need not send money, but write a letter. (use 送る)
+          before: お金は
+          after: までも、手紙は書きなさい。
+          accept:
+            - text: 送らない
+            - text: おくらない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if I cannot speak well, I can make myself understood.
+          before: 上手に話せない
+          after: 、意味は通じる。
+          accept:
+            - text: までも
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if I cannot swim, I can play in the water.
+          answer:
+            text: 泳げないまでも水で遊べる。
+            tiles:
+              - surface: 泳げない
+                base: 泳げる
+                reading: およげない
+                item: ja:word:泳ぐ:およぐ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: で
+                base: で
+                reading: で
+              - surface: 遊べる
+                base: 遊べる
+                reading: あそべる
+                item: ja:word:遊ぶ:あそぶ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not say today, but please do it soon.
+          answer:
+            text: 今日とは言わないまでも早くしてください。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 言わない
+                base: 言う
+                reading: いわない
+                item: ja:word:言う:いう
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even if they are not rich, they live happily.
+          answer:
+            text: 金持ちではないまでも幸せに暮らしている。
+            tiles:
+              - surface: 金持ち
+                base: 金持ち
+                reading: かねもち
+                item: ja:word:金持ち:かねもち
+              - surface: ではない
+                base: だ
+                reading: ではない
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: 幸せ
+                base: 幸せ
+                reading: しあわせ
+                item: ja:word:幸せ:しあわせ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 暮らしている
+                base: 暮らす
+                reading: くらしている
+                item: ja:word:暮らす:くらす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if I cannot go every day, I will go often.
+          answer:
+            text: 毎日は行けないまでもよく行く。
+            tiles:
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 行けない
+                base: 行ける
+                reading: いけない
+                item: ja:word:行く:いく
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even if you do not eat it all, eat a little.
+          answer:
+            text: 全部食べないまでも少し食べてください。
+            tiles:
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: 食べない
+                base: 食べる
+                reading: たべない
+                item: ja:word:食べる:たべる
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: 食べて
+                base: 食べる
+                reading: たべて
+                item: ja:word:食べる:たべる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:at-the-hospital:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:全快:ぜんかい
+      - ja:word:細菌:さいきん
+      - ja:word:ウイルス:ウイルス
+      - ja:word:結核:けっかく
+      - ja:word:感染:かんせん
+      - ja:word:大便:だいべん
+      - ja:word:尿:にょう
+      - ja:word:介抱:かいほう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 和やか
+              match: friendly, peaceful
+              item: ja:word:和やか:なごやか
+            - term: 円満
+              match: harmonious
+              item: ja:word:円満:えんまん
+            - term: のどか
+              match: calm, peaceful (scene)
+              item: ja:word:のどか:のどか
+            - term: 安静
+              match: rest (in bed)
+              item: ja:word:安静:あんせい
+            - term: 円滑
+              match: smooth
+              item: ja:word:円滑:えんかつ
+  - key: ja-en:n1:at-the-hospital:kanji-2
+    type: kanji
+    title: Kanji 架 酔 尉 芙 頌
+    status: published
+    items:
+      - ja:kanji:架
+      - ja:kanji:酔
+      - ja:kanji:尉
+      - ja:kanji:芙
+      - ja:kanji:頌
+  - key: ja-en:n1:at-the-hospital:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:at-the-hospital:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 寒気
+              match: cold air
+              item: ja:word:寒気:かんき
+            - term: 下痢
+              match: diarrhea
+              item: ja:word:下痢:げり
+            - term: だるい
+              match: heavy and tired
+              item: ja:word:だるい:だるい
+            - term: 痛感
+              match: feeling keenly
+              item: ja:word:痛感:つうかん
+            - term: 麻痺
+              match: paralysis, numbness
+              item: ja:word:麻痺:まひ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do you go with a toothache?
+          options:
+            - text: 歯科
+            - text: 眼科
+            - text: 小児科
+            - text: 耳鼻科
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do they carry an injured person on?
+          options:
+            - text: 麻酔
+            - text: 担架
+            - text: 細菌
+            - text: 切開
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 腫れる
+              match: to swell up
+              item: ja:word:腫れる:はれる
+            - term: かぶれる
+              match: to get a rash
+              item: ja:word:かぶれる:かぶれる
+            - term: 青ざめる
+              match: to turn pale
+              item: ja:word:青ざめる:あおざめる
+            - term: 発病
+              match: falling ill
+              item: ja:word:発病:はつびょう
+            - term: 中毒
+              match: poisoning, addiction
+              item: ja:word:中毒:ちゅうどく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「応急手当て」mean?
+          options:
+            - text: a big operation
+            - text: extra pay
+            - text: first aid
+            - text: a visit to the hospital
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「全快する」mean?
+          options:
+            - text: to fall ill again
+            - text: to open all the way
+            - text: to be pleased
+            - text: to recover completely
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 過労
+              match: overwork
+              item: ja:word:過労:かろう
+            - term: 疲労
+              match: fatigue
+              item: ja:word:疲労:ひろう
+            - term: 失調
+              match: malfunction, imbalance
+              item: ja:word:失調:しっちょう
+            - term: 不順
+              match: irregular, unseasonable
+              item: ja:word:不順:ふじゅん
+            - term: 顔色
+              match: complexion, look on one's face
+              item: ja:word:顔色:かおいろ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The nurses look after me well. (use 看護)
+          before: 病院で
+          after: を受けている。
+          accept:
+            - text: 看護
+            - text: かんご
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if I cannot run, I can walk.
+          before: 走れない
+          after: 、歩ける。
+          accept:
+            - text: までも
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: くたくた
+              match: worn out
+              item: ja:word:くたくた:くたくた
+            - term: 発作
+              match: fit, attack
+              item: ja:word:発作:ほっさ
+            - term: ノイローゼ
+              match: nervous breakdown
+              item: ja:word:ノイローゼ:ノイローゼ
+            - term: ストレス
+              match: stress
+              item: ja:word:ストレス:ストレス
+            - term: 病む
+              match: to be ill
+              item: ja:word:病む:やむ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I looked after a friend who had drunk too much. (use 介抱)
+          before: 飲みすぎた友達を
+          after: した。
+          accept:
+            - text: 介抱
+            - text: かいほう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They were infected with a new virus.
+          answer:
+            text: 新しいウイルスに感染した。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: ウイルス
+                base: ウイルス
+                reading: ういるす
+                item: ja:word:ウイルス:ウイルス
+              - surface: に
+                base: に
+                reading: に
+              - surface: 感染した
+                base: 感染する
+                reading: かんせんした
+                item: ja:word:感染:かんせん
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 弱る
+              match: to weaken
+              item: ja:word:弱る:よわる
+            - term: 衰える
+              match: to decline
+              item: ja:word:衰える:おとろえる
+            - term: 不振
+              match: slump
+              item: ja:word:不振:ふしん
+            - term: 花粉
+              match: pollen
+              item: ja:word:花粉:かふん
+            - term: 健在
+              match: being alive and well
+              item: ja:word:健在:けんざい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My mother is getting treatment for her eyes.
+          answer:
+            text: 母は目の治療を受けている。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: は
+                base: は
+                reading: は
+              - surface: 目
+                base: 目
+                reading: め
+                item: ja:word:目:め
+              - surface: の
+                base: の
+                reading: の
+              - surface: 治療
+                base: 治療
+                reading: ちりょう
+                item: ja:word:治療:ちりょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 受けている
+                base: 受ける
+                reading: うけている
+                item: ja:word:受ける:うける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “bacteria”?
+          answerLanguage: target
+          accept:
+            - text: 細菌
+            - text: さいきん
