@@ -1,0 +1,1569 @@
+# N3 unit 27 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:downtown
+section: ja-en:n3-2
+title: In the heart of the city
+status: published
+lessons:
+  - key: ja-en:n3:downtown:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:都会:とかい
+      - ja:word:都市:とし
+      - ja:word:首都:しゅと
+      - ja:word:街:まち
+      - ja:word:中心:ちゅうしん
+      - ja:word:中央:ちゅうおう
+      - ja:word:地区:ちく
+      - ja:word:センター:センター
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 議論
+              match: discussion, argument
+              item: ja:word:議論:ぎろん
+            - term: 提案
+              match: proposal
+              item: ja:word:提案:ていあん
+            - term: 案
+              match: idea, plan
+              item: ja:word:案:あん
+            - term: 主張
+              match: claim, insisting
+              item: ja:word:主張:しゅちょう
+            - term: 賛成
+              match: agreeing, being in favor
+              item: ja:word:賛成:さんせい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 納得
+              match: being convinced
+              item: ja:word:納得:なっとく
+            - term: 誤解
+              match: misunderstanding
+              item: ja:word:誤解:ごかい
+            - term: 承知
+              match: being aware, accepting
+              item: ja:word:承知:しょうち
+            - term: 同意
+              match: consent
+              item: ja:word:同意:どうい
+            - term: 見当
+              match: guess, estimate
+              item: ja:word:見当:けんとう
+  - key: ja-en:n3:downtown:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:地下:ちか
+      - ja:word:建築:けんちく
+      - ja:word:建設:けんせつ
+      - ja:word:塔:とう
+      - ja:word:城:しろ
+      - ja:word:市場:いちば
+      - ja:word:博物館:はくぶつかん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 反抗
+              match: rebelling
+              item: ja:word:反抗:はんこう
+            - term: 課
+              match: section, department
+              item: ja:word:課:か
+            - term: 何か
+              match: something
+              item: ja:word:何か:なにか
+            - term: 結論
+              match: conclusion
+              item: ja:word:結論:けつろん
+            - term: 結局
+              match: in the end
+              item: ja:word:結局:けっきょく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 決定
+              match: decision
+              item: ja:word:決定:けってい
+            - term: 委員
+              match: committee member
+              item: ja:word:委員:いいん
+            - term: 事務
+              match: office work
+              item: ja:word:事務:じむ
+            - term: 営業
+              match: sales, business
+              item: ja:word:営業:えいぎょう
+            - term: 会計
+              match: accounting, the bill
+              item: ja:word:会計:かいけい
+  - key: ja-en:n3:downtown:wo-chuushin-ni
+    type: grammar
+    title: 'Centered on: を中心に'
+    status: published
+    items:
+      - ja:grammar:wo-chuushin-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We made a club centered on her.”?
+          options:
+            - text: 彼女に中心に会を作りました。
+            - text: 彼女を中心に会を作りました。
+            - text: 彼女の中心に会を作りました。
+            - text: 彼女が中心に会を作りました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The town grew around the station.”?
+          options:
+            - text: 町は駅を中心に大きくなりました。
+            - text: 町は駅が中心に大きくなりました。
+            - text: 町は駅を中心で大きいなりました。
+            - text: 町は駅に中心を大きくなりました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We study mainly grammar.”?
+          options:
+            - text: 文法が中心に勉強します。
+            - text: 文法を中心に勉強します。
+            - text: 文法を中心が勉強します。
+            - text: 文法に中心に勉強します。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この歌は若い人を中心に歌われています。」mean?
+          options:
+            - text: This song is about young people.
+            - text: A young person wrote this song.
+            - text: Young people do not sing this song.
+            - text: This song is sung mainly by young people.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「東京を中心に雪が降りました。」mean?
+          options:
+            - text: It snowed everywhere but Tokyo.
+            - text: It snowed in and around Tokyo.
+            - text: It snowed only in the center of Tokyo.
+            - text: It never snows in Tokyo.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生を中心に座ってください。」mean?
+          options:
+            - text: Please sit behind the teacher.
+            - text: Please let the teacher sit.
+            - text: Please sit far from the teacher.
+            - text: Please sit around the teacher.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means the same as を中心に?
+          options:
+            - text: を通じて
+            - text: をはじめて
+            - text: に沿って
+            - text: を中心として
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which particle goes before 中心に?
+          options:
+            - text: を
+            - text: に
+            - text: の
+            - text: が
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before a noun?
+          options:
+            - text: を中心に
+            - text: を中心とした
+            - text: を中心で
+            - text: を中心な
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「駅＿、町は大きくなりました。」
+          options:
+            - text: に応じて
+            - text: を中心に
+            - text: に比べて
+            - text: によって
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We talked mainly about work.
+          before: 仕事を
+          after: 話しました。
+          accept:
+            - text: 中心に
+            - text: 中心として
+            - text: ちゅうしんに
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The city was built around the castle.
+          before: 都市は城
+          after: 中心に作られました。
+          accept:
+            - text: を
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The group works around him.
+          before: 彼を
+          after: みんなが働いています。
+          accept:
+            - text: 中心に
+            - text: 中心として
+            - text: ちゅうしんに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We go mainly to museums.
+          before: 博物館
+          after: 、いろいろな所へ行きます。
+          accept:
+            - text: を中心に
+            - text: を中心として
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I practice mainly speaking. (use 話す)
+          before: ''
+          after: ことを中心に練習します。
+          accept:
+            - text: 話す
+            - text: はなす
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There are many shops, mainly around the station.
+          before: 駅
+          after: 、店がたくさんあります。
+          accept:
+            - text: を中心に
+            - text: を中心として
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is a trip centered on castles.
+          before: 城を中心
+          after: した旅行です。
+          accept:
+            - text: と
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There was an earthquake centered on this district.
+          before: この地区を
+          after: 地震がありました。
+          accept:
+            - text: 中心に
+            - text: 中心として
+            - text: ちゅうしんに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We decided it with the teacher at the center.
+          answer:
+            text: 先生を中心に決めました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 中心
+                base: 中心
+                reading: ちゅうしん
+                item: ja:word:中心:ちゅうしん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 決めました
+                base: 決める
+                reading: きめました
+                item: ja:word:決める:きめる
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I read mainly history books.
+          answer:
+            text: 歴史の本を中心に読みます。
+            tiles:
+              - surface: 歴史
+                base: 歴史
+                reading: れきし
+                item: ja:word:歴史:れきし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 中心
+                base: 中心
+                reading: ちゅうしん
+                item: ja:word:中心:ちゅうしん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 読みます
+                base: 読む
+                reading: よみます
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The town grew around the market.
+          answer:
+            text: 町は市場を中心に大きくなりました。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 市場
+                base: 市場
+                reading: しじょう
+                item: ja:word:市場:いちば
+              - surface: を
+                base: を
+                reading: を
+              - surface: 中心
+                base: 中心
+                reading: ちゅうしん
+                item: ja:word:中心:ちゅうしん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 大きく
+                base: 大きい
+                reading: おおきく
+                item: ja:word:大きい:おおきい
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It rained mainly in the north.
+          answer:
+            text: 北を中心に雨が降りました。
+            tiles:
+              - surface: 北
+                base: 北
+                reading: きた
+                item: ja:word:北:きた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 中心
+                base: 中心
+                reading: ちゅうしん
+                item: ja:word:中心:ちゅうしん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降りました
+                base: 降りる
+                reading: おりました
+                item: ja:word:降りる:おりる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Mainly young people gathered.
+          answer:
+            text: 若い人を中心に集まりました。
+            tiles:
+              - surface: 若い
+                base: 若い
+                reading: わかい
+                item: ja:word:若い:わかい
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 中心
+                base: 中心
+                reading: ちゅうしん
+                item: ja:word:中心:ちゅうしん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 集まりました
+                base: 集まる
+                reading: あつまりました
+                item: ja:word:集まる:あつまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:downtown:wo-hajime
+    type: grammar
+    title: 'Starting with, such as: をはじめ'
+    status: published
+    items:
+      - ja:grammar:wo-hajime
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Everyone, starting with my father, was glad.”?
+          options:
+            - text: 父がはじめ、みんなが喜びました。
+            - text: 父にはじめ、みんなが喜びました。
+            - text: 父のはじめ、みんなが喜びました。
+            - text: 父をはじめ、みんなが喜びました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “In Tokyo there are many tall buildings, such as this tower.”?
+          options:
+            - text: 東京には、この塔がはじめ、高い建物がたくさんあります。
+            - text: 東京には、この塔をはじめ、高い建物がたくさんあります。
+            - text: 東京には、この塔にはじめ、高い建物がたくさんあります。
+            - text: 東京には、この塔のはじめ、高い建物がたくさんあります。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Thanks to the teacher and all the others, I passed.”?
+          options:
+            - text: 先生をはじめる、皆さんのおかげで合格しました。
+            - text: 先生をはじめた、皆さんのおかげで合格しました。
+            - text: 先生をはじめ、皆さんのおかげで合格しました。
+            - text: 先生をはじまり、皆さんのおかげで合格しました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「英語をはじめ、三つの言葉が話せます。」mean?
+          options:
+            - text: I began to learn English and two more.
+            - text: I can speak three languages but not English.
+            - text: I can speak three languages, including English.
+            - text: I speak English for the first time.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「京都をはじめ、古い町へ行きたいです。」mean?
+          options:
+            - text: I want to go to old towns, Kyoto above all.
+            - text: I want to leave Kyoto for an old town.
+            - text: I started in Kyoto and went to old towns.
+            - text: Kyoto is not an old town.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「母をはじめ、家族は元気です。」mean?
+          options:
+            - text: My mother is well, but my family is not.
+            - text: My family, beginning with my mother, is well.
+            - text: My mother was well at first.
+            - text: My family is well without my mother.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of example goes before をはじめ?
+          options:
+            - text: the smallest one of a group
+            - text: the main one of a group
+            - text: one that is not in the group
+            - text: the last one
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What follows をはじめ?
+          options:
+            - text: the larger group
+            - text: the reason
+            - text: an opposite
+            - text: the time
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle goes before はじめ?
+          options:
+            - text: が
+            - text: に
+            - text: を
+            - text: で
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「城＿、見る所がたくさんあります。」
+          options:
+            - text: に比べて
+            - text: をはじめ
+            - text: を中心で
+            - text: に対して
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Everyone came, starting with the teacher.
+          before: 先生を
+          after: 、みんなが来ました。
+          accept:
+            - text: はじめ
+            - text: 初め
+            - text: 始め
+            - text: はじめとして
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There are many sports, such as baseball.
+          before: 野球
+          after: はじめ、いろいろなスポーツがあります。
+          accept:
+            - text: を
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This town has a museum and many other sights.
+          before: この町には、博物館
+          after: 、おもしろい所がたくさんあります。
+          accept:
+            - text: をはじめ
+            - text: をはじめとして
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She can do many sports, such as tennis.
+          before: 彼女はテニス
+          after: 、いろいろなスポーツができます。
+          accept:
+            - text: をはじめ
+            - text: をはじめとして
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My grandfather and the whole family were surprised.
+          before: 祖父をはじめ、
+          after: が驚きました。
+          accept:
+            - text: みんな
+            - text: 家族みんな
+            - text: 家族
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This shop sells many things, such as meat.
+          before: この店は肉を
+          after: 、いろいろな物を売っています。
+          accept:
+            - text: はじめ
+            - text: はじめとして
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I have been to many countries, such as America.
+          before: アメリカを
+          after: 、いろいろな国へ行きました。
+          accept:
+            - text: はじめ
+            - text: はじめとして
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Many animals live here, starting with elephants.
+          before: ここには、象
+          after: 、たくさんの動物がいます。
+          accept:
+            - text: をはじめ
+            - text: をはじめとして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Everyone from my mother on agreed.
+          answer:
+            text: 母をはじめみんなが賛成しました。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: をはじめ
+                base: をはじめ
+                reading: をはじめ
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 賛成しました
+                base: 賛成する
+                reading: さんせいしました
+                item: ja:word:賛成:さんせい
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I like fruit, apples above all.
+          answer:
+            text: りんごをはじめ果物が好きです。
+            tiles:
+              - surface: りんご
+                base: りんご
+                reading: りんご
+                item: ja:word:りんご:りんご
+              - surface: をはじめ
+                base: をはじめ
+                reading: をはじめ
+              - surface: 果物
+                base: 果物
+                reading: くだもの
+                item: ja:word:果物:くだもの
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There are many shops, such as a bank.
+          answer:
+            text: 銀行をはじめいろいろな店があります。
+            tiles:
+              - surface: 銀行
+                base: 銀行
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: をはじめ
+                base: をはじめ
+                reading: をはじめ
+              - surface: いろいろ
+                base: いろいろ
+                reading: いろいろ
+                item: ja:word:いろいろ:いろいろ
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The whole company, from the president down, works.
+          answer:
+            text: 社長をはじめみんなが働いています。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: をはじめ
+                base: をはじめ
+                reading: をはじめ
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 働いています
+                base: 働く
+                reading: はたらいています
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I met many people, such as my uncle.
+          answer:
+            text: おじをはじめたくさんの人に会いました。
+            tiles:
+              - surface: おじ
+                base: おじ
+                reading: おじ
+              - surface: をはじめ
+                base: をはじめ
+                reading: をはじめ
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会いました
+                base: 会う
+                reading: あいました
+                item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:downtown:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:劇場:げきじょう
+      - ja:word:トンネル:トンネル
+      - ja:word:通り過ぎる:とおりすぎる
+      - ja:word:迷子:まいご
+      - ja:word:地:ち
+      - ja:word:穴:あな
+      - ja:word:人込み:ひとごみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 要するに
+              match: in short
+              item: ja:word:要するに:ようするに
+            - term: 話し合う
+              match: to talk over
+              item: ja:word:話し合う:はなしあう
+            - term: 述べる
+              match: to state
+              item: ja:word:述べる:のべる
+            - term: 検討
+              match: careful examination
+              item: ja:word:検討:けんとう
+            - term: 見解
+              match: view (formal)
+              item: ja:word:見解:けんかい
+  - key: ja-en:n3:downtown:kanji-1
+    type: kanji
+    title: Kanji 押 市 首 都
+    status: published
+    items:
+      - ja:kanji:押
+      - ja:kanji:市
+      - ja:kanji:首
+      - ja:kanji:都
+  - key: ja-en:n3:downtown:ni-wa-ga-aru
+    type: grammar
+    title: 'It has: には～の～がある'
+    status: published
+    items:
+      - ja:grammar:ni-wa-ga-aru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This town has a two-hundred-year history.”?
+          options:
+            - text: この町では二百年の歴史があります。
+            - text: この町には二百年に歴史があります。
+            - text: この町には二百年の歴史がいます。
+            - text: この町には二百年の歴史があります。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She has a talent for music.”?
+          options:
+            - text: 彼女では音楽の才能があります。
+            - text: 彼女には音楽の才能があります。
+            - text: 彼女には音楽を才能があります。
+            - text: 彼女には音楽の才能がいます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This castle has an old story.”?
+          options:
+            - text: この城へは古い話があります。
+            - text: この城には古い話があります。
+            - text: この城には古い話がいます。
+            - text: この城では古い話です。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この部屋には窓が二つあります。」mean?
+          options:
+            - text: This room has two windows.
+            - text: There are two rooms with a window.
+            - text: I opened two windows in this room.
+            - text: This is the second room.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この仕事には三年の経験が必要です。」mean?
+          options:
+            - text: This job needs three years of experience.
+            - text: I have done this job for three years.
+            - text: This job ends in three years.
+            - text: I will begin this job in three years.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「日本には四つの季節があります。」mean?
+          options:
+            - text: I was in Japan for four seasons.
+            - text: Japan has four seasons.
+            - text: There are four parts of Japan.
+            - text: I went to Japan four times.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does は do in には here?
+          options:
+            - text: It shows the time.
+            - text: It makes a question.
+            - text: It shows the direction.
+            - text: It makes the place or person the topic.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes before には in this pattern?
+          options:
+            - text: what has the thing
+            - text: the thing it has
+            - text: the time
+            - text: the reason
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: A guide speaks about a tower. What does the guide say?
+          options:
+            - text: この塔では三百年の歴史です。
+            - text: この塔へは三百年の歴史があります。
+            - text: この塔には三百年の歴史があります。
+            - text: この塔が三百年の歴史をあります。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which verb fits? 「この家には犬が二匹＿。」
+          options:
+            - text: あります
+            - text: です
+            - text: します
+            - text: います
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This city has a big market.
+          before: この都市
+          after: 、大きい市場があります。
+          accept:
+            - text: には
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He has a two-year-old daughter.
+          before: 彼には二歳の娘が
+          after: 。
+          accept:
+            - text: います
+            - text: いる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This hospital has good doctors.
+          before: この病院にはいい医者が
+          after: 。
+          accept:
+            - text: います
+            - text: いる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This school has a hundred-year history.
+          before: この学校には百年の歴史
+          after: あります。
+          accept:
+            - text: が
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This word has two meanings.
+          before: この言葉
+          after: 二つの意味があります。
+          accept:
+            - text: には
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This theater has a thousand seats.
+          before: この劇場には席が千
+          after: 。
+          accept:
+            - text: あります
+            - text: ある
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: People have good points and bad points.
+          before: 人
+          after: 、いい所と悪い所があります。
+          accept:
+            - text: には
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The new house has a garden.
+          before: 新しい家には庭が
+          after: 。
+          accept:
+            - text: あります
+            - text: ある
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This town has a long history.
+          answer:
+            text: この町には長い歴史があります。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: 歴史
+                base: 歴史
+                reading: れきし
+                item: ja:word:歴史:れきし
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This station has two exits.
+          answer:
+            text: この駅には出口が二つあります。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 出口
+                base: 出口
+                reading: でぐち
+                item: ja:word:出口:でぐち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 4
+              - 5
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She has a dream.
+          answer:
+            text: 彼女には夢があります。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: います
+              base: いる
+              reading: います
+              item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This museum has old pictures.
+          answer:
+            text: この博物館には古い絵があります。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 博物館
+                base: 博物館
+                reading: はくぶつかん
+                item: ja:word:博物館:はくぶつかん
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This park has a big pond.
+          answer:
+            text: この公園には大きい池があります。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 池
+                base: 池
+                reading: いけ
+                item: ja:word:池:いけ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n3:downtown:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:downtown:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 鉄道
+              match: railway
+              item: ja:word:鉄道:てつどう
+            - term: ホーム
+              match: platform
+              item: ja:word:ホーム:ホーム
+            - term: 乗客
+              match: passenger
+              item: ja:word:乗客:じょうきゃく
+            - term: 座席
+              match: seat
+              item: ja:word:座席:ざせき
+            - term: 発車
+              match: departure (of a train)
+              item: ja:word:発車:はっしゃ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is the capital of Japan?
+          options:
+            - text: 京都
+            - text: 大阪
+            - text: 東京
+            - text: 富士山
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「迷子になりました。」mean?
+          options:
+            - text: I got married.
+            - text: I got better.
+            - text: I got angry.
+            - text: I got lost.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 高速
+              match: high speed
+              item: ja:word:高速:こうそく
+            - term: 通過
+              match: passing through
+              item: ja:word:通過:つうか
+            - term: 空く
+              match: to become empty
+              item: ja:word:空く:すく
+            - term: 抜ける
+              match: to come out
+              item: ja:word:抜ける:ぬける
+            - term: 券
+              match: ticket
+              item: ja:word:券:けん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「地下に店があります。」mean?
+          options:
+            - text: There is a shop upstairs.
+            - text: There is a shop underground.
+            - text: There is a shop in the center.
+            - text: There is a shop outside town.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Cars gathered mainly in the downtown streets.
+          before: 中央の街
+          after: 、車が集まりました。
+          accept:
+            - text: を中心に
+            - text: を中心として
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: バス停
+              match: bus stop
+              item: ja:word:バス停:バスてい
+            - term: 乗り遅れる
+              match: to miss (a train)
+              item: ja:word:乗り遅れる:のりおくれる
+            - term: 乗せる
+              match: to give a ride to
+              item: ja:word:乗せる:のせる
+            - term: 途端
+              match: the moment that
+              item: ja:word:途端:とたん
+            - term: 通行
+              match: passage, traffic
+              item: ja:word:通行:つうこう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There are old buildings, such as the castle.
+          before: 城
+          after: 、古い建物があります。
+          accept:
+            - text: をはじめ
+            - text: をはじめとして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This city has a tall tower.
+          before: この都市
+          after: 高い塔があります。
+          accept:
+            - text: には
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 横断
+              match: crossing
+              item: ja:word:横断:おうだん
+            - term: 経由
+              match: via
+              item: ja:word:経由:けいゆ
+            - term: 番
+              match: turn, number
+              item: ja:word:番:ばん
+            - term: 下り
+              match: trains away from Tokyo
+              item: ja:word:下り:くだり
+            - term: 行き
+              match: the way there
+              item: ja:word:行き:ゆき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The train went into the tunnel.
+          answer:
+            text: 電車がトンネルに入りました。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: トンネル
+                base: トンネル
+                reading: とんねる
+                item: ja:word:トンネル:トンネル
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入りました
+                base: 入る
+                reading: はいりました
+                item: ja:word:入る:はいる
+          distractors:
+            - surface: 穴
+              base: 穴
+              reading: あな
+              item: ja:word:穴:あな
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 回り
+              match: surroundings, going around
+              item: ja:word:回り:まわり
+            - term: 時刻
+              match: time (of day)
+              item: ja:word:時刻:じこく
+            - term: 降ろす
+              match: to take down, let off
+              item: ja:word:降ろす:おろす
+            - term: 飛ばす
+              match: to make fly, skip
+              item: ja:word:飛ばす:とばす
+            - term: 時間通り
+              match: on time
+              item: ja:word:時間通り:じかんどおり
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I went past the station.
+          answer:
+            text: 駅を通り過ぎてしまいました。
+            tiles:
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 通り過ぎてしまいました
+                base: 通り過ぎる
+                reading: とおりすぎてしまいました
+                item: ja:word:通り過ぎる:とおりすぎる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 抜く
+              match: to pull out
+              item: ja:word:抜く:ぬく
+            - term: 道路
+              match: road
+              item: ja:word:道路:どうろ
+            - term: 歩道
+              match: sidewalk
+              item: ja:word:歩道:ほどう
+            - term: 信号
+              match: traffic light
+              item: ja:word:信号:しんごう
+            - term: 渋滞
+              match: traffic jam
+              item: ja:word:渋滞:じゅうたい
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “castle”?
+          answerLanguage: target
+          accept:
+            - text: 城
+            - text: しろ
+            - text: お城
+            - text: おしろ
