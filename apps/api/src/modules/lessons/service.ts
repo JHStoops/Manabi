@@ -166,6 +166,8 @@ export function questionKey(e: SessionExercise): string {
   delete payload.accept;
   // An isolated question's `itemId` (#286) is newer than pins recorded without it.
   delete payload.itemId;
+  // FR-138: what the prompt's word shows when opened is not part of the question.
+  delete payload.promptWord;
   return stableJson({ type: e.type, payload });
 }
 

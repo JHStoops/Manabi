@@ -326,6 +326,13 @@ describe('kanji exercises (Product Spec section 5)', () => {
       ],
       // #286: no tile names the item, so the payload does.
       itemId: rest.id,
+      // FR-138: a kanji has no clip, so no itemId here.
+      promptWord: {
+        text: '休',
+        reading: 'キュウ、やす.む',
+        meaning: 'rest, day off',
+        spoken: 'やすむ',
+      },
     });
     const prompts = runs('choice', rest, meaningContext).map(
       (e) => (e.payload as { prompt: string }).prompt,
@@ -411,7 +418,8 @@ describe('distractors', () => {
     }));
     const kanaCtx = context(KANA_SECTION_LEVEL, mixed);
     for (const e of runs('choice', mixed[0]!, kanaCtx)) {
-      expect(payloadItemIds(e.payload).sort()).toEqual(mixed.map((i) => i.id).sort());
+      const { options } = e.payload as { options: { itemId: number }[] };
+      expect(options.map((o) => o.itemId).sort()).toEqual(mixed.map((i) => i.id).sort());
     }
     expect(generators.choice!(mixed[0]!, context('N5', mixed))).toEqual([]);
   });
@@ -477,10 +485,32 @@ describe('romaji (FR-141)', () => {
   it('is shown for kana-section lessons', () => {
     const json = JSON.stringify(runs('choice', kana[5]!, kanaContext));
     expect(json).toContain('"ka"');
-    const prompts = runs('typed_answer', words[0]!, kanaContext).map(
-      (e) => (e.payload as { prompt: string }).prompt,
-    );
-    expect(prompts).toContain('What does 犬 (inu) mean?');
+    // FR-138 (#453): beside the prompt, never in it.
+    for (const type of ['choice', 'typed_answer']) {
+      const asked = runs(type, words[0]!, kanaContext).map(
+        (e) => e.payload as { prompt: string; promptWord?: object },
+      );
+      const fromTerm = asked.filter((p) => p.prompt === 'What does 犬 mean?');
+      expect(fromTerm.length).toBeGreaterThan(0);
+      for (const { promptWord } of fromTerm) {
+        expect(promptWord).toEqual({
+          text: '犬',
+          reading: 'いぬ · inu',
+          meaning: 'dog',
+          spoken: 'いぬ',
+          itemId: words[0]!.id,
+        });
+      }
+      for (const p of asked) expect(p.prompt).not.toContain('inu');
+      // A prompt that asks for the word says nothing about it.
+      for (const p of asked) if (!fromTerm.includes(p)) expect(p.promptWord).toBeUndefined();
+    }
+  });
+
+  it("leaves a kana's sound out of its own question (FR-138)", () => {
+    for (const e of runs('choice', kana[5]!, kanaContext)) {
+      expect(e.payload).not.toHaveProperty('promptWord');
+    }
   });
 
   it('is absent otherwise', () => {

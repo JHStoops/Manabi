@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { registerExerciseType } from '../exerciseRegistry';
 import type { GradeResult } from '../exerciseRegistry';
 import { idSchema, nonEmptyTextSchema } from '../primitives';
+import { promptWordSchema } from './promptWord';
 
 /** EX-01 multiple choice (FR-042): pick the meaning, reading or item from 4 options; exact. */
 export const CHOICE_TYPE = 'choice';
@@ -9,6 +10,7 @@ export const CHOICE_TYPE = 'choice';
 export const choicePayloadSchema = z
   .object({
     prompt: nonEmptyTextSchema,
+    promptWord: promptWordSchema.optional(),
     /** Shown in this order, so the number shortcuts match it; whoever builds the payload shuffles. */
     options: z
       .array(

@@ -11,6 +11,7 @@ import type {
   ListenChoosePayload,
   ListeningAudio,
   MatchPairsPayload,
+  PromptWord,
   ReadingInContextPayload,
   ReorderPayload,
   StrokeTracePayload,
@@ -36,7 +37,7 @@ import { toHiragana } from './answer';
 import { conjugate, FORM_LABELS, formsFor } from './conjugate';
 import type { KanjiData, WordData } from './itemSchemas';
 import { grammarDataSchema, kanaDataSchema, kanjiDataSchema, wordDataSchema } from './itemSchemas';
-import { kanaToRomaji } from './romaji';
+import { itemReading, teachingCard } from './teachingCard';
 import { readingOf, tokenize } from './tokenize';
 
 // FR-049: exercises generated from kana, word and kanji items for kana, vocabulary and kanji
@@ -123,18 +124,31 @@ export interface Card {
   alsoGlosses: string[];
   /** Asks for the gloss of the term. */
   termPrompt: string;
+  /** FR-138: the term as `termPrompt` lets the learner look it up; a kana's reading is its answer. */
+  promptWord?: PromptWord;
   /** Asks for the term with this gloss. */
   glossPrompt: string;
+}
+
+/** FR-138 (#453): a word or kanji in a prompt that asks its meaning, as its teaching card shows it. */
+function promptWord(item: Item, { sectionLevel }: GeneratorContext): PromptWord {
+  const { term, reading, meaning, spoken } = teachingCard(item, sectionLevel);
+  return {
+    text: term,
+    reading,
+    meaning,
+    spoken,
+    ...(itemReading(item) !== null && { itemId: item.id }),
+  };
 }
 
 // shortcut: prompts are English, the only base language so far; upgrade when a course from
 // another base language ships.
 export function card(item: Item, context: GeneratorContext): Card | undefined {
-  const romaji = context.sectionLevel === KANA_SECTION_LEVEL;
   if (item.type === 'kana') {
     const kana = kanaDataSchema.safeParse(effective(item)).data;
     // A kana's gloss is its romaji, so kana exercises exist only in the kana section (FR-141).
-    if (!kana || !romaji) return undefined;
+    if (!kana || context.sectionLevel !== KANA_SECTION_LEVEL) return undefined;
     const { character, romaji: sound } = kana;
     return {
       item,
@@ -152,7 +166,6 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
     const word = wordDataSchema.safeParse(effective(item)).data;
     if (!word) return undefined;
     const glosses = word.senses.flatMap((sense) => sense.meanings);
-    const shown = romaji ? `${word.written} (${kanaToRomaji(word.reading)})` : word.written;
     return {
       item,
       term: word.written,
@@ -160,7 +173,8 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
       gloss: glosses[0]!,
       glosses,
       alsoGlosses: word.alsoAccepted?.meaning ?? [],
-      termPrompt: `What does ${shown} mean?`,
+      termPrompt: `What does ${word.written} mean?`,
+      promptWord: promptWord(item, context),
       glossPrompt: `Which word means “${glosses[0]!}”?`,
     };
   }
@@ -177,6 +191,7 @@ export function card(item: Item, context: GeneratorContext): Card | undefined {
       glosses: meanings,
       alsoGlosses: kanji.alsoAccepted?.meaning ?? [],
       termPrompt: `What does the kanji ${character} mean?`,
+      promptWord: promptWord(item, context),
       glossPrompt: `Which kanji means “${meanings[0]!}”?`,
     };
   }
@@ -244,6 +259,7 @@ const choice: ExerciseGenerator = (item, context) => {
     prompt: fromTerm ? target.termPrompt : target.glossPrompt,
     options: options.map((c) => ({ text: fromTerm ? c.gloss : c.term, itemId: c.item.id })),
     correct: options.indexOf(target),
+    ...(fromTerm && target.promptWord && { promptWord: target.promptWord }),
   };
   return [{ type: CHOICE_TYPE, payload }];
 };
@@ -515,6 +531,7 @@ const typedAnswer: ExerciseGenerator = (item, context) => {
           ...target.alsoGlosses.map((text) => ({ text, tiles: [], source: 'also' as const })),
         ],
         itemId: item.id,
+        ...(target.promptWord && { promptWord: target.promptWord }),
       };
   return [{ type: TYPED_ANSWER_TYPE, payload, ...(toTerm && { answerClip: itemClip(item) }) }];
 };

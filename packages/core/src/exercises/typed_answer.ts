@@ -5,6 +5,7 @@ import type { LanguagePlugin } from '../languagePlugin';
 import { idSchema, nonEmptyTextSchema } from '../primitives';
 import { answerCheckPayloadSchema } from '../sentence';
 import type { AnswerCheckPayload } from '../sentence';
+import { promptWordSchema } from './promptWord';
 
 /**
  * EX-04 typed answer (FR-042, FR-143): type a meaning in the base language (English) or a reading
@@ -15,6 +16,7 @@ export const TYPED_ANSWER_TYPE = 'typed_answer';
 export const typedAnswerPayloadSchema = answerCheckPayloadSchema
   .extend({
     prompt: nonEmptyTextSchema,
+    promptWord: promptWordSchema.optional(),
     /** `target`: answered in the course language, with romaji-to-kana input (FR-142). */
     answerLanguage: z.enum(['target', 'base']),
     /** #286: the item a generated question asks about, where no accept tile names it. */

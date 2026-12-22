@@ -12,6 +12,12 @@ export const en = {
     playSlow: 'Play {{what}} slowly',
     what: { word: 'word', example: 'example', answer: 'answer' },
   },
+  // FR-138: the popover of a prompt's word.
+  promptWord: {
+    label: 'About {{word}}',
+    showMeaning: 'Show meaning',
+    hideMeaning: 'Hide meaning',
+  },
   area: {
     learn: 'Learn',
     review: 'Review',
