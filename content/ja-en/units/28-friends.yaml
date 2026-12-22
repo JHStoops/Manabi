@@ -149,6 +149,201 @@ lessons:
           before: 'せんせいが'
           after: 'います。'
           accept: [{ text: '五人' }, { text: 'ごにん' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How do you say “seven people”?
+          options:
+            - text: ななにん
+            - text: ななつ
+            - text: なのか
+            - text: ななひと
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you say “ten people”?
+          options:
+            - text: とおにん
+            - text: じゅうひと
+            - text: とお
+            - text: じゅうにん
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How many people is よにん?
+          options:
+            - text: '8'
+            - text: '3'
+            - text: '4'
+            - text: '9'
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “There are two children in the park.”?
+          options:
+            - text: こうえんにこどもがふたつあります。
+            - text: こうえんにこどもがふたりいます。
+            - text: こうえんにこどもがふたりあります。
+            - text: こうえんにこどもがふたついます。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「女の子が三人来ました。」mean?
+          options:
+            - text: Three boys came.
+            - text: Three girls came.
+            - text: Three girls went home.
+            - text: There are three women here.
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There are two adults in the car.
+          before: くるまのなかにおとなが
+          after: います。
+          accept:
+            - text: 二人
+            - text: ふたり
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is one student in the classroom.
+          before: きょうしつにがくせいが
+          after: います。
+          accept:
+            - text: 一人
+            - text: ひとり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Six people came.
+          before: ひとが
+          after: 来ました。
+          accept:
+            - text: 六人
+            - text: ろくにん
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: There are ten foreign students.
+          before: りゅうがくせいが
+          after: います。
+          accept:
+            - text: 十人
+            - text: じゅうにん
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: How many children are there?
+          before: こどもは
+          after: いますか。
+          accept:
+            - text: なんにん
+            - text: 何人
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There are three children.
+          answer:
+            text: 子供が三人います。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: が
+                base: が
+                reading: が
+              - surface: 三人
+                base: 三人
+                reading: さんにん
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 三つ
+              base: 三つ
+              reading: みっつ
+              item: ja:word:三つ:みっつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is one doctor.
+          answer:
+            text: いしゃが一人います。
+            tiles:
+              - surface: いしゃ
+                base: いしゃ
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一人
+                base: 一人
+                reading: ひとり
+                item: ja:word:一人:ひとり
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 一つ
+              base: 一つ
+              reading: ひとつ
+              item: ja:word:一つ:ひとつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Two friends came.
+          answer:
+            text: 友達が二人来ました。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 二人
+                base: 二人
+                reading: ふたり
+                item: ja:word:二人:ふたり
+              - surface: 来ました
+                base: 来る
+                reading: きました
+                item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
   - key: ja-en:n5:friends:words-3
     type: vocabulary
     title: 'Words 3'
@@ -272,6 +467,207 @@ lessons:
           before: ''
           after: 'くるまが好きですか。'
           accept: [{ text: 'どんな' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “What kind of town is it?”?
+          options:
+            - text: どのまちですか。
+            - text: どこのまちですか。
+            - text: どんなまちですか。
+            - text: だれのまちですか。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I bought this kind of umbrella.”?
+          options:
+            - text: どんなかさを買いましたか。
+            - text: こんなかさを買いました。
+            - text: このかさを買いました。
+            - text: あのかさを買いました。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「どんな映画を見ましたか。」mean?
+          options:
+            - text: What kind of movie did you watch?
+            - text: Which movie did you like?
+            - text: When did you watch the movie?
+            - text: Whose movie did you watch?
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「こんな本は読みません。」mean?
+          options:
+            - text: I don't read this book much.
+            - text: What kind of book do you read?
+            - text: I read this kind of book.
+            - text: I don't read this kind of book.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which question gets the answer 「きれいなひとです。」?
+          options:
+            - text: だれのひとですか。
+            - text: ひとはどこですか。
+            - text: どのひとですか。
+            - text: どんなひとですか。
+          correct: 3
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What kind of house is it?
+          before: ''
+          after: いえですか。
+          accept:
+            - text: どんな
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This kind of bag is convenient.
+          before: ''
+          after: かばんはべんりです。
+          accept:
+            - text: こんな
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: What kind of food do you like?
+          before: ''
+          after: たべものが好きですか。
+          accept:
+            - text: どんな
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: What kind of person is your friend?
+          before: ともだちは
+          after: ひとですか。
+          accept:
+            - text: どんな
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: What kind of work do you do?
+          before: ''
+          after: しごとをしますか。
+          accept:
+            - text: どんな
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What kind of movies do you like?
+          answer:
+            text: どんな映画が好きですか。
+            tiles:
+              - surface: どんな
+                base: どんな
+                reading: どんな
+                item: ja:word:どんな:どんな
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: どれ
+              base: どれ
+              reading: どれ
+              item: ja:word:どれ:どれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I like this kind of house.
+          answer:
+            text: わたしはこんないえが好きです。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: こんな
+                base: こんな
+                reading: こんな
+                item: ja:word:こんな:こんな
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: ここ
+              base: ここ
+              reading: ここ
+              item: ja:word:ここ:ここ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What kind of school is it?
+          answer:
+            text: どんながっこうですか。
+            tiles:
+              - surface: どんな
+                base: どんな
+                reading: どんな
+                item: ja:word:どんな:どんな
+              - surface: がっこう
+                base: がっこう
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:friends:listening
     type: listening
     title: 'Listening'

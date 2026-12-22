@@ -168,6 +168,181 @@ lessons:
               - { surface: 'たかい', base: 'たかい', reading: 'たかい' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you like the most?”?
+          options:
+            - text: なにがいちばん好きですか。
+            - text: どちらが好きですか。
+            - text: なにがいちばんですか好き。
+            - text: いちばんはなにですか好き。
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is the tallest in the class?”?
+          options:
+            - text: クラスでだれのほうが背がたかいですか。
+            - text: クラスよりだれが背がたかいですか。
+            - text: クラスはだれと背がたかいですか。
+            - text: クラスでだれがいちばん背がたかいですか。
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “This bag is the lightest.”?
+          options:
+            - text: このかばんのほうがかるいです。
+            - text: このかばんがいちばんおもいです。
+            - text: このかばんがいちばんかるいです。
+            - text: このかばんはかるくないです。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「この川がいちばん長いです。」mean?
+          options:
+            - text: This river is longer than that one.
+            - text: This river is the longest.
+            - text: This river is not long.
+            - text: Which river is the longest?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「かぞくで父がいちばん早く起きます。」mean?
+          options:
+            - text: My father gets up later than my family.
+            - text: My father gets up the earliest in my family.
+            - text: My family gets up early.
+            - text: My father wakes up my family.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does いちばん go?
+          options:
+            - text: right before the adjective
+            - text: right after the adjective
+            - text: at the end of the sentence
+            - text: after です
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which particle marks the group, as in “in Japan, the highest”?
+          options:
+            - text: を
+            - text: へ
+            - text: から
+            - text: で
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When are you the busiest?
+          before: いつが
+          after: いそがしいですか。
+          accept:
+            - text: いちばん
+            - text: 一番
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That shop is the closest.
+          before: あのみせがいちばん
+          after: です。
+          accept:
+            - text: ちかい
+            - text: 近い
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This movie was the most interesting.
+          before: この映画が
+          after: おもしろかったです。
+          accept:
+            - text: いちばん
+            - text: 一番
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Dogs are the cutest of the animals.
+          before: どうぶつ
+          after: いぬがいちばんかわいいです。
+          accept:
+            - text: で
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: August is the hottest.
+          answer:
+            text: 八月がいちばん暑いです。
+            tiles:
+              - surface: 八月
+                base: 八月
+                reading: はちがつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いちばん
+                base: いちばん
+                reading: いちばん
+                item: ja:word:いちばん:いちばん
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: より
+              base: より
+              reading: より
+              item: ja:word:より:より
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Which one is the newest?
+          answer:
+            text: どれがいちばん新しいですか。
+            tiles:
+              - surface: どれ
+                base: どれ
+                reading: どれ
+                item: ja:word:どれ:どれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いちばん
+                base: いちばん
+                reading: いちばん
+                item: ja:word:いちばん:いちばん
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:nature:onaji
     type: grammar
     title: 'the same as'
@@ -301,6 +476,200 @@ lessons:
               - { surface: 'おなじ', base: 'おなじ', reading: 'おなじ' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5, 6, 7, 8]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend and I are in the same class.”?
+          options:
+            - text: ともだちはわたしよりクラスです。
+            - text: ともだちとわたしはおなじクラスです。
+            - text: ともだちとわたしはおなじのクラスです。
+            - text: ともだちとわたしはおなじなクラスです。
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “Is your birthday the same as mine?”?
+          options:
+            - text: あなたのたんじょうびはわたしのとおなじですか。
+            - text: あなたのたんじょうびはわたしよりおなじですか。
+            - text: あなたのたんじょうびはわたしをおなじですか。
+            - text: あなたのたんじょうびはいつですか。
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “It is not the same.”?
+          options:
+            - text: おなじくないです。
+            - text: おなじです。
+            - text: おなじでした。
+            - text: おなじじゃありません。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「兄とおなじ学校へ行きました。」mean?
+          options:
+            - text: I went to school after my older brother.
+            - text: My older brother went to a different school.
+            - text: I went to the same school as my older brother.
+            - text: I like my older brother's school.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「きのうとおなじものを食べます。」mean?
+          options:
+            - text: I ate it yesterday.
+            - text: I eat something different from yesterday.
+            - text: I eat the same thing as yesterday.
+            - text: Yesterday I ate a lot.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is correct for “the same color”?
+          options:
+            - text: おなじのいろ
+            - text: おなじいろ
+            - text: おなじないろ
+            - text: おなじくいろ
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which particle marks what it is the same as?
+          options:
+            - text: と
+            - text: を
+            - text: より
+            - text: へ
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We live in the same town.
+          before: ''
+          after: まちに住んでいます。
+          accept:
+            - text: おなじ
+            - text: 同じ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My hat is the same as my friend's.
+          before: わたしのぼうしはともだちの
+          after: おなじです。
+          accept:
+            - text: と
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This word is the same as that word.
+          before: このことばはあのことばと
+          after: です。
+          accept:
+            - text: おなじ
+            - text: 同じ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I want the same bag.
+          before: おなじ
+          after: がほしいです。
+          accept:
+            - text: かばん
+            - text: 鞄
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I took the same train.
+          answer:
+            text: 同じ電車に乗りました。
+            tiles:
+              - surface: 同じ
+                base: 同じ
+                reading: おなじ
+                item: ja:word:同じ:おなじ
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗りました
+                base: 乗る
+                reading: のりました
+                item: ja:word:乗る:のる
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Is this color the same as that color?
+          answer:
+            text: この色はその色と同じですか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: は
+                base: は
+                reading: は
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 同じ
+                base: 同じ
+                reading: おなじ
+                item: ja:word:同じ:おなじ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+              - 5
+              - 6
+              - 7
+              - 8
   - key: ja-en:n5:nature:listening
     type: listening
     title: 'Listening'

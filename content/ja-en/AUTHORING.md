@@ -97,8 +97,10 @@ You write one list of `exercises`, not one per round. The app deals it over the 
 recognition (choice, match pairs, listen and choose) goes to the first ones and production (fill
 the blank, word bank, typed answer) to the last. It fills each round up with generated exercises,
 and mixes in items from earlier lessons after the first. A round with too few exercises of its own
-borrows from the others, so 10 authored exercises in a grammar lesson work but repeat; 20 or more
-give each round its own. The editor's preview shows the whole lesson as one session.
+borrows from the others, so 10 authored exercises in a grammar lesson work but repeat. Write 23 for
+three rounds: round 1 takes 10, round 2 takes 7 and round 3 takes 6, next to 3 and 4 earlier ones.
+Make about 10 of them `choice`, so round 1 is all recognition. A lesson whose point has `particles`
+needs fewer: 17 is enough. The editor's preview shows the whole lesson as one session.
 
 ### Lesson types
 
@@ -592,8 +594,8 @@ order). The author decides whether to keep it.
 ## Lessons from N5 batch 1 (units 3 to 16)
 
 - Unit file numbers: plan unit `n` is `units/<n+10>-<slug>.yaml`, since the kana units are 01 to 10.
-- A grammar lesson without `particles` gets no generated exercises, but a session needs 10. Author
-  10, for example five `choice` and five `fill_blank`. Do not use `typed_answer` there: a grammar
+- A grammar lesson without `particles` gets no generated exercises, but a session needs 10, and
+  three rounds need 23 (see Rounds). Do not use `typed_answer` there: a grammar
   lesson plays only `choice`, `fill_blank`, `conjugate`, `reorder`, `word_bank` and one
   `listen_choose`, and leaves other types out without a lint error.
 - Pack lint only checks items named by `item:` or a tile in an exercise. It does not check the words

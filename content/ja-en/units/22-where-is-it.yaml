@@ -120,6 +120,211 @@ lessons:
           before: 'あそこにぎんこうが'
           after: '。'
           accept: [{ text: 'あります' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a hospital there.”?
+          options:
+            - text: そこにびょういんがいます。
+            - text: そこにびょういんがあります。
+            - text: そこでびょういんがあります。
+            - text: そこをびょういんがあります。
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “There are no students in the classroom.”?
+          options:
+            - text: きょうしつにがくせいがいません。
+            - text: きょうしつにがくせいがありません。
+            - text: きょうしつにがくせいがいます。
+            - text: きょうしつでがくせいがいます。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「なにがありますか。」mean?
+          options:
+            - text: Who is there?
+            - text: Where is it?
+            - text: What is this?
+            - text: What is there?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「あしたじゅぎょうがあります。」mean?
+          options:
+            - text: There was a class yesterday.
+            - text: There is no class tomorrow.
+            - text: There is a class tomorrow.
+            - text: There is a class today.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which verb do you use for people and animals?
+          options:
+            - text: あります
+            - text: です
+            - text: います
+            - text: します
+          correct: 2
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Is there a bank near here?
+          before: ちかくにぎんこうが
+          after: か。
+          accept:
+            - text: あります
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is a dog outside.
+          before: そとにいぬが
+          after: 。
+          accept:
+            - text: います
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I have homework today.
+          before: きょうはしゅくだい
+          after: あります。
+          accept:
+            - text: が
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: There is no teacher here.
+          before: ここにせんせいが
+          after: 。
+          accept:
+            - text: いません
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: There is water here.
+          before: ここ
+          after: 水があります。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a bag over there.
+          answer:
+            text: あそこにかばんがあります。
+            tiles:
+              - surface: あそこ
+                base: あそこ
+                reading: あそこ
+                item: ja:word:あそこ:あそこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: います
+              base: いる
+              reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have a friend in America.
+          answer:
+            text: アメリカにともだちがいます。
+            tiles:
+              - surface: アメリカ
+                base: アメリカ
+                reading: アメリカ
+                item: ja:word:アメリカ:アメリカ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: あります
+              base: ある
+              reading: あります
+              item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a cat in the garden.
+          answer:
+            text: 庭にねこがいます。
+            tiles:
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ねこ
+                base: ねこ
+                reading: ねこ
+                item: ja:word:ねこ:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
   - key: ja-en:n5:where-is-it:words-3
     type: vocabulary
     title: 'Words 3'
@@ -251,6 +456,236 @@ lessons:
           before: 'くるまの'
           after: 'にいぬがいます。'
           accept: [{ text: 'した' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a dog behind the house.”?
+          options:
+            - text: いえのうしろにいぬがいます。
+            - text: いえのまえにいぬがいます。
+            - text: いえのなかにいぬがいます。
+            - text: いえのうえにいぬがいます。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “The bank is next to the station.”?
+          options:
+            - text: ぎんこうはえきのなかです。
+            - text: えきはぎんこうのうしろです。
+            - text: ぎんこうはえきのうえです。
+            - text: ぎんこうはえきのとなりです。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「くるまのなかにかさがあります。」mean?
+          options:
+            - text: There is an umbrella under the car.
+            - text: There is an umbrella on the car.
+            - text: There is an umbrella in the car.
+            - text: There is a car next to the umbrella.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「がっこうのまえにじてんしゃがあります。」mean?
+          options:
+            - text: There is a bicycle behind the school.
+            - text: There is a bicycle in front of the school.
+            - text: There is a bicycle in the school.
+            - text: There is a school in front of the bicycle.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “outside the room”?
+          options:
+            - text: へやのなか
+            - text: へやのそと
+            - text: そとのへや
+            - text: へやのした
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The book is in the bag.
+          before: 本はかばんの
+          after: です。
+          accept:
+            - text: なか
+            - text: 中
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The hospital is in front of the station.
+          before: びょういんはえきの
+          after: です。
+          accept:
+            - text: まえ
+            - text: 前
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The magazine is on the desk.
+          before: ざっしはつくえの
+          after: です。
+          accept:
+            - text: うえ
+            - text: 上
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: The garden is behind the house.
+          before: にわはいえの
+          after: です。
+          accept:
+            - text: うしろ
+            - text: 後ろ
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: The hotel is next to the bank.
+          before: ホテルはぎんこう
+          after: となりです。
+          accept:
+            - text: の
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cat is in the room.
+          answer:
+            text: ねこは部屋の中にいます。
+            tiles:
+              - surface: ねこ
+                base: ねこ
+                reading: ねこ
+                item: ja:word:ねこ:ねこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 中
+                base: 中
+                reading: なか
+                item: ja:word:中:なか
+              - surface: に
+                base: に
+                reading: に
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 上
+              base: 上
+              reading: うえ
+              item: ja:word:上:うえ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The pen is under the desk.
+          answer:
+            text: ペンは机の下にあります。
+            tiles:
+              - surface: ペン
+                base: ペン
+                reading: ペン
+                item: ja:word:ペン:ペン
+              - surface: は
+                base: は
+                reading: は
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 下
+                base: 下
+                reading: した
+                item: ja:word:下:した
+              - surface: に
+                base: に
+                reading: に
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 中
+              base: 中
+              reading: なか
+              item: ja:word:中:なか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a car in front of the house.
+          answer:
+            text: いえの前にくるまがあります。
+            tiles:
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: くるま
+                base: くるま
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
   - key: ja-en:n5:where-is-it:listening
     type: listening
     title: 'Listening'

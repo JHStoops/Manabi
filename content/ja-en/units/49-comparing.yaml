@@ -175,6 +175,210 @@ lessons:
               - { surface: 'おおきい', base: 'おおきい', reading: 'おおきい' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5, 6, 7]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The train is faster than the bus.”?
+          options:
+            - text: バスは電車よりはやいです。
+            - text: 電車はバスよりはやいです。
+            - text: 電車はバスのはやいです。
+            - text: 電車よりバスははやいです。
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “My older brother is taller than me.”?
+          options:
+            - text: 兄はわたしより背がたかいです。
+            - text: わたしは兄より背がたかいです。
+            - text: 兄はわたしより背がひくいです。
+            - text: 兄はわたしと背がたかいです。
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Today is cooler than yesterday.”?
+          options:
+            - text: きのうはきょうよりすずしいです。
+            - text: きょうはきのうよりあついです。
+            - text: きょうはきのうがすずしいです。
+            - text: きょうはきのうよりすずしいです。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「この道はあの道よりひろいです。」mean?
+          options:
+            - text: That road is wider than this road.
+            - text: This road is narrower than that road.
+            - text: This road is wider than that road.
+            - text: This road and that road are wide.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「わたしはだれよりも早く来ました。」mean?
+          options:
+            - text: Who came earlier than me?
+            - text: I came later than anyone.
+            - text: I came earlier than anyone.
+            - text: No one came early.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: In 「A は B より やすい」, which one costs less?
+          options:
+            - text: B
+            - text: A
+            - text: both cost the same
+            - text: neither
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word means “than”?
+          options:
+            - text: より
+            - text: から
+            - text: まで
+            - text: だけ
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This box is heavier than that box.
+          before: このはこはそのはこ
+          after: おもいです。
+          accept:
+            - text: より
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Japan is smaller than America.
+          before: にほんはアメリカより
+          after: です。
+          accept:
+            - text: ちいさい
+            - text: 小さい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The hospital is closer than the bank.
+          before: びょういんはぎんこう
+          after: ちかいです。
+          accept:
+            - text: より
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Yesterday was colder than today.
+          before: きのうはきょうより
+          after: です。
+          accept:
+            - text: さむかった
+            - text: 寒かった
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: English is easier than kanji.
+          answer:
+            text: 英語は漢字より易しいです。
+            tiles:
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: は
+                base: は
+                reading: は
+              - surface: 漢字
+                base: 漢字
+                reading: かんじ
+                item: ja:word:漢字:かんじ
+              - surface: より
+                base: より
+                reading: より
+                item: ja:word:より:より
+              - surface: 易しい
+                base: 易しい
+                reading: やさしい
+                item: ja:word:易しい:やさしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This question is more difficult than that question.
+          answer:
+            text: この問題はその問題より難しいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: より
+                base: より
+                reading: より
+                item: ja:word:より:より
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 6
+              - 7
   - key: ja-en:n5:comparing:hou-ga
     type: grammar
     title: 'A is the more...'
@@ -286,6 +490,187 @@ lessons:
               - { surface: 'です', base: 'です', reading: 'です' }
               - { surface: 'か', base: 'か', reading: 'か' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5, 6, 7, 8]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Which do you like, summer or winter?”?
+          options:
+            - text: なつとふゆのほうが好きですか。
+            - text: なつよりふゆがどちらですか。
+            - text: なつとふゆとどちらが好きですか。
+            - text: なつかふゆは好きです。
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “The blue one is prettier.”?
+          options:
+            - text: あおいよりきれいです。
+            - text: あおいほうがきれいです。
+            - text: あおいどちらがきれいです。
+            - text: あおいのほうはきれいですか。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Coffee is cheaper than black tea.”?
+          options:
+            - text: コーヒーのほうがこうちゃよりやすいです。
+            - text: こうちゃのほうがコーヒーよりやすいです。
+            - text: コーヒーのほうがこうちゃよりたかいです。
+            - text: コーヒーとこうちゃとどちらがやすいですか。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「わたしより妹のほうがじょうずです。」mean?
+          options:
+            - text: I am better at it than my little sister.
+            - text: My little sister and I are good at it.
+            - text: Which of us is better at it?
+            - text: My little sister is better at it than I am.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「どちらのほうが近いですか。」mean?
+          options:
+            - text: Which is farther?
+            - text: Where is it close to?
+            - text: How close is it?
+            - text: Which is closer?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Someone asks 「いぬとねことどちらが好きですか。」. You like dogs more. What do you say?
+          options:
+            - text: いぬとねこです。
+            - text: ねこより好きですか。
+            - text: いぬのほうが好きです。
+            - text: どちらが好きです。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which particle joins a noun to ほう?
+          options:
+            - text: と
+            - text: の
+            - text: に
+            - text: を
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I like spring more.
+          before: はる
+          after: ほうが好きです。
+          accept:
+            - text: の
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Which is bigger, Japan or America?
+          before: にほんとアメリカ
+          after: どちらがおおきいですか。
+          accept:
+            - text: と
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This shop is cheaper.
+          before: このみせの
+          after: やすいです。
+          accept:
+            - text: ほうが
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The mountain is colder than the town.
+          before: やまのほうがまち
+          after: さむいです。
+          accept:
+            - text: より
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The subway is more convenient.
+          answer:
+            text: 地下鉄のほうが便利です。
+            tiles:
+              - surface: 地下鉄
+                base: 地下鉄
+                reading: ちかてつ
+                item: ja:word:地下鉄:ちかてつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 便利
+                base: 便利
+                reading: べんり
+                item: ja:word:便利:べんり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: より
+              base: より
+              reading: より
+              item: ja:word:より:より
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Which is stronger?
+          answer:
+            text: どちらのほうが強いですか。
+            tiles:
+              - surface: どちら
+                base: どちら
+                reading: どちら
+                item: ja:word:どちら:どちら
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 強い
+                base: 強い
+                reading: つよい
+                item: ja:word:強い:つよい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:comparing:listening
     type: listening
     title: 'Listening'

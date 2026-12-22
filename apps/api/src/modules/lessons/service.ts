@@ -464,6 +464,20 @@ interface LessonPlay {
   replay: boolean;
 }
 
+/**
+ * FR-257: the stored exercises one round gets, in list order. Each round's share matches how many
+ * of the lesson's own exercises it plays: the first has none from earlier lessons, so it gets most.
+ */
+function dealtToRound<T>(stored: readonly T[], round: number, rounds: number): T[] {
+  const own = Array.from({ length: rounds }, (_, i) => {
+    const kind = roundKind(i + 1, rounds) as 'intro' | 'mix' | 'final';
+    return LESSON_MIN_EXERCISES - EARLIER_EXERCISES[kind];
+  });
+  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+  const upTo = (r: number) => Math.round((stored.length * sum(own.slice(0, r))) / sum(own));
+  return stored.slice(upTo(round - 1), upTo(round));
+}
+
 function shuffled<T>(items: readonly T[]): T[] {
   return items
     .map((item) => ({ item, at: Math.random() }))
@@ -500,9 +514,7 @@ async function buildRound(
   const stored = recognitionFirst(
     grammar ? grammarExercises(allStored, context, Infinity) : allStored,
   );
-  const dealt = stored.filter(
-    (_, i) => 1 + Math.floor(((i + 0.5) * rounds) / stored.length) === round,
-  );
+  const dealt = dealtToRound(stored, round, rounds);
 
   const earlier = await earlierExercises(
     db,

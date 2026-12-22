@@ -153,6 +153,120 @@ lessons:
           after: 。
           accept:
             - text: た
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which is the plain past of 書く?
+          options:
+            - text: 書った
+            - text: 書いた
+            - text: 書んだ
+            - text: 書きた
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which is the plain past of 行く?
+          options:
+            - text: 行った
+            - text: 行いた
+            - text: 行きた
+            - text: 行んだ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which is the plain past of 話す?
+          options:
+            - text: 話った
+            - text: 話いた
+            - text: 話すた
+            - text: 話した
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which is the plain past of 死ぬ?
+          options:
+            - text: 死った
+            - text: 死いた
+            - text: 死んだ
+            - text: 死ぬた
+          correct: 2
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: Which sentence is plain past?
+          options:
+            - text: きのう手紙を書く。
+            - text: きのう手紙を書かない。
+            - text: きのう手紙を書いた。
+            - text: きのう手紙を書いて。
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Plain past of 教える
+          before: 教え
+          after: 。
+          accept:
+            - text: た
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Plain past of 聞く
+          before: 聞
+          after: 。
+          accept:
+            - text: いた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Plain past of 待つ
+          before: 待
+          after: 。
+          accept:
+            - text: った
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Plain past of 休む
+          before: 休
+          after: 。
+          accept:
+            - text: んだ
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Plain past of 返す
+          before: 返
+          after: 。
+          accept:
+            - text: した
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Plain past of 習う
+          before: 習
+          after: 。
+          accept:
+            - text: った
+      - key: type-11
+        type: fill_blank
+        payload:
+          prompt: Plain past of 呼ぶ
+          before: 呼
+          after: 。
+          accept:
+            - text: んだ
+      - key: type-12
+        type: fill_blank
+        payload:
+          prompt: Plain past of 覚える
+          before: 覚え
+          after: 。
+          accept:
+            - text: た
   - key: ja-en:n5:study:ato-de
     type: grammar
     title: 'after doing'
@@ -279,6 +393,186 @@ lessons:
                   item: ja:word:食べる:たべる,
                 }
           acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “After I did my homework, I played.”?
+          options:
+            - text: しゅくだいをするあとで、遊びました。
+            - text: 遊んだあとで、しゅくだいをしました。
+            - text: しゅくだいをしたあとで、遊びました。
+            - text: しゅくだいをしたまえに、遊びました。
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “After work, I meet a friend.”?
+          options:
+            - text: しごとあとで、ともだちに会います。
+            - text: しごとのあとで、ともだちに会います。
+            - text: しごとのまえに、ともだちに会います。
+            - text: ともだちのあとで、しごとに会います。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “After class, I asked the teacher a question.”?
+          options:
+            - text: じゅぎょうのあとで、せんせいに質問しました。
+            - text: じゅぎょうのまえに、せんせいに質問しました。
+            - text: じゅぎょうだあとで、せんせいに質問しました。
+            - text: せんせいのあとで、じゅぎょうに質問しました。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「シャワーをあびたあとで寝ます。」mean?
+          options:
+            - text: I take a shower after sleeping.
+            - text: I go to bed before taking a shower.
+            - text: I went to bed without a shower.
+            - text: I go to bed after taking a shower.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「テストのあとでなにをしましたか。」mean?
+          options:
+            - text: What did you do before the test?
+            - text: What was in the test?
+            - text: What will you do for the test?
+            - text: What did you do after the test?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before あとで?
+          options:
+            - text: the dictionary form (食べる)
+            - text: the て form (食べて)
+            - text: the plain past (食べた)
+            - text: the ます form (食べます)
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “after the lesson”?
+          options:
+            - text: じゅぎょうあとの
+            - text: じゅぎょうのあとで
+            - text: じゅぎょうのまえに
+            - text: じゅぎょうをあとで
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: After I cleaned, I rested.
+          before: そうじした
+          after: 、休みました。
+          accept:
+            - text: あとで
+            - text: 後で
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: After I read the newspaper, I go to work.
+          before: しんぶんを
+          after: あとで、会社へ行きます。
+          accept:
+            - text: 読んだ
+            - text: よんだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: After shopping, I drink coffee.
+          before: かいもの
+          after: あとで、コーヒーを飲みます。
+          accept:
+            - text: の
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: After my friend went home, I went to bed.
+          before: ともだちが
+          after: あとで、寝ました。
+          accept:
+            - text: 帰った
+            - text: かえった
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: After the movie, I went to a coffee shop.
+          answer:
+            text: 映画のあとで喫茶店へ行きました。
+            tiles:
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: の
+                base: の
+                reading: の
+              - surface: あとで
+                base: あとで
+                reading: あとで
+              - surface: 喫茶店
+                base: 喫茶店
+                reading: きっさてん
+                item: ja:word:喫茶店:きっさてん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きました
+                base: 行く
+                reading: いきました
+                item: ja:word:行く:いく
+          distractors:
+            - surface: まえに
+              base: まえに
+              reading: まえに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: After I study, I watch TV.
+          answer:
+            text: 勉強したあとでテレビを見ます。
+            tiles:
+              - surface: 勉強
+                base: 勉強
+                reading: べんきょう
+                item: ja:word:勉強:べんきょう
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: あとで
+                base: あとで
+                reading: あとで
+              - surface: テレビ
+                base: テレビ
+                reading: テレビ
+                item: ja:word:テレビ:テレビ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見ます
+                base: 見る
+                reading: みます
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:study:listening
     type: listening
     title: 'Listening'

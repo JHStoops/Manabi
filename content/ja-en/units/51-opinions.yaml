@@ -178,6 +178,173 @@ lessons:
               - { surface: 'と', base: 'と', reading: 'と' }
               - { surface: 'いいました', base: 'いいました', reading: 'いいました' }
           acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I think this is expensive.”?
+          options:
+            - text: これはたかいをおもいます。
+            - text: これはたかいだとおもいます。
+            - text: これはたかいとおもいます。
+            - text: これはたかいのおもいます。
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “I think that person is a teacher.”?
+          options:
+            - text: あのひとはせんせいとおもいます。
+            - text: あのひとはせんせいだとおもいます。
+            - text: あのひとはせんせいのおもいます。
+            - text: あのひとはせんせいをおもいます。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend said it was fun.”? (is fun)
+          options:
+            - text: ともだちはたのしいといいました。
+            - text: ともだちはたのしいをいいました。
+            - text: ともだちはたのしいだといいました。
+            - text: ともだちはたのしいにいいました。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「せんせいは来ないとおもいます。」mean?
+          options:
+            - text: I think the teacher will come.
+            - text: The teacher thinks I won't come.
+            - text: The teacher said not to come.
+            - text: I think the teacher won't come.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「どうおもいますか。」mean?
+          options:
+            - text: Who thinks so?
+            - text: What did you say?
+            - text: When is it?
+            - text: What do you think?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What must you add after a noun before と おもいます?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: です
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before と おもいます?
+          options:
+            - text: the ます form (行きます)
+            - text: the plain form (行く)
+            - text: the て form (行って)
+            - text: the polite past (行きました)
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I think the hotel is quiet.
+          before: ホテルはしずか
+          after: とおもいます。
+          accept:
+            - text: だ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I think this medicine is good.
+          before: このくすりはいい
+          after: おもいます。
+          accept:
+            - text: と
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My little sister said she won't eat.
+          before: 妹は食べない
+          after: いいました。
+          accept:
+            - text: と
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I think it is easy.
+          before: やさしいと
+          after: 。
+          accept:
+            - text: おもいます
+            - text: 思います
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I think the train is late.
+          answer:
+            text: 電車は遅いと思います。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 遅い
+                base: 遅い
+                reading: おそい
+                item: ja:word:遅い:おそい
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思います
+                base: 思う
+                reading: おもいます
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I think my father is busy.
+          answer:
+            text: 父は忙しいと思います。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 忙しい
+                base: 忙しい
+                reading: いそがしい
+                item: ja:word:忙しい:いそがしい
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思います
+                base: 思う
+                reading: おもいます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:opinions:listening
     type: listening
     title: 'Listening'

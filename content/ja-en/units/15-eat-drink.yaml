@@ -126,6 +126,217 @@ lessons:
           after: 。
           accept:
             - text: ます
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I drink coffee.”?
+          options:
+            - text: わたしはコーヒーを飲みません。
+            - text: わたしはコーヒーを食べます。
+            - text: わたしはコーヒーを飲みます。
+            - text: わたしはコーヒーを見ます。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend does not eat tomatoes.”?
+          options:
+            - text: ともだちはトマトを食べます。
+            - text: ともだちはトマトを食べません。
+            - text: ともだちはトマトを飲みません。
+            - text: ともだちはトマトを見ません。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「せんせいは来ますか。」mean?
+          options:
+            - text: Is the teacher coming?
+            - text: The teacher is not coming.
+            - text: The teacher is coming.
+            - text: Is the teacher going?
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「わたしはお酒を飲みません。」mean?
+          options:
+            - text: I drink alcohol.
+            - text: Do you drink alcohol?
+            - text: I don't buy alcohol.
+            - text: I don't drink alcohol.
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I read a magazine.
+          before: わたしはざっしを読み
+          after: 。
+          accept:
+            - text: ます
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I don't drink beer.
+          before: わたしはビールを飲み
+          after: 。
+          accept:
+            - text: ません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Do you drink black tea?
+          before: こうちゃを
+          after: か。
+          accept:
+            - text: 飲みます
+            - text: のみます
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am not going.
+          before: わたしは
+          after: 。
+          accept:
+            - text: 行きません
+            - text: いきません
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Do you watch the news?
+          before: ニュースを見ます
+          after: 。
+          accept:
+            - text: か
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't eat chocolate.
+          answer:
+            text: わたしはチョコレートを食べません。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: チョコレート
+                base: チョコレート
+                reading: チョコレート
+                item: ja:word:チョコレート:チョコレート
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べません
+                base: 食べる
+                reading: たべません
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: 飲みません
+              base: 飲む
+              reading: のみません
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The teacher reads a book.
+          answer:
+            text: せんせいは本を読みます。
+            tiles:
+              - surface: せんせい
+                base: せんせい
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みます
+                base: 読む
+                reading: よみます
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: 見ません
+              base: 見る
+              reading: みません
+              item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you drink water?
+          answer:
+            text: 水を飲みますか。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みます
+                base: 飲む
+                reading: のみます
+                item: ja:word:飲む:のむ
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My mother does not watch TV.
+          answer:
+            text: 母はテレビを見ません。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: は
+                base: は
+                reading: は
+              - surface: テレビ
+                base: テレビ
+                reading: テレビ
+                item: ja:word:テレビ:テレビ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見ません
+                base: 見る
+                reading: みません
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:eat-drink:words-3
     type: vocabulary
     title: 'Words 3'
@@ -186,6 +397,222 @@ lessons:
           before: ともだちはテレビ
           after: 見ます。
           accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I drink milk.”?
+          options:
+            - text: わたしはミルクは飲みますか。
+            - text: わたしはミルクを飲みます。
+            - text: わたしをミルクは飲みます。
+            - text: ミルクはわたしを飲みます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My father reads a magazine.”?
+          options:
+            - text: 父はざっしを読みます。
+            - text: 父をざっしは読みます。
+            - text: ざっしは父を読みます。
+            - text: 父はざっしを見ません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you eat fruit?”?
+          options:
+            - text: くだものを食べます。
+            - text: くだものを飲みますか。
+            - text: くだものを食べません。
+            - text: くだものを食べますか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「おべんとうを食べます。」mean?
+          options:
+            - text: I drink a boxed lunch.
+            - text: I look at a boxed lunch.
+            - text: I eat a boxed lunch.
+            - text: I don't eat a boxed lunch.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does を mark?
+          options:
+            - text: the person who does it
+            - text: the place where you do it
+            - text: the thing you eat, drink, read or watch
+            - text: a question
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which one is correct?
+          options:
+            - text: やさいの食べます。
+            - text: やさいを食べます。
+            - text: やさいか食べます。
+            - text: やさいよ食べます。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I eat eggs.
+          before: たまご
+          after: 食べます。
+          accept:
+            - text: を
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Mom reads a book.
+          before: おかあさんは本
+          after: 読みます。
+          accept:
+            - text: を
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I don't watch the news.
+          before: わたしはニュース
+          after: 見ません。
+          accept:
+            - text: を
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I eat sweets.
+          answer:
+            text: わたしはお菓子を食べます。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: お菓子
+                base: お菓子
+                reading: おかし
+                item: ja:word:お菓子:おかし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My friend drinks juice.
+          answer:
+            text: ともだちはジュースを飲みます。
+            tiles:
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: は
+                base: は
+                reading: は
+              - surface: ジュース
+                base: ジュース
+                reading: ジュース
+                item: ja:word:ジュース:ジュース
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みます
+                base: 飲む
+                reading: のみます
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The student reads the dictionary.
+          answer:
+            text: がくせいはじしょを読みます。
+            tiles:
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: じしょ
+                base: じしょ
+                reading: じしょ
+                item: ja:word:じしょ:じしょ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みます
+                base: 読む
+                reading: よみます
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I don't eat vegetables.
+          answer:
+            text: わたしは野菜を食べません。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 野菜
+                base: 野菜
+                reading: やさい
+                item: ja:word:野菜:やさい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べません
+                base: 食べる
+                reading: たべません
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:eat-drink:listening
     type: listening
     title: 'Listening'

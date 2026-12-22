@@ -185,6 +185,169 @@ lessons:
           after: 。
           accept:
             - text: ています
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “My father works at a bank.”?
+          options:
+            - text: 父はぎんこうで働きてください。
+            - text: 父はぎんこうで働きました。
+            - text: 父はぎんこうに働きて行きます。
+            - text: 父はぎんこうで働いています。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “What are you doing now?”?
+          options:
+            - text: いまなにをしましたか。
+            - text: いまなにをしてください。
+            - text: いまなにをしていますか。
+            - text: いまなにがありますか。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “I know that person.”?
+          options:
+            - text: あのひとを知ってください。
+            - text: あのひとを知っています。
+            - text: あのひとは知りません。
+            - text: あのひとを知りませんか。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「こどもが遊んでいます。」mean?
+          options:
+            - text: The children are playing.
+            - text: The children played.
+            - text: Let's play with the children.
+            - text: The children don't play.
+          correct: 0
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: What does「いま写真を見ています。」mean?
+          options:
+            - text: I am looking at photos now.
+            - text: I looked at the photos.
+            - text: Please look at the photos now.
+            - text: Where are the photos now?
+          correct: 0
+      - key: pick-12
+        type: choice
+        payload:
+          prompt: What does「バスを待っています。」mean?
+          options:
+            - text: I waited for the bus.
+            - text: Let's wait for the bus.
+            - text: Please wait for the bus.
+            - text: I am waiting for the bus.
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am waiting for my friend.
+          before: ともだちを待っ
+          after: います。
+          accept:
+            - text: て
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Are you listening to the teacher's talk?
+          before: せんせいの話を聞い
+          after: か。
+          accept:
+            - text: ています
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Mom is making dinner.
+          before: おかあさんはばんごはんを
+          after: います。
+          accept:
+            - text: 作って
+            - text: つくって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The students are singing.
+          before: がくせいは
+          after: います。
+          accept:
+            - text: 歌って
+            - text: うたって
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I am not sleeping.
+          before: わたしは寝て
+          after: 。
+          accept:
+            - text: いません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am reading a newspaper.
+          answer:
+            text: 新聞を読んでいます。
+            tiles:
+              - surface: 新聞
+                base: 新聞
+                reading: しんぶん
+                item: ja:word:新聞:しんぶん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: ください
+              base: ください
+              reading: ください
+              item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Where do you live?
+          answer:
+            text: どこに住んでいますか。
+            tiles:
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住んで
+                base: 住む
+                reading: すんで
+                item: ja:word:住む:すむ
+              - surface: います
+                base: いる
+                reading: います
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:right-now:listening
     type: listening
     title: 'Listening'

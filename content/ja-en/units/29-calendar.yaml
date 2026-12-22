@@ -182,6 +182,200 @@ lessons:
           before: 'あしたは'
           after: 'です。'
           accept: [{ text: '月曜日' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How do you read 四月?
+          options:
+            - text: よんがつ
+            - text: しがつ
+            - text: よがつ
+            - text: しげつ
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which day of the month is はつか?
+          options:
+            - text: the 20th
+            - text: the 8th
+            - text: the 2nd
+            - text: the 10th
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which day of the month is ついたち?
+          options:
+            - text: the 4th
+            - text: the 7th
+            - text: the 10th
+            - text: the 1st
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “My birthday is the third of May.”?
+          options:
+            - text: わたしのたんじょうびは三月五日です。
+            - text: わたしのたんじょうびは五月八日です。
+            - text: わたしのたんじょうびは五月三日です。
+            - text: わたしのたんじょうびは五月二日です。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「おとといは木曜日でした。」mean?
+          options:
+            - text: Yesterday was Thursday.
+            - text: The day after tomorrow is Thursday.
+            - text: The day before yesterday was Thursday.
+            - text: The day before yesterday was Wednesday.
+          correct: 2
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was Thursday yesterday.
+          before: きのうは
+          after: でした。
+          accept:
+            - text: 木曜日
+            - text: もくようび
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The day after tomorrow is Friday.
+          before: あさっては
+          after: です。
+          accept:
+            - text: 金曜日
+            - text: きんようび
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is the tenth of September today.
+          before: きょうは九月
+          after: です。
+          accept:
+            - text: 十日
+            - text: とおか
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: My birthday is in December.
+          before: わたしのたんじょうびは
+          after: です。
+          accept:
+            - text: 十二月
+            - text: じゅうにがつ
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: We play tennis on Sunday.
+          before: 日曜日
+          after: テニスをします。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Today is July fifth.
+          answer:
+            text: 今日は七月五日です。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 七月
+                base: 七月
+                reading: しちがつ
+              - surface: 五日
+                base: 五日
+                reading: いつか
+                item: ja:word:五日:いつか
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 六日
+              base: 六日
+              reading: むいか
+              item: ja:word:六日:むいか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I work from Monday to Friday.
+          answer:
+            text: 月曜日から金曜日まで働きます。
+            tiles:
+              - surface: 月曜日
+                base: 月曜日
+                reading: げつようび
+                item: ja:word:月曜日:げつようび
+              - surface: から
+                base: から
+                reading: から
+              - surface: 金曜日
+                base: 金曜日
+                reading: きんようび
+                item: ja:word:金曜日:きんようび
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 働きます
+                base: 働く
+                reading: はたらきます
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is tomorrow Saturday?
+          answer:
+            text: 明日は土曜日ですか。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: は
+                base: は
+                reading: は
+              - surface: 土曜日
+                base: 土曜日
+                reading: どようび
+                item: ja:word:土曜日:どようび
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:calendar:itsu-doushite
     type: grammar
     title: 'when, why, how'
@@ -274,6 +468,209 @@ lessons:
           before: ''
           after: 'テレビを見ますか。'
           accept: [{ text: 'どうして' }, { text: 'なぜ' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “When is your birthday?”?
+          options:
+            - text: たんじょうびはどこですか。
+            - text: たんじょうびはだれですか。
+            - text: たんじょうびはいつですか。
+            - text: たんじょうびはどうですか。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “How was the trip?”?
+          options:
+            - text: りょこうはいつでしたか。
+            - text: りょこうはどうでしたか。
+            - text: りょこうはどうですか。
+            - text: りょこうはだれでしたか。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “Why didn't you come yesterday?”?
+          options:
+            - text: きのうどうして来ませんでしたか。
+            - text: きのういつ来ませんでしたか。
+            - text: きのうどうして来ましたか。
+            - text: きのうどう来ませんでしたか。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「いつ日本へ来ましたか。」mean?
+          options:
+            - text: Why did you come to Japan?
+            - text: How did you come to Japan?
+            - text: When will you go to Japan?
+            - text: When did you come to Japan?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「どうして行きませんか。」mean?
+          options:
+            - text: When are you going?
+            - text: Where aren't you going?
+            - text: How was it?
+            - text: Why aren't you going?
+          correct: 3
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When did you buy that car?
+          before: ''
+          after: そのくるまを買いましたか。
+          accept:
+            - text: いつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: How was the movie?
+          before: 映画は
+          after: でしたか。
+          accept:
+            - text: どう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Why do you like cats?
+          before: ''
+          after: ねこが好きですか。
+          accept:
+            - text: どうして
+            - text: なぜ
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: When is the class?
+          before: じゅぎょうは
+          after: ですか。
+          accept:
+            - text: いつ
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: How is this umbrella? (offering it)
+          before: このかさは
+          after: ですか。
+          accept:
+            - text: どう
+            - text: いかが
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When do you go home?
+          answer:
+            text: いついえへ帰りますか。
+            tiles:
+              - surface: いつ
+                base: いつ
+                reading: いつ
+                item: ja:word:いつ:いつ
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 帰ります
+                base: 帰る
+                reading: かえります
+                item: ja:word:帰る:かえる
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: だれ
+              base: だれ
+              reading: だれ
+              item: ja:word:誰:だれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: How was lunch?
+          answer:
+            text: 昼御飯はどうでしたか。
+            tiles:
+              - surface: 昼御飯
+                base: 昼御飯
+                reading: ひるごはん
+                item: ja:word:昼御飯:ひるごはん
+              - surface: は
+                base: は
+                reading: は
+              - surface: どう
+                base: どう
+                reading: どう
+                item: ja:word:どう:どう
+              - surface: でした
+                base: でした
+                reading: でした
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: です
+              base: です
+              reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Why did you go to the hospital?
+          answer:
+            text: どうしてびょういんへ行きましたか。
+            tiles:
+              - surface: どうして
+                base: どうして
+                reading: どうして
+                item: ja:word:どうして:どうして
+              - surface: びょういん
+                base: びょういん
+                reading: びょういん
+                item: ja:word:病院:びょういん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きました
+                base: 行く
+                reading: いきました
+                item: ja:word:行く:いく
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
   - key: ja-en:n5:calendar:listening
     type: listening
     title: 'Listening'

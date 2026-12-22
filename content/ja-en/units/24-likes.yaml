@@ -186,6 +186,172 @@ lessons:
               - { surface: 'はなが', base: 'はなが', reading: 'はなが' }
               - { surface: 'あります', base: 'あります', reading: 'あります' }
           acceptedOrders: [[0, 1, 2]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The park is not quiet.”?
+          options:
+            - text: こうえんはしずかくないです。
+            - text: こうえんはしずかです。
+            - text: こうえんはしずかなじゃありません。
+            - text: こうえんはしずかじゃありません。
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a convenient bag.”?
+          options:
+            - text: べんりかばんです。
+            - text: べんりいかばんです。
+            - text: べんりなかばんです。
+            - text: べんりくかばんです。
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ゆうめいなこうえんです。」mean?
+          options:
+            - text: The park is not famous.
+            - text: It is a famous park.
+            - text: It is a quiet park.
+            - text: It was a famous park.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「この本はたいせつです。」mean?
+          options:
+            - text: This book is important.
+            - text: This book is convenient.
+            - text: This book is cheap.
+            - text: This book is not important.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “This room is pretty.”?
+          options:
+            - text: このへやはきれいです。
+            - text: このへやはきれいなです。
+            - text: このへやはきれくないです。
+            - text: このへやはきれいじゃありません。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is correct for “a pretty town”?
+          options:
+            - text: きれいまち
+            - text: きれいのまち
+            - text: きれいくまち
+            - text: きれいなまち
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word is a na-adjective?
+          options:
+            - text: たかい
+            - text: くらい
+            - text: しずか
+            - text: ちいさい
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is a lively town.
+          before: にぎやか
+          after: まちです。
+          accept:
+            - text: な
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That hotel is famous.
+          before: あのホテルは
+          after: です。
+          accept:
+            - text: ゆうめい
+            - text: 有名
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This dictionary is not convenient.
+          before: このじしょはべんり
+          after: ありません。
+          accept:
+            - text: じゃ
+            - text: では
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is an important photo.
+          before: ''
+          after: しゃしんです。
+          accept:
+            - text: たいせつな
+            - text: 大切な
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is a quiet room.
+          answer:
+            text: 静かな部屋です。
+            tiles:
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: な
+                base: な
+                reading: な
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That park is not pretty.
+          answer:
+            text: あの公園はきれいじゃありません。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: は
+                base: は
+                reading: は
+              - surface: きれい
+                base: きれい
+                reading: きれい
+                item: ja:word:きれい:きれい
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:likes:ga-suki
     type: grammar
     title: 'like and dislike'
@@ -321,6 +487,182 @@ lessons:
                 }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother likes flowers.”?
+          options:
+            - text: 母ははなが好きです。
+            - text: 母ははなを好きます。
+            - text: はなは母が好きです。
+            - text: 母ははながきらいです。
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't like coffee.”?
+          options:
+            - text: コーヒーが好きです。
+            - text: コーヒーが好きくないです。
+            - text: コーヒーを飲みません。
+            - text: コーヒーが好きじゃありません。
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you like movies?”?
+          options:
+            - text: 映画が好きです。
+            - text: 映画を見ますか。
+            - text: 映画が好きですか。
+            - text: 映画がきらいですか。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「ともだちはねこがだいすきです。」mean?
+          options:
+            - text: My friend dislikes cats.
+            - text: My friend loves cats.
+            - text: The cat loves my friend.
+            - text: My friend has a cat.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「なにが好きですか。」mean?
+          options:
+            - text: Who do you like?
+            - text: What do you like?
+            - text: What do you dislike?
+            - text: What is this?
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle marks the thing you like?
+          options:
+            - text: が
+            - text: を
+            - text: に
+            - text: の
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which phrase is the strongest?
+          options:
+            - text: 好きです
+            - text: きらいです
+            - text: 好きじゃありません
+            - text: だいすきです
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My father dislikes TV.
+          before: 父はテレビ
+          after: きらいです。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I love chocolate.
+          before: チョコレートが
+          after: です。
+          accept:
+            - text: だいすき
+            - text: 大好き
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I like this town.
+          before: このまちが
+          after: です。
+          accept:
+            - text: 好き
+            - text: すき
+            - text: 大好き
+            - text: だいすき
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I don't like alcohol.
+          before: お酒が好き
+          after: ありません。
+          accept:
+            - text: じゃ
+            - text: では
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My older brother likes cars.
+          answer:
+            text: 兄はくるまが好きです。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: は
+                base: は
+                reading: は
+              - surface: くるま
+                base: くるま
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do you like dogs?
+          answer:
+            text: いぬが好きですか。
+            tiles:
+              - surface: いぬ
+                base: いぬ
+                reading: いぬ
+                item: ja:word:いぬ:いぬ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:likes:wa-vs-ga
     type: grammar
     title: は or が
@@ -361,6 +703,235 @@ lessons:
           before: がっこうにせんせい
           after: います。
           accept: [{ text: が, tiles: [{ surface: が, base: が, reading: が }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher is the one who is coming.”?
+          options:
+            - text: せんせいは来ますか。
+            - text: せんせいが来ます。
+            - text: せんせいを来ます。
+            - text: せんせいに来ます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I dislike dogs.”?
+          options:
+            - text: わたしはいぬがきらいです。
+            - text: わたしがいぬはきらいです。
+            - text: いぬはわたしがきらいです。
+            - text: わたしはいぬをきらいです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Who is a doctor?”?
+          options:
+            - text: だれはいしゃですか。
+            - text: だれのいしゃですか。
+            - text: だれをいしゃですか。
+            - text: だれがいしゃですか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “That person is my friend.”?
+          options:
+            - text: あのひとをわたしのともだちです。
+            - text: あのひとにわたしのともだちです。
+            - text: あのひとはわたしのともだちです。
+            - text: あのひとでわたしのともだちです。
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「なにがありますか。」mean?
+          options:
+            - text: What is it?
+            - text: Where is it?
+            - text: What is there?
+            - text: Who is it?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which particle goes after a question word like だれ or なに at the start of
+            a sentence?
+          options:
+            - text: は
+            - text: が
+            - text: を
+            - text: の
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which particle marks the topic, “as for...”?
+          options:
+            - text: は
+            - text: が
+            - text: を
+            - text: に
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a park in the town.
+          before: まちにこうえん
+          after: あります。
+          accept:
+            - text: が
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As for me, I am a student.
+          before: わたし
+          after: がくせいです。
+          accept:
+            - text: は
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What do you like?
+          before: なに
+          after: 好きですか。
+          accept:
+            - text: が
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like this park.
+          answer:
+            text: わたしはこの公園が好きです。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is a cat on the desk.
+          answer:
+            text: 机の上にねこがいます。
+            tiles:
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ねこ
+                base: ねこ
+                reading: ねこ
+                item: ja:word:ねこ:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Who is in the room?
+          answer:
+            text: 部屋にだれがいますか。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: に
+                base: に
+                reading: に
+              - surface: だれ
+                base: だれ
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: います
+                base: いる
+                reading: います
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
   - key: ja-en:n5:likes:listening
     type: listening
     title: 'Listening'

@@ -98,6 +98,219 @@ lessons:
           before: わたしはえき
           after: います。
           accept: [{ text: に, tiles: [{ surface: に, base: に, reading: に }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to the bank.”?
+          options:
+            - text: わたしはぎんこうを行きます。
+            - text: わたしはぎんこうの行きます。
+            - text: ぎんこうはわたしへ行きます。
+            - text: わたしはぎんこうへ行きます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend comes to my house.”?
+          options:
+            - text: ともだちはわたしのいえを来ます。
+            - text: わたしはともだちのいえに来ます。
+            - text: ともだちはわたしのいえに来ます。
+            - text: ともだちはわたしのいえにいます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher is at school.”?
+          options:
+            - text: せんせいはがっこうへいます。
+            - text: せんせいはがっこうにいます。
+            - text: せんせいはがっこうをいます。
+            - text: せんせいはがっこうへ行きます。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「わたしはえきへ行きます。」mean?
+          options:
+            - text: I go to the station.
+            - text: I am at the station.
+            - text: I come from the station.
+            - text: I look at the station.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「おかあさんはだいどころにいます。」mean?
+          options:
+            - text: Mom is in the kitchen.
+            - text: Mom goes to the kitchen.
+            - text: This is Mom's kitchen.
+            - text: Mom is not in the kitchen.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How is the particle へ read in がっこうへ?
+          options:
+            - text: he
+            - text: ni
+            - text: wo
+            - text: e
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I go to Japan.
+          before: わたしはにほん
+          after: 行きます。
+          accept:
+            - text: へ
+            - text: に
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The dog is in the garden.
+          before: いぬはにわ
+          after: います。
+          accept:
+            - text: に
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The student comes to school.
+          before: がくせいはがっこう
+          after: 来ます。
+          accept:
+            - text: へ
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I go to the hospital.
+          answer:
+            text: わたしはびょういんへ行きます。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: びょういん
+                base: びょういん
+                reading: びょういん
+                item: ja:word:びょういん:びょういん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My father is at home.
+          answer:
+            text: 父はいえにいます。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: います
+                base: いる
+                reading: います
+                item: ja:word:居る:いる
+          distractors:
+            - surface: へ
+              base: へ
+              reading: へ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you go to the station?
+          answer:
+            text: えきへ行きますか。
+            tiles:
+              - surface: えき
+                base: えき
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The cat is in the kitchen.
+          answer:
+            text: ねこはだいどころにいます。
+            tiles:
+              - surface: ねこ
+                base: ねこ
+                reading: ねこ
+                item: ja:word:ねこ:ねこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: だいどころ
+                base: だいどころ
+                reading: だいどころ
+                item: ja:word:台所:だいどころ
+              - surface: に
+                base: に
+                reading: に
+              - surface: います
+                base: いる
+                reading: います
+                item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:getting-around:ni-vs-de
     type: grammar
     title: に or で
@@ -138,6 +351,222 @@ lessons:
           before: わたしはいえ
           after: パンを食べます。
           accept: [{ text: で, tiles: [{ surface: で, base: で, reading: で }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I read a book at school.”?
+          options:
+            - text: がっこうで本を読みます。
+            - text: がっこうに本を読みます。
+            - text: がっこうへ本を読みます。
+            - text: がっこうを本で読みます。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher is at the hospital.”?
+          options:
+            - text: せんせいはびょういんでいます。
+            - text: せんせいはびょういんをいます。
+            - text: せんせいはびょういんの行きます。
+            - text: せんせいはびょういんにいます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I drink tea in the garden.”?
+          options:
+            - text: にわにおちゃを飲みます。
+            - text: にわをおちゃで飲みます。
+            - text: にわでおちゃを飲みます。
+            - text: にわへおちゃを飲みます。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「だいどころで食べます。」mean?
+          options:
+            - text: I am in the kitchen.
+            - text: I eat in the kitchen.
+            - text: I go to the kitchen.
+            - text: I eat the kitchen.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which particle marks the place where you do something?
+          options:
+            - text: に
+            - text: で
+            - text: を
+            - text: へ
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which particle goes with います for “is at a place”?
+          options:
+            - text: に
+            - text: で
+            - text: を
+            - text: も
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I watch TV at home.
+          before: いえ
+          after: テレビを見ます。
+          accept:
+            - text: で
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Mom is in the garden.
+          before: おかあさんはにわ
+          after: います。
+          accept:
+            - text: に
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I drink coffee at the hotel.
+          before: ホテル
+          after: コーヒーを飲みます。
+          accept:
+            - text: で
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I eat a boxed lunch at school.
+          answer:
+            text: がっこうでお弁当を食べます。
+            tiles:
+              - surface: がっこう
+                base: がっこう
+                reading: がっこう
+                item: ja:word:がっこう:がっこう
+              - surface: で
+                base: で
+                reading: で
+              - surface: お弁当
+                base: お弁当
+                reading: おべんとう
+                item: ja:word:お弁当:おべんとう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My friend is at the station.
+          answer:
+            text: ともだちはえきにいます。
+            tiles:
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: は
+                base: は
+                reading: は
+              - surface: えき
+                base: えき
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: に
+                base: に
+                reading: に
+              - surface: います
+                base: いる
+                reading: います
+                item: ja:word:居る:いる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I read a magazine at the bank.
+          answer:
+            text: ぎんこうでざっしを読みます。
+            tiles:
+              - surface: ぎんこう
+                base: ぎんこう
+                reading: ぎんこう
+                item: ja:word:ぎんこう:ぎんこう
+              - surface: で
+                base: で
+                reading: で
+              - surface: ざっし
+                base: ざっし
+                reading: ざっし
+                item: ja:word:ざっし:ざっし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みます
+                base: 読む
+                reading: よみます
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The student is at the restaurant.
+          answer:
+            text: がくせいはレストランにいます。
+            tiles:
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: レストラン
+                base: レストラン
+                reading: レストラン
+                item: ja:word:レストラン:レストラン
+              - surface: に
+                base: に
+                reading: に
+              - surface: います
+                base: いる
+                reading: います
+                item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:getting-around:to-ya-mo
     type: grammar
     title: と, や and も
@@ -178,6 +607,213 @@ lessons:
           before: わたしはせんせい
           after: えきへ行きます。
           accept: [{ text: と, tiles: [{ surface: と, base: と, reading: と }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat bread and eggs.”? (only those)
+          options:
+            - text: パンやたまごを食べます。
+            - text: パンとたまごを食べます。
+            - text: パンもたまごです。
+            - text: パンのたまごを食べます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother is a teacher too.”?
+          options:
+            - text: 母もせんせいです。
+            - text: 母はせんせいです。
+            - text: 母とせんせいです。
+            - text: 母のせんせいです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to school with my friend.”?
+          options:
+            - text: ともだちもがっこうへ行きます。
+            - text: ともだちやがっこうへ行きます。
+            - text: ともだちのがっこうへ行きます。
+            - text: ともだちとがっこうへ行きます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「おちゃやコーヒーを飲みます。」mean?
+          options:
+            - text: I drink only tea.
+            - text: I drink tea too.
+            - text: I drink tea, coffee and so on.
+            - text: I drink tea with a friend.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「わたしもいぬが好きです。」mean?
+          options:
+            - text: I like only dogs.
+            - text: I like dogs and cats.
+            - text: I like dogs too.
+            - text: I don't like dogs.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which particle makes a complete list, “A and B”?
+          options:
+            - text: や
+            - text: と
+            - text: も
+            - text: の
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is my book too.
+          before: これ
+          after: わたしの本です。
+          accept:
+            - text: も
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I read a book and a magazine. (only those)
+          before: 本
+          after: ざっしを読みます。
+          accept:
+            - text: と
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I go home with my father.
+          before: 父
+          after: いえへ帰ります。
+          accept:
+            - text: と
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I drink water too.
+          answer:
+            text: わたしも水を飲みます。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: も
+                base: も
+                reading: も
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みます
+                base: 飲む
+                reading: のみます
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I eat fruit, vegetables and so on.
+          answer:
+            text: 果物や野菜を食べます。
+            tiles:
+              - surface: 果物
+                base: 果物
+                reading: くだもの
+                item: ja:word:果物:くだもの
+              - surface: や
+                base: や
+                reading: や
+              - surface: 野菜
+                base: 野菜
+                reading: やさい
+                item: ja:word:野菜:やさい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My older brother is a student too.
+          answer:
+            text: 兄もがくせいです。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: も
+                base: も
+                reading: も
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I eat with my family.
+          answer:
+            text: 家族と食べます。
+            tiles:
+              - surface: 家族
+                base: 家族
+                reading: かぞく
+                item: ja:word:家族:かぞく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
   - key: ja-en:n5:getting-around:listening
     type: listening
     title: 'Listening'

@@ -154,6 +154,120 @@ lessons:
           after: 。
           accept:
             - text: って
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which is the te-form of 引く?
+          options:
+            - text: 引って
+            - text: 引んで
+            - text: 引いて
+            - text: 引きて
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which is the te-form of 行く?
+          options:
+            - text: 行いて
+            - text: 行って
+            - text: 行きて
+            - text: 行んで
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which is the te-form of 来る?
+          options:
+            - text: 来て
+            - text: 来って
+            - text: 来いて
+            - text: 来んで
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which is the te-form of 待つ?
+          options:
+            - text: 待ちて
+            - text: 待いて
+            - text: 待んで
+            - text: 待って
+          correct: 3
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: 入れて is the te-form of which verb?
+          options:
+            - text: 要る
+            - text: 出す
+            - text: 見せる
+            - text: 入れる
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Te-form of 開ける
+          before: 開け
+          after: 。
+          accept:
+            - text: て
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Te-form of 押す
+          before: 押
+          after: 。
+          accept:
+            - text: して
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Te-form of 会う
+          before: 会
+          after: 。
+          accept:
+            - text: って
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Te-form of 休む
+          before: 休
+          after: 。
+          accept:
+            - text: んで
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Te-form of 働く
+          before: 働
+          after: 。
+          accept:
+            - text: いて
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Te-form of 貼る
+          before: 貼
+          after: 。
+          accept:
+            - text: って
+      - key: type-11
+        type: fill_blank
+        payload:
+          prompt: Te-form of 並ぶ
+          before: 並
+          after: 。
+          accept:
+            - text: んで
+      - key: type-12
+        type: fill_blank
+        payload:
+          prompt: Te-form of 見せる
+          before: 見せ
+          after: 。
+          accept:
+            - text: て
   - key: ja-en:n5:requests:words-3
     type: vocabulary
     title: 'Words 3'
@@ -285,6 +399,247 @@ lessons:
           after: 。
           accept:
             - text: ください
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Please wait here.”?
+          options:
+            - text: ここで待ってください。
+            - text: ここで待ちてください。
+            - text: ここで待ちます。
+            - text: ここで待ちませんか。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “Please close the window.”?
+          options:
+            - text: まどを開けてください。
+            - text: まどを閉めります。
+            - text: まどを閉めるください。
+            - text: まどを閉めてください。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「かさを貸してください。」mean?
+          options:
+            - text: Please return the umbrella.
+            - text: I will lend you an umbrella.
+            - text: Please lend me an umbrella.
+            - text: Please buy an umbrella.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「ここにきってを貼ってください。」mean?
+          options:
+            - text: Please buy a stamp here.
+            - text: Please put a stamp here.
+            - text: I put a stamp here.
+            - text: Where is the stamp?
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please show me the ticket.
+          before: きっぷを見せ
+          after: ください。
+          accept:
+            - text: て
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please return the book.
+          before: 本を
+          after: ください。
+          accept:
+            - text: 返して
+            - text: かえして
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please rest today.
+          before: きょうは休ん
+          after: ください。
+          accept:
+            - text: で
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please put the flowers in the vase.
+          before: かびんにはなを
+          after: ください。
+          accept:
+            - text: 入れて
+            - text: いれて
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Please come at eight.
+          before: 八時に来て
+          after: 。
+          accept:
+            - text: ください
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please open the window.
+          answer:
+            text: 窓を開けてください。
+            tiles:
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: を
+                base: を
+                reading: を
+              - surface: 開けて
+                base: 開ける
+                reading: あけて
+                item: ja:word:開ける:あける
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 閉めて
+              base: 閉める
+              reading: しめて
+              item: ja:word:閉める:しめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please stand here.
+          answer:
+            text: ここに立ってください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 立って
+                base: 立つ
+                reading: たって
+                item: ja:word:立つ:たつ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 立ちます
+              base: 立つ
+              reading: たちます
+              item: ja:word:立つ:たつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please put the bag on the desk.
+          answer:
+            text: 机の上にかばんを置いてください。
+            tiles:
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 置いて
+                base: 置く
+                reading: おいて
+                item: ja:word:置く:おく
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please buy bread and milk.
+          answer:
+            text: パンとミルクを買ってください。
+            tiles:
+              - surface: パン
+                base: パン
+                reading: パン
+                item: ja:word:パン:パン
+              - surface: と
+                base: と
+                reading: と
+              - surface: ミルク
+                base: ミルク
+                reading: ミルク
+                item: ja:word:ミルク:ミルク
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買って
+                base: 買う
+                reading: かって
+                item: ja:word:買う:かう
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:requests:listening
     type: listening
     title: 'Listening'

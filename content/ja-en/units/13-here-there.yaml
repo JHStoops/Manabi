@@ -129,6 +129,219 @@ lessons:
           before: 'ポストは'
           after: 'ですか。'
           accept: [{ text: 'どこ' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “The hospital is here.”?
+          options:
+            - text: びょういんはそこです。
+            - text: びょういんはあそこです。
+            - text: びょういんはここです。
+            - text: びょういんはどこですか。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Where is the kitchen?”?
+          options:
+            - text: だいどころはここですか。
+            - text: だいどころはどこですか。
+            - text: だいどころはなんですか。
+            - text: だいどころはだれですか。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「げんかんはあそこです。」mean?
+          options:
+            - text: The entrance hall is over there.
+            - text: The entrance hall is here.
+            - text: Where is the entrance hall?
+            - text: That is not the entrance hall.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「そこはわたしのアパートじゃありません。」mean?
+          options:
+            - text: This place is not my apartment.
+            - text: That place is my apartment.
+            - text: Is that place my apartment?
+            - text: That place is not my apartment.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You are standing in the garden. What do you say?
+          options:
+            - text: あそこはにわです。
+            - text: そこはにわです。
+            - text: どこはにわですか。
+            - text: ここはにわです。
+          correct: 3
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My house is over there.
+          before: わたしのいえは
+          after: です。
+          accept:
+            - text: あそこ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Where is your apartment?
+          before: あなたのアパートは
+          after: ですか。
+          accept:
+            - text: どこ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This place is the kitchen.
+          before: ''
+          after: はだいどころです。
+          accept:
+            - text: ここ
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: The garden is there (near you).
+          before: にわは
+          after: です。
+          accept:
+            - text: そこ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Where is the teacher?
+          answer:
+            text: せんせいはどこですか。
+            tiles:
+              - surface: せんせい
+                base: せんせい
+                reading: せんせい
+                item: ja:word:せんせい:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: だれ
+              base: だれ
+              reading: だれ
+              item: ja:word:誰:だれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This place is not a bank.
+          answer:
+            text: ここはぎんこうじゃありません。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ぎんこう
+                base: ぎんこう
+                reading: ぎんこう
+                item: ja:word:ぎんこう:ぎんこう
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          distractors:
+            - surface: どこ
+              base: どこ
+              reading: どこ
+              item: ja:word:どこ:どこ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bus is over there.
+          answer:
+            text: バスはあそこです。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: バス
+                item: ja:word:バス:バス
+              - surface: は
+                base: は
+                reading: は
+              - surface: あそこ
+                base: あそこ
+                reading: あそこ
+                item: ja:word:あそこ:あそこ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Where is my umbrella?
+          answer:
+            text: わたしのかさはどこですか。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: かさ
+                base: かさ
+                reading: かさ
+                item: ja:word:かさ:かさ
+              - surface: は
+                base: は
+                reading: は
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:here-there:listening
     type: listening
     title: 'Listening'

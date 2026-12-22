@@ -291,6 +291,32 @@ describeWithDb('lesson rounds API (FR-257)', () => {
     expect(new Set(sets.map((s) => [...s].sort().join())).size).toBe(3);
   });
 
+  it('repeats none of its own exercises over the rounds when it has 23', async () => {
+    const { courseId, lesson } = await seed();
+    const { userId, session } = await learner(courseId);
+    await sql(
+      `INSERT INTO lesson_progress (user_id, lesson_id, completed_at, best_accuracy)
+       VALUES ($1, $2, now(), 90), ($1, $3, now(), 90)`,
+      [userId, lesson.v0, lesson.v],
+    );
+    await author(lesson.g, [
+      ...Array.from({ length: 10 }, (_, i): [string, object] => ['choice', choice(`c${i}`)]),
+      ...Array.from({ length: 13 }, (_, i): [string, object] => ['fill_blank', fillBlank(`f${i}`)]),
+    ]);
+    const sets: string[][] = [];
+    for (let i = 0; i < 3; i++) {
+      const round = await start(lesson.g, session);
+      sets.push(
+        round.exercises.map((e) => String(e.payload.prompt)).filter((p) => /^[cf]\d+$/.test(p)),
+      );
+      await complete(round, session);
+    }
+    // 10 of its own first, then room for 3 and 4 earlier ones.
+    expect(sets.map((s) => s.length)).toEqual([10, 7, 6]);
+    expect(new Set(sets.flat()).size).toBe(23);
+    expect(sets[0]!.every((p) => p.startsWith('c'))).toBe(true);
+  });
+
   it('never ends the first round on teaching cards, also when no taught word uses the kanji', async () => {
     const { courseId, lesson } = await seed();
     const { userId, session } = await learner(courseId);
