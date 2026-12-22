@@ -1,0 +1,1193 @@
+# N3 unit 24 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:money
+section: ja-en:n3-2
+title: At the bank
+status: published
+lessons:
+  - key: ja-en:n3:money:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:税:ぜい
+      - ja:word:税金:ぜいきん
+      - ja:word:貯金:ちょきん
+      - ja:word:両替:りょうがえ
+      - ja:word:硬貨:こうか
+      - ja:word:財産:ざいさん
+      - ja:word:金庫:きんこ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合格
+              match: passing an exam
+              item: ja:word:合格:ごうかく
+            - term: 答案
+              match: answer sheet
+              item: ja:word:答案:とうあん
+            - term: 解く
+              match: to solve
+              item: ja:word:解く:とく
+            - term: 解ける
+              match: to be solved
+              item: ja:word:解ける:とける
+            - term: 問い
+              match: question
+              item: ja:word:問い:とい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ミス
+              match: mistake
+              item: ja:word:ミス:ミス
+            - term: 覚悟
+              match: being ready for the worst
+              item: ja:word:覚悟:かくご
+            - term: 失望
+              match: disappointment
+              item: ja:word:失望:しつぼう
+            - term: がっかり
+              match: feeling let down
+              item: ja:word:がっかり:がっかり
+            - term: 頼る
+              match: to rely on
+              item: ja:word:頼る:たよる
+  - key: ja-en:n3:money:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:金:かね
+      - ja:word:金銭:きんせん
+      - ja:word:費用:ひよう
+      - ja:word:支出:ししゅつ
+      - ja:word:銀:ぎん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 数字
+              match: number, digit
+              item: ja:word:数字:すうじ
+            - term: 計算
+              match: calculation
+              item: ja:word:計算:けいさん
+            - term: 集中
+              match: concentration
+              item: ja:word:集中:しゅうちゅう
+            - term: 努力
+              match: effort
+              item: ja:word:努力:どりょく
+            - term: 進学
+              match: going on to higher school
+              item: ja:word:進学:しんがく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真剣
+              match: serious, earnest
+              item: ja:word:真剣:しんけん
+            - term: 必死
+              match: desperate, frantic
+              item: ja:word:必死:ひっし
+            - term: 参加
+              match: taking part
+              item: ja:word:参加:さんか
+            - term: 単語
+              match: word
+              item: ja:word:単語:たんご
+            - term: 動詞
+              match: verb
+              item: ja:word:動詞:どうし
+  - key: ja-en:n3:money:ni-kurabete
+    type: grammar
+    title: 'Compared with: に比べて'
+    status: published
+    items:
+      - ja:grammar:ni-kurabete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Compared with last year, it is cold.”?
+          options:
+            - text: 去年を比べて寒いです。
+            - text: 去年に比べて寒いです。
+            - text: 去年が比べて寒いです。
+            - text: 去年で比べて寒いです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This shop is cheap compared with others.”?
+          options:
+            - text: この店はほかの店の比べて安いです。
+            - text: この店はほかの店に比べて安いです。
+            - text: この店はほかの店に比べる安いです。
+            - text: この店はほかの店を比べて安いです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Compared with my brother, I am short.”?
+          options:
+            - text: 兄と比べる、私は背が低いです。
+            - text: 兄が比べて、私は背が低いです。
+            - text: 兄に比べて、私は背が低いです。
+            - text: 兄の比べて、私は背が低いです。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「町に比べて、ここは静かです。」mean?
+          options:
+            - text: The town is quieter than here.
+            - text: Both the town and here are quiet.
+            - text: It is quiet here because it is a town.
+            - text: It is quiet here compared with the town.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「前に比べて、上手になりましたね。」mean?
+          options:
+            - text: You were better before.
+            - text: You were good from the start.
+            - text: You have got better than before.
+            - text: You will be good soon.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「収入に比べて、支出が多いです。」mean?
+          options:
+            - text: The income is larger than the spending.
+            - text: The spending and the income are the same.
+            - text: There is no income.
+            - text: The spending is large compared with the income.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one can also be used for に比べて?
+          options:
+            - text: を比べて
+            - text: が比べて
+            - text: へ比べて
+            - text: と比べて
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is close to 「電車に比べてバスは遅い」?
+          options:
+            - text: バスより電車のほうが遅い
+            - text: 電車もバスも遅い
+            - text: 電車よりバスのほうが遅い
+            - text: 電車だけが遅い
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes after a verb before に比べて?
+          options:
+            - text: を
+            - text: の
+            - text: が
+            - text: も
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「昨日＿、今日は暖かいです。」
+          options:
+            - text: に応じて
+            - text: に比べて
+            - text: に関して
+            - text: にあたって
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Compared with coffee, tea is cheap.
+          before: コーヒーに
+          after: 、お茶は安いです。
+          accept:
+            - text: 比べて
+            - text: くらべて
+            - text: 比べると
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Compared with winter, there are many customers in summer.
+          before: 冬
+          after: 比べて、夏は客が多いです。
+          accept:
+            - text: に
+            - text: と
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Compared with English, Japanese is difficult for me.
+          before: 英語
+          after: 、日本語は私には難しいです。
+          accept:
+            - text: に比べて
+            - text: と比べて
+            - text: に比べると
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Walking takes time compared with going by bus.
+          before: バスで行く
+          after: に比べて、歩くと時間がかかります。
+          accept:
+            - text: の
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Compared with ten years ago, there are many cars.
+          before: 十年前に
+          after: 、車が多いです。
+          accept:
+            - text: 比べて
+            - text: くらべて
+            - text: 比べると
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My room is small compared with my sister's.
+          before: 私の部屋は姉の部屋に
+          after: 狭いです。
+          accept:
+            - text: 比べて
+            - text: くらべて
+            - text: 比べると
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Compared with men, women live longer.
+          before: 男の人
+          after: 、女の人は長く生きます。
+          accept:
+            - text: に比べて
+            - text: と比べて
+            - text: に比べると
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This is easy compared with the last exam.
+          before: 前の試験
+          after: 、これは簡単です。
+          accept:
+            - text: に比べて
+            - text: と比べて
+            - text: に比べると
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Compared with gold, this is cheap.
+          answer:
+            text: 金に比べてこれは安いです。
+            tiles:
+              - surface: 金
+                base: 金
+                reading: きん
+                item: ja:word:金:かね
+              - surface: に
+                base: に
+                reading: に
+              - surface: 比べて
+                base: 比べる
+                reading: くらべて
+                item: ja:word:比べる:くらべる
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Compared with last month, I spent little.
+          answer:
+            text: 先月に比べてあまりお金を使いませんでした。
+            tiles:
+              - surface: 先月
+                base: 先月
+                reading: せんげつ
+                item: ja:word:先月:せんげつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 比べて
+                base: 比べる
+                reading: くらべて
+                item: ja:word:比べる:くらべる
+              - surface: あまり
+                base: あまり
+                reading: あまり
+                item: ja:word:あまり:あまり
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使いません
+                base: 使う
+                reading: つかいません
+                item: ja:word:使う:つかう
+              - surface: でした
+                base: です
+                reading: でした
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The town has become quiet compared with before.
+          answer:
+            text: 前に比べて町は静かになりました。
+            tiles:
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 比べて
+                base: 比べる
+                reading: くらべて
+                item: ja:word:比べる:くらべる
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My father is strict compared with my mother.
+          answer:
+            text: 父は母に比べて厳しいです。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: 比べて
+                base: 比べる
+                reading: くらべて
+                item: ja:word:比べる:くらべる
+              - surface: 厳しい
+                base: 厳しい
+                reading: きびしい
+                item: ja:word:厳しい:きびしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The tax is high compared with other countries.
+          answer:
+            text: ほかの国に比べて税金が高いです。
+            tiles:
+              - surface: ほか
+                base: ほか
+                reading: ほか
+                item: ja:word:ほか:ほか
+              - surface: の
+                base: の
+                reading: の
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: に
+                base: に
+                reading: に
+              - surface: 比べて
+                base: 比べる
+                reading: くらべて
+                item: ja:word:比べる:くらべる
+              - surface: 税金
+                base: 税金
+                reading: ぜいきん
+                item: ja:word:税金:ぜいきん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n3:money:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:寄付:きふ
+      - ja:word:株:かぶ
+      - ja:word:金融:きんゆう
+      - ja:word:物価:ぶっか
+      - ja:word:請求:せいきゅう
+      - ja:word:金:きん
+      - ja:word:余裕:よゆう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 留学
+              match: studying abroad
+              item: ja:word:留学:りゅうがく
+            - term: 専攻
+              match: major (subject)
+              item: ja:word:専攻:せんこう
+            - term: 奨学金
+              match: scholarship
+              item: ja:word:奨学金:しょうがくきん
+            - term: 上達
+              match: getting better at
+              item: ja:word:上達:じょうたつ
+            - term: たとえ
+              match: even if
+              item: ja:word:たとえ:たとえ
+  - key: ja-en:n3:money:kanji-1
+    type: kanji
+    title: Kanji 妻 両 財 求 付
+    status: published
+    items:
+      - ja:kanji:妻
+      - ja:kanji:両
+      - ja:kanji:財
+      - ja:kanji:求
+      - ja:kanji:付
+  - key: ja-en:n3:money:ni-kagiru
+    type: grammar
+    title: 'There is nothing like: に限る'
+    status: published
+    items:
+      - ja:grammar:ni-kagiru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In summer there is nothing like cold beer.”?
+          options:
+            - text: 夏は冷たいビールを限ります。
+            - text: 夏は冷たいビールに限ります。
+            - text: 夏は冷たいビールが限ります。
+            - text: 夏は冷たいビールの限ります。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When you are tired, sleeping is best.”?
+          options:
+            - text: 疲れた時は寝てに限ります。
+            - text: 疲れた時は寝たに限ります。
+            - text: 疲れた時は寝るに限ります。
+            - text: 疲れた時は寝を限ります。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “For fish, fresh is best.”?
+          options:
+            - text: 魚は新しいのに限ります。
+            - text: 魚は新しくに限ります。
+            - text: 魚は新しいを限ります。
+            - text: 魚は新しいとは限ります。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「旅行は秋に限る。」mean?
+          options:
+            - text: Autumn is the best time for a trip.
+            - text: You may travel only in autumn.
+            - text: I cannot travel in autumn.
+            - text: Trips are expensive in autumn.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「風邪の時は、家で休むに限る。」mean?
+          options:
+            - text: You catch a cold when you rest at home.
+            - text: You do not have to rest when you have a cold.
+            - text: You may not rest at home with a cold.
+            - text: When you have a cold, it is best to rest at home.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「今日は子供に限り、無料です。」mean?
+          options:
+            - text: Today children are not allowed in.
+            - text: Today it is best to bring children.
+            - text: Today everyone gets in free.
+            - text: Today it is free for children only.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means “limited to”?
+          options:
+            - text: に関し
+            - text: に比べ
+            - text: に対し
+            - text: に限り
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In 「A は B に限る」, what does the speaker think of B?
+          options:
+            - text: It is not enough.
+            - text: It is impossible.
+            - text: It is the best.
+            - text: It is the same as A.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the difference from とは限らない?
+          options:
+            - text: They mean the same.
+            - text: に限る is “the best”; とは限らない is “not always”.
+            - text: に限る is a question; とは限らない is an order.
+            - text: に限る is the past of とは限らない.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: It is a cold night. What do you say?
+          options:
+            - text: 寒い夜はおふろとは限らないね。
+            - text: 寒い夜はおふろに比べるね。
+            - text: 寒い夜はおふろに限るね。
+            - text: 寒い夜はおふろに関するね。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: For breakfast, there is nothing like rice.
+          before: 朝ご飯は、ご飯
+          after: 限ります。
+          accept:
+            - text: に
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When you do not know, asking is best. (use 聞く)
+          before: 分からない時は、
+          after: に限ります。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In winter, hot soup is best.
+          before: 冬は熱いスープに
+          after: 。
+          accept:
+            - text: 限ります
+            - text: 限る
+            - text: かぎります
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: On a hot day, swimming is best. (use 泳ぐ)
+          before: 暑い日は
+          after: に限ります。
+          accept:
+            - text: 泳ぐ
+            - text: およぐ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: For women only, it is half price today.
+          before: 今日は女の人
+          after: 、半分のお金で入れます。
+          accept:
+            - text: に限り
+            - text: に限って
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: For a trip, there is nothing like the train.
+          before: 旅行は電車
+          after: 。
+          accept:
+            - text: に限ります
+            - text: に限る
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: On such a day, not going out is best. (use 出かける)
+          before: こんな日は、
+          after: に限ります。
+          accept:
+            - text: 出かけない
+            - text: でかけない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: For bread, there is nothing like fresh-baked.
+          before: パンは焼きたてに
+          after: 。
+          accept:
+            - text: 限ります
+            - text: 限る
+            - text: かぎります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In summer, there is nothing like the sea.
+          answer:
+            text: 夏は海に限ります。
+            tiles:
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限ります
+                base: 限る
+                reading: かぎります
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: For cherry blossoms, this park is the best.
+          answer:
+            text: 桜はこの公園に限ります。
+            tiles:
+              - surface: 桜
+                base: 桜
+                reading: さくら
+                item: ja:word:桜:さくら
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限ります
+                base: 限る
+                reading: かぎります
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When you are tired, a bath is best.
+          answer:
+            text: 疲れた時はおふろに限ります。
+            tiles:
+              - surface: 疲れた
+                base: 疲れる
+                reading: つかれた
+                item: ja:word:疲れる:つかれる
+              - surface: 時
+                base: 時
+                reading: とき
+                item: ja:word:時:とき
+              - surface: は
+                base: は
+                reading: は
+              - surface: おふろ
+                base: おふろ
+                reading: おふろ
+                item: ja:word:お風呂:おふろ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限ります
+                base: 限る
+                reading: かぎります
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: For sake, a cold one is best.
+          answer:
+            text: お酒は冷たいのに限ります。
+            tiles:
+              - surface: お酒
+                base: お酒
+                reading: おさけ
+                item: ja:word:お酒:おさけ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 冷たい
+                base: 冷たい
+                reading: つめたい
+                item: ja:word:冷たい:つめたい
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 限ります
+                base: 限る
+                reading: かぎります
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: For a cold, sleeping early is best.
+          answer:
+            text: 風邪には早く寝るに限ります。
+            tiles:
+              - surface: 風邪
+                base: 風邪
+                reading: かぜ
+                item: ja:word:風邪:かぜ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 限ります
+                base: 限る
+                reading: かぎります
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:money:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:money:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 企業
+              match: company, enterprise
+              item: ja:word:企業:きぎょう
+            - term: 商売
+              match: trade, business
+              item: ja:word:商売:しょうばい
+            - term: 商人
+              match: merchant
+              item: ja:word:商人:しょうにん
+            - term: 経営
+              match: running a business
+              item: ja:word:経営:けいえい
+            - term: 利益
+              match: profit
+              item: ja:word:利益:りえき
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you do before a trip abroad? 「お金を＿します。」
+          options:
+            - text: 請求
+            - text: 寄付
+            - text: 支出
+            - text: 両替
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「毎月、貯金しています。」mean?
+          options:
+            - text: I pay taxes every month.
+            - text: I save money every month.
+            - text: I give money every month.
+            - text: I spend a lot every month.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 損
+              match: loss
+              item: ja:word:損:そん
+            - term: 損害
+              match: damage
+              item: ja:word:損害:そんがい
+            - term: 扱う
+              match: to handle
+              item: ja:word:扱う:あつかう
+            - term: 輸出
+              match: export
+              item: ja:word:輸出:ゆしゅつ
+            - term: 輸入
+              match: import
+              item: ja:word:輸入:ゆにゅう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「時間に余裕があります。」mean?
+          options:
+            - text: There is no time.
+            - text: It is time to go.
+            - text: The time is wrong.
+            - text: There is time to spare.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Compared with last year, prices are high.
+          before: 去年
+          after: 、物価が高いです。
+          accept:
+            - text: に比べて
+            - text: と比べて
+            - text: に比べると
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 需要
+              match: demand
+              item: ja:word:需要:じゅよう
+            - term: 供給
+              match: supply
+              item: ja:word:供給:きょうきゅう
+            - term: 消費
+              match: consumption
+              item: ja:word:消費:しょうひ
+            - term: 製品
+              match: product
+              item: ja:word:製品:せいひん
+            - term: 製造
+              match: manufacturing
+              item: ja:word:製造:せいぞう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For saving, putting it in the bank is best. (use 預ける)
+          before: お金は銀行に
+          after: に限ります。
+          accept:
+            - text: 預ける
+            - text: あずける
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where do you keep something valuable?
+          options:
+            - text: 硬貨
+            - text: 金庫
+            - text: 株
+            - text: 税
+          correct: 1
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 支店
+              match: branch office
+              item: ja:word:支店:してん
+            - term: 会員
+              match: member
+              item: ja:word:会員:かいいん
+            - term: 組合
+              match: union
+              item: ja:word:組合:くみあい
+            - term: 破産
+              match: bankruptcy
+              item: ja:word:破産:はさん
+            - term: 借金
+              match: debt
+              item: ja:word:借金:しゃっきん
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「費用はいくらですか。」ask?
+          options:
+            - text: how much it costs
+            - text: how much you earn
+            - text: how much you gave
+            - text: how much you have
+          correct: 0
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I gave money to the hospital.
+          answer:
+            text: 病院にお金を寄付しました。
+            tiles:
+              - surface: 病院
+                base: 病院
+                reading: びょういん
+                item: ja:word:病院:びょういん
+              - surface: に
+                base: に
+                reading: に
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 寄付しました
+                base: 寄付する
+                reading: きふしました
+                item: ja:word:寄付:きふ
+          distractors:
+            - surface: 金融
+              base: 金融
+              reading: きんゆう
+              item: ja:word:金融:きんゆう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 景気
+              match: business conditions
+              item: ja:word:景気:けいき
+            - term: 保証
+              match: guarantee
+              item: ja:word:保証:ほしょう
+            - term: 議論
+              match: discussion, argument
+              item: ja:word:議論:ぎろん
+            - term: 提案
+              match: proposal
+              item: ja:word:提案:ていあん
+            - term: 案
+              match: idea, plan
+              item: ja:word:案:あん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I paid the tax yesterday.
+          answer:
+            text: 昨日税金を払いました。
+            tiles:
+              - surface: 昨日
+                base: 昨日
+                reading: きのう
+                item: ja:word:昨日:きのう
+              - surface: 税金
+                base: 税金
+                reading: ぜいきん
+                item: ja:word:税金:ぜいきん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 払いました
+                base: 払う
+                reading: はらいました
+                item: ja:word:払う:はらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “coin”?
+          answerLanguage: target
+          accept:
+            - text: 硬貨
+            - text: こうか
+            - text: コイン
