@@ -1,0 +1,1579 @@
+# N2 unit 76 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:clear-and-vague
+section: ja-en:n2-5
+title: Clear and vague
+status: published
+lessons:
+  - key: ja-en:n2:clear-and-vague:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:あいまい:あいまい
+      - ja:word:正味:しょうみ
+      - ja:word:本来:ほんらい
+      - ja:word:もともと:もともと
+      - ja:word:現に:げんに
+      - ja:word:一応:いちおう
+      - ja:word:形式:けいしき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 長所
+              match: strong point
+              item: ja:word:長所:ちょうしょ
+            - term: 短所
+              match: shortcoming
+              item: ja:word:短所:たんしょ
+            - term: 弱点
+              match: weak point
+              item: ja:word:弱点:じゃくてん
+            - term: 長短
+              match: good and bad points
+              item: ja:word:長短:ちょうたん
+            - term: 的確
+              match: precise
+              item: ja:word:的確:てきかく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: でたらめ
+              match: nonsense
+              item: ja:word:でたらめ:でたらめ
+            - term: めちゃくちゃ
+              match: absurd, messed up
+              item: ja:word:めちゃくちゃ:めちゃくちゃ
+            - term: おおざっぱ
+              match: rough, broad
+              item: ja:word:おおざっぱ:おおざっぱ
+            - term: 手頃
+              match: reasonable, handy
+              item: ja:word:手頃:てごろ
+            - term: 最悪
+              match: the worst
+              item: ja:word:最悪:さいあく
+  - key: ja-en:n2:clear-and-vague:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:一通り:ひととおり
+      - ja:word:なんとなく:なんとなく
+      - ja:word:見慣れる:みなれる
+      - ja:word:見直す:みなおす
+      - ja:word:まれ:まれ
+      - ja:word:ところどころ:ところどころ
+      - ja:word:やっぱり:やっぱり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 妥当
+              match: appropriate
+              item: ja:word:妥当:だとう
+            - term: 例える
+              match: to compare to, to liken
+              item: ja:word:例える:たとえる
+            - term: 合理
+              match: rationality
+              item: ja:word:合理:ごうり
+            - term: 強引
+              match: pushy, forcible
+              item: ja:word:強引:ごういん
+            - term: 平凡
+              match: ordinary
+              item: ja:word:平凡:へいぼん
+  - key: ja-en:n2:clear-and-vague:mottomo
+    type: grammar
+    title: 'Although, mind you: もっとも'
+    status: published
+    items:
+      - ja:grammar:mottomo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like sport. Mind you, I only watch it.”?
+          options:
+            - text: スポーツが好きだ。もっとも、見るだけだが。
+            - text: スポーツが好きだ。そのため、見るだけだが。
+            - text: スポーツが好きだ。ゆえに、見るだけだが。
+            - text: スポーツが好きだ。すると、見るだけだが。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We are open every day. Closed on Mondays, though.”?
+          options:
+            - text: 毎日開いている。だから、月曜日は休みだが。
+            - text: 毎日開いている。もっとも、月曜日は休みだが。
+            - text: 毎日開いている。それで、月曜日は休みだが。
+            - text: 毎日開いている。つまり、月曜日は休みだが。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I can cook. Only eggs, though.”?
+          options:
+            - text: 料理ができる。なぜなら、卵だけだけど。
+            - text: 料理ができる。もっとも、卵だけだけど。
+            - text: 料理ができる。または、卵だけだけど。
+            - text: 料理ができる。それから、卵だけだけど。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「明日行きます。もっとも、雨なら行きませんが。」mean?
+          options:
+            - text: I will go tomorrow. Not if it rains, though.
+            - text: I will go tomorrow, because it will rain.
+            - text: I will go tomorrow, even in the rain.
+            - text: It is most likely that I will go in the rain.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「君が怒るのはもっともだ。」mean?
+          options:
+            - text: You are the angriest of all.
+            - text: You should not be angry.
+            - text: It is natural that you are angry.
+            - text: You are angry most of the time.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「もっとも、これは私の考えですが。」mean?
+          options:
+            - text: This is the best idea of all.
+            - text: Mind you, this is only my opinion.
+            - text: This is why I think so.
+            - text: I do not think so any more.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does もっとも do after a statement?
+          options:
+            - text: gives its reason
+            - text: says it again
+            - text: gives its result
+            - text: adds a limit to it
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is 最も different?
+          options:
+            - text: It means “mind you”.
+            - text: It means “the most”, as in 最も高い山.
+            - text: It means “however” in rules.
+            - text: It is the same word.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which words often end the sentence?
+          options:
+            - text: から, ので
+            - text: が, けど
+            - text: なさい
+            - text: ましょう
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You say that you speak five languages, but only a little. What do you say?
+          options:
+            - text: 五つの言葉が話せます。もっとも、少しだけですが。
+            - text: 五つの言葉が話せます。そのうえ、少しだけですが。
+            - text: 五つの言葉が話せます。ゆえに、少しだけですが。
+            - text: 五つの言葉が話せます。すると、少しだけですが。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a car. It does not run, though.
+          before: 車を持っている。
+          after: 、動かないが。
+          accept:
+            - text: もっとも
+            - text: もっとも、
+            - text: 尤も
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Everyone came. One was late, though. (use 遅れる)
+          before: 全員来た。もっとも、一人は
+          after: が。
+          accept:
+            - text: 遅れた
+            - text: おくれた
+            - text: 遅れてきた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like cats. I do not have one, though. (use 飼う)
+          before: 猫が好きだ。もっとも、
+          after: いないが。
+          accept:
+            - text: 飼って
+            - text: かって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is cheap. It is not good, though. (use よくない)
+          before: 安い。もっとも、
+          after: が。
+          accept:
+            - text: よくない
+            - text: 良くない
+            - text: おいしくない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is natural that they said so.
+          before: 彼がそう言うのも
+          after: だ。
+          accept:
+            - text: もっとも
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I can swim. Only ten meters, though. (use だけ)
+          before: 泳げます。もっとも、十メートル
+          after: ですが。
+          accept:
+            - text: だけ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I will buy it. If I have the money, that is. (use ある)
+          before: 買います。もっとも、お金が
+          after: ばの話ですが。
+          accept:
+            - text: あれ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They are strict. Only with themselves, though. (use 自分)
+          before: 彼は厳しい。もっとも、
+          after: にだけだが。
+          accept:
+            - text: 自分
+            - text: じぶん
+            - text: 自分自身
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Nobody was at home, though.
+          answer:
+            text: もっとも家には誰もいなかったが。
+            tiles:
+              - surface: もっとも
+                base: もっとも
+                reading: もっとも
+                item: ja:word:最も:もっとも
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: いなかった
+                base: いる
+                reading: いなかった
+                item: ja:word:居る:いる
+              - surface: が
+                base: が
+                reading: が
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have not read it all, though.
+          answer:
+            text: もっとも全部は読んでいないが。
+            tiles:
+              - surface: もっとも
+                base: もっとも
+                reading: もっとも
+                item: ja:word:最も:もっとも
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 読んでいない
+                base: 読む
+                reading: よんでいない
+                item: ja:word:読む:よむ
+              - surface: が
+                base: が
+                reading: が
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is an old story, though.
+          answer:
+            text: もっとも古い話だが。
+            tiles:
+              - surface: もっとも
+                base: もっとも
+                reading: もっとも
+                item: ja:word:最も:もっとも
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: が
+                base: が
+                reading: が
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not know if it is true, though.
+          answer:
+            text: もっとも本当かどうか分かりませんが。
+            tiles:
+              - surface: もっとも
+                base: もっとも
+                reading: もっとも
+                item: ja:word:最も:もっとも
+              - surface: 本当
+                base: 本当
+                reading: ほんとう
+                item: ja:word:ほんとう:ほんとう
+              - surface: か
+                base: か
+                reading: か
+              - surface: どうか
+                base: どうか
+                reading: どうか
+                item: ja:word:どうか:どうか
+              - surface: 分かりません
+                base: 分かる
+                reading: わかりません
+                item: ja:word:分かる:わかる
+              - surface: が
+                base: が
+                reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is only a dream, though.
+          answer:
+            text: もっともただの夢ですが。
+            tiles:
+              - surface: もっとも
+                base: もっとも
+                reading: もっとも
+                item: ja:word:最も:もっとも
+              - surface: ただ
+                base: ただ
+                reading: ただ
+                item: ja:word:ただ:ただ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: です
+                base: です
+                reading: です
+              - surface: が
+                base: が
+                reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:clear-and-vague:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:普及:ふきゅう
+      - ja:word:一定:いってい
+      - ja:word:一流:いちりゅう
+      - ja:word:成立:せいりつ
+      - ja:word:あてはまる:あてはまる
+      - ja:word:あてはめる:あてはめる
+      - ja:word:系統:けいとう
+      - ja:word:御殿:ごてん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 特殊
+              match: special, unusual
+              item: ja:word:特殊:とくしゅ
+            - term: 特色
+              match: feature
+              item: ja:word:特色:とくしょく
+            - term: 実例
+              match: actual example
+              item: ja:word:実例:じつれい
+            - term: ばつ
+              match: cross mark (wrong)
+              item: ja:word:ばつ:ばつ
+            - term: 安易
+              match: easygoing, too easy
+              item: ja:word:安易:あんい
+  - key: ja-en:n2:clear-and-vague:kanji-1
+    type: kanji
+    title: Kanji 講 普 殿 辛
+    status: published
+    items:
+      - ja:kanji:講
+      - ja:kanji:普
+      - ja:kanji:殿
+      - ja:kanji:辛
+  - key: ja-en:n2:clear-and-vague:to-wa-ie
+    type: grammar
+    title: 'Although: とはいえ'
+    status: published
+    items:
+      - ja:grammar:to-wa-ie
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Although it is spring, it is still cold.”?
+          options:
+            - text: 春とはいえ、まだ寒い。
+            - text: 春とはいう、まだ寒い。
+            - text: 春をはいえ、まだ寒い。
+            - text: 春とはいって、まだ寒い。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Although they are a child, they must keep the rules.”?
+          options:
+            - text: 子供にはいえ、規則は守らなければならない。
+            - text: 子供とはいえ、規則は守らなければならない。
+            - text: 子供のとはいえ、規則は守らなければならない。
+            - text: 子供はとはいえ、規則は守らなければならない。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Although it was a mistake, it is not to be forgiven.”?
+          options:
+            - text: 間違いだってとはいえ、許されない。
+            - text: 間違いだったをはいえ、許されない。
+            - text: 間違いだったとはいい、許されない。
+            - text: 間違いだったとはいえ、許されない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「休みとはいえ、仕事がある。」mean?
+          options:
+            - text: Although it is a holiday, I have work.
+            - text: It is a holiday, so I have no work.
+            - text: They say that work is a holiday.
+            - text: I have a job at a holiday place.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「知らなかったとはいえ、失礼しました。」mean?
+          options:
+            - text: I did not know that you were rude.
+            - text: I knew it, so I was not rude.
+            - text: I did not know, but even so, I am sorry for being rude.
+            - text: They told me that I was rude.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「有名とはいえ、金持ちではない。」mean?
+          options:
+            - text: They are famous because they are rich.
+            - text: They are said to be rich and famous.
+            - text: They are neither famous nor rich.
+            - text: They are famous, but they are not rich.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does とはいえ do?
+          options:
+            - text: gives a reason
+            - text: says what other people said
+            - text: accepts a fact, but says that something else still holds
+            - text: gives a list
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: very casual
+            - text: rude
+            - text: childish
+            - text: somewhat formal
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Can it stand at the start of a sentence?
+          options:
+            - text: No, never.
+            - text: Yes, it means “having said that”.
+            - text: Yes, it means “for example”.
+            - text: Yes, it means “therefore”.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: It is a small shop, but it has everything. What do you say?
+          options:
+            - text: 小さい店のゆえに、何でもある。
+            - text: 小さい店に限って、何でもある。
+            - text: 小さい店を含めて、何でもある。
+            - text: 小さい店とはいえ、何でもある。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Although it is summer, the nights are cool. (use 夏)
+          before: ''
+          after: とはいえ、夜は涼しい。
+          accept:
+            - text: 夏
+            - text: なつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Although it is cheap, 10,000 yen is a lot. (use 安い)
+          before: ''
+          after: とはいえ、一万円は大きい。
+          accept:
+            - text: 安い
+            - text: やすい
+            - text: 安くなった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Although they are brothers, they are not alike.
+          before: 兄弟
+          after: 、似ていない。
+          accept:
+            - text: とはいえ
+            - text: とは言え
+            - text: だとはいえ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Although I have got better, I cannot run yet. (use 治る)
+          before: ''
+          after: とはいえ、まだ走れない。
+          accept:
+            - text: 治った
+            - text: なおった
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Although they are a teacher, they do not know everything. (use 先生)
+          before: ''
+          after: とはいえ、何でも知っているわけではない。
+          accept:
+            - text: 先生
+            - text: せんせい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Although it is near, it takes half an hour. (use 近い)
+          before: ''
+          after: とはいえ、三十分はかかる。
+          accept:
+            - text: 近い
+            - text: ちかい
+            - text: 近く
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Although it is a rule, it is strange. (use 規則)
+          before: ''
+          after: とはいえ、おかしい。
+          accept:
+            - text: 規則
+            - text: きそく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Although we won, it was not a good game. (use 勝つ)
+          before: ''
+          after: とはいえ、いい試合ではなかった。
+          accept:
+            - text: 勝った
+            - text: かった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Although it is a game, I want to win.
+          answer:
+            text: 遊びとはいえ勝ちたい。
+            tiles:
+              - surface: 遊び
+                base: 遊び
+                reading: あそび
+                item: ja:word:遊び:あそび
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: 勝ちたい
+                base: 勝つ
+                reading: かちたい
+                item: ja:word:勝つ:かつ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Although it is Japan, it is hot like the south.
+          answer:
+            text: 日本とはいえ南の島のように暑い。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: 南
+                base: 南
+                reading: みなみ
+                item: ja:word:南:みなみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Although I am busy, I can meet you.
+          answer:
+            text: 忙しいとはいえ会うことはできる。
+            tiles:
+              - surface: 忙しい
+                base: 忙しい
+                reading: いそがしい
+                item: ja:word:忙しい:いそがしい
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: 会う
+                base: 会う
+                reading: あう
+                item: ja:word:会う:あう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: できる
+                base: できる
+                reading: できる
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Although it is old, it still runs well.
+          answer:
+            text: 古いとはいえまだよく走る。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Although it was dark, I saw their face.
+          answer:
+            text: 暗かったとはいえ顔は見えた。
+            tiles:
+              - surface: 暗かった
+                base: 暗い
+                reading: くらかった
+                item: ja:word:暗い:くらい
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いう
+                reading: いえ
+                item: ja:word:言う:いう
+              - surface: 顔
+                base: 顔
+                reading: かお
+                item: ja:word:顔:かお
+              - surface: は
+                base: は
+                reading: は
+              - surface: 見えた
+                base: 見える
+                reading: みえた
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:clear-and-vague:to-itte-mo
+    type: grammar
+    title: 'Although I say: といっても'
+    status: published
+    items:
+      - ja:grammar:to-itte-mo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I can speak Japanese, but only a little.”?
+          options:
+            - text: 日本語ができるといっても、少しだけです。
+            - text: 日本語ができるといったら、少しだけです。
+            - text: 日本語ができるというと、少しだけです。
+            - text: 日本語ができるといって、少しだけです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I say a garden, but it is very small.”?
+          options:
+            - text: 庭といっても、とても小さい。
+            - text: 庭をいっても、とても小さい。
+            - text: 庭にいっても、とても小さい。
+            - text: 庭のいっても、とても小さい。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It was a trip, but only for a day.”?
+          options:
+            - text: 旅行といっても、一日だけだった。
+            - text: 旅行というても、一日だけだった。
+            - text: 旅行といったも、一日だけだった。
+            - text: 旅行といえも、一日だけだった。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「料理をするといっても、簡単な物しか作れない。」mean?
+          options:
+            - text: I do cook, but I can make only simple things.
+            - text: I said that I can make anything.
+            - text: I do not cook, even if they tell me to.
+            - text: It is easy to say that one cooks.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「社長といっても、働く人は二人だけだ。」mean?
+          options:
+            - text: They told two workers to be president.
+            - text: The president said that there are two workers.
+            - text: Two workers are presidents.
+            - text: They are a president, but with only two workers.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「寒いといっても、雪は降らない。」mean?
+          options:
+            - text: They say that it is cold and snowing.
+            - text: It is not cold, even when it snows.
+            - text: It is cold, but not so cold that it snows.
+            - text: It is so cold that it snows.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does といっても do?
+          options:
+            - text: It repeats what someone said.
+            - text: It gives a reason.
+            - text: It makes the word before it smaller than you may think.
+            - text: It asks for a name.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is とはいえ different?
+          options:
+            - text: It is more casual.
+            - text: It is more formal and says that something still holds.
+            - text: It gives an order.
+            - text: It is used only for prices.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes before it?
+          options:
+            - text: a て-form
+            - text: a plain form or a noun
+            - text: a ます-stem
+            - text: a particle を
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend says, “You have a car? Great!” It is very old. What do you say?
+          options:
+            - text: 車といっても、とても古いよ。
+            - text: 車に関わりなく、とても古いよ。
+            - text: 車をきっかけに、とても古いよ。
+            - text: 車のゆえに、とても古いよ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I play the piano, but only children's songs. (use ひける)
+          before: ピアノが
+          after: といっても、子供の歌だけだ。
+          accept:
+            - text: ひける
+            - text: 弾ける
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a party, but only five people come.
+          before: パーティー
+          after: 、五人だけだ。
+          accept:
+            - text: といっても
+            - text: と言っても
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am on holiday, but only for two days. (use 休み)
+          before: ''
+          after: といっても、二日だけだ。
+          accept:
+            - text: 休み
+            - text: やすみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is expensive, but one can still buy it. (use 高い)
+          before: ''
+          after: といっても、買えないほどではない。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have been to Japan, but only to the airport. (use ある)
+          before: 日本へ行ったことが
+          after: といっても、空港だけだ。
+          accept:
+            - text: ある
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is a mountain, but only two hundred meters high. (use 山)
+          before: ''
+          after: といっても、二百メートルしかない。
+          accept:
+            - text: 山
+            - text: やま
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They won, but only by one point. (use 勝つ)
+          before: ''
+          after: といっても、一点の差だ。
+          accept:
+            - text: 勝った
+            - text: かった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I read every day, but only comics. (use 読む)
+          before: 毎日本を
+          after: といっても、まんがだ。
+          accept:
+            - text: 読む
+            - text: よむ
+            - text: 読んでいる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I run, but only once a week.
+          answer:
+            text: 走るといっても週に一回だけだ。
+            tiles:
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+              - surface: と
+                base: と
+                reading: と
+              - surface: いって
+                base: いう
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 週
+                base: 週
+                reading: しゅう
+                item: ja:word:週:しゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 一回
+                base: 一回
+                reading: いちかい
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is near, but one cannot walk there.
+          answer:
+            text: 近いといっても歩いては行けない。
+            tiles:
+              - surface: 近い
+                base: 近い
+                reading: ちかい
+                item: ja:word:近い:ちかい
+              - surface: と
+                base: と
+                reading: と
+              - surface: いって
+                base: いう
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 歩いて
+                base: 歩く
+                reading: あるいて
+                item: ja:word:歩く:あるく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 行けない
+                base: 行ける
+                reading: いけない
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is a hotel, but it has only three rooms.
+          answer:
+            text: ホテルといっても部屋は三つしかない。
+            tiles:
+              - surface: ホテル
+                base: ホテル
+                reading: ほてる
+                item: ja:word:ホテル:ホテル
+              - surface: と
+                base: と
+                reading: と
+              - surface: いって
+                base: いう
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三つ
+                base: 三つ
+                reading: みっつ
+                item: ja:word:三つ:みっつ
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am ill, but it is only a cold.
+          answer:
+            text: 病気といってもただの風邪だ。
+            tiles:
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: と
+                base: と
+                reading: と
+              - surface: いって
+                base: いう
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: も
+                base: も
+                reading: も
+              - surface: ただ
+                base: ただ
+                reading: ただ
+                item: ja:word:ただ:ただ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 風邪
+                base: 風邪
+                reading: かぜ
+                item: ja:word:風邪:かぜ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It rained, but only for a moment.
+          answer:
+            text: 雨が降ったといっても少しの間だけだ。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降った
+                base: 降る
+                reading: ふった
+                item: ja:word:降る:ふる
+              - surface: と
+                base: と
+                reading: と
+              - surface: いって
+                base: いう
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 間
+                base: 間
+                reading: ま
+                item: ja:word:間:あいだ
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+  - key: ja-en:n2:clear-and-vague:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:clear-and-vague:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いきなり
+              match: all of a sudden
+              item: ja:word:いきなり:いきなり
+            - term: 思いがけない
+              match: unexpected
+              item: ja:word:思いがけない:おもいがけない
+            - term: 案外
+              match: surprisingly
+              item: ja:word:案外:あんがい
+            - term: にわか
+              match: sudden
+              item: ja:word:にわか:にわか
+            - term: 広々
+              match: spacious
+              item: ja:word:広々:ひろびろ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「あいまいな返事」mean?
+          options:
+            - text: a quick answer
+            - text: a right answer
+            - text: a vague answer
+            - text: a long answer
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「なんとなく嫌いだ。」mean?
+          options:
+            - text: I hate it more than anything.
+            - text: I do not hate it at all.
+            - text: I do not like it, but I cannot say why.
+            - text: I hate it for a good reason.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “first-class”?
+          options:
+            - text: 一定
+            - text: 一応
+            - text: 一流
+            - text: 一通り
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あわてる
+              match: to panic, to be flustered
+              item: ja:word:あわてる:あわてる
+            - term: あわただしい
+              match: hurried, hectic
+              item: ja:word:あわただしい:あわただしい
+            - term: 驚かす
+              match: to surprise
+              item: ja:word:驚かす:おどろかす
+            - term: おどかす
+              match: to threaten, to startle
+              item: ja:word:おどかす:おどかす
+            - term: 不運
+              match: bad luck
+              item: ja:word:不運:ふうん
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This rule applies to everyone. (use あてはまる)
+          before: この規則は誰にでも
+          after: 。
+          accept:
+            - text: あてはまる
+            - text: 当てはまる
+            - text: あてはまります
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have got used to seeing their face. (use 見慣れる)
+          before: 彼の顔はもう
+          after: 。
+          accept:
+            - text: 見慣れた
+            - text: みなれた
+            - text: 見慣れました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like sport. Mind you, I only watch it.
+          before: スポーツが好きだ。
+          after: 、見るだけだが。
+          accept:
+            - text: もっとも
+            - text: ただし
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 怪しい
+              match: suspicious
+              item: ja:word:怪しい:あやしい
+            - term: 危うい
+              match: in danger
+              item: ja:word:危うい:あやうい
+            - term: つまずく
+              match: to stumble
+              item: ja:word:つまずく:つまずく
+            - term: それる
+              match: to go off course
+              item: ja:word:それる:それる
+            - term: ずれる
+              match: to slip out of place
+              item: ja:word:ずれる:ずれる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Although it is spring, it is cold.
+          before: 春
+          after: 、寒い。
+          accept:
+            - text: とはいえ
+            - text: とは言え
+            - text: といっても
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I say a garden, but it is small.
+          before: 庭
+          after: 、小さい。
+          accept:
+            - text: といっても
+            - text: と言っても
+            - text: とはいえ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please look at your answers again.
+          answer:
+            text: もう一度答えを見直してください。
+            tiles:
+              - surface: もう一度
+                base: もう一度
+                reading: もういちど
+                item: ja:word:もう一度:もういちど
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見直して
+                base: 見直す
+                reading: みなおして
+                item: ja:word:見直す:みなおす
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引っかかる
+              match: to get caught
+              item: ja:word:引っかかる:ひっかかる
+            - term: 継続
+              match: continuation
+              item: ja:word:継続:けいぞく
+            - term: 延長
+              match: extension
+              item: ja:word:延長:えんちょう
+            - term: 延ばす
+              match: to extend, to postpone
+              item: ja:word:延ばす:のばす
+            - term: 延びる
+              match: to be extended
+              item: ja:word:延びる:のびる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It keeps a fixed speed.
+          answer:
+            text: 一定の速さで進む。
+            tiles:
+              - surface: 一定
+                base: 一定
+                reading: いってい
+                item: ja:word:一定:いってい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 速
+                base: 速い
+                reading: はや
+                item: ja:word:速い:はやい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 進む
+                base: 進む
+                reading: すすむ
+                item: ja:word:進む:すすむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “rare”?
+          answerLanguage: target
+          accept:
+            - text: まれ
+            - text: 稀

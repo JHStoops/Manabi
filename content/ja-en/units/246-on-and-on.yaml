@@ -1,0 +1,1526 @@
+# N2 unit 74 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:on-and-on
+section: ja-en:n2-5
+title: Keeping at it
+status: published
+lessons:
+  - key: ja-en:n2:on-and-on:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:継続:けいぞく
+      - ja:word:延長:えんちょう
+      - ja:word:延ばす:のばす
+      - ja:word:延びる:のびる
+      - ja:word:長引く:ながびく
+      - ja:word:過程:かてい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 修繕
+              match: repair
+              item: ja:word:修繕:しゅうぜん
+            - term: 破く
+              match: to tear
+              item: ja:word:破く:やぶく
+            - term: 破れる
+              match: to get torn
+              item: ja:word:破れる:やぶれる
+            - term: 砕く
+              match: to smash
+              item: ja:word:砕く:くだく
+            - term: 砕ける
+              match: to be smashed
+              item: ja:word:砕ける:くだける
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こぼす
+              match: to spill (something)
+              item: ja:word:こぼす:こぼす
+            - term: こぼれる
+              match: to spill, to overflow
+              item: ja:word:こぼれる:こぼれる
+            - term: 散らかす
+              match: to make a mess
+              item: ja:word:散らかす:ちらかす
+            - term: 散らかる
+              match: to be in a mess
+              item: ja:word:散らかる:ちらかる
+            - term: 片付く
+              match: to be put in order
+              item: ja:word:片付く:かたづく
+  - key: ja-en:n2:on-and-on:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:課程:かてい
+      - ja:word:苦心:くしん
+      - ja:word:実績:じっせき
+      - ja:word:消耗:しょうもう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 潰す
+              match: to crush
+              item: ja:word:潰す:つぶす
+            - term: 潰れる
+              match: to be crushed
+              item: ja:word:潰れる:つぶれる
+            - term: 錆
+              match: rust
+              item: ja:word:錆:さび
+            - term: 錆びる
+              match: to rust
+              item: ja:word:錆びる:さびる
+            - term: へこむ
+              match: to be dented
+              item: ja:word:へこむ:へこむ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: くず
+              match: scraps, waste
+              item: ja:word:くず:くず
+            - term: そのうえ
+              match: moreover
+              item: ja:word:そのうえ:そのうえ
+            - term: そのため
+              match: for that reason
+              item: ja:word:そのため:そのため
+            - term: そのほか
+              match: besides that
+              item: ja:word:そのほか:そのほか
+            - term: そのころ
+              match: in those days
+              item: ja:word:そのころ:そのころ
+  - key: ja-en:n2:on-and-on:koto-ni-natte-iru
+    type: grammar
+    title: 'It is the rule that: ことになっている'
+    status: published
+    items:
+      - ja:grammar:koto-ni-natte-iru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is the rule that we wear a hat here.”?
+          options:
+            - text: ここでは帽子をかぶったことになっている。
+            - text: ここでは帽子をかぶることになっている。
+            - text: ここでは帽子をかぶりことになっている。
+            - text: ここでは帽子をかぶってことになっている。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We are not allowed to eat in this room.”?
+          options:
+            - text: この部屋では食べていけないことになっている。
+            - text: この部屋では食べるはいけないことになっている。
+            - text: この部屋では食べてはいけないことになっている。
+            - text: この部屋では食べたはいけないことになっている。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am to meet them at three.”?
+          options:
+            - text: 三時に彼と会うことになっている。
+            - text: 三時に彼と会うのになっている。
+            - text: 三時に彼と会いことになっている。
+            - text: 三時に彼と会うものになっている。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「授業は九時に始まることになっている。」mean?
+          options:
+            - text: Class started at nine by chance.
+            - text: I decided to start class at nine.
+            - text: Class may start at nine.
+            - text: Class is set to start at nine.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「学校では靴を脱ぐことになっている。」mean?
+          options:
+            - text: At school, I lost my shoes.
+            - text: I decided to take off my shoes at school.
+            - text: At school, the rule is to take off your shoes.
+            - text: At school, you may keep your shoes on.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「来月、東京へ行くことになっています。」mean?
+          options:
+            - text: I went to Tokyo last month.
+            - text: I would like to go to Tokyo one day.
+            - text: It is arranged that I go to Tokyo next month.
+            - text: I go to Tokyo every month.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it tell you about?
+          options:
+            - text: a wish
+            - text: a habit that the speaker chose
+            - text: a rule or a plan that is already set
+            - text: a guess
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is ことにしている different?
+          options:
+            - text: It is a habit that you decided on yourself.
+            - text: It is a law.
+            - text: It is a plan made by others.
+            - text: It is the same.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is ことになった different?
+          options:
+            - text: It says that something has just been decided.
+            - text: It says that the rule is old.
+            - text: It says that nothing was decided.
+            - text: It is the same.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A new worker asks when to come. The rule is eight. What do you say?
+          options:
+            - text: 八時までに来ることがあります。
+            - text: 八時までに来ることができます。
+            - text: 八時までに来ることはありません。
+            - text: 八時までに来ることになっています。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Trash is to be put out on Mondays. (use 出す)
+          before: ごみは月曜日に
+          after: ことになっている。
+          accept:
+            - text: 出す
+            - text: だす
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You must not smoke here; it is the rule. (use いけない)
+          before: ここでたばこを吸っては
+          after: ことになっている。
+          accept:
+            - text: いけない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In our house, the children wash the dishes. It is the rule.
+          before: うちでは子供が皿を洗う
+          after: 。
+          accept:
+            - text: ことになっている
+            - text: ことになっています
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The meeting is to be held in Tokyo. (use 開かれる)
+          before: 会議は東京で
+          after: ことになっている。
+          accept:
+            - text: 開かれる
+            - text: ひらかれる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You are to pay first. (use 払う)
+          before: 先にお金を
+          after: ことになっている。
+          accept:
+            - text: 払う
+            - text: はらう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My friend is to come to my house tonight. (use 来る)
+          before: 今晩、友達がうちに
+          after: ことになっている。
+          accept:
+            - text: 来る
+            - text: くる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: We do not use phones in class; it is the rule. (use 使う)
+          before: 授業中は電話を
+          after: ことになっている。
+          accept:
+            - text: 使わない
+            - text: つかわない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The new school is to be finished in March. (use 完成する)
+          before: 新しい学校は春に
+          after: ことになっている。
+          accept:
+            - text: 完成する
+            - text: かんせいする
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You are to write your name here.
+          answer:
+            text: ここに名前を書くことになっている。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書く
+                base: 書く
+                reading: かく
+                item: ja:word:書く:かく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なっている
+                base: なる
+                reading: なっている
+                item: ja:word:なる:なる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The rule is to be back by ten.
+          answer:
+            text: 十時までに帰ることになっている。
+            tiles:
+              - surface: 十時
+                base: 十時
+                reading: じゅうじ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰る
+                base: 帰る
+                reading: かえる
+                item: ja:word:帰る:かえる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なっている
+                base: なる
+                reading: なっている
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am to start work in spring.
+          answer:
+            text: 春から働くことになっている。
+            tiles:
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: から
+                base: から
+                reading: から
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なっている
+                base: なる
+                reading: なっている
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In Japan, cars are to keep to the left.
+          answer:
+            text: 日本では車は左を走ることになっている。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 左
+                base: 左
+                reading: ひだり
+                item: ja:word:左:ひだり
+              - surface: を
+                base: を
+                reading: を
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なっている
+                base: なる
+                reading: なっている
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We are to meet at the station.
+          answer:
+            text: 駅で会うことになっている。
+            tiles:
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: で
+                base: で
+                reading: で
+              - surface: 会う
+                base: 会う
+                reading: あう
+                item: ja:word:会う:あう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なっている
+                base: なる
+                reading: なっている
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:on-and-on:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:こらえる:こらえる
+      - ja:word:怠る:おこたる
+      - ja:word:油断:ゆだん
+      - ja:word:くたびれる:くたびれる
+      - ja:word:降り続く:ふりつづく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 破片
+              match: fragment
+              item: ja:word:破片:はへん
+            - term: ぼろ
+              match: rag
+              item: ja:word:ぼろ:ぼろ
+            - term: 取り出す
+              match: to take out
+              item: ja:word:取り出す:とりだす
+            - term: どける
+              match: to move out of the way
+              item: ja:word:どける:どける
+            - term: 汚す
+              match: to make dirty
+              item: ja:word:汚す:よごす
+  - key: ja-en:n2:on-and-on:kanji-1
+    type: kanji
+    title: Kanji 幅 延 祝 泥
+    status: published
+    items:
+      - ja:kanji:幅
+      - ja:kanji:延
+      - ja:kanji:祝
+      - ja:kanji:泥
+  - key: ja-en:n2:on-and-on:roku-ni-nai
+    type: grammar
+    title: 'Hardly, not properly: ろくに〜ない'
+    status: published
+    items:
+      - ja:grammar:roku-ni-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I hardly slept last night.”?
+          options:
+            - text: ゆうべはろくに寝ていた。
+            - text: ゆうべはろくな寝ていない。
+            - text: ゆうべはろくで寝ていた。
+            - text: ゆうべはろくに寝ていない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They do not even study properly.”?
+          options:
+            - text: 彼はろくに勉強もする。
+            - text: 彼はろくの勉強もしない。
+            - text: 彼はろくを勉強もする。
+            - text: 彼はろくに勉強もしない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We could not talk much, as we had no time.”?
+          options:
+            - text: 時間がなくて、ろくに話もできた。
+            - text: 時間がなくて、ろくな話もできた。
+            - text: 時間がなくて、ろくだ話もできなかった。
+            - text: 時間がなくて、ろくに話もできなかった。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ろくに食べずに出かけた。」mean?
+          options:
+            - text: They went out after a big meal.
+            - text: They went out having hardly eaten.
+            - text: They went out to eat with six people.
+            - text: They ate and stayed at home.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ろくに見もしないで買った。」mean?
+          options:
+            - text: They bought it with hardly a look.
+            - text: They looked well and then bought it.
+            - text: They did not buy it.
+            - text: They bought six without looking.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ろくな物がない。」mean?
+          options:
+            - text: There are six things.
+            - text: Everything is good.
+            - text: There is nothing decent.
+            - text: There is nothing at all to be sad about.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ろくに say about the act?
+          options:
+            - text: It is done six times.
+            - text: It is not done well enough.
+            - text: It is done too much.
+            - text: It is done with care.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the feeling?
+          options:
+            - text: joy
+            - text: complaint or regret
+            - text: thanks
+            - text: respect
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form comes before a noun?
+          options:
+            - text: ろくに
+            - text: ろくの
+            - text: ろくな
+            - text: ろくだ
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your roommate never cleans well. What do you say?
+          options:
+            - text: ろくに掃除もする。
+            - text: 別に掃除をした。
+            - text: ろくに掃除もしない。
+            - text: せっせと掃除をする。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have hardly read this book. (use 読む)
+          before: この本はろくに
+          after: いない。
+          accept:
+            - text: 読んで
+            - text: よんで
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They could not even walk properly. (use 歩ける)
+          before: 足が痛くて、ろくに
+          after: なかった。
+          accept:
+            - text: 歩け
+            - text: あるけ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They answered without even listening properly.
+          before: 話を
+          after: 聞かないで答えた。
+          accept:
+            - text: ろくに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They do not even greet people properly. (use 返事)
+          before: 彼はろくに
+          after: もしない。
+          accept:
+            - text: 返事
+            - text: へんじ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have hardly had a rest this week. (use 休む)
+          before: 今週はろくに
+          after: いない。
+          accept:
+            - text: 休んで
+            - text: やすんで
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I could hardly see the film. (use 見える)
+          before: 前の人が大きくて、ろくに
+          after: なかった。
+          accept:
+            - text: 見え
+            - text: みえ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They quit the job having hardly worked. (use 働く)
+          before: 彼はろくに
+          after: ずにやめた。
+          accept:
+            - text: 働か
+            - text: はたらか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I had hardly said thank you. (use 言う)
+          before: お礼もろくに
+          after: なかった。
+          accept:
+            - text: 言え
+            - text: いえ
+            - text: 言わ
+            - text: いわ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have hardly eaten since morning.
+          answer:
+            text: 朝からろくに食べていない。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: から
+                base: から
+                reading: から
+              - surface: ろくに
+                base: ろくに
+                reading: ろくに
+              - surface: 食べていない
+                base: 食べる
+                reading: たべていない
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I hardly know my neighbors.
+          answer:
+            text: 隣の人のことをろくに知らない。
+            tiles:
+              - surface: 隣
+                base: 隣
+                reading: となり
+                item: ja:word:隣:となり
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: ろくに
+                base: ろくに
+                reading: ろくに
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They signed it, having hardly read it.
+          answer:
+            text: ろくに読まないで名前を書いた。
+            tiles:
+              - surface: ろくに
+                base: ろくに
+                reading: ろくに
+              - surface: 読まないで
+                base: 読む
+                reading: よまないで
+                item: ja:word:読む:よむ
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They hardly looked at my face.
+          answer:
+            text: 私の顔をろくに見なかった。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 顔
+                base: 顔
+                reading: かお
+                item: ja:word:顔:かお
+              - surface: を
+                base: を
+                reading: を
+              - surface: ろくに
+                base: ろくに
+                reading: ろくに
+              - surface: 見なかった
+                base: 見る
+                reading: みなかった
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I can hardly write my own name in kanji.
+          answer:
+            text: 自分の名前もろくに漢字で書けない。
+            tiles:
+              - surface: 自分
+                base: 自分
+                reading: じぶん
+                item: ja:word:自分:じぶん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: も
+                base: も
+                reading: も
+              - surface: ろくに
+                base: ろくに
+                reading: ろくに
+              - surface: 漢字
+                base: 漢字
+                reading: かんじ
+                item: ja:word:漢字:かんじ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 書けない
+                base: 書ける
+                reading: かけない
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:on-and-on:nai-koto-ni-wa
+    type: grammar
+    title: 'Unless: ないことには'
+    status: published
+    items:
+      - ja:grammar:nai-koto-ni-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Unless you try it, you will not know.”?
+          options:
+            - text: やってみることには、分からない。
+            - text: やってみないものには、分からない。
+            - text: やってみないことには、分からない。
+            - text: やってみなくことには、分からない。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We cannot start unless the teacher comes.”?
+          options:
+            - text: 先生が来ないことには、始められない。
+            - text: 先生が来なくてことには、始められない。
+            - text: 先生が来ないことにも、始められる。
+            - text: 先生が来たことには、始められない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Unless there is money, we can do nothing.”?
+          options:
+            - text: お金があることには、何もできない。
+            - text: お金がないことにして、何もできる。
+            - text: お金がないことには、何もできない。
+            - text: お金がなくことには、何もできない。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「会ってみないことには、決められない。」mean?
+          options:
+            - text: I decided without meeting them.
+            - text: I cannot decide until I have met them.
+            - text: I decided not to meet them.
+            - text: I met them, but I could not decide.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「雨がやまないことには、出かけられない。」mean?
+          options:
+            - text: We went out because the rain stopped.
+            - text: We can go out, even if it rains.
+            - text: The rain did not stop us.
+            - text: We cannot go out unless the rain stops.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「本人に聞かないことには、本当のことは分からない。」mean?
+          options:
+            - text: The person does not know the truth.
+            - text: We asked the person, and we know the truth.
+            - text: Do not ask the person about the truth.
+            - text: Without asking the person, we cannot know the truth.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What usually ends the sentence?
+          options:
+            - text: an order
+            - text: a thank-you
+            - text: a negative or a “cannot”
+            - text: a wish that came true
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means nearly the same?
+          options:
+            - text: ないように
+            - text: なければ
+            - text: ないうちに
+            - text: ないほど
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「〜ことには」after 驚いた, as in 驚いたことには, different?
+          options:
+            - text: It means “unless I am surprised”.
+            - text: It means “so that I am surprised”.
+            - text: It means “to my surprise”.
+            - text: It is the same.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The box is closed. A friend asks what is in it. What do you say?
+          options:
+            - text: 開けてみるわけには分からない。
+            - text: 開けてみたところ分からない。
+            - text: 開けてみるほど分からない。
+            - text: 開けてみないことには分からない。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Unless I eat, I cannot work. (use 食べる)
+          before: ''
+          after: ことには、働けない。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Unless you see it, you cannot say anything. (use 見る)
+          before: 自分で
+          after: ことには、何も言えない。
+          accept:
+            - text: 見ない
+            - text: みない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Unless we have a map, we cannot go.
+          before: 地図がない
+          after: 、行けない。
+          accept:
+            - text: ことには
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Unless I read it, I do not know if it is good. (use 読む)
+          before: ''
+          after: ことには、いいかどうか分からない。
+          accept:
+            - text: 読まない
+            - text: よまない
+            - text: 読んでみない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Unless they agree, we cannot go on. (use 賛成する)
+          before: 彼が賛成
+          after: ことには、進められない。
+          accept:
+            - text: しない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Unless you are well, you cannot enjoy anything. (use 元気)
+          before: ''
+          after: でないことには、何も楽しめない。
+          accept:
+            - text: 元気
+            - text: げんき
+            - text: 健康
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Unless this job ends, I cannot go home. (use 終わる)
+          before: この仕事が
+          after: ことには、帰れない。
+          accept:
+            - text: 終わらない
+            - text: おわらない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Unless there is a key, the door does not open. (use かぎ)
+          before: ''
+          after: がないことには、ドアは開かない。
+          accept:
+            - text: かぎ
+            - text: 鍵
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Unless you go there, you will not know.
+          answer:
+            text: 行ってみないことには分からない。
+            tiles:
+              - surface: 行ってみない
+                base: 行く
+                reading: いってみない
+                item: ja:word:行く:いく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 分からない
+                base: 分かる
+                reading: わからない
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Unless you practice, you will not get better.
+          answer:
+            text: 練習しないことには上手にならない。
+            tiles:
+              - surface: 練習しない
+                base: 練習する
+                reading: れんしゅうしない
+                item: ja:word:練習:れんしゅう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 上手
+                base: 上手
+                reading: じょうず
+                item: ja:word:上手:じょうず
+              - surface: に
+                base: に
+                reading: に
+              - surface: ならない
+                base: なる
+                reading: ならない
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Unless we hurry, we will be late.
+          answer:
+            text: 急がないことには間に合わない。
+            tiles:
+              - surface: 急がない
+                base: 急ぐ
+                reading: いそがない
+                item: ja:word:急ぐ:いそぐ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 間に合わない
+                base: 間に合う
+                reading: まにあわない
+                item: ja:word:間に合う:まにあう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Unless I sleep, I will not get better.
+          answer:
+            text: 寝ないことには治らない。
+            tiles:
+              - surface: 寝ない
+                base: 寝る
+                reading: ねない
+                item: ja:word:寝る:ねる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 治らない
+                base: 治る
+                reading: なおらない
+                item: ja:word:治る:なおる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Unless I hear the price, I cannot buy it.
+          answer:
+            text: ねだんを聞かないことには買えない。
+            tiles:
+              - surface: ね
+                base: ね
+                reading: ね
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞かない
+                base: 聞く
+                reading: きかない
+                item: ja:word:聞く:きく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 買えない
+                base: 買える
+                reading: かえない
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n2:on-and-on:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:on-and-on:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 取り入れる
+              match: to adopt, to take in
+              item: ja:word:取り入れる:とりいれる
+            - term: 含める
+              match: to include
+              item: ja:word:含める:ふくめる
+            - term: 兼ねる
+              match: to serve also as
+              item: ja:word:兼ねる:かねる
+            - term: 属する
+              match: to belong to
+              item: ja:word:属する:ぞくする
+            - term: 接する
+              match: to touch, to deal with
+              item: ja:word:接する:せっする
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「会議が長引いた。」mean?
+          options:
+            - text: The meeting dragged on.
+            - text: The meeting was short.
+            - text: The meeting was far away.
+            - text: The meeting was called off.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「油断するな。」mean?
+          options:
+            - text: Do not be sad.
+            - text: Do not give up.
+            - text: Do not be careless.
+            - text: Do not be late.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 接近
+              match: approach
+              item: ja:word:接近:せっきん
+            - term: 接続
+              match: connection (link)
+              item: ja:word:接続:せつぞく
+            - term: 関わる
+              match: to be involved
+              item: ja:word:関わる:かかわる
+            - term: 相違
+              match: difference
+              item: ja:word:相違:そうい
+            - term: 同格
+              match: same rank
+              item: ja:word:同格:どうかく
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I put off my trip. (use 延ばす)
+          before: 旅行を
+          after: 。
+          accept:
+            - text: 延ばした
+            - text: のばした
+            - text: 延ばしました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I held back my tears. (use こらえる)
+          before: 涙を
+          after: 。
+          accept:
+            - text: こらえた
+            - text: こらえました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 間接
+              match: indirect
+              item: ja:word:間接:かんせつ
+            - term: 区分
+              match: division
+              item: ja:word:区分:くぶん
+            - term: 区切る
+              match: to divide off
+              item: ja:word:区切る:くぎる
+            - term: つながる
+              match: to be connected
+              item: ja:word:つながる:つながる
+            - term: 分かれる
+              match: to branch, to split
+              item: ja:word:分かれる:わかれる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is the rule that we are back by ten.
+          before: 十時までに帰る
+          after: 。
+          accept:
+            - text: ことになっている
+            - text: ことになっています
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I hardly slept.
+          before: ''
+          after: 寝ていない。
+          accept:
+            - text: ろくに
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 分類
+              match: classification
+              item: ja:word:分類:ぶんるい
+            - term: 分布
+              match: distribution
+              item: ja:word:分布:ぶんぷ
+            - term: 偏る
+              match: to be one-sided
+              item: ja:word:偏る:かたよる
+            - term: 付属
+              match: attached, affiliated
+              item: ja:word:付属:ふぞく
+            - term: 追加
+              match: addition
+              item: ja:word:追加:ついか
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Unless you try, you will not know. (use やる)
+          before: ''
+          after: みないことには分からない。
+          accept:
+            - text: やって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The rain has kept on for a week.
+          answer:
+            text: 雨が一週間降り続いている。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一週間
+                base: 一週間
+                reading: いちしゅうかん
+              - surface: 降り続いている
+                base: 降り続く
+                reading: ふりつづいている
+                item: ja:word:降り続く:ふりつづく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: つながり
+              match: tie, relationship
+              item: ja:word:つながり:つながり
+            - term: 必需品
+              match: necessities
+              item: ja:word:必需品:ひつじゅひん
+            - term: 日用品
+              match: everyday items
+              item: ja:word:日用品:にちようひん
+            - term: 欲張り
+              match: greedy person
+              item: ja:word:欲張り:よくばり
+            - term: 催促
+              match: pressing (for payment)
+              item: ja:word:催促:さいそく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The game went into extra time.
+          answer:
+            text: 試合は延長になった。
+            tiles:
+              - surface: 試合
+                base: 試合
+                reading: しあい
+                item: ja:word:試合:しあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 延長
+                base: 延長
+                reading: えんちょう
+                item: ja:word:延長:えんちょう
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “continuation”?
+          answerLanguage: target
+          accept:
+            - text: 継続
+            - text: けいぞく

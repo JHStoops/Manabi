@@ -1,0 +1,1078 @@
+# N2 unit 80 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:the-long-view
+section: ja-en:n2-5
+title: The long view
+status: published
+lessons:
+  - key: ja-en:n2:the-long-view:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:見下ろす:みおろす
+      - ja:word:目立つ:めだつ
+      - ja:word:目覚まし:めざまし
+      - ja:word:日時:にちじ
+      - ja:word:日課:にっか
+      - ja:word:月日:つきひ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いきなり
+              match: all of a sudden
+              item: ja:word:いきなり:いきなり
+            - term: 思いがけない
+              match: unexpected
+              item: ja:word:思いがけない:おもいがけない
+            - term: 案外
+              match: surprisingly
+              item: ja:word:案外:あんがい
+            - term: にわか
+              match: sudden
+              item: ja:word:にわか:にわか
+            - term: 広々
+              match: spacious
+              item: ja:word:広々:ひろびろ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 怪しい
+              match: suspicious
+              item: ja:word:怪しい:あやしい
+            - term: 危うい
+              match: in danger
+              item: ja:word:危うい:あやうい
+            - term: つまずく
+              match: to stumble
+              item: ja:word:つまずく:つまずく
+            - term: それる
+              match: to go off course
+              item: ja:word:それる:それる
+            - term: ずれる
+              match: to slip out of place
+              item: ja:word:ずれる:ずれる
+  - key: ja-en:n2:the-long-view:made-mo-nai
+    type: grammar
+    title: 'There is no need to: までもない'
+    status: published
+    items:
+      - ja:grammar:made-mo-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no need to go there.”?
+          options:
+            - text: そこへ行ったまでもない。
+            - text: そこへ行ってまでもない。
+            - text: そこへ行くまでもない。
+            - text: そこへ行きまでもない。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It goes without saying.”?
+          options:
+            - text: 言ったまでもない。
+            - text: 言わないまでもない。
+            - text: 言ってまでもない。
+            - text: 言うまでもない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is so easy that there is no need to ask.”?
+          options:
+            - text: 簡単で、聞くまでもない。
+            - text: 簡単で、聞いたまでもない。
+            - text: 簡単で、聞きまでもない。
+            - text: 簡単で、聞けまでもない。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「外で会うまでもない。」mean?
+          options:
+            - text: We have never met.
+            - text: There is no need to go so far as to meet outside.
+            - text: We must meet outside.
+            - text: I want to meet until late.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「言うまでもなく、健康は大切だ。」mean?
+          options:
+            - text: Needless to say, health is important.
+            - text: They did not say that health is important.
+            - text: Do not talk about your health.
+            - text: Until they said so, health was not important.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「考えるまでもなく、答えは分かった。」mean?
+          options:
+            - text: I thought about it, but did not know the answer.
+            - text: I could not think of an answer.
+            - text: I thought until I knew the answer.
+            - text: I knew the answer without having to think.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Why is there no need to do it?
+          options:
+            - text: It is forbidden.
+            - text: It is too late.
+            - text: It is too difficult.
+            - text: It is obvious or not serious enough.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is ことはない different?
+          options:
+            - text: It means “never”.
+            - text: It is only for the past.
+            - text: 'It often comforts or gives advice: “you do not have to”.'
+            - text: It means “it is obvious”.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form comes before までもない?
+          options:
+            - text: the た-form
+            - text: the dictionary form
+            - text: the て-form
+            - text: the ます-stem
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your cold is light. Someone tells you to see a doctor. What do you say?
+          options:
+            - text: 医者に行きっこないよ。
+            - text: 医者に行くはずだったよ。
+            - text: 医者に行くまでもないよ。
+            - text: 医者に行くことになっているよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is no need to explain. (use 説明する)
+          before: ''
+          after: までもない。
+          accept:
+            - text: 説明する
+            - text: せつめいする
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no need to look it up. (use 調べる)
+          before: ''
+          after: までもない。
+          accept:
+            - text: 調べる
+            - text: しらべる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is no need to go so far as to write a letter.
+          before: 手紙を書く
+          after: 。
+          accept:
+            - text: までもない
+            - text: までもありません
+            - text: 必要はない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is no need to call the police. (use 呼ぶ)
+          before: 警察を
+          after: までもない。
+          accept:
+            - text: 呼ぶ
+            - text: よぶ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is no need to try; I know the result. (use やってみる)
+          before: ''
+          after: までもなく、結果は分かる。
+          accept:
+            - text: やってみる
+            - text: やる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There is no need to buy it; you can borrow it. (use 買う)
+          before: ''
+          after: までもない。借りればいい。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You can see at once that it is new. (use 見る)
+          before: よく
+          after: までもなく、新しい物だと分かる。
+          accept:
+            - text: 見る
+            - text: みる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is no need to go by taxi. (use 乗る)
+          before: タクシーに
+          after: までもない。
+          accept:
+            - text: 乗る
+            - text: のる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is no need to hurry.
+          answer:
+            text: 急ぐまでもない。
+            tiles:
+              - surface: 急ぐ
+                base: 急ぐ
+                reading: いそぐ
+                item: ja:word:急ぐ:いそぐ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is no need to ask the teacher.
+          answer:
+            text: 先生に聞くまでもない。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 聞く
+                base: 聞く
+                reading: きく
+                item: ja:word:聞く:きく
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It goes without saying that they are right.
+          answer:
+            text: 彼が正しいのは言うまでもない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 正しい
+                base: 正しい
+                reading: ただしい
+                item: ja:word:正しい:ただしい
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 言うまでもない
+                base: 言うまでもない
+                reading: いうまでもない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is no need to turn on the light.
+          answer:
+            text: 電気をつけるまでもない。
+            tiles:
+              - surface: 電気
+                base: 電気
+                reading: でんき
+                item: ja:word:電気:でんき
+              - surface: を
+                base: を
+                reading: を
+              - surface: つける
+                base: つける
+                reading: つける
+                item: ja:word:つける:つける
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There is no need to use a machine.
+          answer:
+            text: 機械を使うまでもない。
+            tiles:
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使う
+                base: 使う
+                reading: つかう
+                item: ja:word:使う:つかう
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:the-long-view:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:月末:げつまつ
+      - ja:word:短期:たんき
+      - ja:word:可能性:かのうせい
+      - ja:word:実力:じつりょく
+      - ja:word:採る:とる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あわてる
+              match: to panic, to be flustered
+              item: ja:word:あわてる:あわてる
+            - term: あわただしい
+              match: hurried, hectic
+              item: ja:word:あわただしい:あわただしい
+            - term: 驚かす
+              match: to surprise
+              item: ja:word:驚かす:おどろかす
+            - term: おどかす
+              match: to threaten, to startle
+              item: ja:word:おどかす:おどかす
+            - term: 不運
+              match: bad luck
+              item: ja:word:不運:ふうん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引っかかる
+              match: to get caught
+              item: ja:word:引っかかる:ひっかかる
+            - term: 継続
+              match: continuation
+              item: ja:word:継続:けいぞく
+            - term: 延長
+              match: extension
+              item: ja:word:延長:えんちょう
+            - term: 延ばす
+              match: to extend, to postpone
+              item: ja:word:延ばす:のばす
+            - term: 延びる
+              match: to be extended
+              item: ja:word:延びる:のびる
+  - key: ja-en:n2:the-long-view:kanji-1
+    type: kanji
+    title: Kanji 久 底 泊 畳
+    status: published
+    items:
+      - ja:kanji:久
+      - ja:kanji:底
+      - ja:kanji:泊
+      - ja:kanji:畳
+  - key: ja-en:n2:the-long-view:ni-mukete
+    type: grammar
+    title: 'Towards, aimed at: に向けて'
+    status: published
+    items:
+      - ja:grammar:ni-mukete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They are practicing for the big game.”?
+          options:
+            - text: 大会を向けて練習している。
+            - text: 大会に向けて練習している。
+            - text: 大会が向けて練習している。
+            - text: 大会で向けて練習している。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We work for peace.”?
+          options:
+            - text: 平和を向けて働いている。
+            - text: 平和の向けて働いている。
+            - text: 平和と向けて働いている。
+            - text: 平和に向けて働いている。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The president spoke to the people of the world.”?
+          options:
+            - text: 大統領は世界を向けて話した。
+            - text: 大統領は世界に向けて話した。
+            - text: 大統領は世界が向けて話した。
+            - text: 大統領は世界で向けて話した。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「卒業に向けて準備をする」mean?
+          options:
+            - text: to prepare after graduation
+            - text: to prepare for graduation
+            - text: to graduate without preparing
+            - text: to put off graduation
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「カメラを空に向ける」mean?
+          options:
+            - text: to throw a camera into the air
+            - text: to point a camera at the sky
+            - text: to take a camera on a plane
+            - text: to look for a camera
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「若い人に向けて書かれた本」mean?
+          options:
+            - text: a book written by young people
+            - text: a book about young people
+            - text: a book that young people do not like
+            - text: a book written for young people
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What can A be in Aに向けて?
+          options:
+            - text: a reason
+            - text: a tool
+            - text: a price
+            - text: a goal, a place or the people you speak to
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is 向け different, as in 子供向けの本?
+          options:
+            - text: It means “against children”.
+            - text: It means “by children”.
+            - text: 'It comes right after a noun: “for children”.'
+            - text: It needs を.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「に向かって」close?
+          options:
+            - text: Both can show a direction.
+            - text: Both mean “after”.
+            - text: Both give a reason.
+            - text: They have nothing in common.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The exam is in a month. What do you say?
+          options:
+            - text: 試験に向けて頑張っています。
+            - text: 試験にひきかえ頑張っています。
+            - text: 試験にしては頑張っています。
+            - text: 試験につけて頑張っています。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We get ready for the festival. (use 祭り)
+          before: ''
+          after: に向けて準備をしている。
+          accept:
+            - text: 祭り
+            - text: まつり
+            - text: お祭り
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The country has begun to move toward peace.
+          before: 国は平和
+          after: 動き始めた。
+          accept:
+            - text: に向けて
+            - text: にむけて
+            - text: に向かって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They save money for their dream. (use 夢)
+          before: ''
+          after: に向けてお金をためている。
+          accept:
+            - text: 夢
+            - text: ゆめ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The plane left for Tokyo. (use 東京)
+          before: 飛行機は
+          after: に向けて出発した。
+          accept:
+            - text: 東京
+            - text: とうきょう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They sent a message to the children. (use 子供たち)
+          before: ''
+          after: に向けて言葉を送った。
+          accept:
+            - text: 子供たち
+            - text: こどもたち
+            - text: 子供
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We make plans for next year. (use 来年)
+          before: ''
+          after: に向けて計画を立てる。
+          accept:
+            - text: 来年
+            - text: らいねん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Work goes on toward the opening of the bridge. (use 完成)
+          before: 橋の
+          after: に向けて工事が進んでいる。
+          accept:
+            - text: 完成
+            - text: かんせい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The ship went on toward the south. (use 南)
+          before: 船は
+          after: に向けて進んだ。
+          accept:
+            - text: 南
+            - text: みなみ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They train hard for the game.
+          answer:
+            text: 試合に向けて厳しい練習をする。
+            tiles:
+              - surface: 試合
+                base: 試合
+                reading: しあい
+                item: ja:word:試合:しあい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向けて
+                base: 向ける
+                reading: むけて
+                item: ja:word:向ける:むける
+              - surface: 厳しい
+                base: 厳しい
+                reading: きびしい
+                item: ja:word:厳しい:きびしい
+              - surface: 練習
+                base: 練習
+                reading: れんしゅう
+                item: ja:word:練習:れんしゅう
+              - surface: を
+                base: を
+                reading: を
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We talk about ways toward peace.
+          answer:
+            text: 平和に向けて話し合う。
+            tiles:
+              - surface: 平和
+                base: 平和
+                reading: へいわ
+                item: ja:word:平和:へいわ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向けて
+                base: 向ける
+                reading: むけて
+                item: ja:word:向ける:むける
+              - surface: 話し合う
+                base: 話し合う
+                reading: はなしあう
+                item: ja:word:話し合う:はなしあう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The ship left for the island.
+          answer:
+            text: 船は島に向けて出た。
+            tiles:
+              - surface: 船
+                base: 船
+                reading: ふね
+                item: ja:word:船:ふね
+              - surface: は
+                base: は
+                reading: は
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向けて
+                base: 向ける
+                reading: むけて
+                item: ja:word:向ける:むける
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I study every day for the exam.
+          answer:
+            text: 試験に向けて毎日勉強している。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向けて
+                base: 向ける
+                reading: むけて
+                item: ja:word:向ける:むける
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 勉強している
+                base: 勉強する
+                reading: べんきょうしている
+                item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Let us work toward a better town.
+          answer:
+            text: いい町に向けて頑張りましょう。
+            tiles:
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向けて
+                base: 向ける
+                reading: むけて
+                item: ja:word:向ける:むける
+              - surface: 頑張りましょう
+                base: 頑張る
+                reading: がんばりましょう
+                item: ja:word:頑張る:がんばる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:the-long-view:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:the-long-view:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いろんな
+              match: various
+              item: ja:word:いろんな:いろんな
+            - term: こういう
+              match: this kind of
+              item: ja:word:こういう:こういう
+            - term: やつ
+              match: guy, thing
+              item: ja:word:やつ:やつ
+            - term: 使い方
+              match: way of using
+              item: ja:word:使い方:つかいかた
+            - term: 持ち主
+              match: owner
+              item: ja:word:持ち主:もちぬし
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What wakes you up in the morning?
+          options:
+            - text: 目覚まし
+            - text: 日課
+            - text: 日時
+            - text: 実力
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「目立つ服」mean?
+          options:
+            - text: clothes that stand out
+            - text: clothes that are warm
+            - text: old clothes
+            - text: clothes for sleeping
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: When is 月末?
+          options:
+            - text: at the start of the month
+            - text: in the middle of the week
+            - text: at the end of the year
+            - text: at the end of the month
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 興味深い
+              match: very interesting
+              item: ja:word:興味深い:きょうみぶかい
+            - term: 別々
+              match: separate
+              item: ja:word:別々:べつべつ
+            - term: おねがいします
+              match: please
+              item: ja:word:おねがいします:おねがいします
+            - term: ごちそうさま
+              match: thank you for the meal
+              item: ja:word:ごちそうさま:ごちそうさま
+            - term: こちらこそ
+              match: it is I who should say so
+              item: ja:word:こちらこそ:こちらこそ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My daily routine is to walk the dog. (use 日課)
+          before: 犬の散歩が
+          after: です。
+          accept:
+            - text: 日課
+            - text: にっか
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is a possibility of rain.
+          before: 雨が降る
+          after: がある。
+          accept:
+            - text: 可能性
+            - text: かのうせい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It goes without saying. (use 言う)
+          before: ''
+          after: までもない。
+          accept:
+            - text: 言う
+            - text: いう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ええと
+              match: let me see
+              item: ja:word:ええと:ええと
+            - term: まあまあ
+              match: so-so
+              item: ja:word:まあまあ:まあまあ
+            - term: 毎度
+              match: every time
+              item: ja:word:毎度:まいど
+            - term: 呼びかける
+              match: to call out to
+              item: ja:word:呼びかける:よびかける
+            - term: 呼び出す
+              match: to call (someone) over
+              item: ja:word:呼び出す:よびだす
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are practicing for the big game.
+          before: 大会
+          after: 練習している。
+          accept:
+            - text: に向けて
+            - text: にむけて
+            - text: に向かって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: One can look down on the town from here.
+          answer:
+            text: ここから町を見下ろすことができる。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見下ろす
+                base: 見下ろす
+                reading: みおろす
+                item: ja:word:見下ろす:みおろす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できる
+                base: できる
+                reading: できる
+                item: ja:word:できる:できる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 言いつける
+              match: to tell to do, to tell on
+              item: ja:word:言いつける:いいつける
+            - term: 教わる
+              match: to be taught
+              item: ja:word:教わる:おそわる
+            - term: 配る
+              match: to hand out
+              item: ja:word:配る:くばる
+            - term: 寄せる
+              match: to bring near
+              item: ja:word:寄せる:よせる
+            - term: よこす
+              match: to send (to me)
+              item: ja:word:よこす:よこす
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please tell me the date and time of the meeting.
+          answer:
+            text: 会議の日時を教えてください。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 日時
+                base: 日時
+                reading: にちじ
+                item: ja:word:日時:にちじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “real ability”?
+          answerLanguage: target
+          accept:
+            - text: 実力
+            - text: じつりょく
