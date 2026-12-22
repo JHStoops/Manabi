@@ -230,6 +230,22 @@ describe('lessonPlayerReducer', () => {
       ).toEqual([0, 0, 2, 2]);
     });
 
+    it('resumes at the next card or exercise, with the misses at the end (FR-262)', () => {
+      const kept = { attempts: ['a'] };
+      let state = reduce(initialPlayerState, {
+        type: 'loaded',
+        session: { ...kanji(), answers: { 0: kept, 1: kept } },
+        missed: [1],
+      });
+      expect(state).toMatchObject({ phase: 'intro', card: 2, step: 2, queue: [2, 3, 1] });
+      state = reduce(state, next);
+      expect(state).toMatchObject({ phase: 'teaching', card: 2 });
+      state = reduce(reduce(state, next), next);
+      state = right(right(right(state)));
+      expect(state.phase).toBe('completing');
+      expect(state.responses).toEqual([kept, kept, kept, kept]);
+    });
+
     const noClip = { type: 'clipChecked', index: 1, playable: false } as const;
 
     it('skips a listening exercise without a voice or clip when it comes up, cards in place (FR-135)', () => {

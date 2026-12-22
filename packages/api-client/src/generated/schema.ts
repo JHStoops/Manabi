@@ -3017,6 +3017,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -3221,6 +3231,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -3521,6 +3541,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -4908,6 +4938,169 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/lesson-sessions/{id}/answers/{index}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Save one answer of a lesson, challenge or practice session in progress
+     * @description Keeps the response to the exercise at this index, so starting the session again resumes after it. The first response saved for an exercise counts; a later one changes nothing.
+     */
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+          index: number;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json':
+            | {
+                attempts: unknown[];
+              }
+            | {
+                /** @enum {boolean} */
+                skipped: true;
+              };
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/test-out-sessions/{id}/complete': {
     parameters: {
       query?: never;
@@ -5295,6 +5488,16 @@ export interface paths {
               expiresAt: string;
               sectionLevel: string;
               plugin: string;
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               exercises: {
                 type: string;
                 payload: {
@@ -5492,6 +5695,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -7922,6 +8135,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -8618,6 +8841,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -10136,6 +10369,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -10719,6 +10962,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -11122,6 +11375,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {
@@ -19316,6 +19579,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               round?: number;
               rounds?: number;
               teachingCards: {

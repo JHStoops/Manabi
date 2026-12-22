@@ -81,7 +81,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-047 | Re-present incorrectly answered exercises at the end of the session until answered correctly | PR-4 | M1 |
 | FR-048 | Use in an exercise only items taught in the same or an earlier lesson | PR-3 | M1 |
 | FR-049 | Generate exercises from item data for kana, vocabulary, kanji and listening lessons, and use authored exercises where present | PR-74 | M1 |
-| FR-050 | Preserve an unfinished lesson session for 24 hours and resume it on return (a test-out: FR-260) | PR-1 | M1 |
+| FR-050 | Preserve an unfinished lesson session for 24 hours and resume it on return with its answers (FR-262; a test-out: FR-260) | PR-1 | M1 |
 | FR-051 | On completion of a lesson or of one of its rounds (FR-257), record lesson progress, create review entries for new items, award XP and update streak in one atomic operation | PR-40, PR-60 | M1 |
 | FR-052 | Ignore a repeated completion request carrying the same idempotency key | PR-84 | M1 |
 | FR-053 | Re-grade submitted responses on the server using the same rules as the client | PR-4 | M1 |
@@ -246,6 +246,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-259 | Offer a section test-out of 40 exercises for an open section with at least two units not finished: it draws on the items of every such unit, and 85% or better completes them all as a unit test-out would (FR-021, FR-024), for one award of XP; below that nothing changes. The server decides the result, in one transaction | PR-5 | v1.0 |
 | FR-260 | Keep a unit or section test-out in progress on the server, with every answer checked so far, for one hour after the learner last opened it or answered; reopening it within that time goes on with the exercises not answered yet, after it a new one starts. The first answer saved for an exercise is the one graded on completion | PR-5 | v1.0 |
 | FR-261 | Show, at the top of the side rail, a selector with the active course's language and its flag that lists the learner's enrolled courses and switches the active one; the flag comes from the language plugin. Below 768 px the Learn tab offers the switch | PR-80 | v1.0 |
+| FR-262 | Keep every checked answer of an unfinished lesson, unit challenge or practice session (every session FR-050 keeps) on the server, for 24 hours after the learner last opened it or answered. Reopening it says how far the learner had come and goes on with the exercises not answered yet; teaching cards already passed do not show again, and exercises answered wrong still come back at the end (FR-047). The first answer saved for an exercise is the one graded on completion | PR-1 | v1.0 |
 
 ## 4. External interface requirements
 

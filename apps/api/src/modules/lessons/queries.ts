@@ -989,14 +989,15 @@ export function lockOwnSession(
 }
 
 /**
- * FR-260: saves an answer of a test-out in progress and keeps the session another
- * `TEST_OUT_RESUME_HOURS`. An answer already saved for the exercise stays.
+ * FR-260, FR-262: saves an answer of a session in progress and keeps the session another `hours`.
+ * An answer already saved for the exercise stays.
  */
-export async function saveTestOutAnswer(
+export async function saveSessionAnswer(
   db: Queryable,
   sessionId: number,
   index: number,
   response: CompletionResponse,
+  hours: number,
 ) {
   await query(
     db,
@@ -1007,7 +1008,30 @@ export async function saveTestOutAnswer(
             expires_at = now() + make_interval(hours => $4),
             updated_at = now()
       WHERE id = $1`,
-    [sessionId, String(index), JSON.stringify(response), TEST_OUT_RESUME_HOURS],
+    [sessionId, String(index), JSON.stringify(response), hours],
+  );
+}
+
+/** The language plugin of the course a session of any kind belongs to. */
+export function findSessionPlugin(
+  db: Queryable,
+  sessionId: number,
+): Promise<{ plugin: string } | null> {
+  return queryOne(
+    db,
+    `SELECT c.plugin
+       FROM lesson_sessions x
+       LEFT JOIN lessons l ON l.id = x.lesson_id
+       LEFT JOIN units u ON u.id = COALESCE(x.unit_id, l.unit_id)
+       LEFT JOIN sections s ON s.id = COALESCE(x.section_id, u.section_id)
+       LEFT JOIN items i ON i.id = x.item_id
+       LEFT JOIN topics t ON t.id = x.topic_id
+       LEFT JOIN stories st ON st.id = x.story_id
+       LEFT JOIN study_lists sl ON sl.id = x.study_list_id
+       JOIN courses c ON c.id = COALESCE(x.course_id, s.course_id, i.course_id, t.course_id,
+                                         st.course_id, sl.course_id)
+      WHERE x.id = $1`,
+    [sessionId],
   );
 }
 

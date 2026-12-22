@@ -1017,7 +1017,8 @@ describe('LessonPlayerPage test-out', () => {
       await screen.findByText('You have answered 18 of 20. Your answers are saved.'),
     ).toBeTruthy();
     fireEvent.click(button('Continue'));
-    for (const i of [18, 19]) {
+    // FR-047: the kept wrong answer comes back at the end.
+    for (const i of [18, 19, 3]) {
       await answer(`t${i}`);
       fireEvent.click(button('Continue'));
     }
@@ -1130,6 +1131,55 @@ describe('LessonPlayerPage challenge', () => {
 });
 
 // FR-094: a drill on one item, played by the same player and completed like a lesson.
+describe('LessonPlayerPage resumed (FR-262)', () => {
+  const answers = { 0: { attempts: ['a0'] }, 1: { attempts: ['no', 'a1'] }, 2: { skipped: true } };
+  const play = (kept: object) =>
+    show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/lessons/{id}/sessions' ? { ...session, answers: kept } : completion,
+        ),
+      ),
+    );
+
+  it('goes on after the kept answers, without the cards before them', async () => {
+    const api = play(answers);
+    expect(await screen.findByRole('heading', { name: 'Vowels' })).toBeTruthy();
+    expect(screen.getByText('You have answered 3 of 10. Your answers are saved.')).toBeTruthy();
+    fireEvent.click(button('Continue'));
+    for (let i = 3; i < 10; i++) {
+      await answer(`a${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await waitFor(() => expect(api.POST).toHaveBeenCalledTimes(2));
+    expect(api.PUT.mock.calls).toEqual(
+      [3, 4, 5, 6, 7, 8, 9].map((index) => [
+        '/api/v1/lesson-sessions/{id}/answers/{index}',
+        { params: { path: { id: '7', index } }, body: { attempts: [`a${index}`] } },
+      ]),
+    );
+    expect(api.POST).toHaveBeenLastCalledWith(
+      '/api/v1/lesson-sessions/{id}/complete',
+      expect.objectContaining({
+        body: {
+          responses: [
+            ...Object.values(answers),
+            ...[3, 4, 5, 6, 7, 8, 9].map((i) => ({ attempts: [`a${i}`] })),
+          ],
+        },
+      }),
+    );
+  });
+
+  it('completes when only the last step was lost', async () => {
+    const all = Object.fromEntries(session.exercises.map((_, i) => [i, { attempts: [`a${i}`] }]));
+    const api = play(all);
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    await waitFor(() => expect(api.POST).toHaveBeenCalledTimes(2));
+    expect(api.PUT).not.toHaveBeenCalled();
+  });
+});
+
 describe('LessonPlayerPage drill', () => {
   const drill: DrillSession = {
     id: 12,
@@ -1943,6 +1993,7 @@ describe('LessonPlayerPage study list', () => {
       GET: jest.fn(() =>
         Promise.resolve({ settings: { activeCourseId: 3 }, id: 1, role: 'learner' }),
       ),
+      PUT: jest.fn(() => Promise.resolve()),
     };
     render(
       <ApiContext.Provider value={api as unknown as ApiClient}>

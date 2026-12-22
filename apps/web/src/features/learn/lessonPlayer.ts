@@ -86,7 +86,10 @@ const cardDue = (session: PlayerSession | null, card: number, step: number) => {
 export const isTestOut = (session: PlayerSession): boolean =>
   'sectionId' in session || ('unitId' in session && !('challenge' in session));
 
-/** FR-260: a test-out's answers so far, by exercise index; none for any other session. */
+/**
+ * FR-260, FR-262: the answers the server kept, by exercise index; none for a review, which marks
+ * its answered exercises itself, and a preview, which is not saved.
+ */
 export const savedAnswers = (session: PlayerSession): Record<string, CompletionResponse> =>
   ('answers' in session && session.answers) || {};
 
@@ -173,7 +176,8 @@ export interface PlayerState {
 export type PlayerAction =
   /** FR-257: back to loading, for the lesson's next round. */
   | { type: 'restarted' }
-  | { type: 'loaded'; session: PlayerSession }
+  /** FR-262: `missed` are the kept answers that were wrong; they come back at the end (FR-047). */
+  | { type: 'loaded'; session: PlayerSession; missed?: readonly number[] }
   /** The primary action: start, next card, continue after feedback, retry a failed completion. */
   | { type: 'next' }
   /** FR-135: whether the device can speak; without a voice, listening exercises are skipped. */
@@ -229,17 +233,24 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
             }
           : action.session;
       const saved = savedAnswers(action.session);
+      // FR-262: the cards that came before an answered exercise are not shown again.
+      const step = Object.keys(saved).length;
       return {
         ...initialPlayerState,
         canSpeak: state.canSpeak,
         listeningOff: state.listeningOff,
         phase: 'intro',
         session,
+        step,
+        card: teachingCards(session).filter((c) => c.before < step).length,
         // FR-114: a resumed review skips exercises already answered (the server rejects a second answer).
-        // FR-260: a resumed test-out goes on after the answers the server kept.
-        queue: action.session.exercises.flatMap((e, i) =>
-          ('correct' in e && (e.correct !== null || e.skipped)) || saved[i] ? [] : [i],
-        ),
+        // FR-260, FR-262: any other resumed session goes on after the answers the server kept.
+        queue: [
+          ...action.session.exercises.flatMap((e, i) =>
+            ('correct' in e && (e.correct !== null || e.skipped)) || saved[i] ? [] : [i],
+          ),
+          ...(action.missed ?? []),
+        ],
         responses: action.session.exercises.map((_, i) => saved[i]),
       };
     }
@@ -256,7 +267,7 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
     case 'next':
       switch (state.phase) {
         case 'intro':
-          return advance(state, 0, state.queue);
+          return advance(state, state.card, state.queue);
         case 'teaching':
           return advance(state, state.card + 1, state.queue);
         case 'feedback': {

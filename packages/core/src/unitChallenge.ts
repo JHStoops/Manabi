@@ -7,6 +7,7 @@ import {
   LESSON_MAX_EXERCISES,
   LESSON_MIN_EXERCISES,
   lessonCompletionSchema,
+  sessionAnswersSchema,
   sessionExerciseSchema,
 } from './lessonSession';
 import { idSchema, timestampSchema } from './primitives';
@@ -84,6 +85,7 @@ const challengeExercisesSchema = z
 export const unitChallengeStateSchema = z
   .object({
     challenge: z.literal(true),
+    answers: sessionAnswersSchema.optional(),
     exercises: challengeExercisesSchema,
     itemIds: z.array(idSchema),
   })
@@ -102,6 +104,7 @@ export const unitChallengeSessionSchema = z.object({
   expiresAt: timestampSchema,
   sectionLevel: z.string(),
   plugin: z.string(),
+  answers: sessionAnswersSchema.optional(),
   exercises: challengeExercisesSchema,
 });
 export type UnitChallengeSession = z.infer<typeof unitChallengeSessionSchema>;

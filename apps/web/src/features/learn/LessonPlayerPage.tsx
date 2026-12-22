@@ -264,6 +264,21 @@ function cardClip(card: TeachingCardData, spoken: string, plugin: LanguagePlugin
     : null;
 }
 
+/**
+ * FR-262, FR-047: which of the answers the server kept were wrong in the end (as the player graded
+ * them: the last try alone), so a resumed session still brings those exercises back.
+ */
+function missedAnswers(session: PlayerSession): number[] {
+  const answers = savedAnswers(session);
+  return session.exercises.flatMap((exercise, index) => {
+    const answer = answers[index];
+    if (!answer || !('attempts' in answer)) return [];
+    const plugin = plugins.get(pluginOf(exercise) || ('plugin' in session ? session.plugin : ''));
+    const last = { attempts: answer.attempts.slice(-1) };
+    return gradeResponse(exercise, last, plugin).result === 'wrong' ? [index] : [];
+  });
+}
+
 /** FR-139: how many cards and exercises ahead have their clips fetched. */
 const PRELOAD_AHEAD = 2;
 
@@ -668,7 +683,7 @@ export default function LessonPlayerPage({
         const unknown = unknownPlugin(loaded);
         dispatch(
           unknown === undefined
-            ? { type: 'loaded', session: loaded }
+            ? { type: 'loaded', session: loaded, missed: missedAnswers(loaded) }
             : { type: 'failed', error: new UnknownLanguagePluginError(unknown) },
         );
       },
@@ -743,26 +758,27 @@ export default function LessonPlayerPage({
     };
   }, [api, phase, error, session, responses, celebrate]);
 
-  // FR-260 (#456): each answer of a test-out is kept on the server as soon as it is final, so a
-  // refresh loses none. A save that fails is sent again with the next answer; completion sends
-  // every answer anyway, so a failure never stops the learner.
-  const testOutId =
-    session && isTestOut(session) && 'id' in session ? String(session.id) : undefined;
-  const keptAnswers = useRef(new Set<number>());
+  // FR-260, FR-262 (#456, #477): each answer is kept on the server as soon as it is final, so a
+  // refresh loses none (a review saves its answers itself, below). A save that fails is sent again
+  // with the next answer; completion sends every answer anyway, so a failure never stops the
+  // learner.
+  const keptAnswers = useRef(new Set<string>());
   useEffect(() => {
-    if (!testOutId || !session) return;
+    if (review || !session || !('id' in session)) return;
     const already = savedAnswers(session);
+    const path = isTestOut(session)
+      ? '/api/v1/test-out-sessions/{id}/answers/{index}'
+      : '/api/v1/lesson-sessions/{id}/answers/{index}';
     responses.forEach((body, index) => {
-      if (!body || already[index] || keptAnswers.current.has(index)) return;
-      keptAnswers.current.add(index);
+      // The session is in the key: a lesson's next round plays in the same page (FR-257).
+      const key = `${session.id}/${index}`;
+      if (!body || already[index] || keptAnswers.current.has(key)) return;
+      keptAnswers.current.add(key);
       api
-        .PUT('/api/v1/test-out-sessions/{id}/answers/{index}', {
-          params: { path: { id: testOutId, index } },
-          body,
-        })
-        .catch(() => keptAnswers.current.delete(index));
+        .PUT(path, { params: { path: { id: String(session.id), index } }, body })
+        .catch(() => keptAnswers.current.delete(key));
     });
-  }, [api, testOutId, session, responses]);
+  }, [api, review, session, responses]);
 
   const exerciseIndex = state.queue[0];
   const exercise = exerciseIndex === undefined ? undefined : session?.exercises[exerciseIndex];
@@ -964,12 +980,6 @@ export default function LessonPlayerPage({
       ? (done.rounds ?? 0) - (done.roundsDone ?? 0)
       : 0;
 
-  // FR-260: a resumed test-out says how far the learner had come.
-  const answered = session ? session.exercises.length - state.queue.length : 0;
-  const resumedNote = answered > 0 && session && (
-    <p role="note">{t('testOut.resumed', { count: answered, total: session.exercises.length })}</p>
-  );
-
   let content;
   let actionLabel = t('player.next');
   if (error && phase !== 'completing' && phase !== 'answering') {
@@ -1145,10 +1155,9 @@ export default function LessonPlayerPage({
         <p>
           {t('testOut.intro', { count: session.exercises.length, pass: TEST_OUT_PASS_ACCURACY })}
         </p>
-        {resumedNote}
       </>
     );
-    actionLabel = t(answered ? 'testOut.resume' : 'player.start');
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'sectionId' in session) {
     // FR-259: a section test-out also says how many units it covers.
     content = (
@@ -1161,10 +1170,9 @@ export default function LessonPlayerPage({
             pass: TEST_OUT_PASS_ACCURACY,
           })}
         </p>
-        {resumedNote}
       </>
     );
-    actionLabel = t(answered ? 'testOut.resume' : 'player.start');
+    actionLabel = t('player.start');
   } else if (phase === 'intro' && session && 'lessonTitle' in session && plugin) {
     // Product Spec section 4: the lesson's title, type and the items it will teach (a kanji has
     // two cards, one item).
@@ -1307,6 +1315,19 @@ export default function LessonPlayerPage({
       </Suspense>
     );
     actionLabel = phase === 'feedback' ? t('player.continue') : t('player.check');
+  }
+  // FR-260, FR-262: a resumed session says how far the learner had come.
+  const answered = session ? Object.keys(savedAnswers(session)).length : 0;
+  if (phase === 'intro' && !error && session && answered > 0) {
+    content = (
+      <>
+        {content}
+        <p role="note">
+          {t('player.resumed', { count: answered, total: session.exercises.length })}
+        </p>
+      </>
+    );
+    actionLabel = t('player.resume');
   }
   if (review && phase === 'feedback' && error) {
     actionLabel = t('player.retry');
