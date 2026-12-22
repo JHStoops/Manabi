@@ -1,0 +1,240 @@
+# N5 unit 19 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:calendar
+section: ja-en:n5-2
+title: 'Dates and the calendar'
+status: published
+lessons:
+  - key: ja-en:n5:calendar:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:一日:ついたち
+      - ja:word:一日:いちにち
+      - ja:word:二日:ふつか
+      - ja:word:三日:みっか
+      - ja:word:四日:よっか
+      - ja:word:五日:いつか
+      - ja:word:六日:むいか
+  - key: ja-en:n5:calendar:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:七日:なのか
+      - ja:word:八日:ようか
+      - ja:word:九日:ここのか
+      - ja:word:十日:とおか
+      - ja:word:二十日:はつか
+      - ja:word:一月:ひとつき
+      - ja:word:日曜日:にちようび
+  - key: ja-en:n5:calendar:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:月曜日:げつようび
+      - ja:word:火曜日:かようび
+      - ja:word:水曜日:すいようび
+      - ja:word:木曜日:もくようび
+      - ja:word:金曜日:きんようび
+      - ja:word:土曜日:どようび
+      - ja:word:月:つき
+  - key: ja-en:n5:calendar:kanji-1
+    type: kanji
+    title: 'Kanji 月 火 木 金 土'
+    status: published
+    items:
+      - ja:kanji:月
+      - ja:kanji:火
+      - ja:kanji:木
+      - ja:kanji:金
+      - ja:kanji:土
+  - key: ja-en:n5:calendar:dates
+    type: grammar
+    title: 'months, days of the month, weekdays'
+    status: published
+    items:
+      - 'ja:grammar:dates'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which is “Monday”?'
+          options:
+            - { text: '月曜日' }
+            - { text: '火曜日' }
+            - { text: '水曜日' }
+            - { text: '木曜日' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which is “Friday”?'
+          options:
+            - { text: '金曜日' }
+            - { text: '土曜日' }
+            - { text: '日曜日' }
+            - { text: '木曜日' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“Today is Tuesday.”'
+          options:
+            - { text: 'きょうは火曜日です。' }
+            - { text: 'きょうは水曜日です。' }
+            - { text: 'きょうは火曜日でした。' }
+            - { text: 'きょうが火曜日をです。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“Yesterday was Sunday.”'
+          options:
+            - { text: 'きのうは日曜日でした。' }
+            - { text: 'きのうは日曜日です。' }
+            - { text: 'あしたは日曜日でした。' }
+            - { text: 'きのうは月曜日でした。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'How do you read 三月?'
+          options:
+            - { text: 'さんがつ' }
+            - { text: 'さんつき' }
+            - { text: 'みつき' }
+            - { text: 'さんにち' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Today is Tuesday.'
+          before: 'きょうは'
+          after: 'です。'
+          accept: [{ text: '火曜日' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Tomorrow is Wednesday.'
+          before: 'あしたは'
+          after: 'です。'
+          accept: [{ text: '水曜日' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Yesterday was Sunday.'
+          before: 'きのうは'
+          after: 'でした。'
+          accept: [{ text: '日曜日' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Today is Saturday.'
+          before: 'きょうは'
+          after: 'です。'
+          accept: [{ text: '土曜日' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Tomorrow is Monday.'
+          before: 'あしたは'
+          after: 'です。'
+          accept: [{ text: '月曜日' }]
+  - key: ja-en:n5:calendar:itsu-doushite
+    type: grammar
+    title: 'when, why, how'
+    status: published
+    items:
+      - 'ja:grammar:itsu-doushite'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“When is the test?” Pick the question word.'
+          options:
+            - { text: 'いつ' }
+            - { text: 'どこ' }
+            - { text: 'だれ' }
+            - { text: 'どれ' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“Why do you read this book?”'
+          options:
+            - { text: 'なぜこのほんを読みますか。' }
+            - { text: 'いつこのほんを読みますか。' }
+            - { text: 'どここのほんを読みますか。' }
+            - { text: 'だれこのほんを読みますか。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“How is this book?”'
+          options:
+            - { text: 'このほんはどうですか。' }
+            - { text: 'このほんはいつですか。' }
+            - { text: 'このほんはだれですか。' }
+            - { text: 'このほんはどこですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which two words both mean “why”?'
+          options:
+            - { text: 'どうして・なぜ' }
+            - { text: 'いつ・どう' }
+            - { text: 'どれ・どこ' }
+            - { text: 'なん・だれ' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“When do you go to school?”'
+          options:
+            - { text: 'いつがっこうへ行きますか。' }
+            - { text: 'どうがっこうへ行きますか。' }
+            - { text: 'だれがっこうへ行きますか。' }
+            - { text: 'どれがっこうへ行きますか。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'When do you go?'
+          before: ''
+          after: '行きますか。'
+          accept: [{ text: 'いつ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Why do you eat bread?'
+          before: ''
+          after: 'パンを食べますか。'
+          accept: [{ text: 'どうして' }, { text: 'なぜ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'How is the coffee?'
+          before: 'このおちゃは'
+          after: 'ですか。'
+          accept: [{ text: 'どう' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'When is the school?'
+          before: 'がっこうは'
+          after: 'ですか。'
+          accept: [{ text: 'いつ' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Why do you watch TV?'
+          before: ''
+          after: 'テレビを見ますか。'
+          accept: [{ text: 'どうして' }, { text: 'なぜ' }]
+  - key: ja-en:n5:calendar:listening
+    type: listening
+    title: 'Listening'
+    status: published

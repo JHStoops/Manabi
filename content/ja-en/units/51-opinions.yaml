@@ -1,0 +1,144 @@
+# N5 unit 41 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:opinions
+section: ja-en:n5-3
+title: 'Opinions'
+status: published
+lessons:
+  - key: ja-en:n5:opinions:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:カレー:カレー
+      - ja:word:そば:そば
+      - ja:word:塩:しお
+      - ja:word:砂糖:さとう
+      - ja:word:しょうゆ:しょうゆ
+      - ja:word:牛乳:ぎゅうにゅう
+  - key: ja-en:n5:opinions:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:ラジオカセット:ラジオカセット
+      - ja:word:ラジカセ:ラジカセ
+      - ja:word:テープ:テープ
+      - ja:word:テープレコーダー:テープレコーダー
+      - ja:word:レコード:レコード
+      - ja:word:フィルム:フィルム
+      - ja:word:カレンダー:カレンダー
+  - key: ja-en:n5:opinions:to-omou
+    type: grammar
+    title: 'I think that / say that'
+    status: published
+    items: [ja:grammar:to-omou]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I think it will rain tomorrow.”?'
+          options:
+            - { text: 'あしたはあめがおもいます。' }
+            - { text: 'あしたはあめだとおもいます。' }
+            - { text: 'あしたはあめをおもいます。' }
+            - { text: 'あしたはあめだからおもいます。' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “The teacher said he will come tomorrow.”?'
+          options:
+            - { text: 'せんせいはあしたくるがいいました。' }
+            - { text: 'せんせいはあしたくるをいいました。' }
+            - { text: 'せんせいはあしたくるといいました。' }
+            - { text: 'せんせいはあしたくるでいいました。' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does おいしいとおもいます mean?'
+          options:
+            - { text: 'I want it to be tasty.' }
+            - { text: 'It is tasty, so I think.' }
+            - { text: 'I do not think it is tasty.' }
+            - { text: 'I think it is tasty.' }
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I think that the cake is tasty.'
+          before: 'ケーキはおいしい'
+          after: 'おもいます。'
+          accept: [{ text: 'と' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I think it is cold.'
+          before: 'さむい'
+          after: 'おもいます。'
+          accept: [{ text: 'と' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The teacher said he would go.'
+          before: 'せんせいは行く'
+          after: 'いいました。'
+          accept: [{ text: 'と' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I think that my friend will come.'
+          before: 'ともだちは'
+          after: 'とおもいます。'
+          accept: [{ text: 'くる' }, { text: '来る' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I think it will rain tomorrow.'
+          answer:
+            text: 'あしたはあめだとおもいます'
+            tiles:
+              - { surface: 'あした', base: 'あした', reading: 'あした' }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'あめ', base: 'あめ', reading: 'あめ', item: ja:word:あめ:あめ }
+              - { surface: 'だ', base: 'だ', reading: 'だ' }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おもいます', base: 'おもいます', reading: 'おもいます' }
+          distractors:
+            - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I think it is tasty.'
+          answer:
+            text: 'おいしいとおもいます'
+            tiles:
+              - { surface: 'おいしい', base: 'おいしい', reading: 'おいしい' }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おもいます', base: 'おもいます', reading: 'おもいます' }
+          distractors:
+            - { surface: 'だ', base: 'だ', reading: 'だ' }
+          acceptedOrders: [[0, 1, 2]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'The teacher said that he will go.'
+          answer:
+            text: 'せんせいは行くといいました'
+            tiles:
+              - {
+                  surface: 'せんせい',
+                  base: 'せんせい',
+                  reading: 'せんせい',
+                  item: ja:word:せんせい:せんせい,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: '行く', base: '行く', reading: 'いく', item: ja:word:行く:いく }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'いいました', base: 'いいました', reading: 'いいました' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:opinions:listening
+    type: listening
+    title: 'Listening'
+    status: published

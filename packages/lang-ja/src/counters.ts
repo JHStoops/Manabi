@@ -373,9 +373,8 @@ export const countersMode: PracticeMode = {
   id: 'counters',
   title: 'Counters',
   description: 'Pick the right counter and read numbers with it: 本, 枚, 匹, 人, つ and more.',
-  // shortcut: placed by judgment, as the pack has no counters unit yet; point it at that unit
-  // once the N5 path teaches counters.
-  recommendedFrom: { levelCode: 'N5', unit: 3 },
+  // The last N5 unit that teaches counters: 枚, 本 and the like, after つ and 人 (#449).
+  recommendedFrom: { levelCode: 'N5', unit: 20 },
   generate: (count) => {
     // FR-041: at most 3 counters a session, so a beyond session shows at most 3 cards.
     const pool = shuffled(counters).slice(0, 3);

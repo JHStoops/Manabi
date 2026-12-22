@@ -1,0 +1,175 @@
+# N5 unit 4 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:people
+section: ja-en:n5-1
+title: 'Family and people'
+status: published
+lessons:
+  - key: ja-en:n5:people:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:家族:かぞく
+      - ja:word:両親:りょうしん
+      - ja:word:お父さん:おとうさん
+      - ja:word:お母さん:おかあさん
+      - ja:word:父:ちち
+      - ja:word:母:はは
+      - ja:word:兄:あに
+  - key: ja-en:n5:people:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:おまわりさん:おまわりさん
+      - ja:word:警官:けいかん
+      - ja:word:医者:いしゃ
+      - ja:word:先生:せんせい
+      - ja:word:学生:がくせい
+      - ja:word:生徒:せいと
+  - key: ja-en:n5:people:kanji-1
+    type: kanji
+    title: 'Kanji 父 母 先 生 学'
+    status: published
+    items:
+      - ja:kanji:父
+      - ja:kanji:母
+      - ja:kanji:先
+      - ja:kanji:生
+      - ja:kanji:学
+  - key: ja-en:n5:people:dare-nani
+    type: grammar
+    title: 'who, what, which'
+    status: published
+    items:
+      - 'ja:grammar:dare-nani'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“Who is that person?”'
+          options:
+            - { text: 'あのひとはなんですか。' }
+            - { text: 'あのひとはだれですか。' }
+            - { text: 'あのひとはどれですか。' }
+            - { text: 'あのひとはどこですか。' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“What is this?”'
+          options:
+            - { text: 'これはなんですか。' }
+            - { text: 'これはだれですか。' }
+            - { text: 'これはどこですか。' }
+            - { text: 'これはどれですか。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which word means “whose” when put before の?'
+          options:
+            - { text: 'なに' }
+            - { text: 'どれ' }
+            - { text: 'だれ' }
+            - { text: 'この' }
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“Which one is my pen?”'
+          options:
+            - { text: 'なにがわたしのペンですか。' }
+            - { text: 'だれがわたしのペンですか。' }
+            - { text: 'どれがわたしのペンですか。' }
+            - { text: 'どこがわたしのペンですか。' }
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Whose bag is this?”'
+          options:
+            - { text: 'これはだれのかばんですか。' }
+            - { text: 'これはなんのかばんですか。' }
+            - { text: 'これはどれのかばんですか。' }
+            - { text: 'これはどこのかばんですか。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Who is that person?'
+          before: 'あのひとは'
+          after: 'ですか。'
+          accept: [{ text: 'だれ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'What is that?'
+          before: 'それは'
+          after: 'ですか。'
+          accept: [{ text: 'なん' }, { text: '何' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Which one is your bag?'
+          before: ''
+          after: 'があなたのかばんですか。'
+          accept: [{ text: 'どれ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Whose pen is this?'
+          before: 'これは'
+          after: 'のペンですか。'
+          accept: [{ text: 'だれ' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Who is your teacher?'
+          before: 'あなたのせんせいは'
+          after: 'ですか。'
+          accept: [{ text: 'どなた' }, { text: 'だれ' }]
+  - key: ja-en:n5:people:yo-ne-ka
+    type: grammar
+    title: よ, ね and か
+    status: published
+    items: [ja:grammar:yo-ne-ka]
+    exercises:
+      - key: pick-question
+        type: choice
+        payload:
+          prompt: Which sentence means “Is that a school?”
+          options:
+            - { text: あれはがっこうですよ。 }
+            - { text: あれはがっこうですね。 }
+            - { text: あれはがっこうです。 }
+            - { text: あれはがっこうですか。 }
+          correct: 3
+      - key: pick-agree
+        type: choice
+        payload:
+          prompt: Which ending asks the listener to agree, like “isn't it?”
+          options:
+            - { text: ね }
+            - { text: よ }
+            - { text: か }
+            - { text: を }
+          correct: 0
+      - key: type-teachers-bag
+        type: fill_blank
+        payload:
+          prompt: Is that the teacher's bag?
+          before: それはせんせいのかばんです
+          after: 。
+          accept: [{ text: か, tiles: [{ surface: か, base: か, reading: か }] }]
+      - key: type-my-car-you-know
+        type: fill_blank
+        payload:
+          prompt: That is my car, you know.
+          before: あれはわたしのくるまです
+          after: 。
+          accept: [{ text: よ, tiles: [{ surface: よ, base: よ, reading: よ }] }]
+  - key: ja-en:n5:people:listening
+    type: listening
+    title: 'Listening'
+    status: published

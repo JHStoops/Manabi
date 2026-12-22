@@ -1,0 +1,232 @@
+# N5 unit 38 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:already
+section: ja-en:n5-3
+title: 'Already and not yet'
+status: published
+lessons:
+  - key: ja-en:n5:already:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:もう:もう
+      - ja:word:もう一度:もういちど
+      - ja:word:まだ:まだ
+      - ja:word:もっと:もっと
+      - ja:word:より:より
+      - ja:word:など:など
+      - ja:word:ほか:ほか
+  - key: ja-en:n5:already:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:座る:すわる
+      - ja:word:始まる:はじまる
+      - ja:word:終わる:おわる
+      - ja:word:終る:おわる
+      - ja:word:違う:ちがう
+      - ja:word:忘れる:わすれる
+  - key: ja-en:n5:already:mou-mada
+    type: grammar
+    title: already, yet, still
+    status: published
+    items:
+      - ja:grammar:mou-mada
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Have you eaten yet? (asking about “already”)
+          options:
+            - text: まだ食べましたか。
+            - text: もう食べましたか。
+            - text: あまり食べましたか。
+            - text: もう食べません。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I haven't gone to bed yet.
+          options:
+            - text: もう寝ました。
+            - text: ぜんぜん寝ました。
+            - text: まだ寝ません。
+            - text: まだ寝ます。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Have you cooked yet?
+          before: ''
+          after: 料理しましたか。
+          accept:
+            - text: もう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word means “not yet”?
+          options:
+            - text: もう
+            - text: あまり
+            - text: いつも
+            - text: まだ
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word means “already”?
+          options:
+            - text: もう
+            - text: まだ
+            - text: ぜんぜん
+            - text: あまり
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I haven't cooked yet.
+          before: 料理し
+          after: 。
+          accept:
+            - text: まだ
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does いいえ、まだです mean?
+          options:
+            - text: Yes, already.
+            - text: No, not yet.
+            - text: No, never.
+            - text: Yes, a little.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: My friend is still sleeping. (still)
+          options:
+            - text: ともだちはもう寝ています。
+            - text: ともだちはあまり寝ています。
+            - text: ともだちはまだ寝ています。
+            - text: ともだちはぜんぜん寝ています。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend has already got married.
+          before: ともだちは
+          after: 結婚しました。
+          accept:
+            - text: もう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am not tired yet.
+          before: わたしは
+          after: 疲れません。
+          accept:
+            - text: まだ
+  - key: ja-en:n5:already:nakatta
+    type: grammar
+    title: did not do (plain)
+    status: published
+    items: [ja:grammar:nakatta]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which is the plain past negative of 食べる?'
+          options:
+            - text: '食べないた'
+            - text: '食べなかった'
+            - text: '食べたない'
+            - text: '食べなくた'
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which is the plain past negative of 飲む?'
+          options:
+            - text: '飲むなかった'
+            - text: '飲みなかった'
+            - text: '飲まなかった'
+            - text: '飲まないだった'
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which is the plain past negative of する?'
+          options:
+            - text: 'しなかった'
+            - text: 'すなかった'
+            - text: 'するなかった'
+            - text: 'さなかった'
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'What does 行かなかった mean?'
+          options:
+            - text: 'went'
+            - text: 'does not go'
+            - text: 'did not go'
+            - text: 'will go'
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'Which is the plain past negative of 来る?'
+          options:
+            - text: 'きなかった'
+            - text: 'くなかった'
+            - text: 'くるなかった'
+            - text: 'こなかった'
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I did not read the book. (plain)'
+          before: 'ほんを'
+          after: '。'
+          accept:
+            - text: '読まなかった'
+            - text: 'よまなかった'
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I did not watch TV. (plain)'
+          before: 'テレビを'
+          after: '。'
+          accept:
+            - text: '見なかった'
+            - text: 'みなかった'
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'My friend did not come. (plain)'
+          before: 'ともだちは'
+          after: '。'
+          accept:
+            - text: '来なかった'
+            - text: 'こなかった'
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I did not write a letter. (plain)'
+          before: '手紙を'
+          after: '。'
+          accept:
+            - text: '書かなかった'
+            - text: 'かかなかった'
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'I did not eat bread yesterday. (plain)'
+          before: 'きのうパンを食べ'
+          after: '。'
+          accept:
+            - text: 'なかった'
+  - key: ja-en:n5:already:listening
+    type: listening
+    title: 'Listening'
+    status: published

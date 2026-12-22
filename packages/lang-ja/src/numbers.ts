@@ -391,10 +391,8 @@ export const numbersMode: PracticeMode = {
   title: 'Numbers, prices, times and dates',
   description:
     'Read and say numbers, prices, clock times and dates: さんびゃく, よじ, ろっぷん, ようか and more.',
-  // shortcut: placed by judgment, as the pack has no numbers unit yet; numbers and time come
-  // before counters (N5 unit 3). Point it at the unit that teaches numbers, 時, 分 and 日 once
-  // it exists.
-  recommendedFrom: { levelCode: 'N5', unit: 2 },
+  // The last N5 unit that teaches what this mode asks: dates, after numbers and times (#449).
+  recommendedFrom: { levelCode: 'N5', unit: 19 },
   generate: (count) => {
     // FR-041: at most 3 sub-skills a session, so a beyond session shows at most 3 cards.
     const pool = shuffled(TOPICS).slice(0, 3);

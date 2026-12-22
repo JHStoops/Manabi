@@ -1,0 +1,279 @@
+# N5 unit 33 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:wishes
+section: ja-en:n5-3
+title: 'Things I want'
+status: published
+lessons:
+  - key: ja-en:n5:wishes:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:はし:はし
+      - ja:word:眼鏡:めがね
+      - ja:word:荷物:にもつ
+      - ja:word:物:もの
+      - ja:word:せっけん:せっけん
+      - ja:word:コピー:コピー
+  - key: ja-en:n5:wishes:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:汚い:きたない
+      - ja:word:煩い:うるさい
+      - ja:word:丸い:まるい
+      - ja:word:円い:まるい
+      - ja:word:欲しい:ほしい
+      - ja:word:よい:よい
+  - key: ja-en:n5:wishes:kanji-1
+    type: kanji
+    title: 'Kanji 円'
+    status: published
+    items:
+      - ja:kanji:円
+  - key: ja-en:n5:wishes:tai
+    type: grammar
+    title: 'want to do'
+    status: published
+    items: [ja:grammar:tai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I want to drink water.”?'
+          options:
+            - { text: 'みずを飲みます。' }
+            - { text: 'みずを飲みました。' }
+            - { text: 'みずを飲みたいです。' }
+            - { text: 'みずを飲みたくないです。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I do not want to go.”?'
+          options:
+            - { text: '行きません。' }
+            - { text: '行きたいです。' }
+            - { text: '行きたかったです。' }
+            - { text: '行きたくないです。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I want to go to Japan.”?'
+          options:
+            - { text: 'にほんへ行きたいです。' }
+            - { text: 'にほんへ行きます。' }
+            - { text: 'にほんへ行きません。' }
+            - { text: 'にほんへ行きたくないです。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I want to read a book.'
+          before: 'ほんを読み'
+          after: 'です。'
+          accept: [{ text: 'たい' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I want to watch TV.'
+          before: 'テレビを'
+          after: 'たいです。'
+          accept: [{ text: '見' }, { text: 'み' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I do not want to eat.'
+          before: 'わたしは食べ'
+          after: 'ないです。'
+          accept: [{ text: 'たく' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I want to go home.'
+          before: 'いえへ帰り'
+          after: 'です。'
+          accept: [{ text: 'たい' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I want to eat bread.'
+          answer:
+            text: 'パンを食べたいです'
+            tiles:
+              - { surface: 'パンを', base: 'パンを', reading: 'パンを' }
+              - { surface: '食べ', base: '食べる', reading: 'たべ', item: ja:word:食べる:たべる }
+              - { surface: 'たい', base: 'たい', reading: 'たい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'が', base: 'が', reading: 'が' }
+          acceptedOrders: [[0, 1, 2, 3]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I want to go to Japan.'
+          answer:
+            text: 'にほんへ行きたいです'
+            tiles:
+              - {
+                  surface: 'にほん',
+                  base: 'にほん',
+                  reading: 'にほん',
+                  item: ja:word:にほん:にほん,
+                }
+              - { surface: 'へ', base: 'へ', reading: 'へ' }
+              - { surface: '行き', base: '行く', reading: 'いき', item: ja:word:行く:いく }
+              - { surface: 'たい', base: 'たい', reading: 'たい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I do not want to drink tea.'
+          answer:
+            text: 'おちゃを飲みたくないです'
+            tiles:
+              - { surface: 'おちゃを', base: 'おちゃを', reading: 'おちゃを' }
+              - { surface: '飲み', base: '飲む', reading: 'のみ', item: ja:word:飲む:のむ }
+              - { surface: 'たく', base: 'たく', reading: 'たく' }
+              - { surface: 'ない', base: 'ない', reading: 'ない' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:wishes:ga-hoshii
+    type: grammar
+    title: 'want a thing'
+    status: published
+    items: [ja:grammar:ga-hoshii]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I want a bag.”?'
+          options:
+            - { text: 'かばんがありません。' }
+            - { text: 'かばんを見ます。' }
+            - { text: 'かばんがほしくないです。' }
+            - { text: 'かばんがほしいです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I do not want a dog.”?'
+          options:
+            - { text: 'いぬがほしくないです。' }
+            - { text: 'いぬがほしいです。' }
+            - { text: 'いぬがいません。' }
+            - { text: 'いぬを見ません。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does ほんがほしいです mean?'
+          options:
+            - { text: 'I have a book.' }
+            - { text: 'I want a book.' }
+            - { text: 'I read a book.' }
+            - { text: 'I do not want a book.' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I want a camera.'
+          before: 'カメラ'
+          after: 'ほしいです。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I want a car.'
+          before: 'わたしはくるま'
+          after: 'ほしいです。'
+          accept: [{ text: 'が' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I want friends.'
+          before: 'ともだちが'
+          after: 'です。'
+          accept: [{ text: 'ほしい' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I do not want a TV.'
+          before: 'テレビがほし'
+          after: 'ないです。'
+          accept: [{ text: 'く' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I want a camera.'
+          answer:
+            text: 'わたしはカメラがほしいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'カメラ', base: 'カメラ', reading: 'カメラ' }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'ほしい', base: 'ほしい', reading: 'ほしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I want a cat.'
+          answer:
+            text: 'わたしはねこがほしいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'ねこ', base: 'ねこ', reading: 'ねこ', item: ja:word:ねこ:ねこ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'ほしい', base: 'ほしい', reading: 'ほしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I want milk.'
+          answer:
+            text: 'わたしはミルクがほしいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ミルク',
+                  base: 'ミルク',
+                  reading: 'ミルク',
+                  item: ja:word:ミルク:ミルク,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'ほしい', base: 'ほしい', reading: 'ほしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:wishes:listening
+    type: listening
+    title: 'Listening'
+    status: published

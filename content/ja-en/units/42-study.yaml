@@ -1,0 +1,265 @@
+# N5 unit 32 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:study
+section: ja-en:n5-3
+title: 'Studying'
+status: published
+lessons:
+  - key: ja-en:n5:study:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:勉強:べんきょう
+      - ja:word:練習:れんしゅう
+      - ja:word:質問:しつもん
+      - ja:word:問題:もんだい
+      - ja:word:答える:こたえる
+      - ja:word:教える:おしえる
+      - ja:word:習う:ならう
+  - key: ja-en:n5:study:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:覚える:おぼえる
+      - ja:word:テスト:テスト
+      - ja:word:作文:さくぶん
+      - ja:word:文章:ぶんしょう
+      - ja:word:漢字:かんじ
+      - ja:word:英語:えいご
+  - key: ja-en:n5:study:kanji-1
+    type: kanji
+    title: 'Kanji 語 読'
+    status: published
+    items:
+      - ja:kanji:語
+      - ja:kanji:読
+  - key: ja-en:n5:study:ta-form
+    type: grammar
+    title: plain past
+    status: published
+    items:
+      - ja:grammar:ta-form
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which is the plain past of 食べる?
+          options:
+            - text: 食べて
+            - text: 食べた
+            - text: 食べない
+            - text: 食べだ
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which is the plain past of 飲む?
+          options:
+            - text: 飲んた
+            - text: 飲みた
+            - text: 飲んだ
+            - text: 飲むた
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Plain past of 食べる
+          before: 食べ
+          after: 。
+          accept:
+            - text: た
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which is the plain past of 買う?
+          options:
+            - text: 買んだ
+            - text: 買いた
+            - text: 買うた
+            - text: 買った
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is the plain past of 見る?
+          options:
+            - text: 見た
+            - text: 見だ
+            - text: 見って
+            - text: 見るた
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Plain past of 読む
+          before: 読
+          after: 。
+          accept:
+            - text: んだ
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the plain past of する?
+          options:
+            - text: すた
+            - text: した
+            - text: さた
+            - text: しだ
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is the plain past of 遊ぶ?
+          options:
+            - text: 遊った
+            - text: 遊いた
+            - text: 遊んだ
+            - text: 遊ぶた
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Plain past of 買う
+          before: 買
+          after: 。
+          accept:
+            - text: った
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Plain past of 来る
+          before: 来
+          after: 。
+          accept:
+            - text: た
+  - key: ja-en:n5:study:ato-de
+    type: grammar
+    title: 'after doing'
+    status: published
+    items: [ja:grammar:ato-de]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “After eating, I drink tea.”?'
+          options:
+            - { text: '食べるあとで、おちゃを飲みます。' }
+            - { text: '食べたまえに、おちゃを飲みます。' }
+            - { text: '食べたあとで、おちゃを飲みます。' }
+            - { text: '食べてあとで、おちゃを飲みます。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “After school, I go home.”?'
+          options:
+            - { text: 'がっこうがあとで、いえへ帰ります。' }
+            - { text: 'がっこうのまえに、いえへ帰ります。' }
+            - { text: 'がっこうをあとで、いえへ帰ります。' }
+            - { text: 'がっこうのあとで、いえへ帰ります。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does 読んだあとで mean?'
+          options:
+            - { text: 'after reading' }
+            - { text: 'before reading' }
+            - { text: 'while reading' }
+            - { text: 'because I read' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'After I read the book, I watch TV.'
+          before: 'ほんを読んだ'
+          after: '、テレビを見ます。'
+          accept: [{ text: 'あとで' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'After the meal, I watch TV.'
+          before: 'ごはんの'
+          after: '、テレビを見ます。'
+          accept: [{ text: 'あとで' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'After I drink juice, I go home.'
+          before: 'ジュースを'
+          after: 'あとで、いえへ帰ります。'
+          accept: [{ text: '飲んだ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'After school, I eat.'
+          before: 'がっこう'
+          after: 'あとで、ごはんを食べます。'
+          accept: [{ text: 'の' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'After eating, I go home.'
+          answer:
+            text: '食べたあとでいえへ帰ります'
+            tiles:
+              - {
+                  surface: '食べた',
+                  base: '食べる',
+                  reading: 'たべた',
+                  item: ja:word:食べる:たべる,
+                }
+              - { surface: 'あとで', base: 'あとで', reading: 'あとで' }
+              - { surface: 'いえへ', base: 'いえへ', reading: 'いえへ' }
+              - {
+                  surface: '帰ります',
+                  base: '帰る',
+                  reading: 'かえります',
+                  item: ja:word:帰る:かえる,
+                }
+          distractors:
+            - { surface: 'まえに', base: 'まえに', reading: 'まえに' }
+          acceptedOrders: [[0, 1, 2, 3]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'After school, I drink tea.'
+          answer:
+            text: 'がっこうのあとでおちゃを飲みます'
+            tiles:
+              - {
+                  surface: 'がっこう',
+                  base: 'がっこう',
+                  reading: 'がっこう',
+                  item: ja:word:がっこう:がっこう,
+                }
+              - { surface: 'の', base: 'の', reading: 'の' }
+              - { surface: 'あとで', base: 'あとで', reading: 'あとで' }
+              - { surface: 'おちゃを', base: 'おちゃを', reading: 'おちゃを' }
+              - { surface: '飲みます', base: '飲む', reading: 'のみます', item: ja:word:飲む:のむ }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'After reading the book, I eat.'
+          answer:
+            text: 'ほんを読んだあとでごはんを食べます'
+            tiles:
+              - { surface: 'ほんを', base: 'ほんを', reading: 'ほんを' }
+              - { surface: '読んだ', base: '読む', reading: 'よんだ', item: ja:word:読む:よむ }
+              - { surface: 'あとで', base: 'あとで', reading: 'あとで' }
+              - { surface: 'ごはんを', base: 'ごはんを', reading: 'ごはんを' }
+              - {
+                  surface: '食べます',
+                  base: '食べる',
+                  reading: 'たべます',
+                  item: ja:word:食べる:たべる,
+                }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:study:listening
+    type: listening
+    title: 'Listening'
+    status: published

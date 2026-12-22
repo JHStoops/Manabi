@@ -1,0 +1,250 @@
+# N5 unit 16 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:invitations
+section: ja-en:n5-2
+title: 'Invitations'
+status: published
+lessons:
+  - key: ja-en:n5:invitations:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:郵便局:ゆうびんきょく
+      - ja:word:病院:びょういん
+      - ja:word:店:みせ
+      - ja:word:八百屋:やおや
+      - ja:word:喫茶店:きっさてん
+      - ja:word:食堂:しょくどう
+      - ja:word:映画館:えいがかん
+  - key: ja-en:n5:invitations:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:道:みち
+      - ja:word:橋:はし
+      - ja:word:交差点:こうさてん
+      - ja:word:切符:きっぷ
+      - ja:word:旅行:りょこう
+      - ja:word:散歩:さんぽ
+      - ja:word:乗る:のる
+  - key: ja-en:n5:invitations:kanji-1
+    type: kanji
+    title: 'Kanji 休'
+    status: published
+    items:
+      - ja:kanji:休
+  - key: ja-en:n5:invitations:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:全部:ぜんぶ
+      - ja:word:いちばん:いちばん
+      - ja:word:一緒:いっしょ
+      - ja:word:同じ:おなじ
+      - ja:word:初めて:はじめて
+      - ja:word:初め:はじめ
+      - ja:word:始め:はじめ
+  - key: ja-en:n5:invitations:masen-ka
+    type: grammar
+    title: would you like to... (invitation)
+    status: published
+    items:
+      - ja:grammar:masen-ka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Would you like to drink tea?
+          options:
+            - text: おちゃを飲みませんでした。
+            - text: おちゃを飲みませんか。
+            - text: おちゃを飲みました。
+            - text: おちゃを飲みますか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Would you like to eat bread?
+          options:
+            - text: パンを食べません。
+            - text: パンを食べませんでした。
+            - text: パンを食べませんか。
+            - text: パンを食べましたか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Would you like to drink juice?
+          before: ジュースを飲み
+          after: 。
+          accept:
+            - text: ませんか
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does いっしょに行きませんか mean?
+          options:
+            - text: I did not go together.
+            - text: I will not go together.
+            - text: Did you go together?
+            - text: Would you like to go together?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence invites someone to buy a book?
+          options:
+            - text: ほんを買いませんか。
+            - text: ほんを買いません。
+            - text: ほんを買いました。
+            - text: ほんを買いませんでした。
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Would you like to buy a book together?
+          before: いっしょにほんを買い
+          after: 。
+          accept:
+            - text: ませんか
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the best answer to おちゃを飲みませんか。?
+          options:
+            - text: いいえ、飲みました。
+            - text: ええ、いいですね。
+            - text: ええ、ぜんぜん。
+            - text: はい、飲みませんでした。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Would you like to rest? (invitation)
+          options:
+            - text: 休みません。
+            - text: 休みますか。
+            - text: 休みませんか。
+            - text: 休みました。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Would you like to watch a movie?
+          before: 映画を見
+          after: 。
+          accept:
+            - text: ませんか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Would you like to eat bread?
+          before: パンを食べ
+          after: 。
+          accept:
+            - text: ませんか
+  - key: ja-en:n5:invitations:mashou
+    type: grammar
+    title: let's...
+    status: published
+    items:
+      - ja:grammar:mashou
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Let's go together.
+          options:
+            - text: いっしょに行きました。
+            - text: いっしょに行きましょう。
+            - text: いっしょに行きません。
+            - text: いっしょに行きますか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Let's eat bread.
+          options:
+            - text: パンを食べました。
+            - text: パンを食べません。
+            - text: パンを食べましょう。
+            - text: パンを食べますか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Let's go together.
+          before: いっしょに行き
+          after: 。
+          accept:
+            - text: ましょう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Let's rest.
+          options:
+            - text: やすみました。
+            - text: やすみません。
+            - text: やすみますか。
+            - text: やすみましょう。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is “let's use it”?
+          options:
+            - text: 使いましょう
+            - text: 使いました
+            - text: 使いません
+            - text: 使いますか
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let's borrow a book.
+          before: ほんを借り
+          after: 。
+          accept:
+            - text: ましょう
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does 作りましょう mean?
+          options:
+            - text: I made it.
+            - text: Let's make it.
+            - text: I will not make it.
+            - text: Did you make it?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is “let's return home”?
+          options:
+            - text: 帰りました
+            - text: 帰ります
+            - text: 帰りましょう
+            - text: 帰りません
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Let's go home.
+          before: いえへ帰り
+          after: 。
+          accept:
+            - text: ましょう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Let's put the books here.
+          before: ここにほんを置き
+          after: 。
+          accept:
+            - text: ましょう
+  - key: ja-en:n5:invitations:listening
+    type: listening
+    title: 'Listening'
+    status: published

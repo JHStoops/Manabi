@@ -1,0 +1,135 @@
+# N5 unit 3 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:here-there
+section: ja-en:n5-1
+title: 'Here and there'
+status: published
+lessons:
+  - key: ja-en:n5:here-there:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:皆さん:みなさん
+      - ja:word:みんな:みんな
+      - ja:word:ここ:ここ
+      - ja:word:そこ:そこ
+      - ja:word:あそこ:あそこ
+      - ja:word:どこ:どこ
+  - key: ja-en:n5:here-there:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:建物:たてもの
+      - ja:word:アパート:アパート
+      - ja:word:家:いえ
+      - ja:word:庭:にわ
+      - ja:word:玄関:げんかん
+      - ja:word:台所:だいどころ
+  - key: ja-en:n5:here-there:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:お願い:おねがい
+      - ja:word:どうぞ:どうぞ
+      - ja:word:ください:ください
+      - ja:word:さあ:さあ
+      - ja:word:ほう:ほう
+      - ja:word:大丈夫:だいじょうぶ
+  - key: ja-en:n5:here-there:koko-soko-asoko
+    type: grammar
+    title: 'here, there, over there, where (places)'
+    status: published
+    items:
+      - 'ja:grammar:koko-soko-asoko'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“Where is the station?”'
+          options:
+            - { text: 'えきはどこですか。' }
+            - { text: 'えきはどれですか。' }
+            - { text: 'えきはだれですか。' }
+            - { text: 'えきはなんですか。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“This is a school.” (a place near me)'
+          options:
+            - { text: 'これはがっこうです。' }
+            - { text: 'あれはがっこうです。' }
+            - { text: 'ここはがっこうです。' }
+            - { text: 'どこはがっこうです。' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which word means “over there”?'
+          options:
+            - { text: 'ここ' }
+            - { text: 'そこ' }
+            - { text: 'あそこ' }
+            - { text: 'どこ' }
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“The bank is over there.”'
+          options:
+            - { text: 'ぎんこうはあそこです。' }
+            - { text: 'ぎんこうはあのです。' }
+            - { text: 'ぎんこうのあそこです。' }
+            - { text: 'ぎんこうはあそこのです。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“That place is a hospital.” (near you)'
+          options:
+            - { text: 'ここはびょういんです。' }
+            - { text: 'そこはびょういんです。' }
+            - { text: 'どこはびょういんです。' }
+            - { text: 'それはびょういんです。' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Where is the bank?'
+          before: 'ぎんこうは'
+          after: 'ですか。'
+          accept: [{ text: 'どこ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'This place is a school.'
+          before: ''
+          after: 'はがっこうです。'
+          accept: [{ text: 'ここ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'The station is over there.'
+          before: えきは
+          after: 'です。'
+          accept: [{ text: 'あそこ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'That place (near you) is a hospital.'
+          before: ''
+          after: 'はびょういんです。'
+          accept: [{ text: 'そこ' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Where is the post box?'
+          before: 'ポストは'
+          after: 'ですか。'
+          accept: [{ text: 'どこ' }]
+  - key: ja-en:n5:here-there:listening
+    type: listening
+    title: 'Listening'
+    status: published

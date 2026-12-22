@@ -1,0 +1,251 @@
+# N5 unit 23 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:requests
+section: ja-en:n5-2
+title: 'Asking for help'
+status: published
+lessons:
+  - key: ja-en:n5:requests:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:入れる:いれる
+      - ja:word:出す:だす
+      - ja:word:切る:きる
+      - ja:word:押す:おす
+      - ja:word:引く:ひく
+      - ja:word:開ける:あける
+      - ja:word:閉める:しめる
+  - key: ja-en:n5:requests:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:貼る:はる
+      - ja:word:返す:かえす
+      - ja:word:渡す:わたす
+      - ja:word:見せる:みせる
+      - ja:word:並べる:ならべる
+      - ja:word:並ぶ:ならぶ
+      - ja:word:上げる:あげる
+  - key: ja-en:n5:requests:kanji-1
+    type: kanji
+    title: 'Kanji 入 出'
+    status: published
+    items:
+      - ja:kanji:入
+      - ja:kanji:出
+  - key: ja-en:n5:requests:te-form
+    type: grammar
+    title: the te-form
+    status: published
+    items:
+      - ja:grammar:te-form
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which is the te-form of 食べる?
+          options:
+            - text: 食べって
+            - text: 食べて
+            - text: 食べんで
+            - text: 食べした
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which is the te-form of 飲む?
+          options:
+            - text: 飲って
+            - text: 飲いて
+            - text: 飲んで
+            - text: 飲みて
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Te-form of 見る
+          before: 見
+          after: 。
+          accept:
+            - text: て
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which is the te-form of 買う?
+          options:
+            - text: 買んで
+            - text: 買いて
+            - text: 買して
+            - text: 買って
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is the te-form of 返す?
+          options:
+            - text: 返して
+            - text: 返って
+            - text: 返んで
+            - text: 返いて
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Te-form of 読む
+          before: 読
+          after: 。
+          accept:
+            - text: んで
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the te-form of 遊ぶ?
+          options:
+            - text: 遊って
+            - text: 遊んで
+            - text: 遊いて
+            - text: 遊して
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is the te-form of する?
+          options:
+            - text: すって
+            - text: すんで
+            - text: して
+            - text: しいて
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Te-form of 取る
+          before: 取
+          after: 。
+          accept:
+            - text: って
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Te-form of 作る
+          before: 作
+          after: 。
+          accept:
+            - text: って
+  - key: ja-en:n5:requests:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:電話:でんわ
+      - ja:word:傘:かさ
+      - ja:word:財布:さいふ
+      - ja:word:箱:はこ
+      - ja:word:花:はな
+      - ja:word:花瓶:かびん
+      - ja:word:灰皿:はいざら
+  - key: ja-en:n5:requests:te-kudasai
+    type: grammar
+    title: please do
+    status: published
+    items:
+      - ja:grammar:te-kudasai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Please come.
+          options:
+            - text: 来りてください。
+            - text: 来てください。
+            - text: 来んでください。
+            - text: 来いてください。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Please look.
+          options:
+            - text: 見りてください。
+            - text: 見んでください。
+            - text: 見てください。
+            - text: 見いてください。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please come.
+          before: 来て
+          after: 。
+          accept:
+            - text: ください
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Please push here.
+          options:
+            - text: ここを押ってください。
+            - text: ここを押んでください。
+            - text: ここを押いてください。
+            - text: ここを押してください。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Please open the box.
+          options:
+            - text: 開けてください。
+            - text: 開けってください。
+            - text: 開けんでください。
+            - text: 開けますください。
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please use the phone.
+          before: 電話を使って
+          after: 。
+          accept:
+            - text: ください
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Please use the phone.
+          options:
+            - text: 電話を使いてください。
+            - text: 電話を使ってください。
+            - text: 電話を使んでください。
+            - text: 電話を使しください。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does ほんを読んでください mean?
+          options:
+            - text: I read the book.
+            - text: Let's read the book.
+            - text: Please read the book.
+            - text: Do not read the book.
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please drink tea.
+          before: おちゃを飲んで
+          after: 。
+          accept:
+            - text: ください
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please look.
+          before: 見て
+          after: 。
+          accept:
+            - text: ください
+  - key: ja-en:n5:requests:listening
+    type: listening
+    title: 'Listening'
+    status: published

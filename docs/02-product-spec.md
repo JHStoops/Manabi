@@ -21,7 +21,7 @@ A course is a path of sections, units and lessons built from reusable learning i
 | Level | What it is | Japanese example |
 | --- | --- | --- |
 | Course | One target language taught from one base language | Japanese for English speakers |
-| Section | A stage of the course with its own color band on the path | Kana, N5, N4, N3 (N2 and N1 can be added later as more sections) |
+| Section | A stage of the course with its own color band on the path | Kana, N5 parts 1 to 3, N4, N3: a level can span several sections (N2 and N1 can be added later as more sections) |
 | Unit | A themed group of 4 to 8 lessons ending in a unit review | "Food and ordering" |
 | Lesson | One sitting of 10 to 15 exercises, 3 to 7 minutes | "Counting dishes" |
 | Item | The thing being learned; shared across lessons, reviews and reference pages | A kana, a kanji, a word, a grammar point |
@@ -340,7 +340,7 @@ One language-neutral set for every language. Characters, words, grammar, course 
 | Characters | 10, 50, 100, 300, 650 characters at Familiar or above (languages with character study; Japanese counts kanji) |
 | Words | 100, 500, 1,000, 3,000 words at Familiar or above |
 | Grammar | 10, 50, 100 grammar points learned |
-| Course | 1, 2, 3, 4 sections complete |
+| Course | 1, 2, 3, 4, 6, 8, 10 sections complete; 1, 2, 3, 4 levels complete (Kana, N5, N4, N3) |
 | Effort | First perfect lesson; 100 reviews in a day; 1,000 XP in a week |
 | Drawing | 100 characters drawn from memory (languages with stroke drawing) |
 

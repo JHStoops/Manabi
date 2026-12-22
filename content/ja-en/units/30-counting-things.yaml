@@ -1,0 +1,220 @@
+# N5 unit 20 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:counting-things
+section: ja-en:n5-2
+title: 'Counting things'
+status: published
+lessons:
+  - key: ja-en:n5:counting-things:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:半分:はんぶん
+      - ja:word:キロ:キロ
+      - ja:word:キログラム:キログラム
+      - ja:word:キロメートル:キロメートル
+      - ja:word:グラム:グラム
+      - ja:word:メートル:メートル
+  - key: ja-en:n5:counting-things:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:ページ:ページ
+      - ja:word:番号:ばんごう
+      - ja:word:二十歳:はたち
+      - ja:word:年:とし
+  - key: ja-en:n5:counting-things:kanji-1
+    type: kanji
+    title: 'Kanji 半'
+    status: published
+    items:
+      - ja:kanji:半
+  - key: ja-en:n5:counting-things:counters-things
+    type: grammar
+    title: 'counters for flat, long, small, machine, bound things'
+    status: published
+    items:
+      - 'ja:grammar:counters-things'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which counter is for tickets and paper?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which counter is for pens and pencils?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which counter is for a TV or a car?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which counter is for books and notebooks?'
+          options:
+            - { text: '枚' }
+            - { text: '本' }
+            - { text: '台' }
+            - { text: '冊' }
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Please give me two tickets.”'
+          options:
+            - { text: 'きっぷを二枚ください。' }
+            - { text: 'きっぷを二本ください。' }
+            - { text: 'きっぷを二台ください。' }
+            - { text: 'きっぷを二冊ください。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Please give me two tickets.'
+          before: 'きっぷを二'
+          after: 'ください。'
+          accept: [{ text: '枚' }, { text: 'まい' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Please give me three pencils.'
+          before: 'えんぴつを三'
+          after: 'ください。'
+          accept: [{ text: '本' }, { text: 'ほん' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Please give me two notebooks.'
+          before: 'ノートを二'
+          after: 'ください。'
+          accept: [{ text: '冊' }, { text: 'さつ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'There is one TV.'
+          before: 'テレビが一'
+          after: 'あります。'
+          accept: [{ text: '台' }, { text: 'だい' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Please give me four stamps.'
+          before: 'きってを四'
+          after: 'ください。'
+          accept: [{ text: '枚' }, { text: 'まい' }]
+  - key: ja-en:n5:counting-things:ka-or
+    type: grammar
+    title: 'A or B'
+    status: published
+    items:
+      - 'ja:grammar:ka-or'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“bread or rice”'
+          options:
+            - { text: 'パンかごはん' }
+            - { text: 'パンとごはん' }
+            - { text: 'パンもごはん' }
+            - { text: 'パンのごはん' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“Is this a pen or a pencil?”'
+          options:
+            - { text: 'これはペンですか、えんぴつですか。' }
+            - { text: 'これはペンですか、えんぴつがですか。' }
+            - { text: 'これはペンのえんぴつですか。' }
+            - { text: 'これはペンをえんぴつですか。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“I drink milk or juice.”'
+          options:
+            - { text: 'ミルクかジュースを飲みます。' }
+            - { text: 'ミルクがジュースを飲みます。' }
+            - { text: 'ミルクへジュースを飲みます。' }
+            - { text: 'ミルクのジュースを飲みます。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which word means “or”?'
+          options:
+            - { text: 'か' }
+            - { text: 'と' }
+            - { text: 'も' }
+            - { text: 'の' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Is that person a teacher or a student?”'
+          options:
+            - { text: 'あのひとはせんせいですか、がくせいですか。' }
+            - { text: 'あのひとはせんせいがですか、がくせいですか。' }
+            - { text: 'あのひとはせんせいの、がくせいです。' }
+            - { text: 'あのひとはせんせいをがくせいですか。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I eat bread or rice.'
+          before: 'パン'
+          after: 'ごはんを食べます。'
+          accept: [{ text: 'か' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Is this a book or a magazine?'
+          before: 'これはほんです'
+          after: '、ざっしですか。'
+          accept: [{ text: 'か' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I drink tea or milk.'
+          before: 'おちゃ'
+          after: 'ミルクを飲みます。'
+          accept: [{ text: 'か' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I read a magazine or a book.'
+          before: 'ざっし'
+          after: 'ほんを読みます。'
+          accept: [{ text: 'か' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Is that person a doctor or a teacher?'
+          before: 'あのひとはいしゃです'
+          after: '、せんせいですか。'
+          accept: [{ text: 'か' }]
+  - key: ja-en:n5:counting-things:listening
+    type: listening
+    title: 'Listening'
+    status: published

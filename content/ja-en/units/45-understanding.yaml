@@ -1,0 +1,167 @@
+# N5 unit 35 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:understanding
+section: ja-en:n5-3
+title: 'Understanding'
+status: published
+lessons:
+  - key: ja-en:n5:understanding:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:言葉:ことば
+      - ja:word:意味:いみ
+      - ja:word:辞書:じしょ
+      - ja:word:字引:じびき
+      - ja:word:クラス:クラス
+      - ja:word:鉛筆:えんぴつ
+  - key: ja-en:n5:understanding:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:戸:と
+      - ja:word:門:もん
+      - ja:word:エレベーター:エレベーター
+      - ja:word:お手洗い:おてあらい
+      - ja:word:トイレ:トイレ
+      - ja:word:家庭:かてい
+  - key: ja-en:n5:understanding:kanji-1
+    type: kanji
+    title: 'Kanji 外 右 左'
+    status: published
+    items:
+      - ja:kanji:外
+      - ja:kanji:右
+      - ja:kanji:左
+  - key: ja-en:n5:understanding:ga-wakaru
+    type: grammar
+    title: 'understand'
+    status: published
+    items: [ja:grammar:ga-wakaru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I understand this.”?'
+          options:
+            - { text: 'これがわかります。' }
+            - { text: 'これをわかります。' }
+            - { text: 'これがわかりません。' }
+            - { text: 'これが見ます。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I do not understand that.”?'
+          options:
+            - { text: 'それがわかります。' }
+            - { text: 'それがわかりません。' }
+            - { text: 'それをわかりません。' }
+            - { text: 'それが好きです。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I understand the teacher.”?'
+          options:
+            - { text: 'せんせいをわかります。' }
+            - { text: 'せんせいへわかります。' }
+            - { text: 'せんせいがわかります。' }
+            - { text: 'せんせいでわかります。' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I understand this word.'
+          before: 'このことば'
+          after: 'わかります。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I do not understand.'
+          before: 'わかり'
+          after: '。'
+          accept: [{ text: 'ません' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I understand the teacher.'
+          before: 'せんせい'
+          after: 'わかります。'
+          accept: [{ text: 'が' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Do you understand this?'
+          before: 'これがわかり'
+          after: '。'
+          accept: [{ text: 'ますか' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I understand this.'
+          answer:
+            text: 'わたしはこれがわかります'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'これ', base: 'これ', reading: 'これ', item: ja:word:これ:これ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'わかります', base: 'わかります', reading: 'わかります' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I do not understand that.'
+          answer:
+            text: 'わたしはそれがわかりません'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'それ', base: 'それ', reading: 'それ', item: ja:word:それ:それ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'わかりません', base: 'わかりません', reading: 'わかりません' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'My friend understands the teacher.'
+          answer:
+            text: 'ともだちはせんせいがわかります'
+            tiles:
+              - {
+                  surface: 'ともだち',
+                  base: 'ともだち',
+                  reading: 'ともだち',
+                  item: ja:word:ともだち:ともだち,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'せんせい',
+                  base: 'せんせい',
+                  reading: 'せんせい',
+                  item: ja:word:せんせい:せんせい,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'わかります', base: 'わかります', reading: 'わかります' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:understanding:listening
+    type: listening
+    title: 'Listening'
+    status: published

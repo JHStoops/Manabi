@@ -1,0 +1,174 @@
+# N5 unit 11 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:my-day
+section: ja-en:n5-1
+title: 'My day'
+status: published
+lessons:
+  - key: ja-en:n5:my-day:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:休む:やすむ
+      - ja:word:住む:すむ
+      - ja:word:使う:つかう
+      - ja:word:作る:つくる
+      - ja:word:掃除:そうじ
+      - ja:word:洗濯:せんたく
+  - key: ja-en:n5:my-day:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:あまり:あまり
+      - ja:word:いつも:いつも
+      - ja:word:よく:よく
+      - ja:word:時々:ときどき
+      - ja:word:だんだん:だんだん
+      - ja:word:すぐに:すぐに
+      - ja:word:いろいろ:いろいろ
+  - key: ja-en:n5:my-day:kanji-1
+    type: kanji
+    title: 'Kanji 時 午 前 後'
+    status: published
+    items:
+      - ja:kanji:時
+      - ja:kanji:午
+      - ja:kanji:前
+      - ja:kanji:後
+  - key: ja-en:n5:my-day:kara-made
+    type: grammar
+    title: から and まで
+    status: published
+    items: [ja:grammar:kara-made]
+    exercises:
+      - key: pick-home-to-station
+        type: choice
+        payload:
+          prompt: Which sentence means “I walk from home to the station.”?
+          options:
+            - { text: いえまでえきから歩きます。 }
+            - { text: いえからえきまで歩きます。 }
+            - { text: いえでえきが歩きます。 }
+            - { text: いえがえきで歩きます。 }
+          correct: 1
+      - key: pick-from-america
+        type: choice
+        payload:
+          prompt: What does アメリカから mean?
+          options:
+            - { text: to America }
+            - { text: in America }
+            - { text: from America }
+            - { text: America's }
+          correct: 2
+      - key: type-from-school
+        type: fill_blank
+        payload:
+          prompt: I walk from school to home.
+          before: がっこう
+          after: いえまで歩きます。
+          accept: [{ text: から, tiles: [{ surface: から, base: から, reading: から }] }]
+      - key: type-to-home
+        type: fill_blank
+        payload:
+          prompt: I walk home from the station.
+          before: えきからいえ
+          after: 歩きます。
+          accept: [{ text: まで, tiles: [{ surface: まで, base: まで, reading: まで }] }]
+  - key: ja-en:n5:my-day:frequency-adverbs
+    type: grammar
+    title: 'how often'
+    status: published
+    items:
+      - 'ja:grammar:frequency-adverbs'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which word means “always”?'
+          options:
+            - { text: 'いつも' }
+            - { text: 'ときどき' }
+            - { text: 'あまり' }
+            - { text: 'ぜんぜん' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which word means “sometimes”?'
+          options:
+            - { text: 'いつも' }
+            - { text: 'ときどき' }
+            - { text: 'ぜんぜん' }
+            - { text: 'よく' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“I always eat bread.”'
+          options:
+            - { text: 'いつもパンを食べます。' }
+            - { text: 'いつもパンを食べません。' }
+            - { text: 'あまりパンを食べます。' }
+            - { text: 'ぜんぜんパンを食べます。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“I never read books.”'
+          options:
+            - { text: 'ぜんぜんほんを読みません。' }
+            - { text: 'ぜんぜんほんを読みます。' }
+            - { text: 'いつもほんを読みません。' }
+            - { text: 'ときどきほんを読みません。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I do not drink milk much.”'
+          options:
+            - { text: 'あまりミルクを飲みません。' }
+            - { text: 'あまりミルクを飲みます。' }
+            - { text: 'いつもミルクを飲みません。' }
+            - { text: 'よくミルクを飲みません。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I always eat bread.'
+          before: ''
+          after: 'パンを食べます。'
+          accept: [{ text: 'いつも' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I sometimes watch TV.'
+          before: ''
+          after: 'テレビを見ます。'
+          accept: [{ text: 'ときどき' }, { text: '時々' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I do not drink milk much.'
+          before: ''
+          after: 'ミルクを飲みません。'
+          accept: [{ text: 'あまり' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I never read books.'
+          before: ''
+          after: 'ほんを読みません。'
+          accept: [{ text: 'ぜんぜん' }, { text: '全然' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'I often drink tea.'
+          before: ''
+          after: 'おちゃを飲みます。'
+          accept: [{ text: 'よく' }]
+  - key: ja-en:n5:my-day:listening
+    type: listening
+    title: 'Listening'
+    status: published

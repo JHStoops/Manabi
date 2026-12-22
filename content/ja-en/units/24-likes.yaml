@@ -1,0 +1,327 @@
+# N5 unit 14 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:likes
+section: ja-en:n5-1
+title: 'Likes, dislikes and places'
+status: published
+lessons:
+  - key: ja-en:n5:likes:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:きれい:きれい
+      - ja:word:りっぱ:りっぱ
+      - ja:word:上手:じょうず
+      - ja:word:下手:へた
+      - ja:word:便利:べんり
+      - ja:word:大切:たいせつ
+  - key: ja-en:n5:likes:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:大好き:だいすき
+      - ja:word:嫌い:きらい
+      - ja:word:嫌:いや
+      - ja:word:有名:ゆうめい
+      - ja:word:賑やか:にぎやか
+      - ja:word:静か:しずか
+  - key: ja-en:n5:likes:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:公園:こうえん
+      - ja:word:交番:こうばん
+      - ja:word:大使館:たいしかん
+      - ja:word:町:まち
+      - ja:word:村:むら
+      - ja:word:国:くに
+  - key: ja-en:n5:likes:kanji-1
+    type: kanji
+    title: 'Kanji 国'
+    status: published
+    items:
+      - ja:kanji:国
+  - key: ja-en:n5:likes:na-adjective
+    type: grammar
+    title: 'na-adjectives'
+    status: published
+    items: [ja:grammar:na-adjective]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which phrase means “a quiet town”?'
+          options:
+            - { text: 'しずかいまち' }
+            - { text: 'しずかなまち' }
+            - { text: 'しずかのまち' }
+            - { text: 'しずかでまち' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This town is quiet.”?'
+          options:
+            - { text: 'このまちはしずかいです。' }
+            - { text: 'このまちはしずかなです。' }
+            - { text: 'このまちはしずかです。' }
+            - { text: 'このまちはしずかくないです。' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This place is not lively.”?'
+          options:
+            - { text: 'ここはにぎやかくありません。' }
+            - { text: 'ここはにぎやかなじゃありません。' }
+            - { text: 'ここはにぎやかじゃありました。' }
+            - { text: 'ここはにぎやかじゃありません。' }
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'It is a pretty flower.'
+          before: 'きれい'
+          after: 'はなです。'
+          accept: [{ text: 'な' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'There is a famous teacher.'
+          before: 'ゆうめい'
+          after: 'せんせいがいます。'
+          accept: [{ text: 'な' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'This room is quiet.'
+          before: 'このへやは'
+          after: 'です。'
+          accept: [{ text: 'しずか' }, { text: '静か' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'This town is not lively.'
+          before: 'このまちはにぎやか'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'It is a quiet town.'
+          answer:
+            text: 'しずかなまちです'
+            tiles:
+              - { surface: 'しずかな', base: 'しずかな', reading: 'しずかな' }
+              - { surface: 'まち', base: 'まち', reading: 'まち' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'で', base: 'で', reading: 'で' }
+          acceptedOrders: [[0, 1, 2]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'This town is lively.'
+          answer:
+            text: 'このまちはにぎやかです'
+            tiles:
+              - { surface: 'この', base: 'この', reading: 'この' }
+              - { surface: 'まち', base: 'まち', reading: 'まち' }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'にぎやか', base: 'にぎやか', reading: 'にぎやか' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'な', base: 'な', reading: 'な' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'There is a pretty flower.'
+          answer:
+            text: 'きれいなはながあります'
+            tiles:
+              - { surface: 'きれいな', base: 'きれいな', reading: 'きれいな' }
+              - { surface: 'はなが', base: 'はなが', reading: 'はなが' }
+              - { surface: 'あります', base: 'あります', reading: 'あります' }
+          acceptedOrders: [[0, 1, 2]]
+  - key: ja-en:n5:likes:ga-suki
+    type: grammar
+    title: 'like and dislike'
+    status: published
+    items: [ja:grammar:ga-suki]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like dogs.”?'
+          options:
+            - { text: 'わたしはいぬを好きです。' }
+            - { text: 'わたしはいぬがきらいです。' }
+            - { text: 'わたしはいぬが好きじゃありません。' }
+            - { text: 'わたしはいぬが好きです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I dislike milk.”?'
+          options:
+            - { text: 'ミルクがきらいです。' }
+            - { text: 'ミルクが好きです。' }
+            - { text: 'ミルクがだいすきです。' }
+            - { text: 'ミルクがじょうずです。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like soccer.”?'
+          options:
+            - { text: 'サッカーへ好きです。' }
+            - { text: 'サッカーが好きです。' }
+            - { text: 'サッカーで好きです。' }
+            - { text: 'サッカーに好きです。' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I like cats.'
+          before: 'ねこ'
+          after: '好きです。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I dislike tomatoes.'
+          before: 'トマトがきら'
+          after: 'です。'
+          accept: [{ text: 'い' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I like tennis.'
+          before: 'テニスが'
+          after: 'です。'
+          accept: [{ text: '好き' }, { text: 'すき' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'My friend likes ramen.'
+          before: 'ともだちはラーメン'
+          after: '好きです。'
+          accept: [{ text: 'が' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I like sushi.'
+          answer:
+            text: 'わたしはすしが好きです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'すし', base: 'すし', reading: 'すし', item: ja:word:すし:すし }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I dislike milk.'
+          answer:
+            text: 'わたしはミルクがきらいです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ミルク',
+                  base: 'ミルク',
+                  reading: 'ミルク',
+                  item: ja:word:ミルク:ミルク,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'きらい', base: 'きらい', reading: 'きらい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I like cats very much.'
+          answer:
+            text: 'わたしはねこが大好きです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'ねこ', base: 'ねこ', reading: 'ねこ', item: ja:word:ねこ:ねこ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - {
+                  surface: '大好き',
+                  base: '大好き',
+                  reading: 'だいすき',
+                  item: ja:word:大好き:だいすき,
+                }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:likes:wa-vs-ga
+    type: grammar
+    title: は or が
+    status: published
+    items: [ja:grammar:wa-vs-ga]
+    exercises:
+      - key: pick-like-cats
+        type: choice
+        payload:
+          prompt: Which sentence means “I like cats.”?
+          options:
+            - { text: わたしはねこが好きです。 }
+            - { text: わたしがねこへ好きです。 }
+            - { text: わたしでねこが好きです。 }
+            - { text: わたしはねこで好きです。 }
+          correct: 0
+      - key: pick-book-in-bag
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a book in the bag.”?
+          options:
+            - { text: かばんでほんがあります。 }
+            - { text: かばんにほんへあります。 }
+            - { text: かばんにほんがあります。 }
+            - { text: かばんへほんであります。 }
+          correct: 2
+      - key: type-at-restaurant
+        type: fill_blank
+        payload:
+          prompt: At the restaurant, I drink tea.
+          before: レストランで
+          after: おちゃを飲みます。
+          accept: [{ text: は, tiles: [{ surface: は, base: は, reading: は }] }]
+      - key: type-teacher-at-school
+        type: fill_blank
+        payload:
+          prompt: There is a teacher at the school.
+          before: がっこうにせんせい
+          after: います。
+          accept: [{ text: が, tiles: [{ surface: が, base: が, reading: が }] }]
+  - key: ja-en:n5:likes:listening
+    type: listening
+    title: 'Listening'
+    status: published

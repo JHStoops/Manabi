@@ -1,0 +1,248 @@
+# N5 unit 17 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:going-to-do
+section: ja-en:n5-2
+title: 'Going to do something'
+status: published
+lessons:
+  - key: ja-en:n5:going-to-do:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:お金:おかね
+      - ja:word:買い物:かいもの
+      - ja:word:会社:かいしゃ
+      - ja:word:仕事:しごと
+      - ja:word:働く:はたらく
+      - ja:word:勤める:つとめる
+      - ja:word:銀行:ぎんこう
+  - key: ja-en:n5:going-to-do:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:知る:しる
+      - ja:word:分かる:わかる
+      - ja:word:会う:あう
+      - ja:word:待つ:まつ
+      - ja:word:歌う:うたう
+      - ja:word:立つ:たつ
+  - key: ja-en:n5:going-to-do:kanji-1
+    type: kanji
+    title: 'Kanji 間'
+    status: published
+    items:
+      - ja:kanji:間
+  - key: ja-en:n5:going-to-do:ni-iku
+    type: grammar
+    title: go/come in order to
+    status: published
+    items:
+      - ja:grammar:ni-iku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I go to buy a book.
+          options:
+            - text: ほんを買いますに行きます。
+            - text: ほんを買いに行きます。
+            - text: ほんを買うに行きます。
+            - text: ほんを買いを行きます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I go to watch a movie.
+          options:
+            - text: 映画を見ますに行きます。
+            - text: 映画を見るに行きます。
+            - text: 映画を見に行きます。
+            - text: 映画を見へ行きます。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I go to buy bread.
+          before: パンを買い
+          after: 行きます。
+          accept:
+            - text: に
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I came to buy a book.
+          options:
+            - text: ほんを買いますに来ました。
+            - text: ほんを買うに来ました。
+            - text: ほんを買いを来ました。
+            - text: ほんを買いに来ました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 食べに行きます mean?
+          options:
+            - text: I go to eat.
+            - text: I eat at home.
+            - text: I do not eat.
+            - text: I went home.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I come to borrow a book.
+          before: ほんを借り
+          after: 来ます。
+          accept:
+            - text: に
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is “go to borrow”?
+          options:
+            - text: 借りるに行く
+            - text: 借りに行く
+            - text: 借りますに行く
+            - text: 借りを行く
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is “come to play”?
+          options:
+            - text: 遊ぶに来ます。
+            - text: 遊びますに来ます。
+            - text: 遊びに来ます。
+            - text: 遊びを来ます。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend goes to see a movie.
+          before: ともだちは映画を見
+          after: 行きます。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I go to play.
+          before: 遊び
+          after: 行きます。
+          accept:
+            - text: に
+  - key: ja-en:n5:going-to-do:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:結構:けっこう
+      - ja:word:じゃあ:じゃあ
+      - ja:word:じゃ:じゃ
+      - ja:word:では:では
+      - ja:word:それでは:それでは
+      - ja:word:そして:そして
+  - key: ja-en:n5:going-to-do:to-issho
+    type: grammar
+    title: together with
+    status: published
+    items:
+      - ja:grammar:to-issho
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I go to school with a friend.
+          options:
+            - text: ともだちをいっしょに学校へ行きます。
+            - text: ともだちといっしょに学校へ行きます。
+            - text: ともだちにいっしょに学校へ行きます。
+            - text: ともだちでいっしょに学校へ行きます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I play together with my friend.
+          options:
+            - text: ともだちがいっしょに遊びます。
+            - text: ともだちのいっしょに遊びます。
+            - text: ともだちといっしょに遊びます。
+            - text: ともだちへいっしょに遊びます。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I go to class with a friend.
+          before: ともだち
+          after: いっしょに教室へ行きます。
+          accept:
+            - text: と
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word means “together”?
+          options:
+            - text: ひとりで
+            - text: いくら
+            - text: あまり
+            - text: いっしょに
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: I watch a movie with a friend.
+          options:
+            - text: ともだちと映画を見ます。
+            - text: ともだちを映画を見ます。
+            - text: ともだちが映画を見ます。
+            - text: ともだちで映画を見ます。
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I do homework with a friend.
+          before: ともだちと
+          after: 宿題をします。
+          accept:
+            - text: いっしょに
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does ともだちといっしょに食べます mean?
+          options:
+            - text: I eat a friend.
+            - text: I eat with a friend.
+            - text: My friend's food.
+            - text: I eat a lot.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I work with my friend.”?
+          options:
+            - text: ともだちを働きます。
+            - text: ともだちに働きます。
+            - text: ともだちと働きます。
+            - text: ともだちの働きます。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I watch a movie with a friend.
+          before: ともだち
+          after: 映画を見ます。
+          accept:
+            - text: と
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I go shopping with a friend.
+          before: ともだちといっしょに
+          after: します。
+          accept:
+            - text: 買い物
+  - key: ja-en:n5:going-to-do:listening
+    type: listening
+    title: 'Listening'
+    status: published

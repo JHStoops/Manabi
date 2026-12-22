@@ -1,0 +1,231 @@
+# N5 unit 30 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:body
+section: ja-en:n5-3
+title: 'The body'
+status: published
+lessons:
+  - key: ja-en:n5:body:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:体:からだ
+      - ja:word:頭:あたま
+      - ja:word:顔:かお
+      - ja:word:目:め
+      - ja:word:耳:みみ
+      - ja:word:鼻:はな
+      - ja:word:口:くち
+  - key: ja-en:n5:body:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:歯:は
+      - ja:word:手:て
+      - ja:word:足:あし
+      - ja:word:おなか:おなか
+      - ja:word:背:せ
+      - ja:word:声:こえ
+  - key: ja-en:n5:body:nai-form
+    type: grammar
+    title: plain negative
+    status: published
+    items:
+      - ja:grammar:nai-form
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 食べる?
+          options:
+            - text: 食べらない
+            - text: 食べない
+            - text: 食べまない
+            - text: 食べんない
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 飲む?
+          options:
+            - text: 飲みない
+            - text: 飲もない
+            - text: 飲まない
+            - text: 飲んない
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 見る
+          before: 見
+          after: 。
+          accept:
+            - text: ない
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 買う?
+          options:
+            - text: 買あない
+            - text: 買うない
+            - text: 買いない
+            - text: 買わない
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 行く?
+          options:
+            - text: 行かない
+            - text: 行きない
+            - text: 行くない
+            - text: 行けない
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 読む
+          before: 読
+          after: 。
+          accept:
+            - text: まない
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the plain negative of する?
+          options:
+            - text: すない
+            - text: しない
+            - text: さない
+            - text: せない
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 来る?
+          options:
+            - text: 来らない
+            - text: 来るない
+            - text: 来ない
+            - text: 来きない
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 使う
+          before: 使
+          after: 。
+          accept:
+            - text: わない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 洗う
+          before: 洗
+          after: 。
+          accept:
+            - text: わない
+  - key: ja-en:n5:body:nai-de-kudasai
+    type: grammar
+    title: please do not
+    status: published
+    items:
+      - ja:grammar:nai-de-kudasai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Please do not sell it.
+          options:
+            - text: 売ってください。
+            - text: 売らないでください。
+            - text: 売るないでください。
+            - text: 売りないでください。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Please do not eat.
+          options:
+            - text: 食べてください。
+            - text: 食べるないでください。
+            - text: 食べないでください。
+            - text: 食べんでください。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please do not come.
+          before: 来
+          after: 。
+          accept:
+            - text: ないでください
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Please do not drink.
+          options:
+            - text: 飲んでください。
+            - text: 飲みないでください。
+            - text: 飲もないでください。
+            - text: 飲まないでください。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 見ないでください mean?
+          options:
+            - text: Please do not look.
+            - text: Please look.
+            - text: You may look.
+            - text: Let's look.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please do not drink.
+          before: 飲ま
+          after: 。
+          accept:
+            - text: ないでください
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Please do not buy it.
+          options:
+            - text: 買ってください。
+            - text: 買わないでください。
+            - text: 買うないでください。
+            - text: 買いないでください。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Please do not use it.
+          options:
+            - text: 使ってください。
+            - text: 使うないでください。
+            - text: 使わないでください。
+            - text: 使いないでください。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please do not use the phone.
+          before: 電話を使わ
+          after: 。
+          accept:
+            - text: ないでください
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please do not look.
+          before: 見
+          after: 。
+          accept:
+            - text: ないでください
+  - key: ja-en:n5:body:listening
+    type: listening
+    title: 'Listening'
+    status: published

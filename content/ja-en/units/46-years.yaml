@@ -1,0 +1,158 @@
+# N5 unit 36 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:years
+section: ja-en:n5-3
+title: 'Years and seasons'
+status: published
+lessons:
+  - key: ja-en:n5:years:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:今年:ことし
+      - ja:word:去年:きょねん
+      - ja:word:来年:らいねん
+      - ja:word:毎年:まいとし
+      - ja:word:毎年:まいねん
+      - ja:word:一昨年:おととし
+      - ja:word:さ来年:さらいねん
+  - key: ja-en:n5:years:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:時計:とけい
+      - ja:word:春:はる
+      - ja:word:夏:なつ
+      - ja:word:秋:あき
+      - ja:word:冬:ふゆ
+      - ja:word:夏休み:なつやすみ
+      - ja:word:休み:やすみ
+  - key: ja-en:n5:years:kanji-1
+    type: kanji
+    title: 'Kanji 年'
+    status: published
+    items:
+      - ja:kanji:年
+  - key: ja-en:n5:years:dake
+    type: grammar
+    title: 'only'
+    status: published
+    items: [ja:grammar:dake]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I eat only bread.”?'
+          options:
+            - { text: 'パンも食べます。' }
+            - { text: 'パンまで食べます。' }
+            - { text: 'パンだけ食べます。' }
+            - { text: 'パンから食べます。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “Only I go.”?'
+          options:
+            - { text: 'わたしも行きます。' }
+            - { text: 'わたしまで行きます。' }
+            - { text: 'わたしから行きます。' }
+            - { text: 'わたしだけ行きます。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does みずだけあります mean?'
+          options:
+            - { text: 'There is only water.' }
+            - { text: 'There is also water.' }
+            - { text: 'There is no water.' }
+            - { text: 'There is water, so...' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I drink only milk.'
+          before: 'ミルク'
+          after: '飲みます。'
+          accept: [{ text: 'だけ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Only my friend came.'
+          before: 'ともだち'
+          after: '来ました。'
+          accept: [{ text: 'だけ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'There is only a book.'
+          before: 'ほん'
+          after: 'あります。'
+          accept: [{ text: 'だけ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I only watched TV.'
+          before: 'テレビ'
+          after: '見ました。'
+          accept: [{ text: 'だけ' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I drink only milk.'
+          answer:
+            text: 'わたしはミルクだけ飲みます'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ミルク',
+                  base: 'ミルク',
+                  reading: 'ミルク',
+                  item: ja:word:ミルク:ミルク,
+                }
+              - { surface: 'だけ', base: 'だけ', reading: 'だけ' }
+              - { surface: '飲みます', base: '飲む', reading: 'のみます', item: ja:word:飲む:のむ }
+          distractors:
+            - { surface: 'も', base: 'も', reading: 'も' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'Only my friend came.'
+          answer:
+            text: 'ともだちだけ来ました'
+            tiles:
+              - {
+                  surface: 'ともだち',
+                  base: 'ともだち',
+                  reading: 'ともだち',
+                  item: ja:word:ともだち:ともだち,
+                }
+              - { surface: 'だけ', base: 'だけ', reading: 'だけ' }
+              - { surface: '来ました', base: '来る', reading: 'きました', item: ja:word:来る:くる }
+          distractors:
+            - { surface: 'も', base: 'も', reading: 'も' }
+          acceptedOrders: [[0, 1, 2]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'There is only a book.'
+          answer:
+            text: 'ほんだけあります'
+            tiles:
+              - { surface: 'ほん', base: 'ほん', reading: 'ほん', item: ja:word:ほん:ほん }
+              - { surface: 'だけ', base: 'だけ', reading: 'だけ' }
+              - { surface: 'あります', base: 'ある', reading: 'あります', item: ja:word:ある:ある }
+          acceptedOrders: [[0, 1, 2]]
+  - key: ja-en:n5:years:listening
+    type: listening
+    title: 'Listening'
+    status: published

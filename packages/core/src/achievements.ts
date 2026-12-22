@@ -32,6 +32,7 @@ export type AchievementGroup = z.infer<typeof achievementGroupSchema>;
  *   `achievementItemTypes`) with every review facet at stage 4 (Familiar) or above.
  * - `learned_items:<role>`: items of the role's types that have entered reviews.
  * - `sections_completed`: sections of the language whose every published unit is finished.
+ * - `levels_completed`: levels of the language whose every section is finished (#449).
  * - `perfect_lessons`: lessons completed at least once with 100% accuracy.
  * - `reviews_in_day`: review answers on the learner's current local date.
  * - `xp_in_week`: XP earned this week (the leaderboard's week, FR-180).
@@ -43,6 +44,7 @@ export const METRIC_FAMILIES = [
   'familiar_items',
   'learned_items',
   'sections_completed',
+  'levels_completed',
   'perfect_lessons',
   'reviews_in_day',
   'xp_in_week',
@@ -55,6 +57,7 @@ export const PER_LANGUAGE_FAMILIES: readonly MetricFamily[] = [
   'familiar_items',
   'learned_items',
   'sections_completed',
+  'levels_completed',
   'characters_drawn',
 ];
 

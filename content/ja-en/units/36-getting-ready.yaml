@@ -1,0 +1,247 @@
+# N5 unit 26 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:getting-ready
+section: ja-en:n5-2
+title: 'Getting ready'
+status: published
+lessons:
+  - key: ja-en:n5:getting-ready:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:お風呂:おふろ
+      - ja:word:ふろ:ふろ
+      - ja:word:シャワー:シャワー
+      - ja:word:テーブル:テーブル
+      - ja:word:ストーブ:ストーブ
+      - ja:word:冷蔵庫:れいぞうこ
+      - ja:word:電気:でんき
+  - key: ja-en:n5:getting-ready:kanji-1
+    type: kanji
+    title: 'Kanji 電'
+    status: published
+    items:
+      - ja:kanji:電
+  - key: ja-en:n5:getting-ready:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:服:ふく
+      - ja:word:洋服:ようふく
+      - ja:word:背広:せびろ
+      - ja:word:上着:うわぎ
+      - ja:word:ワイシャツ:ワイシャツ
+      - ja:word:セーター:セーター
+  - key: ja-en:n5:getting-ready:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:スカート:スカート
+      - ja:word:ズボン:ズボン
+      - ja:word:帽子:ぼうし
+      - ja:word:靴:くつ
+      - ja:word:靴下:くつした
+  - key: ja-en:n5:getting-ready:te-kara
+    type: grammar
+    title: after doing
+    status: published
+    items:
+      - ja:grammar:te-kara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: After I get up, I eat.
+          options:
+            - text: 起きるてから食べます。
+            - text: 起きてから食べます。
+            - text: 起きりてから食べます。
+            - text: 起きましてから食べます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: After I do the laundry, I clean.
+          options:
+            - text: 洗濯るから掃除します。
+            - text: 洗濯しますから掃除します。
+            - text: 洗濯してから掃除します。
+            - text: 洗濯してまえに掃除します。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: After I get up, I eat.
+          before: 起きて
+          after: 食べます。
+          accept:
+            - text: から
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: After I get dressed, I eat.
+          options:
+            - text: 服を着るから食べます。
+            - text: 服を着ますから食べます。
+            - text: 服を着てまえに食べます。
+            - text: 服を着てから食べます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 見てから寝ます mean?
+          options:
+            - text: I sleep after watching.
+            - text: I sleep before watching.
+            - text: I watch while sleeping.
+            - text: I do not sleep.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: After I do the laundry, I clean.
+          before: 洗濯して
+          after: 掃除します。
+          accept:
+            - text: から
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: I rest after I eat.
+          options:
+            - text: 食べるから休みます。
+            - text: 食べてから休みます。
+            - text: 食べますから休みます。
+            - text: 食べてまえに休みます。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which word follows the te-form to mean “after doing”?
+          options:
+            - text: まえに
+            - text: に
+            - text: から
+            - text: まで
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: After I drink tea, I go home.
+          before: おちゃを飲んで
+          after: 帰ります。
+          accept:
+            - text: から
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: After I buy it, I go home.
+          before: 買って
+          after: 帰ります。
+          accept:
+            - text: から
+  - key: ja-en:n5:getting-ready:de-means
+    type: grammar
+    title: by means of, using
+    status: published
+    items:
+      - ja:grammar:de-means
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I eat with chopsticks.
+          options:
+            - text: はしを食べます。
+            - text: はしで食べます。
+            - text: はしに食べます。
+            - text: はしが食べます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I eat with a spoon.
+          options:
+            - text: スプーンを食べます。
+            - text: スプーンへ食べます。
+            - text: スプーンで食べます。
+            - text: スプーンの食べます。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I eat with chopsticks.
+          before: はし
+          after: 食べます。
+          accept:
+            - text: で
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I write with a pen.
+          options:
+            - text: ペンを書きます。
+            - text: ペンに書きます。
+            - text: ペンが書きます。
+            - text: ペンで書きます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: I talk by phone.
+          options:
+            - text: 電話で話します。
+            - text: 電話を話します。
+            - text: 電話に話します。
+            - text: 電話へ話します。
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I eat with a spoon.
+          before: スプーン
+          after: 食べます。
+          accept:
+            - text: で
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does フォークで食べます mean?
+          options:
+            - text: I eat a fork.
+            - text: I eat with a fork.
+            - text: I eat at the fork.
+            - text: I eat from a fork.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: I drink tea from a cup.
+          options:
+            - text: カップをおちゃを飲みます。
+            - text: カップへおちゃを飲みます。
+            - text: カップでおちゃを飲みます。
+            - text: カップがおちゃを飲みます。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I write with a pen.
+          before: ペン
+          after: 書きます。
+          accept:
+            - text: で
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I talk by phone.
+          before: 電話
+          after: 話します。
+          accept:
+            - text: で
+  - key: ja-en:n5:getting-ready:listening
+    type: listening
+    title: 'Listening'
+    status: published

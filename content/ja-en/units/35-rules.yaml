@@ -1,0 +1,232 @@
+# N5 unit 25 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:rules
+section: ja-en:n5-2
+title: 'May I?'
+status: published
+lessons:
+  - key: ja-en:n5:rules:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:たばこ:たばこ
+      - ja:word:マッチ:マッチ
+      - ja:word:フォーク:フォーク
+      - ja:word:スプーン:スプーン
+      - ja:word:カップ:カップ
+      - ja:word:お皿:おさら
+      - ja:word:ちゃわん:ちゃわん
+  - key: ja-en:n5:rules:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:締める:しめる
+      - ja:word:弾く:ひく
+      - ja:word:撮る:とる
+      - ja:word:無くす:なくす
+      - ja:word:吸う:すう
+      - ja:word:はく:はく
+      - ja:word:かかる:かかる
+  - key: ja-en:n5:rules:te-mo-ii
+    type: grammar
+    title: may; it is fine to
+    status: published
+    items:
+      - ja:grammar:te-mo-ii
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: May I use the phone?
+          options:
+            - text: 電話を使ってはいけませんか。
+            - text: 電話を使ってもいいですか。
+            - text: 電話を使いてもいいですか。
+            - text: 電話を使ってもいいません。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You may take photos here.
+          options:
+            - text: ここで写真を撮ってはいけません。
+            - text: ここで写真を撮りもいいです。
+            - text: ここで写真を撮ってもいいです。
+            - text: ここで写真を撮ってもいません。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: May I use the phone?
+          before: 電話を使って
+          after: 。
+          accept:
+            - text: もいいですか
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: May I open the box?
+          options:
+            - text: 箱を開けますもいいですか。
+            - text: 箱を開けるもいいですか。
+            - text: 箱を開けてもいますか。
+            - text: 箱を開けてもいいですか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 見てもいいですか mean?
+          options:
+            - text: May I look?
+            - text: Please look.
+            - text: Do not look.
+            - text: Did you look?
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You may drink tea.
+          before: おちゃを飲んで
+          after: 。
+          accept:
+            - text: もいいです
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: You may drink tea.
+          options:
+            - text: おちゃを飲んにもいいです。
+            - text: おちゃを飲んでもいいです。
+            - text: おちゃを飲むてもいいです。
+            - text: おちゃを飲みてもいいです。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: May I use this chair?
+          options:
+            - text: このいすを使いてもいいですか。
+            - text: このいすを使ってはいけませんか。
+            - text: このいすを使ってもいいですか。
+            - text: このいすを使うもいいですか。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: May I open the box?
+          before: 箱を開けて
+          after: 。
+          accept:
+            - text: もいいですか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You may take a photo.
+          before: 写真を撮って
+          after: 。
+          accept:
+            - text: もいいです
+  - key: ja-en:n5:rules:te-wa-ikenai
+    type: grammar
+    title: must not
+    status: published
+    items:
+      - ja:grammar:te-wa-ikenai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You must not smoke here.
+          options:
+            - text: ここでたばこを吸ってもいいです。
+            - text: ここでたばこを吸ってはいけません。
+            - text: ここでたばこを吸いてはいけません。
+            - text: ここでたばこを吸ってはいいません。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You must not take photos.
+          options:
+            - text: 写真を撮ってもいいです。
+            - text: 写真を撮りてはいけません。
+            - text: 写真を撮ってはいけません。
+            - text: 写真を撮ってはいけますか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You must not take photos.
+          before: 写真を撮って
+          after: 。
+          accept:
+            - text: はいけません
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You must not sleep here.
+          options:
+            - text: ここで寝てもいいです。
+            - text: ここで寝るてはいけません。
+            - text: ここで寝てはいけます。
+            - text: ここで寝てはいけません。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 見てはいけません mean?
+          options:
+            - text: You must not look.
+            - text: You may look.
+            - text: Please look.
+            - text: Let's look.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You must not smoke here.
+          before: ここでたばこを吸って
+          after: 。
+          accept:
+            - text: はいけません
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: You must not use the phone.
+          options:
+            - text: 電話を使ってもいいです。
+            - text: 電話を使ってはいけません。
+            - text: 電話を使いてはいけません。
+            - text: 電話を使ってはいけましたか。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: You may not open it. (must not)
+          options:
+            - text: 開けてもいいです。
+            - text: 開けりてはいけません。
+            - text: 開けてはいけません。
+            - text: 開けてはいけます。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You must not sleep.
+          before: 寝て
+          after: 。
+          accept:
+            - text: はいけません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You must not use it.
+          before: 使って
+          after: 。
+          accept:
+            - text: はいけません
+  - key: ja-en:n5:rules:listening
+    type: listening
+    title: 'Listening'
+    status: published
