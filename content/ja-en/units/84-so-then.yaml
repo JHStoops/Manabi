@@ -1,0 +1,1382 @@
+# N4 unit 32 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:so-then
+section: ja-en:n4-3
+title: 'So then...'
+status: published
+lessons:
+  - key: ja-en:n4:so-then:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:それで:それで
+      - ja:word:それに:それに
+      - ja:word:だから:だから
+      - ja:word:すると:すると
+      - ja:word:けれど:けれど
+      - ja:word:けれども:けれども
+      - ja:word:または:または
+  - key: ja-en:n4:so-then:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:なんで:なんで
+      - ja:word:全て:すべて
+      - ja:word:全然:ぜんぜん
+      - ja:word:全く:まったく
+      - ja:word:ちっとも:ちっとも
+      - ja:word:決して:けっして
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 外出
+              match: going out
+              item: ja:word:外出:がいしゅつ
+            - term: 七つ
+              match: seven (things)
+              item: ja:word:七つ:ななつ
+            - term: 戻る
+              match: to go back, return
+              item: ja:word:戻る:もどる
+            - term: 四つ
+              match: four (things)
+              item: ja:word:四つ:よっつ
+            - term: 今週
+              match: this week
+              item: ja:word:今週:こんしゅう
+  - key: ja-en:n4:so-then:node
+    type: grammar
+    title: 'Because, softly'
+    status: published
+    items: [ja:grammar:node]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am tired, so I will go to bed early.”?
+          options:
+            - text: 疲れてので、早く寝ます。
+            - text: 疲れたなので、早く寝ます。
+            - text: 疲れたので、早く寝ます。
+            - text: 疲れるだので、早く寝ます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Because it is quiet, I like this room.”?
+          options:
+            - text: 静かので、この部屋が好きです。
+            - text: 静かなので、この部屋が好きです。
+            - text: 静かだので、この部屋が好きです。
+            - text: 静かでので、この部屋が好きです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Because I am a student, I do not have money.”?
+          options:
+            - text: 学生なので、お金がありません。
+            - text: 学生ので、お金がありません。
+            - text: 学生だので、お金がありません。
+            - text: 学生のに、お金がありません。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「雨が降っているので、出かけません。」mean?
+          options:
+            - text: It is raining, but I will go out.
+            - text: I will go out when it stops raining.
+            - text: I did not go out, and it rained.
+            - text: It is raining, so I will not go out.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「分からないので、もう一度説明してください。」mean?
+          options:
+            - text: I understand, so you do not need to explain it.
+            - text: Please explain it, even if you do not understand.
+            - text: I explained it again because they did not understand.
+            - text: I do not understand, so please explain it again.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「歯が痛かったので、歯医者へ行きました。」mean?
+          options:
+            - text: I went to the dentist, and my tooth hurt.
+            - text: My tooth hurts, but I will not go to the dentist.
+            - text: My tooth hurt, so I went to the dentist.
+            - text: The dentist said that my tooth is fine.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「明日は休み＿ので」 Which one fits?
+          options:
+            - text: だ
+            - text: な
+            - text: の
+            - text: に
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is the softest way to give an excuse to your teacher?
+          options:
+            - text: 頭が痛いので、帰ってもいいですか。
+            - text: 頭が痛いから。
+            - text: 頭が痛いよ。
+            - text: 頭が痛い。帰る。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before ので?
+          options:
+            - text: 高い
+            - text: 高くて
+            - text: 高く
+            - text: 高いだ
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one gives a reason?
+          options:
+            - text: 眠いのに
+            - text: 眠くても
+            - text: 眠かったら
+            - text: 眠いので
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was late because the train did not come. (use 来ない)
+          before: 電車が
+          after: ので、遅れました。
+          accept:
+            - text: 来なかった
+            - text: こなかった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Because it is hot, please open the window. (use 暑い)
+          before: 暑い
+          after: 、窓を開けてください。
+          accept:
+            - text: ので
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like this town because it is convenient. (one kana)
+          before: この町は便利
+          after: ので、好きです。
+          accept:
+            - text: な
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Because I have a fever, I will rest. (use ある)
+          before: 熱が
+          after: ので、休みます。
+          accept:
+            - text: ある
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I bought it because it was cheap. (use 安い)
+          before: 安
+          after: ので、買いました。
+          accept:
+            - text: かった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is my birthday, so my friends are coming. (one kana)
+          before: 誕生日
+          after: ので、友達が来ます。
+          accept:
+            - text: な
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: 'I know him well because we work together. (one word: because)'
+          before: 一緒に働いている
+          after: 、彼をよく知っています。
+          accept:
+            - text: ので
+            - text: から
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I ate too much, so my stomach hurts. (use 食べすぎる)
+          before: 食べ
+          after: ので、おなかが痛いです。
+          accept:
+            - text: すぎた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The shop is closed, so I will come again tomorrow.
+          answer:
+            text: 店が休みなのでまた明日来ます。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 休み
+                base: 休み
+                reading: やすみ
+                item: ja:word:休み:やすみ
+              - surface: な
+                base: な
+                reading: な
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 来ます
+                base: 来る
+                reading: きます
+                item: ja:word:来る:くる
+          distractors:
+            - surface: だ
+              base: だ
+              reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 6
+              - 5
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have no time, so let's take a taxi.
+          answer:
+            text: 時間がないのでタクシーに乗りましょう。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: タクシー
+                base: タクシー
+                reading: タクシー
+                item: ja:word:タクシー:タクシー
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗りましょう
+                base: 乗る
+                reading: のりましょう
+                item: ja:word:乗る:のる
+          distractors:
+            - surface: なくて
+              base: ない
+              reading: なくて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I got lost, so I asked the police.
+          answer:
+            text: 道に迷ったのでおまわりさんに聞きました。
+            tiles:
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 迷った
+                base: 迷う
+                reading: まよった
+                item: ja:word:迷う:まよう
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: おまわりさん
+                base: おまわりさん
+                reading: おまわりさん
+                item: ja:word:おまわりさん:おまわりさん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 聞きました
+                base: 聞く
+                reading: ききました
+                item: ja:word:聞く:きく
+          distractors:
+            - surface: のに
+              base: のに
+              reading: のに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will not go because I am busy.
+          answer:
+            text: 忙しいので行きません。
+            tiles:
+              - surface: 忙しい
+                base: 忙しい
+                reading: いそがしい
+                item: ja:word:忙しい:いそがしい
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: 行きません
+                base: 行く
+                reading: いきません
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It was dark, so I could not see anything.
+          answer:
+            text: 暗かったので何も見えませんでした。
+            tiles:
+              - surface: 暗かった
+                base: 暗い
+                reading: くらかった
+                item: ja:word:暗い:くらい
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: 何も
+                base: 何も
+                reading: なにも
+              - surface: 見えませんでした
+                base: 見える
+                reading: みえませんでした
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:so-then:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:だめ:だめ
+      - ja:word:無駄:むだ
+      - ja:word:大事:だいじ
+      - ja:word:不便:ふべん
+      - ja:word:ない:ない
+      - ja:word:こと:こと
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暮れる
+              match: to get dark, come to an end (a day, a year)
+              item: ja:word:暮れる:くれる
+            - term: 時代
+              match: era, period
+              item: ja:word:時代:じだい
+            - term: 帰宅
+              match: returning home
+              item: ja:word:帰宅:きたく
+            - term: このあいだ
+              match: the other day
+              item: ja:word:このあいだ:このあいだ
+            - term: 間
+              match: interval, while
+              item: ja:word:間:あいだ
+  - key: ja-en:n4:so-then:kanji-1
+    type: kanji
+    title: 'Kanji 不 肉 事'
+    status: published
+    items:
+      - ja:kanji:不
+      - ja:kanji:肉
+      - ja:kanji:事
+  - key: ja-en:n4:so-then:noni
+    type: grammar
+    title: 'Even though'
+    status: published
+    items: [ja:grammar:noni]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even though I am tired, I cannot sleep.”?
+          options:
+            - text: 疲れているので、眠れません。
+            - text: 疲れているのに、眠れません。
+            - text: 疲れていてのに、眠れません。
+            - text: 疲れているなのに、眠れません。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even though it is expensive, everyone buys it.”?
+          options:
+            - text: 高いのに、みんな買います。
+            - text: 高いなのに、みんな買います。
+            - text: 高くのに、みんな買います。
+            - text: 高いから、みんな買います。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even though he is a child, he understands well.”?
+          options:
+            - text: 子供のに、よく分かります。
+            - text: 子供だのに、よく分かります。
+            - text: 子供なので、よく分かります。
+            - text: 子供なのに、よく分かります。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「約束したのに、彼は来ませんでした。」mean?
+          options:
+            - text: He came because he promised.
+            - text: He did not promise, so he did not come.
+            - text: Even though he promised, he did not come.
+            - text: He promised that he would not come.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この店は有名なのに、おいしくないです。」mean?
+          options:
+            - text: This shop is famous because the food is good.
+            - text: This shop is not famous, but the food is good.
+            - text: This shop is famous, but the food is not good.
+            - text: This shop used to be famous.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「傘を持っているのに、使いません。」mean?
+          options:
+            - text: He has no umbrella, so he cannot use it.
+            - text: He has an umbrella, but he does not use it.
+            - text: He uses his umbrella every day.
+            - text: He bought an umbrella, so he uses it.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「便利＿のに、誰も使いません。」 Which one fits?
+          options:
+            - text: な
+            - text: だ
+            - text: の
+            - text: が
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one can follow「走ったのに」?
+          options:
+            - text: 間に合いました
+            - text: 走ってください
+            - text: 走りましょう
+            - text: 間に合いませんでした
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one shows that the speaker is unhappy about it?
+          options:
+            - text: 待っていたので、来ました。
+            - text: 待っていたら、来ました。
+            - text: 待っていて、来ました。
+            - text: 待っていたのに、来ませんでした。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is about something not decided yet, so のに does NOT fit?
+          options:
+            - text: 雨が降っているのに、行きました。
+            - text: 寒いのに、泳ぎました。
+            - text: 明日雨が降っても、行きます。
+            - text: 熱があるのに、働きました。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even though it is raining, he went out. (use 降る)
+          before: 雨が
+          after: のに、出かけました。
+          accept:
+            - text: 降っている
+            - text: ふっている
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even though I studied, I did not understand. (use 勉強する)
+          before: 勉強
+          after: のに、分かりませんでした。
+          accept:
+            - text: した
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even though it is winter, it is warm. (one kana)
+          before: 冬
+          after: のに、暖かいです。
+          accept:
+            - text: な
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even though it is cold, he is not wearing a coat.
+          before: 寒い
+          after: 、コートを着ていません。
+          accept:
+            - text: のに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even though it is near, he takes a taxi. (use 近い)
+          before: 駅は
+          after: のに、彼はタクシーに乗ります。
+          accept:
+            - text: 近い
+            - text: ちかい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even though I called, nobody came. (use 呼ぶ)
+          before: 呼んだ
+          after: 、誰も来ませんでした。
+          accept:
+            - text: のに
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The shop is quiet, even though it is famous. (one kana)
+          before: この店は有名
+          after: のに、静かです。
+          accept:
+            - text: な
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even though he is rich, he does not buy anything. (use ある)
+          before: お金が
+          after: のに、何も買いません。
+          accept:
+            - text: ある
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even though I hurried, I was late.
+          answer:
+            text: 急いだのに遅れました。
+            tiles:
+              - surface: 急いだ
+                base: 急ぐ
+                reading: いそいだ
+                item: ja:word:急ぐ:いそぐ
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 遅れました
+                base: 遅れる
+                reading: おくれました
+                item: ja:word:遅れる:おくれる
+          distractors:
+            - surface: ので
+              base: ので
+              reading: ので
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even though he is ill, he is working.
+          answer:
+            text: 彼は病気なのに働いています。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: な
+                base: な
+                reading: な
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 働いて
+                base: 働く
+                reading: はたらいて
+                item: ja:word:働く:はたらく
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: だ
+              base: だ
+              reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even though I like sweets, I must not eat them.
+          answer:
+            text: お菓子が好きなのに食べてはいけません。
+            tiles:
+              - surface: お菓子
+                base: お菓子
+                reading: おかし
+                item: ja:word:お菓子:おかし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: な
+                base: な
+                reading: な
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 食べて
+                base: 食べる
+                reading: たべて
+                item: ja:word:食べる:たべる
+              - surface: は
+                base: は
+                reading: は
+              - surface: いけません
+                base: いける
+                reading: いけません
+          distractors:
+            - surface: ので
+              base: ので
+              reading: ので
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even though I called, he did not come.
+          answer:
+            text: 電話したのに彼は来ませんでした。
+            tiles:
+              - surface: 電話した
+                base: 電話
+                reading: でんわした
+                item: ja:word:電話:でんわ
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 来ませんでした
+                base: 来る
+                reading: きませんでした
+                item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It broke even though it is new.
+          answer:
+            text: 新しいのに壊れてしまいました。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 壊れて
+                base: 壊れる
+                reading: こわれて
+                item: ja:word:壊れる:こわれる
+              - surface: しまいました
+                base: しまう
+                reading: しまいました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:so-then:question-demo
+    type: grammar
+    title: 'Anything, any time'
+    status: published
+    items: [ja:grammar:question-demo]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Any time is fine.”?
+          options:
+            - text: いつもいいです。
+            - text: いつかいいです。
+            - text: いつでもいいです。
+            - text: いつがいいですか。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Anyone can understand this.”?
+          options:
+            - text: これは誰も分かりません。
+            - text: これは誰でも分かります。
+            - text: これは誰か分かりますか。
+            - text: これは誰が分かります。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You can buy it anywhere.”?
+          options:
+            - text: どこでも買えます。
+            - text: どこも買えません。
+            - text: どこか買えます。
+            - text: どこで買えますか。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「何でも聞いてください。」mean?
+          options:
+            - text: Please do not ask anything.
+            - text: What did you ask?
+            - text: Please ask someone else.
+            - text: Please ask me anything.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は誰にでも親切です。」mean?
+          options:
+            - text: He is not kind to anyone.
+            - text: Who is kind to him?
+            - text: Everyone is kind to him.
+            - text: He is kind to everyone.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「どれでも百円です。」mean?
+          options:
+            - text: None of them is a hundred yen.
+            - text: Which one is a hundred yen?
+            - text: Any of them is a hundred yen.
+            - text: All of them together are a hundred yen.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「コーヒーと紅茶とどちらがいいですか。」 You like both the same. What do you say?
+          options:
+            - text: どちらもよくないです。
+            - text: どちらでもいいです。
+            - text: どちらかありますか。
+            - text: どちらがいいですか。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “nothing”?
+          options:
+            - text: 何もありません
+            - text: 何でもあります
+            - text: 何かあります
+            - text: 何がありますか
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “somewhere”?
+          options:
+            - text: どこか
+            - text: どこでも
+            - text: どこも
+            - text: どこに
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「子供＿できます。」 It is so easy that even a child can do it. Which one fits?
+          options:
+            - text: しか
+            - text: ほど
+            - text: まで
+            - text: でも
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You may come any time.
+          before: いつ
+          after: 来てもいいです。
+          accept:
+            - text: でも
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will eat anything. (question word)
+          before: 私は
+          after: でも食べます。
+          accept:
+            - text: 何
+            - text: なん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Anyone can use this room. (question word)
+          before: この部屋は
+          after: でも使えます。
+          accept:
+            - text: 誰
+            - text: だれ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I can sleep anywhere. (question word)
+          before: 私は
+          after: でも寝られます。
+          accept:
+            - text: どこ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please take any one you like.
+          before: どれ
+          after: 取ってください。
+          accept:
+            - text: でも
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This shop has everything.
+          before: この店には何
+          after: あります。
+          accept:
+            - text: でも
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: He talks to anyone. (one kana before でも)
+          before: 彼は誰
+          after: でも話します。
+          accept:
+            - text: と
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You can choose either one. (use どちら)
+          before: どちら
+          after: 選べます。
+          accept:
+            - text: でも
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You can go anywhere from this station.
+          answer:
+            text: この駅からどこへでも行けます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: から
+                base: から
+                reading: から
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 行けます
+                base: 行ける
+                reading: いけます
+          distractors:
+            - surface: も
+              base: も
+              reading: も
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please call me any time.
+          answer:
+            text: いつでも電話してください。
+            tiles:
+              - surface: いつ
+                base: いつ
+                reading: いつ
+                item: ja:word:いつ:いつ
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 電話して
+                base: 電話
+                reading: でんわして
+                item: ja:word:電話:でんわ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: も
+              base: も
+              reading: も
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Everyone knows this song.
+          answer:
+            text: この歌は誰でも知っています。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: は
+                base: は
+                reading: は
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 知って
+                base: 知る
+                reading: しって
+                item: ja:word:知る:しる
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: も
+              base: も
+              reading: も
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He can make anything.
+          answer:
+            text: 彼は何でも作れます。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なん
+                item: ja:word:何:なん
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 作れます
+                base: 作れる
+                reading: つくれます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Any day is fine, except Monday.
+          answer:
+            text: 月曜日以外はいつでもいいです。
+            tiles:
+              - surface: 月曜日
+                base: 月曜日
+                reading: げつようび
+                item: ja:word:月曜日:げつようび
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: は
+                base: は
+                reading: は
+              - surface: いつ
+                base: いつ
+                reading: いつ
+                item: ja:word:いつ:いつ
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:so-then:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:so-then:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いじめる
+              match: to bully, tease
+              item: ja:word:いじめる:いじめる
+            - term: ほめる
+              match: to praise
+              item: ja:word:ほめる:ほめる
+            - term: 生きる
+              match: to live, be alive
+              item: ja:word:生きる:いきる
+            - term: 噛む
+              match: to bite
+              item: ja:word:噛む:かむ
+            - term: 捕まえる
+              match: to catch
+              item: ja:word:捕まえる:つかまえる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one means “but”?
+          options:
+            - text: けれども
+            - text: それで
+            - text: だから
+            - text: または
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one means “or”?
+          options:
+            - text: すると
+            - text: だから
+            - text: それに
+            - text: または
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「この部屋は広いです。それに、駅から近いです。」mean?
+          options:
+            - text: This room is big, but it is far from the station.
+            - text: This room is big because it is near the station.
+            - text: This room is big. What is more, it is near the station.
+            - text: This room is small, but it is near the station.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼の話は全然分かりませんでした。」mean?
+          options:
+            - text: I understood all of his talk.
+            - text: I did not understand his talk at all.
+            - text: I understood a little of his talk.
+            - text: He did not understand me.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 離れる
+              match: to get away, be apart
+              item: ja:word:離れる:はなれる
+            - term: 優しい
+              match: kind, gentle
+              item: ja:word:優しい:やさしい
+            - term: 愛す
+              match: to love
+              item: ja:word:愛す:あいす
+            - term: 正しい
+              match: right, correct
+              item: ja:word:正しい:ただしい
+            - term: 変
+              match: strange
+              item: ja:word:変:へん
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I took medicine. Even so, I am not getting better. (even though)
+          before: 薬を飲んだ
+          after: 、治りません。
+          accept:
+            - text: のに
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I am ill, so I will not go. (one kana)
+          before: 病気
+          after: ので、行きません。
+          accept:
+            - text: な
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I will never forget it. (use 決して)
+          before: 決して
+          after: 。
+          accept:
+            - text: 忘れません
+            - text: わすれません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Why did you do such a thing?
+          answer:
+            text: なんでそんなことをしましたか。
+            tiles:
+              - surface: なんで
+                base: なんで
+                reading: なんで
+                item: ja:word:なんで:なんで
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: だから
+              base: だから
+              reading: だから
+              item: ja:word:だから:だから
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 終わり
+              match: end
+              item: ja:word:終わり:おわり
+            - term: 最後
+              match: the last
+              item: ja:word:最後:さいご
+            - term: 済む
+              match: to finish, be over
+              item: ja:word:済む:すむ
+            - term: 最初
+              match: the first
+              item: ja:word:最初:さいしょ
+            - term: 残念
+              match: regrettable, a pity
+              item: ja:word:残念:ざんねん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is a waste. Please do not throw it away.
+          answer:
+            text: 大事なものなので捨てないでください。
+            tiles:
+              - surface: 大事
+                base: 大事
+                reading: だいじ
+                item: ja:word:大事:だいじ
+              - surface: な
+                base: な
+                reading: な
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: な
+                base: な
+                reading: な
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: 捨てないで
+                base: 捨てる
+                reading: すてないで
+                item: ja:word:捨てる:すてる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “inconvenient”?
+          answerLanguage: target
+          accept:
+            - text: 不便
+            - text: ふべん

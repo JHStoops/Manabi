@@ -1,0 +1,1325 @@
+# N4 unit 40 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:humble
+section: ja-en:n4-3
+title: 'About myself, politely'
+status: published
+lessons:
+  - key: ja-en:n4:humble:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:致す:いたす
+      - ja:word:申す:もうす
+      - ja:word:申し上げる:もうしあげる
+      - ja:word:参る:まいる
+      - ja:word:拝見:はいけん
+      - ja:word:利用:りよう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勤める
+              match: to be employed
+              item: ja:word:勤める:つとめる
+            - term: じゃあ
+              match: well then
+              item: ja:word:じゃあ:じゃあ
+            - term: 場合
+              match: case, occasion
+              item: ja:word:場合:ばあい
+            - term: 結構
+              match: fine, no thank you
+              item: ja:word:結構:けっこう
+            - term: そして
+              match: and, and then
+              item: ja:word:そして:そして
+  - key: ja-en:n4:humble:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:お見舞い:おみまい
+      - ja:word:お祝い:おいわい
+      - ja:word:お礼:おれい
+      - ja:word:紹介:しょうかい
+      - ja:word:よろしく:よろしく
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: アルコール
+              match: alcohol
+              item: ja:word:アルコール:アルコール
+            - term: ひきだす
+              match: to pull out, withdraw
+              item: ja:word:ひきだす:ひきだす
+            - term: 皆
+              match: everyone
+              item: ja:word:皆:みな
+            - term: 開く
+              match: to open, unfold
+              item: ja:word:開く:ひらく
+            - term: 為
+              match: sake, purpose, benefit
+              item: ja:word:為:ため
+  - key: ja-en:n4:humble:humble-verbs
+    type: grammar
+    title: 'Speaking modestly about myself'
+    status: published
+    items: [ja:grammar:humble-verbs]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My name is Tanaka.”? (humble)
+          options:
+            - text: たなかとおっしゃいます。
+            - text: たなかと申します。
+            - text: たなかといらっしゃいます。
+            - text: たなかとなさいます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I come from Canada.”? (humble)
+          options:
+            - text: カナダから参りました。
+            - text: カナダからいらっしゃいました。
+            - text: カナダから申しました。
+            - text: カナダからいたしました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I will do it.”? (humble)
+          options:
+            - text: 私がなさいます。
+            - text: 私が召し上がります。
+            - text: 私がおっしゃいます。
+            - text: 私がいたします。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生のお手紙を拝見しました。」mean?
+          options:
+            - text: The teacher read my letter.
+            - text: I wrote the teacher a letter.
+            - text: I read the teacher's letter.
+            - text: The teacher wrote about me.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「もう十分いただきました。」mean?
+          options:
+            - text: Please have some more.
+            - text: I have not eaten yet.
+            - text: I have already had enough.
+            - text: The guest has eaten enough.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「明日三時に参ります。」mean?
+          options:
+            - text: The teacher will come tomorrow at three.
+            - text: I will come tomorrow at three.
+            - text: Please come tomorrow at three.
+            - text: I came yesterday at three.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the humble verb for 言う?
+          options:
+            - text: 申す
+            - text: おっしゃる
+            - text: 参る
+            - text: 致す
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the humble verb for 行く?
+          options:
+            - text: いらっしゃる
+            - text: 申す
+            - text: 拝見する
+            - text: 参る
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'Which pair is right: respectful, humble?'
+          options:
+            - text: 致す, なさる
+            - text: 参る, 申す
+            - text: 召し上がる, おっしゃる
+            - text: なさる, 致す
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is WRONG because it speaks about the teacher?
+          options:
+            - text: 私が申しました。
+            - text: 先生がおっしゃいました。
+            - text: 先生が申しました。
+            - text: 先生が言いました。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will explain it. (humble form of する)
+          before: 私が説明
+          after: 。
+          accept:
+            - text: いたします
+            - text: 致します
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My name is Suzuki. (humble form of 言う)
+          before: すずきと
+          after: 。
+          accept:
+            - text: 申します
+            - text: もうします
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I came by train. (humble form of 来る)
+          before: 電車で
+          after: 。
+          accept:
+            - text: 参りました
+            - text: まいりました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I looked at your photo. (humble form of 見る)
+          before: 写真を
+          after: 。
+          accept:
+            - text: 拝見しました
+            - text: はいけんしました
+            - text: 拝見いたしました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I received a present from the teacher. (humble form of もらう)
+          before: 先生にプレゼントを
+          after: 。
+          accept:
+            - text: いただきました
+            - text: 頂きました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will clean it. (humble form of する)
+          before: 私が掃除
+          after: 。
+          accept:
+            - text: いたします
+            - text: 致します
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I will go to the airport tomorrow. (humble form of 行く)
+          before: 明日空港へ
+          after: 。
+          accept:
+            - text: 参ります
+            - text: まいります
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: 'I will tell you the reason. (very humble form of 言う: 申し上げる)'
+          before: 理由を
+          after: 。
+          accept:
+            - text: 申し上げます
+            - text: もうしあげます
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I came from abroad last year.
+          answer:
+            text: 去年海外から参りました。
+            tiles:
+              - surface: 去年
+                base: 去年
+                reading: きょねん
+                item: ja:word:去年:きょねん
+              - surface: 海外
+                base: 海外
+                reading: かいがい
+                item: ja:word:海外:かいがい
+              - surface: から
+                base: から
+                reading: から
+              - surface: 参りました
+                base: 参る
+                reading: まいりました
+                item: ja:word:参る:まいる
+          distractors:
+            - surface: いらっしゃいました
+              base: いらっしゃる
+              reading: いらっしゃいました
+              item: ja:word:いらっしゃる:いらっしゃる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I had tea at the teacher's house.
+          answer:
+            text: 先生のお宅でお茶をいただきました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: の
+                base: の
+                reading: の
+              - surface: お宅
+                base: お宅
+                reading: おたく
+                item: ja:word:お宅:おたく
+              - surface: で
+                base: で
+                reading: で
+              - surface: お茶
+                base: お茶
+                reading: おちゃ
+                item: ja:word:お茶:おちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: いただきました
+                base: いただく
+                reading: いただきました
+                item: ja:word:いただく:いただく
+          distractors:
+            - surface: 召し上がりました
+              base: 召し上がる
+              reading: めしあがりました
+              item: ja:word:召し上がる:めしあがる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I will prepare for the meeting.
+          answer:
+            text: 会議の準備は私がいたします。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 準備
+                base: 準備
+                reading: じゅんび
+                item: ja:word:準備:じゅんび
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: が
+                base: が
+                reading: が
+              - surface: いたします
+                base: いたす
+                reading: いたします
+                item: ja:word:致す:いたす
+          distractors:
+            - surface: なさいます
+              base: なさる
+              reading: なさいます
+              item: ja:word:なさる:なさる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will come again next week.
+          answer:
+            text: 来週また参ります。
+            tiles:
+              - surface: 来週
+                base: 来週
+                reading: らいしゅう
+                item: ja:word:来週:らいしゅう
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 参ります
+                base: 参る
+                reading: まいります
+                item: ja:word:参る:まいる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I looked at your report.
+          answer:
+            text: レポートを拝見しました。
+            tiles:
+              - surface: レポート
+                base: レポート
+                reading: レポート
+                item: ja:word:レポート:レポート
+              - surface: を
+                base: を
+                reading: を
+              - surface: 拝見しました
+                base: 拝見
+                reading: はいけんしました
+                item: ja:word:拝見:はいけん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n4:humble:kanji-1
+    type: kanji
+    title: 'Kanji 病 魚'
+    status: published
+    items:
+      - ja:kanji:病
+      - ja:kanji:魚
+  - key: ja-en:n4:humble:o-suru
+    type: grammar
+    title: 'I will do it for you'
+    status: published
+    items: [ja:grammar:o-suru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will carry your bag.”? (humble)
+          options:
+            - text: かばんをお持つします。
+            - text: かばんをお持ちになります。
+            - text: かばんを持ちにします。
+            - text: かばんをお持ちします。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will explain it to you.”? (humble)
+          options:
+            - text: 私がお説明になります。
+            - text: 私がご説明なさいます。
+            - text: 私がご説明します。
+            - text: 私がご説明ください。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I will wait for you here.”? (humble)
+          options:
+            - text: ここでお待ちになります。
+            - text: ここでお待ちします。
+            - text: ここでお待ってします。
+            - text: ここでお待ちください。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「タクシーをお呼びしましょうか。」mean?
+          options:
+            - text: Shall I call a taxi for you?
+            - text: Would you call a taxi for me?
+            - text: Did you call a taxi?
+            - text: Is that the taxi you called?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「後でお知らせします。」mean?
+          options:
+            - text: I will let you know later.
+            - text: Please let me know later.
+            - text: You will know it later.
+            - text: I did not know it until later.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生に本をお借りしました。」mean?
+          options:
+            - text: The teacher borrowed a book from me.
+            - text: I gave the teacher a book.
+            - text: The teacher bought a book.
+            - text: I borrowed a book from the teacher.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who carries the bag in「お持ちします」?
+          options:
+            - text: the listener
+            - text: both
+            - text: the speaker
+            - text: nobody
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Who carries the bag in「お持ちになります」?
+          options:
+            - text: the speaker
+            - text: someone the speaker respects
+            - text: a child
+            - text: nobody
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes before 紹介します when you say it humbly?
+          options:
+            - text: お
+            - text: ご
+            - text: よ
+            - text: こ
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is NOT natural, because it does nothing for the other person?
+          options:
+            - text: 毎朝六時にお起きします。
+            - text: お手伝いします。
+            - text: 駅までお送りします。
+            - text: ドアをお開けします。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will help you. (humble; use 手伝う)
+          before: 私が
+          after: します。
+          accept:
+            - text: お手伝い
+            - text: おてつだい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will take you to the station. (humble; use 送る)
+          before: 駅まで
+          after: します。
+          accept:
+            - text: お送り
+            - text: おおくり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will show you the photos. (humble; use 見せる)
+          before: 写真を
+          after: します。
+          accept:
+            - text: お見せ
+            - text: おみせ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will introduce my family. (humble; use 紹介)
+          before: 家族を
+          after: します。
+          accept:
+            - text: ご紹介
+            - text: ごしょうかい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will lend you my umbrella. (humble; use 貸す)
+          before: 傘を
+          after: します。
+          accept:
+            - text: お貸し
+            - text: おかし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will make you some tea. (humble; use 入れる)
+          before: お茶を
+          after: します。
+          accept:
+            - text: お入れ
+            - text: おいれ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I would like to ask you about work. (humble; use 聞く)
+          before: 仕事について
+          after: したいです。
+          accept:
+            - text: お聞き
+            - text: おきき
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I will return the money tomorrow. (humble; use 返す)
+          before: 明日お金を
+          after: します。
+          accept:
+            - text: お返し
+            - text: おかえし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will tell you the answer.
+          answer:
+            text: 答えをお教えします。
+            tiles:
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: お教え
+                base: お教え
+                reading: おおしえ
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: お教える
+              base: お教える
+              reading: おおしえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will call you tonight.
+          answer:
+            text: 今晩お電話します。
+            tiles:
+              - surface: 今晩
+                base: 今晩
+                reading: こんばん
+                item: ja:word:今晩:こんばん
+              - surface: お電話
+                base: お電話
+                reading: おでんわ
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: お電話に
+              base: お電話に
+              reading: おでんわに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I will deliver the goods tomorrow.
+          answer:
+            text: 品物は明日お届けします。
+            tiles:
+              - surface: 品物
+                base: 品物
+                reading: しなもの
+                item: ja:word:品物:しなもの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: お届け
+                base: お届け
+                reading: おとどけ
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: お届けて
+              base: お届けて
+              reading: おとどけて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will take a photo for you.
+          answer:
+            text: 写真をお撮りします。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: お撮り
+                base: お撮り
+                reading: おとり
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I will prepare the meal for you.
+          answer:
+            text: お食事をご用意します。
+            tiles:
+              - surface: お食事
+                base: お食事
+                reading: おしょくじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ご用意
+                base: ご用意
+                reading: ごようい
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:humble:sonkei-passive
+    type: grammar
+    title: 'A lighter kind of respect'
+    status: published
+    items: [ja:grammar:sonkei-passive]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What time did you get up?”? (light respect)
+          options:
+            - text: 何時に起きられましたか。
+            - text: 何時に起きさせましたか。
+            - text: 何時にお起きしましたか。
+            - text: 何時に起きてありましたか。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The president will go to China.”? (light respect)
+          options:
+            - text: 社長は中国へ行かせます。
+            - text: 社長は中国へ参ります。
+            - text: 社長に中国へ行かれます。
+            - text: 社長は中国へ行かれます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher wrote this book.”? (light respect)
+          options:
+            - text: この本は先生に書かせました。
+            - text: この本は先生がお書きしました。
+            - text: この本は先生が書かれました。
+            - text: この本は先生が書かされました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「部長は昨日退院されました。」mean?
+          options:
+            - text: The department head was made to leave the hospital yesterday.
+            - text: The department head left the hospital yesterday.
+            - text: I left the hospital yesterday.
+            - text: The department head entered the hospital yesterday.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「いつ日本に来られましたか。」mean?
+          options:
+            - text: When can you come to Japan?
+            - text: When did you come to Japan?
+            - text: When did you leave Japan?
+            - text: Who came to Japan?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生は新しい家を建てられました。」mean?
+          options:
+            - text: The teacher built a new house.
+            - text: The teacher was built a new house by force.
+            - text: The teacher can build a new house.
+            - text: I built the teacher a new house.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 'Which particle marks the respected person who acts: 先生＿話されました?'
+          options:
+            - text: に
+            - text: を
+            - text: で
+            - text: が
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In「私は先生に呼ばれました」, what does the passive show?
+          options:
+            - text: I called the teacher with respect.
+            - text: I can call the teacher.
+            - text: The teacher called me.
+            - text: I made the teacher call.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the respectful passive of する?
+          options:
+            - text: させる
+            - text: できる
+            - text: される
+            - text: しれる
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one has the most respect?
+          options:
+            - text: 書かれました。
+            - text: お書きになりました。
+            - text: 書きました。
+            - text: 書いた。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What do you do on your days off? (light respect; use する)
+          before: 休みの日は何を
+          after: か。
+          accept:
+            - text: されます
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The teacher talked about culture. (light respect; use 話す)
+          before: 先生は文化について
+          after: 。
+          accept:
+            - text: 話されました
+            - text: はなされました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The president will come at three. (light respect; use 来る)
+          before: 社長は三時に
+          after: 。
+          accept:
+            - text: 来られます
+            - text: こられます
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Did you read this novel? (light respect; use 読む)
+          before: この小説を
+          after: か。
+          accept:
+            - text: 読まれました
+            - text: よまれました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The department head has already gone home. (light respect; use 帰る)
+          before: 部長はもう
+          after: 。
+          accept:
+            - text: 帰られました
+            - text: かえられました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When did you buy it? (light respect; use 買う)
+          before: いつ
+          after: か。
+          accept:
+            - text: 買われました
+            - text: かわれました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The teacher quit smoking. (light respect; use 止める:やめる)
+          before: 先生はたばこを
+          after: 。
+          accept:
+            - text: 止められました
+            - text: やめられました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Where do you live? (light respect; use 住む)
+          before: どちらに
+          after: いますか。
+          accept:
+            - text: 住まれて
+            - text: すまれて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The teacher will leave tomorrow.
+          answer:
+            text: 先生は明日出発されます。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 出発されます
+                base: 出発
+                reading: しゅっぱつされます
+                item: ja:word:出発:しゅっぱつ
+          distractors:
+            - surface: 出発させます
+              base: 出発
+              reading: しゅっぱつさせます
+              item: ja:word:出発:しゅっぱつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What did the president say?
+          answer:
+            text: 社長は何と言われましたか。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なん
+                item: ja:word:何:なん
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言われました
+                base: 言う
+                reading: いわれました
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: 言わせました
+              base: 言う
+              reading: いわせました
+              item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The teacher is waiting at the reception desk.
+          answer:
+            text: 先生が受付で待たれています。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 受付
+                base: 受付
+                reading: うけつけ
+                item: ja:word:受付:うけつけ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 待たれて
+                base: 待つ
+                reading: またれて
+                item: ja:word:待つ:まつ
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 待たせて
+              base: 待つ
+              reading: またせて
+              item: ja:word:待つ:まつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The principal will talk about education.
+          answer:
+            text: 校長が教育について話されます。
+            tiles:
+              - surface: 校長
+                base: 校長
+                reading: こうちょう
+                item: ja:word:校長:こうちょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 教育
+                base: 教育
+                reading: きょういく
+                item: ja:word:教育:きょういく
+              - surface: に
+                base: に
+                reading: に
+              - surface: ついて
+                base: つく
+                reading: ついて
+              - surface: 話されます
+                base: 話す
+                reading: はなされます
+                item: ja:word:話す:はなす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: How did you come here today?
+          answer:
+            text: 今日は何で来られましたか。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: で
+                base: で
+                reading: で
+              - surface: 来られました
+                base: 来る
+                reading: こられました
+                item: ja:word:来る:くる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:humble:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:humble:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おっしゃる
+              match: to say (respectful)
+              item: ja:word:おっしゃる:おっしゃる
+            - term: おいでになる
+              match: to come, be (respectful)
+              item: ja:word:おいでになる:おいでになる
+            - term: よろしい
+              match: good, all right (polite)
+              item: ja:word:よろしい:よろしい
+            - term: ごらんになる
+              match: to see (respectful)
+              item: ja:word:ごらんになる:ごらんになる
+            - term: ご存じ
+              match: to know (respectful)
+              item: ja:word:ご存じ:ごぞんじ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: A friend is in the hospital. What do you do?
+          options:
+            - text: お祝いに行きます。
+            - text: 花見に行きます。
+            - text: お見舞いに行きます。
+            - text: 海外に行きます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You meet someone for the first time. What do you say?
+          options:
+            - text: お先に帰ります。
+            - text: どうぞよろしくお願いします。
+            - text: お見舞いです。
+            - text: お祝いします。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「結婚のお祝いをいただきました。」mean?
+          options:
+            - text: I received a wedding present.
+            - text: I gave a wedding present.
+            - text: I went to a wedding.
+            - text: I want to get married.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「手伝っていただいて、お礼を申し上げます。」mean?
+          options:
+            - text: I am sorry that I could not help.
+            - text: Please help me.
+            - text: I would like to help you.
+            - text: Thank you very much for helping me.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 遠慮
+              match: holding back, reserve
+              item: ja:word:遠慮:えんりょ
+            - term: 滞在
+              match: stay
+              item: ja:word:滞在:たいざい
+            - term: おかげ
+              match: thanks to
+              item: ja:word:おかげ:おかげ
+            - term: 旅館
+              match: Japanese inn
+              item: ja:word:旅館:りょかん
+            - term: もう少し
+              match: a little more
+              item: ja:word:もう少し:もうすこし
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I am Tanaka. (humble form of 言う)
+          before: たなかと
+          after: 。
+          accept:
+            - text: 申します
+            - text: もうします
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I will explain it. (humble; use 説明)
+          before: 私が
+          after: します。
+          accept:
+            - text: ご説明
+            - text: ごせつめい
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: What time did the teacher come? (light respect; use 来る)
+          before: 先生は何時に
+          after: か。
+          accept:
+            - text: 来られました
+            - text: こられました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please use the library.
+          answer:
+            text: 図書館をご利用ください。
+            tiles:
+              - surface: 図書館
+                base: 図書館
+                reading: としょかん
+                item: ja:word:図書館:としょかん
+              - surface: を
+                base: を
+                reading: を
+              - surface: ご利用
+                base: ご利用
+                reading: ごりよう
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 致します
+              base: 致す
+              reading: いたします
+              item: ja:word:致す:いたす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 代わり
+              match: substitute, in place of
+              item: ja:word:代わり:かわり
+            - term: 行う
+              match: to hold, carry out
+              item: ja:word:行う:おこなう
+            - term: 仕方
+              match: way, method (it cannot be helped)
+              item: ja:word:仕方:しかた
+            - term: やり方
+              match: way of doing
+              item: ja:word:やり方:やりかた
+            - term: いっぱい
+              match: full, a lot
+              item: ja:word:いっぱい:いっぱい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let me introduce my friend.
+          answer:
+            text: 私の友達をご紹介します。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: を
+                base: を
+                reading: を
+              - surface: ご紹介
+                base: ご紹介
+                reading: ごしょうかい
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “to go” in humble Japanese?
+          answerLanguage: target
+          accept:
+            - text: 参る
+            - text: まいる

@@ -1,0 +1,1482 @@
+# N4 unit 37 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:wishes
+section: ja-en:n4-3
+title: 'I hope so'
+status: published
+lessons:
+  - key: ja-en:n4:wishes:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:楽しみ:たのしみ
+      - ja:word:役に立つ:やくにたつ
+      - ja:word:素敵:すてき
+      - ja:word:暮らす:くらす
+      - ja:word:幸せ:しあわせ
+      - ja:word:祈る:いのる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不便
+              match: inconvenient
+              item: ja:word:不便:ふべん
+            - term: こと
+              match: thing, matter
+              item: ja:word:こと:こと
+            - term: 大事
+              match: important, precious
+              item: ja:word:大事:だいじ
+            - term: ない
+              match: not there, nonexistent
+              item: ja:word:ない:ない
+            - term: 食堂
+              match: dining hall
+              item: ja:word:食堂:しょくどう
+  - key: ja-en:n4:wishes:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:星:ほし
+      - ja:word:光:ひかり
+      - ja:word:光る:ひかる
+      - ja:word:火:ひ
+      - ja:word:舟:ふね
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 全く
+              match: completely, totally
+              item: ja:word:全く:まったく
+            - term: 決して
+              match: never
+              item: ja:word:決して:けっして
+            - term: 無駄
+              match: useless, waste
+              item: ja:word:無駄:むだ
+            - term: ちっとも
+              match: (not) in the least
+              item: ja:word:ちっとも:ちっとも
+            - term: だめ
+              match: no good
+              item: ja:word:だめ:だめ
+  - key: ja-en:n4:wishes:te-hoshii
+    type: grammar
+    title: 'I want you to'
+    status: published
+    items: [ja:grammar:te-hoshii]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I want him to come.”?
+          options:
+            - text: 彼に来たいです。
+            - text: 彼に来てほしいです。
+            - text: 彼が来るほしいです。
+            - text: 彼を来てほしがります。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I want you to read this letter.”?
+          options:
+            - text: この手紙を読んでほしいです。
+            - text: この手紙を読みたいです。
+            - text: この手紙を読むほしいです。
+            - text: この手紙を読みほしいです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not want you to tell anyone.”?
+          options:
+            - text: 誰にも言いたくないです。
+            - text: 誰にも言わなくほしいです。
+            - text: 誰かに言ってほしいです。
+            - text: 誰にも言わないでほしいです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「子供に幸せになってほしいです。」mean?
+          options:
+            - text: My child wants to be happy.
+            - text: I want to have a child.
+            - text: I want my child to be happy.
+            - text: My child made me happy.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「早く雨が止んでほしいです。」mean?
+          options:
+            - text: The rain will stop soon.
+            - text: I want it to rain soon.
+            - text: I want the rain to stop soon.
+            - text: I went out when the rain stopped.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「弟に手伝ってほしかったです。」mean?
+          options:
+            - text: My little brother wanted to help.
+            - text: I wanted my little brother to help.
+            - text: My little brother helped me.
+            - text: I helped my little brother.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who goes in「私は娘に行ってほしいです」?
+          options:
+            - text: the daughter
+            - text: the speaker
+            - text: both
+            - text: nobody
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one says that you want to go yourself?
+          options:
+            - text: 行ってほしいです。
+            - text: 行ってください。
+            - text: 行かせたいです。
+            - text: 行きたいです。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「友達＿知らせてほしいです。」 You want your friend to do it. Which one fits?
+          options:
+            - text: を
+            - text: で
+            - text: へ
+            - text: に
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before ほしいです?
+          options:
+            - text: 待つ
+            - text: 待ち
+            - text: 待って
+            - text: 待った
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want you to wait here. (use 待つ)
+          before: ここで
+          after: ほしいです。
+          accept:
+            - text: 待って
+            - text: まって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I want my father to stop drinking. (use 止める)
+          before: 父にお酒を
+          after: ほしいです。
+          accept:
+            - text: 止めて
+            - text: やめて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I want him to know about this. (use 知る)
+          before: 彼にこのことを
+          after: ほしいです。
+          accept:
+            - text: 知って
+            - text: しって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not want you to laugh. (use 笑う)
+          before: 人の失敗を
+          after: ほしいです。
+          accept:
+            - text: 笑わないで
+            - text: わらわないで
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want someone to fix this. (use 直す)
+          before: 誰かにこれを
+          after: ほしいです。
+          accept:
+            - text: 直して
+            - text: なおして
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want the bus to come soon. (use 来る)
+          before: 早くバスが
+          after: ほしいです。
+          accept:
+            - text: 来て
+            - text: きて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I want my children to learn a foreign language. (one kana)
+          before: 子供
+          after: 外国語を習ってほしいです。
+          accept:
+            - text: に
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I want you to be more careful. (use 気をつける)
+          before: もっと気を
+          after: ほしいです。
+          accept:
+            - text: つけて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want my older sister to come home soon.
+          answer:
+            text: 姉に早く帰ってほしいです。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: に
+                base: に
+                reading: に
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 帰って
+                base: 帰る
+                reading: かえって
+                item: ja:word:帰る:かえる
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 帰り
+              base: 帰り
+              reading: かえり
+              item: ja:word:帰り:かえり
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I want everyone to be quiet.
+          answer:
+            text: みんなに静かにしてほしいです。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: に
+                base: に
+                reading: に
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: する
+              base: する
+              reading: する
+              item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I do not want you to forget me.
+          answer:
+            text: 私を忘れないでほしいです。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 忘れないで
+                base: 忘れる
+                reading: わすれないで
+                item: ja:word:忘れる:わすれる
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 忘れなくて
+              base: 忘れる
+              reading: わすれなくて
+              item: ja:word:忘れる:わすれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want my husband to clean the room.
+          answer:
+            text: 夫に部屋を掃除してほしいです。
+            tiles:
+              - surface: 夫
+                base: 夫
+                reading: おっと
+                item: ja:word:夫:おっと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掃除して
+                base: 掃除
+                reading: そうじして
+                item: ja:word:掃除:そうじ
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want the winter to end soon.
+          answer:
+            text: 早く冬が終わってほしいです。
+            tiles:
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 冬
+                base: 冬
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 終わって
+                base: 終わる
+                reading: おわって
+                item: ja:word:終わる:おわる
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:wishes:kanji-1
+    type: kanji
+    title: 'Kanji 広 茶 立 楽'
+    status: published
+    items:
+      - ja:kanji:広
+      - ja:kanji:茶
+      - ja:kanji:立
+      - ja:kanji:楽
+  - key: ja-en:n4:wishes:ba-ii
+    type: grammar
+    title: 'I hope so'
+    status: published
+    items: [ja:grammar:ba-ii]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope it will be sunny tomorrow.”?
+          options:
+            - text: 明日晴れていいですか。
+            - text: 明日晴れてもいいです。
+            - text: 明日晴れるがいいですね。
+            - text: 明日晴れるといいですね。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I hope he comes.”?
+          options:
+            - text: 彼が来ていいですね。
+            - text: 彼が来ないといいですね。
+            - text: 彼が来るといいですね。
+            - text: 彼が来るはいいですね。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I wish I had a car.”?
+          options:
+            - text: 車があるのでいいです。
+            - text: 車があればいいのに。
+            - text: 車がなければいいのに。
+            - text: 車があるからいいのに。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「早く元気になるといいですね。」mean?
+          options:
+            - text: I hope you get well soon.
+            - text: I am glad that you are well.
+            - text: You should get well soon.
+            - text: You got well quickly.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「仕事が見つかるといいですね。」mean?
+          options:
+            - text: I hope you find a job.
+            - text: I am glad that you found a job.
+            - text: You must find a job.
+            - text: It is good to have a job.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お金がもっとあったらいいのに。」mean?
+          options:
+            - text: I have more money than before.
+            - text: If you have money, that is good.
+            - text: I do not need more money.
+            - text: I wish I had more money.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is a wish, not permission?
+          options:
+            - text: 帰ってもいいです。
+            - text: 食べてもいいです。
+            - text: 雨が止むといいですね。
+            - text: 入ってもいいですか。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one asks for advice?
+          options:
+            - text: どうするといいですね。
+            - text: どうすればいいですか。
+            - text: どうしてもいいです。
+            - text: どうしましたか。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your friend has an exam tomorrow. What do you say?
+          options:
+            - text: 成功してもいいですね。
+            - text: 成功するといいですね。
+            - text: 失敗するといいですね。
+            - text: 成功しなければいいですね。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one shows that the wish is not true now?
+          options:
+            - text: 背が高ければいいのに。
+            - text: 背が高いです。
+            - text: 背が高いといいですね。
+            - text: 背が高くなりました。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I hope it does not rain. (use 降る, negative)
+          before: 明日雨が
+          after: といいですね。
+          accept:
+            - text: 降らない
+            - text: ふらない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I hope he likes the present. (use 喜ぶ)
+          before: 彼が
+          after: といいですね。
+          accept:
+            - text: 喜ぶ
+            - text: よろこぶ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I hope we win. (use 勝つ)
+          before: 試合に
+          after: といいですね。
+          accept:
+            - text: 勝つ
+            - text: かつ
+            - text: 勝てる
+            - text: かてる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wish the room were bigger. (ば; use 広い)
+          before: 部屋がもっと
+          after: いいのに。
+          accept:
+            - text: 広ければ
+            - text: ひろければ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I wish I could speak French. (たら; use the "can" form of 話す)
+          before: フランス語が
+          after: いいのに。
+          accept:
+            - text: 話せたら
+            - text: はなせたら
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I hope you find your wallet. (one kana)
+          before: 財布が見つかる
+          after: いいですね。
+          accept:
+            - text: と
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Where should I wait? (ば; use 待つ)
+          before: どこで
+          after: いいですか。
+          accept:
+            - text: 待てば
+            - text: まてば
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I wish today were a holiday. (たら)
+          before: 今日が休み
+          after: いいのに。
+          accept:
+            - text: だったら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I hope the train is not crowded.
+          answer:
+            text: 電車が込んでいないといいですね。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 込んで
+                base: 込む
+                reading: こんで
+                item: ja:word:込む:こむ
+              - surface: いない
+                base: いない
+                reading: いない
+                item: ja:word:以内:いない
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: ね
+                base: ね
+                reading: ね
+          distractors:
+            - surface: いなくて
+              base: いる
+              reading: いなくて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I hope spring comes soon.
+          answer:
+            text: 早く春になるといいですね。
+            tiles:
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: ね
+                base: ね
+                reading: ね
+          distractors:
+            - surface: なって
+              base: なる
+              reading: なって
+              item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I hope we can see the stars.
+          answer:
+            text: 星が見えるといいですね。
+            tiles:
+              - surface: 星
+                base: 星
+                reading: ほし
+                item: ja:word:星:ほし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: ね
+                base: ね
+                reading: ね
+          distractors:
+            - surface: 見えて
+              base: 見える
+              reading: みえて
+              item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I wish I lived near the sea.
+          answer:
+            text: 海の近くに住んでいればいいのに。
+            tiles:
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 近く
+                base: 近く
+                reading: ちかく
+                item: ja:word:近く:ちかく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住んで
+                base: 住む
+                reading: すんで
+                item: ja:word:住む:すむ
+              - surface: いれば
+                base: いる
+                reading: いれば
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: のに
+                base: のに
+                reading: のに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I hope everyone is happy.
+          answer:
+            text: みんなが幸せだといいですね。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 幸せ
+                base: 幸せ
+                reading: しあわせ
+                item: ja:word:幸せ:しあわせ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: ね
+                base: ね
+                reading: ね
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:wishes:garu
+    type: grammar
+    title: 'How others feel'
+    status: published
+    items: [ja:grammar:garu]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My little brother wants to go to the zoo.”?
+          options:
+            - text: 弟は動物園へ行きたがっています。
+            - text: 弟は動物園へ行きたいがっています。
+            - text: 弟は動物園へ行ってほしがっています。
+            - text: 弟は動物園へ行くがっています。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My daughter wants a doll.”?
+          options:
+            - text: 娘は人形がほしいがっています。
+            - text: 娘は人形がほしがっています。
+            - text: 娘は人形をほしいです。
+            - text: 娘は人形をほしがっています。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The baby is feeling cold.”?
+          options:
+            - text: 赤ん坊が寒いがっています。
+            - text: 赤ん坊が寒くがっています。
+            - text: 赤ん坊が寒がっています。
+            - text: 赤ん坊が寒さがっています。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「妹は暗い所を怖がります。」mean?
+          options:
+            - text: I am afraid of dark places.
+            - text: My little sister is afraid of dark places.
+            - text: My little sister likes dark places.
+            - text: My little sister made the place dark.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は日本に住みたがっています。」mean?
+          options:
+            - text: I want to live in Japan.
+            - text: He wants to live in Japan.
+            - text: He lives in Japan.
+            - text: He used to live in Japan.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「学生たちは先生と話したがりません。」mean?
+          options:
+            - text: The students do not want to talk with the teacher.
+            - text: The teacher does not want to talk with the students.
+            - text: The students cannot talk with the teacher.
+            - text: The students talk with the teacher a lot.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: You speak about yourself. Which one is right?
+          options:
+            - text: 私は眠がっています。
+            - text: 私は眠がります。
+            - text: 私は眠いがります。
+            - text: 私は眠いです。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「息子は自転車＿ほしがっています。」 Which particle fits?
+          options:
+            - text: が
+            - text: に
+            - text: を
+            - text: で
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the がる form of 怖い?
+          options:
+            - text: 怖いがる
+            - text: 怖くがる
+            - text: 怖がる
+            - text: 怖さがる
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one describes your friend's wish?
+          options:
+            - text: 友達は帰りたいがる。
+            - text: 友達は帰りたがっています。
+            - text: 友達に帰ってほしいです。
+            - text: 友達は帰りました。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My son wants to become an announcer. (use なる)
+          before: 息子はアナウンサーに
+          after: います。
+          accept:
+            - text: なりたがって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He wants a new mobile phone. (use ほしい)
+          before: 彼は新しい携帯を
+          after: います。
+          accept:
+            - text: ほしがって
+            - text: 欲しがって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The dog wants to go outside. (use 出る)
+          before: 犬が外へ
+          after: います。
+          accept:
+            - text: 出たがって
+            - text: でたがって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The child is embarrassed. (use 恥ずかしい)
+          before: 子供が
+          after: います。
+          accept:
+            - text: 恥ずかしがって
+            - text: はずかしがって
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My grandmother feels cold. (use 寒い)
+          before: 祖母が
+          after: います。
+          accept:
+            - text: 寒がって
+            - text: さむがって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My little brother does not want to study. (use する)
+          before: 弟は勉強を
+          after: 。
+          accept:
+            - text: したがりません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She wants to know the reason. (use 知る)
+          before: 彼女は理由を
+          after: います。
+          accept:
+            - text: 知りたがって
+            - text: しりたがって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Everyone is sad because the dog died. (use 悲しい)
+          before: 犬が死んで、みんな
+          after: います。
+          accept:
+            - text: 悲しがって
+            - text: かなしがって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My child wants to eat sweets.
+          answer:
+            text: 子供がお菓子を食べたがっています。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: が
+                base: が
+                reading: が
+              - surface: お菓子
+                base: お菓子
+                reading: おかし
+                item: ja:word:お菓子:おかし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べたがって
+                base: 食べる
+                reading: たべたがって
+                item: ja:word:食べる:たべる
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 食べたい
+              base: 食べる
+              reading: たべたい
+              item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My little sister is afraid of insects.
+          answer:
+            text: 妹は虫を怖がっています。
+            tiles:
+              - surface: 妹
+                base: 妹
+                reading: いもうと
+                item: ja:word:妹:いもうと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 虫
+                base: 虫
+                reading: むし
+                item: ja:word:虫:むし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 怖がって
+                base: 怖がる
+                reading: こわがって
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 怖い
+              base: 怖い
+              reading: こわい
+              item: ja:word:怖い:こわい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My father wants to sell the car.
+          answer:
+            text: 父は車を売りたがっています。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 売りたがって
+                base: 売る
+                reading: うりたがって
+                item: ja:word:売る:うる
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 売りたい
+              base: 売る
+              reading: うりたい
+              item: ja:word:売る:うる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He does not want to meet anyone.
+          answer:
+            text: 彼は誰にも会いたがりません。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 会いたがりません
+                base: 会う
+                reading: あいたがりません
+                item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My older brother wants a house with a garden.
+          answer:
+            text: 兄は庭のある家をほしがっています。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: は
+                base: は
+                reading: は
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ほしがって
+                base: ほしい
+                reading: ほしがって
+                item: ja:word:欲しい:ほしい
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n4:wishes:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:wishes:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 会議
+              match: meeting
+              item: ja:word:会議:かいぎ
+            - term: 会場
+              match: venue, hall
+              item: ja:word:会場:かいじょう
+            - term: 出身
+              match: place one comes from
+              item: ja:word:出身:しゅっしん
+            - term: 会議室
+              match: meeting room
+              item: ja:word:会議室:かいぎしつ
+            - term: 緊張
+              match: nervousness, tension
+              item: ja:word:緊張:きんちょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What shines in the sky at night?
+          options:
+            - text: 舟
+            - text: 草
+            - text: 星
+            - text: 石
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word means “useful”?
+          options:
+            - text: 素敵な
+            - text: 役に立つ
+            - text: 幸せな
+            - text: 楽しみな
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「旅行を楽しみにしています。」mean?
+          options:
+            - text: I am looking forward to the trip.
+            - text: The trip was fun.
+            - text: I am having fun on the trip.
+            - text: I do not enjoy trips.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 講堂
+              match: lecture hall, auditorium
+              item: ja:word:講堂:こうどう
+            - term: リポート
+              match: report (リポート)
+              item: ja:word:リポート:リポート
+            - term: 講義
+              match: lecture
+              item: ja:word:講義:こうぎ
+            - term: 意見
+              match: opinion
+              item: ja:word:意見:いけん
+            - term: それで
+              match: and so, because of that
+              item: ja:word:それで:それで
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二人で幸せに暮らしています。」mean?
+          options:
+            - text: The two of them want to be happy.
+            - text: They were happy when they were together.
+            - text: They lived apart for a long time.
+            - text: The two of them live together happily.
+          correct: 3
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I want you to help me. (use 手伝う)
+          before: あなたに
+          after: ほしいです。
+          accept:
+            - text: 手伝って
+            - text: てつだって
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I hope you find it. (one kana)
+          before: 見つかる
+          after: いいですね。
+          accept:
+            - text: と
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: だから
+              match: so, therefore
+              item: ja:word:だから:だから
+            - term: けれど
+              match: but, although
+              item: ja:word:けれど:けれど
+            - term: それに
+              match: what is more, besides
+              item: ja:word:それに:それに
+            - term: すると
+              match: then, just then
+              item: ja:word:すると:すると
+            - term: レポート
+              match: report (レポート)
+              item: ja:word:レポート:レポート
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: My child wants to go home. (use 帰る)
+          before: 子供が
+          after: います。
+          accept:
+            - text: 帰りたがって
+            - text: かえりたがって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Those are lovely clothes.
+          answer:
+            text: 素敵な服ですね。
+            tiles:
+              - surface: 素敵
+                base: 素敵
+                reading: すてき
+                item: ja:word:素敵:すてき
+              - surface: な
+                base: な
+                reading: な
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: です
+                base: です
+                reading: です
+              - surface: ね
+                base: ね
+                reading: ね
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The light of the stars is beautiful.
+          answer:
+            text: 星の光が美しいです。
+            tiles:
+              - surface: 星
+                base: 星
+                reading: ほし
+                item: ja:word:星:ほし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 光
+                base: 光
+                reading: ひかり
+                item: ja:word:光:ひかり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 全て
+              match: all, everything
+              item: ja:word:全て:すべて
+            - term: けれども
+              match: but, however (politer)
+              item: ja:word:けれども:けれども
+            - term: なんで
+              match: why
+              item: ja:word:なんで:なんで
+            - term: 全然
+              match: (not) at all
+              item: ja:word:全然:ぜんぜん
+            - term: または
+              match: or
+              item: ja:word:または:または
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “fire”?
+          answerLanguage: target
+          accept:
+            - text: 火
+            - text: ひ

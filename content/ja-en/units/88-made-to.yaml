@@ -1,0 +1,1334 @@
+# N4 unit 36 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:made-to
+section: ja-en:n4-3
+title: 'Made to do it'
+status: published
+lessons:
+  - key: ja-en:n4:made-to:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:会議:かいぎ
+      - ja:word:会議室:かいぎしつ
+      - ja:word:会場:かいじょう
+      - ja:word:緊張:きんちょう
+      - ja:word:出身:しゅっしん
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 優しい
+              match: kind, gentle
+              item: ja:word:優しい:やさしい
+            - term: 残念
+              match: regrettable, a pity
+              item: ja:word:残念:ざんねん
+            - term: 厳しい
+              match: strict, severe
+              item: ja:word:厳しい:きびしい
+            - term: 変
+              match: strange
+              item: ja:word:変:へん
+            - term: 八百屋
+              match: greengrocer
+              item: ja:word:八百屋:やおや
+  - key: ja-en:n4:made-to:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:講義:こうぎ
+      - ja:word:講堂:こうどう
+      - ja:word:意見:いけん
+      - ja:word:リポート:リポート
+      - ja:word:レポート:レポート
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生きる
+              match: to live, be alive
+              item: ja:word:生きる:いきる
+            - term: 別れる
+              match: to part, break up
+              item: ja:word:別れる:わかれる
+            - term: 正しい
+              match: right, correct
+              item: ja:word:正しい:ただしい
+            - term: 愛す
+              match: to love
+              item: ja:word:愛す:あいす
+            - term: 離れる
+              match: to get away, be apart
+              item: ja:word:離れる:はなれる
+  - key: ja-en:n4:made-to:causative
+    type: grammar
+    title: 'Making and letting'
+    status: published
+    items: [ja:grammar:causative]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I make my son study every day.”?
+          options:
+            - text: 毎日息子に勉強します。
+            - text: 毎日息子に勉強させます。
+            - text: 毎日息子に勉強されます。
+            - text: 毎日息子に勉強しられます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The mother made the child drink the medicine.”?
+          options:
+            - text: 母は子供に薬を飲ませました。
+            - text: 母は子供に薬を飲まれました。
+            - text: 母は子供が薬を飲ませました。
+            - text: 母は子供に薬を飲みさせました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I let my daughter go to the party.”?
+          options:
+            - text: 娘をパーティーに行きさせました。
+            - text: 娘がパーティーに行かせました。
+            - text: 娘をパーティーに行かれました。
+            - text: 娘をパーティーに行かせました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「部長は彼に手紙を書かせました。」mean?
+          options:
+            - text: He made the department head write a letter.
+            - text: The department head wrote him a letter.
+            - text: The department head made him write a letter.
+            - text: The department head read his letter.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「冗談を言って、みんなを笑わせました。」mean?
+          options:
+            - text: Everyone laughed at me because of a joke.
+            - text: Everyone told jokes, and I laughed.
+            - text: I told a joke and made everyone laugh.
+            - text: I laughed, so everyone told a joke.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「弟を駅まで来させます。」mean?
+          options:
+            - text: I will come to the station with my little brother.
+            - text: I will have my little brother come to the station.
+            - text: My little brother will have me come to the station.
+            - text: My little brother came to the station.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the causative of 待つ?
+          options:
+            - text: 待たせる
+            - text: 待ちせる
+            - text: 待てる
+            - text: 待たれる
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the causative of 食べる?
+          options:
+            - text: 食べせる
+            - text: 食べられる
+            - text: 食べらせる
+            - text: 食べさせる
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Who cleans in「先生は学生に教室を掃除させました」?
+          options:
+            - text: the teacher
+            - text: both
+            - text: nobody
+            - text: the students
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「子供＿ピアノを習わせます。」 There is already an を. Which one fits the child?
+          options:
+            - text: を
+            - text: が
+            - text: に
+            - text: で
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I made my friend wait. (use 待つ)
+          before: 友達を
+          after: 。
+          accept:
+            - text: 待たせました
+            - text: またせました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I made my little sister cry. (use 泣く)
+          before: 妹を
+          after: 。
+          accept:
+            - text: 泣かせました
+            - text: なかせました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The teacher makes the students answer. (use 答える)
+          before: 先生は学生に
+          after: 。
+          accept:
+            - text: 答えさせます
+            - text: こたえさせます
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I had my son wash the car. (use 洗う)
+          before: 息子に車を
+          after: 。
+          accept:
+            - text: 洗わせました
+            - text: あらわせました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I let the children eat sweets. (use 食べる)
+          before: 子供にお菓子を
+          after: 。
+          accept:
+            - text: 食べさせました
+            - text: たべさせました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The president made him quit. (use 止める:やめる)
+          before: 社長は彼に仕事を
+          after: 。
+          accept:
+            - text: 止めさせました
+            - text: やめさせました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The parents make him learn the piano. (use 習う)
+          before: 両親は彼にピアノを
+          after: 。
+          accept:
+            - text: 習わせます
+            - text: ならわせます
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The teacher had us read a book. (use 読む)
+          before: 先生は私たちに本を
+          after: 。
+          accept:
+            - text: 読ませました
+            - text: よませました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I made my mother worry.
+          answer:
+            text: 母を心配させました。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: を
+                base: を
+                reading: を
+              - surface: 心配させました
+                base: 心配
+                reading: しんぱいさせました
+                item: ja:word:心配:しんぱい
+          distractors:
+            - surface: 心配しました
+              base: 心配
+              reading: しんぱいしました
+              item: ja:word:心配:しんぱい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have my children carry the plates.
+          answer:
+            text: 子供にお皿を運ばせます。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: に
+                base: に
+                reading: に
+              - surface: お皿
+                base: お皿
+                reading: おさら
+                item: ja:word:お皿:おさら
+              - surface: を
+                base: を
+                reading: を
+              - surface: 運ばせます
+                base: 運ぶ
+                reading: はこばせます
+                item: ja:word:運ぶ:はこぶ
+          distractors:
+            - surface: 運びます
+              base: 運ぶ
+              reading: はこびます
+              item: ja:word:運ぶ:はこぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The section chief had him go to Kyoto.
+          answer:
+            text: 課長は彼を京都に行かせました。
+            tiles:
+              - surface: 課長
+                base: 課長
+                reading: かちょう
+                item: ja:word:課長:かちょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 京都
+                base: 京都
+                reading: きょうと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行かせました
+                base: 行く
+                reading: いかせました
+                item: ja:word:行く:いく
+          distractors:
+            - surface: 行きました
+              base: 行く
+              reading: いきました
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He made his wife angry.
+          answer:
+            text: 彼は妻を怒らせました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 妻
+                base: 妻
+                reading: つま
+                item: ja:word:妻:つま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 怒らせました
+                base: 怒る
+                reading: おこらせました
+                item: ja:word:怒る:おこる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I had the students write a composition.
+          answer:
+            text: 学生に作文を書かせました。
+            tiles:
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 作文
+                base: 作文
+                reading: さくぶん
+                item: ja:word:作文:さくぶん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書かせました
+                base: 書く
+                reading: かかせました
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+  - key: ja-en:n4:made-to:kanji-1
+    type: kanji
+    title: 'Kanji 私 冬 堂 室 会'
+    status: published
+    items:
+      - ja:kanji:私
+      - ja:kanji:冬
+      - ja:kanji:堂
+      - ja:kanji:室
+      - ja:kanji:会
+  - key: ja-en:n4:made-to:causative-passive
+    type: grammar
+    title: 'I was made to do it'
+    status: published
+    items: [ja:grammar:causative-passive]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I was made to wait for two hours.”?
+          options:
+            - text: 二時間待たせました。
+            - text: 二時間待ちされました。
+            - text: 二時間待てました。
+            - text: 二時間待たされました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother made me eat vegetables (I did not want
+            to).”?
+          options:
+            - text: 母に野菜を食べさせました。
+            - text: 母が野菜を食べられました。
+            - text: 母に野菜を食べさせられました。
+            - text: 母に野菜を食べせられました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I was made to clean the room.”?
+          options:
+            - text: 部屋を掃除させました。
+            - text: 部屋を掃除させられました。
+            - text: 部屋を掃除されさせました。
+            - text: 部屋を掃除しられました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先輩に歌を歌わされました。」mean?
+          options:
+            - text: I was made to sing by an older student.
+            - text: I made an older student sing.
+            - text: An older student sang for me.
+            - text: I sang with an older student.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「医者にお酒を止めさせられました。」mean?
+          options:
+            - text: The doctor made me stop drinking.
+            - text: The doctor stopped drinking.
+            - text: I made the doctor stop drinking.
+            - text: The doctor let me drink.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「兄に荷物を持たされました。」mean?
+          options:
+            - text: I made my older brother carry the bags.
+            - text: My older brother carried the bags for me.
+            - text: My older brother took my bags away.
+            - text: My older brother made me carry the bags.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who writes in「私は先生に作文を書かされました」?
+          options:
+            - text: the teacher
+            - text: both
+            - text: the speaker
+            - text: the sentence does not say
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the short causative-passive of 読む?
+          options:
+            - text: 読ませる
+            - text: 読まされる
+            - text: 読まれる
+            - text: 読めさせる
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does the speaker feel in「歌わされました」?
+          options:
+            - text: The speaker enjoyed it.
+            - text: The speaker did not want to do it.
+            - text: The speaker is proud.
+            - text: The speaker is thankful.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the causative-passive of する?
+          options:
+            - text: させられる
+            - text: される
+            - text: させる
+            - text: しさせる
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was made to drink the medicine. (use 飲む)
+          before: 母に薬を
+          after: 。
+          accept:
+            - text: 飲まされました
+            - text: のまされました
+            - text: 飲ませられました
+            - text: のませられました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was made to study every day. (use 勉強する)
+          before: 毎日
+          after: 。
+          accept:
+            - text: 勉強させられました
+            - text: べんきょうさせられました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was made to go shopping. (use 行く)
+          before: 買い物に
+          after: 。
+          accept:
+            - text: 行かされました
+            - text: いかされました
+            - text: 行かせられました
+            - text: いかせられました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I was made to wait at the hospital. (use 待つ)
+          before: 病院で
+          after: 。
+          accept:
+            - text: 待たされました
+            - text: またされました
+            - text: 待たせられました
+            - text: またせられました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I was made to learn a hundred kanji. (use 覚える)
+          before: 漢字を百
+          after: 。
+          accept:
+            - text: 覚えさせられました
+            - text: おぼえさせられました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I was made to buy it. (use 買う)
+          before: 店員に高い服を
+          after: 。
+          accept:
+            - text: 買わされました
+            - text: かわされました
+            - text: 買わせられました
+            - text: かわせられました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I was made to quit my job. (use 止める:やめる)
+          before: 仕事を
+          after: 。
+          accept:
+            - text: 止めさせられました
+            - text: やめさせられました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I was made to walk ten kilometers. (use 歩く)
+          before: 十キロ
+          after: 。
+          accept:
+            - text: 歩かされました
+            - text: あるかされました
+            - text: 歩かせられました
+            - text: あるかせられました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was made to write a composition by the teacher.
+          answer:
+            text: 先生に作文を書かされました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 作文
+                base: 作文
+                reading: さくぶん
+                item: ja:word:作文:さくぶん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書かされました
+                base: 書く
+                reading: かかされました
+                item: ja:word:書く:かく
+          distractors:
+            - surface: 書かせました
+              base: 書く
+              reading: かかせました
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I was made to wash the dishes by my wife.
+          answer:
+            text: 妻にお皿を洗わされました。
+            tiles:
+              - surface: 妻
+                base: 妻
+                reading: つま
+                item: ja:word:妻:つま
+              - surface: に
+                base: に
+                reading: に
+              - surface: お皿
+                base: お皿
+                reading: おさら
+                item: ja:word:お皿:おさら
+              - surface: を
+                base: を
+                reading: を
+              - surface: 洗わされました
+                base: 洗う
+                reading: あらわされました
+                item: ja:word:洗う:あらう
+          distractors:
+            - surface: 洗わせました
+              base: 洗う
+              reading: あらわせました
+              item: ja:word:洗う:あらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I was made to come to the meeting.
+          answer:
+            text: 会議に来させられました。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来させられました
+                base: 来す
+                reading: こさせられました
+          distractors:
+            - surface: 来させました
+              base: 来す
+              reading: こさせました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I was made to stand in the corridor.
+          answer:
+            text: 廊下に立たされました。
+            tiles:
+              - surface: 廊下
+                base: 廊下
+                reading: ろうか
+                item: ja:word:廊下:ろうか
+              - surface: に
+                base: に
+                reading: に
+              - surface: 立たされました
+                base: 立たす
+                reading: たたされました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I was made to throw away my comics by my father.
+          answer:
+            text: 父に漫画を捨てさせられました。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 漫画
+                base: 漫画
+                reading: まんが
+                item: ja:word:漫画:まんが
+              - surface: を
+                base: を
+                reading: を
+              - surface: 捨てさせられました
+                base: 捨てる
+                reading: すてさせられました
+                item: ja:word:捨てる:すてる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+  - key: ja-en:n4:made-to:sasete-morau
+    type: grammar
+    title: 'Please let me'
+    status: published
+    items: [ja:grammar:sasete-morau]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please let me go home early.”?
+          options:
+            - text: 早く帰らせてください。
+            - text: 早く帰ってください。
+            - text: 早く帰られてください。
+            - text: 早く帰りさせてください。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please let me explain.”?
+          options:
+            - text: 説明してください。
+            - text: 説明されてください。
+            - text: 説明しさせてください。
+            - text: 説明させてください。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you let me use the telephone?”?
+          options:
+            - text: 電話を使ってもらえませんか。
+            - text: 電話を使われてもらえませんか。
+            - text: 電話を使わせてもらえませんか。
+            - text: 電話を使いさせてもらえませんか。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私に払わせてください。」mean?
+          options:
+            - text: Please pay for me.
+            - text: Please let me pay.
+            - text: I was made to pay.
+            - text: I have already paid.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今日は休ませてもらいます。」mean?
+          options:
+            - text: I will let you rest today.
+            - text: I am taking today off (with permission).
+            - text: You may rest today.
+            - text: I made someone rest today.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「その仕事を私にさせてください。」mean?
+          options:
+            - text: Please let me do that job.
+            - text: Please do that job for me.
+            - text: I was made to do that job.
+            - text: I have finished that job.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who goes home in「帰らせてください」?
+          options:
+            - text: the listener
+            - text: both
+            - text: nobody
+            - text: the speaker
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Who goes home in「帰ってください」?
+          options:
+            - text: the speaker
+            - text: both
+            - text: the listener
+            - text: nobody
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You want to think about it. What do you say?
+          options:
+            - text: 考えてください。
+            - text: 考えさせられました。
+            - text: 考えさせてください。
+            - text: 考えなさい。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the て-form of the causative of 読む?
+          options:
+            - text: 読んで
+            - text: 読ませて
+            - text: 読まれて
+            - text: 読めて
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please let me take a photo. (use 撮る)
+          before: 写真を
+          after: ください。
+          accept:
+            - text: 撮らせて
+            - text: とらせて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please let me say one thing. (use 言う)
+          before: 一つ
+          after: ください。
+          accept:
+            - text: 言わせて
+            - text: いわせて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please let me help. (use 手伝う)
+          before: 私に
+          after: ください。
+          accept:
+            - text: 手伝わせて
+            - text: てつだわせて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Could I take tomorrow off? (use 休む)
+          before: 明日
+          after: もらえませんか。
+          accept:
+            - text: 休ませて
+            - text: やすませて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please let me see it. (use 見る)
+          before: それを
+          after: ください。
+          accept:
+            - text: 見させて
+            - text: みさせて
+            - text: 見せて
+            - text: みせて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please let me sing. (use 歌う)
+          before: 私に
+          after: ください。
+          accept:
+            - text: 歌わせて
+            - text: うたわせて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please let me sit here. (use 座る)
+          before: ここに
+          after: ください。
+          accept:
+            - text: 座らせて
+            - text: すわらせて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please let me ask a question. (use する)
+          before: 質問
+          after: ください。
+          accept:
+            - text: させて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please let me drive.
+          answer:
+            text: 私に運転させてください。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: に
+                base: に
+                reading: に
+              - surface: 運転させて
+                base: 運転
+                reading: うんてんさせて
+                item: ja:word:運転:うんてん
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 運転して
+              base: 運転
+              reading: うんてんして
+              item: ja:word:運転:うんてん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I was allowed to go home at four.
+          answer:
+            text: 四時に帰らせてもらいました。
+            tiles:
+              - surface: 四時
+                base: 四時
+                reading: よじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰らせて
+                base: 帰る
+                reading: かえらせて
+                item: ja:word:帰る:かえる
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+                item: ja:word:もらう:もらう
+          distractors:
+            - surface: 帰って
+              base: 帰る
+              reading: かえって
+              item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please let me work here.
+          answer:
+            text: ここで働かせてください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 働かせて
+                base: 働かせる
+                reading: はたらかせて
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 働いて
+              base: 働く
+              reading: はたらいて
+              item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please let me read that report.
+          answer:
+            text: そのレポートを読ませてください。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: レポート
+                base: レポート
+                reading: レポート
+                item: ja:word:レポート:レポート
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読ませて
+                base: 読む
+                reading: よませて
+                item: ja:word:読む:よむ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They let me stay at their house.
+          answer:
+            text: 彼の家に泊まらせてもらいました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 泊まらせて
+                base: 泊まる
+                reading: とまらせて
+                item: ja:word:泊まる:とまる
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+                item: ja:word:もらう:もらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:made-to:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:made-to:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: もう少し
+              match: a little more
+              item: ja:word:もう少し:もうすこし
+            - term: 代わり
+              match: substitute, in place of
+              item: ja:word:代わり:かわり
+            - term: 行う
+              match: to hold, carry out
+              item: ja:word:行う:おこなう
+            - term: 仕方
+              match: way, method (it cannot be helped)
+              item: ja:word:仕方:しかた
+            - term: やり方
+              match: way of doing
+              item: ja:word:やり方:やりかた
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do you hold a meeting?
+          options:
+            - text: とこや
+            - text: 台所
+            - text: 会議室
+            - text: 駐車場
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You must speak in front of many people. How do you feel?
+          options:
+            - text: 黙ります。
+            - text: 緊張します。
+            - text: 出身です。
+            - text: 退院します。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ご出身はどちらですか。」mean?
+          options:
+            - text: Where are you from?
+            - text: Where are you going?
+            - text: Who are you?
+            - text: Which one is yours?
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「講義の後でレポートを書かされました。」mean?
+          options:
+            - text: I gave a lecture about a report.
+            - text: I made someone write a report.
+            - text: I read a report before the lecture.
+            - text: I was made to write a report after the lecture.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 開く
+              match: to open, unfold
+              item: ja:word:開く:ひらく
+            - term: 為
+              match: sake, purpose, benefit
+              item: ja:word:為:ため
+            - term: アルコール
+              match: alcohol
+              item: ja:word:アルコール:アルコール
+            - term: ひきだす
+              match: to pull out, withdraw
+              item: ja:word:ひきだす:ひきだす
+            - term: 皆
+              match: everyone
+              item: ja:word:皆:みな
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please let me say my opinion. (use 言う)
+          before: 意見を
+          after: ください。
+          accept:
+            - text: 言わせて
+            - text: いわせて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I made my friend wait. (use 待つ)
+          before: 友達を
+          after: しまいました。
+          accept:
+            - text: 待たせて
+            - text: またせて
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I was made to work on Sunday. (use 働く)
+          before: 日曜日に
+          after: 。
+          accept:
+            - text: 働かされました
+            - text: はたらかされました
+            - text: 働かせられました
+            - text: はたらかせられました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The lecture hall is full of students.
+          answer:
+            text: 講堂は学生でいっぱいです。
+            tiles:
+              - surface: 講堂
+                base: 講堂
+                reading: こうどう
+                item: ja:word:講堂:こうどう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: で
+                base: で
+                reading: で
+              - surface: いっぱい
+                base: いっぱい
+                reading: いっぱい
+                item: ja:word:いっぱい:いっぱい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 噛む
+              match: to bite
+              item: ja:word:噛む:かむ
+            - term: 捕まえる
+              match: to catch
+              item: ja:word:捕まえる:つかまえる
+            - term: いじめる
+              match: to bully, tease
+              item: ja:word:いじめる:いじめる
+            - term: ほめる
+              match: to praise
+              item: ja:word:ほめる:ほめる
+            - term: 場合
+              match: case, occasion
+              item: ja:word:場合:ばあい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The hall is on the third floor.
+          answer:
+            text: 会場は三階です。
+            tiles:
+              - surface: 会場
+                base: 会場
+                reading: かいじょう
+                item: ja:word:会場:かいじょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三階
+                base: 三階
+                reading: さんかい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “opinion”?
+          answerLanguage: target
+          accept:
+            - text: 意見
+            - text: いけん

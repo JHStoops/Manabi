@@ -1,0 +1,1054 @@
+# N4 unit 31 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:passive
+section: ja-en:n4-3
+title: 'It happened to me'
+status: published
+lessons:
+  - key: ja-en:n4:passive:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:いじめる:いじめる
+      - ja:word:噛む:かむ
+      - ja:word:ほめる:ほめる
+      - ja:word:捕まえる:つかまえる
+      - ja:word:生きる:いきる
+      - ja:word:愛す:あいす
+      - ja:word:別れる:わかれる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 秘密
+              match: secret
+              item: ja:word:秘密:ひみつ
+            - term: なぜ
+              match: why
+              item: ja:word:なぜ:なぜ
+            - term: 思う
+              match: to think
+              item: ja:word:思う:おもう
+            - term: 嘘
+              match: lie
+              item: ja:word:嘘:うそ
+            - term: いくつ
+              match: how many (things)
+              item: ja:word:いくつ:いくつ
+  - key: ja-en:n4:passive:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:離れる:はなれる
+      - ja:word:止める:やめる
+      - ja:word:正しい:ただしい
+      - ja:word:厳しい:きびしい
+      - ja:word:優しい:やさしい
+      - ja:word:変:へん
+      - ja:word:残念:ざんねん
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 特別
+              match: special
+              item: ja:word:特別:とくべつ
+            - term: 適当
+              match: suitable, appropriate
+              item: ja:word:適当:てきとう
+            - term: 信じる
+              match: to believe
+              item: ja:word:信じる:しんじる
+            - term: 普通
+              match: usual, ordinary
+              item: ja:word:普通:ふつう
+            - term: 安心
+              match: peace of mind
+              item: ja:word:安心:あんしん
+  - key: ja-en:n4:passive:passive
+    type: grammar
+    title: 'Something is done to it'
+    status: published
+    items: [ja:grammar:passive]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I was praised by my teacher.”?
+          options:
+            - text: 私は先生をほめられました。
+            - text: 私は先生がほめられました。
+            - text: 私は先生にほめりました。
+            - text: 私は先生にほめられました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This church was built a hundred years ago.”?
+          options:
+            - text: この教会は百年前に建てました。
+            - text: この教会は百年前に建てさました。
+            - text: この教会は百年前に建てられました。
+            - text: この教会を百年前に建てられました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My little brother was bitten by a dog.”?
+          options:
+            - text: 弟は犬を噛みました。
+            - text: 弟は犬に噛まれました。
+            - text: 弟は犬に噛みました。
+            - text: 弟に犬が噛まれました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「泥棒は警察に捕まえられました。」mean?
+          options:
+            - text: The thief was caught by the police.
+            - text: The thief caught a policeman.
+            - text: The police could not catch the thief.
+            - text: The thief ran away from the police.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この歌は若い人によく歌われています。」mean?
+          options:
+            - text: This song is often sung by young people.
+            - text: Young people do not know this song.
+            - text: I often sing this song to young people.
+            - text: This song is about young people.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼はみんなに愛されています。」mean?
+          options:
+            - text: He loves everyone.
+            - text: Everyone wants him to love them.
+            - text: He and everyone love each other.
+            - text: He is loved by everyone.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the passive of 書く?
+          options:
+            - text: 書ける
+            - text: 書けられる
+            - text: 書かれる
+            - text: 書きれる
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the passive of する?
+          options:
+            - text: しられる
+            - text: される
+            - text: すれる
+            - text: せられる
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「私は姉＿呼ばれました。」 My older sister called me. Which particle fits?
+          options:
+            - text: を
+            - text: に
+            - text: が
+            - text: の
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Who did the hitting in「兄は弟に打たれました」?
+          options:
+            - text: the younger brother
+            - text: the older brother
+            - text: both
+            - text: the sentence does not say
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was called by the teacher. (use 呼ぶ)
+          before: 先生に
+          after: 。
+          accept:
+            - text: 呼ばれました
+            - text: よばれました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This book is read all over the world. (use 読む)
+          before: この本は世界で
+          after: います。
+          accept:
+            - text: 読まれて
+            - text: よまれて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was asked the way by a foreigner. (use 聞く)
+          before: 外国人に道を
+          after: 。
+          accept:
+            - text: 聞かれました
+            - text: きかれました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The meal was made by my father. (use 作る)
+          before: 食事は父に
+          after: 。
+          accept:
+            - text: 作られました
+            - text: つくられました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She was invited to the party. (use 呼ぶ)
+          before: 彼女はパーティーに
+          after: 。
+          accept:
+            - text: 呼ばれました
+            - text: よばれました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He was told that he is kind. (use 言う)
+          before: 彼は親切だと
+          after: 。
+          accept:
+            - text: 言われました
+            - text: いわれました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Bread is eaten all over the world. (use 食べる)
+          before: パンは世界で
+          after: います。
+          accept:
+            - text: 食べられて
+            - text: たべられて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The match was stopped because of the rain. (use 止める:とめる)
+          before: 雨で試合が
+          after: 。
+          accept:
+            - text: 止められました
+            - text: とめられました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The child was praised by his mother.
+          answer:
+            text: 子供はお母さんにほめられました。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: お母さん
+                base: お母さん
+                reading: おかあさん
+                item: ja:word:お母さん:おかあさん
+              - surface: に
+                base: に
+                reading: に
+              - surface: ほめられました
+                base: ほめる
+                reading: ほめられました
+                item: ja:word:ほめる:ほめる
+          distractors:
+            - surface: ほめました
+              base: ほめる
+              reading: ほめました
+              item: ja:word:ほめる:ほめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I was woken up by my wife at six.
+          answer:
+            text: 私は六時に妻に起こされました。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 六時
+                base: 六時
+                reading: ろくじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 妻
+                base: 妻
+                reading: つま
+                item: ja:word:妻:つま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 起こされました
+                base: 起こす
+                reading: おこされました
+                item: ja:word:起こす:おこす
+          distractors:
+            - surface: 起きました
+              base: 起きる
+              reading: おきました
+              item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This picture was painted long ago.
+          answer:
+            text: この絵は昔描かれました。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: は
+                base: は
+                reading: は
+              - surface: 昔
+                base: 昔
+                reading: むかし
+                item: ja:word:昔:むかし
+              - surface: 描かれました
+                base: 描く
+                reading: かかれました
+                item: ja:word:描く:かく
+          distractors:
+            - surface: 描きました
+              base: 描く
+              reading: かきました
+              item: ja:word:描く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This word is often used.
+          answer:
+            text: この言葉はよく使われています。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: は
+                base: は
+                reading: は
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 使われて
+                base: 使う
+                reading: つかわれて
+                item: ja:word:使う:つかう
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I was helped by a stranger.
+          answer:
+            text: 知らない人に助けられました。
+            tiles:
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 助けられました
+                base: 助ける
+                reading: たすけられました
+                item: ja:word:助ける:たすける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:passive:kanji-1
+    type: kanji
+    title: 'Kanji 正 飲 止'
+    status: published
+    items:
+      - ja:kanji:正
+      - ja:kanji:飲
+      - ja:kanji:止
+  - key: ja-en:n4:passive:suffering-passive
+    type: grammar
+    title: 'It was done to me, and I did not like it'
+    status: published
+    items: [ja:grammar:suffering-passive]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I had my wallet stolen.”?
+          options:
+            - text: 財布に盗まれました。
+            - text: 財布を盗まれました。
+            - text: 財布を盗まりました。
+            - text: 財布が盗みました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My little brother broke my computer (and I was
+            upset).”?
+          options:
+            - text: 弟にパソコンを壊されました。
+            - text: 弟がパソコンに壊されました。
+            - text: 弟をパソコンに壊されました。
+            - text: 弟にパソコンを壊れました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I was caught in the rain.”?
+          options:
+            - text: 雨を降られました。
+            - text: 雨に降りました。
+            - text: 雨が降られません。
+            - text: 雨に降られました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「母に手紙を読まれました。」mean?
+          options:
+            - text: I read a letter to my mother.
+            - text: My mother read me a letter, and I was glad.
+            - text: My mother read my letter, and I did not like it.
+            - text: I had my mother write a letter.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「誰かに足を踏まれました。」mean?
+          options:
+            - text: I stepped on someone's foot.
+            - text: Someone hurt their foot.
+            - text: Someone stepped on my foot.
+            - text: Somebody walked with me.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「赤ん坊に泣かれて、眠れませんでした。」mean?
+          options:
+            - text: The baby could not sleep, so I cried.
+            - text: The baby cried, so I could not sleep.
+            - text: The baby slept, so I could sleep.
+            - text: I cried because the baby did not sleep.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「犬＿手を噛まれました。」 Which particle fits?
+          options:
+            - text: に
+            - text: を
+            - text: が
+            - text: で
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「すりに時計＿盗まれました。」 Which particle fits?
+          options:
+            - text: に
+            - text: が
+            - text: へ
+            - text: を
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does the speaker feel in「友達に来られました」?
+          options:
+            - text: happy
+            - text: proud
+            - text: thankful
+            - text: troubled
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You are glad that your friend cleaned your room. Which one do you say?
+          options:
+            - text: 友達に部屋を掃除されました。
+            - text: 友達が部屋を掃除されました。
+            - text: 友達が部屋を掃除してくれました。
+            - text: 友達に部屋を使われました。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I had my bicycle stolen. (use 盗む)
+          before: 自転車を
+          after: 。
+          accept:
+            - text: 盗まれました
+            - text: ぬすまれました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My little sister broke my doll, and I was sad. (use 壊す)
+          before: 妹に人形を
+          after: 、悲しかったです。
+          accept:
+            - text: 壊されて
+            - text: こわされて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend forgot our appointment, and I was not happy. (use 忘れる)
+          before: 友達に約束を
+          after: 。
+          accept:
+            - text: 忘れられました
+            - text: わすれられました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My father threw away my comics (I did not want that). (use 捨てる)
+          before: 父に漫画を
+          after: 。
+          accept:
+            - text: 捨てられました
+            - text: すてられました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A dog ate my lunch. (use 食べる)
+          before: 犬に昼御飯を
+          after: 。
+          accept:
+            - text: 食べられました
+            - text: たべられました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My older brother drank my milk. (one kana)
+          before: 兄
+          after: 牛乳を飲まれました。
+          accept:
+            - text: に
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My son drew on the wall, and I am in trouble. (use 描く)
+          before: 息子に壁に絵を
+          after: 。
+          accept:
+            - text: 描かれました
+            - text: かかれました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I was laughed at by everyone. (use 笑う)
+          before: みんなに
+          after: 。
+          accept:
+            - text: 笑われました
+            - text: わらわれました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My little brother read my diary.
+          answer:
+            text: 弟に日記を読まれました。
+            tiles:
+              - surface: 弟
+                base: 弟
+                reading: おとうと
+                item: ja:word:弟:おとうと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 日記
+                base: 日記
+                reading: にっき
+                item: ja:word:日記:にっき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読まれました
+                base: 読む
+                reading: よまれました
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: 読みました
+              base: 読む
+              reading: よみました
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I had my umbrella taken on the train.
+          answer:
+            text: 電車で傘を取られました。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 傘
+                base: 傘
+                reading: かさ
+                item: ja:word:傘:かさ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 取られました
+                base: 取る
+                reading: とられました
+                item: ja:word:取る:とる
+          distractors:
+            - surface: 取りました
+              base: 取る
+              reading: とりました
+              item: ja:word:取る:とる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The person next to me smoked, and I did not like it.
+          answer:
+            text: 隣の人にたばこを吸われました。
+            tiles:
+              - surface: 隣
+                base: 隣
+                reading: となり
+                item: ja:word:隣:となり
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: たばこ
+                base: たばこ
+                reading: たばこ
+                item: ja:word:たばこ:たばこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 吸われました
+                base: 吸う
+                reading: すわれました
+                item: ja:word:吸う:すう
+          distractors:
+            - surface: 吸いました
+              base: 吸う
+              reading: すいました
+              item: ja:word:吸う:すう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My mother saw my test.
+          answer:
+            text: 母にテストを見られました。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: テスト
+                base: テスト
+                reading: テスト
+                item: ja:word:テスト:テスト
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見られました
+                base: 見る
+                reading: みられました
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: A stranger took a photo of me.
+          answer:
+            text: 知らない人に写真を撮られました。
+            tiles:
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 撮られました
+                base: 撮る
+                reading: とられました
+                item: ja:word:撮る:とる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:passive:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:passive:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 社会
+              match: society
+              item: ja:word:社会:しゃかい
+            - term: 習慣
+              match: custom, habit
+              item: ja:word:習慣:しゅうかん
+            - term: 非常に
+              match: extremely
+              item: ja:word:非常に:ひじょうに
+            - term: 文化
+              match: culture
+              item: ja:word:文化:ぶんか
+            - term: 盛ん
+              match: popular, active
+              item: ja:word:盛ん:さかん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which word describes a teacher who has many strict rules?
+          options:
+            - text: 優しい
+            - text: 正しい
+            - text: 変
+            - text: 厳しい
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is a kind person?
+          options:
+            - text: 厳しい人
+            - text: 変な人
+            - text: 優しい人
+            - text: 残念な人
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 反対
+              match: opposite, against
+              item: ja:word:反対:はんたい
+            - term: 関係
+              match: relation
+              item: ja:word:関係:かんけい
+            - term: 別
+              match: separate, different
+              item: ja:word:別:べつ
+            - term: 両方
+              match: both
+              item: ja:word:両方:りょうほう
+            - term: 理由
+              match: reason
+              item: ja:word:理由:りゆう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「残念ですが、アルバイトを止めました。」mean?
+          options:
+            - text: I am happy that I found a part-time job.
+            - text: It is a pity, but I quit my part-time job.
+            - text: I am sorry that I was late for my part-time job.
+            - text: It is a pity that there is no part-time job.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「弟は学校でいじめられました。」mean?
+          options:
+            - text: My little brother was bullied at school.
+            - text: My little brother bullied someone at school.
+            - text: My little brother likes school.
+            - text: My little brother was praised at school.
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こう
+              match: like this
+              item: ja:word:こう:こう
+            - term: あんな
+              match: that kind of (over there)
+              item: ja:word:あんな:あんな
+            - term: ああ
+              match: like that (over there)
+              item: ja:word:ああ:ああ
+            - term: そう
+              match: so, like that
+              item: ja:word:そう:そう
+            - term: 訳
+              match: meaning, reason (わけ)
+              item: ja:word:訳:わけ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I was praised by the company president. (use ほめる)
+          before: 社長に
+          after: 。
+          accept:
+            - text: ほめられました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I had my bag stolen by a pickpocket. (use 盗む)
+          before: すりにかばんを
+          after: 。
+          accept:
+            - text: 盗まれました
+            - text: ぬすまれました
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: もし
+              match: if (supposing)
+              item: ja:word:もし:もし
+            - term: そんなに
+              match: so much, that much
+              item: ja:word:そんなに:そんなに
+            - term: きっと
+              match: surely, certainly
+              item: ja:word:きっと:きっと
+            - term: 確か
+              match: certain, sure (if I remember right)
+              item: ja:word:確か:たしか
+            - term: それほど
+              match: to that extent
+              item: ja:word:それほど:それほど
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: A dog bit me. (one kana)
+          before: 犬
+          after: 噛まれました。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I broke up with my boyfriend.
+          answer:
+            text: 彼と別れました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 別れました
+                base: 別れる
+                reading: わかれました
+                item: ja:word:別れる:わかれる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 特に
+              match: especially, in particular
+              item: ja:word:特に:とくに
+            - term: もちろん
+              match: of course
+              item: ja:word:もちろん:もちろん
+            - term: 無理
+              match: impossible, unreasonable
+              item: ja:word:無理:むり
+            - term: 例えば
+              match: for example
+              item: ja:word:例えば:たとえば
+            - term: 必要
+              match: necessary
+              item: ja:word:必要:ひつよう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This answer is correct.
+          answer:
+            text: この答えは正しいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 正しい
+                base: 正しい
+                reading: ただしい
+                item: ja:word:正しい:ただしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “to live, be alive”?
+          answerLanguage: target
+          accept:
+            - text: 生きる
+            - text: いきる

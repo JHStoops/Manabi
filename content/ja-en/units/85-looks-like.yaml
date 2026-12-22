@@ -1,0 +1,1443 @@
+# N4 unit 33 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:looks-like
+section: ja-en:n4-3
+title: 'It looks like'
+status: published
+lessons:
+  - key: ja-en:n4:looks-like:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:はず:はず
+      - ja:word:お金持ち:おかねもち
+      - ja:word:金持ち:かねもち
+      - ja:word:年上:としうえ
+  - key: ja-en:n4:looks-like:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:すっかり:すっかり
+      - ja:word:大体:だいたい
+      - ja:word:かなり:かなり
+      - ja:word:珍しい:めずらしい
+      - ja:word:ただ:ただ
+      - ja:word:まま:まま
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 倍
+              match: double, times
+              item: ja:word:倍:ばい
+            - term: いかが
+              match: how about, how
+              item: ja:word:いかが:いかが
+            - term: 億
+              match: hundred million
+              item: ja:word:億:おく
+            - term: 割合
+              match: ratio, proportion
+              item: ja:word:割合:わりあい
+            - term: 八つ
+              match: eight (things)
+              item: ja:word:八つ:やっつ
+  - key: ja-en:n4:looks-like:you-da
+    type: grammar
+    title: 'It seems, it is like'
+    status: published
+    items: [ja:grammar:you-da]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It seems that nobody is at home.”?
+          options:
+            - text: 家に誰もいなくてようです。
+            - text: 家に誰もいないのようです。
+            - text: 家に誰もいなくようです。
+            - text: 家に誰もいないようです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He seems to be a student.”?
+          options:
+            - text: 彼は学生ようです。
+            - text: 彼は学生だようです。
+            - text: 彼は学生のようです。
+            - text: 彼は学生なようです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She sings like a bird.”?
+          options:
+            - text: 彼女は鳥のような歌います。
+            - text: 彼女は鳥のように歌います。
+            - text: 彼女は鳥ように歌います。
+            - text: 彼女は鳥のよう歌います。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「風邪を引いたようです。」mean?
+          options:
+            - text: It seems that I have caught a cold.
+            - text: I am afraid to catch a cold.
+            - text: I never catch colds.
+            - text: I heard about the cold you had.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「夢のような話ですね。」mean?
+          options:
+            - text: It is a story like a dream.
+            - text: I dreamed of a story.
+            - text: Tell me about your dream.
+            - text: It is a story about dreams.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「電車はもう出たようです。」mean?
+          options:
+            - text: The train is about to leave.
+            - text: The train did not leave.
+            - text: Please get off the train.
+            - text: It seems that the train has already left.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「絵＿ような景色です。」 Which one fits?
+          options:
+            - text: な
+            - text: だ
+            - text: の
+            - text: に
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「彼は日本人の＿日本語を話します。」 He speaks it as a Japanese person does. Which one fits?
+          options:
+            - text: ような
+            - text: ように
+            - text: ようだ
+            - text: よう
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「この辺は静か＿ようです。」 Which one fits?
+          options:
+            - text: の
+            - text: な
+            - text: だ
+            - text: に
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The ground is wet this morning. What do you say?
+          options:
+            - text: 昨夜雨が降ったようです。
+            - text: 昨夜雨が降りましょう。
+            - text: 昨夜雨が降るところです。
+            - text: 昨夜雨が降ってほしいです。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It seems that the beer has gotten cold. (use 冷える)
+          before: ビールが
+          after: ようです。
+          accept:
+            - text: 冷えた
+            - text: ひえた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He seems to know everything. (use 知る)
+          before: 彼は何でも
+          after: ようです。
+          accept:
+            - text: 知っている
+            - text: しっている
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It seems to be a dream. (one kana)
+          before: これは夢
+          after: ようです。
+          accept:
+            - text: の
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The child runs like the wind.
+          before: 子供は風の
+          after: 走ります。
+          accept:
+            - text: ように
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want a house like that one.
+          before: あの家の
+          after: 家が欲しいです。
+          accept:
+            - text: ような
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The shop seems to be closed. (use 閉まる)
+          before: 店は
+          after: ようです。
+          accept:
+            - text: 閉まっている
+            - text: しまっている
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This question seems to be difficult. (use 難しい)
+          before: この問題は
+          after: ようです。
+          accept:
+            - text: 難しい
+            - text: むずかしい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It seems that there was an accident. (use ある)
+          before: 事故が
+          after: ようです。
+          accept:
+            - text: あった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It seems that someone is in the next room.
+          answer:
+            text: 隣の部屋に誰かいるようです。
+            tiles:
+              - surface: 隣
+                base: 隣
+                reading: となり
+                item: ja:word:隣:となり
+              - surface: の
+                base: の
+                reading: の
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: に
+                base: に
+                reading: に
+              - surface: 誰か
+                base: 誰か
+                reading: だれか
+              - surface: いる
+                base: いる
+                reading: いる
+              - surface: ようです
+                base: ようです
+                reading: ようです
+          distractors:
+            - surface: いて
+              base: いる
+              reading: いて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is cold like winter today.
+          answer:
+            text: 今日は冬のように寒いです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 冬
+                base: 冬
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: 寒い
+                base: 寒い
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: ような
+              base: ような
+              reading: ような
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It seems that he does not like fish.
+          answer:
+            text: 彼は魚が嫌いなようです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 嫌い
+                base: 嫌い
+                reading: きらい
+                item: ja:word:嫌い:きらい
+              - surface: な
+                base: な
+                reading: な
+              - surface: ようです
+                base: ようです
+                reading: ようです
+          distractors:
+            - surface: だ
+              base: だ
+              reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It seems that the place has changed.
+          answer:
+            text: 場所が変わったようです。
+            tiles:
+              - surface: 場所
+                base: 場所
+                reading: ばしょ
+                item: ja:word:場所:ばしょ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 変わった
+                base: 変わる
+                reading: かわった
+                item: ja:word:変わる:かわる
+              - surface: ようです
+                base: ようです
+                reading: ようです
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want to become a person like my mother.
+          answer:
+            text: 母のような人になりたいです。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: の
+                base: の
+                reading: の
+              - surface: ような
+                base: ような
+                reading: ような
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりたい
+                base: なる
+                reading: なりたい
+                item: ja:word:なる:なる
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:looks-like:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:けんか:けんか
+      - ja:word:冗談:じょうだん
+      - ja:word:小説:しょうせつ
+      - ja:word:思い出す:おもいだす
+      - ja:word:違い:ちがい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 写す
+              match: to copy
+              item: ja:word:写す:うつす
+            - term: 以上
+              match: or more
+              item: ja:word:以上:いじょう
+            - term: 以外
+              match: except, other than
+              item: ja:word:以外:いがい
+            - term: 起こす
+              match: to wake (someone) up
+              item: ja:word:起こす:おこす
+            - term: 以下
+              match: or less
+              item: ja:word:以下:いか
+  - key: ja-en:n4:looks-like:kanji-1
+    type: kanji
+    title: 'Kanji 使 貸 体'
+    status: published
+    items:
+      - ja:kanji:使
+      - ja:kanji:貸
+      - ja:kanji:体
+  - key: ja-en:n4:looks-like:mitai
+    type: grammar
+    title: 'Looks like (casual)'
+    status: published
+    items: [ja:grammar:mitai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It seems that it is raining.”?
+          options:
+            - text: 雨が降っているのみたいです。
+            - text: 雨が降っていてみたいです。
+            - text: 雨が降っているみたいです。
+            - text: 雨が降りたいみたいです。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He is like a child.”?
+          options:
+            - text: 彼は子供のみたいです。
+            - text: 彼は子供みたいです。
+            - text: 彼は子供なみたいです。
+            - text: 彼は子供だみたいです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I want a bag like that one.”?
+          options:
+            - text: あれみたいなかばんが欲しいです。
+            - text: あれみたいにかばんが欲しいです。
+            - text: あれみたいのかばんが欲しいです。
+            - text: あれのみたいかばんが欲しいです。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「誰もいないみたいです。」mean?
+          options:
+            - text: Nobody wants to see it.
+            - text: I do not want anyone here.
+            - text: Somebody seems to be here.
+            - text: It seems that nobody is here.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は病気みたいです。」mean?
+          options:
+            - text: He wants to see a doctor.
+            - text: He is not ill now.
+            - text: He was ill last week.
+            - text: He seems to be ill.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「息子は大人みたいに話します。」mean?
+          options:
+            - text: My son talks to adults.
+            - text: My son wants to be an adult.
+            - text: My son talks like an adult.
+            - text: My son became an adult.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means “I want to see it”?
+          options:
+            - text: 見たみたいです
+            - text: 見たいです
+            - text: 見るみたいです
+            - text: 見ているみたいです
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「魚＿泳げます。」 I swim like a fish. Which one fits?
+          options:
+            - text: みたいに
+            - text: みたいな
+            - text: みたいだ
+            - text: みたいの
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the more formal form of「降ったみたいです」?
+          options:
+            - text: 降ったようです
+            - text: 降りそうです
+            - text: 降りたいです
+            - text: 降ったところです
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Who would you most often use みたい with?
+          options:
+            - text: the readers of a report
+            - text: the company president only
+            - text: nobody
+            - text: friends and family
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She seems to have gone home. (use 帰る)
+          before: 彼女はもう
+          after: みたいです。
+          accept:
+            - text: 帰った
+            - text: かえった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is like a dream. (casual “like”)
+          before: 夢
+          after: です。
+          accept:
+            - text: みたい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The bread looks like a stone. (casual)
+          before: このパンは石
+          after: です。
+          accept:
+            - text: みたい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He laughs like a child. (casual “like”)
+          before: 彼は子供
+          after: 笑います。
+          accept:
+            - text: みたいに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want to live in a house like a temple. (casual “like”)
+          before: お寺
+          after: 家に住みたいです。
+          accept:
+            - text: みたいな
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It seems that the exam was easy. (use 簡単, past)
+          before: 試験は簡単
+          after: みたいです。
+          accept:
+            - text: だった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The new teacher seems to be strict. (use 厳しい)
+          before: 新しい先生は
+          after: みたいです。
+          accept:
+            - text: 厳しい
+            - text: きびしい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It seems that he forgot the appointment. (use 忘れる)
+          before: 彼は約束を
+          after: みたいです。
+          accept:
+            - text: 忘れた
+            - text: わすれた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It seems that the computer is broken.
+          answer:
+            text: パソコンが壊れているみたいです。
+            tiles:
+              - surface: パソコン
+                base: パソコン
+                reading: パソコン
+                item: ja:word:パソコン:パソコン
+              - surface: が
+                base: が
+                reading: が
+              - surface: 壊れている
+                base: 壊れる
+                reading: こわれている
+                item: ja:word:壊れる:こわれる
+              - surface: みたい
+                base: みたい
+                reading: みたい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 壊れて
+              base: 壊れる
+              reading: こわれて
+              item: ja:word:壊れる:こわれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This cloud is like a horse.
+          answer:
+            text: この雲は馬みたいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 雲
+                base: 雲
+                reading: くも
+                item: ja:word:雲:くも
+              - surface: は
+                base: は
+                reading: は
+              - surface: 馬
+                base: 馬
+                reading: うま
+                item: ja:word:馬:うま
+              - surface: みたい
+                base: みたい
+                reading: みたい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It seems that there is no more milk.
+          answer:
+            text: 牛乳がもうないみたいです。
+            tiles:
+              - surface: 牛乳
+                base: 牛乳
+                reading: ぎゅうにゅう
+                item: ja:word:牛乳:ぎゅうにゅう
+              - surface: が
+                base: が
+                reading: が
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: みたい
+                base: みたい
+                reading: みたい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: なくて
+              base: ない
+              reading: なくて
+              item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It seems that they quarreled.
+          answer:
+            text: けんかをしたみたいです。
+            tiles:
+              - surface: けんか
+                base: けんか
+                reading: けんか
+                item: ja:word:けんか:けんか
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: した
+                reading: した
+                item: ja:word:下:した
+              - surface: みたい
+                base: みたい
+                reading: みたい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Her voice is like a small bird.
+          answer:
+            text: 彼女の声は小鳥みたいです。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 声
+                base: 声
+                reading: こえ
+                item: ja:word:声:こえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 小鳥
+                base: 小鳥
+                reading: ことり
+                item: ja:word:小鳥:ことり
+              - surface: みたい
+                base: みたい
+                reading: みたい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:looks-like:rashii
+    type: grammar
+    title: 'Apparently; just like him'
+    status: published
+    items: [ja:grammar:rashii]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Apparently he quit his job.”?
+          options:
+            - text: 彼は仕事を止めてらしいです。
+            - text: 彼は仕事を止めたのらしいです。
+            - text: 彼は仕事を止めたいらしく。
+            - text: 彼は仕事を止めたらしいです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Apparently she is a doctor.”?
+          options:
+            - text: 彼女は医者だらしいです。
+            - text: 彼女は医者のらしいです。
+            - text: 彼女は医者らしいです。
+            - text: 彼女は医者ならしいです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is real spring weather today.”?
+          options:
+            - text: 今日は春らしく天気です。
+            - text: 今日は春らしい天気です。
+            - text: 今日は春のらしい天気です。
+            - text: 今日は春らしいな天気です。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「田舎の家は安いらしいです。」mean?
+          options:
+            - text: Apparently houses in the countryside are cheap.
+            - text: I want a cheap house in the countryside.
+            - text: Houses in the countryside look old.
+            - text: Houses in the countryside must be cheap for me.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「あの二人は結婚するらしいです。」mean?
+          options:
+            - text: Apparently those two are getting married.
+            - text: Those two want me to get married.
+            - text: Those two got married long ago.
+            - text: Those two do not want to marry.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「そんなことを言うのは彼らしいです。」mean?
+          options:
+            - text: He does not say such things.
+            - text: I told him about such a thing.
+            - text: Someone who looks like him said it.
+            - text: It is just like him to say such a thing.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means “just as a child should be”?
+          options:
+            - text: 子供みたい
+            - text: 子供のよう
+            - text: 子供らしい
+            - text: 子供だけ
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one tells that you heard it from others?
+          options:
+            - text: 彼は来たいです。
+            - text: 彼は来ないらしいです。
+            - text: 彼を来させます。
+            - text: 彼に来てほしいです。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: It is January and very warm. What do you say?
+          options:
+            - text: 春らしい天気です。
+            - text: 春みたいな天気です。
+            - text: 春の天気らしいです。
+            - text: 春が天気です。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「駅の近くは便利＿です。」 You read about it. Which one fits?
+          options:
+            - text: らしい
+            - text: だらしい
+            - text: ならしい
+            - text: のらしい
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Apparently this lake is very deep. (use 深い)
+          before: この湖はとても
+          after: らしいです。
+          accept:
+            - text: 深い
+            - text: ふかい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Apparently there is a new teacher. (use 来る, past)
+          before: 新しい先生が
+          after: らしいです。
+          accept:
+            - text: 来た
+            - text: きた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Apparently he does not eat meat. (use 食べる)
+          before: 彼は肉を
+          after: らしいです。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Apparently he is older than me. (four kana)
+          before: 彼は私より年上
+          after: です。
+          accept:
+            - text: らしい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is real winter weather today.
+          before: 今日は冬
+          after: 天気です。
+          accept:
+            - text: らしい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Apparently the cause is a cigarette. (four kana)
+          before: 原因はたばこ
+          after: です。
+          accept:
+            - text: らしい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Apparently the exam was difficult. (use 難しい)
+          before: 試験は
+          after: らしいです。
+          accept:
+            - text: 難しかった
+            - text: むずかしかった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Apparently that shop is famous. (use 有名)
+          before: あの店は
+          after: らしいです。
+          accept:
+            - text: 有名
+            - text: ゆうめい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Apparently it will snow tomorrow.
+          answer:
+            text: 明日雪が降るらしいです。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降る
+                base: 降る
+                reading: ふる
+                item: ja:word:降る:ふる
+              - surface: らしい
+                base: らしい
+                reading: らしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 降り
+              base: 降る
+              reading: ふり
+              item: ja:word:降る:ふる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Apparently they broke up.
+          answer:
+            text: あの二人は別れたらしいです。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 二人
+                base: 二人
+                reading: ふたり
+                item: ja:word:二人:ふたり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 別れた
+                base: 別れる
+                reading: わかれた
+                item: ja:word:別れる:わかれる
+              - surface: らしい
+                base: らしい
+                reading: らしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 別れて
+              base: 別れる
+              reading: わかれて
+              item: ja:word:別れる:わかれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Apparently his father is rich.
+          answer:
+            text: 彼のお父さんはお金持ちらしいです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: お父さん
+                base: お父さん
+                reading: おとうさん
+                item: ja:word:お父さん:おとうさん
+              - surface: は
+                base: は
+                reading: は
+              - surface: お金持ち
+                base: お金持ち
+                reading: おかねもち
+                item: ja:word:お金持ち:おかねもち
+              - surface: らしい
+                base: らしい
+                reading: らしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: だ
+              base: だ
+              reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Apparently the cause is not known.
+          answer:
+            text: 原因は分からないらしいです。
+            tiles:
+              - surface: 原因
+                base: 原因
+                reading: げんいん
+                item: ja:word:原因:げんいん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 分からない
+                base: 分かる
+                reading: わからない
+                item: ja:word:分かる:わかる
+              - surface: らしい
+                base: らしい
+                reading: らしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Apparently the hotel is expensive.
+          answer:
+            text: ホテルは高いらしいです。
+            tiles:
+              - surface: ホテル
+                base: ホテル
+                reading: ホテル
+                item: ja:word:ホテル:ホテル
+              - surface: は
+                base: は
+                reading: は
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: らしい
+                base: らしい
+                reading: らしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:looks-like:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:looks-like:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: それで
+              match: and so, because of that
+              item: ja:word:それで:それで
+            - term: だから
+              match: so, therefore
+              item: ja:word:だから:だから
+            - term: けれど
+              match: but, although
+              item: ja:word:けれど:けれど
+            - term: それに
+              match: what is more, besides
+              item: ja:word:それに:それに
+            - term: すると
+              match: then, just then
+              item: ja:word:すると:すると
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one makes people laugh?
+          options:
+            - text: けんか
+            - text: 冗談
+            - text: 違い
+            - text: 小説
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word means “older than someone”?
+          options:
+            - text: 年上
+            - text: 金持ち
+            - text: 珍しい
+            - text: 大体
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: または
+              match: or
+              item: ja:word:または:または
+            - term: 全て
+              match: all, everything
+              item: ja:word:全て:すべて
+            - term: けれども
+              match: but, however (politer)
+              item: ja:word:けれども:けれども
+            - term: なんで
+              match: why
+              item: ja:word:なんで:なんで
+            - term: 全然
+              match: (not) at all
+              item: ja:word:全然:ぜんぜん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「この小説を読んで、子供の時を思い出しました。」mean?
+          options:
+            - text: I read this novel when I was a child.
+            - text: I want to write a novel about my childhood.
+            - text: Children do not read this novel.
+            - text: I read this novel and remembered my childhood.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「名前をすっかり忘れてしまいました。」mean?
+          options:
+            - text: I remembered the name at last.
+            - text: I nearly forgot the name.
+            - text: I completely forgot the name.
+            - text: I never forget names.
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 決して
+              match: never
+              item: ja:word:決して:けっして
+            - term: 無駄
+              match: useless, waste
+              item: ja:word:無駄:むだ
+            - term: ちっとも
+              match: (not) in the least
+              item: ja:word:ちっとも:ちっとも
+            - term: だめ
+              match: no good
+              item: ja:word:だめ:だめ
+            - term: 全く
+              match: completely, totally
+              item: ja:word:全く:まったく
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: It seems that he is rich. (casual “seems”; use お金持ち)
+          before: 彼は
+          after: みたいです。
+          accept:
+            - text: お金持ち
+            - text: おかねもち
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Today it is warm like spring. (more formal “like”)
+          before: 今日は春の
+          after: 暖かいです。
+          accept:
+            - text: ように
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 鏡
+              match: mirror
+              item: ja:word:鏡:かがみ
+            - term: 大事
+              match: important, precious
+              item: ja:word:大事:だいじ
+            - term: 糸
+              match: thread
+              item: ja:word:糸:いと
+            - term: 消しゴム
+              match: eraser
+              item: ja:word:消しゴム:けしゴム
+            - term: 不便
+              match: inconvenient
+              item: ja:word:不便:ふべん
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Apparently a typhoon is coming. (use 来る)
+          before: 台風が
+          after: らしいです。
+          accept:
+            - text: 来る
+            - text: くる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This flower is quite rare.
+          answer:
+            text: この花はかなり珍しいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: は
+                base: は
+                reading: は
+              - surface: かなり
+                base: かなり
+                reading: かなり
+                item: ja:word:かなり:かなり
+              - surface: 珍しい
+                base: 珍しい
+                reading: めずらしい
+                item: ja:word:珍しい:めずらしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 珍しく
+              base: 珍しい
+              reading: めずらしく
+              item: ja:word:珍しい:めずらしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 移る
+              match: to move, transfer
+              item: ja:word:移る:うつる
+            - term: 布団
+              match: futon
+              item: ja:word:布団:ふとん
+            - term: 塗る
+              match: to paint, spread
+              item: ja:word:塗る:ぬる
+            - term: 道具
+              match: tool
+              item: ja:word:道具:どうぐ
+            - term: 乾く
+              match: to dry, get dry
+              item: ja:word:乾く:かわく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you know the difference between these two?
+          answer:
+            text: この二つの違いが分かりますか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 違い
+                base: 違い
+                reading: ちがい
+                item: ja:word:違い:ちがい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 分かります
+                base: 分かる
+                reading: わかります
+                item: ja:word:分かる:わかる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “joke”?
+          answerLanguage: target
+          accept:
+            - text: 冗談
+            - text: じょうだん

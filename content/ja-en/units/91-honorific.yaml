@@ -1,0 +1,1365 @@
+# N4 unit 39 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:honorific
+section: ja-en:n4-3
+title: 'Talking to a customer'
+status: published
+lessons:
+  - key: ja-en:n4:honorific:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:いらっしゃる:いらっしゃる
+      - ja:word:おっしゃる:おっしゃる
+      - ja:word:なさる:なさる
+      - ja:word:召し上がる:めしあがる
+      - ja:word:ごらんになる:ごらんになる
+      - ja:word:おいでになる:おいでになる
+      - ja:word:ご存じ:ごぞんじ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 探す
+              match: to look for
+              item: ja:word:探す:さがす
+            - term: 初め
+              match: beginning
+              item: ja:word:初め:はじめ
+            - term: 訪ねる
+              match: to visit
+              item: ja:word:訪ねる:たずねる
+            - term: 初めて
+              match: for the first time
+              item: ja:word:初めて:はじめて
+            - term: 夕方
+              match: early evening
+              item: ja:word:夕方:ゆうがた
+  - key: ja-en:n4:honorific:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:よろしい:よろしい
+      - ja:word:おかげ:おかげ
+      - ja:word:遠慮:えんりょ
+      - ja:word:旅館:りょかん
+      - ja:word:滞在:たいざい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下がる
+              match: to go down
+              item: ja:word:下がる:さがる
+            - term: 合う
+              match: to fit, match
+              item: ja:word:合う:あう
+            - term: 拾う
+              match: to pick up
+              item: ja:word:拾う:ひろう
+            - term: 下げる
+              match: to lower
+              item: ja:word:下げる:さげる
+            - term: 尋ねる
+              match: to ask, inquire
+              item: ja:word:尋ねる:たずねる
+  - key: ja-en:n4:honorific:honorific-verbs
+    type: grammar
+    title: 'Words of respect'
+    status: published
+    items: [ja:grammar:honorific-verbs]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The president is in Tokyo now.”? (respectful)
+          options:
+            - text: 社長は今東京におっしゃいます。
+            - text: 社長は今東京にいらっしゃいます。
+            - text: 社長は今東京になさいます。
+            - text: 社長は今東京に召し上がります。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What did the teacher say?”? (respectful)
+          options:
+            - text: 先生は何とおっしゃいましたか。
+            - text: 先生は何となさいましたか。
+            - text: 先生は何といらっしゃいましたか。
+            - text: 先生は何とごらんになりましたか。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know her?”? (respectful)
+          options:
+            - text: 彼女を召し上がりますか。
+            - text: 彼女をごらんですか。
+            - text: 彼女をなさいますか。
+            - text: 彼女をご存じですか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お茶を召し上がりますか。」mean?
+          options:
+            - text: Did you make some tea?
+            - text: May I have some tea?
+            - text: Will you have some tea?
+            - text: Shall I buy some tea?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お客様は何時にいらっしゃいますか。」mean?
+          options:
+            - text: What time did the guest say?
+            - text: What time will the guest eat?
+            - text: What time will the guest come?
+            - text: What time does the guest get up?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この写真をごらんになりましたか。」mean?
+          options:
+            - text: Did you take this photo?
+            - text: Did you see this photo?
+            - text: Do you want this photo?
+            - text: Did you buy this photo?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the respectful verb for 食べる?
+          options:
+            - text: 召し上がる
+            - text: おっしゃる
+            - text: なさる
+            - text: いらっしゃる
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the respectful verb for する?
+          options:
+            - text: おっしゃる
+            - text: 召し上がる
+            - text: ごらんになる
+            - text: なさる
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is WRONG because you speak about yourself?
+          options:
+            - text: 先生は明日いらっしゃいます。
+            - text: 社長は明日いらっしゃいます。
+            - text: お客様は明日いらっしゃいます。
+            - text: 私は明日いらっしゃいます。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the ます form of おっしゃる?
+          options:
+            - text: おっしゃります
+            - text: おっしゃるます
+            - text: おっしゃいます
+            - text: おっしゃえます
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The teacher is in the classroom. (respectful form of いる)
+          before: 先生は教室に
+          after: 。
+          accept:
+            - text: いらっしゃいます
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What will you do on the weekend? (respectful form of する)
+          before: 週末は何を
+          after: か。
+          accept:
+            - text: なさいます
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The president said that it is all right. (respectful form of 言う)
+          before: 社長は大丈夫だと
+          after: 。
+          accept:
+            - text: おっしゃいました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Did you eat lunch? (respectful form of 食べる)
+          before: 昼食を
+          after: か。
+          accept:
+            - text: 召し上がりました
+            - text: めしあがりました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you know this song? (respectful form of 知っている)
+          before: この歌を
+          after: ですか。
+          accept:
+            - text: ご存じ
+            - text: ごぞんじ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Did you see the news? (respectful form of 見る)
+          before: ニュースを
+          after: か。
+          accept:
+            - text: ごらんになりました
+            - text: ご覧になりました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Where are you going? (respectful form of 行く)
+          before: どちらへ
+          after: か。
+          accept:
+            - text: いらっしゃいます
+            - text: おいでになります
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: What sports do you do? (respectful form of する)
+          before: スポーツは何を
+          after: か。
+          accept:
+            - text: なさいます
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The teacher went to France.
+          answer:
+            text: 先生はフランスへいらっしゃいました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: フランス
+                base: フランス
+                reading: フランス
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: いらっしゃいました
+                base: いらっしゃる
+                reading: いらっしゃいました
+                item: ja:word:いらっしゃる:いらっしゃる
+          distractors:
+            - surface: おっしゃいました
+              base: おっしゃる
+              reading: おっしゃいました
+              item: ja:word:おっしゃる:おっしゃる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What did you say?
+          answer:
+            text: 何とおっしゃいましたか。
+            tiles:
+              - surface: 何
+                base: 何
+                reading: なん
+                item: ja:word:何:なん
+              - surface: と
+                base: と
+                reading: と
+              - surface: おっしゃいました
+                base: おっしゃる
+                reading: おっしゃいました
+                item: ja:word:おっしゃる:おっしゃる
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: なさいました
+              base: なさる
+              reading: なさいました
+              item: ja:word:なさる:なさる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: What will you have to drink?
+          answer:
+            text: 飲み物は何を召し上がりますか。
+            tiles:
+              - surface: 飲み物
+                base: 飲み物
+                reading: のみもの
+                item: ja:word:飲み物:のみもの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: を
+                base: を
+                reading: を
+              - surface: 召し上がります
+                base: 召し上がる
+                reading: めしあがります
+                item: ja:word:召し上がる:めしあがる
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: いらっしゃいます
+              base: いらっしゃる
+              reading: いらっしゃいます
+              item: ja:word:いらっしゃる:いらっしゃる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The teacher does not drink alcohol.
+          answer:
+            text: 先生はお酒を召し上がりません。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: お酒
+                base: お酒
+                reading: おさけ
+                item: ja:word:お酒:おさけ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 召し上がりません
+                base: 召し上がる
+                reading: めしあがりません
+                item: ja:word:召し上がる:めしあがる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do you know the president's address?
+          answer:
+            text: 社長の住所をご存じですか。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 住所
+                base: 住所
+                reading: じゅうしょ
+                item: ja:word:住所:じゅうしょ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ご存じ
+                base: ご存じ
+                reading: ごぞんじ
+                item: ja:word:ご存じ:ごぞんじ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:honorific:kanji-1
+    type: kanji
+    title: 'Kanji 町 牛 館 旅'
+    status: published
+    items:
+      - ja:kanji:町
+      - ja:kanji:牛
+      - ja:kanji:館
+      - ja:kanji:旅
+  - key: ja-en:n4:honorific:o-ni-naru
+    type: grammar
+    title: 'Making any verb respectful'
+    status: published
+    items: [ja:grammar:o-ni-naru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher wrote this book.”? (respectful)
+          options:
+            - text: この本は先生がお書くになりました。
+            - text: この本は先生がお書きしました。
+            - text: この本は先生が書きになりました。
+            - text: この本は先生がお書きになりました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Has the president gone home already?”? (respectful)
+          options:
+            - text: 社長はもうお帰るになりましたか。
+            - text: 社長はもう帰りになりましたか。
+            - text: 社長はもうお帰りになりましたか。
+            - text: 社長はもうお帰りしましたか。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Will you use this?”? (respectful)
+          options:
+            - text: これをお使うになりますか。
+            - text: これをお使いになりますか。
+            - text: これをお使ってになりますか。
+            - text: これを使いになりますか。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生はいつもバスにお乗りになります。」mean?
+          options:
+            - text: The teacher always takes the bus.
+            - text: The teacher once took the bus.
+            - text: I always take the bus with the teacher.
+            - text: The teacher will drive the bus.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この新聞をお読みになりますか。」mean?
+          options:
+            - text: Would you like to read this newspaper?
+            - text: Did you write in this newspaper?
+            - text: May I read this newspaper?
+            - text: Shall I read this newspaper to you?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お客様は外でお待ちになっています。」mean?
+          options:
+            - text: I am waiting outside for the customer.
+            - text: The customer went outside.
+            - text: Please wait outside.
+            - text: The customer is waiting outside.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one do you say about your teacher, not about yourself?
+          options:
+            - text: 休みます
+            - text: 休ませてもらいます
+            - text: お休みになります
+            - text: 休みたいです
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 'What goes in the gap: お会い＿なります?'
+          options:
+            - text: を
+            - text: に
+            - text: が
+            - text: と
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the respectful form of 話す?
+          options:
+            - text: お話すになる
+            - text: お話しになる
+            - text: 話しになる
+            - text: お話しする
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which verb does NOT use お〜になる, because it has its own form?
+          options:
+            - text: 言う
+            - text: 書く
+            - text: 待つ
+            - text: 読む
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What time did you get back? (respectful; use 帰る)
+          before: 何時に
+          after: になりましたか。
+          accept:
+            - text: お帰り
+            - text: おかえり
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Did you meet the principal? (respectful; use 会う)
+          before: 校長に
+          after: になりましたか。
+          accept:
+            - text: お会い
+            - text: おあい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The president bought a new car. (respectful; use 買う)
+          before: 社長は新しい車を
+          after: になりました。
+          accept:
+            - text: お買い
+            - text: おかい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Where did the teacher sit down? (respectful; use 座る)
+          before: 先生はどこに
+          after: になりましたか。
+          accept:
+            - text: お座り
+            - text: おすわり
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Have you decided on a present? (respectful; use 決める)
+          before: プレゼントを
+          after: になりましたか。
+          accept:
+            - text: お決め
+            - text: おきめ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The teacher waited for thirty minutes. (respectful; one kana)
+          before: 先生は三十分お待ち
+          after: なりました。
+          accept:
+            - text: に
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Which one will you choose? (respectful; use 選ぶ)
+          before: どれを
+          after: になりますか。
+          accept:
+            - text: お選び
+            - text: おえらび
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The teacher does not smoke. (respectful; use 吸う)
+          before: 先生はたばこを
+          after: になりません。
+          accept:
+            - text: お吸い
+            - text: おすい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Have you read the letter?
+          answer:
+            text: 手紙をお読みになりましたか。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: お読み
+                base: お読み
+                reading: およみ
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: お読む
+              base: お読む
+              reading: およむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The president always walks.
+          answer:
+            text: 社長はいつもお歩きになります。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: いつも
+                base: いつも
+                reading: いつも
+                item: ja:word:いつも:いつも
+              - surface: お歩き
+                base: お歩き
+                reading: おあるき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なります
+                base: なる
+                reading: なります
+                item: ja:word:なる:なる
+          distractors:
+            - surface: お歩く
+              base: お歩く
+              reading: おあるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The guest has already gone home.
+          answer:
+            text: お客さんはもうお帰りになりました。
+            tiles:
+              - surface: お客さん
+                base: お客さん
+                reading: おきゃくさん
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: お帰り
+                base: お帰り
+                reading: おかえり
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: お帰る
+              base: お帰る
+              reading: おかえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When did you hear the news?
+          answer:
+            text: いつニュースをお聞きになりましたか。
+            tiles:
+              - surface: いつ
+                base: いつ
+                reading: いつ
+                item: ja:word:いつ:いつ
+              - surface: ニュース
+                base: ニュース
+                reading: ニュース
+                item: ja:word:ニュース:ニュース
+              - surface: を
+                base: を
+                reading: を
+              - surface: お聞き
+                base: お聞き
+                reading: おきき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The teacher stopped working last year.
+          answer:
+            text: 先生は去年仕事をお止めになりました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 去年
+                base: 去年
+                reading: きょねん
+                item: ja:word:去年:きょねん
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: お止め
+                base: お止め
+                reading: おやめ
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:honorific:o-kudasai
+    type: grammar
+    title: 'Please, dear customer'
+    status: published
+    items: [ja:grammar:o-kudasai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please wait a moment.”? (to a customer)
+          options:
+            - text: 少しお待ちください。
+            - text: 少しお待ってください。
+            - text: 少しお待つください。
+            - text: 少し待ちなさい。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please come in.”? (to a guest)
+          options:
+            - text: どうぞお入ってください。
+            - text: どうぞお入るください。
+            - text: どうぞ入れ。
+            - text: どうぞお入りください。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please use this.”? (to a customer)
+          options:
+            - text: これをお使ってください。
+            - text: これをお使うください。
+            - text: これをお使いください。
+            - text: これをお使いになる。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「切符をお取りください。」mean?
+          options:
+            - text: Please give me your ticket.
+            - text: Please take a ticket.
+            - text: I took a ticket for you.
+            - text: You do not need a ticket.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ここではたばこをご遠慮ください。」mean?
+          options:
+            - text: Please feel free to smoke here.
+            - text: Please refrain from smoking here.
+            - text: You may smoke here.
+            - text: Please buy your cigarettes here.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「駅の前でお降りください。」mean?
+          options:
+            - text: Please get off in front of the station.
+            - text: Please wait in front of the station.
+            - text: Please get on in front of the station.
+            - text: I get off in front of the station.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is the most polite?
+          options:
+            - text: 座ってください。
+            - text: 座りなさい。
+            - text: 座れ。
+            - text: お座りください。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes before 注意ください?
+          options:
+            - text: お
+            - text: よ
+            - text: ご
+            - text: こ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where do you often hear「お待ちください」?
+          options:
+            - text: among small children
+            - text: at a football match
+            - text: in a hotel
+            - text: between brothers
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes between お and ください?
+          options:
+            - text: 書く
+            - text: 書き
+            - text: 書いて
+            - text: 書け
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please write your address here. (polite; use 書く)
+          before: ここにご住所を
+          after: ください。
+          accept:
+            - text: お書き
+            - text: おかき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please choose one that you like. (polite; use 選ぶ)
+          before: 好きなのを
+          after: ください。
+          accept:
+            - text: お選び
+            - text: おえらび
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please call this number. (polite; use 電話)
+          before: この番号に
+          after: ください。
+          accept:
+            - text: お電話
+            - text: おでんわ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please be careful with the cars. (polite; use 注意)
+          before: 車に
+          after: ください。
+          accept:
+            - text: ご注意
+            - text: ごちゅうい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please change trains here. (polite; use 乗り換える)
+          before: この駅で
+          after: ください。
+          accept:
+            - text: お乗り換え
+            - text: おのりかえ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please tell the teacher. (polite; use 伝える)
+          before: 先生に
+          after: ください。
+          accept:
+            - text: お伝え
+            - text: おつたえ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please go home early today. (polite; use 帰る)
+          before: 今日は早く
+          after: ください。
+          accept:
+            - text: お帰り
+            - text: おかえり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please have a rest here. (polite; use 休む)
+          before: ここで
+          after: ください。
+          accept:
+            - text: お休み
+            - text: おやすみ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please hurry.
+          answer:
+            text: どうぞお急ぎください。
+            tiles:
+              - surface: どうぞ
+                base: どうぞ
+                reading: どうぞ
+                item: ja:word:どうぞ:どうぞ
+              - surface: お急ぎ
+                base: お急ぎ
+                reading: おいそぎ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: お急いで
+              base: お急いで
+              reading: おいそいで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please show me your ticket.
+          answer:
+            text: 切符をお見せください。
+            tiles:
+              - surface: 切符
+                base: 切符
+                reading: きっぷ
+                item: ja:word:切符:きっぷ
+              - surface: を
+                base: を
+                reading: を
+              - surface: お見せ
+                base: お見せ
+                reading: おみせ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: お見せて
+              base: お見せて
+              reading: おみせて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please think about it well.
+          answer:
+            text: よくお考えください。
+            tiles:
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: お考え
+                base: お考え
+                reading: おかんがえ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: お考えて
+              base: お考えて
+              reading: おかんがえて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please line up here.
+          answer:
+            text: こちらにお並びください。
+            tiles:
+              - surface: こちら
+                base: こちら
+                reading: こちら
+                item: ja:word:こちら:こちら
+              - surface: に
+                base: に
+                reading: に
+              - surface: お並び
+                base: お並び
+                reading: おならび
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please use the stairs over there.
+          answer:
+            text: あちらの階段をお使いください。
+            tiles:
+              - surface: あちら
+                base: あちら
+                reading: あちら
+                item: ja:word:あちら:あちら
+              - surface: の
+                base: の
+                reading: の
+              - surface: 階段
+                base: 階段
+                reading: かいだん
+                item: ja:word:階段:かいだん
+              - surface: を
+                base: を
+                reading: を
+              - surface: お使い
+                base: お使い
+                reading: おつかい
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:honorific:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:honorific:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ごちそう
+              match: feast, a treat
+              item: ja:word:ごちそう:ごちそう
+            - term: 湯
+              match: hot water
+              item: ja:word:湯:ゆ
+            - term: サンドイッチ
+              match: sandwich
+              item: ja:word:サンドイッチ:サンドイッチ
+            - term: 食料品
+              match: groceries
+              item: ja:word:食料品:しょくりょうひん
+            - term: ステーキ
+              match: steak
+              item: ja:word:ステーキ:ステーキ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do people stay on a trip?
+          options:
+            - text: 会場
+            - text: 工場
+            - text: 旅館
+            - text: 受付
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Someone asks how you are. Which one means “I am well, thanks to you”?
+          options:
+            - text: 遠慮で元気です。
+            - text: おかげで元気です。
+            - text: 元気がよろしいですか。
+            - text: 元気をなさいます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「こちらでよろしいですか。」mean?
+          options:
+            - text: Is this one all right?
+            - text: Where is it?
+            - text: Is it good over there?
+            - text: Is it better than that one?
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ハンドバッグ
+              match: handbag
+              item: ja:word:ハンドバッグ:ハンドバッグ
+            - term: スクリーン
+              match: screen
+              item: ja:word:スクリーン:スクリーン
+            - term: ジャム
+              match: jam
+              item: ja:word:ジャム:ジャム
+            - term: アクセサリー
+              match: accessory, jewelry
+              item: ja:word:アクセサリー:アクセサリー
+            - term: ソフト
+              match: software
+              item: ja:word:ソフト:ソフト
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一週間京都に滞在なさいます。」mean?
+          options:
+            - text: The guest will come to Kyoto in a week.
+            - text: I stayed in Kyoto for a week.
+            - text: The guest leaves Kyoto next week.
+            - text: The guest will stay in Kyoto for a week.
+          correct: 3
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: The teacher has gone home. (respectful; use 帰る)
+          before: 先生は
+          after: になりました。
+          accept:
+            - text: お帰り
+            - text: おかえり
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Please wait here. (polite; use 待つ)
+          before: ここで
+          after: ください。
+          accept:
+            - text: お待ち
+            - text: おまち
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 自由
+              match: freedom, free
+              item: ja:word:自由:じゆう
+            - term: とこや
+              match: barber
+              item: ja:word:とこや:とこや
+            - term: 生活
+              match: daily life
+              item: ja:word:生活:せいかつ
+            - term: 下宿
+              match: lodging, boarding house
+              item: ja:word:下宿:げしゅく
+            - term: タイプ
+              match: type, kind
+              item: ja:word:タイプ:タイプ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: What will you eat? (respectful form of 食べる)
+          before: 何を
+          after: か。
+          accept:
+            - text: 召し上がります
+            - text: めしあがります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The president said so.
+          answer:
+            text: 社長がそうおっしゃいました。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: おっしゃいました
+                base: おっしゃる
+                reading: おっしゃいました
+                item: ja:word:おっしゃる:おっしゃる
+          distractors:
+            - surface: いらっしゃいました
+              base: いらっしゃる
+              reading: いらっしゃいました
+              item: ja:word:いらっしゃる:いらっしゃる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you know a good inn?
+          answer:
+            text: いい旅館をご存じですか。
+            tiles:
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 旅館
+                base: 旅館
+                reading: りょかん
+                item: ja:word:旅館:りょかん
+              - surface: を
+                base: を
+                reading: を
+              - surface: ご存じ
+                base: ご存じ
+                reading: ごぞんじ
+                item: ja:word:ご存じ:ごぞんじ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 増える
+              match: to increase
+              item: ja:word:増える:ふえる
+            - term: 携帯
+              match: mobile phone
+              item: ja:word:携帯:けいたい
+            - term: 足りる
+              match: to be enough
+              item: ja:word:足りる:たりる
+            - term: 残る
+              match: to remain, be left
+              item: ja:word:残る:のこる
+            - term: 調子
+              match: condition, tone
+              item: ja:word:調子:ちょうし
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “to say” in respectful Japanese?
+          answerLanguage: target
+          accept:
+            - text: おっしゃる
+            - text: 仰る
