@@ -849,6 +849,8 @@ export const en = {
     },
     state: { locked: 'locked', available: 'available', completed: 'completed' },
     testOut: 'Test out of {{title}}',
+    // FR-259
+    testOutSection: 'Test out of the whole section: {{title}}',
     // FR-057: the optional unit challenge node.
     challengeLabel: 'Challenge for {{title}}, optional, {{state}}',
   },
@@ -885,11 +887,17 @@ export const en = {
     confirmRetire: 'Retire this item? It will no longer be reviewed until you reset it.',
     failed: 'The change could not be saved.',
   },
-  // FR-024: the unit test-out, played by the lesson player.
+  // FR-024, FR-259: the unit and section test-outs, played by the lesson player.
   testOut: {
     title: 'Test out of {{unit}}',
     intro: 'Answer {{count}} exercises. Get {{pass}}% right to complete the unit and skip ahead.',
+    // FR-259: a section test-out covers only the units not finished yet.
+    sectionIntro_one:
+      'Answer {{exercises}} exercises on {{count}} unit. Get {{pass}}% right to complete it and skip ahead.',
+    sectionIntro_other:
+      'Answer {{exercises}} exercises on {{count}} units. Get {{pass}}% right to complete them all and skip ahead.',
     passed: 'Unit complete!',
+    sectionPassed: 'Section complete!',
     failed: 'Not this time: you need {{pass}}% to pass. Keep going with the lessons.',
   },
   // FR-046, FR-047, Product Spec section 4: the lesson player.

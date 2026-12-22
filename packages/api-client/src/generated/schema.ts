@@ -2661,6 +2661,7 @@ export interface paths {
                 key: string;
                 title: string;
                 levelCode: string;
+                testOutAvailable: boolean;
                 units: {
                   id: number;
                   key: string;
@@ -3852,6 +3853,7 @@ export interface paths {
                       key: string;
                       title: string;
                       levelCode: string;
+                      testOutAvailable: boolean;
                       units: {
                         id: number;
                         key: string;
@@ -3922,6 +3924,7 @@ export interface paths {
                       key: string;
                       title: string;
                       levelCode: string;
+                      testOutAvailable: boolean;
                       units: {
                         id: number;
                         key: string;
@@ -4517,6 +4520,211 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/sections/{id}/test-out': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start a section test-out, or resume the unexpired one
+     * @description 40 exercises drawn from the items of the section's units that are not finished. Offered for an open section with at least two such units. A session is kept for 24 hours; starting again within that time returns it.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': Record<string, never> | null;
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              unitIds: number[];
+              exercises: {
+                type: string;
+                payload: {
+                  [key: string]: unknown;
+                };
+                answerClip?: {
+                  /** @enum {string} */
+                  type: 'item' | 'sentence';
+                  id: number;
+                };
+              }[];
+              id: number;
+              sectionId: number;
+              sectionTitle: string;
+              /** Format: date-time */
+              expiresAt: string;
+              sectionLevel: string;
+              plugin: string;
+            };
+          };
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/test-out-sessions/{id}/complete': {
     parameters: {
       query?: never;
@@ -4527,8 +4735,8 @@ export interface paths {
     get?: never;
     put?: never;
     /**
-     * Complete a unit test-out
-     * @description Re-grades the responses on the server. At 85% or better the unit is finished and earns test-out XP, in one transaction. A retry with the same Idempotency-Key returns the first response.
+     * Complete a unit or section test-out
+     * @description Re-grades the responses on the server. At 85% or better the unit, or each unit the section test-out covered, is finished and test-out XP is earned, in one transaction. A retry with the same Idempotency-Key returns the first response.
      */
     post: {
       parameters: {
@@ -4563,67 +4771,153 @@ export interface paths {
             [name: string]: unknown;
           };
           content: {
-            'application/json': {
-              accuracy: number;
-              roundsDone?: number;
-              rounds?: number;
-              xpEarned: number;
-              totalXp: number;
-              level: number;
-              path: {
-                course: {
-                  id: number;
-                  key: string;
-                  targetLang: string;
-                  baseLang: string;
-                  plugin: string;
-                  title: string;
-                  /** @enum {string} */
-                  status: 'draft' | 'published';
-                };
-                sections: {
-                  id: number;
-                  key: string;
-                  title: string;
-                  levelCode: string;
-                  units: {
-                    id: number;
-                    key: string;
-                    title: string;
-                    /** @enum {string} */
-                    status: 'draft' | 'published';
-                    testOutAvailable: boolean;
-                    challengeAvailable: boolean;
-                    challengeCompleted: boolean;
-                    lessons: {
+            'application/json':
+              | {
+                  accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
+                  xpEarned: number;
+                  totalXp: number;
+                  level: number;
+                  path: {
+                    course: {
                       id: number;
                       key: string;
-                      /** @enum {string} */
-                      type:
-                        'kana' | 'vocabulary' | 'kanji' | 'grammar' | 'listening' | 'unit_review';
+                      targetLang: string;
+                      baseLang: string;
+                      plugin: string;
                       title: string;
                       /** @enum {string} */
                       status: 'draft' | 'published';
-                      /** @enum {string} */
-                      state: 'locked' | 'available' | 'completed';
-                      rounds: number;
-                      roundsDone: number;
+                    };
+                    sections: {
+                      id: number;
+                      key: string;
+                      title: string;
+                      levelCode: string;
+                      testOutAvailable: boolean;
+                      units: {
+                        id: number;
+                        key: string;
+                        title: string;
+                        /** @enum {string} */
+                        status: 'draft' | 'published';
+                        testOutAvailable: boolean;
+                        challengeAvailable: boolean;
+                        challengeCompleted: boolean;
+                        lessons: {
+                          id: number;
+                          key: string;
+                          /** @enum {string} */
+                          type:
+                            | 'kana'
+                            | 'vocabulary'
+                            | 'kanji'
+                            | 'grammar'
+                            | 'listening'
+                            | 'unit_review';
+                          title: string;
+                          /** @enum {string} */
+                          status: 'draft' | 'published';
+                          /** @enum {string} */
+                          state: 'locked' | 'available' | 'completed';
+                          rounds: number;
+                          roundsDone: number;
+                        }[];
+                      }[];
                     }[];
+                  };
+                  achievements: {
+                    key: string;
+                    language: string | null;
+                    /** @enum {string} */
+                    group:
+                      | 'streak'
+                      | 'characters'
+                      | 'words'
+                      | 'grammar'
+                      | 'course'
+                      | 'effort'
+                      | 'drawing';
+                    title: string;
+                    threshold: number;
                   }[];
-                }[];
-              };
-              achievements: {
-                key: string;
-                language: string | null;
-                /** @enum {string} */
-                group:
-                  'streak' | 'characters' | 'words' | 'grammar' | 'course' | 'effort' | 'drawing';
-                title: string;
-                threshold: number;
-              }[];
-              unitId: number;
-              passed: boolean;
-            };
+                  unitId: number;
+                  passed: boolean;
+                }
+              | {
+                  accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
+                  xpEarned: number;
+                  totalXp: number;
+                  level: number;
+                  path: {
+                    course: {
+                      id: number;
+                      key: string;
+                      targetLang: string;
+                      baseLang: string;
+                      plugin: string;
+                      title: string;
+                      /** @enum {string} */
+                      status: 'draft' | 'published';
+                    };
+                    sections: {
+                      id: number;
+                      key: string;
+                      title: string;
+                      levelCode: string;
+                      testOutAvailable: boolean;
+                      units: {
+                        id: number;
+                        key: string;
+                        title: string;
+                        /** @enum {string} */
+                        status: 'draft' | 'published';
+                        testOutAvailable: boolean;
+                        challengeAvailable: boolean;
+                        challengeCompleted: boolean;
+                        lessons: {
+                          id: number;
+                          key: string;
+                          /** @enum {string} */
+                          type:
+                            | 'kana'
+                            | 'vocabulary'
+                            | 'kanji'
+                            | 'grammar'
+                            | 'listening'
+                            | 'unit_review';
+                          title: string;
+                          /** @enum {string} */
+                          status: 'draft' | 'published';
+                          /** @enum {string} */
+                          state: 'locked' | 'available' | 'completed';
+                          rounds: number;
+                          roundsDone: number;
+                        }[];
+                      }[];
+                    }[];
+                  };
+                  achievements: {
+                    key: string;
+                    language: string | null;
+                    /** @enum {string} */
+                    group:
+                      | 'streak'
+                      | 'characters'
+                      | 'words'
+                      | 'grammar'
+                      | 'course'
+                      | 'effort'
+                      | 'drawing';
+                    title: string;
+                    threshold: number;
+                  }[];
+                  sectionId: number;
+                  passed: boolean;
+                };
           };
         };
         /** @description Default Response */

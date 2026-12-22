@@ -190,7 +190,14 @@ describeWithDb('XP ledger', () => {
     ['lockForProgress', (db: Queryable, w: Who) => lockForProgress(db, w.userId, w.courseId)],
     [
       'recordTestOut on a finished unit',
-      (db: Queryable, w: Who) => recordTestOut(db, { ...w, unitId: w.unitId, passed: true }),
+      (db: Queryable, w: Who) =>
+        recordTestOut(db, {
+          ...w,
+          unitIds: [w.unitId],
+          reason: 'test_out',
+          refId: w.unitId,
+          passed: true,
+        }),
     ],
   ])('%s locks the enrollment and user_stats', async (_label, lock) => {
     const who = await enrolled();

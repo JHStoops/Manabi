@@ -155,8 +155,9 @@ const Band = styled.section<{ bandColor: string }>`
   }
 `;
 
-// FR-024: the unit's test-out, under its title.
+// FR-024, FR-259: a unit's or section's test-out, under its title.
 const TestOut = styled(Button.withComponent(Link))`
+  display: flex;
   width: fit-content;
   margin: 0 auto ${({ theme }) => theme.spacing(3)};
   padding: 0 ${({ theme }) => theme.spacing(3)};
@@ -482,6 +483,11 @@ function SectionBand(props: {
         </button>
       </h2>
       <div id={`section-${section.id}-units`} hidden={!shown}>
+        {shown && section.testOutAvailable && (
+          <TestOut variant="secondary" to={`/section/${section.id}/test-out`}>
+            {t('learn.testOutSection', { title: section.title })}
+          </TestOut>
+        )}
         {shown &&
           section.units.map((unit) => (
             <section key={unit.id} aria-labelledby={`unit-${unit.id}`}>

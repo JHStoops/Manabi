@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
@@ -50,6 +50,7 @@ const pathOf = (c: CourseListEntry, lessons: ReturnType<typeof lesson>[]): Cours
       key: 's',
       title: `${c.title} section`,
       levelCode: 'N5',
+      testOutAvailable: false,
       units: [
         {
           id: c.id * 100,
@@ -137,6 +138,7 @@ function show(api: ReturnType<typeof fakeApi>) {
                     </p>
                   }
                 />
+                <Route path="/section/:sectionId/test-out" element={<p>section test-out</p>} />
                 <Route path="/unit/:unitId/test-out" element={<p>test-out</p>} />
                 <Route path="/unit/:unitId/challenge" element={<p>challenge</p>} />
               </Routes>
@@ -324,6 +326,25 @@ describe('LearnPage', () => {
     show(api);
     await screen.findAllByRole('button', { name: /^Greetings/ });
     expect(screen.queryByRole('link', { name: /^Test out/ })).toBeNull();
+  });
+
+  // FR-259
+  it('offers a section test-out only where the path does, linking to the player', async () => {
+    const section = paths['1']!.sections[0]!;
+    const name = 'Test out of the whole section: Japanese section';
+    show(fakeApi([japanese]));
+    await screen.findByRole('button', { name: /^Greetings/ });
+    expect(screen.queryByRole('link', { name })).toBeNull();
+    cleanup();
+
+    section.testOutAvailable = true;
+    try {
+      show(fakeApi([japanese]));
+      fireEvent.click(await screen.findByRole('link', { name }));
+      expect(await screen.findByText('section test-out')).toBeTruthy();
+    } finally {
+      section.testOutAvailable = false;
+    }
   });
 
   // FR-057

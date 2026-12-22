@@ -8,6 +8,7 @@ import type {
   DrillSession,
   Item,
   LessonSession,
+  SectionTestOutSession,
   TestOutSession,
   PracticeModeSession,
   StorySession,
@@ -96,6 +97,7 @@ function show(
             <Routes>
               <Route path="/lesson/:lessonId" element={<LessonPlayerPage />} />
               <Route path="/unit/:unitId/test-out" element={<LessonPlayerPage />} />
+              <Route path="/section/:sectionId/test-out" element={<LessonPlayerPage />} />
               <Route path="/unit/:unitId/challenge" element={<LessonPlayerPage challenge />} />
               <Route path="/drill/:itemKey" element={<LessonPlayerPage drill />} />
               <Route path="/topic/:topicKey" element={<LessonPlayerPage topic />} />
@@ -970,6 +972,55 @@ describe('LessonPlayerPage test-out', () => {
     await play(false);
     expect(screen.getByRole('heading', { name: /you need 85% to pass/ })).toBeTruthy();
     expect(screen.getByText('Accuracy 80%')).toBeTruthy();
+  });
+});
+
+// FR-259: the section test-out, played and completed like a unit's.
+describe('LessonPlayerPage section test-out', () => {
+  const testOut: SectionTestOutSession = {
+    id: 12,
+    sectionId: 6,
+    sectionTitle: 'N5 part 1',
+    unitIds: [1, 2, 3],
+    expiresAt: '2026-12-24T00:00:00.000Z',
+    sectionLevel: 'N5',
+    plugin: 'ja',
+    exercises: Array.from({ length: 40 }, (_, i) => ({
+      type: TEST_EXERCISE_TYPE,
+      payload: { prompt: `Type s${i}`, answer: `s${i}` },
+    })),
+  };
+
+  it.each([
+    [true, 'Section complete!'],
+    [false, /you need 85% to pass/],
+  ])('says what it covers, and completes with passed %s', async (passed, heading) => {
+    const result = { sectionId: 6, passed, accuracy: 90, xpEarned: 60, totalXp: 60, level: 1 };
+    const api = show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/sections/{id}/test-out' ? testOut : { ...result, path: {} },
+        ),
+      ),
+      '/section/6/test-out',
+    );
+    expect(await screen.findByRole('heading', { name: 'Test out of N5 part 1' })).toBeTruthy();
+    expect(screen.getByText(/Answer 40 exercises on 3 units\. Get 85% right/)).toBeTruthy();
+    expect(api.POST).toHaveBeenCalledWith('/api/v1/sections/{id}/test-out', {
+      params: { path: { id: '6' } },
+      body: {},
+    });
+    fireEvent.click(button('Start'));
+    for (let i = 0; i < 40; i++) {
+      await answer(`s${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    expect(await screen.findByRole('heading', { name: heading })).toBeTruthy();
+    expect(api.POST).toHaveBeenLastCalledWith('/api/v1/test-out-sessions/{id}/complete', {
+      params: { path: { id: '12' } },
+      body: { responses: testOut.exercises.map((_, i) => ({ attempts: [`s${i}`] })) },
+      idempotencyKey: 'test-out-session-12',
+    });
   });
 });
 

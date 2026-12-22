@@ -97,6 +97,8 @@ export const pathSectionSchema = z.object({
   key: stableKeySchema,
   title: nonEmptyTextSchema,
   levelCode: levelCodeSchema,
+  /** FR-259: the section is open and has at least two units not finished to test out of. */
+  testOutAvailable: z.boolean(),
   units: z.array(pathUnitSchema),
 });
 

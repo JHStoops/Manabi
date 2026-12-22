@@ -1,5 +1,11 @@
 import type { FastifyInstance } from 'fastify';
-import type { LanguagePlugin, TestOutCompletion, TestOutSession } from '@manabi/core';
+import type {
+  LanguagePlugin,
+  SectionTestOutCompletion,
+  SectionTestOutSession,
+  TestOutCompletion,
+  TestOutSession,
+} from '@manabi/core';
 import type * as Core from '@manabi/core';
 import type * as LangJa from '@manabi/lang-ja';
 import { query } from '../../db/db';
@@ -10,7 +16,8 @@ import { seedUser } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
 import { hashPassword } from '../auth/passwords';
 
-// API tests for the unit test-out (issue #96): FR-024, FR-021, FR-052.
+// API tests for the unit test-out (issue #96) and the section one (#450): FR-024, FR-259, FR-021,
+// FR-052.
 
 // A test language graded by the test exercise type (exact match right).
 jest.mock('../../plugins', () => {
@@ -314,5 +321,184 @@ describeWithDb('unit test-out API', () => {
     });
     expect(asTestOut.statusCode).toBe(404);
     expect(await counts()).toEqual({ xp: 0, units: 0, progress: 0, keys: 0, sessions: 2 });
+  });
+
+  // FR-259
+  describe('section test-out', () => {
+    const startSection = (sectionId: number, session: object) =>
+      app.inject({ method: 'POST', url: `/api/v1/sections/${sectionId}/test-out`, ...session });
+    const answers = (right: number) =>
+      Array.from({ length: 40 }, (_, i) => ({
+        attempts: i < right ? ['Water'] : ['fire', 'ice'],
+      }));
+
+    /** The unit test-out's course, with 30 exercises a lesson and a second section (unit u3). */
+    async function seedSections() {
+      const seeded = await seed();
+      await sql(
+        `INSERT INTO exercises (lesson_id, type, payload, origin)
+         SELECT l.id, 'test_echo', jsonb_build_object('prompt', l.key || n, 'answer', 'Water'),
+                'authored'
+           FROM lessons l, generate_series(11, 30) AS n`,
+      );
+      const [first] = await sql(`SELECT id FROM sections`);
+      const [second] = await sql(
+        `INSERT INTO sections (course_id, key, position, title, level_code)
+         VALUES ($1, 's2', 1, 'N5 part 2', 'N5') RETURNING id`,
+        [seeded.courseId],
+      );
+      const [u3] = await sql(
+        `INSERT INTO units (section_id, key, position, title, status)
+         VALUES ($1, 'u3', 0, 'u3', 'published') RETURNING id`,
+        [second!.id],
+      );
+      await sql(
+        `INSERT INTO lessons (unit_id, key, position, type, title, status)
+         VALUES ($1, 'd', 0, 'unit_review', 'd', 'published')`,
+        [u3!.id],
+      );
+      // An item each in u1 and u2, for the review entries.
+      await sql(
+        `WITH i AS (
+           INSERT INTO items (course_id, key, type, level_code, data)
+           SELECT $1, 'ja:kana:' || c, 'kana', 'N5',
+                  jsonb_build_object('character', c, 'romaji', r, 'script', 'hiragana')
+             FROM (VALUES ('あ', 'a'), ('い', 'i')) v(c, r)
+           RETURNING id, key)
+         INSERT INTO lesson_items (lesson_id, item_id, position)
+         SELECT l.id, i.id, 0 FROM i
+           JOIN lessons l ON l.key = CASE i.key WHEN 'ja:kana:あ' THEN 'a' ELSE 'c' END`,
+        [seeded.courseId],
+      );
+      return { ...seeded, section: first!.id, section2: second!.id, u3: u3!.id };
+    }
+
+    it('draws 40 exercises from every unit in turn, and resumes them (FR-050)', async () => {
+      const { courseId, unit, section } = await seedSections();
+      const { session } = await learner('aiko', courseId);
+      const response = await startSection(section, session);
+      expect(response.statusCode).toBe(200);
+      const started = response.json<SectionTestOutSession>();
+      expect(started).toMatchObject({
+        sectionId: section,
+        sectionTitle: 'N5',
+        unitIds: [unit.u1, unit.u2],
+      });
+      expect(started.exercises).toHaveLength(40);
+      const fromU2 = started.exercises.filter((e) => String(e.payload.prompt).startsWith('c'));
+      expect(fromU2).toHaveLength(20);
+      expect((await startSection(section, session)).json<SectionTestOutSession>().id).toBe(
+        started.id,
+      );
+    });
+
+    it('passes at 85%: finishes its units, opens the next section, awards 60 XP once (FR-021)', async () => {
+      const { courseId, unit, section, section2 } = await seedSections();
+      const { userId, session } = await learner('aiko', courseId);
+      const { id } = (await startSection(section, session)).json<SectionTestOutSession>();
+
+      const response = await complete(id, session, { responses: answers(34) }, 'k1');
+      expect(response.statusCode).toBe(200);
+      const result = response.json<SectionTestOutCompletion>();
+      expect(result).toMatchObject({
+        sectionId: section,
+        accuracy: 85,
+        passed: true,
+        xpEarned: 60,
+        totalXp: 60,
+      });
+      const [s1, s2] = result.path.sections;
+      expect(s1!.testOutAvailable).toBe(false);
+      expect(s2!.units[0]!.lessons[0]!.state).toBe('available');
+      // One unit left there: it has its own test-out.
+      expect(s2!.testOutAvailable).toBe(false);
+      expect((await startSection(section2, session)).statusCode).toBe(409);
+      expect(await sql(`SELECT reason, ref_id AS id, amount FROM xp_events`)).toEqual([
+        { reason: 'section_test_out', id: section, amount: 60 },
+      ]);
+      expect(
+        await sql(
+          `SELECT unit_id AS id, tested_out FROM unit_completions WHERE user_id = $1 ORDER BY 1`,
+          [userId],
+        ),
+      ).toEqual([
+        { id: unit.u1, tested_out: true },
+        { id: unit.u2, tested_out: true },
+      ]);
+      // FR-110: the items of both units enter reviews.
+      expect(
+        await sql(
+          `SELECT count(DISTINCT item_id)::int AS n FROM item_progress WHERE user_id = $1`,
+          [userId],
+        ),
+      ).toEqual([{ n: 2 }]);
+
+      // FR-052: the same key replays the response; the session is used up.
+      const again = await complete(id, session, { responses: answers(34) }, 'k1');
+      expect(again.json()).toEqual(response.json());
+      expect(await counts()).toMatchObject({ xp: 1, units: 2, sessions: 0 });
+      expect((await complete(id, session, { responses: answers(40) })).statusCode).toBe(404);
+      expect((await startSection(section, session)).statusCode).toBe(409);
+    });
+
+    it('fails below 85% and changes nothing but the used-up session', async () => {
+      const { courseId, section } = await seedSections();
+      const { session } = await learner('aiko', courseId);
+      const { id } = (await startSection(section, session)).json<SectionTestOutSession>();
+      const response = await complete(id, session, { responses: answers(33) });
+      expect(response.json()).toMatchObject({ sectionId: section, passed: false, xpEarned: 0 });
+      expect(await counts()).toEqual({ xp: 0, units: 0, progress: 0, keys: 0, sessions: 0 });
+      expect(await sql(`SELECT 1 FROM item_progress`)).toEqual([]);
+    });
+
+    it('covers only the units left, and completes only the units it tested', async () => {
+      const { courseId, unit, section } = await seedSections();
+      const { userId, session } = await learner('aiko', courseId);
+      const [u4] = await sql(
+        `INSERT INTO units (section_id, key, position, title, status)
+         VALUES ($1, 'u4', 2, 'u4', 'published') RETURNING id`,
+        [section],
+      );
+      await sql(
+        `WITH l AS (INSERT INTO lessons (unit_id, key, position, type, title, status)
+                    VALUES ($1, 'e', 0, 'unit_review', 'e', 'published') RETURNING id)
+         INSERT INTO exercises (lesson_id, type, payload, origin)
+         SELECT l.id, 'test_echo', jsonb_build_object('prompt', 'e' || n, 'answer', 'Water'),
+                'authored'
+           FROM l, generate_series(1, 30) AS n`,
+        [u4!.id],
+      );
+      await sql(`INSERT INTO unit_completions (user_id, unit_id) VALUES ($1, $2)`, [
+        userId,
+        unit.u1,
+      ]);
+      const started = (await startSection(section, session)).json<SectionTestOutSession>();
+      expect(started.unitIds).toEqual([unit.u2, u4!.id]);
+
+      // Published after the test began, so it was not tested.
+      const [late] = await sql(
+        `INSERT INTO units (section_id, key, position, title, status)
+         VALUES ($1, 'u5', 3, 'u5', 'published') RETURNING id`,
+        [section],
+      );
+      await complete(started.id, session, { responses: answers(40) });
+      const done = await sql(`SELECT unit_id AS id, tested_out FROM unit_completions ORDER BY 1`);
+      expect(done).toHaveLength(3);
+      expect(done).toContainEqual({ id: unit.u1, tested_out: false });
+      expect(done).not.toContainEqual(expect.objectContaining({ id: late!.id }));
+    });
+
+    it("refuses a locked or unknown section and another learner's session (NFR-14)", async () => {
+      const { courseId, section, section2 } = await seedSections();
+      const aiko = await learner('aiko', courseId);
+      const ben = await learner('ben', courseId);
+      expect((await startSection(section2, aiko.session)).statusCode).toBe(403);
+      expect((await startSection(999999, aiko.session)).statusCode).toBe(404);
+      const { id } = (await startSection(section, aiko.session)).json<SectionTestOutSession>();
+      expect((await complete(id, ben.session, { responses: answers(40) })).statusCode).toBe(404);
+      // One response per exercise of this session, not of a unit's.
+      expect((await complete(id, aiko.session, { responses: responses() })).statusCode).toBe(400);
+      expect(await counts()).toMatchObject({ xp: 0, units: 0, sessions: 1 });
+    });
   });
 });

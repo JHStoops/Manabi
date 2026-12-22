@@ -15,6 +15,8 @@ export const XP_RULES = {
   review_correct: 1,
   unit_review: 20,
   test_out: 30,
+  /** FR-259: once for the section, whatever the number of units it completes. */
+  section_test_out: 60,
   drill: 5,
 } as const;
 export type XpReason = keyof typeof XP_RULES;

@@ -402,6 +402,8 @@ export function payloadItemIds(payload: unknown): number[] {
 /** FR-024, Product Spec section 3: a unit test-out has 20 exercises and passes at 85%. */
 export const TEST_OUT_EXERCISES = 20;
 export const TEST_OUT_PASS_ACCURACY = 85;
+/** FR-259: a section test-out is twice as long and passes at the same accuracy. */
+export const SECTION_TEST_OUT_EXERCISES = 40;
 
 /** `/units/:id/...`. */
 export const unitIdParamsSchema = z.object({ id: idParamSchema });
@@ -423,9 +425,36 @@ export const testOutSessionSchema = testOutStateSchema.extend({
 });
 export type TestOutSession = z.infer<typeof testOutSessionSchema>;
 
-/** FR-053: body of `POST /test-out-sessions/:id/complete`, one response per exercise. */
+/** FR-259: a section test-out's state also names the units it tests, which a pass completes. */
+export const sectionTestOutStateSchema = z.object({
+  unitIds: z.array(idSchema).min(1),
+  exercises: z.array(sessionExerciseSchema).length(SECTION_TEST_OUT_EXERCISES),
+});
+export type SectionTestOutState = z.infer<typeof sectionTestOutStateSchema>;
+
+/** `/sections/:id/...`. */
+export const sectionIdParamsSchema = z.object({ id: idParamSchema });
+
+/** FR-259, FR-050: `POST /sections/:id/test-out`, a started or resumed test-out session. */
+export const sectionTestOutSessionSchema = sectionTestOutStateSchema.extend({
+  id: idSchema,
+  sectionId: idSchema,
+  sectionTitle: z.string(),
+  expiresAt: timestampSchema,
+  sectionLevel: z.string(),
+  plugin: z.string(),
+});
+export type SectionTestOutSession = z.infer<typeof sectionTestOutSessionSchema>;
+
+/**
+ * FR-053: body of `POST /test-out-sessions/:id/complete`, one response per exercise of the unit
+ * or section test-out; the server checks the number against the session.
+ */
 export const testOutCompletionRequestSchema = z.object({
-  responses: z.array(completionResponseSchema).length(TEST_OUT_EXERCISES),
+  responses: z
+    .array(completionResponseSchema)
+    .min(TEST_OUT_EXERCISES)
+    .max(SECTION_TEST_OUT_EXERCISES),
 });
 export type TestOutCompletionRequest = z.infer<typeof testOutCompletionRequestSchema>;
 
@@ -435,3 +464,14 @@ export const testOutCompletionSchema = lessonCompletionSchema.omit({ lessonId: t
   passed: z.boolean(),
 });
 export type TestOutCompletion = z.infer<typeof testOutCompletionSchema>;
+
+/** FR-259: the result of a section test-out; a pass completes the units it tested. */
+export const sectionTestOutCompletionSchema = lessonCompletionSchema
+  .omit({ lessonId: true })
+  .extend({ sectionId: idSchema, passed: z.boolean() });
+export type SectionTestOutCompletion = z.infer<typeof sectionTestOutCompletionSchema>;
+
+export const unitOrSectionTestOutCompletionSchema = z.union([
+  testOutCompletionSchema,
+  sectionTestOutCompletionSchema,
+]);

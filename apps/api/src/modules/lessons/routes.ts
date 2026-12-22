@@ -12,8 +12,10 @@ import {
   lessonSessionSchema,
   libraryItemKeyParamsSchema,
   testOutCompletionRequestSchema,
-  testOutCompletionSchema,
+  sectionIdParamsSchema,
+  sectionTestOutSessionSchema,
   testOutSessionSchema,
+  unitOrSectionTestOutCompletionSchema,
   unitChallengeSessionSchema,
   unitIdParamsSchema,
 } from '@manabi/core';
@@ -128,15 +130,47 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         app.config.challengeMinSentences,
       ),
   );
-  // FR-024, FR-021, FR-052, FR-053, NFR-20
+  // FR-259, FR-050
+  app.post(
+    '/sections/:id/test-out',
+    {
+      schema: {
+        summary: 'Start a section test-out, or resume the unexpired one',
+        description:
+          "40 exercises drawn from the items of the section's units that are not finished. " +
+          'Offered for an open section with at least two such units. A session is kept for 24 ' +
+          'hours; starting again within that time returns it.',
+        tags: ['lessons'],
+        querystring: emptyQuerySchema,
+        params: sectionIdParamsSchema,
+        body: emptyBodySchema,
+        response: {
+          200: sectionTestOutSessionSchema,
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+          409: apiErrorSchema,
+        },
+      },
+    },
+    async (request) =>
+      lessons.startSectionTestOut(
+        app.db,
+        scopedUserId(request),
+        request.params.id,
+        app.config.challengeMinSentences,
+      ),
+  );
+  // FR-024, FR-259, FR-021, FR-052, FR-053, NFR-20
   app.post(
     '/test-out-sessions/:id/complete',
     {
       schema: {
-        summary: 'Complete a unit test-out',
+        summary: 'Complete a unit or section test-out',
         description:
-          'Re-grades the responses on the server. At 85% or better the unit is finished and ' +
-          'earns test-out XP, in one transaction. A retry with the same Idempotency-Key returns ' +
+          'Re-grades the responses on the server. At 85% or better the unit, or each unit the ' +
+          'section test-out covered, is finished and test-out XP is earned, in one transaction. A retry with the same Idempotency-Key returns ' +
           'the first response.',
         tags: ['lessons'],
         querystring: emptyQuerySchema,
@@ -144,7 +178,7 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         headers: idempotencyHeadersSchema,
         body: testOutCompletionRequestSchema,
         response: {
-          200: testOutCompletionSchema,
+          200: unitOrSectionTestOutCompletionSchema,
           400: apiErrorSchema,
           401: apiErrorSchema,
           403: apiErrorSchema,
