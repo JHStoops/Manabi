@@ -93,11 +93,20 @@ const GOLD_CUES = new Set([
   ...['指輪', 'メダル'],
 ]);
 
+// #102: kuromoji reads 額 as がく (a sum, a frame) and 縁 as えん (ties). With one of these words they are
+// ひたい (forehead) and ふち (rim). From reading the sentences with them in the Tatoeba import.
+const CUED_READINGS: Record<string, { reading: string; cues: string[] }> = {
+  額: { reading: 'ひたい', cues: ['手', '汗', '髪', 'しわ'] },
+  縁: { reading: 'ふち', cues: ['グラス', 'コップ', '眼鏡', '川'] },
+};
+
 // #102: kuromoji reads 辛い as つらい (painful), but all 15 sentences with it in the Tatoeba import mean
 // からい (spicy). つらい is taught and mostly written in kana.
-const readingOf = (tile: Draft, isGold: boolean): string => {
+const readingOf = (tile: Draft, isGold: boolean, bases: Set<string>): string => {
   const reading = toHiragana(tile.reading);
   if (tile.surface === '金' && !isGold) return 'かね';
+  const cued = CUED_READINGS[tile.surface];
+  if (cued?.cues.some((cue) => bases.has(cue))) return cued.reading;
   return tile.base === '辛い' ? reading.replace(/^つら/, 'から') : reading;
 };
 
@@ -248,10 +257,11 @@ export function segment(input: readonly AnalyzerToken[]): SegmentedTile[] {
   });
 
   const isGold = tiles.some((t) => GOLD_CUES.has(t.base));
+  const bases = new Set(tiles.map((t) => t.base));
   return tiles.map((tile) => ({
     surface: tile.surface,
     base: tile.base,
-    reading: readingOf(tile, isGold),
+    reading: readingOf(tile, isGold, bases),
     counted: tile.counted,
   }));
 }

@@ -1,0 +1,1122 @@
+# N3 unit 66 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:where-exactly
+section: ja-en:n3-5
+title: Just over there
+status: published
+lessons:
+  - key: ja-en:n3:where-exactly:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:位置:いち
+      - ja:word:方向:ほうこう
+      - ja:word:向かい:むかい
+      - ja:word:右側:みぎがわ
+      - ja:word:脇:わき
+      - ja:word:奥:おく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 労働
+              match: labor
+              item: ja:word:労働:ろうどう
+            - term: 団体
+              match: organization, group
+              item: ja:word:団体:だんたい
+            - term: 集団
+              match: crowd, group
+              item: ja:word:集団:しゅうだん
+            - term: 全員
+              match: all members
+              item: ja:word:全員:ぜんいん
+            - term: 個人
+              match: individual
+              item: ja:word:個人:こじん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 役割
+              match: role, part
+              item: ja:word:役割:やくわり
+            - term: 地位
+              match: position, status
+              item: ja:word:地位:ちい
+            - term: 上京
+              match: going to Tokyo
+              item: ja:word:上京:じょうきょう
+            - term: 引退
+              match: retirement
+              item: ja:word:引退:いんたい
+            - term: 我々
+              match: we (formal)
+              item: ja:word:我々:われわれ
+  - key: ja-en:n3:where-exactly:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:範囲:はんい
+      - ja:word:周囲:しゅうい
+      - ja:word:境:さかい
+      - ja:word:辺り:あたり
+      - ja:word:あちこち:あちこち
+      - ja:word:空:から
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 他人
+              match: other people
+              item: ja:word:他人:たにん
+            - term: 会
+              match: gathering, club
+              item: ja:word:会:かい
+            - term: 管理
+              match: management
+              item: ja:word:管理:かんり
+            - term: 一家
+              match: a family
+              item: ja:word:一家:いっか
+            - term: 一人一人
+              match: each person
+              item: ja:word:一人一人:ひとりひとり
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 機関
+              match: institution
+              item: ja:word:機関:きかん
+            - term: 局
+              match: bureau, office
+              item: ja:word:局:きょく
+            - term: 哲学
+              match: philosophy
+              item: ja:word:哲学:てつがく
+            - term: 思想
+              match: thought, ideology
+              item: ja:word:思想:しそう
+            - term: 精神
+              match: mind, spirit
+              item: ja:word:精神:せいしん
+  - key: ja-en:n3:where-exactly:ni-mukatte
+    type: grammar
+    title: 'Towards: に向かって'
+    status: published
+    items:
+      - ja:grammar:ni-mukatte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He walked towards the door.”?
+          options:
+            - text: 彼はドアを向かって歩いた。
+            - text: 彼はドアに向かって歩いた。
+            - text: 彼はドアが向かって歩いた。
+            - text: 彼はドアの向かって歩いた。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not say such a thing to your parents.”?
+          options:
+            - text: 親に向かってそんなことを言うな。
+            - text: 親を向かってそんなことを言うな。
+            - text: 親で向かってそんなことを言うな。
+            - text: 親が向かってそんなことを言うな。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The ship is heading for the island.”?
+          options:
+            - text: 船は島を向かっている。
+            - text: 船は島で向かっている。
+            - text: 船は島が向かっている。
+            - text: 船は島に向かっている。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「春に向かって、暖かくなる。」mean?
+          options:
+            - text: It is warm because spring is over.
+            - text: It gets colder towards spring.
+            - text: Spring is warmer than summer.
+            - text: It gets warmer as spring comes near.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「海に向かって右側に駅がある。」mean?
+          options:
+            - text: The station faces the sea.
+            - text: The sea is to the right of the station.
+            - text: You turn right at the sea.
+            - text: The station is on the right as you face the sea.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「子供は壁に向かってボールを投げた。」mean?
+          options:
+            - text: The child threw a ball over the wall.
+            - text: The child threw a ball at the wall.
+            - text: The child hid behind the wall.
+            - text: The child sat by the wall.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What three things can に向かって point to?
+          options:
+            - text: a reason, a cause or a result
+            - text: a price, a number or an age
+            - text: a place, a person or a time
+            - text: a color, a shape or a size
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one says what someone aims at?
+          options:
+            - text: 夢に向かって努力する
+            - text: 夢のせいで努力する
+            - text: 夢から努力する
+            - text: 夢どころか努力する
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle goes before 向かって?
+          options:
+            - text: に
+            - text: を
+            - text: で
+            - text: が
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A train is at the station. It will go to the airport. What do you say?
+          options:
+            - text: この電車は空港を向かいます。
+            - text: この電車は空港が向かいます。
+            - text: この電車は空港で向かいます。
+            - text: この電車は空港に向かいます。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The dog ran towards me.
+          before: 犬は私
+          after: 向かって走ってきた。
+          accept:
+            - text: に
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He shouted towards the sea. (use 海)
+          before: 彼は
+          after: に向かって叫んだ。
+          accept:
+            - text: 海
+            - text: うみ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The typhoon is heading for Tokyo.
+          before: 台風が東京に
+          after: いる。
+          accept:
+            - text: 向かって
+            - text: むかって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is working towards her dream. (use 夢)
+          before: 彼女は
+          after: に向かってがんばっている。
+          accept:
+            - text: 夢
+            - text: ゆめ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He sat facing his desk. (use 机)
+          before: 彼は
+          after: に向かって座った。
+          accept:
+            - text: 机
+            - text: つくえ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The hospital is on the left as you face the station.
+          before: 駅に
+          after: 左側に病院がある。
+          accept:
+            - text: 向かって
+            - text: むかって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Towards evening, the wind got strong. (use 夕方)
+          before: ''
+          after: に向かって風が強くなった。
+          accept:
+            - text: 夕方
+            - text: ゆうがた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: She raised her hand towards us.
+          before: 彼女は私たち
+          after: 手を上げた。
+          accept:
+            - text: に向かって
+            - text: にむかって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bird flew towards the mountain.
+          answer:
+            text: 鳥が山に向かって飛んでいった。
+            tiles:
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向かって
+                base: 向かう
+                reading: むかって
+                item: ja:word:向かう:むかう
+              - surface: 飛んでいった
+                base: 飛ぶ
+                reading: とんでいった
+                item: ja:word:飛ぶ:とぶ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We walked towards the exit.
+          answer:
+            text: 私たちは出口に向かって歩いた。
+            tiles:
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 出口
+                base: 出口
+                reading: でぐち
+                item: ja:word:出口:でぐち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向かって
+                base: 向かう
+                reading: むかって
+                item: ja:word:向かう:むかう
+              - surface: 歩いた
+                base: 歩く
+                reading: あるいた
+                item: ja:word:歩く:あるく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He talked to the wall.
+          answer:
+            text: 彼は壁に向かって話した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 壁
+                base: 壁
+                reading: かべ
+                item: ja:word:壁:かべ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向かって
+                base: 向かう
+                reading: むかって
+                item: ja:word:向かう:むかう
+              - surface: 話した
+                base: 話す
+                reading: はなした
+                item: ja:word:話す:はなす
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The plane is heading north.
+          answer:
+            text: 飛行機は北に向かっている。
+            tiles:
+              - surface: 飛行機
+                base: 飛行機
+                reading: ひこうき
+                item: ja:word:飛行機:ひこうき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 北
+                base: 北
+                reading: きた
+                item: ja:word:北:きた
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向かっている
+                base: 向かう
+                reading: むかっている
+                item: ja:word:向かう:むかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Speak towards the microphone.
+          answer:
+            text: マイクに向かって話してください。
+            tiles:
+              - surface: マイク
+                base: マイク
+                reading: まいく
+                item: ja:word:マイク:マイク
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向かって
+                base: 向かう
+                reading: むかって
+                item: ja:word:向かう:むかう
+              - surface: 話して
+                base: 話す
+                reading: はなして
+                item: ja:word:話す:はなす
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:where-exactly:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:横切る:よこぎる
+      - ja:word:囲む:かこむ
+      - ja:word:覆う:おおう
+      - ja:word:場:ば
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一般
+              match: general
+              item: ja:word:一般:いっぱん
+            - term: 世間
+              match: society, the public
+              item: ja:word:世間:せけん
+            - term: 世の中
+              match: the world, life
+              item: ja:word:世の中:よのなか
+            - term: 人間
+              match: human being
+              item: ja:word:人間:にんげん
+            - term: 人物
+              match: person, character
+              item: ja:word:人物:じんぶつ
+  - key: ja-en:n3:where-exactly:kanji-1
+    type: kanji
+    title: Kanji 側 横 向 位
+    status: published
+    items:
+      - ja:kanji:側
+      - ja:kanji:横
+      - ja:kanji:向
+      - ja:kanji:位
+  - key: ja-en:n3:where-exactly:ni-saishite
+    type: grammar
+    title: 'On the occasion of: に際して'
+    status: published
+    items:
+      - ja:grammar:ni-saishite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “On entering the school, I bought a suit.” (formal)?
+          options:
+            - text: 入学に際して、スーツを買った。
+            - text: 入学を際して、スーツを買った。
+            - text: 入学で際して、スーツを買った。
+            - text: 入学が際して、スーツを買った。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When you use it, please read this.” (formal)?
+          options:
+            - text: 使ってに際して、これを読んでください。
+            - text: 使うに際して、これを読んでください。
+            - text: 使いを際して、これを読んでください。
+            - text: 使うのが際して、これを読んでください。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “cautions for the exam” (formal)?
+          options:
+            - text: 試験に際しての注意
+            - text: 試験に際して注意の
+            - text: 試験を際しての注意
+            - text: 試験の際しての注意
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「結婚に際して、家を買った。」mean?
+          options:
+            - text: They married after they lost their house.
+            - text: They bought a house instead of getting married.
+            - text: They live in a house, so they got married.
+            - text: They bought a house on the occasion of their marriage.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「出発に際して、社長が話をした。」mean?
+          options:
+            - text: The president left without a word.
+            - text: The president talked about a trip.
+            - text: We left because of the president's talk.
+            - text: At the time of departure, the president gave a talk.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「契約に際して、はんこが必要です。」mean?
+          options:
+            - text: You need a contract to buy a seal.
+            - text: The contract is about a seal.
+            - text: You need a seal when you make the contract.
+            - text: You do not need a seal for the contract.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of thing goes before に際して?
+          options:
+            - text: a special event, such as a wedding or a departure
+            - text: something that you do every day, such as eating
+            - text: a person's name
+            - text: a color
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does に際して sound?
+          options:
+            - text: casual
+            - text: very formal
+            - text: childish
+            - text: rude
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the everyday word for に際して?
+          options:
+            - text: せいで
+            - text: 時に
+            - text: まで
+            - text: くせに
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one sounds strange?
+          options:
+            - text: 朝ごはんに際して、水を出した。
+            - text: 卒業に際して、先生に手紙を書いた。
+            - text: 開会に際して、あいさつがあった。
+            - text: 引退に際して、本を書いた。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: On his retirement, he thanked everyone. (use 引退)
+          before: ''
+          after: に際して、彼はみんなに礼を言った。
+          accept:
+            - text: 引退
+            - text: いんたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: At the opening of the shop, there was a party.
+          before: 店を開くに
+          after: 、パーティーがあった。
+          accept:
+            - text: 際して
+            - text: さいして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: On my graduation, I got a watch from my father. (use 卒業)
+          before: ''
+          after: に際して、父から時計をもらった。
+          accept:
+            - text: 卒業
+            - text: そつぎょう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: On the occasion of the vote, he made a speech. (use 投票)
+          before: ''
+          after: に際して、彼は演説をした。
+          accept:
+            - text: 投票
+            - text: とうひょう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When you enter the school, a photo is necessary.
+          before: 入学
+          after: 際して、写真が必要です。
+          accept:
+            - text: に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: On leaving Japan, I sold my car. (use 離れる)
+          before: 日本を
+          after: に際して、車を売った。
+          accept:
+            - text: 離れる
+            - text: はなれる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Cautions for using this machine
+          before: この機械を使う
+          after: の注意
+          accept:
+            - text: に際して
+            - text: にさいして
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: On the occasion of the wedding, we made a song. (use 結婚式)
+          before: ''
+          after: に際して、歌を作った。
+          accept:
+            - text: 結婚式
+            - text: けっこんしき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: On the departure, I got a letter.
+          answer:
+            text: 出発に際して手紙をもらった。
+            tiles:
+              - surface: 出発
+                base: 出発
+                reading: しゅっぱつ
+                item: ja:word:出発:しゅっぱつ
+              - surface: に際して
+                base: に際して
+                reading: にさいして
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もらった
+                base: もらう
+                reading: もらった
+                item: ja:word:もらう:もらう
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: On moving house, I threw away old things.
+          answer:
+            text: 引っ越しに際して古い物を捨てた。
+            tiles:
+              - surface: 引っ越し
+                base: 引っ越し
+                reading: ひっこし
+              - surface: に際して
+                base: に際して
+                reading: にさいして
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 物
+                base: 物
+                reading: もの
+                item: ja:word:物:もの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 捨てた
+                base: 捨てる
+                reading: すてた
+                item: ja:word:捨てる:すてる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: On starting the work, we had a meeting.
+          answer:
+            text: 仕事を始めるに際して会議をした。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 始める
+                base: 始める
+                reading: はじめる
+                item: ja:word:始める:はじめる
+              - surface: に際して
+                base: に際して
+                reading: にさいして
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: On the trip, I bought a dictionary.
+          answer:
+            text: 旅行に際して辞書を買った。
+            tiles:
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: に際して
+                base: に際して
+                reading: にさいして
+              - surface: 辞書
+                base: 辞書
+                reading: じしょ
+                item: ja:word:辞書:じしょ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: On making the contract, I read it well.
+          answer:
+            text: 契約に際してよく読んだ。
+            tiles:
+              - surface: 契約
+                base: 契約
+                reading: けいやく
+                item: ja:word:契約:けいやく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 際して
+                base: 際す
+                reading: さいして
+              - surface: よく
+                base: よい
+                reading: よく
+                item: ja:word:よい:よい
+              - surface: 読んだ
+                base: 読む
+                reading: よんだ
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:where-exactly:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:where-exactly:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 幅
+              match: width
+              item: ja:word:幅:はば
+            - term: 面
+              match: face, surface side
+              item: ja:word:面:めん
+            - term: 表面
+              match: surface
+              item: ja:word:表面:ひょうめん
+            - term: 列
+              match: row, line
+              item: ja:word:列:れつ
+            - term: 輪
+              match: ring, circle
+              item: ja:word:輪:わ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where is your right hand?
+          options:
+            - text: 左側
+            - text: 右側
+            - text: 向かい
+            - text: 奥
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この辺りは静かです。」mean?
+          options:
+            - text: It is noisy around here.
+            - text: It is quiet around here.
+            - text: That side is quiet.
+            - text: This border is quiet.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 丸
+              match: circle (shape)
+              item: ja:word:丸:まる
+            - term: 玉
+              match: ball
+              item: ja:word:玉:たま
+            - term: 切れ
+              match: slice, piece
+              item: ja:word:切れ:きれ
+            - term: 巨大
+              match: gigantic
+              item: ja:word:巨大:きょだい
+            - term: 偉大
+              match: great (person)
+              item: ja:word:偉大:いだい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「道を横切る」mean?
+          options:
+            - text: to walk along the road
+            - text: to cross the road
+            - text: to lose the road
+            - text: to build a road
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He ran towards the exit.
+          before: 彼は出口に
+          after: 走った。
+          accept:
+            - text: 向かって
+            - text: むかって
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 平ら
+              match: flat
+              item: ja:word:平ら:たいら
+            - term: 等しい
+              match: equal
+              item: ja:word:等しい:ひとしい
+            - term: 鋭い
+              match: sharp
+              item: ja:word:鋭い:するどい
+            - term: 粗い
+              match: rough, coarse
+              item: ja:word:粗い:あらい
+            - term: 束
+              match: bundle
+              item: ja:word:束:たば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: On his departure, he wrote a letter. (use 出発)
+          before: ''
+          after: に際して、彼は手紙を書いた。
+          accept:
+            - text: 出発
+            - text: しゅっぱつ
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What word tells where something is?
+          options:
+            - text: 時期
+            - text: 記憶
+            - text: 位置
+            - text: 賞
+          correct: 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 型
+              match: type, mold
+              item: ja:word:型:かた
+            - term: 広がる
+              match: to spread out
+              item: ja:word:広がる:ひろがる
+            - term: 縁
+              match: edge, rim
+              item: ja:word:縁:ふち
+            - term: 端
+              match: end, tip
+              item: ja:word:端:はし
+            - term: 底
+              match: bottom
+              item: ja:word:底:そこ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The town is surrounded by mountains. (use 囲む)
+          before: 町は山に
+          after: いる。
+          accept:
+            - text: 囲まれて
+            - text: かこまれて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Snow covered the road.
+          answer:
+            text: 雪が道を覆った。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 覆った
+                base: 覆う
+                reading: おおった
+                item: ja:word:覆う:おおう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 空っぽ
+              match: empty (inside)
+              item: ja:word:空っぽ:からっぽ
+            - term: 柄
+              match: handle
+              item: ja:word:柄:え
+            - term: およそ
+              match: roughly
+              item: ja:word:およそ:およそ
+            - term: 約
+              match: about (in numbers)
+              item: ja:word:約:やく
+            - term: ほぼ
+              match: almost, nearly
+              item: ja:word:ほぼ:ほぼ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The kitchen is at the back of the house.
+          answer:
+            text: 台所は家の奥にある。
+            tiles:
+              - surface: 台所
+                base: 台所
+                reading: だいどころ
+                item: ja:word:台所:だいどころ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 奥
+                base: 奥
+                reading: おく
+                item: ja:word:奥:おく
+              - surface: に
+                base: に
+                reading: に
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “direction”?
+          answerLanguage: target
+          accept:
+            - text: 方向
+            - text: ほうこう

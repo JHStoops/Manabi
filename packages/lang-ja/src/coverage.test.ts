@@ -30,6 +30,7 @@ describe('wantedForms (FR-235, #147)', () => {
   it('leaves out the reading of a word whose kana is another word (#101)', () => {
     expect(wantedForms({ written: '玉', reading: 'たま' })).toEqual(['玉']);
     expect(wantedForms({ written: '救う', reading: 'すくう' })).toEqual(['救う']);
+    expect(wantedForms({ written: '最も', reading: 'もっとも' })).toEqual(['最も']);
     expect(wantedForms({ written: '瓶', reading: 'びん' })).toEqual(['瓶', 'びん']);
   });
 });

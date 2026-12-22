@@ -254,4 +254,22 @@ describe('segment (FR-238, rules R0 to R10)', () => {
     expect(readings([noun('金', 'キン'), noun('銀', 'ギン')])).toEqual(['きん', 'ぎん']);
     expect(readings([noun('お金', 'オカネ')])).toEqual(['おかね']);
   });
+
+  it('reads 額 as forehead and 縁 as rim beside a word that shows it (#102)', () => {
+    const readings = (...words: [string, string][]) =>
+      segment(
+        words.map(([surface, reading]) => ({
+          surface,
+          pos: ['名詞', '一般'],
+          conjugationType: null,
+          conjugationForm: null,
+          baseForm: surface,
+          reading,
+        })),
+      ).map((t) => t.reading);
+    expect(readings(['額', 'ガク'], ['汗', 'アセ'])).toEqual(['ひたい', 'あせ']);
+    expect(readings(['絵', 'エ'], ['額', 'ガク'])).toEqual(['え', 'がく']);
+    expect(readings(['グラス', 'グラス'], ['縁', 'エン'])).toEqual(['ぐらす', 'ふち']);
+    expect(readings(['縁', 'エン'])).toEqual(['えん']);
+  });
 });

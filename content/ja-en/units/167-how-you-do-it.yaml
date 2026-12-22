@@ -1,0 +1,1133 @@
+# N3 unit 75 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:how-you-do-it
+section: ja-en:n3-5
+title: Quietly, neatly, quickly
+status: published
+lessons:
+  - key: ja-en:n3:how-you-do-it:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:きちんと:きちんと
+      - ja:word:ちゃんと:ちゃんと
+      - ja:word:そっと:そっと
+      - ja:word:じっと:じっと
+      - ja:word:ざっと:ざっと
+      - ja:word:さっぱり:さっぱり
+      - ja:word:そっくり:そっくり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 語る
+              match: to tell, talk about
+              item: ja:word:語る:かたる
+            - term: 語
+              match: word, language
+              item: ja:word:語:ご
+            - term: 一言
+              match: a single word
+              item: ja:word:一言:ひとこと
+            - term: 表す
+              match: to express
+              item: ja:word:表す:あらわす
+            - term: どういう
+              match: what kind of
+              item: ja:word:どういう:どういう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勧める
+              match: to recommend, advise
+              item: ja:word:勧める:すすめる
+            - term: 強力
+              match: powerful
+              item: ja:word:強力:きょうりょく
+            - term: 求める
+              match: to seek, ask for
+              item: ja:word:求める:もとめる
+            - term: 効果
+              match: effect
+              item: ja:word:効果:こうか
+            - term: 目標
+              match: goal
+              item: ja:word:目標:もくひょう
+  - key: ja-en:n3:how-you-do-it:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ぼんやり:ぼんやり
+      - ja:word:しきりに:しきりに
+      - ja:word:ばったり:ばったり
+      - ja:word:ふと:ふと
+      - ja:word:思わず:おもわず
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そういう
+              match: that kind of
+              item: ja:word:そういう:そういう
+            - term: 示す
+              match: to show, indicate
+              item: ja:word:示す:しめす
+            - term: 指す
+              match: to point at
+              item: ja:word:指す:さす
+            - term: 印
+              match: mark, sign
+              item: ja:word:印:しるし
+            - term: 掲示
+              match: notice (posted)
+              item: ja:word:掲示:けいじ
+  - key: ja-en:n3:how-you-do-it:mama-ni
+    type: grammar
+    title: 'Just as: ままに'
+    status: published
+    items:
+      - ja:grammar:mama-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I did just as I was told.”?
+          options:
+            - text: 言われてままにした。
+            - text: 言われるままにした。
+            - text: 言われままにした。
+            - text: 言われるのままにした。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She lives just as she likes.”?
+          options:
+            - text: 思ってままに生きている。
+            - text: 思うままに生きている。
+            - text: 思いのままにが生きている。
+            - text: 思うなままに生きている。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Draw it just as you feel.”?
+          options:
+            - text: 感じたままに描いてください。
+            - text: 感じてままに描いてください。
+            - text: 感じままに描いてください。
+            - text: 感じるだままに描いてください。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「足の向くままに歩いた。」mean?
+          options:
+            - text: I walked until my feet hurt.
+            - text: I walked facing backwards.
+            - text: I walked wherever my feet took me.
+            - text: I stood still on my feet.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「見たままに話してください。」mean?
+          options:
+            - text: Please look before you talk.
+            - text: Please tell it just as you saw it.
+            - text: Please do not tell what you saw.
+            - text: Please keep looking and talk.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「店員に勧められるままに買ってしまった。」mean?
+          options:
+            - text: I did not buy what the clerk recommended.
+            - text: I recommended it to the clerk.
+            - text: The clerk bought it for me.
+            - text: I bought just what the clerk recommended.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does 〜ままに say?
+          options:
+            - text: It goes against something.
+            - text: It follows something without changing it.
+            - text: It stops something.
+            - text: It comes before something.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「言われるままに」often sounds like...
+          options:
+            - text: refusing to do it
+            - text: doing it without thinking for yourself
+            - text: doing it better than told
+            - text: asking why
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “with the light still on”, NOT “just as”?
+          options:
+            - text: 電気をつけたまま寝た
+            - text: 言われるままに書いた
+            - text: 思うままに書いた
+            - text: 感じたままに書いた
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You tell a friend to write freely. What do you say?
+          options:
+            - text: 思うままに書いて。
+            - text: 思わないうちに書いて。
+            - text: 思うどころか書いて。
+            - text: 思うくせに書いて。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do just as you are told. (use 言われる)
+          before: ''
+          after: ままにしなさい。
+          accept:
+            - text: 言われる
+            - text: いわれる
+            - text: 言われた
+            - text: いわれた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please write just what you heard. (use 聞く)
+          before: ''
+          after: ままに書いてください。
+          accept:
+            - text: 聞いた
+            - text: きいた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I sang just as my heart told me. (use 思う)
+          before: 心に
+          after: ままに歌った。
+          accept:
+            - text: 思う
+            - text: おもう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I went along just as my friend invited me. (use 誘われる)
+          before: 友達に
+          after: ままに、ついて行った。
+          accept:
+            - text: 誘われる
+            - text: さそわれる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He draws just as he sees.
+          before: 彼は見た
+          after: 絵を描く。
+          accept:
+            - text: ままに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I signed just as I was asked. (use 頼まれる)
+          before: ''
+          after: ままに名前を書いた。
+          accept:
+            - text: 頼まれる
+            - text: たのまれる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The boat moved wherever the wind took it.
+          before: 船は風の吹く
+          after: 動いた。
+          accept:
+            - text: ままに
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please tell me just as you remember. (use 覚えている)
+          before: ''
+          after: ままに話してください。
+          accept:
+            - text: 覚えている
+            - text: おぼえている
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She lives just as she likes.
+          answer:
+            text: 彼女は思うままに暮らしている。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 暮らしている
+                base: 暮らす
+                reading: くらしている
+                item: ja:word:暮らす:くらす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I wrote what I felt, just as it was.
+          answer:
+            text: 感じたままに書いた。
+            tiles:
+              - surface: 感じた
+                base: 感じる
+                reading: かんじた
+                item: ja:word:感じる:かんじる
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+          distractors:
+            - surface: 感じて
+              base: 感じる
+              reading: かんじて
+              item: ja:word:感じる:かんじる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I paid just as I was told.
+          answer:
+            text: 言われるままにお金を払った。
+            tiles:
+              - surface: 言われる
+                base: 言う
+                reading: いわれる
+                item: ja:word:言う:いう
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: に
+                base: に
+                reading: に
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 払った
+                base: 払う
+                reading: はらった
+                item: ja:word:払う:はらう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tell the police just what you saw.
+          answer:
+            text: 見たままに警察に話してください。
+            tiles:
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 警察
+                base: 警察
+                reading: けいさつ
+                item: ja:word:警察:けいさつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 話して
+                base: 話す
+                reading: はなして
+                item: ja:word:話す:はなす
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I walked wherever my feet took me.
+          answer:
+            text: 足の向くままに町を歩いた。
+            tiles:
+              - surface: 足
+                base: 足
+                reading: あし
+                item: ja:word:足:あし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 向く
+                base: 向く
+                reading: むく
+                item: ja:word:向く:むく
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 歩いた
+                base: 歩く
+                reading: あるいた
+                item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n3:how-you-do-it:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:そのまま:そのまま
+      - ja:word:それぞれ:それぞれ
+      - ja:word:ともに:ともに
+      - ja:word:別に:べつに
+      - ja:word:一度に:いちどに
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合図
+              match: signal
+              item: ja:word:合図:あいず
+            - term: 名
+              match: name (な)
+              item: ja:word:名:な
+            - term: 要求
+              match: demand
+              item: ja:word:要求:ようきゅう
+            - term: 依頼
+              match: request
+              item: ja:word:依頼:いらい
+            - term: 推薦
+              match: recommendation
+              item: ja:word:推薦:すいせん
+  - key: ja-en:n3:how-you-do-it:kanji-1
+    type: kanji
+    title: Kanji 陽 状 商 富 類
+    status: published
+    items:
+      - ja:kanji:陽
+      - ja:kanji:状
+      - ja:kanji:商
+      - ja:kanji:富
+      - ja:kanji:類
+  - key: ja-en:n3:how-you-do-it:you-ni-purpose
+    type: grammar
+    title: 'So that: ように'
+    status: published
+    items:
+      - ja:grammar:you-ni-purpose
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I speak slowly so that everyone understands.”?
+          options:
+            - text: みんなが分かってように、ゆっくり話す。
+            - text: みんなが分かるように、ゆっくり話す。
+            - text: みんなが分かったようで、ゆっくり話す。
+            - text: みんなが分かりように、ゆっくり話す。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I wrote it down so that I would not forget.”?
+          options:
+            - text: 忘れなくように書いておいた。
+            - text: 忘れないためのように書いておいた。
+            - text: 忘れずのように書いておいた。
+            - text: 忘れないように書いておいた。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I practice so that I can swim.”?
+          options:
+            - text: 泳げるように練習する。
+            - text: 泳いだように練習する。
+            - text: 泳いでように練習する。
+            - text: 泳ぎように練習する。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「風邪をひかないように、コートを着る。」mean?
+          options:
+            - text: I wear a coat because I have a cold.
+            - text: I do not wear a coat, so I catch colds.
+            - text: I wear a coat so that I do not catch a cold.
+            - text: I wear a coat like a sick person.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「赤ちゃんが起きないように、静かに歩いた。」mean?
+          options:
+            - text: I walked like a baby.
+            - text: The baby woke because I walked.
+            - text: The baby walked quietly.
+            - text: I walked quietly so that the baby would not wake.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「後ろの人にも見えるように、大きく書いた。」mean?
+          options:
+            - text: People at the back wrote it big.
+            - text: I wrote it like the people at the back.
+            - text: I wrote it big so that people at the back could see.
+            - text: I could see the people at the back.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: When do you use ように, not ために?
+          options:
+            - text: with every verb
+            - text: only with nouns
+            - text: only about the past
+            - text: with things that you do not fully control, such as できる or 〜ない
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: 日本語が話せるために、毎日勉強する。
+            - text: 日本語が話せるように、毎日勉強する。
+            - text: 日本語を話せたために、毎日勉強する。
+            - text: 日本語が話せてように、毎日勉強する。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “like a bird”, NOT “so that”?
+          options:
+            - text: 飛べるように練習する
+            - text: 飛ばないように気をつける
+            - text: 見えるように上げる
+            - text: 鳥のように飛ぶ
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What comes after 〜ように here?
+          options:
+            - text: what you do to make it happen
+            - text: what happened by chance
+            - text: why it is impossible
+            - text: who told you
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please hurry so that you are not late. (use 遅れる)
+          before: ''
+          after: ように、急いでください。
+          accept:
+            - text: 遅れない
+            - text: おくれない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I turned on the light so that I could read. (use 読める)
+          before: 本が
+          after: ように、電気をつけた。
+          accept:
+            - text: 読める
+            - text: よめる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I take medicine so that I get well soon. (use 治る)
+          before: 早く
+          after: ように、薬を飲む。
+          accept:
+            - text: 治る
+            - text: なおる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Speak up so that I can hear you.
+          before: 聞こえる
+          after: 、大きい声で話して。
+          accept:
+            - text: ように
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I tied it well so that it would not fall. (use 落ちる)
+          before: ''
+          after: ように、よく結んだ。
+          accept:
+            - text: 落ちない
+            - text: おちない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I put it low so that children can reach it. (use 届く)
+          before: 子供の手が
+          after: ように、下に置いた。
+          accept:
+            - text: 届く
+            - text: とどく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I work hard so that I can pass. (use 合格できる)
+          before: ''
+          after: ように、がんばっている。
+          accept:
+            - text: 合格できる
+            - text: ごうかくできる
+            - text: 合格する
+            - text: ごうかくする
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Lock the door so that nobody can get in. (use 入れる)
+          before: 誰も
+          after: ように、かぎをかけて。
+          accept:
+            - text: 入れない
+            - text: はいれない
+            - text: 入らない
+            - text: はいらない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I set the clock so that I could get up early.
+          answer:
+            text: 早く起きられるように時計を合わせた。
+            tiles:
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 起きられる
+                base: 起きる
+                reading: おきられる
+                item: ja:word:起きる:おきる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 時計
+                base: 時計
+                reading: とけい
+                item: ja:word:時計:とけい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 合わせた
+                base: 合わせる
+                reading: あわせた
+                item: ja:word:合わせる:あわせる
+          distractors:
+            - surface: 起きて
+              base: 起きる
+              reading: おきて
+              item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I take care not to make mistakes.
+          answer:
+            text: 間違えないように気をつけている。
+            tiles:
+              - surface: 間違えない
+                base: 間違える
+                reading: まちがえない
+                item: ja:word:間違える:まちがえる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけている
+                base: つける
+                reading: つけている
+                item: ja:word:つける:つける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I write it in easy words so that children understand.
+          answer:
+            text: 子供にも分かるように易しい言葉で書く。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 分かる
+                base: 分かる
+                reading: わかる
+                item: ja:word:分かる:わかる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 易しい
+                base: 易しい
+                reading: やさしい
+                item: ja:word:易しい:やさしい
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: で
+                base: で
+                reading: で
+              - surface: 書く
+                base: 書く
+                reading: かく
+                item: ja:word:書く:かく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+            - - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I left early so that I would not be late.
+          answer:
+            text: 遅れないように早く出た。
+            tiles:
+              - surface: 遅れない
+                base: 遅れる
+                reading: おくれない
+                item: ja:word:遅れる:おくれる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I ran so that I could catch the bus.
+          answer:
+            text: バスに間に合うように走った。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: に
+                base: に
+                reading: に
+              - surface: 間に合う
+                base: 間に合う
+                reading: まにあう
+                item: ja:word:間に合う:まにあう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 走った
+                base: 走る
+                reading: はしった
+                item: ja:word:走る:はしる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:how-you-do-it:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:how-you-do-it:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 最高
+              match: best, highest
+              item: ja:word:最高:さいこう
+            - term: 最低
+              match: worst, lowest
+              item: ja:word:最低:さいてい
+            - term: 最も
+              match: most
+              item: ja:word:最も:もっとも
+            - term: 典型
+              match: typical example
+              item: ja:word:典型:てんけい
+            - term: 共通
+              match: in common
+              item: ja:word:共通:きょうつう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: How do you close a door when a baby is sleeping?
+          options:
+            - text: そっと
+            - text: ばったり
+            - text: しきりに
+            - text: ざっと
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「彼は父親にそっくりだ。」mean?
+          options:
+            - text: He looks just like his father.
+            - text: He is with his father.
+            - text: He is afraid of his father.
+            - text: He is waiting for his father.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「駅で友達にばったり会った。」mean?
+          options:
+            - text: I ran into a friend at the station.
+            - text: I waited for a friend at the station.
+            - text: I fell at the station.
+            - text: I parted from a friend at the station.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 品
+              match: goods, article
+              item: ja:word:品:しな
+            - term: 同様
+              match: similar
+              item: ja:word:同様:どうよう
+            - term: 同一
+              match: identical
+              item: ja:word:同一:どういつ
+            - term: 相当
+              match: considerable
+              item: ja:word:相当:そうとう
+            - term: 新た
+              match: new, fresh
+              item: ja:word:新た:あらた
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I did just as I was told. (use 言われる)
+          before: ''
+          after: ままにした。
+          accept:
+            - text: 言われる
+            - text: いわれる
+            - text: 言われた
+            - text: いわれた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I wrote it down so that I would not forget. (use 忘れる)
+          before: ''
+          after: ように書いた。
+          accept:
+            - text: 忘れない
+            - text: わすれない
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word fits? 「服を＿しまう。」 (neatly)
+          options:
+            - text: ぼんやり
+            - text: ばったり
+            - text: ふと
+            - text: きちんと
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 本物
+              match: the real thing
+              item: ja:word:本物:ほんもの
+            - term: 者
+              match: person (もの)
+              item: ja:word:者:もの
+            - term: 粗末
+              match: crude, poor
+              item: ja:word:粗末:そまつ
+            - term: 快適
+              match: comfortable
+              item: ja:word:快適:かいてき
+            - term: 新鮮
+              match: fresh (food)
+              item: ja:word:新鮮:しんせん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I laughed without thinking.
+          before: ''
+          after: 笑ってしまった。
+          accept:
+            - text: 思わず
+            - text: おもわず
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please leave it as it is.
+          answer:
+            text: そのままにしておいてください。
+            tiles:
+              - surface: そのまま
+                base: そのまま
+                reading: そのまま
+                item: ja:word:そのまま:そのまま
+              - surface: に
+                base: に
+                reading: に
+              - surface: しておいて
+                base: する
+                reading: しておいて
+                item: ja:word:する:する
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 微妙
+              match: subtle, delicate
+              item: ja:word:微妙:びみょう
+            - term: 唯一
+              match: the only
+              item: ja:word:唯一:ゆいいつ
+            - term: 実現
+              match: coming true
+              item: ja:word:実現:じつげん
+            - term: 実行
+              match: putting into action
+              item: ja:word:実行:じっこう
+            - term: 実施
+              match: carrying out
+              item: ja:word:実施:じっし
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Each person has a different idea.
+          answer:
+            text: それぞれ違う考えがある。
+            tiles:
+              - surface: それぞれ
+                base: それぞれ
+                reading: それぞれ
+                item: ja:word:それぞれ:それぞれ
+              - surface: 違う
+                base: 違う
+                reading: ちがう
+                item: ja:word:違う:ちがう
+              - surface: 考え
+                base: 考え
+                reading: かんがえ
+                item: ja:word:考え:かんがえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “all at once”?
+          answerLanguage: target
+          accept:
+            - text: 一度に
+            - text: いちどに
