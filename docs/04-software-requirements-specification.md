@@ -151,7 +151,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | ID | The system shall | Traces | Milestone |
 | --- | --- | --- | --- |
 | FR-130 | Provide playable audio for every published word and curated example sentence | PR-50 | M3 |
-| FR-131 | Generate a clip through a free, self-hosted TTS provider the first time a word or sentence without a current clip is played, cache it on disk for later plays, and regenerate it when the text or reading changes; no manual recording and no bulk pre-generation job | PR-52 | M3 |
+| FR-131 | Generate a clip through a free, self-hosted TTS provider the first time a word or sentence without a current clip is played, or is about to be (FR-139), cache it on disk for later plays, and regenerate it when the text or reading changes; no manual recording and no bulk pre-generation job | PR-52 | M3 |
 | FR-132 | Let an author upload a recording that replaces a generated clip | PR-52 | M3 |
 | FR-133 | Offer playback at normal and half (0.5) speed | PR-53 | M3 |
 | FR-134 | Let a learner skip listening exercises for 15 minutes without penalty | PR-51 | M3 |
@@ -159,6 +159,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-136 | Send the TTS engine the kana reading of a word or sentence, never its written form; a sentence's reading comes from its stored tiles | PR-52 | M3 |
 | FR-137 | Speak the course-language term of a match pairs exercise (EX-02) when the learner taps it, as its speaker button would; tapping a meaning is silent | PR-50 | v1.0 |
 | FR-138 | Never print the reading of a word in an exercise prompt; when a generated prompt asks what a word or kanji means, mark that word with a dashed underline and open, on click or by keyboard, a popover with its reading (romaji in the kana section, FR-141), normal and slow playback, and its meaning hidden until the learner asks for it; Escape or a click outside closes it | PR-3, PR-50 | v1.0 |
+| FR-139 | Keep the wait for a clip's first playback short: load the TTS engine's voices when the server starts, without delaying or failing the start when the engine is down; in a session, fetch the clips of the next few cards and exercises ahead, one at a time; and show a speaker button as busy until its sound starts | PR-52, NFR-08 | v1.0 |
 
 ### 3.9 Text display and input
 
@@ -376,7 +377,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-43 | Daily caps | FR-115 |
 | PR-50 | Audio everywhere | FR-130, FR-137, FR-138 |
 | PR-51 | Listening exercises | FR-045, FR-134, FR-254 |
-| PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, IF-09, NFR-08 |
+| PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, FR-139, IF-09, NFR-08 |
 | PR-53 | Slow playback | FR-133 |
 | PR-60 | XP, goal, levels | FR-055, FR-160, FR-161, FR-162, FR-257 |
 | PR-61 | Streak and freeze | FR-163, FR-164 |

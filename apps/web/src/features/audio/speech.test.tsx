@@ -73,6 +73,30 @@ describe('SpeakerButton', () => {
     await waitFor(() => expect(synth.speak).toHaveBeenCalled());
   });
 
+  it('is busy until the sound starts, and ignores presses meanwhile (FR-139, #454)', async () => {
+    let started!: () => void;
+    play.mockReturnValue(new Promise<void>((resolve) => (started = resolve)));
+    renderButton(() => Promise.resolve('/media/clip.opus'));
+    const button = screen.getByRole('button', { name: 'Play word' });
+    expect(button.getAttribute('aria-busy')).toBe('false');
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    await waitFor(() => expect(play).toHaveBeenCalled());
+    fireEvent.click(button);
+    started();
+    await waitFor(() => expect(button.getAttribute('aria-busy')).toBe('false'));
+    expect(audios).toHaveLength(1);
+  });
+
+  it('is no longer busy once the device voice takes over from a failed clip', async () => {
+    renderButton(() => Promise.reject(new Error('503')));
+    const button = screen.getByRole('button', { name: 'Play word' });
+    fireEvent.click(button);
+    await waitFor(() => expect(synth.speak).toHaveBeenCalled());
+    await waitFor(() => expect(button.getAttribute('aria-busy')).toBe('false'));
+  });
+
   it('hides the button when the device has no voice for the language', () => {
     synth.getVoices.mockReturnValue([enVoice]);
     renderButton();

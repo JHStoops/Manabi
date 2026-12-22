@@ -3,6 +3,7 @@ import { ConfigError, loadConfig } from './config';
 import { runMigrations } from './db/migrate';
 import { createPool } from './db/pool';
 import { backfillLibraryFields } from './modules/library/service';
+import { warmUpTts } from './modules/media/warmUp';
 import { sortReportPins } from './modules/reports/service';
 import { backfillReviewFacets } from './modules/reviews/service';
 
@@ -18,7 +19,9 @@ async function main(): Promise<void> {
   // #305: report pins made before #286 move to item-level answers or sentence keys, once.
   await sortReportPins(app.db, (message) => app.log.info(message));
 
+  const stopping = new AbortController();
   const stop = async (): Promise<void> => {
+    stopping.abort();
     await app.close();
     await app.db.end();
     process.exit(0);
@@ -29,6 +32,8 @@ async function main(): Promise<void> {
   await app.listen({ host: config.host, port: config.port });
   // Connect the job queue now rather than on the first enqueue; failure is logged, not fatal.
   void app.jobs.start();
+  // FR-139: in the background; a stopped engine never delays or fails the start.
+  void warmUpTts(app.tts, app.log, { signal: stopping.signal });
 }
 
 main().catch((err: unknown) => {
