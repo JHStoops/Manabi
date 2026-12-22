@@ -162,6 +162,12 @@ describeWithDb('authoring course tree API', () => {
     let tree = await ok('PATCH', `/authoring/lessons/${ids.b}`, { title: 'B', type: 'grammar' });
     expect(tree.sections[0]).toMatchObject({ title: 'Basics', levelCode: 'N4' });
     expect(tree.sections[0]!.units[0]!.lessons[1]).toMatchObject({ title: 'B', type: 'grammar' });
+    // FR-257: a new type brings its number of rounds; keeping the type keeps the lesson's own.
+    const rounds = () => query(pool(), `SELECT rounds FROM lessons WHERE id = $1`, [ids.b]);
+    expect(await rounds()).toEqual([{ rounds: 3 }]);
+    await query(pool(), `UPDATE lessons SET rounds = 5 WHERE id = $1`, [ids.b]);
+    await ok('PATCH', `/authoring/lessons/${ids.b}`, { type: 'grammar' });
+    expect(await rounds()).toEqual([{ rounds: 5 }]);
 
     const duplicate = await call(admin, 'POST', '/authoring/lessons', {
       unitId: ids.unitId,

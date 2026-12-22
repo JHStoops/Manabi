@@ -152,6 +152,29 @@ describeWithDb('content packs', () => {
     for (const dir of tmpDirs) await rm(dir, { recursive: true, force: true });
   });
 
+  it('gives lessons their rounds, and exports only a count of its own (FR-257)', async () => {
+    const pack = await readPack(FIXTURE);
+    const lesson = pack.units.flatMap((u) => u.lessons).find((l) => l.type === 'vocabulary')!;
+    await importPack(pool(), pack);
+    const rounds = () =>
+      query<{ type: string; rounds: number }>(
+        pool(),
+        'SELECT DISTINCT type, rounds FROM lessons ORDER BY type',
+      );
+    for (const l of await rounds()) {
+      expect(l.rounds).toBe(['vocabulary', 'kanji', 'grammar'].includes(l.type) ? 3 : 1);
+    }
+    const exported = async () =>
+      (await exportPack(pool(), 'ja-en')).units
+        .flatMap((u) => u.lessons)
+        .filter((l) => l.rounds !== undefined)
+        .map((l) => [l.key, l.rounds]);
+    expect(await exported()).toEqual([]);
+    lesson.rounds = 5;
+    await importPack(pool(), pack);
+    expect(await exported()).toEqual([[lesson.key, 5]]);
+  });
+
   it('imports the minimal fixture pack', async () => {
     await importPack(pool(), await readPack(FIXTURE));
 

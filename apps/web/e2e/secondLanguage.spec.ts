@@ -5,6 +5,7 @@ import {
   FIRST_LESSON_ACHIEVEMENTS,
   answer,
   openLesson,
+  startedBy,
   uniqueUsername,
 } from './helpers';
 
@@ -15,7 +16,7 @@ test('stub second language lesson', async ({ page }, testInfo) => {
   await createLearner(page, uniqueUsername('secondlang', testInfo));
   await page.getByRole('button', { name: 'Enroll in Spanish for English speakers' }).click();
 
-  const session = await openLesson(page, /Vocabulary lesson, available/);
+  let session = await openLesson(page, /Vocabulary lesson, available/);
   await page.getByRole('button', { name: 'Start' }).click();
   // The web registry's Spanish plugin draws each teaching card (FR-242), tagged with its code.
   for (const card of session.teachingCards) {
@@ -25,6 +26,14 @@ test('stub second language lesson', async ({ page }, testInfo) => {
     await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
   for (const exercise of session.exercises) await answer(page, exercise);
+  // FR-257: the lesson's other rounds, without cards; only the last one completes it.
+  for (const round of [2, 3]) {
+    await expect(page.getByRole('heading', { name: `Round ${round - 1} of 3 done` })).toBeVisible();
+    session = await startedBy(page, () => page.getByRole('button', { name: 'Next round' }).click());
+    expect(session).toMatchObject({ round, rounds: 3, teachingCards: [] });
+    await page.getByRole('button', { name: 'Start' }).click();
+    for (const exercise of session.exercises) await answer(page, exercise);
+  }
   await expect(page.getByText('Accuracy 100%')).toBeVisible();
   await dismissAchievements(page, FIRST_LESSON_ACHIEVEMENTS);
   await page.getByRole('link', { name: 'Done' }).click();

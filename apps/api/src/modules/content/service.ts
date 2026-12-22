@@ -1,6 +1,7 @@
 import type { Pool } from 'pg';
 import { ZodError } from 'zod';
 import {
+  defaultLessonRounds,
   ContentPackError,
   getExerciseType,
   parseItemData,
@@ -548,8 +549,12 @@ export async function importPack(
       unitIds.set(unit.key, unitId);
       for (const [lessonPosition, lesson] of unit.lessons.entries()) {
         const lessonId =
-          (await upsertLesson(db, { unitId, ...lesson, position: lessonPosition })) ??
-          fail(`lesson ${lesson.key} belongs to another course`);
+          (await upsertLesson(db, {
+            unitId,
+            ...lesson,
+            position: lessonPosition,
+            rounds: lesson.rounds ?? defaultLessonRounds(lesson.type),
+          })) ?? fail(`lesson ${lesson.key} belongs to another course`);
         const ids = lesson.items.map((key) => idOf(key, `lesson ${lesson.key}`));
         await replaceLessonItems(db, lessonId, ids);
         await replaceLessonRefreshers(
@@ -730,6 +735,7 @@ export async function exportPack(db: Queryable, courseKey: string): Promise<Cont
           status: l.status,
           items: l.item_keys,
           ...(l.refresher_keys.length > 0 && { refresherItems: l.refresher_keys }),
+          ...(l.rounds !== defaultLessonRounds(l.type) && { rounds: l.rounds }),
           exercises: l.exercises.map((e) => ({
             ...e,
             // Pinned sentenceId, top level or nested (audio), is a database id; packs carry none.

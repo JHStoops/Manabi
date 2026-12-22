@@ -427,24 +427,23 @@ const iso = (d: Date | null) => d?.toISOString() ?? null;
 export async function exportMe(pool: Pool, auth: AuthContext): Promise<AccountExport> {
   const user = toUser(auth.user);
   // One snapshot, so XP totals match the XP history even while a lesson completes elsewhere.
-  const { courses, lessons, stages, xp, notes, lists, stories } = await withTransaction(
-    pool,
-    async (db) => {
+  const { courses, lessons, lessonRounds, stages, xp, notes, lists, stories } =
+    await withTransaction(pool, async (db) => {
       await q.readOnlySnapshot(db);
       return {
         courses: await q.exportCourses(db, auth.userId),
         lessons: await q.exportLessonProgress(db, auth.userId),
+        lessonRounds: await q.exportLessonRounds(db, auth.userId),
         stages: await q.exportItemStages(db, auth.userId),
         xp: await q.exportXpHistory(db, auth.userId),
         notes: await q.exportNotes(db, auth.userId),
         lists: await q.exportStudyLists(db, auth.userId),
         stories: await q.exportStoryProgress(db, auth.userId),
       };
-    },
-  );
+    });
   return {
     format: 'manabi-export',
-    version: 3,
+    version: 4,
     exportedAt: new Date().toISOString(),
     profile: {
       username: user.username,
@@ -457,6 +456,7 @@ export async function exportMe(pool: Pool, auth: AuthContext): Promise<AccountEx
     settings: user.settings,
     courses: courses.map((c) => ({ ...c, startedAt: c.startedAt.toISOString() })),
     lessonProgress: lessons.map((l) => ({ ...l, completedAt: l.completedAt.toISOString() })),
+    lessonRounds: lessonRounds.map((r) => ({ ...r, updatedAt: r.updatedAt.toISOString() })),
     itemStages: stages.map((s) => ({
       ...s,
       dueAt: iso(s.dueAt),

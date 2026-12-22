@@ -70,6 +70,10 @@ describeWithDb('account data API', () => {
        VALUES ($1, $2, now(), 90)`,
       [userId, lessonId],
     );
+    await sql(`INSERT INTO lesson_rounds (user_id, lesson_id, rounds_done) VALUES ($1, $2, 2)`, [
+      userId,
+      lessonId,
+    ]);
     await insertItemProgress(pool(), {
       userId,
       itemId,
@@ -165,7 +169,11 @@ describeWithDb('account data API', () => {
     expect(data.notes).toEqual([
       expect.objectContaining({ item: 'ja:word:1', body: 'a mnemonic' }),
     ]);
-    expect(data.version).toBe(3);
+    expect(data.version).toBe(4);
+    // FR-257: the rounds done of a lesson.
+    expect(data.lessonRounds).toEqual([
+      { lesson: data.lessonProgress[0]!.lesson, roundsDone: 2, updatedAt: expect.any(String) },
+    ]);
     expect(data.studyLists).toEqual([
       { course: 'ja-en', name: 'My list', createdAt: expect.any(String), items: ['ja:word:1'] },
     ]);
@@ -181,6 +189,7 @@ describeWithDb('account data API', () => {
     for (const section of [
       'courses',
       'lessonProgress',
+      'lessonRounds',
       'itemStages',
       'xpHistory',
       'notes',

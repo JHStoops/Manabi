@@ -8,6 +8,7 @@ import type {
   UpdateSectionRequest,
   UpdateUnitRequest,
 } from '@manabi/core';
+import { defaultLessonRounds } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
@@ -187,7 +188,11 @@ export function deleteUnit(pool: Pool, id: number) {
 export function createLesson(pool: Pool, body: CreateLessonRequest) {
   return change(pool, async (db) => {
     const unit = (await q.findUnit(db, body.unitId)) ?? notFound('Unit');
-    await q.insertLesson(db, { key: `${unit.key}:${body.slug}`, ...body });
+    await q.insertLesson(db, {
+      key: `${unit.key}:${body.slug}`,
+      ...body,
+      rounds: defaultLessonRounds(body.type),
+    });
     return unit.course_id;
   });
 }
@@ -195,7 +200,10 @@ export function createLesson(pool: Pool, body: CreateLessonRequest) {
 export function updateLesson(pool: Pool, id: number, body: UpdateLessonRequest) {
   return change(pool, async (db) => {
     const lesson = (await q.findLesson(db, id)) ?? notFound('Lesson');
-    await q.updateLesson(db, id, body);
+    await q.updateLesson(db, id, {
+      ...body,
+      rounds: body.type && defaultLessonRounds(body.type),
+    });
     if (body.position !== undefined) {
       const siblings = await q.listLessonSiblings(db, lesson.unit_id);
       await move(db, siblings, id, body.position, q.setLessonPositions);

@@ -109,6 +109,67 @@ export const lessonFlows: Readonly<Partial<Record<LessonType, readonly LessonFlo
   kanji: KANJI_LESSON_FLOW,
 };
 
+/**
+ * FR-257 (#457): the generator types of each round, in turn, for the lesson's own items and for
+ * the earlier items a round brings back: recognition first, then a mix, then production.
+ */
+export const roundRecipes: Readonly<
+  Partial<Record<LessonType, Readonly<Record<'intro' | 'mix' | 'final', readonly string[]>>>>
+> = {
+  vocabulary: {
+    intro: ['choice', 'choice', 'choice', 'match_pairs'],
+    mix: ['word_bank', 'choice', 'typed_answer', 'match_pairs'],
+    final: ['typed_answer', 'word_bank'],
+  },
+  kanji: {
+    intro: ['choice', 'match_pairs'],
+    mix: ['choice', 'typed_answer', 'reading_in_context'],
+    final: ['typed_answer', 'draw_memory'],
+  },
+  grammar: {
+    intro: ['choice', 'fill_blank'],
+    mix: ['fill_blank', 'word_bank', 'choice'],
+    final: ['word_bank', 'fill_blank'],
+  },
+};
+
+/**
+ * FR-257: `KANJI_LESSON_FLOW` split over a kanji lesson's rounds: the cards, traces and
+ * recognition in the first; reading and typing in the middle; typing, and drawing every kanji
+ * from memory, in the last.
+ */
+export const roundFlows: Readonly<
+  Partial<
+    Record<LessonType, Readonly<Record<'intro' | 'mix' | 'final', readonly LessonFlowEntry[]>>>
+  >
+> = {
+  kanji: {
+    intro: [
+      { card: 'meaning' },
+      { type: 'stroke_trace', everyItem: true, optional: true },
+      { type: 'choice', facet: 'meaning' },
+      { card: 'reading' },
+      { type: 'reading_in_context', facet: 'reading' },
+      { type: 'choice', targets: 'containing' },
+      { type: 'match_pairs', targets: 'containing' },
+    ],
+    mix: [
+      { type: 'typed_answer', facet: 'meaning' },
+      { type: 'choice', facet: 'meaning' },
+      { type: 'reading_in_context', facet: 'reading' },
+      { type: 'typed_answer', facet: 'reading' },
+      { type: 'choice', targets: 'containing' },
+      { type: 'match_pairs', targets: 'containing' },
+    ],
+    final: [
+      { type: 'typed_answer', facet: 'meaning' },
+      { type: 'typed_answer', facet: 'reading' },
+      { type: 'choice', targets: 'containing' },
+      { type: 'draw_memory', everyItem: true },
+    ],
+  },
+};
+
 /** Product Spec section 5: a kanji's reading card shows 1 to 3 words that use it. */
 export const TEACHING_CARD_MAX_WORDS = 3;
 
@@ -242,8 +303,40 @@ export const sessionExerciseSchema = z.object({
 });
 export type SessionExercise = z.infer<typeof sessionExerciseSchema>;
 
+/**
+ * FR-257 (#457): what a round of a lesson is for. A lesson with one round is `whole`. Otherwise
+ * the first round introduces the items with recognition, the last asks for production, and the
+ * ones between mix both; all but the first bring back items from earlier lessons.
+ */
+export type RoundKind = 'whole' | 'intro' | 'mix' | 'final';
+export const roundKind = (round: number, rounds: number): RoundKind =>
+  rounds <= 1 ? 'whole' : round <= 1 ? 'intro' : round >= rounds ? 'final' : 'mix';
+
+/** FR-257: how many exercises of a round use items from earlier lessons, when there are some. */
+export const EARLIER_EXERCISES: Readonly<Record<RoundKind, number>> = {
+  whole: 0,
+  intro: 0,
+  mix: 3,
+  final: 4,
+};
+
+/** FR-257: exercise types that ask the learner to recognize an answer, not to produce it. */
+export const RECOGNITION_EXERCISE_TYPES: readonly string[] = [
+  'choice',
+  'match_pairs',
+  'listen_choose',
+  'reading_in_context',
+  'stroke_trace',
+];
+
 /** What `lesson_sessions.state` holds (FR-050). */
 export const lessonSessionStateSchema = z.object({
+  /**
+   * FR-257: the round this session plays, from 1, and the lesson's rounds when it was built.
+   * Absent for sessions that are no round: a replay, or one that is not a lesson's.
+   */
+  round: z.number().int().min(1).optional(),
+  rounds: z.number().int().min(1).optional(),
   teachingCards: z.array(teachingCardSchema),
   exercises: z.array(sessionExerciseSchema).min(LESSON_MIN_EXERCISES).max(LESSON_MAX_EXERCISES),
 });
@@ -284,6 +377,9 @@ export const lessonCompletionSchema = z.object({
   lessonId: idSchema,
   /** Whole percentage of exercises right before the retry round, as the server graded them. */
   accuracy: z.number().int().min(0).max(100),
+  /** FR-257: a lesson's rounds done and in all; it is completed when they are equal. */
+  roundsDone: z.number().int().min(1).optional(),
+  rounds: z.number().int().min(1).optional(),
   xpEarned: z.number().int().min(0),
   /** The course's XP total and level after the award (FR-162). */
   totalXp: z.number().int().min(0),

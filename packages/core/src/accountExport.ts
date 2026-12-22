@@ -18,7 +18,7 @@ import { learnerSettingsSchema } from './settings';
 export const accountExportSchema = z
   .object({
     format: z.literal('manabi-export'),
-    version: z.literal(3),
+    version: z.literal(4),
     exportedAt: timestampSchema,
     profile: z
       .object({
@@ -48,6 +48,16 @@ export const accountExportSchema = z
           completedAt: timestampSchema,
           bestAccuracy: z.number().int().min(0).max(100),
           timesCompleted: z.number().int().min(1),
+        })
+        .strict(),
+    ),
+    /** FR-257: lessons with some, but not all, of their rounds done. */
+    lessonRounds: z.array(
+      z
+        .object({
+          lesson: stableKeySchema,
+          roundsDone: z.number().int().min(1),
+          updatedAt: timestampSchema,
         })
         .strict(),
     ),

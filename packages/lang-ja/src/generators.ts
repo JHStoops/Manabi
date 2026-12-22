@@ -288,8 +288,13 @@ const matchPairs: ExerciseGenerator = (item, context) => {
 
 /** EX-03: a word's sentence built from its tiles, plus up to 2 other taught words as tiles. */
 const wordBank: ExerciseGenerator = (item, { sentences, taughtItems }) => {
-  const sentence = shuffled(sentences.filter((s) => s.tokens.some((t) => t.itemId === item.id)))[0];
-  if (item.type !== 'word' || !sentence) return [];
+  // FR-257: a grammar point's sentences are those it was detected in.
+  const uses = (s: (typeof sentences)[number]) =>
+    item.type === 'grammar'
+      ? s.grammar.includes(item.key)
+      : item.type === 'word' && s.tokens.some((t) => t.itemId === item.id);
+  const sentence = shuffled(sentences.filter(uses))[0];
+  if (!sentence) return [];
   const tiles = tokenize({ text: sentence.text, tiles: sentence.tokens });
   const extra = shuffled(taughtItems).flatMap((other): Tile[] => {
     const word =

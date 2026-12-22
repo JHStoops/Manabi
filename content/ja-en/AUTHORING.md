@@ -80,12 +80,25 @@ topics:
 
 `<nn>` is a two-digit position that sorts files into path order; the slug is lowercase `a-z0-9-`.
 A unit has `key`, `section` (a section key), `title`, `status` and `lessons`. A lesson has `key`,
-`type`, `title`, `status`, the keys of the new `items` it teaches, optional `refresherItems`, and
-optional `exercises`. `status` is `draft` or `published`; a draft is invisible to learners and does
+`type`, `title`, `status`, the keys of the new `items` it teaches, optional `refresherItems`,
+optional `rounds`, and optional `exercises`. `status` is `draft` or `published`; a draft is invisible to learners and does
 not count as teaching in lint's path order.
 
 Existing units alternate a teaching lesson with its words. A lesson session needs 10 to 15 exercises (FR-041), so give a lesson at least 10 exercises' worth of
 material: new items, taught items for generated exercises, or authored exercises.
+
+### Rounds
+
+A vocabulary, kanji or grammar lesson is played in rounds (FR-257), and the learner finishes all of
+them before the next lesson opens. It has 3 unless the lesson sets `rounds` to 3, 4, 5 or 6; use
+more for a hard lesson. The other lesson types have one round and take no `rounds`.
+
+You write one list of `exercises`, not one per round. The app deals it over the rounds:
+recognition (choice, match pairs, listen and choose) goes to the first ones and production (fill
+the blank, word bank, typed answer) to the last. It fills each round up with generated exercises,
+and mixes in items from earlier lessons after the first. A round with too few exercises of its own
+borrows from the others, so 10 authored exercises in a grammar lesson work but repeat; 20 or more
+give each round its own. The editor's preview shows the whole lesson as one session.
 
 ### Lesson types
 

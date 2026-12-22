@@ -28,12 +28,14 @@ export interface LessonContextRow {
   course_id: number;
   plugin: string;
   level_code: string;
+  /** FR-257: how many rounds the lesson is played in. */
+  rounds: number;
 }
 
 export function findLesson(db: Queryable, lessonId: number): Promise<LessonContextRow | null> {
   return queryOne<LessonContextRow>(
     db,
-    `SELECT l.id, l.type, l.title, s.course_id, c.plugin, s.level_code
+    `SELECT l.id, l.type, l.title, l.rounds, s.course_id, c.plugin, s.level_code
        FROM lessons l
        JOIN units u ON u.id = l.unit_id
        JOIN sections s ON s.id = u.section_id
@@ -929,6 +931,36 @@ export async function upsertLessonProgress(
            times_completed = lesson_progress.times_completed + 1`,
     [userId, lessonId, accuracy],
   );
+}
+
+/**
+ * FR-257: counts one more finished round of a lesson the learner has not completed yet, and
+ * returns how many are done; null for a completed lesson, whose replays count no rounds.
+ */
+export async function recordLessonRound(
+  db: Queryable,
+  userId: number,
+  lessonId: number,
+): Promise<number | null> {
+  const row = await queryOne<{ rounds_done: number }>(
+    db,
+    `INSERT INTO lesson_rounds (user_id, lesson_id, rounds_done)
+     SELECT $1, $2, 1
+      WHERE NOT EXISTS (SELECT 1 FROM lesson_progress WHERE user_id = $1 AND lesson_id = $2)
+     ON CONFLICT (user_id, lesson_id) DO UPDATE
+       SET rounds_done = LEAST(lesson_rounds.rounds_done + 1, 6), updated_at = now()
+     RETURNING rounds_done`,
+    [userId, lessonId],
+  );
+  return row?.rounds_done ?? null;
+}
+
+/** FR-257: a completed lesson is in lesson_progress, so its count of rounds goes. */
+export async function deleteLessonRounds(db: Queryable, userId: number, lessonId: number) {
+  await query(db, `DELETE FROM lesson_rounds WHERE user_id = $1 AND lesson_id = $2`, [
+    userId,
+    lessonId,
+  ]);
 }
 
 /**

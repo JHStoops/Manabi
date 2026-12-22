@@ -43,7 +43,8 @@ A course is a path of sections, units and lessons built from reusable learning i
 - A typical unit interleaves types: two vocabulary, one kanji, one grammar, one listening, then the unit review.
 - Each unit has a "test out" (20 exercises, pass at 85%) that completes it without lessons (PR-5).
 - Updating a course's content (for example adding N4 units to a course that had kana and N5) never resets or changes progress: completed lessons and units stay completed, review stages, XP, level and streak are untouched, and a lesson later added inside a finished unit appears as new without re-locking anything.
-- Completed lessons can be replayed for practice at reduced XP.
+- Vocabulary, kanji and grammar lessons are played in rounds, 3 by default and up to 6. The first round shows the teaching cards and asks for recognition; the rounds between mix recognition and production; the last asks for production. Every round after the first also brings back items from earlier lessons. All rounds must be done to finish the lesson and open the next one. The path shows how many are done, and the results screen of a round offers the next one. Kana lessons, listening lessons and unit reviews have a single round.
+- Completed lessons can be replayed for practice, as a single session, at reduced XP.
 - Lessons use only sentences whose words and grammar are at or below the section's level. Sentences whose words fit but whose grammar is one level higher are "challenge" sentences.
 - A completed unit offers an optional **Challenge**: one extra lesson-style session built from the unit's challenge sentences, with the same exercises and feedback, 50% more XP than a lesson (replay XP after the first time), and answers counting toward due reviews. It is not offered when the unit has fewer than 5 challenge sentences, and nothing waits on it.
 - Every exercise uses only items already taught in this or an earlier lesson, plus the lesson's new items.
@@ -286,6 +287,7 @@ XP is the single currency: it feeds the daily goal, the level, the weekly leader
 | Action | XP |
 | --- | --- |
 | Complete a new lesson | 10 |
+| Complete a round of a new lesson before its last (the last earns the new lesson's XP) | 10 |
 | Accuracy bonus (90% or better before the retry round) | +5 |
 | Replay a completed lesson | 5 |
 | Each review item answered correctly | 1 |
