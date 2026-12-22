@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useReducer } from 'react';
+import { createContext, useContext, useEffect, useReducer, useRef } from 'react';
 import type { ReactNode } from 'react';
 
 // FR-135, NFR-23, SDD section 10 (Audio generation): one speak() helper plays the server's clip
@@ -64,13 +64,19 @@ export function SpeechProvider({ locale, children }: { locale: string; children:
   }, [synth]);
 
   const voice = findVoice(voices, locale);
+  /** The clip last started: a new one stops it, so two never play over each other. */
+  const playing = useRef<HTMLAudioElement | null>(null);
 
   const speech: Speech = {
     canSpeak: voice !== undefined,
     async speak({ reading, clip, rate = 1 }) {
+      playing.current?.pause();
+      playing.current = null;
       if (clip) {
+        let audio: HTMLAudioElement | null = null;
         try {
-          const audio = new Audio(await clip());
+          audio = new Audio(await clip());
+          playing.current = audio;
           // FR-133 (#455): loading a clip resets playbackRate to defaultPlaybackRate (HTML, media
           // load algorithm), and when that happens differs per browser: set both, and once more
           // when it plays.
@@ -80,6 +86,8 @@ export function SpeechProvider({ locale, children }: { locale: string; children:
           if (audio.playbackRate !== rate) audio.playbackRate = rate;
           return;
         } catch {
+          // Stopped by a later speak() while it was loading: that one is what the learner wants.
+          if (audio && playing.current !== audio) return;
           // NFR-23: no clip (engine stopped or failing, none stored): use the device voice.
         }
       }

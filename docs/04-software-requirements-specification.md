@@ -157,6 +157,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-134 | Let a learner skip listening exercises for 15 minutes without penalty | PR-51 | M3 |
 | FR-135 | Fall back to a device speech voice for the course language when no clip can be served (none stored and none can be generated), and hide speaker buttons and skip listening exercises when the device has none | PR-52 | M1 |
 | FR-136 | Send the TTS engine the kana reading of a word or sentence, never its written form; a sentence's reading comes from its stored tiles | PR-52 | M3 |
+| FR-137 | Speak the course-language term of a match pairs exercise (EX-02) when the learner taps it, as its speaker button would; tapping a meaning is silent | PR-50 | v1.0 |
 
 ### 3.9 Text display and input
 
@@ -372,7 +373,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |
 | PR-42 | Strength and forecast | FR-102, FR-113, FR-116 |
 | PR-43 | Daily caps | FR-115 |
-| PR-50 | Audio everywhere | FR-130 |
+| PR-50 | Audio everywhere | FR-130, FR-137 |
 | PR-51 | Listening exercises | FR-045, FR-134, FR-254 |
 | PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, IF-09, NFR-08 |
 | PR-53 | Slow playback | FR-133 |

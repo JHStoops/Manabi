@@ -712,9 +712,10 @@ describe('LessonPlayerPage', () => {
     it("shows a kana card's clip speakers and skips listening exercises when the device has no voice", async () => {
       const clips: string[] = [];
       Object.assign(globalThis, {
-        Audio: function (this: { play: () => Promise<void> }, src: string) {
+        Audio: function (this: { play(): Promise<void>; pause(): void }, src: string) {
           clips.push(src);
           this.play = () => Promise.resolve();
+          this.pause = () => {};
         },
       });
       show(jest.fn(() => Promise.resolve(withListening)));
@@ -804,9 +805,10 @@ describe('LessonPlayerPage', () => {
     it("plays the answer's server clip after feedback with no device voice (#276, FR-130)", async () => {
       const clips: string[] = [];
       Object.assign(globalThis, {
-        Audio: function (this: { play: () => Promise<void> }, src: string) {
+        Audio: function (this: { play(): Promise<void>; pause(): void }, src: string) {
           clips.push(src);
           this.play = () => Promise.resolve();
+          this.pause = () => {};
         },
       });
       const typed = (answerClip?: object) => ({
@@ -889,9 +891,10 @@ describe('LessonPlayerPage', () => {
       // FR-130: the word's server clip is tried first; here it cannot play (NFR-23).
       const clips: string[] = [];
       Object.assign(globalThis, {
-        Audio: function (this: { play: () => Promise<void> }, src: string) {
+        Audio: function (this: { play(): Promise<void>; pause(): void }, src: string) {
           clips.push(src);
           this.play = () => Promise.reject(new Error('503'));
+          this.pause = () => {};
         },
       });
       fireEvent.click(await screen.findByRole('button', { name: 'Start' }));

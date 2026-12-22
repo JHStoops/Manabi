@@ -16,6 +16,7 @@ export const matchPairsPayloadSchema = z
           .object({
             term: nonEmptyTextSchema,
             match: nonEmptyTextSchema,
+            /** The term's item; its clip plays when the term is tapped (FR-137). */
             itemId: idSchema.nullable().optional(),
           })
           .strict(),

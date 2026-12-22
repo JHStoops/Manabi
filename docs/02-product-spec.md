@@ -255,7 +255,7 @@ The intervals are a starting point and are stored as configuration, so they can 
 
 ## 8. Audio and text display
 
-Every word and sentence has a speaker button, and Japanese text follows the learner's furigana setting everywhere (PR-6, PR-7, PR-50 to PR-53).
+Every word and sentence has a speaker button, tapping a word in a match pairs exercise speaks it (the meanings stay silent), and Japanese text follows the learner's furigana setting everywhere (PR-6, PR-7, PR-50 to PR-53).
 
 **Audio**
 
