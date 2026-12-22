@@ -1,0 +1,1156 @@
+# N2 unit 38 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:plants
+section: ja-en:n2-3
+title: In the garden
+status: published
+lessons:
+  - key: ja-en:n2:plants:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:杉:すぎ
+      - ja:word:竹:たけ
+      - ja:word:紅葉:もみじ
+      - ja:word:紅葉:こうよう
+      - ja:word:ばら:ばら
+      - ja:word:生け花:いけばな
+      - ja:word:園芸:えんげい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: アイデア
+              match: idea
+              item: ja:word:アイデア:アイデア
+            - term: 工夫
+              match: clever way, device
+              item: ja:word:工夫:くふう
+            - term: 名案
+              match: great idea
+              item: ja:word:名案:めいあん
+            - term: 発想
+              match: way of thinking
+              item: ja:word:発想:はっそう
+            - term: 思いつく
+              match: to think of, to hit on
+              item: ja:word:思いつく:おもいつく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まとまる
+              match: to come together
+              item: ja:word:まとまる:まとまる
+            - term: 対策
+              match: measures
+              item: ja:word:対策:たいさく
+            - term: 申請
+              match: application
+              item: ja:word:申請:しんせい
+            - term: 予備
+              match: spare
+              item: ja:word:予備:よび
+            - term: 用途
+              match: use, purpose
+              item: ja:word:用途:ようと
+  - key: ja-en:n2:plants:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:芯:しん
+      - ja:word:茂る:しげる
+      - ja:word:しぼむ:しぼむ
+      - ja:word:散る:ちる
+      - ja:word:散らす:ちらす
+      - ja:word:大木:たいぼく
+      - ja:word:削る:けずる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 目指す
+              match: to aim at
+              item: ja:word:目指す:めざす
+            - term: 目安
+              match: rough standard
+              item: ja:word:目安:めやす
+            - term: プログラム
+              match: program
+              item: ja:word:プログラム:プログラム
+            - term: 狙い
+              match: aim, target
+              item: ja:word:狙い:ねらい
+            - term: 研修
+              match: training (for staff)
+              item: ja:word:研修:けんしゅう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見本
+              match: sample, example
+              item: ja:word:見本:みほん
+            - term: サンプル
+              match: sample (borrowed word)
+              item: ja:word:サンプル:サンプル
+            - term: リスト
+              match: list
+              item: ja:word:リスト:リスト
+            - term: 仮定
+              match: assumption
+              item: ja:word:仮定:かてい
+            - term: 狙う
+              match: to aim for
+              item: ja:word:狙う:ねらう
+  - key: ja-en:n2:plants:gotoshi
+    type: grammar
+    title: 'Like, as if: ごとし'
+    status: published
+    items:
+      - ja:grammar:gotoshi
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which phrase means “The heart is like the sea.”?
+          options:
+            - text: 心は海をごとし
+            - text: 心は海がごとし
+            - text: 心は海とごとし
+            - text: 心は海のごとし
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As I said before, it is forbidden.” (formal)?
+          options:
+            - text: 前に述べたごとく、禁止である。
+            - text: 前に述べてごとく、禁止である。
+            - text: 前に述べごとく、禁止である。
+            - text: 前に述べたごとき、禁止である。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which phrase means “a man like him” (old style)?
+          options:
+            - text: 彼のごとき男
+            - text: 彼のごとく男
+            - text: 彼をごとし男
+            - text: 彼がごとし男
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「人生は夢のごとし。」mean?
+          options:
+            - text: I dream of my life.
+            - text: Life is like a dream.
+            - text: Life is not a dream.
+            - text: My life has just begun.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「雪のごとく白い花」mean?
+          options:
+            - text: flowers in white snow
+            - text: snow on white flowers
+            - text: flowers as white as snow
+            - text: flowers whiter than any snow
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「風のごとく走った。」mean?
+          options:
+            - text: They ran in the wind.
+            - text: They ran like the wind.
+            - text: They ran because of the wind.
+            - text: They ran from the wind.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does ごとし sound?
+          options:
+            - text: old and literary
+            - text: casual
+            - text: childish
+            - text: like a shop clerk
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the everyday word for のごとく?
+          options:
+            - text: のために
+            - text: のくせに
+            - text: のように
+            - text: のわりに
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What form comes before a noun?
+          options:
+            - text: ごとく
+            - text: ごとし
+            - text: ごとき
+            - text: ごとに
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is「一日ごとに」different?
+          options:
+            - text: It means “every day”.
+            - text: It means “like a day”.
+            - text: It means “as if it were one day”.
+            - text: It is the same word.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Life is like a river. (old style)
+          before: 人生は川の
+          after: 。
+          accept:
+            - text: ごとし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They disappeared like smoke. (old style, use 煙)
+          before: 彼は
+          after: のごとく消えた。
+          accept:
+            - text: 煙
+            - text: けむり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As you know, he is a scholar. (formal, use 知る)
+          before: あなたも
+          after: ごとく、彼は学者だ。
+          accept:
+            - text: 知る
+            - text: しる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It was as quiet as a grave. (old style, use 墓)
+          before: ''
+          after: のごとく静かだった。
+          accept:
+            - text: 墓
+            - text: はか
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They flew like birds. (old style, use 鳥)
+          before: ''
+          after: のごとく飛んだ。
+          accept:
+            - text: 鳥
+            - text: とり
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot forgive a man like him. (old style)
+          before: 彼の
+          after: 男は許せない。
+          accept:
+            - text: ごとき
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The petals fell like snow. (old style)
+          before: 花は雪の
+          after: 散った。
+          accept:
+            - text: ごとく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Your words are like fire. (old style, use 火)
+          before: 君の言葉は
+          after: のごとし。
+          accept:
+            - text: 火
+            - text: ひ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The years go by like water. (old style)
+          answer:
+            text: 年月は水のごとく流れる。
+            tiles:
+              - surface: 年月
+                base: 年月
+                reading: としつき
+                item: ja:word:年月:ねんげつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとく
+                base: ごとし
+                reading: ごとく
+              - surface: 流れる
+                base: 流れる
+                reading: ながれる
+                item: ja:word:流れる:ながれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Their face was like a stone. (old style)
+          answer:
+            text: 彼の顔は石のごとし。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 顔
+                base: 顔
+                reading: かお
+                item: ja:word:顔:かお
+              - surface: は
+                base: は
+                reading: は
+              - surface: 石
+                base: 石
+                reading: いし
+                item: ja:word:石:いし
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとし
+                base: ごとし
+                reading: ごとし
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They cried like a child. (old style)
+          answer:
+            text: 彼は子供のごとく泣いた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとく
+                base: ごとし
+                reading: ごとく
+              - surface: 泣いた
+                base: 泣く
+                reading: ないた
+                item: ja:word:泣く:なく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The sea was like a mirror. (old style)
+          answer:
+            text: 海は鏡のごとく静かだった。
+            tiles:
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 鏡
+                base: 鏡
+                reading: かがみ
+                item: ja:word:鏡:かがみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ごとく
+                base: ごとし
+                reading: ごとく
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As said above, the price will go up. (formal)
+          answer:
+            text: 上に述べたごとくねだんは上がる。
+            tiles:
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 述べたごとく
+                base: 述べる
+                reading: のべたごとく
+                item: ja:word:述べる:のべる
+              - surface: ねだん
+                base: ねだる
+                reading: ねだん
+                item: ja:word:ねだん:ねだん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 上がる
+                base: 上がる
+                reading: あがる
+                item: ja:word:上がる:あがる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:plants:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:撒く:まく
+      - ja:word:温室:おんしつ
+      - ja:word:匂う:におう
+      - ja:word:干す:ほす
+      - ja:word:こする:こする
+      - ja:word:刻む:きざむ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: トレーニング
+              match: workout
+              item: ja:word:トレーニング:トレーニング
+            - term: 張り切る
+              match: to be full of energy
+              item: ja:word:張り切る:はりきる
+            - term: 方針
+              match: policy
+              item: ja:word:方針:ほうしん
+            - term: 段階
+              match: stage, step
+              item: ja:word:段階:だんかい
+            - term: まとめる
+              match: to put together, to sum up
+              item: ja:word:まとめる:まとめる
+  - key: ja-en:n2:plants:kanji-1
+    type: kanji
+    title: Kanji 竹 干 簡 珍 伺
+    status: published
+    items:
+      - ja:kanji:竹
+      - ja:kanji:干
+      - ja:kanji:簡
+      - ja:kanji:珍
+      - ja:kanji:伺
+  - key: ja-en:n2:plants:mo-douzen
+    type: grammar
+    title: 'As good as: も同然'
+    status: published
+    items:
+      - ja:grammar:mo-douzen
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They are as good as family.”?
+          options:
+            - text: 彼は家族が同然だ。
+            - text: 彼は家族を同然だ。
+            - text: 彼は家族な同然だ。
+            - text: 彼は家族も同然だ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is as good as finished.”?
+          options:
+            - text: もう終わっても同然だ。
+            - text: もう終わったも同然だ。
+            - text: もう終わりて同然だ。
+            - text: もう終わったが同然だ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I bought the car for next to nothing.”?
+          options:
+            - text: ただの同然を車を買った。
+            - text: ただな同然で車を買った。
+            - text: ただ同然が車を買った。
+            - text: ただ同然で車を買った。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「勝ったも同然だ。」mean?
+          options:
+            - text: We won the same number of games.
+            - text: We did not win.
+            - text: We want to win as well.
+            - text: We have as good as won.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この車はごみも同然だ。」mean?
+          options:
+            - text: This car carries garbage.
+            - text: This car is as good as garbage.
+            - text: This car is not garbage.
+            - text: There is garbage in this car.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は死んだも同然だ。」mean?
+          options:
+            - text: They died at the same time.
+            - text: They are not dead at all.
+            - text: They will die some day too.
+            - text: They are as good as dead.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Is 終わったも同然 finished already?
+          options:
+            - text: yes, long ago
+            - text: no, it has not begun
+            - text: almost, but not really
+            - text: nobody knows
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before も同然?
+          options:
+            - text: the て-form
+            - text: the ます-stem
+            - text: an い-adjective with に
+            - text: a noun or the た-form
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: とは限らない
+            - text: どころではない
+            - text: と同じようなものだ
+            - text: に反している
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Only one easy question is left in your homework. What do you say?
+          options:
+            - text: 宿題は終わったも同然だ。
+            - text: 宿題は終わるどころではない。
+            - text: 宿題は終わるわけがない。
+            - text: 宿題は終わらないばかりだ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They are as good as a brother to me. (use 兄弟)
+          before: 彼は
+          after: も同然だ。
+          accept:
+            - text: 兄弟
+            - text: きょうだい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The game is as good as decided. (use 決まる)
+          before: 試合は
+          after: も同然だ。
+          accept:
+            - text: 決まった
+            - text: きまった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Their word is as good as law. (use 法律)
+          before: 彼の言葉は
+          after: も同然だ。
+          accept:
+            - text: 法律
+            - text: ほうりつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are as good as strangers now. (use 他人)
+          before: 二人はもう
+          after: も同然だ。
+          accept:
+            - text: 他人
+            - text: たにん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have as good as passed.
+          before: 合格した
+          after: 同然だ。
+          accept:
+            - text: も
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That is as good as a lie. (use うそ)
+          before: それは
+          after: も同然だ。
+          accept:
+            - text: うそ
+            - text: 嘘
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I got it for next to nothing.
+          before: ただ
+          after: でもらった。
+          accept:
+            - text: 同然
+            - text: どうぜん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They said it, which is as good as a promise. (use 約束する)
+          before: そう言ったら、
+          after: も同然だ。
+          accept:
+            - text: 約束した
+            - text: やくそくした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This dog is as good as our child.
+          answer:
+            text: この犬は私たちの子供も同然だ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: も
+                base: も
+                reading: も
+              - surface: 同然
+                base: 同然
+                reading: どうぜん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The house is as good as built.
+          answer:
+            text: 家はもうできたも同然だ。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: できた
+                base: できる
+                reading: できた
+                item: ja:word:できる:できる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 同然
+                base: 同然
+                reading: どうぜん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are as good as a couple.
+          answer:
+            text: 二人は夫婦も同然だ。
+            tiles:
+              - surface: 二人
+                base: 二人
+                reading: ににん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夫婦
+                base: 夫婦
+                reading: ふうふ
+                item: ja:word:夫婦:ふうふ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 同然
+                base: 同然
+                reading: どうぜん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Without water, we are as good as dead.
+          answer:
+            text: 水がなければ死んだも同然だ。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: が
+                base: が
+                reading: が
+              - surface: なければ
+                base: ない
+                reading: なければ
+                item: ja:word:ない:ない
+              - surface: 死んだ
+                base: 死ぬ
+                reading: しんだ
+                item: ja:word:死ぬ:しぬ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 同然
+                base: 同然
+                reading: どうぜん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The work is as good as done.
+          answer:
+            text: 仕事は済んだも同然だ。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 済んだ
+                base: 済む
+                reading: すんだ
+                item: ja:word:済む:すむ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 同然
+                base: 同然
+                reading: どうぜん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:plants:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:plants:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あひる
+              match: duck
+              item: ja:word:あひる:あひる
+            - term: 金魚
+              match: goldfish
+              item: ja:word:金魚:きんぎょ
+            - term: 蚊
+              match: mosquito
+              item: ja:word:蚊:か
+            - term: リス
+              match: squirrel
+              item: ja:word:リス:リス
+            - term: 蝶々
+              match: butterfly
+              item: ja:word:蝶々:ちょうちょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you do with a pencil when it is not sharp?
+          options:
+            - text: 干す
+            - text: 削る
+            - text: 撒く
+            - text: 匂う
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「桜が散った。」mean?
+          options:
+            - text: The cherry blossoms fell.
+            - text: The cherry blossoms opened.
+            - text: The cherry tree grew.
+            - text: The cherry tree was cut.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ヘビ
+              match: snake
+              item: ja:word:ヘビ:ヘビ
+            - term: 一匹
+              match: one (small animal)
+              item: ja:word:一匹:いっぴき
+            - term: 跳ぶ
+              match: to jump
+              item: ja:word:跳ぶ:とぶ
+            - term: しっぽ
+              match: tail
+              item: ja:word:しっぽ:しっぽ
+            - term: 群れ
+              match: group, herd
+              item: ja:word:群れ:むれ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do people go to see in autumn?
+          options:
+            - text: 紅葉
+            - text: 吹雪
+            - text: 噴火
+            - text: 温室
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I hung the washing out to dry. (use 干す)
+          before: 洗濯物を
+          after: 。
+          accept:
+            - text: 干した
+            - text: ほした
+            - text: 干しました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 殻
+              match: shell
+              item: ja:word:殻:から
+            - term: はう
+              match: to crawl
+              item: ja:word:はう:はう
+            - term: 生える
+              match: to grow, to come up
+              item: ja:word:生える:はえる
+            - term: 足跡
+              match: footprint
+              item: ja:word:足跡:あしあと
+            - term: しゃぶる
+              match: to suck on
+              item: ja:word:しゃぶる:しゃぶる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please chop the vegetables. (use 刻む)
+          before: 野菜を
+          after: ください。
+          accept:
+            - text: 刻んで
+            - text: きざんで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are as good as family.
+          before: 家族
+          after: 同然だ。
+          accept:
+            - text: も
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かじる
+              match: to nibble
+              item: ja:word:かじる:かじる
+            - term: なでる
+              match: to stroke, to pat
+              item: ja:word:なでる:なでる
+            - term: 逃がす
+              match: to set free, to let escape
+              item: ja:word:逃がす:にがす
+            - term: 捕る
+              match: to catch (fish, a ball)
+              item: ja:word:捕る:とる
+            - term: 捕らえる
+              match: to capture
+              item: ja:word:捕らえる:とらえる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Life is like a dream. (old style)
+          before: 人生は夢の
+          after: 。
+          accept:
+            - text: ごとし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The sun was so strong that the flowers wilted.
+          answer:
+            text: 日が強くて花がしぼんだ。
+            tiles:
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 強くて
+                base: 強い
+                reading: つよくて
+                item: ja:word:強い:つよい
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: が
+                base: が
+                reading: が
+              - surface: しぼんだ
+                base: しぼむ
+                reading: しぼんだ
+                item: ja:word:しぼむ:しぼむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 競馬
+              match: horse racing
+              item: ja:word:競馬:けいば
+            - term: 咥える
+              match: to hold in the mouth
+              item: ja:word:咥える:くわえる
+            - term: 海洋
+              match: ocean
+              item: ja:word:海洋:かいよう
+            - term: 半島
+              match: peninsula
+              item: ja:word:半島:はんとう
+            - term: 列島
+              match: chain of islands
+              item: ja:word:列島:れっとう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My mother's hobby is flower arranging.
+          answer:
+            text: 母の趣味は生け花です。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: の
+                base: の
+                reading: の
+              - surface: 趣味
+                base: 趣味
+                reading: しゅみ
+                item: ja:word:趣味:しゅみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 生け花
+                base: 生け花
+                reading: いけばな
+                item: ja:word:生け花:いけばな
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “bamboo”?
+          answerLanguage: target
+          accept:
+            - text: 竹
+            - text: たけ

@@ -1,0 +1,1202 @@
+# N2 unit 42 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:shapes-and-lines
+section: ja-en:n2-3
+title: Shapes and lines
+status: published
+lessons:
+  - key: ja-en:n2:shapes-and-lines:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:三角:さんかく
+      - ja:word:四角:しかく
+      - ja:word:四角い:しかくい
+      - ja:word:正方形:せいほうけい
+      - ja:word:長方形:ちょうほうけい
+      - ja:word:楕円:だえん
+      - ja:word:図形:ずけい
+      - ja:word:中途:ちゅうと
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あひる
+              match: duck
+              item: ja:word:あひる:あひる
+            - term: 金魚
+              match: goldfish
+              item: ja:word:金魚:きんぎょ
+            - term: 蚊
+              match: mosquito
+              item: ja:word:蚊:か
+            - term: リス
+              match: squirrel
+              item: ja:word:リス:リス
+            - term: 蝶々
+              match: butterfly
+              item: ja:word:蝶々:ちょうちょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かじる
+              match: to nibble
+              item: ja:word:かじる:かじる
+            - term: なでる
+              match: to stroke, to pat
+              item: ja:word:なでる:なでる
+            - term: 逃がす
+              match: to set free, to let escape
+              item: ja:word:逃がす:にがす
+            - term: 捕る
+              match: to catch (fish, a ball)
+              item: ja:word:捕る:とる
+            - term: 捕らえる
+              match: to capture
+              item: ja:word:捕らえる:とらえる
+  - key: ja-en:n2:shapes-and-lines:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:円周:えんしゅう
+      - ja:word:直径:ちょっけい
+      - ja:word:半径:はんけい
+      - ja:word:曲線:きょくせん
+      - ja:word:直線:ちょくせん
+      - ja:word:直角:ちょっかく
+      - ja:word:角度:かくど
+      - ja:word:中身:なかみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ヘビ
+              match: snake
+              item: ja:word:ヘビ:ヘビ
+            - term: 一匹
+              match: one (small animal)
+              item: ja:word:一匹:いっぴき
+            - term: 跳ぶ
+              match: to jump
+              item: ja:word:跳ぶ:とぶ
+            - term: しっぽ
+              match: tail
+              item: ja:word:しっぽ:しっぽ
+            - term: 群れ
+              match: group, herd
+              item: ja:word:群れ:むれ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 競馬
+              match: horse racing
+              item: ja:word:競馬:けいば
+            - term: 咥える
+              match: to hold in the mouth
+              item: ja:word:咥える:くわえる
+            - term: 海洋
+              match: ocean
+              item: ja:word:海洋:かいよう
+            - term: 半島
+              match: peninsula
+              item: ja:word:半島:はんとう
+            - term: 列島
+              match: chain of islands
+              item: ja:word:列島:れっとう
+  - key: ja-en:n2:shapes-and-lines:ni-kakete-wa
+    type: grammar
+    title: 'When it comes to: にかけては'
+    status: published
+    items:
+      - ja:grammar:ni-kakete-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When it comes to cooking, no one is better than her.”?
+          options:
+            - text: 料理をかけては、彼女の右に出る者はいない。
+            - text: 料理がかけては、彼女の右に出る者はいない。
+            - text: 料理でかけるは、彼女の右に出る者はいない。
+            - text: 料理にかけては、彼女の右に出る者はいない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When it comes to speed, I will not lose.”?
+          options:
+            - text: 速さにかけても、負ける。
+            - text: 速さをかけて、負けない。
+            - text: 速さへかけるは、負けない。
+            - text: 速さにかけては、負けない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “In math, they are the best in the class.”?
+          options:
+            - text: 数学がかけては、クラスで一番だ。
+            - text: 数学にかけては、クラスで一番だ。
+            - text: 数学にかけるは、クラスで一番だ。
+            - text: 数学とかけては、クラスで一番だ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「歌にかけては得意だ。」mean?
+          options:
+            - text: I am bad at singing.
+            - text: When it comes to singing, I am good at it.
+            - text: I sing in order to get better.
+            - text: I would like to hang up a song.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「記憶力にかけては、祖母が一番だ。」mean?
+          options:
+            - text: When it comes to memory, my grandmother is the best.
+            - text: My grandmother forgets everything.
+            - text: I remember my grandmother best.
+            - text: My grandmother lost her memory.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「釣りにかけては誰にも負けない。」mean?
+          options:
+            - text: I lose to everyone at fishing.
+            - text: When it comes to fishing, I am second to none.
+            - text: I do not go fishing with anyone.
+            - text: Nobody lost at fishing.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What usually follows にかけては?
+          options:
+            - text: bad news
+            - text: an order
+            - text: high praise of a skill
+            - text: the time
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before にかけては?
+          options:
+            - text: a noun
+            - text: a verb in the て-form
+            - text: an い-adjective
+            - text: a sentence
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「春から夏にかけて」different?
+          options:
+            - text: It means “from spring into summer”.
+            - text: It means “when it comes to summer”.
+            - text: It means “until summer is over”.
+            - text: It is the same pattern.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend is the best at tennis. How do you say so?
+          options:
+            - text: テニスにもかかわらず、君が一番だ。
+            - text: テニスにかけては、君が一番だ。
+            - text: テニスのわりに、君が一番だ。
+            - text: テニスばかりか、君が一番だ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When it comes to English, she is the best. (use 英語)
+          before: ''
+          after: にかけては、彼女が一番だ。
+          accept:
+            - text: 英語
+            - text: えいご
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When it comes to baseball, he knows everything.
+          before: 野球
+          after: 、彼は何でも知っている。
+          accept:
+            - text: にかけては
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When it comes to work, they are strict. (use 仕事)
+          before: ''
+          after: にかけては、とても厳しい。
+          accept:
+            - text: 仕事
+            - text: しごと
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When it comes to drawing, I will not lose to them. (use 負ける)
+          before: 絵にかけては、彼に
+          after: 。
+          accept:
+            - text: 負けない
+            - text: まけない
+            - text: 負けません
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When it comes to history, he is better than the teacher. (use 歴史)
+          before: ''
+          after: にかけては、先生より詳しい。
+          accept:
+            - text: 歴史
+            - text: れきし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When it comes to cars, ask my brother. (use 車)
+          before: ''
+          after: にかけては、兄が一番詳しい。
+          accept:
+            - text: 車
+            - text: くるま
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When it comes to swimming, they are like a fish. (use 泳ぎ)
+          before: ''
+          after: にかけては、魚のようだ。
+          accept:
+            - text: 泳ぎ
+            - text: およぎ
+            - text: 水泳
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: When it comes to patience, my mother is the best. (use 我慢)
+          before: ''
+          after: にかけては、母が一番だ。
+          accept:
+            - text: 我慢
+            - text: がまん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When it comes to running, no one beats him.
+          answer:
+            text: 走ることにかけては誰も彼に勝てない。
+            tiles:
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: は
+                base: は
+                reading: は
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 勝てない
+                base: 勝てる
+                reading: かてない
+                item: ja:word:勝つ:かつ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In service, this hotel is number one.
+          answer:
+            text: サービスにかけてはこのホテルが一番だ。
+            tiles:
+              - surface: サービス
+                base: サービス
+                reading: さーびす
+                item: ja:word:サービス:サービス
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ホテル
+                base: ホテル
+                reading: ほてる
+                item: ja:word:ホテル:ホテル
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When it comes to music, she is number one.
+          answer:
+            text: 音楽にかけては彼女は一番だ。
+            tiles:
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: は
+                base: は
+                reading: は
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When it comes to sweets, I know good shops.
+          answer:
+            text: 甘い物にかけてはいい店を知っている。
+            tiles:
+              - surface: 甘い
+                base: 甘い
+                reading: あまい
+                item: ja:word:甘い:あまい
+              - surface: 物
+                base: 物
+                reading: もの
+                item: ja:word:物:もの
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 知っている
+                base: 知る
+                reading: しっている
+                item: ja:word:知る:しる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: When it comes to sleeping, I am the best.
+          answer:
+            text: 寝ることにかけては私が一番だ。
+            tiles:
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: にかけて
+                base: にかけて
+                reading: にかけて
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:shapes-and-lines:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:斜め:ななめ
+      - ja:word:垂直:すいちょく
+      - ja:word:水平:すいへい
+      - ja:word:並行:へいこう
+      - ja:word:下線:かせん
+      - ja:word:凸凹:でこぼこ
+      - ja:word:とがる:とがる
+      - ja:word:間隔:かんかく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 殻
+              match: shell
+              item: ja:word:殻:から
+            - term: はう
+              match: to crawl
+              item: ja:word:はう:はう
+            - term: 生える
+              match: to grow, to come up
+              item: ja:word:生える:はえる
+            - term: 足跡
+              match: footprint
+              item: ja:word:足跡:あしあと
+            - term: しゃぶる
+              match: to suck on
+              item: ja:word:しゃぶる:しゃぶる
+  - key: ja-en:n2:shapes-and-lines:kanji-1
+    type: kanji
+    title: Kanji 型 囲 臓 卵
+    status: published
+    items:
+      - ja:kanji:型
+      - ja:kanji:囲
+      - ja:kanji:臓
+      - ja:kanji:卵
+  - key: ja-en:n2:shapes-and-lines:wa-tomokaku
+    type: grammar
+    title: 'Setting aside: はともかく'
+    status: published
+    items:
+      - ja:grammar:wa-tomokaku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Setting the price aside, the quality is good.”?
+          options:
+            - text: ねだんがともかく、質はいい。
+            - text: ねだんはともかく、質はいい。
+            - text: ねだんのともかく、質はいい。
+            - text: ねだんをともかく、質はいい。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not know about others, but I will go.”?
+          options:
+            - text: ほかの人にともかく、私は行く。
+            - text: ほかの人とともかく、私は行く。
+            - text: ほかの人はともかく、私は行く。
+            - text: ほかの人よりともかく、私は行く。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether it is delicious or not, it is healthy.”?
+          options:
+            - text: おいしいかどうかともかくは、体にはいい。
+            - text: おいしいかどうかのともかく、体にはいい。
+            - text: おいしいかどうがともかく、体にはいい。
+            - text: おいしいかどうかはともかく、体にはいい。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「結果はともかく、よく頑張った。」mean?
+          options:
+            - text: The result was bad, because you did not try.
+            - text: You worked hard for the result only.
+            - text: Never mind the result, you did your best.
+            - text: The result will come later.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「冗談はともかく、仕事をしよう。」mean?
+          options:
+            - text: Let us tell more jokes.
+            - text: The work is a joke.
+            - text: I do not understand the joke.
+            - text: Joking aside, let us work.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「顔はともかく、性格がいい。」mean?
+          options:
+            - text: They have good looks but a bad character.
+            - text: Their looks and character are both bad.
+            - text: Their character shows in their looks.
+            - text: Never mind their looks, they have a good character.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does はともかく do with A?
+          options:
+            - text: says that A is the most important
+            - text: says that A caused B
+            - text: leaves it for now, because B matters more
+            - text: says that A will never happen
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: はもちろん
+            - text: は別として
+            - text: に限って
+            - text: をはじめ
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「ともかく、行ってみよう」at the start different?
+          options:
+            - text: It means “setting us aside”.
+            - text: It means “anyway”.
+            - text: It means “together”.
+            - text: It means “never”.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks about a cheap, ugly but strong bag. What do you say?
+          options:
+            - text: 形に限って、丈夫だよ。
+            - text: 形はともかく、丈夫だよ。
+            - text: 形からして、丈夫だよ。
+            - text: 形のおかげで、丈夫だよ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Setting the weather aside, the trip was fun. (use 天気)
+          before: ''
+          after: はともかく、旅行は楽しかった。
+          accept:
+            - text: 天気
+            - text: てんき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I do not know about you, but I do not like it. (use 君)
+          before: ''
+          after: はともかく、私は好きではない。
+          accept:
+            - text: 君
+            - text: きみ
+            - text: あなた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Never mind the taste, it has a nice shape.
+          before: 味
+          after: 、形はいい。
+          accept:
+            - text: はともかく
+            - text: は別として
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Whether we win or not, let us try. (use どうか)
+          before: 勝てるか
+          after: はともかく、やってみよう。
+          accept:
+            - text: どうか
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Never mind the past, think of the future. (use 過去)
+          before: ''
+          after: はともかく、これからのことを考えよう。
+          accept:
+            - text: 過去
+            - text: かこ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Children aside, adults should know it. (use 子供)
+          before: ''
+          after: はともかく、大人は知っているべきだ。
+          accept:
+            - text: 子供
+            - text: こども
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Never mind the color, it is easy to use. (use 色)
+          before: ''
+          after: はともかく、使いやすい。
+          accept:
+            - text: 色
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Summer aside, winter is hard here. (use 夏)
+          before: ''
+          after: はともかく、ここの冬は大変だ。
+          accept:
+            - text: 夏
+            - text: なつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Never mind the reason, you must apologize.
+          answer:
+            text: 理由はともかく謝るべきだ。
+            tiles:
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともかく
+                base: ともかく
+                reading: ともかく
+              - surface: 謝る
+                base: 謝る
+                reading: あやまる
+                item: ja:word:謝る:あやまる
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Setting money aside, I have no time.
+          answer:
+            text: お金はともかく時間がない。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともかく
+                base: ともかく
+                reading: ともかく
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Weekdays aside, it is crowded on Sundays.
+          answer:
+            text: 平日はともかく日曜日は混んでいる。
+            tiles:
+              - surface: 平日
+                base: 平日
+                reading: へいじつ
+                item: ja:word:平日:へいじつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともかく
+                base: ともかく
+                reading: ともかく
+              - surface: 日曜日
+                base: 日曜日
+                reading: にちようび
+                item: ja:word:日曜日:にちようび
+              - surface: は
+                base: は
+                reading: は
+              - surface: 混んでいる
+                base: 混む
+                reading: こんでいる
+                item: ja:word:込む:こむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Never mind the name, I remember the face.
+          answer:
+            text: 名前はともかく顔は覚えている。
+            tiles:
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともかく
+                base: ともかく
+                reading: ともかく
+              - surface: 顔
+                base: 顔
+                reading: かお
+                item: ja:word:顔:かお
+              - surface: は
+                base: は
+                reading: は
+              - surface: 覚えている
+                base: 覚える
+                reading: おぼえている
+                item: ja:word:覚える:おぼえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: True or not, it is a good story.
+          answer:
+            text: 本当かどうかはともかくいい話だ。
+            tiles:
+              - surface: 本当
+                base: 本当
+                reading: ほんとう
+                item: ja:word:ほんとう:ほんとう
+              - surface: か
+                base: か
+                reading: か
+              - surface: どう
+                base: どう
+                reading: どう
+                item: ja:word:どう:どう
+              - surface: か
+                base: か
+                reading: か
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともかく
+                base: ともかく
+                reading: ともかく
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n2:shapes-and-lines:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:shapes-and-lines:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 灰色
+              match: gray
+              item: ja:word:灰色:はいいろ
+            - term: 茶色い
+              match: brown
+              item: ja:word:茶色い:ちゃいろい
+            - term: ピンク
+              match: pink
+              item: ja:word:ピンク:ピンク
+            - term: 真っ白
+              match: pure white
+              item: ja:word:真っ白:まっしろ
+            - term: 真っ黒
+              match: pitch-black
+              item: ja:word:真っ黒:まっくろ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: How many sides does a 三角 have?
+          options:
+            - text: four
+            - text: five
+            - text: three
+            - text: none
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What is the 直径 of a circle?
+          options:
+            - text: the line across it through the middle
+            - text: the line around it
+            - text: half of the line across it
+            - text: the middle point
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真っ青
+              match: deep blue
+              item: ja:word:真っ青:まっさお
+            - term: 濡らす
+              match: to wet
+              item: ja:word:濡らす:ぬらす
+            - term: 点々
+              match: here and there, dots
+              item: ja:word:点々:てんてん
+            - term: カラー
+              match: color (borrowed word)
+              item: ja:word:カラー:カラー
+            - term: 絵の具
+              match: paints
+              item: ja:word:絵の具:えのぐ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「道が凸凹している。」mean?
+          options:
+            - text: The road is bumpy.
+            - text: The road is straight.
+            - text: The road is wide.
+            - text: The road is wet.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please draw a straight line with a ruler.
+          before: 定規で
+          after: を引いてください。
+          accept:
+            - text: 直線
+            - text: ちょくせん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 写生
+              match: sketching from life
+              item: ja:word:写生:しゃせい
+            - term: 墨
+              match: ink (for a brush)
+              item: ja:word:墨:すみ
+            - term: 縮れる
+              match: to be wavy, to be frizzy
+              item: ja:word:縮れる:ちぢれる
+            - term: 透明
+              match: transparent
+              item: ja:word:透明:とうめい
+            - term: 透き通る
+              match: to be see-through
+              item: ja:word:透き通る:すきとおる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I opened the box and looked at the contents.
+          before: 箱を開けて、
+          after: を見た。
+          accept:
+            - text: 中身
+            - text: なかみ
+            - text: 中味
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When it comes to math, he is the best.
+          before: 数学
+          after: 、彼が一番だ。
+          accept:
+            - text: にかけては
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歯磨き
+              match: toothbrushing
+              item: ja:word:歯磨き:はみがき
+            - term: 鈍い
+              match: dull
+              item: ja:word:鈍い:にぶい
+            - term: 濃度
+              match: concentration (of a liquid)
+              item: ja:word:濃度:のうど
+            - term: 薄める
+              match: to thin with water
+              item: ja:word:薄める:うすめる
+            - term: 混ざる
+              match: to be mixed
+              item: ja:word:混ざる:まざる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Never mind the price, it is good.
+          before: ねだん
+          after: 、いい物だ。
+          accept:
+            - text: はともかく
+            - text: は別として
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bank is diagonally across from the station.
+          answer:
+            text: 銀行は駅の斜め前にある。
+            tiles:
+              - surface: 銀行
+                base: 銀行
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 斜め
+                base: 斜め
+                reading: ななめ
+                item: ja:word:斜め:ななめ
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 混じる
+              match: to be mixed in
+              item: ja:word:混じる:まじる
+            - term: 混ぜる
+              match: to mix
+              item: ja:word:混ぜる:まぜる
+            - term: 映す
+              match: to reflect, to project
+              item: ja:word:映す:うつす
+            - term: 日の出
+              match: sunrise
+              item: ja:word:日の出:ひので
+            - term: 日の入り
+              match: sunset
+              item: ja:word:日の入り:ひのいり
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The top of this pencil is pointed.
+          answer:
+            text: この鉛筆の先はとがっている。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 鉛筆
+                base: 鉛筆
+                reading: えんぴつ
+                item: ja:word:鉛筆:えんぴつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 先
+                base: 先
+                reading: さき
+                item: ja:word:先:さき
+              - surface: は
+                base: は
+                reading: は
+              - surface: とがっている
+                base: とがる
+                reading: とがっている
+                item: ja:word:とがる:とがる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “right angle”?
+          answerLanguage: target
+          accept:
+            - text: 直角
+            - text: ちょっかく

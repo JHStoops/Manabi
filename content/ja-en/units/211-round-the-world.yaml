@@ -1,0 +1,1180 @@
+# N2 unit 39 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:round-the-world
+section: ja-en:n2-3
+title: Round the world
+status: published
+lessons:
+  - key: ja-en:n2:round-the-world:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:関東:かんとう
+      - ja:word:関西:かんさい
+      - ja:word:東洋:とうよう
+      - ja:word:欧米:おうべい
+      - ja:word:南米:なんべい
+      - ja:word:南極:なんきょく
+      - ja:word:北極:ほっきょく
+      - ja:word:隙間:すきま
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 四季
+              match: the four seasons
+              item: ja:word:四季:しき
+            - term: シーズン
+              match: season (sports, travel)
+              item: ja:word:シーズン:シーズン
+            - term: 上旬
+              match: first ten days of a month
+              item: ja:word:上旬:じょうじゅん
+            - term: 中旬
+              match: middle ten days of a month
+              item: ja:word:中旬:ちゅうじゅん
+            - term: 下旬
+              match: last ten days of a month
+              item: ja:word:下旬:げじゅん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 涼む
+              match: to cool oneself
+              item: ja:word:涼む:すずむ
+            - term: 凍える
+              match: to be frozen
+              item: ja:word:凍える:こごえる
+            - term: 湿気
+              match: moisture, damp
+              item: ja:word:湿気:しっけ
+            - term: 湿度
+              match: humidity
+              item: ja:word:湿度:しつど
+            - term: 暖まる
+              match: to warm up
+              item: ja:word:暖まる:あたたまる
+  - key: ja-en:n2:round-the-world:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:赤道:せきどう
+      - ja:word:緯度:いど
+      - ja:word:経度:けいど
+      - ja:word:温帯:おんたい
+      - ja:word:寒帯:かんたい
+      - ja:word:諸国:しょこく
+      - ja:word:東西:とうざい
+      - ja:word:帰す:かえす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 初旬
+              match: beginning of a month
+              item: ja:word:初旬:しょじゅん
+            - term: さわやか
+              match: fresh, refreshing
+              item: ja:word:さわやか:さわやか
+            - term: 断水
+              match: water outage
+              item: ja:word:断水:だんすい
+            - term: 快晴
+              match: clear sky
+              item: ja:word:快晴:かいせい
+            - term: 日差し
+              match: sunlight
+              item: ja:word:日差し:ひざし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暖める
+              match: to warm (something)
+              item: ja:word:暖める:あたためる
+            - term: 扇ぐ
+              match: to fan
+              item: ja:word:扇ぐ:あおぐ
+            - term: アイデア
+              match: idea
+              item: ja:word:アイデア:アイデア
+            - term: 工夫
+              match: clever way, device
+              item: ja:word:工夫:くふう
+            - term: 名案
+              match: great idea
+              item: ja:word:名案:めいあん
+  - key: ja-en:n2:round-the-world:to-narande
+    type: grammar
+    title: 'Alongside, as well as: と並んで'
+    status: published
+    items:
+      - ja:grammar:to-narande
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Alongside soccer, baseball is popular.”?
+          options:
+            - text: サッカーを並んで、野球も人気がある。
+            - text: サッカーに並べて、野球も人気がある。
+            - text: サッカーと並んで、野球も人気がある。
+            - text: サッカーが並んで、野球も人気がある。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Kyoto, as well as Nara, is known for its old temples.”?
+          options:
+            - text: 京都は奈良の並んで、古い寺で有名だ。
+            - text: 京都は奈良と並んで、古い寺で有名だ。
+            - text: 京都は奈良へ並んで、古い寺で有名だ。
+            - text: 京都は奈良を並び、古い寺で有名だ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They sat side by side with me.”?
+          options:
+            - text: 彼は私を並んで座った。
+            - text: 彼は私が並んで座った。
+            - text: 彼は私の並んで座った。
+            - text: 彼は私と並んで座った。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼は兄と並んで、頭がいい。」mean?
+          options:
+            - text: They are standing in a line with a clever man.
+            - text: They are not as clever as their older brother.
+            - text: They taught their older brother.
+            - text: They are as clever as their older brother.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「日本と並んで、韓国も車の輸出が多い。」mean?
+          options:
+            - text: Korea exports more cars to Japan.
+            - text: Unlike Japan, Korea exports no cars.
+            - text: Japan is next to Korea on the map.
+            - text: Like Japan, Korea exports many cars.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「医学と並んで法律を学ぶ人が多い。」mean?
+          options:
+            - text: Many people stop medicine to study law.
+            - text: Few people study law.
+            - text: Law is better than medicine.
+            - text: Many people study law, just as they do medicine.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does と並んで say about the two things?
+          options:
+            - text: One is much worse.
+            - text: They fight each other.
+            - text: One comes from the other.
+            - text: They are on the same level.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which particle comes before 並んで?
+          options:
+            - text: と
+            - text: を
+            - text: の
+            - text: へ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the everyday meaning of 並ぶ?
+          options:
+            - text: to sit down
+            - text: to stand in a line
+            - text: to learn
+            - text: to buy
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say it before a noun?
+          options:
+            - text: と並んでの
+            - text: と並ぶ
+            - text: と並べに
+            - text: と並びを
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They are good at math, as well as English. (use 英語)
+          before: ''
+          after: と並んで、数学も得意だ。
+          accept:
+            - text: 英語
+            - text: えいご
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Alongside the sea, the mountains are popular.
+          before: 海と
+          after: 、山も人気がある。
+          accept:
+            - text: 並んで
+            - text: ならんで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a great city, alongside London. (use ロンドン)
+          before: ここは
+          after: と並ぶ大きな町だ。
+          accept:
+            - text: ロンドン
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Tea, as well as coffee, is drunk a lot. (use コーヒー)
+          before: ''
+          after: と並んで、お茶もよく飲まれる。
+          accept:
+            - text: コーヒー
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are a great writer, alongside Soseki.
+          before: 彼は漱石
+          after: 並ぶ作家だ。
+          accept:
+            - text: と
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The two walked side by side. (use 並ぶ)
+          before: 二人は
+          after: 歩いた。
+          accept:
+            - text: 並んで
+            - text: ならんで
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Food matters as much as sleep. (use 睡眠)
+          before: ''
+          after: と並んで、食事も大切だ。
+          accept:
+            - text: 睡眠
+            - text: すいみん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Gold, as well as silver, is expensive. (use 銀)
+          before: ''
+          after: と並んで、金も高い。
+          accept:
+            - text: 銀
+            - text: ぎん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Alongside tennis, golf is popular.
+          answer:
+            text: テニスと並んでゴルフも人気がある。
+            tiles:
+              - surface: テニス
+                base: テニス
+                reading: てにす
+                item: ja:word:テニス:テニス
+              - surface: と
+                base: と
+                reading: と
+              - surface: 並んで
+                base: 並ぶ
+                reading: ならんで
+                item: ja:word:並ぶ:ならぶ
+              - surface: ゴルフ
+                base: ゴルフ
+                reading: ごるふ
+                item: ja:word:ゴルフ:ゴルフ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 人気
+                base: 人気
+                reading: にんき
+                item: ja:word:人気:にんき
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They stood side by side with the president.
+          answer:
+            text: 社長と並んで立った。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: と
+                base: と
+                reading: と
+              - surface: 並んで
+                base: 並ぶ
+                reading: ならんで
+                item: ja:word:並ぶ:ならぶ
+              - surface: 立った
+                base: 立つ
+                reading: たった
+                item: ja:word:立つ:たつ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are a great singer, like their mother.
+          answer:
+            text: 彼女は母と並んで偉い歌手だ。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: と
+                base: と
+                reading: と
+              - surface: 並んで
+                base: 並ぶ
+                reading: ならんで
+                item: ja:word:並ぶ:ならぶ
+              - surface: 偉い
+                base: 偉い
+                reading: えらい
+                item: ja:word:偉い:えらい
+              - surface: 歌手
+                base: 歌手
+                reading: かしゅ
+                item: ja:word:歌手:かしゅ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: English is important, as well as math.
+          answer:
+            text: 数学と並んで英語も大切だ。
+            tiles:
+              - surface: 数学
+                base: 数学
+                reading: すうがく
+                item: ja:word:数学:すうがく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 並んで
+                base: 並ぶ
+                reading: ならんで
+                item: ja:word:並ぶ:ならぶ
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: も
+                base: も
+                reading: も
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This mountain is famous, like Mount Fuji.
+          answer:
+            text: この山は富士山と並んで有名だ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 富士山
+                base: 富士山
+                reading: ふじさん
+                item: ja:word:富士山:ふじさん
+              - surface: と
+                base: と
+                reading: と
+              - surface: 並んで
+                base: 並ぶ
+                reading: ならんで
+                item: ja:word:並ぶ:ならぶ
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:round-the-world:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:南北:なんぼく
+      - ja:word:各地:かくち
+      - ja:word:地点:ちてん
+      - ja:word:境界:きょうかい
+      - ja:word:区域:くいき
+      - ja:word:移転:いてん
+      - ja:word:外部:がいぶ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 日陰
+              match: shade
+              item: ja:word:日陰:ひかげ
+            - term: 日当たり
+              match: exposure to the sun
+              item: ja:word:日当たり:ひあたり
+            - term: 夕立
+              match: evening shower
+              item: ja:word:夕立:ゆうだち
+            - term: 吹雪
+              match: snowstorm
+              item: ja:word:吹雪:ふぶき
+            - term: 虹
+              match: rainbow
+              item: ja:word:虹:にじ
+  - key: ja-en:n2:round-the-world:kanji-1
+    type: kanji
+    title: Kanji 欧 区 境 移 諸
+    status: published
+    items:
+      - ja:kanji:欧
+      - ja:kanji:区
+      - ja:kanji:境
+      - ja:kanji:移
+      - ja:kanji:諸
+  - key: ja-en:n2:round-the-world:wo-hete
+    type: grammar
+    title: 'Via, after going through: を経て'
+    status: published
+    items:
+      - ja:grammar:wo-hete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They went to London via Paris.”?
+          options:
+            - text: パリを経てロンドンへ行った。
+            - text: パリに経てロンドンへ行った。
+            - text: パリが経てロンドンへ行った。
+            - text: パリで経るロンドンへ行った。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “After many hardships, they succeeded.”?
+          options:
+            - text: 多くの苦労を経て、成功した。
+            - text: 多くの苦労が経て、成功した。
+            - text: 多くの苦労へ経て、成功した。
+            - text: 多くの苦労と経って、成功した。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “After three years, the bridge was finished.”?
+          options:
+            - text: 三年の経て、橋が完成した。
+            - text: 三年に経て、橋が完成した。
+            - text: 三年を経て、橋が完成した。
+            - text: 三年も経るて、橋が完成した。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「会議を経て決まった。」mean?
+          options:
+            - text: It was decided without a meeting.
+            - text: The meeting was decided.
+            - text: It was decided after going through a meeting.
+            - text: They decided to stop the meetings.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「教師を経て、作家になった。」mean?
+          options:
+            - text: They became a writer thanks to a teacher.
+            - text: They were a teacher first, and then became a writer.
+            - text: They are a writer and will be a teacher.
+            - text: They write about teachers.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「長い年月を経て、町は変わった。」mean?
+          options:
+            - text: The town changed in one night.
+            - text: The town has not changed for years.
+            - text: The town will change in many years.
+            - text: Over many years, the town changed.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What can come before を経て?
+          options:
+            - text: a place, a time or a stage
+            - text: only a person
+            - text: only a verb
+            - text: only an adjective
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you read 経て here?
+          options:
+            - text: たて
+            - text: けいて
+            - text: へて
+            - text: へりて
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「時間がたつ (経つ)」different?
+          options:
+            - text: It says that time passes.
+            - text: It says that one goes through a place.
+            - text: It says that one meets time.
+            - text: It is not a verb.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is the everyday way to say it for a place?
+          options:
+            - text: を抜いて
+            - text: を除いて
+            - text: を通って
+            - text: を込めて
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I went to Osaka via Nagoya. (use 名古屋)
+          before: ''
+          after: を経て、大阪に行った。
+          accept:
+            - text: 名古屋
+            - text: なごや
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: After the test, you can join the company. (use 試験)
+          before: ''
+          after: を経て、入社できる。
+          accept:
+            - text: 試験
+            - text: しけん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: After ten years, they met again.
+          before: 十年
+          after: 、二人はまた会った。
+          accept:
+            - text: を経て
+            - text: をへて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: After a lot of practice, they won. (use 練習)
+          before: 厳しい
+          after: を経て、優勝した。
+          accept:
+            - text: 練習
+            - text: れんしゅう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They became president after being head of a department. (use 部長)
+          before: 彼は
+          after: を経て、社長になった。
+          accept:
+            - text: 部長
+            - text: ぶちょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The two got married after a long relationship. (use 付き合い)
+          before: 長い
+          after: を経て、二人は結婚した。
+          accept:
+            - text: 付き合い
+            - text: つきあい
+            - text: 交際
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: After the war, the country became rich. (use 戦争)
+          before: ''
+          after: を経て、国は豊かになった。
+          accept:
+            - text: 戦争
+            - text: せんそう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This custom has lasted over a hundred years.
+          before: 百年を
+          after: 、この習慣は続いている。
+          accept:
+            - text: 経て
+            - text: へて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The ship goes to India via Singapore.
+          answer:
+            text: 船はシンガポールを経てインドへ行く。
+            tiles:
+              - surface: 船
+                base: 船
+                reading: ふね
+                item: ja:word:船:ふね
+              - surface: は
+                base: は
+                reading: は
+              - surface: シンガポール
+                base: シンガポール
+                reading: しんがぽーる
+              - surface: を
+                base: を
+                reading: を
+              - surface: 経て
+                base: 経る
+                reading: へて
+              - surface: インド
+                base: インド
+                reading: いんど
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: After several stages, the plan was finished.
+          answer:
+            text: いくつかの段階を経て計画ができた。
+            tiles:
+              - surface: いくつ
+                base: いくつ
+                reading: いくつ
+                item: ja:word:いくつ:いくつ
+              - surface: か
+                base: か
+                reading: か
+              - surface: の
+                base: の
+                reading: の
+              - surface: 段階
+                base: 段階
+                reading: だんかい
+                item: ja:word:段階:だんかい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 経て
+                base: 経る
+                reading: へて
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: が
+                base: が
+                reading: が
+              - surface: できた
+                base: できる
+                reading: できた
+                item: ja:word:できる:できる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: After the operation, they got well.
+          answer:
+            text: 手術を経て元気になった。
+            tiles:
+              - surface: 手術
+                base: 手術
+                reading: しゅじゅつ
+                item: ja:word:手術:しゅじゅつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 経て
+                base: 経る
+                reading: へて
+              - surface: 元気
+                base: 元気
+                reading: げんき
+                item: ja:word:元気:げんき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: After much thought, I decided it.
+          answer:
+            text: 多くの考えを経て決めた。
+            tiles:
+              - surface: 多く
+                base: 多く
+                reading: おおく
+                item: ja:word:多く:おおく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 考え
+                base: 考え
+                reading: かんがえ
+                item: ja:word:考え:かんがえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 経て
+                base: 経る
+                reading: へて
+              - surface: 決めた
+                base: 決める
+                reading: きめた
+                item: ja:word:決める:きめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: After forty years, the picture came back.
+          answer:
+            text: 四十年を経て絵が戻ってきた。
+            tiles:
+              - surface: 四十年
+                base: 四十年
+                reading: よんじゅうねん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 経て
+                base: 経る
+                reading: へて
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: が
+                base: が
+                reading: が
+              - surface: 戻ってきた
+                base: 戻る
+                reading: もどってきた
+                item: ja:word:戻る:もどる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:round-the-world:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:round-the-world:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 杉
+              match: Japanese cedar
+              item: ja:word:杉:すぎ
+            - term: 竹
+              match: bamboo
+              item: ja:word:竹:たけ
+            - term: 紅葉
+              match: maple
+              item: ja:word:紅葉:もみじ
+            - term: ばら
+              match: rose
+              item: ja:word:ばら:ばら
+            - term: 生け花
+              match: flower arranging
+              item: ja:word:生け花:いけばな
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where is it the hottest?
+          options:
+            - text: near the 赤道
+            - text: near the 南極
+            - text: near the 北極
+            - text: in the 寒帯
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where is Osaka?
+          options:
+            - text: 関東
+            - text: 欧米
+            - text: 関西
+            - text: 南米
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「各地」mean?
+          options:
+            - text: every area
+            - text: one spot
+            - text: the outside
+            - text: a border
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 紅葉
+              match: autumn leaves
+              item: ja:word:紅葉:こうよう
+            - term: 園芸
+              match: gardening
+              item: ja:word:園芸:えんげい
+            - term: 芯
+              match: core
+              item: ja:word:芯:しん
+            - term: 茂る
+              match: to grow thick
+              item: ja:word:茂る:しげる
+            - term: しぼむ
+              match: to wilt
+              item: ja:word:しぼむ:しぼむ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Cold air comes in through the gap in the window.
+          before: 窓の
+          after: から冷たい空気が入る。
+          accept:
+            - text: 隙間
+            - text: すきま
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This river is the border between the two towns.
+          before: この川は二つの町の
+          after: だ。
+          accept:
+            - text: 境界
+            - text: きょうかい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I came home via Paris.
+          before: パリ
+          after: 帰った。
+          accept:
+            - text: を経て
+            - text: をへて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 散る
+              match: to fall (petals), to scatter
+              item: ja:word:散る:ちる
+            - term: 散らす
+              match: to scatter (something)
+              item: ja:word:散らす:ちらす
+            - term: 大木
+              match: big tree
+              item: ja:word:大木:たいぼく
+            - term: 削る
+              match: to shave, to sharpen
+              item: ja:word:削る:けずる
+            - term: 撒く
+              match: to scatter, to sprinkle
+              item: ja:word:撒く:まく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Alongside baseball, soccer is popular.
+          before: 野球
+          after: 、サッカーも人気がある。
+          accept:
+            - text: と並んで
+            - text: とならんで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not tell people outside about this.
+          answer:
+            text: このことは外部の人に話すな。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 外部
+                base: 外部
+                reading: がいぶ
+                item: ja:word:外部:がいぶ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 話す
+                base: 話す
+                reading: はなす
+                item: ja:word:話す:はなす
+              - surface: な
+                base: な
+                reading: な
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 温室
+              match: greenhouse
+              item: ja:word:温室:おんしつ
+            - term: 匂う
+              match: to smell
+              item: ja:word:匂う:におう
+            - term: 干す
+              match: to dry (in the sun)
+              item: ja:word:干す:ほす
+            - term: こする
+              match: to rub
+              item: ja:word:こする:こする
+            - term: 刻む
+              match: to chop, to carve
+              item: ja:word:刻む:きざむ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The office moved to another town.
+          answer:
+            text: 事務所はほかの町に移転した。
+            tiles:
+              - surface: 事務所
+                base: 事務所
+                reading: じむしょ
+                item: ja:word:事務所:じむしょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ほか
+                base: ほか
+                reading: ほか
+                item: ja:word:ほか:ほか
+              - surface: の
+                base: の
+                reading: の
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 移転した
+                base: 移転する
+                reading: いてんした
+                item: ja:word:移転:いてん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “the South Pole”?
+          answerLanguage: target
+          accept:
+            - text: 南極
+            - text: なんきょく

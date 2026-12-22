@@ -1,0 +1,1134 @@
+# N2 unit 40 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:sun-and-sky
+section: ja-en:n2-3
+title: Sun and sky
+status: published
+lessons:
+  - key: ja-en:n2:sun-and-sky:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:日の出:ひので
+      - ja:word:日の入り:ひのいり
+      - ja:word:三日月:みかづき
+      - ja:word:夕日:ゆうひ
+      - ja:word:明け方:あけがた
+      - ja:word:夜間:やかん
+      - ja:word:深夜:しんや
+      - ja:word:映る:うつる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 火山
+              match: volcano
+              item: ja:word:火山:かざん
+            - term: 噴火
+              match: eruption
+              item: ja:word:噴火:ふんか
+            - term: 火口
+              match: crater
+              item: ja:word:火口:かこう
+            - term: 溶岩
+              match: lava
+              item: ja:word:溶岩:ようがん
+            - term: 盆地
+              match: basin (land)
+              item: ja:word:盆地:ぼんち
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下る
+              match: to go down
+              item: ja:word:下る:くだる
+            - term: 地質
+              match: geology
+              item: ja:word:地質:ちしつ
+            - term: 地盤
+              match: the ground
+              item: ja:word:地盤:じばん
+            - term: 地帯
+              match: zone, belt
+              item: ja:word:地帯:ちたい
+            - term: 鉱物
+              match: mineral
+              item: ja:word:鉱物:こうぶつ
+  - key: ja-en:n2:sun-and-sky:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:光線:こうせん
+      - ja:word:照る:てる
+      - ja:word:照らす:てらす
+      - ja:word:まぶしい:まぶしい
+      - ja:word:望遠鏡:ぼうえんきょう
+      - ja:word:寝台:しんだい
+      - ja:word:ふさぐ:ふさぐ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 平野
+              match: plain (land)
+              item: ja:word:平野:へいや
+            - term: 山林
+              match: mountain forest
+              item: ja:word:山林:さんりん
+            - term: なだらか
+              match: gently sloping
+              item: ja:word:なだらか:なだらか
+            - term: 峠
+              match: mountain pass
+              item: ja:word:峠:とうげ
+            - term: ふもと
+              match: foot of a mountain
+              item: ja:word:ふもと:ふもと
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 炭鉱
+              match: coal mine
+              item: ja:word:炭鉱:たんこう
+            - term: 銅
+              match: copper
+              item: ja:word:銅:どう
+            - term: 緩い
+              match: loose, gentle
+              item: ja:word:緩い:ゆるい
+            - term: 四季
+              match: the four seasons
+              item: ja:word:四季:しき
+            - term: シーズン
+              match: season (sports, travel)
+              item: ja:word:シーズン:シーズン
+  - key: ja-en:n2:sun-and-sky:to-bakari-omotte-ita
+    type: grammar
+    title: 'Was convinced that: とばかり思っていた'
+    status: published
+    items:
+      - ja:grammar:to-bakari-omotte-ita
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I was convinced that they were a student.”?
+          options:
+            - text: 彼は学生をばかり思っていた。
+            - text: 彼は学生だばかりと思っていた。
+            - text: 彼は学生ばかりに思っていた。
+            - text: 彼は学生だとばかり思っていた。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I was sure that today was Sunday.”?
+          options:
+            - text: 今日は日曜日だとばかり思っていた。
+            - text: 今日は日曜日だとばかり思いたい。
+            - text: 今日は日曜日のとばかり思っていた。
+            - text: 今日は日曜日ばかりだと思うな。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I had been sure that you would come.”?
+          options:
+            - text: 君は来てとばかり思っていた。
+            - text: 君は来るとばかり思っていた。
+            - text: 君は来るをばかり思っていた。
+            - text: 君は来るばかりが思っていた。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「もう帰ったとばかり思っていた。」mean?
+          options:
+            - text: I thought only of going home.
+            - text: I was sure that you had gone home already.
+            - text: I thought that you should go home.
+            - text: I have just gone home.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「二人は夫婦だとばかり思っていた。」mean?
+          options:
+            - text: I was convinced that they were married.
+            - text: They thought only of getting married.
+            - text: I knew that they were married.
+            - text: They have just got married.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「試験は明日だとばかり思っていたのに。」tell you?
+          options:
+            - text: The test is tomorrow.
+            - text: The test is not tomorrow.
+            - text: There are only tests.
+            - text: The speaker likes tests.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Was the thought right?
+          options:
+            - text: No, it was wrong.
+            - text: Yes, it was right.
+            - text: It is not known yet.
+            - text: It was half right.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before とばかり?
+          options:
+            - text: the て-form
+            - text: the plain form
+            - text: the ます-stem
+            - text: a noun with の
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which tense does it use?
+          options:
+            - text: the future, 思うだろう
+            - text: the command, 思え
+            - text: the wish, 思いたい
+            - text: the past, 思っていた
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You see a friend whom you believed to be in Tokyo. What do you say?
+          options:
+            - text: 東京にいるとばかり思っていたよ。
+            - text: 東京にいるに違いないよ。
+            - text: 東京にいるかぎりだよ。
+            - text: 東京にいるつもりだよ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was sure that it was free. (use 無料)
+          before: ''
+          after: とばかり思っていた。
+          accept:
+            - text: 無料だ
+            - text: むりょうだ
+            - text: ただだ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was sure that they were older than me. (use 年上)
+          before: 彼は私より
+          after: とばかり思っていた。
+          accept:
+            - text: 年上だ
+            - text: としうえだ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was sure that I had locked it. (use かける)
+          before: かぎを
+          after: とばかり思っていた。
+          accept:
+            - text: かけた
+            - text: 掛けた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I was convinced that they knew.
+          before: 知っている
+          after: 思っていた。
+          accept:
+            - text: とばかり
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I was sure that I had failed. (use 落ちる)
+          before: 試験に
+          after: とばかり思っていた。
+          accept:
+            - text: 落ちた
+            - text: おちた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I was sure that the shop was open. (use 開いている)
+          before: 店は
+          after: とばかり思っていた。
+          accept:
+            - text: 開いている
+            - text: あいている
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I was sure that it was their car. (use 彼の車)
+          before: ''
+          after: とばかり思っていた。
+          accept:
+            - text: 彼の車だ
+            - text: かれのくるまだ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I was convinced that they hated me. (use 嫌われる)
+          before: 彼に
+          after: とばかり思っていた。
+          accept:
+            - text: 嫌われている
+            - text: きらわれている
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was sure that it was a lie.
+          answer:
+            text: うそだとばかり思っていた。
+            tiles:
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: 思っていた
+                base: 思う
+                reading: おもっていた
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I was sure that you were Japanese.
+          answer:
+            text: あなたは日本人だとばかり思っていた。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: は
+                base: は
+                reading: は
+              - surface: 日本人
+                base: 日本人
+                reading: にっぽんじん
+                item: ja:word:日本人:にほんじん
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: 思っていた
+                base: 思う
+                reading: おもっていた
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I was sure that they had died.
+          answer:
+            text: 彼は死んだとばかり思っていた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 死んだ
+                base: 死ぬ
+                reading: しんだ
+                item: ja:word:死ぬ:しぬ
+              - surface: と
+                base: と
+                reading: と
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: 思っていた
+                base: 思う
+                reading: おもっていた
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I was sure that the meeting was at three.
+          answer:
+            text: 会議は三時だとばかり思っていた。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三時
+                base: 三時
+                reading: さんじ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: 思っていた
+                base: 思う
+                reading: おもっていた
+                item: ja:word:思う:おもう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I was sure that you did not eat meat.
+          answer:
+            text: 肉は食べないとばかり思っていた。
+            tiles:
+              - surface: 肉
+                base: 肉
+                reading: にく
+                item: ja:word:肉:にく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べない
+                base: 食べる
+                reading: たべない
+                item: ja:word:食べる:たべる
+              - surface: と
+                base: と
+                reading: と
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: 思っていた
+                base: 思う
+                reading: おもっていた
+                item: ja:word:思う:おもう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:sun-and-sky:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:空中:くうちゅう
+      - ja:word:気圧:きあつ
+      - ja:word:静まる:しずまる
+      - ja:word:薄暗い:うすぐらい
+      - ja:word:真っ暗:まっくら
+      - ja:word:更ける:ふける
+      - ja:word:ふさがる:ふさがる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 険しい
+              match: steep
+              item: ja:word:険しい:けわしい
+            - term: 頂点
+              match: top, peak
+              item: ja:word:頂点:ちょうてん
+            - term: 滝
+              match: waterfall
+              item: ja:word:滝:たき
+            - term: 森林
+              match: forest
+              item: ja:word:森林:しんりん
+            - term: 岬
+              match: cape (land)
+              item: ja:word:岬:みさき
+  - key: ja-en:n2:sun-and-sky:kanji-1
+    type: kanji
+    title: Kanji 照 豊 章 薄
+    status: published
+    items:
+      - ja:kanji:照
+      - ja:kanji:豊
+      - ja:kanji:章
+      - ja:kanji:薄
+  - key: ja-en:n2:sun-and-sky:ba-sore-made
+    type: grammar
+    title: 'Then that is the end of it: ばそれまでだ'
+    status: published
+    items:
+      - ja:grammar:ba-sore-made
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you die, that is the end of it.”?
+          options:
+            - text: 死ぬばそれまでだ。
+            - text: 死んでばそれまでだ。
+            - text: 死ねばそれからだ。
+            - text: 死ねばそれまでだ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “However good the computer is, it is no use if it breaks.”?
+          options:
+            - text: どんなにいいパソコンでも、壊れるばそれまでだ。
+            - text: どんなにいいパソコンでも、壊れてそれまでだ。
+            - text: どんなにいいパソコンでも、壊れればここまでを。
+            - text: どんなにいいパソコンでも、壊れればそれまでだ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If we are found, it is all over.”?
+          options:
+            - text: 見つかってそれまでを。
+            - text: 見つかったらそれまでだ。
+            - text: 見つかりばそれまでだ。
+            - text: 見つかったそれまでだ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「負ければそれまでだ。」mean?
+          options:
+            - text: We have not lost until now.
+            - text: We will lose until then.
+            - text: If we lose, it is all over.
+            - text: We can lose as often as we like.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一度信用を失えばそれまでだ。」mean?
+          options:
+            - text: You can lose people's trust once.
+            - text: Once you lose people's trust, that is the end.
+            - text: You had their trust until then.
+            - text: You will soon get their trust back.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お金があっても、使わなければそれまでだ。」mean?
+          options:
+            - text: You have money until you spend it.
+            - text: If you have no money, you cannot spend it.
+            - text: You must not spend your money.
+            - text: Even if you have money, it is no use if you do not spend it.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does それまで say here?
+          options:
+            - text: Nothing more can be done.
+            - text: Everything starts there.
+            - text: It is until three o'clock.
+            - text: It is only a joke.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word often comes earlier in the sentence?
+          options:
+            - text: より
+            - text: ても
+            - text: こそ
+            - text: しか
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「それまで待ってください」different?
+          options:
+            - text: It means “it is all over”.
+            - text: It means “until then”.
+            - text: It means “even that”.
+            - text: It is the same pattern.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You want to warn a friend who drives too fast. What do you say?
+          options:
+            - text: 事故を起こせばそれまでだよ。
+            - text: 事故を起こすまでもないよ。
+            - text: 事故を起こせばいいのに。
+            - text: 事故を起こしたばかりだよ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it burns, that is the end of it. (use 燃える)
+          before: どんな絵も
+          after: それまでだ。
+          accept:
+            - text: 燃えれば
+            - text: もえれば
+            - text: 燃えたら
+            - text: 燃えてしまえば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you give up, it is all over. (use あきらめる)
+          before: ''
+          after: それまでだ。
+          accept:
+            - text: あきらめれば
+            - text: 諦めれば
+            - text: あきらめたら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you fall ill, that is the end of it. (use なる)
+          before: お金があっても、病気に
+          after: それまでだ。
+          accept:
+            - text: なれば
+            - text: なったら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If I am told no, that is that.
+          before: だめだと言われれば
+          after: 。
+          accept:
+            - text: それまでだ
+            - text: それまでです
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If it rains, it is all over. (use 降る)
+          before: 準備しても、雨が
+          after: それまでだ。
+          accept:
+            - text: 降れば
+            - text: ふれば
+            - text: 降ったら
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If we are not in time for this train, it is all over. (use 間に合わない)
+          before: この電車に
+          after: それまでだ。
+          accept:
+            - text: 間に合わなければ
+            - text: まにあわなければ
+            - text: 間に合わなかったら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If you do not use it, it is no good. (use 使う)
+          before: いい道具も、
+          after: それまでだ。
+          accept:
+            - text: 使わなければ
+            - text: つかわなければ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If they find out, it is all over. (use 知られる)
+          before: 彼に
+          after: それまでだ。
+          accept:
+            - text: 知られれば
+            - text: しられれば
+            - text: 知られたら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you forget it, that is that.
+          answer:
+            text: 覚えても忘れればそれまでだ。
+            tiles:
+              - surface: 覚えて
+                base: 覚える
+                reading: おぼえて
+                item: ja:word:覚える:おぼえる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 忘れれば
+                base: 忘れる
+                reading: わすれれば
+                item: ja:word:忘れる:わすれる
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you get caught, it is all over.
+          answer:
+            text: 捕まればそれまでだ。
+            tiles:
+              - surface: 捕まれば
+                base: 捕まる
+                reading: つかまれば
+                item: ja:word:捕まる:つかまる
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If they say no, that is the end of it.
+          answer:
+            text: 彼が断ればそれまでだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 断れば
+                base: 断る
+                reading: ことわれば
+                item: ja:word:断る:ことわる
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If you drop it, that is the end of it.
+          answer:
+            text: 落とせばそれまでだ。
+            tiles:
+              - surface: 落とせば
+                base: 落とす
+                reading: おとせば
+                item: ja:word:落とす:おとす
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Whatever we plan, it is no use without money.
+          answer:
+            text: 計画してもお金がなければそれまでだ。
+            tiles:
+              - surface: 計画して
+                base: 計画する
+                reading: けいかくして
+                item: ja:word:計画:けいかく
+              - surface: も
+                base: も
+                reading: も
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: が
+                base: が
+                reading: が
+              - surface: なければ
+                base: ない
+                reading: なければ
+                item: ja:word:ない:ない
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:sun-and-sky:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:sun-and-sky:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 関東
+              match: the Kanto region
+              item: ja:word:関東:かんとう
+            - term: 関西
+              match: the Kansai region
+              item: ja:word:関西:かんさい
+            - term: 東洋
+              match: the East
+              item: ja:word:東洋:とうよう
+            - term: 欧米
+              match: Europe and America
+              item: ja:word:欧米:おうべい
+            - term: 南米
+              match: South America
+              item: ja:word:南米:なんべい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: When is 明け方?
+          options:
+            - text: just after lunch
+            - text: when the sun goes down
+            - text: in the middle of the night
+            - text: just before the sun comes up
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you use to look at the stars?
+          options:
+            - text: 望遠鏡
+            - text: 寝台
+            - text: 気圧
+            - text: 光線
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 南極
+              match: the South Pole
+              item: ja:word:南極:なんきょく
+            - term: 北極
+              match: the North Pole
+              item: ja:word:北極:ほっきょく
+            - term: 隙間
+              match: gap
+              item: ja:word:隙間:すきま
+            - term: 赤道
+              match: equator
+              item: ja:word:赤道:せきどう
+            - term: 緯度
+              match: latitude
+              item: ja:word:緯度:いど
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「まぶしい」mean?
+          options:
+            - text: too bright for the eyes
+            - text: too dark to see
+            - text: too loud to hear
+            - text: too high to climb
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The moon lights up the road. (use 照らす)
+          before: 月が道を
+          after: いる。
+          accept:
+            - text: 照らして
+            - text: てらして
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 経度
+              match: longitude
+              item: ja:word:経度:けいど
+            - term: 温帯
+              match: temperate zone
+              item: ja:word:温帯:おんたい
+            - term: 寒帯
+              match: polar zone
+              item: ja:word:寒帯:かんたい
+            - term: 諸国
+              match: various countries
+              item: ja:word:諸国:しょこく
+            - term: 東西
+              match: east and west
+              item: ja:word:東西:とうざい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The mountain is reflected in the lake. (use 映る)
+          before: 湖に山が
+          after: いる。
+          accept:
+            - text: 映って
+            - text: うつって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was sure that it was a holiday.
+          before: 休みだ
+          after: 思っていた。
+          accept:
+            - text: とばかり
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 帰す
+              match: to send home
+              item: ja:word:帰す:かえす
+            - term: 南北
+              match: north and south
+              item: ja:word:南北:なんぼく
+            - term: 各地
+              match: every area
+              item: ja:word:各地:かくち
+            - term: 地点
+              match: spot, point
+              item: ja:word:地点:ちてん
+            - term: 境界
+              match: boundary
+              item: ja:word:境界:きょうかい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If it breaks, that is that. (use 壊れる)
+          before: ''
+          after: それまでだ。
+          accept:
+            - text: 壊れれば
+            - text: こわれれば
+            - text: 壊れたら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It was pitch-dark in the room.
+          answer:
+            text: 部屋の中は真っ暗だった。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 中
+                base: 中
+                reading: なか
+                item: ja:word:中:なか
+              - surface: は
+                base: は
+                reading: は
+              - surface: 真っ暗
+                base: 真っ暗
+                reading: まっくら
+                item: ja:word:真っ暗:まっくら
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 区域
+              match: area, zone
+              item: ja:word:区域:くいき
+            - term: 移転
+              match: moving (an office)
+              item: ja:word:移転:いてん
+            - term: 外部
+              match: the outside
+              item: ja:word:外部:がいぶ
+            - term: 杉
+              match: Japanese cedar
+              item: ja:word:杉:すぎ
+            - term: 竹
+              match: bamboo
+              item: ja:word:竹:たけ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got up to see the sunrise.
+          answer:
+            text: 日の出を見るために起きた。
+            tiles:
+              - surface: 日の出
+                base: 日の出
+                reading: ひので
+                item: ja:word:日の出:ひので
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見る
+                base: 見る
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: に
+                base: に
+                reading: に
+              - surface: 起きた
+                base: 起きる
+                reading: おきた
+                item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “crescent moon”?
+          answerLanguage: target
+          accept:
+            - text: 三日月
+            - text: みかづき

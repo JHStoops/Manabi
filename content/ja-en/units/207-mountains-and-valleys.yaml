@@ -1,0 +1,1189 @@
+# N2 unit 35 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:mountains-and-valleys
+section: ja-en:n2-3
+title: Mountains and valleys
+status: published
+lessons:
+  - key: ja-en:n2:mountains-and-valleys:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:火山:かざん
+      - ja:word:噴火:ふんか
+      - ja:word:火口:かこう
+      - ja:word:溶岩:ようがん
+      - ja:word:盆地:ぼんち
+      - ja:word:平野:へいや
+      - ja:word:山林:さんりん
+      - ja:word:なだらか:なだらか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 敬語
+              match: polite language
+              item: ja:word:敬語:けいご
+            - term: 言葉遣い
+              match: way of speaking
+              item: ja:word:言葉遣い:ことばづかい
+            - term: 方言
+              match: dialect
+              item: ja:word:方言:ほうげん
+            - term: アクセント
+              match: accent
+              item: ja:word:アクセント:アクセント
+            - term: 早口
+              match: fast talking
+              item: ja:word:早口:はやくち
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 承る
+              match: to hear, to receive (humble)
+              item: ja:word:承る:うけたまわる
+            - term: 存じる
+              match: to know (humble)
+              item: ja:word:存じる:ぞんじる
+            - term: 恐縮
+              match: feeling obliged
+              item: ja:word:恐縮:きょうしゅく
+            - term: 請う
+              match: to ask for
+              item: ja:word:請う:こう
+            - term: ごらん
+              match: look, try
+              item: ja:word:ごらん:ごらん
+  - key: ja-en:n2:mountains-and-valleys:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:峠:とうげ
+      - ja:word:ふもと:ふもと
+      - ja:word:険しい:けわしい
+      - ja:word:頂点:ちょうてん
+      - ja:word:滝:たき
+      - ja:word:森林:しんりん
+      - ja:word:岬:みさき
+      - ja:word:下る:くだる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 用語
+              match: term
+              item: ja:word:用語:ようご
+            - term: 日本人
+              match: Japanese person
+              item: ja:word:日本人:にほんじん
+            - term: 筆記
+              match: taking notes, writing
+              item: ja:word:筆記:ひっき
+            - term: 五十音
+              match: the Japanese syllabary
+              item: ja:word:五十音:ごじゅうおん
+            - term: ローマ字
+              match: Roman letters
+              item: ja:word:ローマ字:ローマじ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 御中
+              match: Messrs. (on letters)
+              item: ja:word:御中:おんちゅう
+            - term: こうして
+              match: in this way
+              item: ja:word:こうして:こうして
+            - term: 形容詞
+              match: い-adjective
+              item: ja:word:形容詞:けいようし
+            - term: 形容動詞
+              match: な-adjective
+              item: ja:word:形容動詞:けいようどうし
+            - term: 副詞
+              match: adverb
+              item: ja:word:副詞:ふくし
+  - key: ja-en:n2:mountains-and-valleys:jou
+    type: grammar
+    title: 'From the standpoint of: 上'
+    status: published
+    items:
+      - ja:grammar:jou
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is not possible, legally.”?
+          options:
+            - text: 法律の上を、できない。
+            - text: 法律上に、できない。
+            - text: 上法律、できない。
+            - text: 法律上、できない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I stopped smoking for health reasons.”?
+          options:
+            - text: 健康上の理由で、たばこをやめた。
+            - text: 健康上が理由で、たばこをやめた。
+            - text: 健康の上に理由で、たばこをやめた。
+            - text: 健康上を理由で、たばこをやめた。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “By calculation, it is possible.”?
+          options:
+            - text: 計算上を可能だ。
+            - text: 計算なら上可能だ。
+            - text: 計算が上は可能だ。
+            - text: 計算上は可能だ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「仕事上の付き合い」mean?
+          options:
+            - text: a relationship better than work
+            - text: a friend who has no work
+            - text: a relationship through work
+            - text: work done on a desk
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「安全上、ここには入れません。」mean?
+          options:
+            - text: For safety reasons, you cannot go in here.
+            - text: It is safe to go in here.
+            - text: You can go up here safely.
+            - text: It is safer inside than outside.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「歴史上の人物」mean?
+          options:
+            - text: a person who studies history
+            - text: a history teacher
+            - text: a person older than history
+            - text: a person in history
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you read 上 here?
+          options:
+            - text: うえ
+            - text: じょう
+            - text: かみ
+            - text: あ
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes right before 上?
+          options:
+            - text: a verb in the て-form
+            - text: a noun
+            - text: an い-adjective
+            - text: a noun with の
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What do you add to use it before a noun?
+          options:
+            - text: の
+            - text: な
+            - text: を
+            - text: だ
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You cannot tell a customer something, because of your work rules. What do you say?
+          options:
+            - text: 規則上、お答えできません。
+            - text: 規則抜きで、お答えできません。
+            - text: 規則がてら、お答えできません。
+            - text: 規則のみならず、お答えできません。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: For educational reasons, it is not good. (use 教育)
+          before: ''
+          after: 上、よくない。
+          accept:
+            - text: 教育
+            - text: きょういく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: On the face of it, they look happy. (use 表面)
+          before: ''
+          after: 上は、幸せそうだ。
+          accept:
+            - text: 表面
+            - text: ひょうめん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There are problems with the economy. (from the standpoint of 経済)
+          before: 経済
+          after: 問題がある。
+          accept:
+            - text: 上の
+            - text: じょうの
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I met them through work. (use 仕事)
+          before: ''
+          after: 上、彼に会った。
+          accept:
+            - text: 仕事
+            - text: しごと
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: By the rules, you must wear a hat. (use 規則)
+          before: ''
+          after: 上、帽子をかぶらなければならない。
+          accept:
+            - text: 規則
+            - text: きそく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: On the calendar, it is spring already. (use カレンダー)
+          before: ''
+          after: 上は、もう春だ。
+          accept:
+            - text: カレンダー
+            - text: 暦
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is a mistake in grammar. (use 文法)
+          before: ''
+          after: 上の間違いだ。
+          accept:
+            - text: 文法
+            - text: ぶんぽう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: For convenience, I will call this A. (use 都合)
+          before: 都合
+          after: 、これをAと呼びます。
+          accept:
+            - text: 上
+            - text: じょう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is no problem with the law.
+          answer:
+            text: 法律上は問題がない。
+            tiles:
+              - surface: 法律上
+                base: 法律上
+                reading: ほうりつじょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They left the company for family reasons.
+          answer:
+            text: 家庭上の理由で会社をやめた。
+            tiles:
+              - surface: 家庭上
+                base: 家庭上
+                reading: かていじょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: やめた
+                base: やめる
+                reading: やめた
+                item: ja:word:止める:やめる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is the biggest earthquake in history.
+          answer:
+            text: 歴史上一番大きい地震だ。
+            tiles:
+              - surface: 歴史上
+                base: 歴史上
+                reading: れきしじょう
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 地震
+                base: 地震
+                reading: じしん
+                item: ja:word:地震:じしん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: By calculation, this plan is right.
+          answer:
+            text: 計算上はこの計画は正しい。
+            tiles:
+              - surface: 計算上
+                base: 計算上
+                reading: けいさんじょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 正しい
+                base: 正しい
+                reading: ただしい
+                item: ja:word:正しい:ただしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: For health reasons, I do not drink.
+          answer:
+            text: 健康上の理由で酒は飲まない。
+            tiles:
+              - surface: 健康上
+                base: 健康上
+                reading: けんこうじょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 酒
+                base: 酒
+                reading: さけ
+                item: ja:word:酒:さけ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 飲まない
+                base: 飲む
+                reading: のまない
+                item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:mountains-and-valleys:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:地質:ちしつ
+      - ja:word:地盤:じばん
+      - ja:word:地帯:ちたい
+      - ja:word:鉱物:こうぶつ
+      - ja:word:炭鉱:たんこう
+      - ja:word:銅:どう
+      - ja:word:緩い:ゆるい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 問答
+              match: questions and answers
+              item: ja:word:問答:もんどう
+            - term: 話し中
+              match: the line is busy
+              item: ja:word:話し中:はなしちゅう
+            - term: くれぐれも
+              match: sincerely, by all means
+              item: ja:word:くれぐれも:くれぐれも
+            - term: お辞儀
+              match: bow
+              item: ja:word:お辞儀:おじぎ
+            - term: 各々
+              match: each, respectively
+              item: ja:word:各々:おのおの
+  - key: ja-en:n2:mountains-and-valleys:kanji-1
+    type: kanji
+    title: Kanji 溶 鉱 銅 森 林
+    status: published
+    items:
+      - ja:kanji:溶
+      - ja:kanji:鉱
+      - ja:kanji:銅
+      - ja:kanji:森
+      - ja:kanji:林
+  - key: ja-en:n2:mountains-and-valleys:ni-ataru
+    type: grammar
+    title: 'Be equivalent to: にあたる'
+    status: published
+    items:
+      - ja:grammar:ni-ataru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This word corresponds to “hello” in English.”?
+          options:
+            - text: この言葉は英語の「hello」をあたる。
+            - text: この言葉は英語の「hello」があたる。
+            - text: この言葉は英語の「hello」へあたって。
+            - text: この言葉は英語の「hello」にあたる。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They are my cousin (that is their relation to me).”?
+          options:
+            - text: 彼女は私のいとこであたる。
+            - text: 彼女は私のいとこにあたる。
+            - text: 彼女は私のいとこをあたる。
+            - text: 彼女は私のいとことあたって。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “One dollar was worth 360 yen.”?
+          options:
+            - text: 一ドルは三百六十円をあたった。
+            - text: 一ドルは三百六十円があたった。
+            - text: 一ドルは三百六十円のあたった。
+            - text: 一ドルは三百六十円にあたった。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「来年は店ができて百年にあたる。」mean?
+          options:
+            - text: The shop is open for a hundred days.
+            - text: The shop will close in a hundred years.
+            - text: The shop opened this year.
+            - text: Next year is the hundredth year since the shop opened.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「それは法律違反にあたる。」mean?
+          options:
+            - text: That protects the law.
+            - text: That is a new law.
+            - text: That counts as breaking the law.
+            - text: That hits the person who breaks the law.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「国会にあたるもの」mean?
+          options:
+            - text: something that corresponds to the parliament
+            - text: something against the parliament
+            - text: someone in the parliament
+            - text: the road to the parliament
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does にあたる say?
+          options:
+            - text: A is the same as B in value or place.
+            - text: A is better than B.
+            - text: A hits B with a ball.
+            - text: A comes after B.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before にあたる?
+          options:
+            - text: a noun
+            - text: a verb in the て-form
+            - text: an adjective
+            - text: a sentence with から
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「ボールが頭に当たった」different?
+          options:
+            - text: It means that a ball is worth a head.
+            - text: It means that a ball is like a head.
+            - text: It is the same pattern.
+            - text: It means that a ball hit a head.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: に反する
+            - text: に限る
+            - text: を除く
+            - text: と同じだ
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The number three in this picture is my house.
+          before: この図の三番は私の家
+          after: 。
+          accept:
+            - text: にあたる
+            - text: に当たる
+            - text: に当たります
+            - text: にあたります
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are my uncle. (use おじ)
+          before: 彼は私の
+          after: にあたる。
+          accept:
+            - text: おじ
+            - text: 叔父
+            - text: 伯父
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Today is their birthday. (use 誕生日)
+          before: 今日は彼の
+          after: にあたる。
+          accept:
+            - text: 誕生日
+            - text: たんじょうび
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is worth one month's pay. (use 給料)
+          before: それは一か月の
+          after: にあたる。
+          accept:
+            - text: 給料
+            - text: きゅうりょう
+            - text: 月給
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Which word is “love” in Japanese?
+          before: 「love」に
+          after: 日本語は何ですか。
+          accept:
+            - text: あたる
+            - text: 当たる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This is about half of all the people. (use 半分)
+          before: これは全員の
+          after: にあたる。
+          accept:
+            - text: 半分
+            - text: はんぶん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This day is a Sunday. (use 日曜日)
+          before: この日は
+          after: にあたる。
+          accept:
+            - text: 日曜日
+            - text: にちようび
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It counts as rude. (use 失礼)
+          before: それは
+          after: にあたる。
+          accept:
+            - text: 失礼
+            - text: しつれい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This town corresponds to Kyoto.
+          answer:
+            text: この町は京都にあたる。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 京都
+                base: 京都
+                reading: きょうと
+              - surface: に
+                base: に
+                reading: に
+              - surface: あたる
+                base: あたる
+                reading: あたる
+                item: ja:word:当たる:あたる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: One year of a dog is about seven years of a person.
+          answer:
+            text: 犬の一年は人の七年にあたる。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 一年
+                base: 一年
+                reading: いちねん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: の
+                base: の
+                reading: の
+              - surface: 七年
+                base: 七年
+                reading: ななねん
+              - surface: に
+                base: に
+                reading: に
+              - surface: あたる
+                base: あたる
+                reading: あたる
+                item: ja:word:当たる:あたる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 1
+              - 6
+              - 3
+              - 0
+              - 5
+              - 2
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are my nephew.
+          answer:
+            text: 彼は私のおいにあたる。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: おい
+                base: おい
+                reading: おい
+                item: ja:word:老い:おい
+              - surface: に
+                base: に
+                reading: に
+              - surface: あたる
+                base: あたる
+                reading: あたる
+                item: ja:word:当たる:あたる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What is this word in English?
+          answer:
+            text: この言葉は英語の何にあたりますか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: は
+                base: は
+                reading: は
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: の
+                base: の
+                reading: の
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: に
+                base: に
+                reading: に
+              - surface: あたります
+                base: あたる
+                reading: あたります
+                item: ja:word:当たる:あたる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is one third of the whole.
+          answer:
+            text: それは全体の三分の一にあたる。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 全体
+                base: 全体
+                reading: ぜんたい
+                item: ja:word:全体:ぜんたい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 三分の
+                base: 三分の
+                reading: さんぶんの
+              - surface: 一
+                base: 一
+                reading: いち
+              - surface: に
+                base: に
+                reading: に
+              - surface: あたる
+                base: あたる
+                reading: あたる
+                item: ja:word:当たる:あたる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:mountains-and-valleys:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:mountains-and-valleys:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 四季
+              match: the four seasons
+              item: ja:word:四季:しき
+            - term: シーズン
+              match: season (sports, travel)
+              item: ja:word:シーズン:シーズン
+            - term: 上旬
+              match: first ten days of a month
+              item: ja:word:上旬:じょうじゅん
+            - term: 中旬
+              match: middle ten days of a month
+              item: ja:word:中旬:ちゅうじゅん
+            - term: 下旬
+              match: last ten days of a month
+              item: ja:word:下旬:げじゅん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What comes out of a volcano?
+          options:
+            - text: 溶岩
+            - text: 森林
+            - text: 岬
+            - text: 盆地
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「険しい道」mean?
+          options:
+            - text: a gentle path
+            - text: a short path
+            - text: a steep path
+            - text: a pretty path
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 初旬
+              match: beginning of a month
+              item: ja:word:初旬:しょじゅん
+            - term: さわやか
+              match: fresh, refreshing
+              item: ja:word:さわやか:さわやか
+            - term: 断水
+              match: water outage
+              item: ja:word:断水:だんすい
+            - term: 快晴
+              match: clear sky
+              item: ja:word:快晴:かいせい
+            - term: 日差し
+              match: sunlight
+              item: ja:word:日差し:ひざし
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is a 平野?
+          options:
+            - text: flat, wide land
+            - text: a high mountain
+            - text: a deep valley
+            - text: land in the sea
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a village at the foot of the mountain.
+          before: 山の
+          after: に村がある。
+          accept:
+            - text: ふもと
+            - text: 麓
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 日陰
+              match: shade
+              item: ja:word:日陰:ひかげ
+            - term: 日当たり
+              match: exposure to the sun
+              item: ja:word:日当たり:ひあたり
+            - term: 夕立
+              match: evening shower
+              item: ja:word:夕立:ゆうだち
+            - term: 吹雪
+              match: snowstorm
+              item: ja:word:吹雪:ふぶき
+            - term: 虹
+              match: rainbow
+              item: ja:word:虹:にじ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The screw is loose. (use 緩い)
+          before: ねじが
+          after: 。
+          accept:
+            - text: 緩い
+            - text: ゆるい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: For health reasons, I stopped.
+          before: 健康
+          after: 理由でやめた。
+          accept:
+            - text: 上の
+            - text: じょうの
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 涼む
+              match: to cool oneself
+              item: ja:word:涼む:すずむ
+            - term: 凍える
+              match: to be frozen
+              item: ja:word:凍える:こごえる
+            - term: 湿気
+              match: moisture, damp
+              item: ja:word:湿気:しっけ
+            - term: 湿度
+              match: humidity
+              item: ja:word:湿度:しつど
+            - term: 暖まる
+              match: to warm up
+              item: ja:word:暖まる:あたたまる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They are my cousin.
+          before: 彼は私のいとこ
+          after: 。
+          accept:
+            - text: にあたる
+            - text: に当たる
+            - text: にあたります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The waterfall is beautiful in autumn.
+          answer:
+            text: 滝は秋が美しい。
+            tiles:
+              - surface: 滝
+                base: 滝
+                reading: たき
+                item: ja:word:滝:たき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 秋
+                base: 秋
+                reading: あき
+                item: ja:word:秋:あき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暖める
+              match: to warm (something)
+              item: ja:word:暖める:あたためる
+            - term: 扇ぐ
+              match: to fan
+              item: ja:word:扇ぐ:あおぐ
+            - term: アイデア
+              match: idea
+              item: ja:word:アイデア:アイデア
+            - term: 工夫
+              match: clever way, device
+              item: ja:word:工夫:くふう
+            - term: 名案
+              match: great idea
+              item: ja:word:名案:めいあん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We go down the river by boat.
+          answer:
+            text: 船で川を下る。
+            tiles:
+              - surface: 船
+                base: 船
+                reading: ふね
+                item: ja:word:船:ふね
+              - surface: で
+                base: で
+                reading: で
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 下る
+                base: 下る
+                reading: くだる
+                item: ja:word:下る:くだる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “eruption”?
+          answerLanguage: target
+          accept:
+            - text: 噴火
+            - text: ふんか

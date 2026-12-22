@@ -1,0 +1,1122 @@
+# N2 unit 48 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:flash-and-noise
+section: ja-en:n2-3
+title: What was that noise?
+status: published
+lessons:
+  - key: ja-en:n2:flash-and-noise:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:サイレン:サイレン
+      - ja:word:雑音:ざつおん
+      - ja:word:響く:ひびく
+      - ja:word:響き:ひびき
+      - ja:word:騒がしい:さわがしい
+      - ja:word:騒々しい:そうぞうしい
+      - ja:word:やかましい:やかましい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 算数
+              match: arithmetic
+              item: ja:word:算数:さんすう
+            - term: 整数
+              match: whole number
+              item: ja:word:整数:せいすう
+            - term: 小数
+              match: decimal
+              item: ja:word:小数:しょうすう
+            - term: 分数
+              match: fraction
+              item: ja:word:分数:ぶんすう
+            - term: 偶数
+              match: even number
+              item: ja:word:偶数:ぐうすう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: イコール
+              match: equals
+              item: ja:word:イコール:イコール
+            - term: 面積
+              match: area (size)
+              item: ja:word:面積:めんせき
+            - term: 体積
+              match: volume
+              item: ja:word:体積:たいせき
+            - term: 容積
+              match: capacity
+              item: ja:word:容積:ようせき
+            - term: チョーク
+              match: chalk
+              item: ja:word:チョーク:チョーク
+  - key: ja-en:n2:flash-and-noise:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:鐘:かね
+      - ja:word:鈴:すず
+      - ja:word:スピーカー:スピーカー
+      - ja:word:鳴らす:ならす
+      - ja:word:大声:おおごえ
+      - ja:word:荒い:あらい
+      - ja:word:臨時:りんじ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き算
+              match: subtraction
+              item: ja:word:引き算:ひきざん
+            - term: 釣り合う
+              match: to balance
+              item: ja:word:釣り合う:つりあう
+            - term: かけ算
+              match: multiplication
+              item: ja:word:かけ算:かけざん
+            - term: 割り算
+              match: division
+              item: ja:word:割り算:わりざん
+            - term: 方程式
+              match: equation
+              item: ja:word:方程式:ほうていしき
+  - key: ja-en:n2:flash-and-noise:te-shou-ga-nai
+    type: grammar
+    title: 'Cannot help, terribly: てしょうがない'
+    status: published
+    items:
+      - ja:grammar:te-shou-ga-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am terribly thirsty.”?
+          options:
+            - text: のどが渇いてしょうがない。
+            - text: のどが渇くてしょうがない。
+            - text: のどが渇いたしょうがない。
+            - text: のどが渇きてしょうがない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am so sleepy that I cannot stand it.”?
+          options:
+            - text: 眠くてしょうがない。
+            - text: 眠いてしょうがない。
+            - text: 眠くしょうがない。
+            - text: 眠いでしょうがない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am terribly bored.”?
+          options:
+            - text: 退屈にしょうがない。
+            - text: 退屈でしょうがない。
+            - text: 退屈なしょうがない。
+            - text: 退屈くてしょうがない。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「会いたくてしょうがない。」mean?
+          options:
+            - text: I want to see them so badly.
+            - text: I do not want to see them.
+            - text: I cannot see them, so I gave up.
+            - text: It is no use to see them.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「気になってしょうがない。」mean?
+          options:
+            - text: I do not mind it at all.
+            - text: I cannot stop thinking about it.
+            - text: I forgot about it.
+            - text: It is no use to worry.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「隣の音がうるさくてしょうがない。」mean?
+          options:
+            - text: The noise next door has stopped.
+            - text: The noise next door is unbearable.
+            - text: I am sorry about the noise.
+            - text: There is no noise next door.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does てしょうがない say about a feeling?
+          options:
+            - text: It is weak.
+            - text: It is so strong that you cannot help it.
+            - text: It is over.
+            - text: It is only a joke.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Whose feeling is it, without らしい or ようだ?
+          options:
+            - text: the listener's
+            - text: a stranger's
+            - text: the speaker's
+            - text: nobody's
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: てたまらない
+            - text: てはいけない
+            - text: てもかまわない
+            - text: てからでないと
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is「しょうがない」alone different?
+          options:
+            - text: It means “I am happy”.
+            - text: It means “it cannot be helped”.
+            - text: It means “I want it”.
+            - text: It means “there is no ginger”.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am terribly hungry. (use すく)
+          before: おなかが
+          after: しょうがない。
+          accept:
+            - text: すいて
+            - text: 空いて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am so happy that I cannot help it. (use うれしい)
+          before: ''
+          after: しょうがない。
+          accept:
+            - text: うれしくて
+            - text: 嬉しくて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is terribly hot. (use 暑い)
+          before: ''
+          after: しょうがない。
+          accept:
+            - text: 暑くて
+            - text: あつくて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My tooth hurts terribly.
+          before: 歯が痛くて
+          after: 。
+          accept:
+            - text: しょうがない
+            - text: しょうがありません
+            - text: 仕方がない
+            - text: たまらない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am terribly worried about the result. (use 心配)
+          before: 結果が
+          after: しょうがない。
+          accept:
+            - text: 心配で
+            - text: しんぱいで
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want to go home so badly. (use 帰る)
+          before: 家に
+          after: しょうがない。
+          accept:
+            - text: 帰りたくて
+            - text: かえりたくて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I am so angry that I cannot help it. (use 腹が立つ)
+          before: 腹が
+          after: しょうがない。
+          accept:
+            - text: 立って
+            - text: たって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am terribly sad that the dog died. (use 悲しい)
+          before: 犬が死んで、
+          after: しょうがない。
+          accept:
+            - text: 悲しくて
+            - text: かなしくて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am terribly lonely without you.
+          answer:
+            text: 君がいなくて寂しくてしょうがない。
+            tiles:
+              - surface: 君
+                base: 君
+                reading: きみ
+                item: ja:word:君:きみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いなくて
+                base: いる
+                reading: いなくて
+                item: ja:word:居る:いる
+              - surface: 寂しくて
+                base: 寂しい
+                reading: さびしくて
+                item: ja:word:寂しい:さびしい
+              - surface: しょうが
+                base: しょうが
+                reading: しょうが
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I want a new car so badly.
+          answer:
+            text: 新しい車が欲しくてしょうがない。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: が
+                base: が
+                reading: が
+              - surface: 欲しくて
+                base: 欲しい
+                reading: ほしくて
+                item: ja:word:欲しい:ほしい
+              - surface: しょうが
+                base: しょうが
+                reading: しょうが
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The siren is terribly loud.
+          answer:
+            text: サイレンがうるさくてしょうがない。
+            tiles:
+              - surface: サイレン
+                base: サイレン
+                reading: さいれん
+                item: ja:word:サイレン:サイレン
+              - surface: が
+                base: が
+                reading: が
+              - surface: うるさくて
+                base: うるさい
+                reading: うるさくて
+                item: ja:word:煩い:うるさい
+              - surface: しょうが
+                base: しょうが
+                reading: しょうが
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am terribly tired after work.
+          answer:
+            text: 仕事の後は疲れてしょうがない。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: の
+                base: の
+                reading: の
+              - surface: 後
+                base: 後
+                reading: のち
+                item: ja:word:後:あと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 疲れて
+                base: 疲れる
+                reading: つかれて
+                item: ja:word:疲れる:つかれる
+              - surface: しょうが
+                base: しょうが
+                reading: しょうが
+              - surface: ない
+                base: ない
+                reading: ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I wanted to laugh so badly.
+          answer:
+            text: 笑いたくてしょうがなかった。
+            tiles:
+              - surface: 笑いたくて
+                base: 笑う
+                reading: わらいたくて
+                item: ja:word:笑う:わらう
+              - surface: しょうが
+                base: しょうが
+                reading: しょうが
+              - surface: なかった
+                base: ない
+                reading: なかった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n2:flash-and-noise:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:ぶつかる:ぶつかる
+      - ja:word:ぶつける:ぶつける
+      - ja:word:どっと:どっと
+      - ja:word:発射:はっしゃ
+      - ja:word:花火:はなび
+      - ja:word:しんと:しんと
+      - ja:word:酔っ払い:よっぱらい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 公式
+              match: formula, official
+              item: ja:word:公式:こうしき
+            - term: 四捨五入
+              match: rounding off
+              item: ja:word:四捨五入:ししゃごにゅう
+            - term: 等分
+              match: dividing equally
+              item: ja:word:等分:とうぶん
+            - term: 曲げる
+              match: to bend
+              item: ja:word:曲げる:まげる
+            - term: マイナス
+              match: minus
+              item: ja:word:マイナス:マイナス
+  - key: ja-en:n2:flash-and-noise:kanji-1
+    type: kanji
+    title: Kanji 荒 岩 片 涙
+    status: published
+    items:
+      - ja:kanji:荒
+      - ja:kanji:岩
+      - ja:kanji:片
+      - ja:kanji:涙
+  - key: ja-en:n2:flash-and-noise:kara-shite
+    type: grammar
+    title: 'Even, judging from: からして'
+    status: published
+    items:
+      - ja:grammar:kara-shite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even the name is strange.”?
+          options:
+            - text: 名前からする変だ。
+            - text: 名前がからして変だ。
+            - text: 名前からして変だ。
+            - text: 名前のからして変だ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Judging from the kimono, they are a person from long ago.”?
+          options:
+            - text: 着物をして、昔の人だろう。
+            - text: 着物からして、昔の人だろう。
+            - text: 着物からしてに、昔の人だろう。
+            - text: 着物にからして、昔の人だろう。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This hotel is different, starting with the entrance.”?
+          options:
+            - text: このホテルは入口からして違う。
+            - text: このホテルは入口をからして違う。
+            - text: このホテルは入口まで違わない。
+            - text: このホテルは入口だけして違う。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「社長からして、時間を守らない。」mean?
+          options:
+            - text: Only the president is on time.
+            - text: Even the president is not on time, let alone the others.
+            - text: The president told us to be on time.
+            - text: The president is not here on time today.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「服からして、学生のようだ。」mean?
+          options:
+            - text: They wear clothes for students to sell.
+            - text: From their clothes, they seem to be a student.
+            - text: Students like their clothes.
+            - text: They took their clothes off.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「あの店は匂いからしておいしそうだ。」mean?
+          options:
+            - text: That shop has no smell.
+            - text: That shop smells bad, but the food is good.
+            - text: That shop seems good, from the smell alone.
+            - text: The food at that shop is good, except for the smell.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does からして do?
+          options:
+            - text: takes one basic thing and judges the rest from it
+            - text: gives a time
+            - text: asks for a reason
+            - text: says that something is finished
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before からして?
+          options:
+            - text: a noun
+            - text: a verb in the て-form
+            - text: an い-adjective
+            - text: a sentence with だ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one can you use for “judging from”?
+          options:
+            - text: からには
+            - text: からこそ
+            - text: から見て
+            - text: からといって
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A dish looks bad, and you do not want to eat it. What do you say?
+          options:
+            - text: 色はともかくおいしい。
+            - text: 色からしてまずそうだ。
+            - text: 色を込めてまずそうだ。
+            - text: 色を経てまずそうだ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even the title of this book is interesting. (use 題 or 題名)
+          before: この本は
+          after: からしておもしろい。
+          accept:
+            - text: 題名
+            - text: だいめい
+            - text: 題
+            - text: だい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Judging from the voice, it is a man. (use 声)
+          before: ''
+          after: からして、男の人だろう。
+          accept:
+            - text: 声
+            - text: こえ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even the teacher does not know, so the students cannot.
+          before: 先生
+          after: 知らないのだから、学生は分からない。
+          accept:
+            - text: からして
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: From their face, they are angry. (use 顔)
+          before: ''
+          after: からして、怒っているようだ。
+          accept:
+            - text: 顔
+            - text: かお
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are different, starting with how they walk. (use 歩き方)
+          before: 彼は
+          after: からして違う。
+          accept:
+            - text: 歩き方
+            - text: あるきかた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Judging from the sky, it will rain. (use 空)
+          before: ''
+          after: からして、雨になりそうだ。
+          accept:
+            - text: 空
+            - text: そら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I do not like them, starting with their attitude. (use 態度)
+          before: 彼は
+          after: からして気に入らない。
+          accept:
+            - text: 態度
+            - text: たいど
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even the parents do it, so the children do too. (use 親)
+          before: ''
+          after: からしてそうだから、子供もそうする。
+          accept:
+            - text: 親
+            - text: おや
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: From their clothes, they are rich.
+          answer:
+            text: 服からしてお金持ちだろう。
+            tiles:
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: から
+                base: から
+                reading: から
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: お金持ち
+                base: お金持ち
+                reading: おかねもち
+                item: ja:word:お金持ち:おかねもち
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The town is old, starting with the station.
+          answer:
+            text: この町は駅からして古い。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: から
+                base: から
+                reading: から
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Judging from the time, everyone is asleep.
+          answer:
+            text: 時間からしてみんな寝ているだろう。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: から
+                base: から
+                reading: から
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 寝ている
+                base: 寝る
+                reading: ねている
+                item: ja:word:寝る:ねる
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even the first question was difficult.
+          answer:
+            text: 最初の問題からして難しかった。
+            tiles:
+              - surface: 最初
+                base: 最初
+                reading: さいしょ
+                item: ja:word:最初:さいしょ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: から
+                base: から
+                reading: から
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 難しかった
+                base: 難しい
+                reading: むずかしかった
+                item: ja:word:難しい:むずかしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: From the look of it, this cake is sweet.
+          answer:
+            text: 色からしてこのケーキは甘そうだ。
+            tiles:
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: から
+                base: から
+                reading: から
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ケーキ
+                base: ケーキ
+                reading: けーき
+                item: ja:word:ケーキ:ケーキ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 甘
+                base: 甘い
+                reading: あま
+                item: ja:word:甘い:あまい
+              - surface: そう
+                base: そう
+                reading: そう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n2:flash-and-noise:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:flash-and-noise:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 彫刻
+              match: sculpture
+              item: ja:word:彫刻:ちょうこく
+            - term: 彫る
+              match: to carve
+              item: ja:word:彫る:ほる
+            - term: 書道
+              match: calligraphy
+              item: ja:word:書道:しょどう
+            - term: 習字
+              match: penmanship
+              item: ja:word:習字:しゅうじ
+            - term: 扇子
+              match: folding fan
+              item: ja:word:扇子:せんす
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does a fire engine sound?
+          options:
+            - text: 鈴
+            - text: 花火
+            - text: 雑音
+            - text: サイレン
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What lights up the sky on a summer night?
+          options:
+            - text: 花火
+            - text: 鐘
+            - text: スピーカー
+            - text: 発射
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 瀬戸物
+              match: china, crockery
+              item: ja:word:瀬戸物:せともの
+            - term: ダイヤモンド
+              match: diamond
+              item: ja:word:ダイヤモンド:ダイヤモンド
+            - term: 挿す
+              match: to put in (a flower, a pin)
+              item: ja:word:挿す:さす
+            - term: 作成
+              match: drawing up (a document)
+              item: ja:word:作成:さくせい
+            - term: 制作
+              match: making (art, film)
+              item: ja:word:制作:せいさく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「部屋はしんとしていた。」mean?
+          options:
+            - text: The room was noisy.
+            - text: The room was hot.
+            - text: The room was full.
+            - text: The room was silent.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I bumped into the door. (use ぶつかる)
+          before: ドアに
+          after: 。
+          accept:
+            - text: ぶつかった
+            - text: ぶつかりました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 創作
+              match: creation (of a work)
+              item: ja:word:創作:そうさく
+            - term: 図表
+              match: chart
+              item: ja:word:図表:ずひょう
+            - term: スライド
+              match: slide
+              item: ja:word:スライド:スライド
+            - term: 撮影
+              match: filming, photographing
+              item: ja:word:撮影:さつえい
+            - term: 紙くず
+              match: waste paper
+              item: ja:word:紙くず:かみくず
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please do not speak in a loud voice.
+          before: ''
+          after: で話さないでください。
+          accept:
+            - text: 大声
+            - text: おおごえ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am terribly sleepy.
+          before: 眠くて
+          after: 。
+          accept:
+            - text: しょうがない
+            - text: しょうがありません
+            - text: たまらない
+            - text: 仕方がない
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 俳句
+              match: haiku
+              item: ja:word:俳句:はいく
+            - term: 将棋
+              match: shogi, Japanese chess
+              item: ja:word:将棋:しょうぎ
+            - term: 碁
+              match: the game of go
+              item: ja:word:碁:ご
+            - term: チェス
+              match: chess
+              item: ja:word:チェス:チェス
+            - term: コレクション
+              match: collection
+              item: ja:word:コレクション:コレクション
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even the name is strange.
+          before: 名前
+          after: 変だ。
+          accept:
+            - text: からして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is noise on the radio.
+          answer:
+            text: ラジオに雑音が入る。
+            tiles:
+              - surface: ラジオ
+                base: ラジオ
+                reading: らじお
+                item: ja:word:ラジオ:ラジオ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 雑音
+                base: 雑音
+                reading: ざつおん
+                item: ja:word:雑音:ざつおん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 入る
+                base: 入る
+                reading: はいる
+                item: ja:word:入る:はいる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: モデル
+              match: model
+              item: ja:word:モデル:モデル
+            - term: こしらえる
+              match: to make
+              item: ja:word:こしらえる:こしらえる
+            - term: 楽器
+              match: musical instrument
+              item: ja:word:楽器:がっき
+            - term: オルガン
+              match: organ (instrument)
+              item: ja:word:オルガン:オルガン
+            - term: 琴
+              match: koto (Japanese harp)
+              item: ja:word:琴:こと
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The sound of the bell carries far.
+          answer:
+            text: 鐘の音が遠くまで響く。
+            tiles:
+              - surface: 鐘
+                base: 鐘
+                reading: かね
+                item: ja:word:鐘:かね
+              - surface: の
+                base: の
+                reading: の
+              - surface: 音
+                base: 音
+                reading: おと
+                item: ja:word:音:おと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 遠く
+                base: 遠い
+                reading: とおく
+                item: ja:word:遠い:とおい
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 響く
+                base: 響く
+                reading: ひびく
+                item: ja:word:響く:ひびく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “drunk person”?
+          answerLanguage: target
+          accept:
+            - text: 酔っ払い
+            - text: よっぱらい

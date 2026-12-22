@@ -1,0 +1,1882 @@
+# N2 unit 47 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:arts-and-crafts
+section: ja-en:n2-3
+title: Arts and crafts
+status: published
+lessons:
+  - key: ja-en:n2:arts-and-crafts:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:彫刻:ちょうこく
+      - ja:word:彫る:ほる
+      - ja:word:書道:しょどう
+      - ja:word:習字:しゅうじ
+      - ja:word:扇子:せんす
+      - ja:word:瀬戸物:せともの
+      - ja:word:ダイヤモンド:ダイヤモンド
+      - ja:word:挿す:さす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 三角
+              match: triangle
+              item: ja:word:三角:さんかく
+            - term: 四角
+              match: square (shape)
+              item: ja:word:四角:しかく
+            - term: 四角い
+              match: square, four-cornered
+              item: ja:word:四角い:しかくい
+            - term: 正方形
+              match: square (equal sides)
+              item: ja:word:正方形:せいほうけい
+            - term: 長方形
+              match: rectangle
+              item: ja:word:長方形:ちょうほうけい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中身
+              match: contents
+              item: ja:word:中身:なかみ
+            - term: 斜め
+              match: diagonal
+              item: ja:word:斜め:ななめ
+            - term: 垂直
+              match: vertical
+              item: ja:word:垂直:すいちょく
+            - term: 水平
+              match: horizontal
+              item: ja:word:水平:すいへい
+            - term: 並行
+              match: going side by side
+              item: ja:word:並行:へいこう
+  - key: ja-en:n2:arts-and-crafts:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:作成:さくせい
+      - ja:word:制作:せいさく
+      - ja:word:創作:そうさく
+      - ja:word:図表:ずひょう
+      - ja:word:スライド:スライド
+      - ja:word:撮影:さつえい
+      - ja:word:紙くず:かみくず
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 楕円
+              match: oval
+              item: ja:word:楕円:だえん
+            - term: 図形
+              match: figure, shape
+              item: ja:word:図形:ずけい
+            - term: 中途
+              match: halfway
+              item: ja:word:中途:ちゅうと
+            - term: 円周
+              match: circumference
+              item: ja:word:円周:えんしゅう
+            - term: 直径
+              match: diameter
+              item: ja:word:直径:ちょっけい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下線
+              match: underline
+              item: ja:word:下線:かせん
+            - term: 凸凹
+              match: uneven, bumpy
+              item: ja:word:凸凹:でこぼこ
+            - term: とがる
+              match: to be pointed
+              item: ja:word:とがる:とがる
+            - term: 間隔
+              match: interval, space
+              item: ja:word:間隔:かんかく
+            - term: 灰色
+              match: gray
+              item: ja:word:灰色:はいいろ
+  - key: ja-en:n2:arts-and-crafts:dekiru-dake
+    type: grammar
+    title: 'As much as one can: だけ'
+    status: published
+    items:
+      - ja:grammar:dekiru-dake
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Eat as much as you can.”?
+          options:
+            - text: 食べられてだけ食べなさい。
+            - text: 食べられるだけ食べなさい。
+            - text: 食べだけ食べなさい。
+            - text: 食べられるだけを食べるなさい。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I carried as much as I could.”?
+          options:
+            - text: 持ってだけ持った。
+            - text: 持てるだけ持った。
+            - text: 持てりだけ持った。
+            - text: 持てるだけに持てた。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Take as much as you like.”?
+          options:
+            - text: 好きなだけ取ってください。
+            - text: 好きのだけ取ってください。
+            - text: 好きだだけ取ってください。
+            - text: 好きにだけ取ってください。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「できるだけ早く来てください。」mean?
+          options:
+            - text: Please come only if you can.
+            - text: You can come only early.
+            - text: Please come as soon as you can.
+            - text: You came too early.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「やるだけやった。」mean?
+          options:
+            - text: I did only one thing.
+            - text: I will do it alone.
+            - text: I did all I could.
+            - text: I have done nothing.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「欲しいだけ買った。」mean?
+          options:
+            - text: They wanted only to buy one.
+            - text: They bought only what I wanted.
+            - text: They bought as many as they wanted.
+            - text: They wanted it, but they did not buy it.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does だけ mean here?
+          options:
+            - text: only
+            - text: because
+            - text: up to the limit
+            - text: about
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form often comes before だけ here?
+          options:
+            - text: the potential form
+            - text: the ます-stem
+            - text: the て-form
+            - text: the command form
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「一つだけ食べた」different?
+          options:
+            - text: It means “I ate as much as I could”.
+            - text: It means “I did not eat one”.
+            - text: It means “I ate only one”.
+            - text: It is the same use.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend is very tired. Tomorrow is a day off. What do you say?
+          options:
+            - text: 寝られないだけ寝たほうがいい。
+            - text: 寝られるだけ寝たほうがいい。
+            - text: 寝るだけでは寝ないほうがいい。
+            - text: 寝ただけで寝ないほうがいい。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I ran as fast as I could. (use 走れる)
+          before: ''
+          after: だけ走った。
+          accept:
+            - text: 走れる
+            - text: はしれる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I waited as long as I could. (use 待てる)
+          before: ''
+          after: だけ待った。
+          accept:
+            - text: 待てる
+            - text: まてる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I want to do it myself as much as possible.
+          before: でき
+          after: 自分でやりたい。
+          accept:
+            - text: るだけ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Drink as much as you like. (use 好き)
+          before: ''
+          after: だけ飲んでください。
+          accept:
+            - text: 好きな
+            - text: すきな
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I read as many books as I could. (use 読める)
+          before: 本を
+          after: だけ読んだ。
+          accept:
+            - text: 読める
+            - text: よめる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We used as much as we had. (use ある)
+          before: お金を
+          after: だけ使った。
+          accept:
+            - text: ある
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I put in as much as would go in. (use 入る)
+          before: かばんに
+          after: だけ入れた。
+          accept:
+            - text: 入る
+            - text: はいる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I cried as much as I wanted. (use 泣きたい)
+          before: ''
+          after: だけ泣いた。
+          accept:
+            - text: 泣きたい
+            - text: なきたい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I ate as much as I could.
+          answer:
+            text: 食べられるだけ食べた。
+            tiles:
+              - surface: 食べられる
+                base: 食べる
+                reading: たべられる
+                item: ja:word:食べる:たべる
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: 食べた
+                base: 食べる
+                reading: たべた
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please speak as slowly as you can.
+          answer:
+            text: できるだけゆっくり話してください。
+            tiles:
+              - surface: できるだけ
+                base: できるだけ
+                reading: できるだけ
+                item: ja:word:できるだけ:できるだけ
+              - surface: ゆっくり
+                base: ゆっくり
+                reading: ゆっくり
+                item: ja:word:ゆっくり:ゆっくり
+              - surface: 話して
+                base: 話す
+                reading: はなして
+                item: ja:word:話す:はなす
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We went as far as we could go.
+          answer:
+            text: 行けるだけ遠くまで行った。
+            tiles:
+              - surface: 行ける
+                base: 行ける
+                reading: いける
+                item: ja:word:行く:いく
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: 遠く
+                base: 遠い
+                reading: とおく
+                item: ja:word:遠い:とおい
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will try as many as I can.
+          answer:
+            text: やれるだけやってみる。
+            tiles:
+              - surface: やれる
+                base: やれる
+                reading: やれる
+                item: ja:word:やる:やる
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: やってみる
+                base: やる
+                reading: やってみる
+                item: ja:word:やる:やる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Sleep as much as you like.
+          answer:
+            text: 好きなだけ寝ていいですよ。
+            tiles:
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: な
+                base: だ
+                reading: な
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: 寝て
+                base: 寝る
+                reading: ねて
+                item: ja:word:寝る:ねる
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: よ
+                base: よ
+                reading: よ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:arts-and-crafts:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:俳句:はいく
+      - ja:word:将棋:しょうぎ
+      - ja:word:碁:ご
+      - ja:word:チェス:チェス
+      - ja:word:コレクション:コレクション
+      - ja:word:モデル:モデル
+      - ja:word:こしらえる:こしらえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 半径
+              match: radius
+              item: ja:word:半径:はんけい
+            - term: 曲線
+              match: curved line
+              item: ja:word:曲線:きょくせん
+            - term: 直線
+              match: straight line
+              item: ja:word:直線:ちょくせん
+            - term: 直角
+              match: right angle
+              item: ja:word:直角:ちょっかく
+            - term: 角度
+              match: angle
+              item: ja:word:角度:かくど
+  - key: ja-en:n2:arts-and-crafts:kanji-1
+    type: kanji
+    title: Kanji 史 将 双 刷
+    status: published
+    items:
+      - ja:kanji:史
+      - ja:kanji:将
+      - ja:kanji:双
+      - ja:kanji:刷
+  - key: ja-en:n2:arts-and-crafts:wo-komete
+    type: grammar
+    title: 'Filled with: を込めて'
+    status: published
+    items:
+      - ja:grammar:wo-komete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I made it with love.”?
+          options:
+            - text: 愛に込めて作った。
+            - text: 愛が込めて作った。
+            - text: 愛を込めて作った。
+            - text: 愛の込めて作った。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I wrote a letter full of thanks.”?
+          options:
+            - text: 感謝で込めて手紙を書いた。
+            - text: 感謝に込めた手紙を書いた。
+            - text: 感謝が込めて手紙を書いた。
+            - text: 感謝を込めて手紙を書いた。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They pushed with all their strength.”?
+          options:
+            - text: 力が込めて押した。
+            - text: 力に込めて押した。
+            - text: 力を込めて押した。
+            - text: 力へ込めて押した。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「願いを込めて、絵をかいた。」mean?
+          options:
+            - text: They wished that they could paint.
+            - text: They asked someone to paint a picture.
+            - text: They put the picture into a box.
+            - text: They painted a picture with a wish in their hearts.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「心を込めた贈り物」mean?
+          options:
+            - text: a present from the heart
+            - text: a present for the heart
+            - text: a present that costs a lot
+            - text: a present without a card
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「怒りを込めて言った。」mean?
+          options:
+            - text: They said it with anger.
+            - text: They said it without anger.
+            - text: They were told not to be angry.
+            - text: They got angry at what I said.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes before を込めて?
+          options:
+            - text: a place
+            - text: a time
+            - text: a price
+            - text: a feeling or strength
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say it before a noun?
+          options:
+            - text: を込めて
+            - text: を込めの
+            - text: を込めた
+            - text: を込めるな
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the basic meaning of 込める?
+          options:
+            - text: to take out
+            - text: to put into
+            - text: to crowd
+            - text: to close
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You write a card to your mother. What do you write at the end?
+          options:
+            - text: 愛を除いて
+            - text: 愛に反して
+            - text: 愛を込めて
+            - text: 愛はともかく
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I sang with all my heart. (use 心)
+          before: ''
+          after: を込めて歌った。
+          accept:
+            - text: 心
+            - text: こころ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They made a doll with a wish for peace.
+          before: 平和への願い
+          after: 、人形を作った。
+          accept:
+            - text: を込めて
+            - text: をこめて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I gave flowers with thanks. (use 感謝)
+          before: ''
+          after: を込めて花を贈った。
+          accept:
+            - text: 感謝
+            - text: かんしゃ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They hit the ball with all their strength. (use 力)
+          before: ''
+          after: を込めてボールを打った。
+          accept:
+            - text: 力
+            - text: ちから
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is a song full of love. (use 愛)
+          before: ''
+          after: を込めた歌だ。
+          accept:
+            - text: 愛
+            - text: あい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I folded the paper with a wish. (use 願い)
+          before: ''
+          after: を込めて紙を折った。
+          accept:
+            - text: 願い
+            - text: ねがい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They looked at me with anger. (use 怒り)
+          before: ''
+          after: を込めて私を見た。
+          accept:
+            - text: 怒り
+            - text: いかり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: A letter from the heart moves people. (use 心)
+          before: ''
+          after: を込めた手紙は人を動かす。
+          accept:
+            - text: 心
+            - text: こころ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cleaned the room with care.
+          answer:
+            text: 心を込めて部屋を掃除した。
+            tiles:
+              - surface: 心
+                base: 心
+                reading: こころ
+                item: ja:word:心:こころ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 込めて
+                base: 込める
+                reading: こめて
+                item: ja:word:込む:こむ
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掃除した
+                base: 掃除する
+                reading: そうじした
+                item: ja:word:掃除:そうじ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They wrote their name with force.
+          answer:
+            text: 力を込めて名前を書いた。
+            tiles:
+              - surface: 力
+                base: 力
+                reading: ちから
+                item: ja:word:力:ちから
+              - surface: を
+                base: を
+                reading: を
+              - surface: 込めて
+                base: 込める
+                reading: こめて
+                item: ja:word:込む:こむ
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Thank you, with love from all of us.
+          answer:
+            text: 愛を込めてみんなからありがとう。
+            tiles:
+              - surface: 愛
+                base: 愛
+                reading: あい
+                item: ja:word:愛:あい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 込めて
+                base: 込める
+                reading: こめて
+                item: ja:word:込む:こむ
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: から
+                base: から
+                reading: から
+              - surface: ありがとう
+                base: ありがとう
+                reading: ありがとう
+                item: ja:word:ありがとう:ありがとう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I baked a cake with love.
+          answer:
+            text: 愛を込めてケーキを焼いた。
+            tiles:
+              - surface: 愛
+                base: 愛
+                reading: あい
+                item: ja:word:愛:あい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 込めて
+                base: 込める
+                reading: こめて
+                item: ja:word:込む:こむ
+              - surface: ケーキ
+                base: ケーキ
+                reading: けーき
+                item: ja:word:ケーキ:ケーキ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 焼いた
+                base: 焼く
+                reading: やいた
+                item: ja:word:焼く:やく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We prayed with a wish for peace.
+          answer:
+            text: 平和への願いを込めて祈った。
+            tiles:
+              - surface: 平和
+                base: 平和
+                reading: へいわ
+                item: ja:word:平和:へいわ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 願い
+                base: 願い
+                reading: ねがい
+                item: ja:word:願い:ねがい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 込めて
+                base: 込める
+                reading: こめて
+                item: ja:word:込む:こむ
+              - surface: 祈った
+                base: 祈る
+                reading: いのった
+                item: ja:word:祈る:いのる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:arts-and-crafts:katawara
+    type: grammar
+    title: 'While also: かたわら'
+    status: published
+    items:
+      - ja:grammar:katawara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They write novels while also working for a company.”?
+          options:
+            - text: 会社で働いてかたわら、小説を書いている。
+            - text: 会社で働きかたわら、小説を書いている。
+            - text: 会社で働くかたわら、小説を書いている。
+            - text: 会社で働くをかたわら、小説を書いている。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Besides their work, they are a guide.”?
+          options:
+            - text: 仕事のかたわら、ガイドをしている。
+            - text: 仕事かたわらの、ガイドをしている。
+            - text: 仕事をかたわら、ガイドをしている。
+            - text: 仕事がかたわら、ガイドをしている。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “While going to university, she runs a shop.”?
+          options:
+            - text: 大学に通いかたわら、店をやっている。
+            - text: 大学に通ってかたわら、店をやっている。
+            - text: 大学に通うかたわらを、店をやっている。
+            - text: 大学に通うかたわら、店をやっている。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「農業のかたわら、絵をかく。」mean?
+          options:
+            - text: They paint pictures of farms.
+            - text: They paint besides farming.
+            - text: They stopped farming to paint.
+            - text: They paint next to a farm road.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は教師のかたわら、歌手としても活躍している。」mean?
+          options:
+            - text: He teaches singers.
+            - text: He is a teacher, and he is also active as a singer.
+            - text: He sings next to a teacher.
+            - text: He was a teacher before he was a singer.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「家事のかたわら、本を書いた。」mean?
+          options:
+            - text: They wrote a book besides doing the housework.
+            - text: They did the housework after writing a book.
+            - text: They wrote a book about housework.
+            - text: They stopped the housework to write.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the first thing?
+          options:
+            - text: a hobby on the side
+            - text: a plan for later
+            - text: the main work
+            - text: a mistake
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How long does it go on?
+          options:
+            - text: for a few seconds
+            - text: only once
+            - text: until lunch
+            - text: over months or years
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one would you use for “listening to music while eating”?
+          options:
+            - text: ながら
+            - text: かたわら
+            - text: ばかりか
+            - text: とたんに
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「道のかたわらに」mean?
+          options:
+            - text: while on the road
+            - text: in the middle of the road
+            - text: by the side of the road
+            - text: besides the road work
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They play music besides their job. (use 仕事)
+          before: ''
+          after: のかたわら、音楽をやっている。
+          accept:
+            - text: 仕事
+            - text: しごと
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Besides studying, they help in the shop. (use 勉強)
+          before: ''
+          after: のかたわら、店を手伝っている。
+          accept:
+            - text: 勉強
+            - text: べんきょう
+            - text: 学業
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: While working as a doctor, he writes haiku. (use 医者)
+          before: ''
+          after: のかたわら、俳句を作っている。
+          accept:
+            - text: 医者
+            - text: いしゃ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: While running a restaurant, they teach cooking.
+          before: 店をやる
+          after: 、料理を教えている。
+          accept:
+            - text: かたわら
+            - text: 傍ら
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: While doing research, they write books for children. (use 研究する)
+          before: ''
+          after: かたわら、子供の本を書いている。
+          accept:
+            - text: 研究する
+            - text: けんきゅうする
+            - text: 研究の
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Besides housework, she studies English. (use 家事)
+          before: ''
+          after: のかたわら、英語を勉強している。
+          accept:
+            - text: 家事
+            - text: かじ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: While teaching, she takes photos. (use 教える)
+          before: 学校で
+          after: かたわら、写真を撮っている。
+          accept:
+            - text: 教える
+            - text: おしえる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: While working, they go to night school. (use 働く)
+          before: ''
+          after: かたわら、夜の学校に通っている。
+          accept:
+            - text: 働く
+            - text: はたらく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Besides work, my father grows vegetables.
+          answer:
+            text: 父は仕事のかたわら野菜を作っている。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: の
+                base: の
+                reading: の
+              - surface: かたわら
+                base: かたわら
+                reading: かたわら
+              - surface: 野菜
+                base: 野菜
+                reading: やさい
+                item: ja:word:野菜:やさい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作っている
+                base: 作る
+                reading: つくっている
+                item: ja:word:作る:つくる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They sing while also studying medicine.
+          answer:
+            text: 医学を学ぶかたわら歌を歌っている。
+            tiles:
+              - surface: 医学
+                base: 医学
+                reading: いがく
+                item: ja:word:医学:いがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 学ぶ
+                base: 学ぶ
+                reading: まなぶ
+                item: ja:word:学ぶ:まなぶ
+              - surface: かたわら
+                base: かたわら
+                reading: かたわら
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 歌っている
+                base: 歌う
+                reading: うたっている
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They are a farmer and also a writer.
+          answer:
+            text: 農業のかたわら小説も書く。
+            tiles:
+              - surface: 農業
+                base: 農業
+                reading: のうぎょう
+                item: ja:word:農業:のうぎょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: かたわら
+                base: かたわら
+                reading: かたわら
+              - surface: 小説
+                base: 小説
+                reading: しょうせつ
+                item: ja:word:小説:しょうせつ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 書く
+                base: 書く
+                reading: かく
+                item: ja:word:書く:かく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They make pots besides running a shop.
+          answer:
+            text: 店のかたわら瀬戸物も作っている。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: の
+                base: の
+                reading: の
+              - surface: かたわら
+                base: かたわら
+                reading: かたわら
+              - surface: 瀬戸物
+                base: 瀬戸物
+                reading: せともの
+                item: ja:word:瀬戸物:せともの
+              - surface: も
+                base: も
+                reading: も
+              - surface: 作っている
+                base: 作る
+                reading: つくっている
+                item: ja:word:作る:つくる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I teach shogi besides my work.
+          answer:
+            text: 仕事のかたわら将棋を教えている。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: の
+                base: の
+                reading: の
+              - surface: かたわら
+                base: かたわら
+                reading: かたわら
+              - surface: 将棋
+                base: 将棋
+                reading: しょうぎ
+                item: ja:word:将棋:しょうぎ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えている
+                base: 教える
+                reading: おしえている
+                item: ja:word:教える:おしえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:arts-and-crafts:omou-you-ni
+    type: grammar
+    title: 'As one would like: 思うように'
+    status: published
+    items:
+      - ja:grammar:omou-you-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The work does not go as I would like.”?
+          options:
+            - text: 仕事が思うように進まない。
+            - text: 仕事が思いように進まない。
+            - text: 仕事が思ってように進まない。
+            - text: 仕事が思うようを進まない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot speak Japanese as well as I would like.”?
+          options:
+            - text: 日本語が思うように話せない。
+            - text: 日本語が思うそうに話せない。
+            - text: 日本語が思うように話すな。
+            - text: 日本語が思うようだ話せない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do as you like.”?
+          options:
+            - text: 思うようでしなさい。
+            - text: 思うようなしなさい。
+            - text: 思うようとしなさい。
+            - text: 思うようにしなさい。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「体が思うように動かない。」mean?
+          options:
+            - text: I think that my body moves.
+            - text: My body does not move as I want.
+            - text: I do not want to move.
+            - text: I moved without thinking.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「すべて思うようにはいかない。」mean?
+          options:
+            - text: Not everything goes as you would like.
+            - text: Everything goes as you would like.
+            - text: I do not think about everything.
+            - text: I will not go anywhere.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「思うように売れない。」mean?
+          options:
+            - text: I do not want to sell it.
+            - text: It sells better than we thought.
+            - text: It does not sell as well as we would like.
+            - text: I think that it will sell.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What often follows 思うように?
+          options:
+            - text: a place
+            - text: a price
+            - text: a date
+            - text: a negative, such as 〜ない
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means nearly the same?
+          options:
+            - text: 思いがけず
+            - text: 思いどおりに
+            - text: 思わず
+            - text: 思い切って
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does 思うように say?
+          options:
+            - text: the way others think
+            - text: the way you want it
+            - text: without thinking
+            - text: the way it was before
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your plan has many problems. What do you say?
+          options:
+            - text: 計画が思わず進まない。
+            - text: 計画が思うように進まない。
+            - text: 計画が思えば進まない。
+            - text: 計画が思ったとたん進まない。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot sleep as I would like. (use 眠れる)
+          before: 思うように
+          after: 。
+          accept:
+            - text: 眠れない
+            - text: ねむれない
+            - text: 眠れません
+            - text: 寝られない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Money does not collect as I would like.
+          before: お金が
+          after: たまらない。
+          accept:
+            - text: 思うように
+            - text: おもうように
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I could not run as I wanted. (use 走れる)
+          before: 足が痛くて、思うように
+          after: 。
+          accept:
+            - text: 走れなかった
+            - text: はしれなかった
+            - text: 走れない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The child does not listen as I would like.
+          before: 子供は
+          after: 言うことを聞かない。
+          accept:
+            - text: 思うように
+            - text: おもうように
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My English is not getting better as I would like. (use 上手になる)
+          before: 英語が思うように
+          after: 。
+          accept:
+            - text: 上手にならない
+            - text: じょうずにならない
+            - text: 上手になりません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot draw as I would like. (use かける)
+          before: 絵が思うように
+          after: 。
+          accept:
+            - text: かけない
+            - text: 描けない
+            - text: かけません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Live as you like. (use 生きる)
+          before: 思うように
+          after: なさい。
+          accept:
+            - text: 生き
+            - text: いき
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The test did not go as I would have liked. (use できる)
+          before: 試験が思うように
+          after: 。
+          accept:
+            - text: できなかった
+            - text: 出来なかった
+            - text: できません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The words do not come out as I would like.
+          answer:
+            text: 言葉が思うように出てこない。
+            tiles:
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: が
+                base: が
+                reading: が
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 出てこない
+                base: 出る
+                reading: でてこない
+                item: ja:word:出る:でる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My hand does not move as I want.
+          answer:
+            text: 手が思うように動かない。
+            tiles:
+              - surface: 手
+                base: 手
+                reading: て
+                item: ja:word:手:て
+              - surface: が
+                base: が
+                reading: が
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 動かない
+                base: 動く
+                reading: うごかない
+                item: ja:word:動く:うごく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The number of guests does not grow as we would like.
+          answer:
+            text: 客が思うように増えない。
+            tiles:
+              - surface: 客
+                base: 客
+                reading: きゃく
+                item: ja:word:客:きゃく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 増えない
+                base: 増える
+                reading: ふえない
+                item: ja:word:増える:ふえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In a dream, I cannot run as I want.
+          answer:
+            text: 夢の中では思うように走れない。
+            tiles:
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 中
+                base: 中
+                reading: なか
+                item: ja:word:中:なか
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 走れない
+                base: 走れる
+                reading: はしれない
+                item: ja:word:走る:はしる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You may do it as you like.
+          answer:
+            text: 思うようにやっていいです。
+            tiles:
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: やって
+                base: やる
+                reading: やって
+                item: ja:word:やる:やる
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:arts-and-crafts:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:arts-and-crafts:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 楽器
+              match: musical instrument
+              item: ja:word:楽器:がっき
+            - term: オルガン
+              match: organ (instrument)
+              item: ja:word:オルガン:オルガン
+            - term: 琴
+              match: koto (Japanese harp)
+              item: ja:word:琴:こと
+            - term: 太鼓
+              match: drum
+              item: ja:word:太鼓:たいこ
+            - term: オーケストラ
+              match: orchestra
+              item: ja:word:オーケストラ:オーケストラ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you use when it is hot?
+          options:
+            - text: 扇子
+            - text: 将棋
+            - text: 俳句
+            - text: 紙くず
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What is a 俳句?
+          options:
+            - text: a very short poem
+            - text: a long novel
+            - text: a board game
+            - text: a kind of dance
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: コーラス
+              match: chorus
+              item: ja:word:コーラス:コーラス
+            - term: 稽古
+              match: practice, lesson
+              item: ja:word:稽古:けいこ
+            - term: 歌謡
+              match: song
+              item: ja:word:歌謡:かよう
+            - term: 民謡
+              match: folk song
+              item: ja:word:民謡:みんよう
+            - term: リズム
+              match: rhythm
+              item: ja:word:リズム:リズム
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where does「撮影」happen?
+          options:
+            - text: where someone sells china
+            - text: where someone films or takes photos
+            - text: where someone plays go
+            - text: where someone draws up a paper
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I carved my name into the wood. (use 彫る)
+          before: 木に名前を
+          after: 。
+          accept:
+            - text: 彫った
+            - text: ほった
+            - text: 彫りました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: テンポ
+              match: tempo
+              item: ja:word:テンポ:テンポ
+            - term: コンクール
+              match: contest
+              item: ja:word:コンクール:コンクール
+            - term: 客席
+              match: seats for the audience
+              item: ja:word:客席:きゃくせき
+            - term: 振る舞う
+              match: to behave
+              item: ja:word:振る舞う:ふるまう
+            - term: 演劇
+              match: drama, theater
+              item: ja:word:演劇:えんげき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I made it with love.
+          before: 愛
+          after: 作った。
+          accept:
+            - text: を込めて
+            - text: をこめて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I ate as much as I could. (use 食べられる)
+          before: ''
+          after: だけ食べた。
+          accept:
+            - text: 食べられる
+            - text: たべられる
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 芸能
+              match: performing arts
+              item: ja:word:芸能:げいのう
+            - term: 登場
+              match: coming on stage
+              item: ja:word:登場:とうじょう
+            - term: ステージ
+              match: stage (of a theater)
+              item: ja:word:ステージ:ステージ
+            - term: 鑑賞
+              match: enjoying (art, music)
+              item: ja:word:鑑賞:かんしょう
+            - term: はやる
+              match: to be in fashion
+              item: ja:word:はやる:はやる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They write besides their work.
+          before: 仕事の
+          after: 、本を書いている。
+          accept:
+            - text: かたわら
+            - text: 傍ら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I put a rose in my hair.
+          answer:
+            text: 髪にばらを挿した。
+            tiles:
+              - surface: 髪
+                base: 髪
+                reading: かみ
+                item: ja:word:髪:かみ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ばら
+                base: ばら
+                reading: ばら
+                item: ja:word:ばら:ばら
+              - surface: を
+                base: を
+                reading: を
+              - surface: 挿した
+                base: 挿す
+                reading: さした
+                item: ja:word:挿す:さす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 吊る
+              match: to hang
+              item: ja:word:吊る:つる
+            - term: マラソン
+              match: marathon
+              item: ja:word:マラソン:マラソン
+            - term: ランニング
+              match: running
+              item: ja:word:ランニング:ランニング
+            - term: テニスコート
+              match: tennis court
+              item: ja:word:テニスコート:テニスコート
+            - term: 相撲
+              match: sumo
+              item: ja:word:相撲:すもう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandfather plays shogi in the park.
+          answer:
+            text: 祖父は公園で将棋をする。
+            tiles:
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 将棋
+                base: 将棋
+                reading: しょうぎ
+                item: ja:word:将棋:しょうぎ
+              - surface: を
+                base: を
+                reading: を
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “diamond”?
+          answerLanguage: target
+          accept:
+            - text: ダイヤモンド
+            - text: ダイヤ
