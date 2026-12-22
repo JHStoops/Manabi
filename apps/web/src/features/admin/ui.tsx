@@ -7,6 +7,12 @@ export const Section = styled.section`
   overflow-x: auto;
 `;
 
+/**
+ * IF-03: for a section with a table, which scrolls sideways on a phone. Its rows do not always hold
+ * a control to focus, so the section itself takes the focus and the arrow keys scroll it.
+ */
+export const scrollable = { tabIndex: 0 } as const;
+
 export const Form = styled.form`
   display: flex;
   flex-wrap: wrap;

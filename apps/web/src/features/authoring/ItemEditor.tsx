@@ -104,7 +104,7 @@ export function ItemEditor({ courseId }: { courseId: number }) {
   return (
     <Section aria-labelledby="authoring-items">
       <h2 id="authoring-items">{t('authoring.items.heading')}</h2>
-      <Form onSubmit={find} role="search">
+      <Form onSubmit={find} role="search" aria-labelledby="authoring-items">
         <label>
           {t('authoring.items.search')}
           <input value={search} onChange={(e) => setSearch(e.target.value)} />

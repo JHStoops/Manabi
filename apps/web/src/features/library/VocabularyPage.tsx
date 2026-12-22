@@ -181,13 +181,13 @@ export default function VocabularyPage() {
             <Cell>
               <Row
                 to={`/library/words/${encodeURIComponent(item.key)}`}
-                aria-label={[term, reading, meaning, t(`stage.${bandOf(item.stage)}`)]
+                aria-label={[term, t(`stage.${bandOf(item.stage)}`), reading, meaning]
                   .filter(Boolean)
                   .join(', ')}
               >
-                <ItemTile label={term} stage={item.stage} lang={lang} />
+                <ItemTile label={term} stage={item.stage} lang={lang} />{' '}
                 <span>
-                  {reading && <span lang={lang}>{reading}</span>}
+                  {reading && <span lang={lang}>{reading}</span>}{' '}
                   {meaning && <small>{meaning}</small>}
                 </span>
               </Row>

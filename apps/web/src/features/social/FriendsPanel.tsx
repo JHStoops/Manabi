@@ -70,7 +70,7 @@ export function FriendsPanel() {
               <th>{t('social.friends.level')}</th>
               <th>{t('social.friends.weeklyXp')}</th>
               <th>{t('social.friends.section')}</th>
-              <th />
+              <th>{t('social.friends.actions')}</th>
             </tr>
           </thead>
           <tbody>

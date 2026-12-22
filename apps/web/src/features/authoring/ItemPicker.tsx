@@ -95,7 +95,7 @@ export function ItemPicker(props: {
           ))}
         </ol>
       )}
-      <Form role="search" onSubmit={search}>
+      <Form role="search" aria-labelledby={headingId} onSubmit={search}>
         <label>
           {t('lessonEditor.searchItems')}
           <input value={q} onChange={(e) => setQ(e.target.value)} />

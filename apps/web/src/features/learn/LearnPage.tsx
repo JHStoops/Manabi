@@ -378,10 +378,10 @@ function DailyStats() {
         </svg>
       </div>
       <span>{t('learn.dailyGoalValue', { xp: stats.todayXp, goal: stats.dailyGoal })}</span>
-      <span aria-label={t('learn.streak', { count: stats.currentStreak })}>
+      <span role="img" aria-label={t('learn.streak', { count: stats.currentStreak })}>
         <span aria-hidden="true">{`${icons.streak} ${stats.currentStreak}`}</span>
       </span>
-      <span aria-label={t('learn.freezes', { count: stats.freezes })}>
+      <span role="img" aria-label={t('learn.freezes', { count: stats.freezes })}>
         <span aria-hidden="true">{`${icons.freeze} ${stats.freezes}`}</span>
       </span>
       <BoosterChip booster={stats.booster} />

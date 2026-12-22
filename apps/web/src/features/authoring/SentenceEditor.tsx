@@ -112,7 +112,7 @@ export function SentenceEditor({ courseId }: { courseId: number }) {
   return (
     <Section aria-labelledby="authoring-sentences">
       <h2 id="authoring-sentences">{t('authoring.sentences.heading')}</h2>
-      <Form onSubmit={find} role="search">
+      <Form onSubmit={find} role="search" aria-labelledby="authoring-sentences">
         <label>
           {t('authoring.sentences.search')}
           <input value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />

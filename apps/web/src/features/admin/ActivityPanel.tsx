@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { AdminActivity } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { apiErrorMessage } from '../auth/ui';
-import { Section } from './ui';
+import { Section, scrollable } from './ui';
 import { Table } from '../../ui';
 
 /** FR-201: active learners, lessons and reviews per day, and open answer reports. */
@@ -20,7 +20,7 @@ export function ActivityPanel() {
   }, [api, t]);
 
   return (
-    <Section aria-labelledby="admin-activity">
+    <Section aria-labelledby="admin-activity" {...scrollable}>
       <h2 id="admin-activity">{t('admin.activity.title')}</h2>
       {message && <p role="status">{message}</p>}
       {activity && (

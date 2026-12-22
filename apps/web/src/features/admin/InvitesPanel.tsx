@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CreateInviteResponse, Invite, Role } from '@manabi/core';
 import { useApi } from '../../state/session';
-import { Form, Section } from './ui';
+import { Form, Section, scrollable } from './ui';
 import { Button, Table } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 
@@ -64,7 +64,7 @@ export function InvitesPanel() {
   }
 
   return (
-    <Section aria-labelledby="admin-invites">
+    <Section aria-labelledby="admin-invites" {...scrollable}>
       <h2 id="admin-invites">{t('admin.invites.title')}</h2>
       <Form onSubmit={create}>
         <label>
@@ -116,7 +116,7 @@ export function InvitesPanel() {
               <th>{t('admin.invites.role')}</th>
               <th>{t('admin.invites.expires')}</th>
               <th>{t('admin.invites.status')}</th>
-              <th />
+              <th>{t('admin.actions')}</th>
             </tr>
           </thead>
           <tbody>

@@ -6,7 +6,7 @@ import { apiErrorMessage } from '../auth/ui';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { useApi, useSettings } from '../../state/session';
 import { BackLink } from './BackLink';
-import { ItemTile } from './ItemTile';
+import { ItemTile, bandOf } from './ItemTile';
 import { Practice } from './PracticeLink';
 import { Words } from './TopicPage';
 
@@ -78,7 +78,9 @@ export default function ComponentPage() {
             <li key={item.key}>
               <Link
                 to={`/library/${item.type}/${encodeURIComponent(item.key)}`}
-                aria-label={[card.term, card.meaning].filter(Boolean).join(', ')}
+                aria-label={[card.term, t(`stage.${bandOf(stage)}`), card.meaning]
+                  .filter(Boolean)
+                  .join(', ')}
               >
                 <ItemTile label={card.term} stage={stage} lang={plugin.code} />
               </Link>
