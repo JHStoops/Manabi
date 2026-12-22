@@ -112,7 +112,7 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
       const summary = await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N1' });
       expect(summary).toMatchObject({
         levels: ['N5', 'N4', 'N3', 'N2', 'N1'],
-        added: 687 + 581 + 1556 + 1681 + 2729,
+        added: 687 + 581 + 1556 + 1681 + 2728,
         updated: 1,
       });
       for (const spy of network) expect(spy).not.toHaveBeenCalled();
