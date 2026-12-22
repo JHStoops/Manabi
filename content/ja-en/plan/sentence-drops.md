@@ -1,6 +1,6 @@
-# Dropped sentences: what to recover (draft for owner review)
+# Dropped sentences: what to recover
 
-Issue #446. Which Tatoeba sentences the import drops, what now brings them back, and what should stay out. Measured on 2026-12-22 with the course pack, JMdict of 2026-12-22 and Tatoeba of 2026-12-19, each on a fresh, throwaway database.
+Issue #446. Approved by the owner on 2026-12-22. Which Tatoeba sentences the import drops, what now brings them back, and what should stay out. Measured on 2026-12-22 with the course pack, JMdict of 2026-12-22 and Tatoeba of 2026-12-19, each on a fresh, throwaway database.
 
 ## Result
 
@@ -26,7 +26,7 @@ I read the links these rules made and listed the wrong ones as exceptions: カ�
 
 **Missing words.** 55 words are new in `lists/supplementary-words.yaml`, all at N4, so the N5 course and its plan do not change. They are the words that blocked the most sentences by themselves, for example こと, 時, 絶対, すみません, 頑張る, 日本語 and ない. The N4 plan (#97) must give them lessons. Three got a better meaning than JMdict's first one: ただ, 携帯 and 調子.
 
-**The three words not found in JMdict.** They still show as `unmatched` in the JMdict run, because the level lists are kept as published.
+**The three words not found in JMdict.** They still show as `unmatched` in the JMdict run, because the level lists still have those rows.
 
 - N5 ゆっくりと: ゆっくり is now on the supplementary list.
 - N4 真中: 真ん中 is now on the supplementary list.

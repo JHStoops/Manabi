@@ -37,10 +37,12 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
     const lists = await readLevelLists('N4');
     expect(lists.levels).toEqual(['N5', 'N4']);
     expect(lists.kanji).toHaveLength(79 + 166);
-    expect(lists.words).toHaveLength(687 + 585);
+    expect(lists.words).toHaveLength(687 + 581);
     // Fixed in the copy (data/tanos/README.md).
     expect(lists.words).toContainEqual({ level: 'N5', written: '明るい', reading: 'あかるい' });
     expect(lists.words.some((w) => w.written === '明い')).toBe(false);
+    expect(lists.words).toContainEqual({ level: 'N4', written: '落ちる', reading: 'おちる' });
+    expect(lists.words.some((w) => w.written === '落る' || w.written === '電報')).toBe(false);
     // No leftover separators or する suffixes from the source rows.
     const bad = lists.words.filter(
       ({ written, reading }) =>
