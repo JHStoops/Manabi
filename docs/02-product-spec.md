@@ -41,6 +41,7 @@ A course is a path of sections, units and lessons built from reusable learning i
 
 - Lessons in a unit unlock in order; the next unit unlocks when every lesson in the current one is complete.
 - A typical unit interleaves types: two vocabulary, one kanji, one grammar, one listening, then the unit review.
+- The path shows one section at a time: the one the learner is working on is open, the others show only their title band. Tapping a band opens that section instead, also a finished or locked one.
 - Each unit has a "test out" (20 exercises, pass at 85%) that completes it without lessons (PR-5).
 - Updating a course's content (for example adding N4 units to a course that had kana and N5) never resets or changes progress: completed lessons and units stay completed, review stages, XP, level and streak are untouched, and a lesson later added inside a finished unit appears as new without re-locking anything.
 - Vocabulary, kanji and grammar lessons are played in rounds, 3 by default and up to 6. The first round shows the teaching cards and asks for recognition; the rounds between mix recognition and production; the last asks for production. Every round after the first also brings back items from earlier lessons. All rounds must be done to finish the lesson and open the next one. The path shows how many are done, and the results screen of a round offers the next one. Kana lessons, listening lessons and unit reviews have a single round.
