@@ -129,6 +129,251 @@ lessons:
           before: 'あなたのせんせいは'
           after: 'ですか。'
           accept: [{ text: 'どなた' }, { text: 'だれ' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Whose umbrella is that?”?
+          options:
+            - text: それはだれのかさですか。
+            - text: それはなんのかさですか。
+            - text: それはどこのかさですか。
+            - text: だれはそれのかさですか。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Which one is the teacher's book?”?
+          options:
+            - text: だれがせんせいのほんですか。
+            - text: どこがせんせいのほんですか。
+            - text: なにがせんせいのほんですか。
+            - text: どれがせんせいのほんですか。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「あのおまわりさんはだれですか。」mean?
+          options:
+            - text: Where is that police officer?
+            - text: What is that police officer?
+            - text: Who is that police officer?
+            - text: Is that the police officer?
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「あのひとはどなたですか。」mean?
+          options:
+            - text: What is that?
+            - text: Who is that person? (polite)
+            - text: Where is that person?
+            - text: Which one is that person's?
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You see a stranger. Which word politely asks “who”?
+          options:
+            - text: どれ
+            - text: どなた
+            - text: なん
+            - text: どの
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Who is the doctor?
+          before: いしゃは
+          after: ですか。
+          accept:
+            - text: だれ
+            - text: 誰
+            - text: どなた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: What is this building?
+          before: このたてものは
+          after: ですか。
+          accept:
+            - text: なん
+            - text: 何
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Whose house is that over there?
+          before: あれは
+          after: のいえですか。
+          accept:
+            - text: だれ
+            - text: 誰
+            - text: どなた
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Which one is Mom's bag?
+          before: ''
+          after: がおかあさんのかばんですか。
+          accept:
+            - text: どれ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Who is your friend?
+          answer:
+            text: あなたのともだちはだれですか。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: は
+                base: は
+                reading: は
+              - surface: だれ
+                base: だれ
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: なん
+              base: なん
+              reading: なん
+              item: ja:word:何:なん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What is that building?
+          answer:
+            text: あのたてものはなんですか。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: たてもの
+                base: たてもの
+                reading: たてもの
+                item: ja:word:建物:たてもの
+              - surface: は
+                base: は
+                reading: は
+              - surface: なん
+                base: なん
+                reading: なん
+                item: ja:word:何:なん
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: だれ
+              base: だれ
+              reading: だれ
+              item: ja:word:誰:だれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whose car is this?
+          answer:
+            text: これはだれのくるまですか。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: だれ
+                base: だれ
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: くるま
+                base: くるま
+                reading: くるま
+                item: ja:word:くるま:くるま
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Who is that student?
+          answer:
+            text: あのがくせいはだれですか。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: だれ
+                base: だれ
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:people:yo-ne-ka
     type: grammar
     title: よ, ね and か
@@ -169,6 +414,242 @@ lessons:
           before: あれはわたしのくるまです
           after: 。
           accept: [{ text: よ, tiles: [{ surface: よ, base: よ, reading: よ }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my friend, you know.”?
+          options:
+            - text: わたしのともだちですか。
+            - text: わたしのともだちですよ。
+            - text: わたしのともだちじゃありません。
+            - text: わたしはともだちですか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “That is Mom's umbrella, isn't it?”?
+          options:
+            - text: それはおかあさんのかさですね。
+            - text: それはおかあさんのかさですよ。
+            - text: それはおかあさんのかさです。
+            - text: それはおかあさんのかさじゃありません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ここはびょういんですよ。」mean?
+          options:
+            - text: Is this a hospital?
+            - text: This is a hospital, isn't it?
+            - text: This is not a hospital.
+            - text: This is a hospital, you know.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「あのひとはいしゃですね。」mean?
+          options:
+            - text: Is that person a doctor?
+            - text: Who is that doctor?
+            - text: That person is a doctor, aren't they?
+            - text: That person is not a doctor.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Someone looks for the station, but it is behind them. Which ending tells
+            them something new?
+          options:
+            - text: ね
+            - text: か
+            - text: よ
+            - text: の
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence is a question?
+          options:
+            - text: あなたのかぞくです。
+            - text: あなたのかぞくですか。
+            - text: あなたのかぞくですね。
+            - text: あなたのかぞくですよ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Is your father a doctor?
+          before: おとうさんはいしゃです
+          after: 。
+          accept:
+            - text: か
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That is the teacher's car, isn't it?
+          before: あれはせんせいのくるまです
+          after: 。
+          accept:
+            - text: ね
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The kitchen is over there, you know.
+          before: だいどころはあそこです
+          after: 。
+          accept:
+            - text: よ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Is that person a student?
+          answer:
+            text: あのひとはがくせいですか。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: ひと
+                base: ひと
+                reading: ひと
+                item: ja:word:ひと:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: ね
+              base: ね
+              reading: ね
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is my book, you know.
+          answer:
+            text: これはわたしのほんですよ。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほん
+                base: ほん
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: です
+                base: です
+                reading: です
+              - surface: よ
+                base: よ
+                reading: よ
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That is your bag, isn't it?
+          answer:
+            text: それはあなたのかばんですね。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: です
+                base: です
+                reading: です
+              - surface: ね
+                base: ね
+                reading: ね
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Are you a doctor?
+          answer:
+            text: あなたはいしゃですか。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: は
+                base: は
+                reading: は
+              - surface: いしゃ
+                base: いしゃ
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:people:listening
     type: listening
     title: 'Listening'

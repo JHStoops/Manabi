@@ -86,3 +86,24 @@ test('every N5 unit ends with a review of 10 to 15 exercises (FR-041)', async ()
     expect(review.exercises!.length).toBeLessThanOrEqual(15);
   }
 });
+
+// FR-257: three rounds play 10, 7 and 6 of a grammar lesson's own exercises. Points with
+// `particles` get generated ones too.
+test('every N5 grammar lesson has enough exercises for three rounds without repeats', async () => {
+  const pack = await readPack(PACK);
+  const particles = new Set(
+    pack.items
+      .filter((i) => i.type === 'grammar' && 'particles' in (i.data ?? {}))
+      .map((i) => i.key),
+  );
+  const short = pack.units
+    .filter((u) => u.key.startsWith('ja-en:n5:'))
+    .flatMap((u) => u.lessons)
+    .filter((l) => l.type === 'grammar')
+    .filter((l) => {
+      const generated = l.items?.some((key) => particles.has(key));
+      return (l.exercises?.length ?? 0) < (generated ? 17 : 23);
+    })
+    .map((l) => l.key);
+  expect(short).toEqual([]);
+});

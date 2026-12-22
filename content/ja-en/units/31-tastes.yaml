@@ -145,6 +145,225 @@ lessons:
           after: おちゃを飲みません。
           accept:
             - text: ぜんぜん
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “This meat is not very tasty.”?
+          options:
+            - text: このにくはあまりおいしいです。
+            - text: このにくはとてもおいしいです。
+            - text: このにくはあまりおいしくないです。
+            - text: このにくはぜんぜんおいしいです。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “I didn't sleep at all last night.”?
+          options:
+            - text: ゆうべぜんぜん寝ました。
+            - text: ゆうべぜんぜん寝ませんでした。
+            - text: ゆうべあまり寝ませんでした。
+            - text: ゆうべぜんぜん寝ません。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「さかなはあまり食べません。」mean?
+          options:
+            - text: I don't eat fish much.
+            - text: I never eat fish.
+            - text: I often eat fish.
+            - text: I don't like meat.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「この本はぜんぜんむずかしくないです。」mean?
+          options:
+            - text: This book is very difficult.
+            - text: This book is not very difficult.
+            - text: This book is a little difficult.
+            - text: This book is not difficult at all.
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The homework is not very difficult.
+          before: しゅくだいは
+          after: むずかしくないです。
+          accept:
+            - text: あまり
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The room was not clean at all.
+          before: へやはぜんぜんきれいじゃ
+          after: 。
+          accept:
+            - text: ありませんでした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I don't go to the movies much.
+          before: あまり映画に行き
+          after: 。
+          accept:
+            - text: ません
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This candy is not very sweet.
+          before: このあめはあまり
+          after: です。
+          accept:
+            - text: 甘くない
+            - text: あまくない
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I don't understand at all.
+          before: ''
+          after: わかりません。
+          accept:
+            - text: ぜんぜん
+            - text: 全然
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't eat pork much.
+          answer:
+            text: 豚肉はあまり食べません。
+            tiles:
+              - surface: 豚肉
+                base: 豚肉
+                reading: ぶたにく
+                item: ja:word:豚肉:ぶたにく
+              - surface: は
+                base: は
+                reading: は
+              - surface: あまり
+                base: あまり
+                reading: あまり
+                item: ja:word:あまり:あまり
+              - surface: 食べません
+                base: 食べる
+                reading: たべません
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: 食べます
+              base: 食べる
+              reading: たべます
+              item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This town is not very lively.
+          answer:
+            text: この町はあまりにぎやかじゃありません。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: あまり
+                base: あまり
+                reading: あまり
+                item: ja:word:あまり:あまり
+              - surface: にぎやか
+                base: にぎやか
+                reading: にぎやか
+                item: ja:word:賑やか:にぎやか
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          distractors:
+            - surface: です
+              base: です
+              reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This fish is not very big.
+          answer:
+            text: この魚はあまり大きくないです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: は
+                base: は
+                reading: は
+              - surface: あまり
+                base: あまり
+                reading: あまり
+                item: ja:word:あまり:あまり
+              - surface: 大きくない
+                base: 大きい
+                reading: おおきくない
+                item: ja:word:大きい:おおきい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I didn't work at all this week.
+          answer:
+            text: 今週ぜんぜん働きませんでした。
+            tiles:
+              - surface: 今週
+                base: 今週
+                reading: こんしゅう
+                item: ja:word:今週:こんしゅう
+              - surface: ぜんぜん
+                base: ぜんぜん
+                reading: ぜんぜん
+              - surface: 働きませんでした
+                base: 働く
+                reading: はたらきませんでした
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
   - key: ja-en:n5:tastes:words-3
     type: vocabulary
     title: 'Words 3'
@@ -269,6 +488,204 @@ lessons:
           before: 'これはあなた'
           after: 'ですか。'
           accept: [{ text: 'の' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “The big one is mine.”?
+          options:
+            - text: おおきいのはわたしのです。
+            - text: おおきいはわたしのです。
+            - text: おおきいのがわたしです。
+            - text: おおきいわたしはのです。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Please give me the new one.”?
+          options:
+            - text: あたらしいをください。
+            - text: あたらしくをください。
+            - text: あたらしいはください。
+            - text: あたらしいのをください。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “This is not mine.”?
+          options:
+            - text: これはわたしじゃありません。
+            - text: これはわたしのです。
+            - text: これはわたしのじゃありません。
+            - text: わたしはこれじゃありません。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「ふるいのを売りました。」mean?
+          options:
+            - text: I sold the new one.
+            - text: I sold the old one.
+            - text: I am old, so I sold it.
+            - text: I bought the old one.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「あの自転車はだれのですか。」mean?
+          options:
+            - text: Who is on that bicycle?
+            - text: Whose is that bicycle?
+            - text: Where is that bicycle?
+            - text: Which bicycle is it?
+          correct: 1
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: Which one is short for ちいさいかばん when the bag is clear?
+          options:
+            - text: ちいさいの
+            - text: ちいさい
+            - text: ちいさくの
+            - text: ちいさなの
+          correct: 0
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The small one is cheap.
+          before: ちいさい
+          after: はやすいです。
+          accept:
+            - text: の
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The long one is good.
+          before: ながい
+          after: がいいです。
+          accept:
+            - text: の
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: That umbrella is not mine.
+          before: そのかさはわたし
+          after: じゃありません。
+          accept:
+            - text: の
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: This cup is Dad's.
+          before: このコップはおとうさん
+          after: です。
+          accept:
+            - text: の
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The heavy one is the teacher's.
+          answer:
+            text: 重いのはせんせいのです。
+            tiles:
+              - surface: 重い
+                base: 重い
+                reading: おもい
+                item: ja:word:重い:おもい
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: せんせい
+                base: せんせい
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: の
+                base: の
+                reading: の
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I like the sweet one.
+          answer:
+            text: 甘いのが好きです。
+            tiles:
+              - surface: 甘い
+                base: 甘い
+                reading: あまい
+                item: ja:word:甘い:あまい
+              - surface: の
+                base: の
+                reading: の
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Which one is yours?
+          answer:
+            text: あなたのはどれですか。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: どれ
+                base: どれ
+                reading: どれ
+                item: ja:word:どれ:どれ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:tastes:listening
     type: listening
     title: 'Listening'

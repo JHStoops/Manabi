@@ -181,6 +181,166 @@ lessons:
               - { surface: 'が', base: 'が', reading: 'が' }
               - { surface: 'わかります', base: 'わかります', reading: 'わかります' }
           acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you understand the meaning?”?
+          options:
+            - text: いみをわかりますか。
+            - text: いみがわかりますか。
+            - text: いみがわかりました。
+            - text: いみにわかりますか。
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “I understood the question.”?
+          options:
+            - text: しつもんがわかりました。
+            - text: しつもんがわかりません。
+            - text: しつもんをわかりました。
+            - text: しつもんをしました。
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't understand kanji much.”?
+          options:
+            - text: かんじがよくわかります。
+            - text: かんじがぜんぜんわかりました。
+            - text: かんじをあまりわかりません。
+            - text: かんじがあまりわかりません。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「えいごがすこしわかります。」mean?
+          options:
+            - text: I don't understand English at all.
+            - text: I study English a little.
+            - text: I understand a little English.
+            - text: I understand English very well.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「この文章はわかりませんでした。」mean?
+          options:
+            - text: I understood this text.
+            - text: I do not write this text.
+            - text: I did not understand this text.
+            - text: Do you understand this text?
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle marks the thing you understand with わかります?
+          options:
+            - text: を
+            - text: が
+            - text: で
+            - text: へ
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The teacher asks 「わかりましたか。」. You understood. What do you say?
+          options:
+            - text: はい、わかりました。
+            - text: いいえ、わかりました。
+            - text: はい、わかりません。
+            - text: はい、ください。
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I understand that problem.
+          before: そのもんだい
+          after: わかります。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I did not understand the teacher's talk.
+          before: せんせいの話がわかり
+          after: 。
+          accept:
+            - text: ませんでした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Do you understand the way to the station?
+          before: えきまでのみち
+          after: わかりますか。
+          accept:
+            - text: が
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I understand well.
+          before: よく
+          after: 。
+          accept:
+            - text: わかります
+            - text: 分かります
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I don't understand this kanji.
+          answer:
+            text: この漢字が分かりません。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 漢字
+                base: 漢字
+                reading: かんじ
+                item: ja:word:漢字:かんじ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 分かりません
+                base: 分かる
+                reading: わかりません
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Did you understand the homework?
+          answer:
+            text: 宿題が分かりましたか。
+            tiles:
+              - surface: 宿題
+                base: 宿題
+                reading: しゅくだい
+                item: ja:word:宿題:しゅくだい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 分かりました
+                base: 分かる
+                reading: わかりました
+                item: ja:word:分かる:わかる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:understanding:listening
     type: listening
     title: 'Listening'

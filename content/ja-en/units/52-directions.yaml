@@ -195,6 +195,176 @@ lessons:
               - { surface: '来る', base: '来る', reading: 'くる', item: ja:word:来る:くる }
               - { surface: 'でしょう', base: 'でしょう', reading: 'でしょう' }
           acceptedOrders: [[0, 1, 2]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The bus will probably come at eight.”?
+          options:
+            - text: バスは八時に来るでしょう。
+            - text: バスは八時に来ますでしょう。
+            - text: バスは八時に来ました。
+            - text: バスは八時に来てでしょう。
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother is probably busy.”?
+          options:
+            - text: 母はいそがしいですでしょう。
+            - text: 母はいそがしいだでしょう。
+            - text: 母はいそがしいですか。
+            - text: 母はいそがしいでしょう。
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “It probably won't snow.”?
+          options:
+            - text: ゆきは降りませんでしょう。
+            - text: ゆきは降るでしょう。
+            - text: ゆきは降らないでしょう。
+            - text: ゆきは降らなかったです。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「あの人は学生でしょう。」mean?
+          options:
+            - text: That person is a student.
+            - text: That person is probably a student.
+            - text: That person was a student.
+            - text: Is that person a student?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「あのみせはたかいでしょう。」mean?
+          options:
+            - text: That shop is expensive.
+            - text: That shop is probably expensive.
+            - text: That shop was not expensive.
+            - text: Is that shop expensive?
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence shows the speaker is not sure?
+          options:
+            - text: あしたははれでしょう。
+            - text: あしたははれです。
+            - text: きのうははれでした。
+            - text: はれが好きです。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word often goes together with でしょう?
+          options:
+            - text: ぜんぜん
+            - text: ください
+            - text: きのう
+            - text: たぶん
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: That is probably a hospital.
+          before: あれはびょういん
+          after: 。
+          accept:
+            - text: でしょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The test is probably difficult.
+          before: テストはむずかしい
+          after: 。
+          accept:
+            - text: でしょう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My friend will probably not come.
+          before: ともだちは
+          after: でしょう。
+          accept:
+            - text: 来ない
+            - text: こない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It will probably be cloudy tomorrow.
+          before: あしたはくもり
+          after: 。
+          accept:
+            - text: でしょう
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The park is probably quiet.
+          answer:
+            text: 公園はたぶん静かでしょう。
+            tiles:
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: は
+                base: は
+                reading: は
+              - surface: たぶん
+                base: たぶん
+                reading: たぶん
+                item: ja:word:たぶん:たぶん
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: でしょう
+                base: でしょう
+                reading: でしょう
+          distractors:
+            - surface: ください
+              base: ください
+              reading: ください
+              item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The road is probably narrow.
+          answer:
+            text: 道は狭いでしょう。
+            tiles:
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 狭い
+                base: 狭い
+                reading: せまい
+                item: ja:word:狭い:せまい
+              - surface: でしょう
+                base: でしょう
+                reading: でしょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:directions:listening
     type: listening
     title: 'Listening'

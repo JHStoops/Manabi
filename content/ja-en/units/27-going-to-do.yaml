@@ -152,6 +152,220 @@ lessons:
           after: 行きます。
           accept:
             - text: に
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to the post office to buy stamps.”?
+          options:
+            - text: ゆうびんきょくへきってを買いに行きます。
+            - text: ゆうびんきょくへきってを買って行きます。
+            - text: ゆうびんきょくへきってを買い行きます。
+            - text: ゆうびんきょくへきってを買うに行きます。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend came to eat ramen.”?
+          options:
+            - text: ともだちはラーメンを食べに行きます。
+            - text: ともだちはラーメンを食べました。
+            - text: ともだちはラーメンを作りに来ました。
+            - text: ともだちはラーメンを食べに来ました。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「なにを買いに行きますか。」mean?
+          options:
+            - text: Where are you going?
+            - text: What did you buy?
+            - text: What are you going to buy?
+            - text: Who is going to buy it?
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「ともだちに会いに行きました。」mean?
+          options:
+            - text: A friend came to meet me.
+            - text: I went to meet a friend.
+            - text: I will go to meet a friend.
+            - text: I met a friend and went home.
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I go to the park to take a walk.
+          before: こうえんへさんぽし
+          after: 行きます。
+          accept:
+            - text: に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I went to drink coffee.
+          before: コーヒーを飲みに
+          after: 。
+          accept:
+            - text: 行きました
+            - text: いきました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Let's go to eat lunch.
+          before: ひるごはんを食べ
+          after: 行きましょう。
+          accept:
+            - text: に
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My friend comes to borrow a dictionary.
+          before: ともだちはじしょを
+          after: に来ます。
+          accept:
+            - text: 借り
+            - text: かり
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I go to the bank to work.
+          before: ぎんこうへ
+          after: に行きます。
+          accept:
+            - text: 働き
+            - text: はたらき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I go to see my mother.
+          answer:
+            text: 母に会いに行きます。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会い
+                base: 会う
+                reading: あい
+                item: ja:word:会う:あう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I went to buy a bag.
+          answer:
+            text: かばんを買いに行きました。
+            tiles:
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買い
+                base: 買う
+                reading: かい
+                item: ja:word:買う:かう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きました
+                base: 行く
+                reading: いきました
+                item: ja:word:行く:いく
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Did you come to play?
+          answer:
+            text: 遊びに来ましたか。
+            tiles:
+              - surface: 遊び
+                base: 遊ぶ
+                reading: あそび
+                item: ja:word:遊ぶ:あそぶ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来ました
+                base: 来る
+                reading: きました
+                item: ja:word:来る:くる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Would you like to go to see a movie?
+          answer:
+            text: 映画を見に行きませんか。
+            tiles:
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見
+                base: 見る
+                reading: み
+                item: ja:word:見る:みる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きません
+                base: 行く
+                reading: いきません
+                item: ja:word:行く:いく
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:going-to-do:words-3
     type: vocabulary
     title: 'Words 3'
@@ -282,6 +496,231 @@ lessons:
           after: します。
           accept:
             - text: 買い物
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I went shopping with my mother.”?
+          options:
+            - text: 母はいっしょに買い物に行きました。
+            - text: 母をいっしょに買い物に行きました。
+            - text: 母といっしょに買い物に行きました。
+            - text: 母にいっしょの買い物でした。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “I live with my family.”?
+          options:
+            - text: かぞくのいっしょに住みます。
+            - text: かぞくといっしょに住みます。
+            - text: かぞくをいっしょに住みます。
+            - text: かぞくはいっしょの住みます。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「だれといっしょに行きますか。」mean?
+          options:
+            - text: Who are you going with?
+            - text: Where are you going together?
+            - text: Who is going?
+            - text: Do you go alone?
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「いぬといっしょに歩きます。」mean?
+          options:
+            - text: I walk like a dog.
+            - text: The dog walks.
+            - text: I have a dog.
+            - text: I walk with my dog.
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I sing with a friend.
+          before: ともだちと
+          after: 歌います。
+          accept:
+            - text: いっしょに
+            - text: 一緒に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I return home with my father.
+          before: 父
+          after: いっしょに帰ります。
+          accept:
+            - text: と
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Who did you watch the movie with?
+          before: だれ
+          after: 映画を見ましたか。
+          accept:
+            - text: と
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I ate lunch with the teacher.
+          before: せんせいと
+          after: ひるごはんを食べました。
+          accept:
+            - text: いっしょに
+            - text: 一緒に
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I wait with my mother.
+          before: 母といっしょに
+          after: 。
+          accept:
+            - text: 待ちます
+            - text: まちます
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I take a walk with my family.
+          answer:
+            text: 家族と一緒に散歩します。
+            tiles:
+              - surface: 家族
+                base: 家族
+                reading: かぞく
+                item: ja:word:家族:かぞく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 一緒
+                base: 一緒
+                reading: いっしょ
+                item: ja:word:一緒:いっしょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 散歩
+                base: 散歩
+                reading: さんぽ
+                item: ja:word:散歩:さんぽ
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I bought a cake with a friend.
+          answer:
+            text: ともだちとケーキを買いました。
+            tiles:
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: と
+                base: と
+                reading: と
+              - surface: ケーキ
+                base: ケーキ
+                reading: ケーキ
+                item: ja:word:ケーキ:ケーキ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do you work with your father?
+          answer:
+            text: お父さんと働きますか。
+            tiles:
+              - surface: お父さん
+                base: お父さん
+                reading: おとうさん
+                item: ja:word:お父さん:おとうさん
+              - surface: と
+                base: と
+                reading: と
+              - surface: 働きます
+                base: 働く
+                reading: はたらきます
+                item: ja:word:働く:はたらく
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I go to the bank with my older brother.
+          answer:
+            text: 兄と銀行へ行きます。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: と
+                base: と
+                reading: と
+              - surface: 銀行
+                base: 銀行
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
   - key: ja-en:n5:going-to-do:listening
     type: listening
     title: 'Listening'

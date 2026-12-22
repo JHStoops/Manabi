@@ -150,6 +150,193 @@ lessons:
           before: 'いま午後'
           after: 'です。'
           accept: [{ text: '四時' }, { text: 'よじ' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How do you say “seven o'clock”?
+          options:
+            - text: ななじ
+            - text: しちふん
+            - text: はちじ
+            - text: しちじ
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you say “half past one”?
+          options:
+            - text: いちはんじ
+            - text: はんじいち
+            - text: いちじはん
+            - text: いちじゅうはん
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What time is 午前六時?
+          options:
+            - text: 6 p.m.
+            - text: 6 a.m.
+            - text: 9 a.m.
+            - text: 5 p.m.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “It is eight p.m. now.”?
+          options:
+            - text: いま午後八時です。
+            - text: いま午前八時です。
+            - text: いま午後八時ですか。
+            - text: いま午後七時です。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「いま十時半です。」mean?
+          options:
+            - text: It is half past ten now.
+            - text: It is ten o'clock now.
+            - text: It is half past eleven now.
+            - text: It is ten minutes past ten now.
+          correct: 0
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is half past six now.
+          before: いま六時
+          after: です。
+          accept:
+            - text: 半
+            - text: はん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is seven a.m.
+          before: いま
+          after: 七時です。
+          accept:
+            - text: 午前
+            - text: ごぜん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is twelve o'clock now.
+          before: いま十二
+          after: です。
+          accept:
+            - text: 時
+            - text: じ
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: It is twenty past eight.
+          before: いま八時二十
+          after: です。
+          accept:
+            - text: 分
+            - text: ぷん
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: It is half past nine.
+          before: いま
+          after: 半です。
+          accept:
+            - text: 九時
+            - text: くじ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is five a.m. now.
+          answer:
+            text: 今午前五時です。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: 午前
+                base: 午前
+                reading: ごぜん
+                item: ja:word:午前:ごぜん
+              - surface: 五時
+                base: 五時
+                reading: ごじ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 午後
+              base: 午後
+              reading: ごご
+              item: ja:word:午後:ごご
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Is it three o'clock now?
+          answer:
+            text: 今三時ですか。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: 三時
+                base: 三時
+                reading: さんじ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: 半
+              base: 半
+              reading: はん
+              item: ja:word:半:はん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is half past four p.m. now.
+          answer:
+            text: 今午後四時半です。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: 午後
+                base: 午後
+                reading: ごご
+                item: ja:word:午後:ごご
+              - surface: 四時
+                base: 四時
+                reading: よじ
+              - surface: 半
+                base: 半
+                reading: はん
+                item: ja:word:半:はん
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:clock:words-3
     type: vocabulary
     title: 'Words 3'
@@ -274,6 +461,207 @@ lessons:
           before: '五時'
           after: 'おちゃを飲みます。'
           accept: [{ text: 'に' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I get up at six.”?
+          options:
+            - text: 六時を起きます。
+            - text: 六時に起きます。
+            - text: 六時へ起きます。
+            - text: 六時に寝ます。
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “My father goes to bed at eleven.”?
+          options:
+            - text: 父は十一時に寝ます。
+            - text: 父は十一時に起きます。
+            - text: 父は十一時で寝ます。
+            - text: 父は一時に寝ます。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「九時に来ますか。」mean?
+          options:
+            - text: Are you going at nine?
+            - text: Did it turn nine?
+            - text: Is it nine now?
+            - text: Are you coming at nine?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「八時半に行きます。」mean?
+          options:
+            - text: I go at eight.
+            - text: I come at half past eight.
+            - text: I go at half past eight.
+            - text: I go for eight and a half hours.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: One of these is said without に. Which one?
+          options:
+            - text: 三時
+            - text: 午後一時
+            - text: まいあさ
+            - text: 七時半
+          correct: 2
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I get up at half past seven.
+          before: 七時半
+          after: 起きます。
+          accept:
+            - text: に
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The train comes at ten.
+          before: でんしゃは十時
+          after: 来ます。
+          accept:
+            - text: に
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I go to bed at twelve.
+          before: 十二時に
+          after: 。
+          accept:
+            - text: 寝ます
+            - text: ねます
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: What time do you get up?
+          before: なんじ
+          after: 起きますか。
+          accept:
+            - text: に
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Mom goes home at five.
+          before: おかあさんは五時に
+          after: 。
+          accept:
+            - text: 帰ります
+            - text: かえります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I go to bed at ten.
+          answer:
+            text: わたしは十時に寝ます。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 十時
+                base: 十時
+                reading: じゅうじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 寝ます
+                base: 寝る
+                reading: ねます
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I read a book at nine p.m.
+          answer:
+            text: 午後九時に本を読みます。
+            tiles:
+              - surface: 午後
+                base: 午後
+                reading: ごご
+                item: ja:word:午後:ごご
+              - surface: 九時
+                base: 九時
+                reading: くじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みます
+                base: 読む
+                reading: よみます
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: へ
+              base: へ
+              reading: へ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What time do you come?
+          answer:
+            text: 何時に来ますか。
+            tiles:
+              - surface: 何時
+                base: 何時
+                reading: なんじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来ます
+                base: 来る
+                reading: きます
+                item: ja:word:来る:くる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:clock:listening
     type: listening
     title: 'Listening'

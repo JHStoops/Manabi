@@ -172,6 +172,169 @@ lessons:
               - { surface: 'だけ', base: 'だけ', reading: 'だけ' }
               - { surface: 'あります', base: 'ある', reading: 'あります', item: ja:word:ある:ある }
           acceptedOrders: [[0, 1, 2]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Please give me only one.”?
+          options:
+            - text: 一つもください。
+            - text: だけ一つください。
+            - text: 一つとください。
+            - text: 一つだけください。
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “I went only to the bank.”?
+          options:
+            - text: ぎんこうも行きました。
+            - text: だけぎんこう行きました。
+            - text: ぎんこうだけ行きました。
+            - text: ぎんこうとだけに行きます。
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Only my little brother can ski.”?
+          options:
+            - text: 弟もスキーができます。
+            - text: 弟だけスキーができます。
+            - text: 弟とスキーができます。
+            - text: 弟はスキーだけできます。
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「すこしだけ分かります。」mean?
+          options:
+            - text: I understand only a little.
+            - text: I understand everything.
+            - text: I understand a lot.
+            - text: I don't understand at all.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「今日だけ休みます。」mean?
+          options:
+            - text: I am taking only today off.
+            - text: I am taking today off too.
+            - text: I rest every day.
+            - text: I will rest from today.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does だけ go?
+          options:
+            - text: right before the word it limits
+            - text: at the start of the sentence
+            - text: after です
+            - text: right after the word it limits
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which phrase means “only the teacher”?
+          options:
+            - text: せんせいも
+            - text: だけせんせい
+            - text: せんせいだけ
+            - text: せんせいと
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I bought only bread.
+          before: パン
+          after: 買いました。
+          accept:
+            - text: だけ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There is only one chair.
+          before: いすが一つ
+          after: あります。
+          accept:
+            - text: だけ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Only two people came.
+          before: 二人
+          after: 来ました。
+          accept:
+            - text: だけ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I read only this page.
+          before: このページ
+          after: 読みました。
+          accept:
+            - text: だけ
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I drank only water this morning.
+          answer:
+            text: 今朝は水だけ飲みました。
+            tiles:
+              - surface: 今朝
+                base: 今朝
+                reading: けさ
+                item: ja:word:今朝:けさ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: 飲みました
+                base: 飲む
+                reading: のみました
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: も
+              base: も
+              reading: も
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Only the teacher knows.
+          answer:
+            text: せんせいだけ知っています。
+            tiles:
+              - surface: せんせい
+                base: せんせい
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: 知って
+                base: 知る
+                reading: しって
+                item: ja:word:知る:しる
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:years:listening
     type: listening
     title: 'Listening'

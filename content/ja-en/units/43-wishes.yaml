@@ -183,6 +183,179 @@ lessons:
               - { surface: 'ない', base: 'ない', reading: 'ない' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to meet my friend.”?
+          options:
+            - text: ともだちに会いたいです。
+            - text: ともだちに会うたいです。
+            - text: ともだちに会ってたいです。
+            - text: ともだちに会いません。
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you want to eat?”?
+          options:
+            - text: なにを食べますか。
+            - text: なにが食べましたか。
+            - text: なにを食べてもいいですか。
+            - text: なにが食べたいですか。
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't want to work tomorrow.”?
+          options:
+            - text: あしたは働きないたいです。
+            - text: あしたは働きたいです。
+            - text: あしたは働きたくないです。
+            - text: あしたは働きたいじゃないです。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「英語を習いたいです。」mean?
+          options:
+            - text: I am learning English.
+            - text: I want to learn English.
+            - text: I learned English.
+            - text: I don't want to learn English.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「シャワーをあびたくないです。」mean?
+          options:
+            - text: I want to take a shower.
+            - text: I don't want to take a shower.
+            - text: I didn't take a shower.
+            - text: You must not take a shower.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which is the たい form of 作る?
+          options:
+            - text: 作りたい
+            - text: 作るたい
+            - text: 作たい
+            - text: 作ったい
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which is the “do not want to” form of 飲む?
+          options:
+            - text: 飲まないたい
+            - text: 飲みないたい
+            - text: 飲んでたくない
+            - text: 飲みたくない
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want to live in this town.
+          before: このまちに住み
+          after: です。
+          accept:
+            - text: たい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want to buy a new car.
+          before: あたらしいくるまを
+          after: たいです。
+          accept:
+            - text: 買い
+            - text: かい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I don't want to get up at six.
+          before: 六時に起き
+          after: です。
+          accept:
+            - text: たくない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Do you want to rest?
+          before: ''
+          after: たいですか。
+          accept:
+            - text: 休み
+            - text: やすみ
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I want to go home at five today.
+          answer:
+            text: 今日は五時に帰りたいです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 五時
+                base: 五時
+                reading: ごじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰りたい
+                base: 帰る
+                reading: かえりたい
+                item: ja:word:帰る:かえる
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 帰ります
+              base: 帰る
+              reading: かえります
+              item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Where do you want to go?
+          answer:
+            text: どこへ行きたいですか。
+            tiles:
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きたい
+                base: 行く
+                reading: いきたい
+                item: ja:word:行く:いく
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:wishes:ga-hoshii
     type: grammar
     title: 'want a thing'
@@ -313,6 +486,176 @@ lessons:
               - { surface: 'ほしい', base: 'ほしい', reading: 'ほしい' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What do you want?”?
+          options:
+            - text: なにをほしいますか。
+            - text: なにがほしいですか。
+            - text: なにがすきですか。
+            - text: だれがほしいですか。
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “My room is small, so I want a small desk.”?
+          options:
+            - text: へやがちいさいですから、ちいさいつくえがほしいです。
+            - text: へやがちいさいですが、おおきいつくえがほしくないです。
+            - text: つくえがちいさいですから、へやです。
+            - text: へやがちいさいですから、つくえがほしくないです。
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I want new glasses.”?
+          options:
+            - text: あたらしいめがねをほしいです。
+            - text: あたらしくめがねがほしいです。
+            - text: あたらしいめがねがほしいます。
+            - text: あたらしいめがねがほしいです。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「じかんがほしいです。」mean?
+          options:
+            - text: I have time.
+            - text: What time is it?
+            - text: I want time.
+            - text: I don't want time.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「どんなくるまがほしいですか。」mean?
+          options:
+            - text: What kind of car do you have?
+            - text: Whose car do you want?
+            - text: What kind of car do you want?
+            - text: Which car did you buy?
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle marks the thing you want with ほしい?
+          options:
+            - text: を
+            - text: が
+            - text: に
+            - text: で
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word do you use to say you want to do something, not have something?
+          options:
+            - text: ～たい
+            - text: ほしい
+            - text: 好き
+            - text: ください
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want a white shirt.
+          before: しろいシャツ
+          after: ほしいです。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I don't want money.
+          before: お金がほしく
+          after: です。
+          accept:
+            - text: ない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I wanted a bicycle.
+          before: じてんしゃが
+          after: です。
+          accept:
+            - text: ほしかった
+            - text: 欲しかった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Do you want water?
+          before: みずが
+          after: ですか。
+          accept:
+            - text: ほしい
+            - text: 欲しい
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I want a big bag.
+          answer:
+            text: 大きいかばんが欲しいです。
+            tiles:
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 欲しい
+                base: 欲しい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want a new dictionary.
+          answer:
+            text: 新しいじしょが欲しいです。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: じしょ
+                base: じしょ
+                reading: じしょ
+                item: ja:word:じしょ:じしょ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 欲しい
+                base: 欲しい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:wishes:listening
     type: listening
     title: 'Listening'

@@ -133,6 +133,223 @@ lessons:
           after: 。
           accept:
             - text: ませんでした
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I watched a movie.”?
+          options:
+            - text: 映画を見ます。
+            - text: 映画を見ませんでした。
+            - text: 映画を見ません。
+            - text: 映画を見ました。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher did not come.”?
+          options:
+            - text: せんせいは来ません。
+            - text: せんせいは来ました。
+            - text: せんせいは来ませんでした。
+            - text: せんせいは行きませんでした。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「しゅくだいをしましたか。」mean?
+          options:
+            - text: Will you do the homework?
+            - text: Did you do the homework?
+            - text: You did not do the homework.
+            - text: Where is the homework?
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「ゆうべ十時に寝ました。」mean?
+          options:
+            - text: I went to bed at ten last night.
+            - text: I go to bed at ten every night.
+            - text: I got up at ten last night.
+            - text: I did not go to bed at ten last night.
+          correct: 0
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: Which is the polite past of 帰る?
+          options:
+            - text: 帰りました
+            - text: 帰ります
+            - text: 帰りません
+            - text: 帰りませんでした
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I read a magazine last night.
+          before: ゆうべざっしを読み
+          after: 。
+          accept:
+            - text: ました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I did not do the homework.
+          before: しゅくだいをし
+          after: 。
+          accept:
+            - text: ませんでした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Did you go to the hospital?
+          before: びょういんへ
+          after: か。
+          accept:
+            - text: 行きました
+            - text: いきました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I got up at seven this morning.
+          before: けさ七時に
+          after: 。
+          accept:
+            - text: 起きました
+            - text: おきました
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: My friend did not eat the cake.
+          before: ともだちはケーキを
+          after: 。
+          accept:
+            - text: 食べませんでした
+            - text: たべませんでした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I drank coffee this morning.
+          answer:
+            text: 今朝コーヒーを飲みました。
+            tiles:
+              - surface: 今朝
+                base: 今朝
+                reading: けさ
+                item: ja:word:今朝:けさ
+              - surface: コーヒー
+                base: コーヒー
+                reading: コーヒー
+                item: ja:word:コーヒー:コーヒー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みました
+                base: 飲む
+                reading: のみました
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: 飲みます
+              base: 飲む
+              reading: のみます
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I did not watch the news.
+          answer:
+            text: ニュースを見ませんでした。
+            tiles:
+              - surface: ニュース
+                base: ニュース
+                reading: ニュース
+                item: ja:word:ニュース:ニュース
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見ませんでした
+                base: 見る
+                reading: みませんでした
+                item: ja:word:見る:みる
+          distractors:
+            - surface: 見ました
+              base: 見る
+              reading: みました
+              item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Did you read the book?
+          answer:
+            text: 本を読みましたか。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みました
+                base: 読む
+                reading: よみました
+                item: ja:word:読む:よむ
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My friend went home at three.
+          answer:
+            text: ともだちは三時に帰りました。
+            tiles:
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三時
+                base: 三時
+                reading: さんじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰りました
+                base: 帰る
+                reading: かえりました
+                item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
   - key: ja-en:n5:school:listening
     type: listening
     title: 'Listening'

@@ -211,6 +211,194 @@ lessons:
               - { surface: 'あたらしい', base: 'あたらしい', reading: 'あたらしい' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “This bag is small and cheap.”?
+          options:
+            - text: このかばんはちいさくてやすいです。
+            - text: このかばんはちいさいでやすいです。
+            - text: このかばんはちいさいてやすいです。
+            - text: このかばんはちいさなでやすいです。
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “That hotel is quiet and good.”?
+          options:
+            - text: あのホテルはしずかくていいです。
+            - text: あのホテルはしずかなていいです。
+            - text: あのホテルはいいてしずかです。
+            - text: あのホテルはしずかでいいです。
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “This movie is long and difficult.”?
+          options:
+            - text: この映画はながいてむずかしいです。
+            - text: この映画はながいでむずかしいです。
+            - text: この映画はながくてむずかしいです。
+            - text: この映画はながくむずかしいです。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「あかくておおきいくるまです。」mean?
+          options:
+            - text: It is a small red car.
+            - text: It is a big red car.
+            - text: The car is big but not red.
+            - text: It is a big blue car.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「わかくてきれいな人です。」mean?
+          options:
+            - text: It is a young but quiet person.
+            - text: It is a young and pretty person.
+            - text: It is an old and pretty person.
+            - text: It is not a young person.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the joining form of いい (good)?
+          options:
+            - text: よくて
+            - text: いくて
+            - text: いいで
+            - text: よいて
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the joining form of べんり (convenient)?
+          options:
+            - text: べんりくて
+            - text: べんりて
+            - text: べんりなて
+            - text: べんりで
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The tea is hot and tasty.
+          before: おちゃはあつ
+          after: おいしいです。
+          accept:
+            - text: くて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The hat is black and pretty.
+          before: ぼうしは
+          after: きれいです。
+          accept:
+            - text: くろくて
+            - text: 黒くて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My teacher is famous and young.
+          before: せんせいはゆうめい
+          after: わかいです。
+          accept:
+            - text: で
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The room is new and bright.
+          before: へやは
+          after: あかるいです。
+          accept:
+            - text: あたらしくて
+            - text: 新しくて
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This dictionary is convenient and cheap.
+          answer:
+            text: このじしょは便利で安いです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: じしょ
+                base: じしょ
+                reading: じしょ
+                item: ja:word:じしょ:じしょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 便利
+                base: 便利
+                reading: べんり
+                item: ja:word:便利:べんり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: くて
+              base: くて
+              reading: くて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My cat is white and small.
+          answer:
+            text: わたしのねこは白くて小さいです。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: ねこ
+                base: ねこ
+                reading: ねこ
+                item: ja:word:ねこ:ねこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 白くて
+                base: 白い
+                reading: しろくて
+                item: ja:word:白い:しろい
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:describing:listening
     type: listening
     title: 'Listening'

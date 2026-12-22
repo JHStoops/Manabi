@@ -127,6 +127,197 @@ lessons:
           before: 'あのひとはいしゃ'
           after: '。'
           accept: [{ text: 'でした' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday was my birthday.”?
+          options:
+            - text: きょうはわたしのたんじょうびです。
+            - text: きのうはわたしのたんじょうびでした。
+            - text: きのうはわたしのたんじょうびじゃありませんでした。
+            - text: あしたはわたしのたんじょうびです。
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “It was not three o'clock.”?
+          options:
+            - text: 三時じゃありませんでした。
+            - text: 三時じゃありません。
+            - text: 三時でした。
+            - text: 三時ですか。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「ここはホテルでした。」mean?
+          options:
+            - text: This place is a hotel.
+            - text: This place was not a hotel.
+            - text: Was that place a hotel?
+            - text: This place was a hotel.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「きのうはひまでしたか。」mean?
+          options:
+            - text: Are you free today?
+            - text: I was free yesterday.
+            - text: Were you free yesterday?
+            - text: Were you busy yesterday?
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is the past of じゃありません?
+          options:
+            - text: じゃありました
+            - text: でした
+            - text: じゃありませんでした
+            - text: じゃです
+          correct: 2
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Breakfast was bread.
+          before: あさごはんはパン
+          after: 。
+          accept:
+            - text: でした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Was that a dictionary?
+          before: それはじしょ
+          after: か。
+          accept:
+            - text: でした
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Dinner was not ramen.
+          before: ばんごはんはラーメンじゃ
+          after: 。
+          accept:
+            - text: ありませんでした
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: The teacher was my father.
+          before: せんせいは
+          after: ちちでした。
+          accept:
+            - text: わたしの
+            - text: 私の
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: I was not a doctor.
+          before: わたしはいしゃ
+          after: ありませんでした。
+          accept:
+            - text: じゃ
+            - text: では
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Lunch was a boxed lunch.
+          answer:
+            text: 昼御飯はお弁当でした。
+            tiles:
+              - surface: 昼御飯
+                base: 昼御飯
+                reading: ひるごはん
+                item: ja:word:昼御飯:ひるごはん
+              - surface: は
+                base: は
+                reading: は
+              - surface: お弁当
+                base: お弁当
+                reading: おべんとう
+                item: ja:word:お弁当:おべんとう
+              - surface: でした
+                base: でした
+                reading: でした
+          distractors:
+            - surface: です
+              base: です
+              reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: That was not water.
+          answer:
+            text: それは水じゃありませんでした。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: じゃありませんでした
+                base: じゃありませんでした
+                reading: じゃありませんでした
+          distractors:
+            - surface: でした
+              base: でした
+              reading: でした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Was yesterday your birthday?
+          answer:
+            text: 昨日はあなたの誕生日でしたか。
+            tiles:
+              - surface: 昨日
+                base: 昨日
+                reading: きのう
+                item: ja:word:昨日:きのう
+              - surface: は
+                base: は
+                reading: は
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: 誕生日
+                base: 誕生日
+                reading: たんじょうび
+                item: ja:word:誕生日:たんじょうび
+              - surface: でした
+                base: でした
+                reading: でした
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:yesterday:listening
     type: listening
     title: 'Listening'

@@ -129,6 +129,207 @@ lessons:
           accept:
             - text: 'だれ'
             - text: '誰'
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “That over there is a hospital.”?
+          options:
+            - text: これはびょういんです。
+            - text: あれはぎんこうです。
+            - text: びょういんはあなたです。
+            - text: あれはびょういんです。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Are you a student?”?
+          options:
+            - text: あなたはがくせいです。
+            - text: わたしはがくせいですか。
+            - text: あなたはがくせいですか。
+            - text: あなたはせんせいですか。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「それはじしょです。」mean?
+          options:
+            - text: This is a dictionary.
+            - text: That is a dictionary.
+            - text: That is a magazine.
+            - text: Is that a dictionary?
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「あれはなんですか。」mean?
+          options:
+            - text: What is that over there?
+            - text: Who is that over there?
+            - text: What is this?
+            - text: That is something.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does か do at the end of ともだちですか。?
+          options:
+            - text: It makes the sentence a question.
+            - text: It makes the sentence negative.
+            - text: It marks the topic.
+            - text: It means “and”.
+          correct: 0
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Who is the student?
+          before: がくせいは
+          after: ですか。
+          accept:
+            - text: だれ
+            - text: 誰
+            - text: どなた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: That over there is a train.
+          before: あれ
+          after: でんしゃです。
+          accept:
+            - text: は
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This is water.
+          before: これはみず
+          after: 。
+          accept:
+            - text: です
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Is that a cat?
+          before: それはねこです
+          after: 。
+          accept:
+            - text: か
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am a student.
+          answer:
+            text: わたしはがくせいです。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:がくせい:がくせい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: That is a bus.
+          answer:
+            text: それはバスです。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: バス
+                base: バス
+                reading: バス
+                item: ja:word:バス:バス
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: わたし
+              base: わたし
+              reading: わたし
+              item: ja:word:私:わたし
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is this a ticket?
+          answer:
+            text: これはきっぷですか。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: きっぷ
+                base: きっぷ
+                reading: きっぷ
+                item: ja:word:きっぷ:きっぷ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My friend is a student.
+          answer:
+            text: ともだちはがくせいです。
+            tiles:
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: は
+                base: は
+                reading: は
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:がくせい:がくせい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:greetings:desu-negative
     type: grammar
     title: 'X is not Y'
@@ -221,6 +422,201 @@ lessons:
           before: 'これはかばん'
           after: 'ありません。'
           accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “That is not a bus.”?
+          options:
+            - text: それはバスじゃありません。
+            - text: それはバスです。
+            - text: それはバスですか。
+            - text: バスはそれですか。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I am not a teacher.”?
+          options:
+            - text: わたしはせんせいです。
+            - text: せんせいはわたしですか。
+            - text: あなたはせんせいじゃありません。
+            - text: わたしはせんせいじゃありません。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「これはみずじゃありません。」mean?
+          options:
+            - text: This is water.
+            - text: Is this water?
+            - text: This is not water.
+            - text: That is not water.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「あれはぎんこうではありません。」mean?
+          options:
+            - text: That over there is a bank.
+            - text: That over there is not a bank.
+            - text: This is not a bank.
+            - text: Is that over there a bank?
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means the same as じゃありません?
+          options:
+            - text: ですか
+            - text: ではありません
+            - text: です
+            - text: はなんですか
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That over there is not a train.
+          before: あれはでんしゃ
+          after: ありません。
+          accept:
+            - text: じゃ
+            - text: では
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This is not a dictionary.
+          before: これはじしょじゃ
+          after: 。
+          accept:
+            - text: ありません
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You are not a student.
+          before: あなた
+          after: がくせいじゃありません。
+          accept:
+            - text: は
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: That is not a magazine.
+          before: それはざっしでは
+          after: 。
+          accept:
+            - text: ありません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is not a cat.
+          answer:
+            text: これはねこじゃありません。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ねこ
+                base: ねこ
+                reading: ねこ
+                item: ja:word:ねこ:ねこ
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          distractors:
+            - surface: です
+              base: です
+              reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You are not a doctor.
+          answer:
+            text: あなたはいしゃじゃありません。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: は
+                base: は
+                reading: は
+              - surface: いしゃ
+                base: いしゃ
+                reading: いしゃ
+                item: ja:word:いしゃ:いしゃ
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That over there is not a hospital.
+          answer:
+            text: あれはびょういんじゃありません。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: びょういん
+                base: びょういん
+                reading: びょういん
+                item: ja:word:びょういん:びょういん
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That is not a photo.
+          answer:
+            text: それはしゃしんじゃありません。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: しゃしん
+                base: しゃしん
+                reading: しゃしん
+                item: ja:word:しゃしん:しゃしん
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:greetings:listening
     type: listening
     title: 'Listening'

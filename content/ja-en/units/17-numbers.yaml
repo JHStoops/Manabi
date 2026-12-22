@@ -142,6 +142,185 @@ lessons:
           before: 100は
           after: です。
           accept: [{ text: 'ひゃく' }, { text: '百' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How do you say 14?
+          options:
+            - text: じゅうよん
+            - text: よんじゅう
+            - text: よんじゅうよん
+            - text: じゅうしち
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you say 60?
+          options:
+            - text: じゅうろく
+            - text: ろくひゃく
+            - text: ろくせん
+            - text: ろくじゅう
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which number is きゅうじゅうはち?
+          options:
+            - text: '89'
+            - text: '908'
+            - text: '98'
+            - text: '18'
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which number is ひゃくに?
+          options:
+            - text: '200'
+            - text: '102'
+            - text: '120'
+            - text: '12'
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say 10,000?
+          options:
+            - text: せん
+            - text: いちまん
+            - text: じゅうせん
+            - text: ひゃく
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Write 12 in kana.
+          before: 12は
+          after: です。
+          accept:
+            - text: じゅうに
+            - text: 十二
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Write 50 in kana.
+          before: 50は
+          after: です。
+          accept:
+            - text: ごじゅう
+            - text: 五十
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Write 36 in kana.
+          before: 36は
+          after: です。
+          accept:
+            - text: さんじゅうろく
+            - text: 三十六
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Write 81 in kana.
+          before: 81は
+          after: です。
+          accept:
+            - text: はちじゅういち
+            - text: 八十一
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Write 1000 in kana.
+          before: 1000は
+          after: です。
+          accept:
+            - text: せん
+            - text: 千
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Build the number 53.
+          answer:
+            text: ごじゅうさんです。
+            tiles:
+              - surface: ご
+                base: ご
+                reading: ご
+              - surface: じゅう
+                base: じゅう
+                reading: じゅう
+                item: ja:word:十:じゅう
+              - surface: さん
+                base: さん
+                reading: さん
+                item: ja:word:三:さん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: ひゃく
+              base: ひゃく
+              reading: ひゃく
+              item: ja:word:百:ひゃく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Build the number 1010. (one thousand and ten)
+          answer:
+            text: せんじゅうです。
+            tiles:
+              - surface: せん
+                base: せん
+                reading: せん
+                item: ja:word:千:せん
+              - surface: じゅう
+                base: じゅう
+                reading: じゅう
+                item: ja:word:十:じゅう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: まん
+              base: まん
+              reading: まん
+              item: ja:word:万:まん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Put the number 28 in order.
+          answer:
+            text: にじゅうはちです。
+            tiles:
+              - surface: に
+                base: に
+                reading: に
+              - surface: じゅう
+                base: じゅう
+                reading: じゅう
+                item: ja:word:十:じゅう
+              - surface: はち
+                base: はち
+                reading: はち
+                item: ja:word:八:はち
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:numbers:kudasai
     type: grammar
     title: 'please give me'
@@ -234,6 +413,209 @@ lessons:
           before: 'きっぷ'
           after: 'ください。'
           accept: [{ text: 'を' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Please give me that book.”? (near you)
+          options:
+            - text: その本です。
+            - text: その本をください。
+            - text: その本は食べます。
+            - text: あの本ですか。
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Please give me three pieces of bread.”?
+          options:
+            - text: パンを三つください。
+            - text: パンを二つください。
+            - text: パンの三つです。
+            - text: 三つはパンですか。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「水をください。」mean?
+          options:
+            - text: I drink water.
+            - text: This is water.
+            - text: Is there water?
+            - text: Please give me water.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「それを一つください。」mean?
+          options:
+            - text: Please give me two of those.
+            - text: That is one.
+            - text: Please give me one of those.
+            - text: I eat one of those.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You point at a cake next to you in the shop. What do you say?
+          options:
+            - text: このケーキは食べません。
+            - text: ケーキはどこですか。
+            - text: このケーキをください。
+            - text: これはケーキじゃありません。
+          correct: 2
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please give me coffee.
+          before: コーヒーを
+          after: 。
+          accept:
+            - text: ください
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please give me that umbrella over there.
+          before: ''
+          after: かさをください。
+          accept:
+            - text: あの
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please give me two juices.
+          before: ジュースを
+          after: ください。
+          accept:
+            - text: 二つ
+            - text: ふたつ
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Please give me an egg.
+          before: たまご
+          after: ください。
+          accept:
+            - text: を
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please give me this magazine.
+          answer:
+            text: このざっしをください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ざっし
+                base: ざっし
+                reading: ざっし
+                item: ja:word:ざっし:ざっし
+              - surface: を
+                base: を
+                reading: を
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please give me three cakes.
+          answer:
+            text: ケーキを三つください。
+            tiles:
+              - surface: ケーキ
+                base: ケーキ
+                reading: ケーキ
+                item: ja:word:ケーキ:ケーキ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 三つ
+                base: 三つ
+                reading: みっつ
+                item: ja:word:三つ:みっつ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please give me this bag.
+          answer:
+            text: このかばんをください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: を
+                base: を
+                reading: を
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please give me that pen. (near you)
+          answer:
+            text: そのペンをください。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: ペン
+                base: ペン
+                reading: ペン
+                item: ja:word:ペン:ペン
+              - surface: を
+                base: を
+                reading: を
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:numbers:listening
     type: listening
     title: 'Listening'

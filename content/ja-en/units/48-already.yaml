@@ -166,6 +166,180 @@ lessons:
           after: 疲れません。
           accept:
             - text: まだ
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I have already done my homework.”?
+          options:
+            - text: まだしゅくだいをしました。
+            - text: もうしゅくだいをしません。
+            - text: もうしゅくだいをしました。
+            - text: まだしゅくだいをします。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “It is still raining.”?
+          options:
+            - text: もう雨が降っています。
+            - text: まだ雨が降っています。
+            - text: もう雨が降りました。
+            - text: まだ雨が降りました。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “Has the movie started yet?”?
+          options:
+            - text: 映画はもう始まりましたか。
+            - text: 映画はまだ始まりましたか。
+            - text: 映画はもう始まりますね。
+            - text: 映画はまだ終わりましたか。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「もう帰りました。」mean?
+          options:
+            - text: They have not gone home yet.
+            - text: They are still going home.
+            - text: They will go home later.
+            - text: They have already gone home.
+          correct: 3
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: What does「わたしはまだ学生です。」mean?
+          options:
+            - text: I am already a student.
+            - text: I am not a student any more.
+            - text: I was a student.
+            - text: I am still a student.
+          correct: 3
+      - key: pick-12
+        type: choice
+        payload:
+          prompt: Someone asks 「もう読みましたか。」. You have not. What do you say?
+          options:
+            - text: はい、もう読みました。
+            - text: いいえ、もうです。
+            - text: いいえ、まだです。
+            - text: はい、まだです。
+          correct: 2
+      - key: pick-13
+        type: choice
+        payload:
+          prompt: Someone asks 「もう寝ましたか。」 about your child, who is asleep. What do you say?
+          options:
+            - text: いいえ、まだです。
+            - text: はい、もう寝ました。
+            - text: はい、まだ寝ません。
+            - text: いいえ、もう寝ました。
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have already bought a ticket.
+          before: ''
+          after: きっぷを買いました。
+          accept:
+            - text: もう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My father is still working.
+          before: 父は
+          after: 働いています。
+          accept:
+            - text: まだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Have you met the teacher yet?
+          before: ''
+          after: せんせいに会いましたか。
+          accept:
+            - text: もう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My mother is still cooking.
+          before: 母は
+          after: りょうりしています。
+          accept:
+            - text: まだ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The class has already finished.
+          answer:
+            text: 授業はもう終わりました。
+            tiles:
+              - surface: 授業
+                base: 授業
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 終わりました
+                base: 終わる
+                reading: おわりました
+                item: ja:word:終わる:おわる
+          distractors:
+            - surface: まだ
+              base: まだ
+              reading: まだ
+              item: ja:word:まだ:まだ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is still dark outside.
+          answer:
+            text: 外はまだ暗いです。
+            tiles:
+              - surface: 外
+                base: 外
+                reading: そと
+                item: ja:word:外:そと
+              - surface: は
+                base: は
+                reading: は
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: 暗い
+                base: 暗い
+                reading: くらい
+                item: ja:word:暗い:くらい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
   - key: ja-en:n5:already:nakatta
     type: grammar
     title: did not do (plain)
@@ -266,6 +440,125 @@ lessons:
           after: '。'
           accept:
             - text: 'なかった'
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is the plain past negative of 書く?
+          options:
+            - text: 書きなかった
+            - text: 書かないだった
+            - text: 書いなかった
+            - text: 書かなかった
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which is the plain past negative of 会う?
+          options:
+            - text: 会いなかった
+            - text: 会あなかった
+            - text: 会わなかった
+            - text: 会うなかった
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which is the plain past negative of 寝る?
+          options:
+            - text: 寝らなかった
+            - text: 寝なかった
+            - text: 寝かなかった
+            - text: 寝ないかった
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does 分からなかった mean?
+          options:
+            - text: did not understand
+            - text: understood
+            - text: does not understand
+            - text: want to understand
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence is plain past negative?
+          options:
+            - text: きのう勉強しなかった。
+            - text: きのう勉強した。
+            - text: きのう勉強しない。
+            - text: きのう勉強しましょう。
+          correct: 0
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I did not buy the book. (plain)
+          before: 本を
+          after: 。
+          accept:
+            - text: 買わなかった
+            - text: かわなかった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I did not wait. (plain)
+          before: 待た
+          after: 。
+          accept:
+            - text: なかった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It did not rain. (plain)
+          before: 雨が
+          after: 。
+          accept:
+            - text: 降らなかった
+            - text: ふらなかった
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I did not use the phone. (plain)
+          before: 電話を
+          after: 。
+          accept:
+            - text: 使わなかった
+            - text: つかわなかった
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: The shop did not open. (plain)
+          before: みせが
+          after: 。
+          accept:
+            - text: 開かなかった
+            - text: あかなかった
+      - key: type-11
+        type: fill_blank
+        payload:
+          prompt: My friend did not call me. (plain, 呼ぶ)
+          before: ともだちはわたしを
+          after: 。
+          accept:
+            - text: 呼ばなかった
+            - text: よばなかった
+      - key: type-12
+        type: fill_blank
+        payload:
+          prompt: I did not go home. (plain)
+          before: いえへ帰ら
+          after: 。
+          accept:
+            - text: なかった
+      - key: type-13
+        type: fill_blank
+        payload:
+          prompt: I did not forget. (plain)
+          before: わすれ
+          after: 。
+          accept:
+            - text: なかった
   - key: ja-en:n5:already:listening
     type: listening
     title: 'Listening'

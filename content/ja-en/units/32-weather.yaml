@@ -168,6 +168,171 @@ lessons:
               - { surface: 'あつかった', base: 'あつかった', reading: 'あつかった' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The trip was not very good.”?
+          options:
+            - text: りょこうはあまりいくなかったです。
+            - text: りょこうはあまりよかったです。
+            - text: りょこうはあまりよくなかったです。
+            - text: りょこうはあまりよくないです。
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “Was the homework difficult?”?
+          options:
+            - text: しゅくだいはむずかしいでしたか。
+            - text: しゅくだいはむずかしかったですか。
+            - text: しゅくだいはむずかしいですか。
+            - text: しゅくだいはむずかしくなかったですか。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「雨はつめたかったです。」mean?
+          options:
+            - text: The rain was cold.
+            - text: The rain is cold.
+            - text: The rain was not cold.
+            - text: The wind was cold.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「そのかばんはおもくなかったです。」mean?
+          options:
+            - text: That bag was heavy.
+            - text: That bag is not heavy.
+            - text: That bag was not big.
+            - text: That bag was not heavy.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the past form of いい (good)?
+          options:
+            - text: いかったです
+            - text: いいでした
+            - text: よいかったです
+            - text: よかったです
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the past negative of ちいさい?
+          options:
+            - text: ちいさいなかったです
+            - text: ちいさくないでした
+            - text: ちいさくなかったです
+            - text: ちいさかったないです
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday was warm.”?
+          options:
+            - text: きのうはあたたかいでした。
+            - text: きのうはあたたかかったです。
+            - text: きのうはあたたかいです。
+            - text: きのうはあたたかくなかったです。
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The cake was sweet.
+          before: ケーキはあま
+          after: です。
+          accept:
+            - text: かった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The room was not dark.
+          before: へやはくら
+          after: です。
+          accept:
+            - text: くなかった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The movie was good.
+          before: 映画は
+          after: です。
+          accept:
+            - text: よかった
+            - text: 良かった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The shirt was not expensive.
+          before: シャツは
+          after: です。
+          accept:
+            - text: たかくなかった
+            - text: 高くなかった
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The wind was cold.
+          answer:
+            text: 風は冷たかったです。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 冷たかった
+                base: 冷たい
+                reading: つめたかった
+                item: ja:word:冷たい:つめたい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 冷たい
+              base: 冷たい
+              reading: つめたい
+              item: ja:word:冷たい:つめたい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Was the fish tasty?
+          answer:
+            text: 魚はおいしかったですか。
+            tiles:
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: は
+                base: は
+                reading: は
+              - surface: おいしかった
+                base: おいしい
+                reading: おいしかった
+                item: ja:word:おいしい:おいしい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:weather:words-3
     type: vocabulary
     title: 'Words 3'
@@ -310,6 +475,174 @@ lessons:
               - { surface: 'じゃありません', base: 'じゃありません', reading: 'じゃありません' }
               - { surface: 'でした', base: 'でした', reading: 'でした' }
           acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher was very famous.”?
+          options:
+            - text: せんせいはとてもゆうめいでした。
+            - text: せんせいはとてもゆうめかったです。
+            - text: せんせいはとてもゆうめいなでした。
+            - text: せんせいはとてもゆうめいです。
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “Was the hotel quiet?”?
+          options:
+            - text: ホテルはしずかったですか。
+            - text: ホテルはしずかなでしたか。
+            - text: ホテルはしずかですか。
+            - text: ホテルはしずかでしたか。
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先週はひまでした。」mean?
+          options:
+            - text: I am free this week.
+            - text: I was not free last week.
+            - text: I was free last week.
+            - text: I will be free next week.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「そのかばんはべんりじゃありませんでした。」mean?
+          options:
+            - text: That bag was convenient.
+            - text: That bag was not convenient.
+            - text: That bag is not convenient.
+            - text: Was that bag convenient?
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the past form of きれいです?
+          options:
+            - text: きれかったです
+            - text: きれいでした
+            - text: きれいかったです
+            - text: きれいだったでした
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the past negative of にぎやかです?
+          options:
+            - text: にぎやかじゃありませんでした
+            - text: にぎやかくなかったです
+            - text: にぎやかなじゃありません
+            - text: にぎやかでしたません
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence is about the past?
+          options:
+            - text: まちはしずかです。
+            - text: まちはしずかですか。
+            - text: まちはしずかじゃありません。
+            - text: まちはしずかでした。
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I liked milk.
+          before: ミルクが好き
+          after: 。
+          accept:
+            - text: でした
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The dictionary was convenient.
+          before: じしょはべんり
+          after: 。
+          accept:
+            - text: でした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The garden was not pretty.
+          before: にわはきれい
+          after: ありませんでした。
+          accept:
+            - text: じゃ
+            - text: では
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My mother was good at tennis.
+          before: 母はテニスがじょうず
+          after: 。
+          accept:
+            - text: でした
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The station was very lively.
+          answer:
+            text: 駅はとてもにぎやかでした。
+            tiles:
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: にぎやか
+                base: にぎやか
+                reading: にぎやか
+                item: ja:word:賑やか:にぎやか
+              - surface: でした
+                base: でした
+                reading: でした
+          distractors:
+            - surface: です
+              base: です
+              reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Were you free last week?
+          answer:
+            text: 先週はひまでしたか。
+            tiles:
+              - surface: 先週
+                base: 先週
+                reading: せんしゅう
+                item: ja:word:先週:せんしゅう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ひま
+                base: ひま
+                reading: ひま
+                item: ja:word:暇:ひま
+              - surface: でした
+                base: でした
+                reading: でした
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:weather:listening
     type: listening
     title: 'Listening'

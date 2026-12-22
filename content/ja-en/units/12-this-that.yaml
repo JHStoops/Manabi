@@ -73,6 +73,244 @@ lessons:
           before: あれはわたし
           after: くるまです。
           accept: [{ text: の, tiles: [{ surface: の, base: の, reading: の }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “That is the teacher's umbrella.”?
+          options:
+            - text: それはかさのせんせいです。
+            - text: せんせいはそれのかさです。
+            - text: それはせんせいのかさです。
+            - text: それはせんせいはかさです。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my friend's car.”?
+          options:
+            - text: これはくるまのともだちです。
+            - text: これはともだちのくるまです。
+            - text: ともだちはこれのくるまです。
+            - text: これはわたしのくるまです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「わたしのねこ」mean?
+          options:
+            - text: my cat
+            - text: I am a cat
+            - text: the cat's me
+            - text: a cat like me
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「おかあさんのほん」mean?
+          options:
+            - text: a book about Mom
+            - text: Mom and a book
+            - text: Mom is a book
+            - text: Mom's book
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which phrase means “the school's teacher”?
+          options:
+            - text: せんせいのがっこう
+            - text: がっこうはせんせい
+            - text: せんせいはがっこう
+            - text: がっこうのせんせい
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which phrase means “your friend”?
+          options:
+            - text: ともだちのあなた
+            - text: あなたはともだち
+            - text: あなたのともだち
+            - text: わたしのともだち
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is my umbrella.
+          before: これはわたし
+          after: かさです。
+          accept:
+            - text: の
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That is your notebook.
+          before: それはあなた
+          after: ノートです。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: That over there is Dad's car.
+          before: あれは
+          after: のくるまです。
+          accept:
+            - text: おとうさん
+            - text: お父さん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is the doctor's bag.
+          answer:
+            text: これはいしゃのかばんです。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いしゃ
+                base: いしゃ
+                reading: いしゃ
+                item: ja:word:いしゃ:いしゃ
+              - surface: の
+                base: の
+                reading: の
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: That is my dog.
+          answer:
+            text: それはわたしのいぬです。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: いぬ
+                base: いぬ
+                reading: いぬ
+                item: ja:word:いぬ:いぬ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: あなた
+              base: あなた
+              reading: あなた
+              item: ja:word:あなた:あなた
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That over there is my friend's house.
+          answer:
+            text: あれはともだちのいえです。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: の
+                base: の
+                reading: の
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:いえ:いえ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Is this your ticket?
+          answer:
+            text: これはあなたのきっぷですか。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: きっぷ
+                base: きっぷ
+                reading: きっぷ
+                item: ja:word:きっぷ:きっぷ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:this-that:kore-sore-are
     type: grammar
     title: 'this, that, that over there (things)'
@@ -165,6 +403,233 @@ lessons:
           before: ''
           after: 'はわたしのノートじゃありません。'
           accept: [{ text: 'これ' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my desk.”?
+          options:
+            - text: それはわたしのつくえです。
+            - text: あれはわたしのつくえです。
+            - text: どれがわたしのつくえですか。
+            - text: これはわたしのつくえです。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “That (near you) is the teacher's paper.”?
+          options:
+            - text: これはせんせいのかみです。
+            - text: あれはせんせいのかみです。
+            - text: それはせんせいのかみです。
+            - text: どれがせんせいのかみですか。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「あれはぎんこうです。」mean?
+          options:
+            - text: This is a bank.
+            - text: That over there is a bank.
+            - text: Which one is the bank?
+            - text: That (near you) is a bank.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You hold up your own pen. Which word do you use for it?
+          options:
+            - text: これ
+            - text: それ
+            - text: あれ
+            - text: どれ
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You ask about the thing in the listener's hand. Which word do you use?
+          options:
+            - text: それ
+            - text: これ
+            - text: あれ
+            - text: どれ
+          correct: 0
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That over there is my school.
+          before: ''
+          after: はわたしのがっこうです。
+          accept:
+            - text: あれ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This is a ballpoint pen.
+          before: ''
+          after: はボールペンです。
+          accept:
+            - text: これ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: That (near you) is my umbrella.
+          before: ''
+          after: はわたしのかさです。
+          accept:
+            - text: それ
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Which one is the teacher's book?
+          before: ''
+          after: がせんせいのほんですか。
+          accept:
+            - text: どれ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: That over there is my car.
+          answer:
+            text: あれはわたしのくるまです。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: くるま
+                base: くるま
+                reading: くるま
+                item: ja:word:くるま:くるま
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: どれ
+              base: どれ
+              reading: どれ
+              item: ja:word:どれ:どれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is a fountain pen.
+          answer:
+            text: これは万年筆です。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 万年筆
+                base: 万年筆
+                reading: まんねんひつ
+                item: ja:word:万年筆:まんねんひつ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: それ
+              base: それ
+              reading: それ
+              item: ja:word:それ:それ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That (near you) is not my bag.
+          answer:
+            text: それはわたしのかばんじゃありません。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Which one is your notebook?
+          answer:
+            text: どれがあなたのノートですか。
+            tiles:
+              - surface: どれ
+                base: どれ
+                reading: どれ
+                item: ja:word:どれ:どれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: ノート
+                base: ノート
+                reading: ノート
+                item: ja:word:ノート:ノート
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:this-that:kono-sono-ano
     type: grammar
     title: 'this, that, that over there + noun'
@@ -257,6 +722,238 @@ lessons:
           before: ''
           after: 'かばんはわたしのじゃありません。'
           accept: [{ text: 'この' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “That pen (near you) is mine.”?
+          options:
+            - text: そのペンはわたしのです。
+            - text: このペンはわたしのです。
+            - text: あのペンはわたしのです。
+            - text: どのペンがわたしのですか。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “This umbrella is not mine.”?
+          options:
+            - text: このかさはわたしのです。
+            - text: そのかさはわたしのじゃありません。
+            - text: あのかさはわたしのじゃありません。
+            - text: このかさはわたしのじゃありません。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「あのくるま」mean?
+          options:
+            - text: this car
+            - text: which car
+            - text: that car over there
+            - text: that car near you
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「どのほんですか。」mean?
+          options:
+            - text: Is it this book?
+            - text: Which book is it?
+            - text: Whose book is it?
+            - text: What is a book?
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is correct for “this desk”?
+          options:
+            - text: これつくえ
+            - text: このつくえ
+            - text: これのつくえは
+            - text: つくえこの
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That car over there is Dad's.
+          before: ''
+          after: くるまはおとうさんのです。
+          accept:
+            - text: あの
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This ticket is yours.
+          before: ''
+          after: きっぷはあなたのです。
+          accept:
+            - text: この
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Which bookshelf is yours?
+          before: ''
+          after: ほんだながあなたのですか。
+          accept:
+            - text: どの
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: That paper (near you) is the teacher's.
+          before: ''
+          after: かみはせんせいのです。
+          accept:
+            - text: その
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This dictionary is my friend's.
+          answer:
+            text: このじしょはともだちのです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: じしょ
+                base: じしょ
+                reading: じしょ
+                item: ja:word:じしょ:じしょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: の
+                base: の
+                reading: の
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: これ
+              base: これ
+              reading: これ
+              item: ja:word:これ:これ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: That person over there is a doctor.
+          answer:
+            text: あのひとはいしゃです。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: ひと
+                base: ひと
+                reading: ひと
+                item: ja:word:ひと:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: いしゃ
+                base: いしゃ
+                reading: いしゃ
+                item: ja:word:いしゃ:いしゃ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: あれ
+              base: あれ
+              reading: あれ
+              item: ja:word:あれ:あれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Which notebook is yours?
+          answer:
+            text: どのノートがあなたのですか。
+            tiles:
+              - surface: どの
+                base: どの
+                reading: どの
+                item: ja:word:どの:どの
+              - surface: ノート
+                base: ノート
+                reading: ノート
+                item: ja:word:ノート:ノート
+              - surface: が
+                base: が
+                reading: が
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That dog (near you) is mine.
+          answer:
+            text: そのいぬはわたしのです。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: いぬ
+                base: いぬ
+                reading: いぬ
+                item: ja:word:いぬ:いぬ
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:this-that:listening
     type: listening
     title: 'Listening'

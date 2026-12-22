@@ -162,6 +162,200 @@ lessons:
           before: 'きってを四'
           after: 'ください。'
           accept: [{ text: '枚' }, { text: 'まい' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which counter is for computers, bicycles and buses?
+          options:
+            - text: 台
+            - text: 本
+            - text: 枚
+            - text: 冊
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you read 三本 (three long things)?
+          options:
+            - text: さんほん
+            - text: さんぽん
+            - text: みほん
+            - text: さんぼん
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you read 一冊 (one book)?
+          options:
+            - text: いちさつ
+            - text: ひとさつ
+            - text: いっさつ
+            - text: いっさい
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “Please give me five sheets of paper.”?
+          options:
+            - text: かみを五本ください。
+            - text: かみを五枚ください。
+            - text: かみを五冊ください。
+            - text: かみを五台ください。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「くるまが二台あります。」mean?
+          options:
+            - text: There are two books.
+            - text: There are two cars.
+            - text: There are two tickets.
+            - text: There are three cars.
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I bought one book.
+          before: 本を一
+          after: 買いました。
+          accept:
+            - text: 冊
+            - text: さつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There are three umbrellas.
+          before: かさが三
+          after: あります。
+          accept:
+            - text: 本
+            - text: ぼん
+            - text: ほん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There are four bicycles.
+          before: じてんしゃが四
+          after: あります。
+          accept:
+            - text: 台
+            - text: だい
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I bought ten postage stamps.
+          before: きってを
+          after: 買いました。
+          accept:
+            - text: 十枚
+            - text: じゅうまい
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: I read two magazines yesterday.
+          before: きのうざっしを二
+          after: 読みました。
+          accept:
+            - text: 冊
+            - text: さつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please give me two pencils.
+          answer:
+            text: えんぴつを二本ください。
+            tiles:
+              - surface: えんぴつ
+                base: えんぴつ
+                reading: えんぴつ
+                item: ja:word:えんぴつ:えんぴつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 二本
+                base: 二本
+                reading: にほん
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 二枚
+              base: 二枚
+              reading: にまい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There are three TVs.
+          answer:
+            text: テレビが三台あります。
+            tiles:
+              - surface: テレビ
+                base: テレビ
+                reading: テレビ
+                item: ja:word:テレビ:テレビ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 三台
+                base: 三台
+                reading: さんだい
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 三冊
+              base: 三冊
+              reading: さんさつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I bought four shirts.
+          answer:
+            text: シャツを四枚買いました。
+            tiles:
+              - surface: シャツ
+                base: シャツ
+                reading: シャツ
+                item: ja:word:シャツ:シャツ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 四枚
+                base: 四枚
+                reading: よんまい
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
   - key: ja-en:n5:counting-things:ka-or
     type: grammar
     title: 'A or B'
@@ -254,6 +448,224 @@ lessons:
           before: 'あのひとはいしゃです'
           after: '、せんせいですか。'
           accept: [{ text: 'か' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I go on Saturday or Sunday.”?
+          options:
+            - text: 土曜日と日曜日に行きます。
+            - text: 土曜日か日曜日に行きます。
+            - text: 土曜日も日曜日に行きます。
+            - text: 土曜日の日曜日に行きます。
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Is that a dog or a cat?”?
+          options:
+            - text: あれはいぬですか、ねこですか。
+            - text: あれはいぬとねこですか。
+            - text: あれはいぬのねこですか。
+            - text: あれはいぬもねこですか。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「バスか電車で帰ります。」mean?
+          options:
+            - text: I go home by bus and train.
+            - text: I go home by bus, not by train.
+            - text: I take the bus to the train.
+            - text: I go home by bus or train.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「ここはぎんこうですか、ゆうびんきょくですか。」mean?
+          options:
+            - text: Is the bank next to the post office?
+            - text: This is a bank and a post office.
+            - text: Is this a bank or a post office?
+            - text: Where are the bank and the post office?
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which phrase means “two or three people”?
+          options:
+            - text: 二人と三人
+            - text: 二人の三人
+            - text: 二人か三人
+            - text: 二人も三人
+          correct: 2
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please give me water or tea.
+          before: 水
+          after: おちゃをください。
+          accept:
+            - text: か
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I come on Monday or Tuesday.
+          before: 月曜日
+          after: 火曜日に来ます。
+          accept:
+            - text: か
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Is it cheap or expensive?
+          before: やすいです
+          after: 、たかいですか。
+          accept:
+            - text: か
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I get up at six or seven.
+          before: 六時
+          after: 七時に起きます。
+          accept:
+            - text: か
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Is the class today or tomorrow?
+          before: じゅぎょうはきょうです
+          after: 、あしたですか。
+          accept:
+            - text: か
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I eat eggs or bread in the morning.
+          answer:
+            text: 朝たまごかパンを食べます。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: たまご
+                base: たまご
+                reading: たまご
+                item: ja:word:卵:たまご
+              - surface: か
+                base: か
+                reading: か
+              - surface: パン
+                base: パン
+                reading: パン
+                item: ja:word:パン:パン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 2
+              - 1
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I play in the park or the garden.
+          answer:
+            text: 公園かにわで遊びます。
+            tiles:
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: か
+                base: か
+                reading: か
+              - surface: にわ
+                base: にわ
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 遊びます
+                base: 遊ぶ
+                reading: あそびます
+                item: ja:word:遊ぶ:あそぶ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I drink coffee or black tea.
+          answer:
+            text: コーヒーか紅茶を飲みます。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: コーヒー
+                item: ja:word:コーヒー:コーヒー
+              - surface: か
+                base: か
+                reading: か
+              - surface: 紅茶
+                base: 紅茶
+                reading: こうちゃ
+                item: ja:word:紅茶:こうちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みます
+                base: 飲む
+                reading: のみます
+                item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
   - key: ja-en:n5:counting-things:listening
     type: listening
     title: 'Listening'

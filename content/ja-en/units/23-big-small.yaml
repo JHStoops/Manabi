@@ -173,6 +173,177 @@ lessons:
               - { surface: 'やすい', base: 'やすい', reading: 'やすい' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “This room is dark.”?
+          options:
+            - text: このへやはくらくないです。
+            - text: このへやはあかるいです。
+            - text: このへやはくらいです。
+            - text: このへやはくらいじゃないです。
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “My desk is not small.”?
+          options:
+            - text: わたしのつくえはちいさいないです。
+            - text: わたしのつくえはちいさくないです。
+            - text: わたしのつくえはちいさいです。
+            - text: わたしのつくえはおおきくないです。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「このくるまはたかくないです。」mean?
+          options:
+            - text: This car is not expensive.
+            - text: This car is expensive.
+            - text: This car is not cheap.
+            - text: That car is not expensive.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「その本はむずかしいですか。」mean?
+          options:
+            - text: That book is difficult.
+            - text: Is that book easy?
+            - text: That book is not difficult.
+            - text: Is that book difficult?
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the “not” form of いい (good)?
+          options:
+            - text: いくないです
+            - text: いいくないです
+            - text: いいないです
+            - text: よくないです
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the “not” form of やすい (cheap)?
+          options:
+            - text: やすいないです
+            - text: やすじゃないです
+            - text: やすくないです
+            - text: やすないです
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a big dog.”?
+          options:
+            - text: おおきいのいぬです。
+            - text: おおきいいぬです。
+            - text: いぬおおきいです。
+            - text: おおきくいぬです。
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The homework is difficult.
+          before: しゅくだいはむずかし
+          after: です。
+          accept:
+            - text: い
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This movie is not good.
+          before: この映画は
+          after: です。
+          accept:
+            - text: よくない
+            - text: 良くない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My room is not dark.
+          before: わたしのへやはくら
+          after: です。
+          accept:
+            - text: くない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is a cheap umbrella.
+          before: ''
+          after: かさです。
+          accept:
+            - text: やすい
+            - text: 安い
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This homework is easy.
+          answer:
+            text: この宿題は易しいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 宿題
+                base: 宿題
+                reading: しゅくだい
+                item: ja:word:宿題:しゅくだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 易しい
+                base: 易しい
+                reading: やさしい
+                item: ja:word:易しい:やさしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 難しい
+              base: 難しい
+              reading: むずかしい
+              item: ja:word:難しい:むずかしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That building is not low.
+          answer:
+            text: あの建物は低くないです。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 建物
+                base: 建物
+                reading: たてもの
+                item: ja:word:建物:たてもの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 低くない
+                base: 低い
+                reading: ひくくない
+                item: ja:word:低い:ひくい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:big-small:words-3
     type: vocabulary
     title: 'Words 3'
@@ -297,6 +468,217 @@ lessons:
           before: 'いぬが'
           after: '好きです。'
           accept: [{ text: 'とても' }, { text: 'たいへん' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “This cake is a little expensive.”?
+          options:
+            - text: このケーキはすこしたかいです。
+            - text: このケーキはとてもたかいです。
+            - text: このケーキはたかくないです。
+            - text: このケーキはちょうどたかいです。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “The homework is very difficult.”?
+          options:
+            - text: しゅくだいはちょっとむずかしいです。
+            - text: しゅくだいはむずかしくないです。
+            - text: しゅくだいはとてもやさしいです。
+            - text: しゅくだいはとてもむずかしいです。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「本がたくさんあります。」mean?
+          options:
+            - text: There are a few books.
+            - text: There are no books.
+            - text: There are a lot of books.
+            - text: There is one book.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「このへやはちょっとくらいです。」mean?
+          options:
+            - text: This room is very dark.
+            - text: This room is a bit dark.
+            - text: This room is not dark.
+            - text: This room is a bit bright.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word means “a lot”?
+          options:
+            - text: すこし
+            - text: たくさん
+            - text: ちょっと
+            - text: たぶん
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That building is very tall.
+          before: あのたてものは
+          after: たかいです。
+          accept:
+            - text: とても
+            - text: たいへん
+            - text: 大変
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I ate a lot of vegetables.
+          before: やさいを
+          after: 食べました。
+          accept:
+            - text: たくさん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I read the book a little.
+          before: 本を
+          after: 読みました。
+          accept:
+            - text: すこし
+            - text: 少し
+            - text: ちょっと
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: This bag is a little small.
+          before: このかばんは
+          after: ちいさいです。
+          accept:
+            - text: すこし
+            - text: 少し
+            - text: ちょっと
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: My teacher is very young.
+          before: わたしのせんせいは
+          after: わかいです。
+          accept:
+            - text: とても
+            - text: たいへん
+            - text: 大変
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This movie is very good.
+          answer:
+            text: この映画はとてもいいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 少し
+              base: 少し
+              reading: すこし
+              item: ja:word:少し:すこし
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I drank a lot of water.
+          answer:
+            text: 水をたくさん飲みました。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: を
+                base: を
+                reading: を
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: 飲みました
+                base: 飲む
+                reading: のみました
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: とても
+              base: とても
+              reading: とても
+              item: ja:word:とても:とても
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That dictionary is a little expensive.
+          answer:
+            text: そのじしょは少し高いです。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: じしょ
+                base: じしょ
+                reading: じしょ
+                item: ja:word:じしょ:じしょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:big-small:listening
     type: listening
     title: 'Listening'

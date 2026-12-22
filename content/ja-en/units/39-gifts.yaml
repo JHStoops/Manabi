@@ -164,6 +164,254 @@ lessons:
           after: 。
           accept:
             - text: くれました
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother gave me an umbrella.”?
+          options:
+            - text: 母はわたしにかさをあげました。
+            - text: 母はわたしにかさをくれました。
+            - text: 母はわたしにかさをもらいました。
+            - text: わたしは母にかさをあげました。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “I received flowers from my friend.”?
+          options:
+            - text: ともだちにはなをもらいました。
+            - text: ともだちにはなをあげました。
+            - text: ともだちははなをもらいました。
+            - text: ともだちをはなにもらいました。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「妹にぼうしをあげます。」mean?
+          options:
+            - text: My little sister gives me a hat.
+            - text: I receive a hat from my little sister.
+            - text: My little sister wears a hat.
+            - text: I give a hat to my little sister.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「だれにもらいましたか。」mean?
+          options:
+            - text: Who did you give it to?
+            - text: What did you get?
+            - text: Who did you get it from?
+            - text: Who has it?
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I give flowers to my mother.
+          before: 母にはなを
+          after: 。
+          accept:
+            - text: あげます
+            - text: 上げます
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I got a hat from my grandfather.
+          before: おじいさん
+          after: ぼうしをもらいました。
+          accept:
+            - text: に
+            - text: から
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The teacher gave me a dictionary.
+          before: せんせいはわたしにじしょを
+          after: 。
+          accept:
+            - text: くれました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I got money from my father.
+          before: 父にお金を
+          after: 。
+          accept:
+            - text: もらいました
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: What did you give your friend?
+          before: ともだちになにを
+          after: か。
+          accept:
+            - text: あげました
+            - text: 上げました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I give sweets to the child.
+          answer:
+            text: 子供にお菓子をあげます。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: に
+                base: に
+                reading: に
+              - surface: お菓子
+                base: お菓子
+                reading: おかし
+                item: ja:word:お菓子:おかし
+              - surface: を
+                base: を
+                reading: を
+              - surface: あげます
+                base: あげる
+                reading: あげます
+                item: ja:word:上げる:あげる
+          distractors:
+            - surface: くれます
+              base: くれる
+              reading: くれます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My older sister gave me shoes.
+          answer:
+            text: 姉はわたしに靴をくれました。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: に
+                base: に
+                reading: に
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: くれました
+                base: くれる
+                reading: くれました
+          distractors:
+            - surface: あげました
+              base: あげる
+              reading: あげました
+              item: ja:word:上げる:あげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got a letter from a friend.
+          answer:
+            text: 友達に手紙をもらいました。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What did you receive on your birthday?
+          answer:
+            text: 誕生日に何をもらいましたか。
+            tiles:
+              - surface: 誕生日
+                base: 誕生日
+                reading: たんじょうび
+                item: ja:word:誕生日:たんじょうび
+              - surface: に
+                base: に
+                reading: に
+              - surface: 何
+                base: 何
+                reading: なに
+              - surface: を
+                base: を
+                reading: を
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
   - key: ja-en:n5:gifts:kochira-sochira
     type: grammar
     title: 'polite this/that way, which way'
@@ -256,6 +504,206 @@ lessons:
           before: ''
           after: 'はがっこうですか。'
           accept: [{ text: 'そちら' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “This way, please.”?
+          options:
+            - text: どちらへどうぞ。
+            - text: どちらですか。
+            - text: こちらへどうぞ。
+            - text: こちらはどうも。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Which way is the exit?”? (polite)
+          options:
+            - text: でぐちはそちらです。
+            - text: でぐちはどちらですか。
+            - text: でぐちはどなたですか。
+            - text: でぐちはこちらですか。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「こちらはたなかさんです。」mean?
+          options:
+            - text: This is Tanaka.
+            - text: Where is Tanaka?
+            - text: Tanaka is that way.
+            - text: Is Tanaka here?
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「お国はどちらですか。」mean?
+          options:
+            - text: Is this your country?
+            - text: What is that country?
+            - text: When do you go to your country?
+            - text: Which country are you from?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word is the polite form of あそこ?
+          options:
+            - text: こちら
+            - text: そちら
+            - text: どちら
+            - text: あちら
+          correct: 3
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The entrance is this way. (polite)
+          before: いりぐちは
+          after: です。
+          accept:
+            - text: こちら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The post office is over that way. (polite)
+          before: ゆうびんきょくは
+          after: です。
+          accept:
+            - text: あちら
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Where is the cafeteria? (polite)
+          before: しょくどうは
+          after: ですか。
+          accept:
+            - text: どちら
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: This is my older sister. (introducing)
+          before: ''
+          after: はわたしのあねです。
+          accept:
+            - text: こちら
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Is the weather good where you are? (near you)
+          before: ''
+          after: はてんきがいいですか。
+          accept:
+            - text: そちら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bus is over that way. (polite)
+          answer:
+            text: バスはあちらです。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: バス
+                item: ja:word:バス:バス
+              - surface: は
+                base: は
+                reading: は
+              - surface: あちら
+                base: あちら
+                reading: あちら
+                item: ja:word:あちら:あちら
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: どちら
+              base: どちら
+              reading: どちら
+              item: ja:word:どちら:どちら
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is my father. (introducing)
+          answer:
+            text: こちらはわたしの父です。
+            tiles:
+              - surface: こちら
+                base: こちら
+                reading: こちら
+                item: ja:word:こちら:こちら
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: どちら
+              base: どちら
+              reading: どちら
+              item: ja:word:どちら:どちら
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Where is your school? (polite)
+          answer:
+            text: あなたのがっこうはどちらですか。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: がっこう
+                base: がっこう
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: どちら
+                base: どちら
+                reading: どちら
+                item: ja:word:どちら:どちら
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:gifts:listening
     type: listening
     title: 'Listening'

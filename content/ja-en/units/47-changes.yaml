@@ -147,6 +147,172 @@ lessons:
           after: なります。
           accept:
             - text: に
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “It became quiet.”?
+          options:
+            - text: しずかになりました。
+            - text: しずかくなりました。
+            - text: しずかがなりました。
+            - text: しずかなりました。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “It became cold.”?
+          options:
+            - text: さむいになりました。
+            - text: さむいなりました。
+            - text: さむになりました。
+            - text: さむくなりました。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to become a doctor.”?
+          options:
+            - text: いしゃをなりたいです。
+            - text: いしゃがなりたいです。
+            - text: いしゃになりたいです。
+            - text: いしゃくなりたいです。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「あたたかくなりました。」mean?
+          options:
+            - text: It is not warm.
+            - text: It has become warm.
+            - text: It has become cold.
+            - text: It was warm before.
+          correct: 1
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: What does「だんだんあかるくなります。」mean?
+          options:
+            - text: It gradually gets dark.
+            - text: It gradually gets bright.
+            - text: It is always bright.
+            - text: It suddenly got bright.
+          correct: 1
+      - key: pick-12
+        type: choice
+        payload:
+          prompt: How does やすい change before なります?
+          options:
+            - text: やすくなります
+            - text: やすいになります
+            - text: やすになります
+            - text: やすいくなります
+          correct: 0
+      - key: pick-13
+        type: choice
+        payload:
+          prompt: How does ゆうめい change before なります?
+          options:
+            - text: ゆうめいくなります
+            - text: ゆうめいなります
+            - text: ゆうめくなります
+            - text: ゆうめいになります
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My older brother became a police officer.
+          before: 兄はおまわりさん
+          after: なりました。
+          accept:
+            - text: に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It got dark.
+          before: くら
+          after: なりました。
+          accept:
+            - text: く
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The room became clean.
+          before: へやがきれい
+          after: なりました。
+          accept:
+            - text: に
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It became twelve o'clock.
+          before: 十二時
+          after: なりました。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The town became lively.
+          answer:
+            text: 町がにぎやかになりました。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: が
+                base: が
+                reading: が
+              - surface: にぎやか
+                base: にぎやか
+                reading: にぎやか
+                item: ja:word:賑やか:にぎやか
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: く
+              base: く
+              reading: く
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What do you want to become?
+          answer:
+            text: 何になりたいですか。
+            tiles:
+              - surface: 何
+                base: 何
+                reading: なに
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりたい
+                base: なる
+                reading: なりたい
+                item: ja:word:なる:なる
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:changes:adjective-adverb
     type: grammar
     title: 'adjective as adverb'
@@ -266,6 +432,167 @@ lessons:
               - { surface: 'きれいに', base: 'きれいに', reading: 'きれいに' }
               - { surface: 'かきます', base: 'かきます', reading: 'かきます' }
           acceptedOrders: [[0, 1, 2, 3]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Please write it small.”?
+          options:
+            - text: ちいさいに書いてください。
+            - text: ちいさく書いてください。
+            - text: ちいさい書いてください。
+            - text: ちいさに書いてください。
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend sings well.”?
+          options:
+            - text: ともだちはじょうずにうたいます。
+            - text: ともだちはじょうずくうたいます。
+            - text: ともだちはじょうずなうたいます。
+            - text: ともだちはじょうずがうたいます。
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I got up early this morning.”?
+          options:
+            - text: けさはやい起きました。
+            - text: けさはやいに起きました。
+            - text: けさおそく起きました。
+            - text: けさはやく起きました。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「まどをおおきく開けました。」mean?
+          options:
+            - text: I opened a big window.
+            - text: I closed the window.
+            - text: I opened the window wide.
+            - text: The window is big.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「しずかに歩いてください。」mean?
+          options:
+            - text: Please walk fast.
+            - text: Please be quiet and wait.
+            - text: Please walk quietly.
+            - text: I walked quietly.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does みじかい change before a verb?
+          options:
+            - text: みじかいに
+            - text: みじかく
+            - text: みじかに
+            - text: みじかいく
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does げんき change before a verb?
+          options:
+            - text: げんきに
+            - text: げんきく
+            - text: げんきな
+            - text: げんきいく
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please close the door quietly.
+          before: ドアをしずか
+          after: 閉めてください。
+          accept:
+            - text: に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I went home early.
+          before: はや
+          after: 帰りました。
+          accept:
+            - text: く
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The children play cheerfully.
+          before: こどもはげんき
+          after: 遊びます。
+          accept:
+            - text: に
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please cut the paper short.
+          before: かみをみじか
+          after: 切ってください。
+          accept:
+            - text: く
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I go to bed late.
+          answer:
+            text: わたしは遅く寝ます。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 遅く
+                base: 遅い
+                reading: おそく
+                item: ja:word:遅い:おそい
+              - surface: 寝ます
+                base: 寝る
+                reading: ねます
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: 遅い
+              base: 遅い
+              reading: おそい
+              item: ja:word:遅い:おそい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please use it carefully (as something important).
+          answer:
+            text: 大切に使ってください。
+            tiles:
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 使って
+                base: 使う
+                reading: つかって
+                item: ja:word:使う:つかう
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
   - key: ja-en:n5:changes:listening
     type: listening
     title: 'Listening'

@@ -166,6 +166,120 @@ lessons:
           after: 。
           accept:
             - text: わない
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 書く?
+          options:
+            - text: 書きない
+            - text: 書けない
+            - text: 書くない
+            - text: 書かない
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 待つ?
+          options:
+            - text: 待ちない
+            - text: 待つない
+            - text: 待たない
+            - text: 待さない
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 話す?
+          options:
+            - text: 話しない
+            - text: 話さない
+            - text: 話すない
+            - text: 話らない
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which is the plain negative of 帰る?
+          options:
+            - text: 帰らない
+            - text: 帰ない
+            - text: 帰りない
+            - text: 帰わない
+          correct: 0
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: 起きない is the plain negative of which verb?
+          options:
+            - text: 起きる
+            - text: 置く
+            - text: 行く
+            - text: 来る
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 寝る
+          before: 寝
+          after: 。
+          accept:
+            - text: ない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 聞く
+          before: 聞
+          after: 。
+          accept:
+            - text: かない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 遊ぶ
+          before: 遊
+          after: 。
+          accept:
+            - text: ばない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 休む
+          before: 休
+          after: 。
+          accept:
+            - text: まない
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 会う
+          before: 会
+          after: 。
+          accept:
+            - text: わない
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 立つ
+          before: 立
+          after: 。
+          accept:
+            - text: たない
+      - key: type-11
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 出す
+          before: 出
+          after: 。
+          accept:
+            - text: さない
+      - key: type-12
+        type: fill_blank
+        payload:
+          prompt: Plain negative of 開ける
+          before: 開け
+          after: 。
+          accept:
+            - text: ない
   - key: ja-en:n5:body:nai-de-kudasai
     type: grammar
     title: please do not
@@ -265,6 +379,236 @@ lessons:
           after: 。
           accept:
             - text: ないでください
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Please do not take photos here.”?
+          options:
+            - text: ここで写真を撮らないでください。
+            - text: ここで写真を撮ってください。
+            - text: ここで写真を撮りないでください。
+            - text: ここで写真を撮らなくてください。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “Please don't open the window.”?
+          options:
+            - text: まどを開けてください。
+            - text: まどを開けらないでください。
+            - text: まどを開けませんください。
+            - text: まどを開けないでください。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「ここに書かないでください。」mean?
+          options:
+            - text: Please write here.
+            - text: I didn't write here.
+            - text: Please don't write here.
+            - text: You may write here.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「あした来ないでください。」mean?
+          options:
+            - text: Please come tomorrow.
+            - text: Please don't come tomorrow.
+            - text: I won't come tomorrow.
+            - text: Why don't you come tomorrow?
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please don't wait.
+          before: 待たない
+          after: ください。
+          accept:
+            - text: で
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please don't smoke here.
+          before: ここでたばこを吸わない
+          after: 。
+          accept:
+            - text: でください
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please don't sleep in class.
+          before: きょうしつで
+          after: でください。
+          accept:
+            - text: 寝ない
+            - text: ねない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please don't go.
+          before: ''
+          after: でください。
+          accept:
+            - text: 行かない
+            - text: いかない
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Please don't lose the money.
+          before: お金を
+          after: でください。
+          accept:
+            - text: 無くさない
+            - text: なくさない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please don't talk here.
+          answer:
+            text: ここで話さないでください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 話さない
+                base: 話す
+                reading: はなさない
+                item: ja:word:話す:はなす
+              - surface: で
+                base: で
+                reading: で
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 話して
+              base: 話す
+              reading: はなして
+              item: ja:word:話す:はなす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please don't push me.
+          answer:
+            text: わたしを押さないでください。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 押さない
+                base: 押す
+                reading: おさない
+                item: ja:word:押す:おす
+              - surface: で
+                base: で
+                reading: で
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please don't read this letter.
+          answer:
+            text: この手紙を読まないでください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読まない
+                base: 読む
+                reading: よまない
+                item: ja:word:読む:よむ
+              - surface: で
+                base: で
+                reading: で
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please don't put it on the table.
+          answer:
+            text: テーブルの上に置かないでください。
+            tiles:
+              - surface: テーブル
+                base: テーブル
+                reading: テーブル
+                item: ja:word:テーブル:テーブル
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 置かない
+                base: 置く
+                reading: おかない
+                item: ja:word:置く:おく
+              - surface: で
+                base: で
+                reading: で
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:body:listening
     type: listening
     title: 'Listening'

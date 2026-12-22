@@ -161,6 +161,187 @@ lessons:
                   item: ja:word:行く:いく,
                 }
           acceptedOrders: [[0, 1, 2, 3]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cheap, so I buy it.”?
+          options:
+            - text: 買いますから、やすいです。
+            - text: やすいですから、買います。
+            - text: やすいですが、買いません。
+            - text: やすいから買いましたか。
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cold, so please close the window.”?
+          options:
+            - text: さむいですから、まどを閉めてください。
+            - text: まどを閉めてから、さむいです。
+            - text: さむいですが、まどを開けてください。
+            - text: さむいですから、まどを開けてください。
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “It is Sunday, so there is no school.”?
+          options:
+            - text: がっこうですから、日曜日がありません。
+            - text: 日曜日ですから、がっこうがあります。
+            - text: 日曜日からがっこうがありません。
+            - text: 日曜日ですから、がっこうがありません。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「あぶないですから、行きません。」mean?
+          options:
+            - text: It is dangerous, but I will go.
+            - text: I won't go from a dangerous place.
+            - text: It is dangerous, so I won't go.
+            - text: I am busy, so I won't go.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「なぜ来ませんでしたか。いそがしかったですから。」mean?
+          options:
+            - text: When did you come? After I was busy.
+            - text: Why did you come? Because I was free.
+            - text: Why didn't you come? Because I was busy.
+            - text: Why are you busy? Because I came.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does から go to say “because”?
+          options:
+            - text: before the reason
+            - text: after the reason
+            - text: at the start of the sentence
+            - text: after the result
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 'Which reason fits: …ですから、たくさん食べます。'
+          options:
+            - text: おいしい
+            - text: まずい
+            - text: きらい
+            - text: つめたくない
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is fun, so let's go.
+          before: たのしいです
+          after: 、行きましょう。
+          accept:
+            - text: から
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I don't have money, so I don't buy it.
+          before: お金がありません
+          after: 、買いません。
+          accept:
+            - text: から
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The movie is boring, so I don't watch it.
+          before: 映画は
+          after: ですから、見ません。
+          accept:
+            - text: つまらない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I was busy, so I didn't go.
+          before: いそがしかったです
+          after: 、行きませんでした。
+          accept:
+            - text: から
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is quiet, so I like this room.
+          answer:
+            text: 静かですからこの部屋が好きです。
+            tiles:
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is heavy, so please hold it.
+          answer:
+            text: 重いですから持ってください。
+            tiles:
+              - surface: 重い
+                base: 重い
+                reading: おもい
+                item: ja:word:重い:おもい
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: 持って
+                base: 持つ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:reasons:words-3
     type: vocabulary
     title: 'Words 3'
@@ -320,6 +501,181 @@ lessons:
               - { surface: 'へ', base: 'へ', reading: 'へ' }
               - { surface: '行きます', base: '行く', reading: 'いきます', item: ja:word:行く:いく }
           acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It is raining, but I am going.”?
+          options:
+            - text: 雨ですが、行きます。
+            - text: 雨ですから、行きません。
+            - text: 雨ですが、行きません。
+            - text: 雨ですか、行きます。
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “I waited, but my friend didn't come.”?
+          options:
+            - text: 待ちましたから、ともだちは来ました。
+            - text: 待ちましたが、ともだちは来ました。
+            - text: 待ちませんでしたが、ともだちは来ました。
+            - text: 待ちましたが、ともだちは来ませんでした。
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “This car is expensive, but it is good.”?
+          options:
+            - text: このくるまはたかいですから、よくないです。
+            - text: このくるまはやすいですが、いいです。
+            - text: このくるまはたかいですが、いいです。
+            - text: このくるまはたかいですか、いいです。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「いそがしいですが、たのしいです。」mean?
+          options:
+            - text: I am busy, so it is no fun.
+            - text: I am busy, but it is fun.
+            - text: I am not busy, but it is fun.
+            - text: It was busy and fun.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「いぬは好きですが、ねこは好きじゃありません。」mean?
+          options:
+            - text: I like dogs and cats.
+            - text: I like dogs, but I don't like cats.
+            - text: I like cats, but I don't like dogs.
+            - text: I like dogs because I don't like cats.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence uses が to mean “but”?
+          options:
+            - text: やすいですが、いいです。
+            - text: ねこが好きです。
+            - text: だれが来ますか。
+            - text: 本があります。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 'Which ending fits: このケーキはちいさいですが、…'
+          options:
+            - text: ちいさいです。
+            - text: ちいさくないです。
+            - text: ケーキです。
+            - text: たかいです。
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I went shopping, but I did not have any money.
+          before: 買い物に行きました
+          after: 、お金がありませんでした。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I like alcohol, but I don't drink it.
+          before: お酒は好きです
+          after: 、飲みません。
+          accept:
+            - text: が
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is difficult, but it is interesting.
+          before: むずかしい
+          after: 、おもしろいです。
+          accept:
+            - text: ですが
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I read it, but I don't understand.
+          before: 読みました
+          after: 、わかりません。
+          accept:
+            - text: が
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is small, but it is heavy.
+          answer:
+            text: 小さいですが重いです。
+            tiles:
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: です
+                base: です
+                reading: です
+              - surface: が
+                base: が
+                reading: が
+              - surface: 重い
+                base: 重い
+                reading: おもい
+                item: ja:word:重い:おもい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The park is small, but it is pretty.
+          answer:
+            text: 公園は小さいですがきれいです。
+            tiles:
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: です
+                base: です
+                reading: です
+              - surface: が
+                base: が
+                reading: が
+              - surface: きれい
+                base: きれい
+                reading: きれい
+                item: ja:word:きれい:きれい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:reasons:listening
     type: listening
     title: 'Listening'

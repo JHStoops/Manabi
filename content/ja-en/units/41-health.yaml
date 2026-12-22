@@ -171,6 +171,120 @@ lessons:
           after: 。
           accept:
             - text: る
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 書きます?
+          options:
+            - text: 書る
+            - text: 書きる
+            - text: 書く
+            - text: 書す
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 待ちます?
+          options:
+            - text: 待ちる
+            - text: 待つ
+            - text: 待る
+            - text: 待く
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 起きます?
+          options:
+            - text: 起きる
+            - text: 起く
+            - text: 起る
+            - text: 起きす
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which is the dictionary form of 遊びます?
+          options:
+            - text: 遊びる
+            - text: 遊む
+            - text: 遊る
+            - text: 遊ぶ
+          correct: 3
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: 作る is the dictionary form of which verb?
+          options:
+            - text: 作します
+            - text: 作きます
+            - text: 作みます
+            - text: 作ります
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 話します
+          before: 話
+          after: 。
+          accept:
+            - text: す
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 聞きます
+          before: 聞
+          after: 。
+          accept:
+            - text: く
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 寝ます
+          before: 寝
+          after: 。
+          accept:
+            - text: る
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 会います
+          before: 会
+          after: 。
+          accept:
+            - text: う
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 読みます
+          before: 読
+          after: 。
+          accept:
+            - text: む
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 死にます
+          before: 死
+          after: 。
+          accept:
+            - text: ぬ
+      - key: type-11
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 呼びます
+          before: 呼
+          after: 。
+          accept:
+            - text: ぶ
+      - key: type-12
+        type: fill_blank
+        payload:
+          prompt: Dictionary form of 立ちます
+          before: 立
+          after: 。
+          accept:
+            - text: つ
   - key: ja-en:n5:health:mae-ni
     type: grammar
     title: before doing
@@ -270,6 +384,222 @@ lessons:
           after: 食べます。
           accept:
             - text: まえに
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I wash my hands before I eat.”?
+          options:
+            - text: 食べたまえに手を洗います。
+            - text: 手を洗うまえに食べます。
+            - text: 食べますまえに手を洗います。
+            - text: 食べるまえに手を洗います。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “I brushed my teeth before going to bed.”?
+          options:
+            - text: 寝たまえに歯を磨きました。
+            - text: 歯を磨くまえに寝ました。
+            - text: 寝るまえに歯を磨きました。
+            - text: 寝てまえに歯を磨きました。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「しごとのまえにコーヒーを飲みます。」mean?
+          options:
+            - text: I drink coffee after work.
+            - text: I drink coffee before work.
+            - text: I work before coffee.
+            - text: I drink coffee at work.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「日本へ来るまえに、なにをしていましたか。」mean?
+          options:
+            - text: What were you doing before you came to Japan?
+            - text: What will you do when you come to Japan?
+            - text: What did you do in Japan?
+            - text: When did you come to Japan?
+          correct: 0
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: Which form goes before まえに?
+          options:
+            - text: the dictionary form (食べる)
+            - text: the て form (食べて)
+            - text: the ます form (食べます)
+            - text: the ました form (食べました)
+          correct: 0
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I call before I go.
+          before: 行く
+          after: 電話します。
+          accept:
+            - text: まえに
+            - text: 前に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I take a walk before breakfast.
+          before: あさごはん
+          after: まえにさんぽします。
+          accept:
+            - text: の
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please read it before you write.
+          before: 書く
+          after: 読んでください。
+          accept:
+            - text: まえに
+            - text: 前に
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I buy the ticket before I get on the train.
+          before: 電車に
+          after: まえにきっぷを買います。
+          accept:
+            - text: 乗る
+            - text: のる
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Before coming here, I went to the bank.
+          before: ここへ
+          after: まえにぎんこうへ行きました。
+          accept:
+            - text: 来る
+            - text: くる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I take medicine before the meal.
+          answer:
+            text: 御飯のまえに薬を飲みます。
+            tiles:
+              - surface: 御飯
+                base: 御飯
+                reading: ごはん
+                item: ja:word:御飯:ごはん
+              - surface: の
+                base: の
+                reading: の
+              - surface: まえに
+                base: まえに
+                reading: まえに
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みます
+                base: 飲む
+                reading: のみます
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I clean before my friend comes.
+          answer:
+            text: 友達が来るまえに掃除します。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来る
+                base: 来る
+                reading: くる
+                item: ja:word:来る:くる
+              - surface: まえに
+                base: まえに
+                reading: まえに
+              - surface: 掃除
+                base: 掃除
+                reading: そうじ
+                item: ja:word:掃除:そうじ
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: 来て
+              base: 来る
+              reading: きて
+              item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I drink water before I sleep.
+          answer:
+            text: 寝るまえに水を飲みます。
+            tiles:
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: まえに
+                base: まえに
+                reading: まえに
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みます
+                base: 飲む
+                reading: のみます
+                item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
   - key: ja-en:n5:health:listening
     type: listening
     title: 'Listening'

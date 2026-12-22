@@ -167,6 +167,222 @@ lessons:
           after: 。
           accept:
             - text: もいいです
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “May I smoke here?”?
+          options:
+            - text: ここでたばこを吸ってもいいですか。
+            - text: ここでたばこを吸ってください。
+            - text: ここでたばこを吸いますか。
+            - text: ここでたばこを吸ってですか。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “You may go home.”?
+          options:
+            - text: 帰ってください。
+            - text: 帰りましょう。
+            - text: 帰ってもいいですか。
+            - text: 帰ってもいいです。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「まどを開けてもいいですか。」mean?
+          options:
+            - text: Please open the window.
+            - text: Did you open the window?
+            - text: May I open the window?
+            - text: Is the window open?
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「この本を借りてもいいです。」mean?
+          options:
+            - text: You must borrow this book.
+            - text: You may borrow this book.
+            - text: May I borrow this book?
+            - text: You borrowed this book.
+          correct: 1
+      - key: pick-11
+        type: choice
+        payload:
+          prompt: You want to try the empty seat next to someone. Which ending asks for
+            permission?
+          options:
+            - text: ～てください
+            - text: ～てもいいですか
+            - text: ～ています
+            - text: ～ましょう
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: May I go home?
+          before: 帰って
+          after: いいですか。
+          accept:
+            - text: も
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: May I eat this?
+          before: これを
+          after: いいですか。
+          accept:
+            - text: 食べても
+            - text: たべても
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You may write here.
+          before: ここに書いても
+          after: です。
+          accept:
+            - text: いい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: May I borrow your umbrella?
+          before: かさを借り
+          after: いいですか。
+          accept:
+            - text: ても
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: You may rest tomorrow.
+          before: あしたは
+          after: いいです。
+          accept:
+            - text: 休んでも
+            - text: やすんでも
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: May I read this magazine?
+          answer:
+            text: この雑誌を読んでもいいですか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 雑誌
+                base: 雑誌
+                reading: ざっし
+                item: ja:word:雑誌:ざっし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: ください
+              base: ください
+              reading: ください
+              item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You may sleep here.
+          answer:
+            text: ここで寝てもいいです。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 寝て
+                base: 寝る
+                reading: ねて
+                item: ja:word:寝る:ねる
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: May I come tomorrow?
+          answer:
+            text: 明日来てもいいですか。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:rules:te-wa-ikenai
     type: grammar
     title: must not
@@ -266,6 +482,238 @@ lessons:
           after: 。
           accept:
             - text: はいけません
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “You must not write here.”?
+          options:
+            - text: ここに書いてもいいです。
+            - text: ここに書いてはいけません。
+            - text: ここに書いてください。
+            - text: ここに書いています。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “You must not eat in the classroom.”?
+          options:
+            - text: きょうしつで食べてはいけません。
+            - text: きょうしつで食べてもいいです。
+            - text: きょうしつで食べません。
+            - text: きょうしつで食べませんか。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「ここを押してはいけません。」mean?
+          options:
+            - text: You may push here.
+            - text: Please push here.
+            - text: I am not pushing here.
+            - text: You must not push here.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「お酒を飲んではいけません。」mean?
+          options:
+            - text: You don't drink alcohol.
+            - text: You may drink alcohol.
+            - text: You must not drink alcohol.
+            - text: Would you like to drink alcohol?
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You must not play here.
+          before: ここで遊んで
+          after: いけません。
+          accept:
+            - text: は
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You must not open the window.
+          before: まどを開けては
+          after: 。
+          accept:
+            - text: いけません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You must not eat this.
+          before: これを
+          after: いけません。
+          accept:
+            - text: 食べては
+            - text: たべては
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You must not go home.
+          before: 帰って
+          after: いけません。
+          accept:
+            - text: は
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: You must not talk in the library.
+          before: としょかんで
+          after: いけません。
+          accept:
+            - text: 話しては
+            - text: はなしては
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You must not take this.
+          answer:
+            text: これを取ってはいけません。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 取って
+                base: 取る
+                reading: とって
+                item: ja:word:取る:とる
+              - surface: は
+                base: は
+                reading: は
+              - surface: いけません
+                base: いける
+                reading: いけません
+          distractors:
+            - surface: いい
+              base: いい
+              reading: いい
+              item: ja:word:いい:いい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You must not sell that car.
+          answer:
+            text: あのくるまを売ってはいけません。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: くるま
+                base: くるま
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 売って
+                base: 売る
+                reading: うって
+                item: ja:word:売る:うる
+              - surface: は
+                base: は
+                reading: は
+              - surface: いけません
+                base: いける
+                reading: いけません
+          distractors:
+            - surface: も
+              base: も
+              reading: も
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You must not use a phone in class.
+          answer:
+            text: 教室で電話を使ってはいけません。
+            tiles:
+              - surface: 教室
+                base: 教室
+                reading: きょうしつ
+                item: ja:word:教室:きょうしつ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使って
+                base: 使う
+                reading: つかって
+                item: ja:word:使う:つかう
+              - surface: は
+                base: は
+                reading: は
+              - surface: いけません
+                base: いける
+                reading: いけません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You must not lose your ticket.
+          answer:
+            text: きっぷを無くしてはいけません。
+            tiles:
+              - surface: きっぷ
+                base: きっぷ
+                reading: きっぷ
+                item: ja:word:切符:きっぷ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 無くして
+                base: 無くす
+                reading: なくして
+                item: ja:word:無くす:なくす
+              - surface: は
+                base: は
+                reading: は
+              - surface: いけません
+                base: いける
+                reading: いけません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:rules:listening
     type: listening
     title: 'Listening'

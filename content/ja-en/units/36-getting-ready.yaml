@@ -182,6 +182,226 @@ lessons:
           after: 帰ります。
           accept:
             - text: から
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I do my homework after I eat dinner.”?
+          options:
+            - text: ばんごはんを食べてからしゅくだいをします。
+            - text: しゅくだいをしてからばんごはんを食べます。
+            - text: ばんごはんを食べますからしゅくだいです。
+            - text: ばんごはんからしゅくだいまで食べます。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to bed after taking a shower.”?
+          options:
+            - text: 寝てからシャワーをあびます。
+            - text: シャワーをあびて寝ません。
+            - text: シャワーから寝ます。
+            - text: シャワーをあびてから寝ます。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「しんぶんを読んでから行きます。」mean?
+          options:
+            - text: I read the newspaper after I go.
+            - text: I go to buy a newspaper.
+            - text: I go after I read the newspaper.
+            - text: I read the newspaper from now on.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「かおを洗ってから食べてください。」mean?
+          options:
+            - text: Please eat and then wash your face.
+            - text: Please wash your face and then eat.
+            - text: Please don't wash your face.
+            - text: I ate and then washed my face.
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: After I do my homework, I play.
+          before: しゅくだいを
+          after: から遊びます。
+          accept:
+            - text: して
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: After I put on my shoes, I go.
+          before: くつをはいて
+          after: 行きます。
+          accept:
+            - text: から
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: After I called, I went.
+          before: 電話して
+          after: 行きました。
+          accept:
+            - text: から
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: After I read the book, I go to bed.
+          before: 本を
+          after: から寝ます。
+          accept:
+            - text: 読んで
+            - text: よんで
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: After I buy a ticket, I get on the train.
+          before: きっぷを
+          after: から電車に乗ります。
+          accept:
+            - text: 買って
+            - text: かって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I play after I clean.
+          answer:
+            text: 掃除してから遊びます。
+            tiles:
+              - surface: 掃除
+                base: 掃除
+                reading: そうじ
+                item: ja:word:掃除:そうじ
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: から
+                base: から
+                reading: から
+              - surface: 遊びます
+                base: 遊ぶ
+                reading: あそびます
+                item: ja:word:遊ぶ:あそぶ
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: After I meet my friend, I go home.
+          answer:
+            text: 友達に会ってから帰ります。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会って
+                base: 会う
+                reading: あって
+                item: ja:word:会う:あう
+              - surface: から
+                base: から
+                reading: から
+              - surface: 帰ります
+                base: 帰る
+                reading: かえります
+                item: ja:word:帰る:かえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: After I get up, I drink coffee.
+          answer:
+            text: 起きてからコーヒーを飲みます。
+            tiles:
+              - surface: 起きて
+                base: 起きる
+                reading: おきて
+                item: ja:word:起きる:おきる
+              - surface: から
+                base: から
+                reading: から
+              - surface: コーヒー
+                base: コーヒー
+                reading: コーヒー
+                item: ja:word:コーヒー:コーヒー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みます
+                base: 飲む
+                reading: のみます
+                item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: After I work, I go shopping.
+          answer:
+            text: 働いてから買い物に行きます。
+            tiles:
+              - surface: 働いて
+                base: 働く
+                reading: はたらいて
+                item: ja:word:働く:はたらく
+              - surface: から
+                base: から
+                reading: から
+              - surface: 買い物
+                base: 買い物
+                reading: かいもの
+                item: ja:word:買い物:かいもの
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
   - key: ja-en:n5:getting-ready:de-means
     type: grammar
     title: by means of, using
@@ -281,6 +501,224 @@ lessons:
           after: 話します。
           accept:
             - text: で
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to school by bicycle.”?
+          options:
+            - text: 自転車をがっこうへ行きます。
+            - text: 自転車でがっこうへ行きます。
+            - text: 自転車にがっこうへ行きます。
+            - text: 自転車のがっこうへ行きます。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “I cut meat with a knife.”?
+          options:
+            - text: ナイフでにくを切ります。
+            - text: ナイフをにくで切ります。
+            - text: ナイフににくを切ります。
+            - text: ナイフがにくを切ります。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「地下鉄で来ました。」mean?
+          options:
+            - text: I came to the subway.
+            - text: I waited in the subway.
+            - text: I saw the subway.
+            - text: I came by subway.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「なんで行きますか。(バスで行きます。)」mean?
+          options:
+            - text: Where are you going?
+            - text: When are you going?
+            - text: How are you going?
+            - text: Who are you going with?
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I go to the company by car.
+          before: くるま
+          after: 会社へ行きます。
+          accept:
+            - text: で
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I wrote my name with a pencil.
+          before: えんぴつ
+          after: 名前を書きました。
+          accept:
+            - text: で
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I went to America by plane.
+          before: ひこうき
+          after: アメリカへ行きました。
+          accept:
+            - text: で
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I heard it on the radio.
+          before: ラジオ
+          after: 聞きました。
+          accept:
+            - text: で
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Please cut it with this knife.
+          before: このナイフ
+          after: 切ってください。
+          accept:
+            - text: で
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I go home by train.
+          answer:
+            text: 電車でいえへ帰ります。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: で
+                base: で
+                reading: で
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 帰ります
+                base: 帰る
+                reading: かえります
+                item: ja:word:帰る:かえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I eat cake with a fork.
+          answer:
+            text: フォークでケーキを食べます。
+            tiles:
+              - surface: フォーク
+                base: フォーク
+                reading: フォーク
+                item: ja:word:フォーク:フォーク
+              - surface: で
+                base: で
+                reading: で
+              - surface: ケーキ
+                base: ケーキ
+                reading: ケーキ
+                item: ja:word:ケーキ:ケーキ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's go by taxi.
+          answer:
+            text: タクシーで行きましょう。
+            tiles:
+              - surface: タクシー
+                base: タクシー
+                reading: タクシー
+                item: ja:word:タクシー:タクシー
+              - surface: で
+                base: で
+                reading: で
+              - surface: 行きましょう
+                base: 行く
+                reading: いきましょう
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I write a letter with a fountain pen.
+          answer:
+            text: 万年筆で手紙を書きます。
+            tiles:
+              - surface: 万年筆
+                base: 万年筆
+                reading: まんねんひつ
+                item: ja:word:万年筆:まんねんひつ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書きます
+                base: 書く
+                reading: かきます
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
   - key: ja-en:n5:getting-ready:listening
     type: listening
     title: 'Listening'

@@ -147,6 +147,202 @@ lessons:
           before: 'ペンは'
           after: 'ありますか。'
           accept: [{ text: 'いくつ' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “How many eggs are there?”?
+          options:
+            - text: たまごはいくらですか。
+            - text: たまごはなんにんいますか。
+            - text: たまごはどこですか。
+            - text: たまごはいくつありますか。
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “How much is this dictionary?”?
+          options:
+            - text: このじしょはいくつですか。
+            - text: このじしょはなんですか。
+            - text: このじしょはいくらですか。
+            - text: このじしょはだれのですか。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「かばんをいくつ買いましたか。」mean?
+          options:
+            - text: How much was the bag?
+            - text: How many bags did you buy?
+            - text: Which bag did you buy?
+            - text: Where did you buy the bag?
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「そのくるまはいくらでしたか。」mean?
+          options:
+            - text: How much was that car?
+            - text: How much is that car?
+            - text: How many cars were there?
+            - text: Which car was it?
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence means “How many people are in your family?”?
+          options:
+            - text: かぞくはなんにんですか。
+            - text: かぞくはいくつですか。
+            - text: かぞくはいくらですか。
+            - text: かぞくはだれですか。
+          correct: 0
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How much is that umbrella over there?
+          before: あのかさは
+          after: ですか。
+          accept:
+            - text: いくら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: How many tomatoes do you eat?
+          before: トマトを
+          after: 食べますか。
+          accept:
+            - text: いくつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: How many teachers are there?
+          before: せんせいは
+          after: いますか。
+          accept:
+            - text: なんにん
+            - text: 何人
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: How much was lunch?
+          before: ひるごはんは
+          after: でしたか。
+          accept:
+            - text: いくら
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: How many bags do you have?
+          before: かばんはいくつ
+          after: か。
+          accept:
+            - text: あります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: How much is this ticket?
+          answer:
+            text: このきっぷはいくらですか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: きっぷ
+                base: きっぷ
+                reading: きっぷ
+                item: ja:word:きっぷ:きっぷ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いくら
+                base: いくら
+                reading: いくら
+                item: ja:word:いくら:いくら
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: いくつ
+              base: いくつ
+              reading: いくつ
+              item: ja:word:いくつ:いくつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: How many chairs are there?
+          answer:
+            text: いすはいくつありますか。
+            tiles:
+              - surface: いす
+                base: いす
+                reading: いす
+                item: ja:word:いす:いす
+              - surface: は
+                base: は
+                reading: は
+              - surface: いくつ
+                base: いくつ
+                reading: いくつ
+                item: ja:word:いくつ:いくつ
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: いくら
+              base: いくら
+              reading: いくら
+              item: ja:word:いくら:いくら
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How many students are there?
+          answer:
+            text: がくせいは何人いますか。
+            tiles:
+              - surface: がくせい
+                base: がくせい
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何人
+                base: 何人
+                reading: なんにん
+              - surface: います
+                base: いる
+                reading: います
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:shopping:words-3
     type: vocabulary
     title: 'Words 3'
@@ -271,6 +467,202 @@ lessons:
           before: 'きっぷを'
           after: 'ください。'
           accept: [{ text: '五つ' }, { text: 'いつつ' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How do you say “eight things”?
+          options:
+            - text: よっつ
+            - text: やっつ
+            - text: みっつ
+            - text: いつつ
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you say “seven things”?
+          options:
+            - text: ななつ
+            - text: ここのつ
+            - text: むっつ
+            - text: ひとつ
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How many is むっつ?
+          options:
+            - text: '3'
+            - text: '8'
+            - text: '4'
+            - text: '6'
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence means “I bought nine tomatoes.”?
+          options:
+            - text: トマトを六つ買いました。
+            - text: トマトを九つ売りました。
+            - text: トマトを九つ買いました。
+            - text: トマトの九つ買いました。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「ケーキが四つあります。」mean?
+          options:
+            - text: There are eight cakes.
+            - text: There is one cake.
+            - text: There are four cakes.
+            - text: I ate four cakes.
+          correct: 2
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please give me six eggs.
+          before: たまごを
+          after: ください。
+          accept:
+            - text: 六つ
+            - text: むっつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There are eight chairs.
+          before: いすが
+          after: あります。
+          accept:
+            - text: 八つ
+            - text: やっつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I bought ten tomatoes.
+          before: トマトを
+          after: 買いました。
+          accept:
+            - text: 十
+            - text: とお
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: There are three bags.
+          before: かばんが
+          after: あります。
+          accept:
+            - text: 三つ
+            - text: みっつ
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: I ate two eggs this morning.
+          before: けさたまごを
+          after: 食べました。
+          accept:
+            - text: 二つ
+            - text: ふたつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please give me five cakes.
+          answer:
+            text: ケーキを五つください。
+            tiles:
+              - surface: ケーキ
+                base: ケーキ
+                reading: ケーキ
+                item: ja:word:ケーキ:ケーキ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 五つ
+                base: 五つ
+                reading: いつつ
+                item: ja:word:五つ:いつつ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There are seven chairs.
+          answer:
+            text: いすが七つあります。
+            tiles:
+              - surface: いす
+                base: いす
+                reading: いす
+                item: ja:word:いす:いす
+              - surface: が
+                base: が
+                reading: が
+              - surface: 七つ
+                base: 七つ
+                reading: ななつ
+                item: ja:word:七つ:ななつ
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I bought one umbrella.
+          answer:
+            text: かさを一つ買いました。
+            tiles:
+              - surface: かさ
+                base: かさ
+                reading: かさ
+                item: ja:word:かさ:かさ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 一つ
+                base: 一つ
+                reading: ひとつ
+                item: ja:word:一つ:ひとつ
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
   - key: ja-en:n5:shopping:onegai-shimasu
     type: grammar
     title: 'polite request, please'
@@ -363,6 +755,179 @@ lessons:
           before: 'でんわ'
           after: 'おねがいします。'
           accept: [{ text: 'を' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “Coffee, please.”?
+          options:
+            - text: コーヒーがおねがいします。
+            - text: コーヒーにおねがいします。
+            - text: コーヒーをおねがいします。
+            - text: コーヒーはどこですか。
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Two of these, please.”?
+          options:
+            - text: これは二つですか。
+            - text: これを二つおねがいします。
+            - text: これを二つ食べます。
+            - text: これの二つおねがいです。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「おべんとうをおねがいします。」mean?
+          options:
+            - text: A boxed lunch, please.
+            - text: I ate a boxed lunch.
+            - text: Where is the boxed lunch?
+            - text: Do you like boxed lunches?
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「えきまでおねがいします。」mean?
+          options:
+            - text: From the station, please.
+            - text: Is this the station?
+            - text: The station is over there.
+            - text: To the station, please.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You get in a taxi to go to the hospital. What do you say?
+          options:
+            - text: びょういんからおねがいします。
+            - text: びょういんはおねがいです。
+            - text: びょういんでおねがいします。
+            - text: びょういんまでおねがいします。
+          correct: 3
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Water, please.
+          before: 水
+          after: おねがいします。
+          accept:
+            - text: を
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The dictionary, please.
+          before: じしょを
+          after: 。
+          accept:
+            - text: おねがいします
+            - text: お願いします
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: One juice, please.
+          before: ジュースを
+          after: おねがいします。
+          accept:
+            - text: 一つ
+            - text: ひとつ
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: To the hotel, please. (in a taxi)
+          before: ホテル
+          after: おねがいします。
+          accept:
+            - text: まで
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: That one near you, please.
+          before: ''
+          after: をおねがいします。
+          accept:
+            - text: それ
+            - text: そちら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Black tea, please.
+          answer:
+            text: 紅茶をお願いします。
+            tiles:
+              - surface: 紅茶
+                base: 紅茶
+                reading: こうちゃ
+                item: ja:word:紅茶:こうちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: お願いします
+                base: お願いします
+                reading: おねがいします
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Three coffees, please.
+          answer:
+            text: コーヒーを三つお願いします。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: コーヒー
+                item: ja:word:コーヒー:コーヒー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 三つ
+                base: 三つ
+                reading: みっつ
+                item: ja:word:三つ:みっつ
+              - surface: お願いします
+                base: お願いします
+                reading: おねがいします
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: To the school, please.
+          answer:
+            text: がっこうまでお願いします。
+            tiles:
+              - surface: がっこう
+                base: がっこう
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: お願いします
+                base: お願いします
+                reading: おねがいします
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
   - key: ja-en:n5:shopping:listening
     type: listening
     title: 'Listening'

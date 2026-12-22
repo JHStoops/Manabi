@@ -186,6 +186,189 @@ lessons:
               - { surface: 'じょうず', base: 'じょうず', reading: 'じょうず' }
               - { surface: 'です', base: 'です', reading: 'です' }
           acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My mother is good at cooking.”?
+          options:
+            - text: 母はりょうりをじょうずです。
+            - text: 母はりょうりがへたです。
+            - text: 母はりょうりがじょうずです。
+            - text: りょうりは母がじょうずですか。
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “You are good at English.”?
+          options:
+            - text: あなたはえいごにじょうずですね。
+            - text: あなたはえいごがじょうずですね。
+            - text: あなたはえいごをじょうずですね。
+            - text: あなたはえいごがへたですね。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “My older brother was good at tennis.”?
+          options:
+            - text: 兄はテニスがじょうずでした。
+            - text: 兄はテニスがじょうずです。
+            - text: 兄はテニスがじょうずかったです。
+            - text: 兄はテニスをじょうずでした。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「わたしは絵がへたです。」mean?
+          options:
+            - text: I am good at drawing.
+            - text: I dislike pictures.
+            - text: I drew a picture.
+            - text: I am bad at drawing.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「だれがうたがじょうずですか。」mean?
+          options:
+            - text: Who sang the song?
+            - text: Which song is good?
+            - text: Who likes songs?
+            - text: Who is good at singing?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word means “bad at”?
+          options:
+            - text: じょうず
+            - text: きらい
+            - text: へた
+            - text: まずい
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone praises your singing. Which is a modest answer?
+          options:
+            - text: はい、とてもじょうずです。
+            - text: いいえ、あまりじょうずじゃありません。
+            - text: いいえ、だいすきです。
+            - text: はい、うたがきらいです。
+          correct: 1
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My friend is good at sports.
+          before: ともだちはスポーツ
+          after: じょうずです。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am not good at cooking.
+          before: りょうりがじょうず
+          after: ありません。
+          accept:
+            - text: じゃ
+            - text: では
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My little sister is very good at the guitar.
+          before: 妹はギターがとても
+          after: です。
+          accept:
+            - text: じょうず
+            - text: 上手
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The teacher is good at drawing.
+          before: せんせいは
+          after: がじょうずです。
+          accept:
+            - text: 絵
+            - text: え
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My father is bad at singing.
+          answer:
+            text: 父は歌が下手です。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 下手
+                base: 下手
+                reading: へた
+                item: ja:word:下手:へた
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Are you good at skiing?
+          answer:
+            text: あなたはスキーが上手ですか。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: は
+                base: は
+                reading: は
+              - surface: スキー
+                base: スキー
+                reading: スキー
+                item: ja:word:スキー:スキー
+              - surface: が
+                base: が
+                reading: が
+              - surface: 上手
+                base: 上手
+                reading: じょうず
+                item: ja:word:上手:じょうず
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
   - key: ja-en:n5:skills:ga-dekiru
     type: grammar
     title: 'can do'
@@ -323,6 +506,178 @@ lessons:
               - { surface: 'が', base: 'が', reading: 'が' }
               - { surface: 'できます', base: 'できます', reading: 'できます' }
           acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Can you cook?”?
+          options:
+            - text: りょうりをできますか。
+            - text: りょうりがじょうずですね。
+            - text: りょうりがありますか。
+            - text: りょうりができますか。
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which sentence means “My older sister can speak English.”?
+          options:
+            - text: 姉はえいごをできます。
+            - text: 姉はえいごができません。
+            - text: 姉はえいごができます。
+            - text: 姉はえいごに話します。
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I couldn't do the homework.”?
+          options:
+            - text: しゅくだいができました。
+            - text: しゅくだいができませんでした。
+            - text: しゅくだいをできませんでした。
+            - text: しゅくだいがありませんでした。
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「スポーツはなにができますか。」mean?
+          options:
+            - text: What sports can you play?
+            - text: What sports do you like?
+            - text: Who can play sports?
+            - text: When do you play sports?
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「ここでさんぽができます。」mean?
+          options:
+            - text: You can take a walk here.
+            - text: You must not walk here.
+            - text: Let's take a walk here.
+            - text: I walked here.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle marks the thing you can do with できます?
+          options:
+            - text: を
+            - text: で
+            - text: へ
+            - text: が
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “cannot do”?
+          options:
+            - text: できます
+            - text: できましたか
+            - text: できません
+            - text: できました
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My friend can play the guitar.
+          before: ともだちはギター
+          after: できます。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot cook.
+          before: わたしはりょうりが
+          after: 。
+          accept:
+            - text: できません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Can you ski?
+          before: スキー
+          after: できますか。
+          accept:
+            - text: が
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I can speak a little English.
+          before: えいごがすこし
+          after: 。
+          accept:
+            - text: できます
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My father can play soccer.
+          answer:
+            text: 父はサッカーができます。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: サッカー
+                base: サッカー
+                reading: サッカー
+                item: ja:word:サッカー:サッカー
+              - surface: が
+                base: が
+                reading: が
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Can you play tennis?
+          answer:
+            text: あなたはテニスができますか。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: は
+                base: は
+                reading: は
+              - surface: テニス
+                base: テニス
+                reading: テニス
+                item: ja:word:テニス:テニス
+              - surface: が
+                base: が
+                reading: が
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
   - key: ja-en:n5:skills:listening
     type: listening
     title: 'Listening'

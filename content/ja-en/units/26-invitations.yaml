@@ -165,6 +165,210 @@ lessons:
           after: 。
           accept:
             - text: ませんか
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Would you like to go to the park?”?
+          options:
+            - text: こうえんへ行きません。
+            - text: こうえんへ行きませんか。
+            - text: こうえんへ行きました。
+            - text: こうえんへ行きますね。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “Would you like to take a walk together?”?
+          options:
+            - text: いっしょにさんぽしませんか。
+            - text: いっしょにさんぽしました。
+            - text: いっしょにさんぽしませんでした。
+            - text: さんぽはいっしょです。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「あした映画を見ませんか。」mean?
+          options:
+            - text: Did you watch a movie yesterday?
+            - text: I won't watch a movie tomorrow.
+            - text: Is there a movie tomorrow?
+            - text: Would you like to watch a movie tomorrow?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「いっしょに食堂で食べませんか。」mean?
+          options:
+            - text: Did we eat at the cafeteria together?
+            - text: We don't eat at the cafeteria.
+            - text: Would you like to eat at the cafeteria together?
+            - text: Where is the cafeteria?
+          correct: 2
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Would you like to go on a trip?
+          before: りょこうに行き
+          after: 。
+          accept:
+            - text: ませんか
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Would you like to come to my house?
+          before: わたしのいえに
+          after: 。
+          accept:
+            - text: 来ませんか
+            - text: きませんか
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Would you like to play together?
+          before: いっしょに
+          after: 。
+          accept:
+            - text: 遊びませんか
+            - text: あそびませんか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Would you like to drink coffee at a coffee shop?
+          before: きっさてんでコーヒーを飲み
+          after: 。
+          accept:
+            - text: ませんか
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Would you like to go together?
+          before: いっしょ
+          after: 行きませんか。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Would you like to eat ramen?
+          answer:
+            text: ラーメンを食べませんか。
+            tiles:
+              - surface: ラーメン
+                base: ラーメン
+                reading: ラーメン
+                item: ja:word:ラーメン:ラーメン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べません
+                base: 食べる
+                reading: たべません
+                item: ja:word:食べる:たべる
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: でした
+              base: でした
+              reading: でした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Would you like to take the train?
+          answer:
+            text: 電車に乗りませんか。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗りません
+                base: 乗る
+                reading: のりません
+                item: ja:word:乗る:のる
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Would you like to walk in the park?
+          answer:
+            text: 公園で散歩しませんか。
+            tiles:
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 散歩
+                base: 散歩
+                reading: さんぽ
+                item: ja:word:散歩:さんぽ
+              - surface: しません
+                base: する
+                reading: しません
+                item: ja:word:する:する
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Would you like to go to the cinema tomorrow?
+          answer:
+            text: 明日映画館へ行きませんか。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 映画館
+                base: 映画館
+                reading: えいがかん
+                item: ja:word:映画館:えいがかん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きません
+                base: 行く
+                reading: いきません
+                item: ja:word:行く:いく
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:invitations:mashou
     type: grammar
     title: let's...
@@ -264,6 +468,199 @@ lessons:
           after: 。
           accept:
             - text: ましょう
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's take the bus.”?
+          options:
+            - text: バスに乗りました。
+            - text: バスに乗りません。
+            - text: バスに乗りましょう。
+            - text: バスに乗りますか。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's eat at the cafeteria.”?
+          options:
+            - text: 食堂で食べました。
+            - text: 食堂で食べましょう。
+            - text: 食堂に食べましょう。
+            - text: 食堂で食べませんか。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「あしたさんぽしましょう。」mean?
+          options:
+            - text: Let's take a walk tomorrow.
+            - text: I took a walk yesterday.
+            - text: I don't take walks tomorrow.
+            - text: Do you take a walk tomorrow?
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「ここで休みましょう。」mean?
+          options:
+            - text: I rested here.
+            - text: Do you rest here?
+            - text: I don't rest here.
+            - text: Let's rest here.
+          correct: 3
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Let's watch a movie.
+          before: 映画を見
+          after: 。
+          accept:
+            - text: ましょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Let's buy tickets.
+          before: きっぷを
+          after: 。
+          accept:
+            - text: 買いましょう
+            - text: かいましょう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Let's play in the park.
+          before: こうえんで
+          after: 。
+          accept:
+            - text: 遊びましょう
+            - text: あそびましょう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Let's walk to the bridge.
+          before: はしまで
+          after: 。
+          accept:
+            - text: 歩きましょう
+            - text: あるきましょう
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Let's do the homework together.
+          before: いっしょにしゅくだいをし
+          after: 。
+          accept:
+            - text: ましょう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Let's drink tea.
+          answer:
+            text: お茶を飲みましょう。
+            tiles:
+              - surface: お茶
+                base: お茶
+                reading: おちゃ
+                item: ja:word:お茶:おちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みましょう
+                base: 飲む
+                reading: のみましょう
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: 飲みました
+              base: 飲む
+              reading: のみました
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Let's go to the park together.
+          answer:
+            text: 一緒に公園へ行きましょう。
+            tiles:
+              - surface: 一緒
+                base: 一緒
+                reading: いっしょ
+                item: ja:word:一緒:いっしょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きましょう
+                base: 行く
+                reading: いきましょう
+                item: ja:word:行く:いく
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's rest at the coffee shop.
+          answer:
+            text: 喫茶店で休みましょう。
+            tiles:
+              - surface: 喫茶店
+                base: 喫茶店
+                reading: きっさてん
+                item: ja:word:喫茶店:きっさてん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 休みましょう
+                base: 休む
+                reading: やすみましょう
+                item: ja:word:休む:やすむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Let's go to bed at ten.
+          answer:
+            text: 十時に寝ましょう。
+            tiles:
+              - surface: 十時
+                base: 十時
+                reading: じゅうじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 寝ましょう
+                base: 寝る
+                reading: ねましょう
+                item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
   - key: ja-en:n5:invitations:listening
     type: listening
     title: 'Listening'

@@ -76,6 +76,230 @@ lessons:
           before: えきからいえ
           after: 歩きます。
           accept: [{ text: まで, tiles: [{ surface: まで, base: まで, reading: まで }] }]
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I watch TV from seven to eight.”?
+          options:
+            - text: 七時まで八時からテレビを見ます。
+            - text: 七時と八時にテレビを見ます。
+            - text: 七時に八時までのテレビです。
+            - text: 七時から八時までテレビを見ます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Where did you come from?”?
+          options:
+            - text: どこまで来ましたか。
+            - text: どこへ行きますか。
+            - text: どこから来ましたか。
+            - text: どこですか。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「九時まで寝ました。」mean?
+          options:
+            - text: I went to bed at nine.
+            - text: I slept until nine.
+            - text: I slept from nine.
+            - text: I got up at nine.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「あしたから休みます。」mean?
+          options:
+            - text: I will be off from tomorrow.
+            - text: I will be off until tomorrow.
+            - text: I was off yesterday.
+            - text: I will not be off tomorrow.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which particle marks where or when something starts?
+          options:
+            - text: から
+            - text: まで
+            - text: に
+            - text: へ
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which particle marks where or when something ends?
+          options:
+            - text: から
+            - text: を
+            - text: と
+            - text: まで
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I work on homework from six.
+          before: 六時
+          after: しゅくだいをします。
+          accept:
+            - text: から
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I played until five.
+          before: 五時
+          after: 遊びました。
+          accept:
+            - text: まで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The class is from nine.
+          before: じゅぎょうは九時
+          after: です。
+          accept:
+            - text: から
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I walked to the hospital.
+          answer:
+            text: びょういんまで歩きました。
+            tiles:
+              - surface: びょういん
+                base: びょういん
+                reading: びょういん
+                item: ja:word:びょういん:びょういん
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 歩きました
+                base: 歩く
+                reading: あるきました
+                item: ja:word:歩く:あるく
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I read a book from three o'clock to four o'clock.
+          answer:
+            text: 三時から四時まで本を読みました。
+            tiles:
+              - surface: 三時
+                base: 三時
+                reading: さんじ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 四時
+                base: 四時
+                reading: よじ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みました
+                base: 読む
+                reading: よみました
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I walk from the bank to the station.
+          answer:
+            text: ぎんこうからえきまで歩きます。
+            tiles:
+              - surface: ぎんこう
+                base: ぎんこう
+                reading: ぎんこう
+                item: ja:word:ぎんこう:ぎんこう
+              - surface: から
+                base: から
+                reading: から
+              - surface: えき
+                base: えき
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 歩きます
+                base: 歩く
+                reading: あるきます
+                item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The class is until twelve.
+          answer:
+            text: 授業は十二時までです。
+            tiles:
+              - surface: 授業
+                base: 授業
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 十二時
+                base: 十二時
+                reading: じゅうにじ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
   - key: ja-en:n5:my-day:frequency-adverbs
     type: grammar
     title: 'how often'
@@ -168,6 +392,200 @@ lessons:
           before: ''
           after: 'おちゃを飲みます。'
           accept: [{ text: 'よく' }]
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which sentence means “I sometimes clean.”?
+          options:
+            - text: ときどきそうじします。
+            - text: いつもそうじします。
+            - text: ぜんぜんそうじしません。
+            - text: あまりそうじしません。
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend often comes to my house.”?
+          options:
+            - text: ともだちはあまりいえに来ません。
+            - text: ともだちはときどきいえに来ます。
+            - text: ともだちはぜんぜんいえに来ません。
+            - text: ともだちはよくいえに来ます。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「いつも七時に起きます。」mean?
+          options:
+            - text: I sometimes get up at seven.
+            - text: I got up at seven.
+            - text: I always get up at seven.
+            - text: I never get up at seven.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「あまり映画を見ません。」mean?
+          options:
+            - text: I often watch movies.
+            - text: I don't watch movies much.
+            - text: I never watch movies.
+            - text: I sometimes watch movies.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which two words go with a negative verb?
+          options:
+            - text: いつも・よく
+            - text: あまり・ぜんぜん
+            - text: よく・ときどき
+            - text: いつも・ときどき
+          correct: 1
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I sometimes walk to school.
+          before: ''
+          after: がっこうまで歩きます。
+          accept:
+            - text: ときどき
+            - text: 時々
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I don't eat eggs much.
+          before: ''
+          after: たまごを食べません。
+          accept:
+            - text: あまり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My friend always reads a book.
+          before: ともだちは
+          after: 本を読みます。
+          accept:
+            - text: いつも
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I don't watch TV at all.
+          before: ぜんぜんテレビを見
+          after: 。
+          accept:
+            - text: ません
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: My father often makes cake.
+          before: 父は
+          after: ケーキを作ります。
+          accept:
+            - text: よく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I always eat breakfast.
+          answer:
+            text: いつも朝御飯を食べます。
+            tiles:
+              - surface: いつも
+                base: いつも
+                reading: いつも
+                item: ja:word:いつも:いつも
+              - surface: 朝御飯
+                base: 朝御飯
+                reading: あさごはん
+                item: ja:word:朝御飯:あさごはん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: あまり
+              base: あまり
+              reading: あまり
+              item: ja:word:あまり:あまり
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I don't drink coffee much.
+          answer:
+            text: あまりコーヒーを飲みません。
+            tiles:
+              - surface: あまり
+                base: あまり
+                reading: あまり
+                item: ja:word:あまり:あまり
+              - surface: コーヒー
+                base: コーヒー
+                reading: コーヒー
+                item: ja:word:コーヒー:コーヒー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みません
+                base: 飲む
+                reading: のみません
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: いつも
+              base: いつも
+              reading: いつも
+              item: ja:word:いつも:いつも
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I often play with my friend.
+          answer:
+            text: よくともだちと遊びます。
+            tiles:
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: ともだち
+                base: ともだち
+                reading: ともだち
+                item: ja:word:ともだち:ともだち
+              - surface: と
+                base: と
+                reading: と
+              - surface: 遊びます
+                base: 遊ぶ
+                reading: あそびます
+                item: ja:word:遊ぶ:あそぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
   - key: ja-en:n5:my-day:listening
     type: listening
     title: 'Listening'
