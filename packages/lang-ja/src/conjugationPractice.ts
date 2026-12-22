@@ -28,12 +28,12 @@ interface Verb {
   itemId: number | null;
 }
 
-// shortcut: ja-en has no grammar points for these forms yet, so every form shows as not learned
-// (unticked); keep these keys when the pack adds them, or update them to the pack's keys.
+// #398: the grammar point that teaches each form. One point teaches both ます and ません, and the
+// ました point also teaches the polite past negative.
 const TEACHING_KEYS: Record<ConjugationForm, string> = {
   masu: 'ja:grammar:masu',
-  masen: 'ja:grammar:masen',
-  mashita: 'ja:grammar:mashita',
+  masen: 'ja:grammar:masu',
+  mashita: 'ja:grammar:masu-past',
   te: 'ja:grammar:te-form',
   ta: 'ja:grammar:ta-form',
   nai: 'ja:grammar:nai-form',
@@ -164,9 +164,8 @@ export const conjugationMode: PracticeMode = {
   id: 'conjugation',
   title: 'Conjugation',
   description: 'Pick forms and conjugate verbs and adjectives: ます, て, た, ない and more.',
-  // shortcut: placed by judgment, as the pack has no verb unit yet; point it at the unit that
-  // first teaches a verb form once the N5 path has one.
-  recommendedFrom: { levelCode: 'N5', unit: 1 },
+  // The N5 unit that teaches the first verb form, ます (#449).
+  recommendedFrom: { levelCode: 'N5', unit: 5 },
   options: CONJUGATION_FORMS.map((form) => ({
     id: form,
     label: FORM_LABELS[form],

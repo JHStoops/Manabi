@@ -291,7 +291,7 @@ describeWithDb('lesson completion API', () => {
       unlocked(
         await complete(await start(lesson.c!, session), session, { responses: responses(2) }),
       ),
-    ).toEqual(['sections_1']);
+    ).toEqual(['levels_1', 'sections_1']);
     expect(
       await sql<{ key: string }>(
         `SELECT achievement_key AS key, language FROM user_achievements
@@ -300,6 +300,7 @@ describeWithDb('lesson completion API', () => {
       ),
     ).toEqual([
       { key: 'first_perfect_lesson', language: null },
+      { key: 'levels_1', language: 'ja' },
       { key: 'sections_1', language: 'ja' },
     ]);
   });

@@ -1,0 +1,177 @@
+# N5 unit 27 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:describing
+section: ja-en:n5-2
+title: 'Describing people and things'
+status: published
+lessons:
+  - key: ja-en:n5:describing:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:お兄さん:おにいさん
+      - ja:word:姉:あね
+      - ja:word:お姉さん:おねえさん
+      - ja:word:弟:おとうと
+      - ja:word:妹:いもうと
+      - ja:word:兄弟:きょうだい
+  - key: ja-en:n5:describing:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:色:いろ
+      - ja:word:赤:あか
+      - ja:word:赤い:あかい
+      - ja:word:青:あお
+      - ja:word:青い:あおい
+      - ja:word:白:しろ
+      - ja:word:白い:しろい
+  - key: ja-en:n5:describing:kanji-1
+    type: kanji
+    title: 'Kanji 白 名'
+    status: published
+    items:
+      - ja:kanji:白
+      - ja:kanji:名
+  - key: ja-en:n5:describing:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:黒:くろ
+      - ja:word:黒い:くろい
+      - ja:word:黄色:きいろ
+      - ja:word:黄色い:きいろい
+      - ja:word:茶色:ちゃいろ
+      - ja:word:緑:みどり
+  - key: ja-en:n5:describing:adjective-te
+    type: grammar
+    title: 'joining adjectives'
+    status: published
+    items: [ja:grammar:adjective-te]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This room is big and bright.”?'
+          options:
+            - { text: 'このへやはおおきいてあかるいです。' }
+            - { text: 'このへやはおおきくであかるいです。' }
+            - { text: 'このへやはおおきくてあかるいです。' }
+            - { text: 'このへやはおおきいであかるいです。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This town is pretty and quiet.”?'
+          options:
+            - { text: 'このまちはきれいくてしずかです。' }
+            - { text: 'このまちはきれいてしずかです。' }
+            - { text: 'このまちはきれいなてしずかです。' }
+            - { text: 'このまちはきれいでしずかです。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does やすくておいしい mean?'
+          options:
+            - { text: 'cheap and tasty' }
+            - { text: 'expensive and tasty' }
+            - { text: 'cheap but not tasty' }
+            - { text: 'tasty and expensive' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This ramen is cheap and delicious.'
+          before: 'このラーメンはやす'
+          after: 'おいしいです。'
+          accept: [{ text: 'くて' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'This park is quiet and pretty.'
+          before: 'このこうえんはしずか'
+          after: 'きれいです。'
+          accept: [{ text: 'で' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That car is big and new.'
+          before: 'あのくるまはおおき'
+          after: 'あたらしいです。'
+          accept: [{ text: 'くて' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'The town is lively and nice.'
+          before: 'このまちはにぎやか'
+          after: 'いいです。'
+          accept: [{ text: 'で' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'This room is quiet and pretty.'
+          answer:
+            text: 'このへやはしずかできれいです'
+            tiles:
+              - { surface: 'この', base: 'この', reading: 'この' }
+              - { surface: 'へや', base: 'へや', reading: 'へや' }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'しずか', base: 'しずか', reading: 'しずか' }
+              - { surface: 'で', base: 'で', reading: 'で' }
+              - {
+                  surface: 'きれい',
+                  base: 'きれい',
+                  reading: 'きれい',
+                  item: ja:word:きれい:きれい,
+                }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'くて', base: 'くて', reading: 'くて' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5, 6]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'This cake is cheap and tasty.'
+          answer:
+            text: 'このケーキはやすくておいしいです'
+            tiles:
+              - { surface: 'この', base: 'この', reading: 'この' }
+              - {
+                  surface: 'ケーキ',
+                  base: 'ケーキ',
+                  reading: 'ケーキ',
+                  item: ja:word:ケーキ:ケーキ,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'やすくて', base: 'やすくて', reading: 'やすくて' }
+              - { surface: 'おいしい', base: 'おいしい', reading: 'おいしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'で', base: 'で', reading: 'で' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'That bag is big and new.'
+          answer:
+            text: 'あのかばんはおおきくてあたらしいです'
+            tiles:
+              - { surface: 'あの', base: 'あの', reading: 'あの' }
+              - {
+                  surface: 'かばん',
+                  base: 'かばん',
+                  reading: 'かばん',
+                  item: ja:word:かばん:かばん,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'おおきくて', base: 'おおきくて', reading: 'おおきくて' }
+              - { surface: 'あたらしい', base: 'あたらしい', reading: 'あたらしい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:describing:listening
+    type: listening
+    title: 'Listening'
+    status: published

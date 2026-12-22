@@ -24,6 +24,7 @@ describe('parseMetric', () => {
     expect(parseMetric('familiar_items')).toBeNull();
     expect(parseMetric('familiar_items:')).toBeNull();
     expect(parseMetric('streak_days:7')).toBeNull();
+    expect(parseMetric('levels_completed')).toEqual({ family: 'levels_completed', arg: null });
     expect(parseMetric('sections_completed:N5')).toBeNull();
   });
 });

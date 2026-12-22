@@ -1,0 +1,227 @@
+# N5 unit 1 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:greetings
+section: ja-en:n5-1
+title: 'Hello, you and me'
+status: published
+lessons:
+  - key: ja-en:n5:greetings:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:はい:はい
+      - ja:word:いいえ:いいえ
+      - ja:word:ええ:ええ
+      - ja:word:ありがとう:ありがとう
+      - ja:word:どうも:どうも
+      - ja:word:ごめん:ごめん
+  - key: ja-en:n5:greetings:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:私:わたくし
+      - ja:word:私:わたし
+      - ja:word:あなた:あなた
+      - ja:word:誰:だれ
+      - ja:word:どなた:どなた
+      - ja:word:何:なに
+  - key: ja-en:n5:greetings:kanji-1
+    type: kanji
+    title: 'Kanji 何'
+    status: published
+    items:
+      - ja:kanji:何
+  - key: ja-en:n5:greetings:wa-desu
+    type: grammar
+    title: X is Y
+    status: published
+    items: [ja:grammar:wa-desu]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I am a doctor.”?'
+          options:
+            - text: 'わたしはいしゃです。'
+            - text: 'わたしをいしゃです。'
+            - text: 'いしゃはわたしのです。'
+            - text: 'わたしいしゃはです。'
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This is a book.”?'
+          options:
+            - text: 'これをほんです。'
+            - text: 'ほんこれです。'
+            - text: 'これはほんです。'
+            - text: 'これほんはです。'
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which sentence asks “Is this a pen?”?'
+          options:
+            - text: 'これはペンです。'
+            - text: 'これはペンですか。'
+            - text: 'これはかペンです。'
+            - text: 'かこれはペンです。'
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'How is the particle は read in わたしは?'
+          options:
+            - text: 'ha'
+            - text: 'wa'
+            - text: 'ho'
+            - text: 'ba'
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'What does ともだちはせんせいです mean?'
+          options:
+            - text: 'The teacher is my book.'
+            - text: 'Is my friend a teacher?'
+            - text: 'I am a friend.'
+            - text: 'My friend is a teacher.'
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I am a teacher.'
+          before: 'わたし'
+          after: 'せんせいです。'
+          accept:
+            - text: 'は'
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'That is a camera.'
+          before: 'それはカメラ'
+          after: '。'
+          accept:
+            - text: 'です'
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Is that over there a school?'
+          before: 'あれはがっこうです'
+          after: '。'
+          accept:
+            - text: 'か'
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'My friend is a doctor.'
+          before: 'ともだち'
+          after: 'いしゃです。'
+          accept:
+            - text: 'は'
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Who is the teacher?'
+          before: 'せんせいは'
+          after: 'ですか。'
+          accept:
+            - text: 'だれ'
+            - text: '誰'
+  - key: ja-en:n5:greetings:desu-negative
+    type: grammar
+    title: 'X is not Y'
+    status: published
+    items:
+      - 'ja:grammar:desu-negative'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“This is not a book.”'
+          options:
+            - { text: 'これはほんじゃありません。' }
+            - { text: 'これはほんじゃです。' }
+            - { text: 'これはほんをありません。' }
+            - { text: 'これはほんがです。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“I am not a doctor.”'
+          options:
+            - { text: 'わたしはいしゃです。' }
+            - { text: 'わたしはいしゃじゃありません。' }
+            - { text: 'わたしはいしゃをありません。' }
+            - { text: 'わたしにいしゃじゃです。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does ではありません mean?'
+          options:
+            - { text: 'is not' }
+            - { text: 'is' }
+            - { text: 'is also' }
+            - { text: 'is a lot' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“That is not a cat.”'
+          options:
+            - { text: 'あれはねこです。' }
+            - { text: 'あれはねこがです。' }
+            - { text: 'あれはねこじゃありません。' }
+            - { text: 'あれはねこをです。' }
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“My friend is not a teacher.”'
+          options:
+            - { text: 'ともだちはせんせいじゃありません。' }
+            - { text: 'ともだちはせんせいです。' }
+            - { text: 'ともだちがせんせいをありません。' }
+            - { text: 'ともだちはせんせいへありません。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This is not a pen.'
+          before: 'これはペン'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I am not a student.'
+          before: 'わたしはがくせい'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That is not a dog.'
+          before: 'あれはいぬ'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'That is not a house.'
+          before: 'それはいえ'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'This is not a bag.'
+          before: 'これはかばん'
+          after: 'ありません。'
+          accept: [{ text: 'じゃ' }, { text: 'では' }]
+  - key: ja-en:n5:greetings:listening
+    type: listening
+    title: 'Listening'
+    status: published

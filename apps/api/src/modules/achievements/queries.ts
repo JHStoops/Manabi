@@ -254,6 +254,33 @@ export function sectionsCompleted(
   );
 }
 
+/**
+ * levels_completed (#449): levels, in published courses of the language the learner is enrolled in,
+ * whose every active section is finished as `sectionsCompleted` counts it. A level with a section
+ * that has no published unit yet is not finished.
+ */
+export function levelsCompleted(db: Queryable, userId: number, language: string): Promise<number> {
+  return valueOf(
+    db,
+    `SELECT count(*)::int AS n FROM (
+       SELECT 1 FROM sections s
+         JOIN enrollments e ON e.course_id = s.course_id AND e.user_id = $1
+         JOIN courses co ON co.id = s.course_id AND co.status = 'published'
+        WHERE co.target_lang = $2 AND s.archived_at IS NULL
+        GROUP BY s.course_id, s.level_code
+       HAVING bool_and(
+                EXISTS (SELECT 1 FROM units u
+                         WHERE u.section_id = s.id AND u.archived_at IS NULL
+                           AND u.status = 'published')
+                AND NOT EXISTS (
+                  SELECT 1 FROM units u
+                   WHERE u.section_id = s.id AND u.archived_at IS NULL AND u.status = 'published'
+                     AND NOT EXISTS (SELECT 1 FROM unit_completions c
+                                      WHERE c.user_id = $1 AND c.unit_id = u.id)))) l`,
+    [userId, language],
+  );
+}
+
 /** perfect_lessons: lessons completed with 100% accuracy at least once. */
 export function perfectLessons(db: Queryable, userId: number): Promise<number> {
   return valueOf(

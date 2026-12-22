@@ -58,6 +58,13 @@ describe('pack lint file checks', () => {
     expect(await lintPack(join(__dirname, '../../../../../content/ja-en'), null)).toEqual([]);
   });
 
+  it('content/ja-en has the grammar point each conjugation form names (#398)', async () => {
+    const { items } = await readPack(join(__dirname, '../../../../../content/ja-en'));
+    const keys = new Set(items.map((i) => i.key));
+    const options = japanese.practiceModes!.find((m) => m.id === 'conjugation')!.options!;
+    expect(options.filter((o) => !keys.has(o.teachingItemKey!))).toEqual([]);
+  });
+
   it("passes the stub Spanish pack: a word's audio text comes from its plugin (FR-240, FR-242)", async () => {
     expect(await lintPack(join(__dirname, '../../../../web/e2e/fixtures/es-en'), null)).toEqual([]);
   });

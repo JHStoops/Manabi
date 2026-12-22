@@ -187,7 +187,7 @@ describe('numbers practice mode', () => {
   it('is listed by the plugin with a recommended place on the path', () => {
     expect(japanese.practiceModes).toContain(numbersMode);
     expect(numbersMode.id).toBe('numbers-time');
-    expect(numbersMode.recommendedFrom).toEqual({ levelCode: 'N5', unit: 2 });
+    expect(numbersMode.recommendedFrom).toEqual({ levelCode: 'N5', unit: 19 });
   });
 
   it('generates the number asked for, valid for their schema and right on their own answer', () => {

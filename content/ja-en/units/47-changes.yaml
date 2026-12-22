@@ -1,0 +1,252 @@
+# N5 unit 37 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:changes
+section: ja-en:n5-3
+title: 'Things that change'
+status: published
+lessons:
+  - key: ja-en:n5:changes:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:開く:あく
+      - ja:word:閉まる:しまる
+      - ja:word:消す:けす
+      - ja:word:消える:きえる
+      - ja:word:つける:つける
+      - ja:word:かける:かける
+      - ja:word:差す:さす
+  - key: ja-en:n5:changes:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:曇る:くもる
+      - ja:word:降る:ふる
+      - ja:word:吹く:ふく
+      - ja:word:咲く:さく
+      - ja:word:鳴く:なく
+      - ja:word:早い:はやい
+      - ja:word:遅い:おそい
+  - key: ja-en:n5:changes:ni-naru
+    type: grammar
+    title: become
+    status: published
+    items:
+      - ja:grammar:ni-naru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: My friend became a teacher.
+          options:
+            - text: ともだちは先生がなりました。
+            - text: ともだちは先生になりました。
+            - text: ともだちは先生をなりました。
+            - text: ともだちは先生へなりました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I came to like kanji.
+          options:
+            - text: 漢字が好きをなりました。
+            - text: 漢字が好きでなりました。
+            - text: 漢字が好きになりました。
+            - text: 漢字が好きへなりました。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My friend became a teacher.
+          before: ともだちは先生
+          after: なりました。
+          accept:
+            - text: に
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I became a student.
+          options:
+            - text: 学生をなりました。
+            - text: 学生がなりました。
+            - text: 学生へなりました。
+            - text: 学生になりました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 先生になります mean?
+          options:
+            - text: I will become a teacher.
+            - text: I am a teacher now.
+            - text: I was a teacher.
+            - text: I teach a teacher.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I came to like kanji.
+          before: 漢字が好き
+          after: なりました。
+          accept:
+            - text: に
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which particle goes before なります after a noun?
+          options:
+            - text: を
+            - text: に
+            - text: で
+            - text: の
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: I came to like English.
+          options:
+            - text: 英語が好きでなりました。
+            - text: 英語を好きになりました。
+            - text: 英語が好きになりました。
+            - text: 英語が好きなりました。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I became a student.
+          before: 学生
+          after: なりました。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will become a teacher.
+          before: 先生
+          after: なります。
+          accept:
+            - text: に
+  - key: ja-en:n5:changes:adjective-adverb
+    type: grammar
+    title: 'adjective as adverb'
+    status: published
+    items: [ja:grammar:adjective-adverb]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I walk fast.”?'
+          options:
+            - { text: 'はやいあるきます。' }
+            - { text: 'はやにあるきます。' }
+            - { text: 'はやくあるきます。' }
+            - { text: 'はやくてあるきます。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I write neatly.”?'
+          options:
+            - { text: 'きれいくかきます。' }
+            - { text: 'きれいなかきます。' }
+            - { text: 'きれいてかきます。' }
+            - { text: 'きれいにかきます。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does おおきくかきます mean?'
+          options:
+            - { text: 'write big' }
+            - { text: 'write small' }
+            - { text: 'write well' }
+            - { text: 'write fast' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I read quickly.'
+          before: 'はや'
+          after: '読みます。'
+          accept: [{ text: 'く' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I write neatly.'
+          before: 'きれい'
+          after: 'かきます。'
+          accept: [{ text: 'に' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I speak quietly.'
+          before: 'しずか'
+          after: 'はなします。'
+          accept: [{ text: 'に' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I eat slowly.'
+          before: 'おそ'
+          after: '食べます。'
+          accept: [{ text: 'く' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I write big.'
+          answer:
+            text: 'わたしはおおきくかきます'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'おおきく', base: 'おおきく', reading: 'おおきく' }
+              - { surface: 'かきます', base: 'かきます', reading: 'かきます' }
+          distractors:
+            - { surface: 'に', base: 'に', reading: 'に' }
+          acceptedOrders: [[0, 1, 2, 3]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I speak quietly.'
+          answer:
+            text: 'わたしはしずかにはなします'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'しずかに', base: 'しずかに', reading: 'しずかに' }
+              - { surface: 'はなします', base: 'はなします', reading: 'はなします' }
+          distractors:
+            - { surface: 'く', base: 'く', reading: 'く' }
+          acceptedOrders: [[0, 1, 2, 3]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I write neatly.'
+          answer:
+            text: 'わたしはきれいにかきます'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'きれいに', base: 'きれいに', reading: 'きれいに' }
+              - { surface: 'かきます', base: 'かきます', reading: 'かきます' }
+          acceptedOrders: [[0, 1, 2, 3]]
+  - key: ja-en:n5:changes:listening
+    type: listening
+    title: 'Listening'
+    status: published

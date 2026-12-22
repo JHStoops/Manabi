@@ -1,0 +1,263 @@
+# N5 unit 2 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:this-that
+section: ja-en:n5-1
+title: 'This and that'
+status: published
+lessons:
+  - key: ja-en:n5:this-that:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:何:なん
+      - ja:word:自分:じぶん
+      - ja:word:どれ:どれ
+      - ja:word:この:この
+      - ja:word:その:その
+      - ja:word:あの:あの
+      - ja:word:どの:どの
+  - key: ja-en:n5:this-that:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:ボールペン:ボールペン
+      - ja:word:万年筆:まんねんひつ
+      - ja:word:本:ほん
+      - ja:word:本棚:ほんだな
+      - ja:word:机:つくえ
+      - ja:word:紙:かみ
+  - key: ja-en:n5:this-that:kanji-1
+    type: kanji
+    title: 'Kanji 本'
+    status: published
+    items:
+      - ja:kanji:本
+  - key: ja-en:n5:this-that:no
+    type: grammar
+    title: の
+    status: published
+    items: [ja:grammar:no]
+    exercises:
+      - key: pick-my-book
+        type: choice
+        payload:
+          prompt: Which sentence means “This is my book.”?
+          options:
+            - { text: これはわたしのほんです。 }
+            - { text: これはわたしがほんです。 }
+            - { text: これはわたしをほんです。 }
+            - { text: これはわたしへほんです。 }
+          correct: 0
+      - key: pick-friends-house
+        type: choice
+        payload:
+          prompt: What does ともだちのいえ mean?
+          options:
+            - { text: my friend and a house }
+            - { text: my friend's house }
+            - { text: to my friend's house }
+            - { text: a friend at home }
+          correct: 1
+      - key: type-teachers-book
+        type: fill_blank
+        payload:
+          prompt: That is the teacher's book.
+          before: それはせんせい
+          after: ほんです。
+          accept: [{ text: の, tiles: [{ surface: の, base: の, reading: の }] }]
+      - key: type-my-car
+        type: fill_blank
+        payload:
+          prompt: That is my car.
+          before: あれはわたし
+          after: くるまです。
+          accept: [{ text: の, tiles: [{ surface: の, base: の, reading: の }] }]
+  - key: ja-en:n5:this-that:kore-sore-are
+    type: grammar
+    title: 'this, that, that over there (things)'
+    status: published
+    items:
+      - 'ja:grammar:kore-sore-are'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“What is that?” (near the listener)'
+          options:
+            - { text: 'それはなんですか。' }
+            - { text: 'これはなんですか。' }
+            - { text: 'あれはなんですか。' }
+            - { text: 'どれはなんですか。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which word means “that over there”?'
+          options:
+            - { text: 'これ' }
+            - { text: 'それ' }
+            - { text: 'あれ' }
+            - { text: 'どれ' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“Which one is my pen?”'
+          options:
+            - { text: 'どれがわたしのペンですか。' }
+            - { text: 'これがわたしのペンですか。' }
+            - { text: 'あれがわたしのペンじゃありません。' }
+            - { text: 'それをわたしのペンですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“This is a camera.” (near me)'
+          options:
+            - { text: 'あれはカメラです。' }
+            - { text: 'これはカメラです。' }
+            - { text: 'どれはカメラです。' }
+            - { text: 'それはカメラじゃありません。' }
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“That over there is a bus.”'
+          options:
+            - { text: 'これはバスです。' }
+            - { text: 'それはバスですか。' }
+            - { text: 'あれはバスです。' }
+            - { text: 'どれはバスです。' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This is a TV.'
+          before: ''
+          after: 'はテレビです。'
+          accept: [{ text: 'これ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'That over there is a station.'
+          before: ''
+          after: 'はえきです。'
+          accept: [{ text: 'あれ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Which one is your bag?'
+          before: ''
+          after: 'があなたのかばんですか。'
+          accept: [{ text: 'どれ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'That (near you) is a pen.'
+          before: ''
+          after: 'はペンです。'
+          accept: [{ text: 'それ' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'This is not my notebook.'
+          before: ''
+          after: 'はわたしのノートじゃありません。'
+          accept: [{ text: 'これ' }]
+  - key: ja-en:n5:this-that:kono-sono-ano
+    type: grammar
+    title: 'this, that, that over there + noun'
+    status: published
+    items:
+      - 'ja:grammar:kono-sono-ano'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“this book”'
+          options:
+            - { text: 'これのほん' }
+            - { text: 'このほん' }
+            - { text: 'こうほん' }
+            - { text: 'こんほん' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“that person over there”'
+          options:
+            - { text: 'あれひと' }
+            - { text: 'あれのひと' }
+            - { text: 'あのひと' }
+            - { text: 'そのひと' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“Which pen is yours?”'
+          options:
+            - { text: 'どのペンがあなたのですか。' }
+            - { text: 'どれペンがあなたのですか。' }
+            - { text: 'どのがあなたのペンですか。' }
+            - { text: 'あのペンがあなたのですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“That bag (near you) is new.” Pick the right start.'
+          options:
+            - { text: 'これかばんは' }
+            - { text: 'そのかばんは' }
+            - { text: 'あれかばんは' }
+            - { text: 'どれかばんは' }
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“This teacher is my friend.”'
+          options:
+            - { text: 'このせんせいはわたしのともだちです。' }
+            - { text: 'これせんせいはわたしのともだちです。' }
+            - { text: 'このせんせいをわたしのともだちです。' }
+            - { text: 'このせんせいがわたしのともだちじゃありません。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This book is mine.'
+          before: ''
+          after: 'ほんはわたしのです。'
+          accept: [{ text: 'この' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'That person over there is a teacher.'
+          before: ''
+          after: 'ひとはせんせいです。'
+          accept: [{ text: 'あの' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Which pen is yours?'
+          before: ''
+          after: 'ペンがあなたのですか。'
+          accept: [{ text: 'どの' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'That (near you) camera is good.'
+          before: ''
+          after: 'カメラはわたしのです。'
+          accept: [{ text: 'その' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'This bag is not my bag.'
+          before: ''
+          after: 'かばんはわたしのじゃありません。'
+          accept: [{ text: 'この' }]
+  - key: ja-en:n5:this-that:listening
+    type: listening
+    title: 'Listening'
+    status: published

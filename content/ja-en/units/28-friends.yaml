@@ -1,0 +1,238 @@
+# N5 unit 18 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:friends
+section: ja-en:n5-2
+title: 'Friends and other people'
+status: published
+lessons:
+  - key: ja-en:n5:friends:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:おばあさん:おばあさん
+      - ja:word:奥さん:おくさん
+      - ja:word:子供:こども
+      - ja:word:大人:おとな
+      - ja:word:男:おとこ
+      - ja:word:女:おんな
+      - ja:word:二人:ふたり
+  - key: ja-en:n5:friends:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:男の子:おとこのこ
+      - ja:word:女の子:おんなのこ
+      - ja:word:人:ひと
+      - ja:word:友達:ともだち
+      - ja:word:外国人:がいこくじん
+      - ja:word:留学生:りゅうがくせい
+  - key: ja-en:n5:friends:kanji-1
+    type: kanji
+    title: 'Kanji 人 男 女 子 友'
+    status: published
+    items:
+      - ja:kanji:人
+      - ja:kanji:男
+      - ja:kanji:女
+      - ja:kanji:子
+      - ja:kanji:友
+  - key: ja-en:n5:friends:counters-people
+    type: grammar
+    title: 'counting people'
+    status: published
+    items:
+      - 'ja:grammar:counters-people'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'How do you say “one person”?'
+          options:
+            - { text: 'ひとり' }
+            - { text: 'いちにん' }
+            - { text: 'ひとつ' }
+            - { text: 'いちめ' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'How do you say “two people”?'
+          options:
+            - { text: 'ふたり' }
+            - { text: 'にひと' }
+            - { text: 'ふたつ' }
+            - { text: 'ににん' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'How do you say “three people”?'
+          options:
+            - { text: 'さんにん' }
+            - { text: 'さんり' }
+            - { text: 'みっつ' }
+            - { text: 'さんつ' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“There are three students.”'
+          options:
+            - { text: 'がくせいが三人います。' }
+            - { text: 'がくせいが三人あります。' }
+            - { text: 'がくせいを三人います。' }
+            - { text: 'がくせいは三人をいます。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“My family is four people.”'
+          options:
+            - { text: '家族は四人です。' }
+            - { text: '家族が四人を。' }
+            - { text: '家族の四人あります。' }
+            - { text: '家族は四つです。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I have two friends.'
+          before: 'ともだちが'
+          after: 'います。'
+          accept: [{ text: '二人' }, { text: 'ふたり' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'There is one person over there.'
+          before: 'あそこにひとが'
+          after: 'います。'
+          accept: [{ text: '一人' }, { text: 'ひとり' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'There are three students.'
+          before: 'がくせいが'
+          after: 'います。'
+          accept: [{ text: '三人' }, { text: 'さんにん' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'My family is four people.'
+          before: '家族は'
+          after: 'です。'
+          accept: [{ text: '四人' }, { text: 'よにん' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'There are five teachers.'
+          before: 'せんせいが'
+          after: 'います。'
+          accept: [{ text: '五人' }, { text: 'ごにん' }]
+  - key: ja-en:n5:friends:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:そっち:そっち
+      - ja:word:あっち:あっち
+      - ja:word:どっち:どっち
+      - ja:word:こんな:こんな
+      - ja:word:どんな:どんな
+      - ja:word:いつ:いつ
+  - key: ja-en:n5:friends:donna
+    type: grammar
+    title: 'what kind of, this kind of'
+    status: published
+    items:
+      - 'ja:grammar:donna'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“What kind of book is it?”'
+          options:
+            - { text: 'どんなほんですか。' }
+            - { text: 'どのほんですか。' }
+            - { text: 'どれほんですか。' }
+            - { text: 'どこほんですか。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which word means “this kind of”?'
+          options:
+            - { text: 'どんな' }
+            - { text: 'こんな' }
+            - { text: 'この' }
+            - { text: 'ここ' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“What kind of person is that?”'
+          options:
+            - { text: 'あのひとはどんなひとですか。' }
+            - { text: 'あのひとはどれひとですか。' }
+            - { text: 'あのひとはいつひとですか。' }
+            - { text: 'あのひとはだれひとですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“What kind of music do you like?” Pick the question word.'
+          options:
+            - { text: 'どんな' }
+            - { text: 'どの' }
+            - { text: 'どれ' }
+            - { text: 'どう' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I like this kind of car.”'
+          options:
+            - { text: 'こんなくるまが好きです。' }
+            - { text: 'どんなくるまが好きです。' }
+            - { text: 'あんなくるまが好きじゃありません。' }
+            - { text: 'こんなくるまを好きです。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'What kind of book do you read?'
+          before: ''
+          after: 'ほんを読みますか。'
+          accept: [{ text: 'どんな' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I like this kind of bag.'
+          before: ''
+          after: 'かばんが好きです。'
+          accept: [{ text: 'こんな' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'What kind of person is your teacher?'
+          before: 'せんせいは'
+          after: 'ひとですか。'
+          accept: [{ text: 'どんな' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'What kind of friend is he?'
+          before: ''
+          after: 'ともだちですか。'
+          accept: [{ text: 'どんな' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'What kind of car do you like?'
+          before: ''
+          after: 'くるまが好きですか。'
+          accept: [{ text: 'どんな' }]
+  - key: ja-en:n5:friends:listening
+    type: listening
+    title: 'Listening'
+    status: published

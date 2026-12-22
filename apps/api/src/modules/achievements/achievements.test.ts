@@ -75,7 +75,7 @@ describeWithDb('achievements', () => {
     );
     expect(rows).toEqual([
       { group_key: 'characters', n: 5 },
-      { group_key: 'course', n: 4 },
+      { group_key: 'course', n: 11 },
       { group_key: 'drawing', n: 1 },
       { group_key: 'effort', n: 3 },
       { group_key: 'grammar', n: 3 },
@@ -246,6 +246,33 @@ describeWithDb('achievements', () => {
     );
     await finish(n4Unit!.id);
     expect(await evaluate(userId, ['sections_completed'])).toEqual(['sections_2']);
+  });
+
+  it('levels_completed: a level needs every one of its sections finished (#449)', async () => {
+    const { userId, courseId } = await setup();
+    const sections = await sql(
+      `INSERT INTO sections (course_id, key, position, title, level_code)
+       VALUES ($1, 'ja-en:n5-1', 0, 'Part 1', 'N5'), ($1, 'ja-en:n5-2', 1, 'Part 2', 'N5')
+       RETURNING id`,
+      [courseId],
+    );
+    const addUnit = async (sectionId: number, key: string) =>
+      (
+        await sql(
+          `INSERT INTO units (section_id, key, position, title, status)
+           VALUES ($1, $2, 0, 'Unit', 'published') RETURNING id`,
+          [sectionId, key],
+        )
+      )[0]!.id;
+    const finish = (unitId: number) =>
+      sql(`INSERT INTO unit_completions (user_id, unit_id) VALUES ($1, $2)`, [userId, unitId]);
+    await finish(await addUnit(sections[0]!.id, 'u1'));
+    // Part 2 has no published unit yet, then an unfinished one.
+    expect(await evaluate(userId, ['levels_completed'])).toEqual([]);
+    const second = await addUnit(sections[1]!.id, 'u2');
+    expect(await evaluate(userId, ['levels_completed'])).toEqual([]);
+    await finish(second);
+    expect(await evaluate(userId, ['levels_completed'])).toEqual(['levels_1']);
   });
 
   it('sections_completed ignores a course that is not published', async () => {
@@ -474,9 +501,9 @@ describeWithDb('achievements', () => {
         [aiko.userId],
       );
       const mine = await list(aiko);
-      // Plus the 17 per-language ones for Japanese.
-      expect(mine).toHaveLength(24);
-      expect(mine.filter((a) => a.language === 'ja')).toHaveLength(17);
+      // Plus the 24 per-language ones for Japanese.
+      expect(mine).toHaveLength(31);
+      expect(mine.filter((a) => a.language === 'ja')).toHaveLength(24);
       expect(mine.find((a) => a.key === 'words_100')).toMatchObject({
         language: 'ja',
         group: 'words',

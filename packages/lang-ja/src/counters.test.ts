@@ -97,7 +97,7 @@ describe('counters practice mode', () => {
   it('is listed by the plugin with a recommended place on the path', () => {
     expect(japanese.practiceModes).toContain(countersMode);
     expect(countersMode.id).toMatch(/^[A-Za-z0-9_-]+$/);
-    expect(countersMode.recommendedFrom).toEqual({ levelCode: 'N5', unit: 3 });
+    expect(countersMode.recommendedFrom).toEqual({ levelCode: 'N5', unit: 20 });
   });
 
   it('generates the number asked for, valid for their schema and right on their own answer', () => {

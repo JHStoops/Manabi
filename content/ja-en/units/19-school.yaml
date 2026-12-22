@@ -1,0 +1,139 @@
+# N5 unit 9 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:school
+section: ja-en:n5-1
+title: 'At school'
+status: published
+lessons:
+  - key: ja-en:n5:school:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:名前:なまえ
+      - ja:word:映画:えいが
+      - ja:word:学校:がっこう
+      - ja:word:大学:だいがく
+      - ja:word:教室:きょうしつ
+      - ja:word:授業:じゅぎょう
+      - ja:word:宿題:しゅくだい
+  - key: ja-en:n5:school:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:遊ぶ:あそぶ
+      - ja:word:する:する
+      - ja:word:やる:やる
+      - ja:word:要る:いる
+      - ja:word:できる:できる
+      - ja:word:なる:なる
+      - ja:word:昨夜:ゆうべ
+  - key: ja-en:n5:school:kanji-1
+    type: kanji
+    title: 'Kanji 校'
+    status: published
+    items:
+      - ja:kanji:校
+  - key: ja-en:n5:school:masu-past
+    type: grammar
+    title: polite past
+    status: published
+    items:
+      - ja:grammar:masu-past
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I drank tea.
+          options:
+            - text: わたしはおちゃを飲みます。
+            - text: わたしはおちゃを飲みました。
+            - text: わたしはおちゃを飲みません。
+            - text: わたしはおちゃを飲みましたか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I did not eat bread.
+          options:
+            - text: わたしはパンを食べました。
+            - text: わたしはパンを食べません。
+            - text: わたしはパンを食べませんでした。
+            - text: わたしはパンを食べますでした。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I watched TV.
+          before: わたしはテレビを見
+          after: 。
+          accept:
+            - text: ました
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: My friend played.
+          options:
+            - text: ともだちは遊びます。
+            - text: ともだちは遊びません。
+            - text: ともだちは遊ませんでした。
+            - text: ともだちは遊びました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is the polite past of 起きる?
+          options:
+            - text: 起きました
+            - text: 起きます
+            - text: 起きませんでした
+            - text: 起きるました
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did not go to school.
+          before: わたしはがっこうへ行き
+          after: 。
+          accept:
+            - text: ませんでした
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the polite past negative of 読む?
+          options:
+            - text: 読みました
+            - text: 読みませんでした
+            - text: 読みません
+            - text: 読むませんでした
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does 寝ませんでした mean?
+          options:
+            - text: I slept.
+            - text: I do not sleep.
+            - text: I did not sleep.
+            - text: I will sleep.
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend came.
+          before: ともだちは来
+          after: 。
+          accept:
+            - text: ました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I did not drink the milk.
+          before: わたしはミルクを飲み
+          after: 。
+          accept:
+            - text: ませんでした
+  - key: ja-en:n5:school:listening
+    type: listening
+    title: 'Listening'
+    status: published

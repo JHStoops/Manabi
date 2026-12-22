@@ -1,0 +1,151 @@
+# N5 unit 24 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:right-now
+section: ja-en:n5-2
+title: 'What are you doing?'
+status: published
+lessons:
+  - key: ja-en:n5:right-now:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:言う:いう
+      - ja:word:話す:はなす
+      - ja:word:聞く:きく
+      - ja:word:観る:みる
+      - ja:word:書く:かく
+      - ja:word:呼ぶ:よぶ
+      - ja:word:頼む:たのむ
+  - key: ja-en:n5:right-now:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:絵:え
+      - ja:word:地図:ちず
+      - ja:word:図書館:としょかん
+      - ja:word:雑誌:ざっし
+      - ja:word:新聞:しんぶん
+      - ja:word:手紙:てがみ
+  - key: ja-en:n5:right-now:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:葉書:はがき
+      - ja:word:切手:きって
+      - ja:word:封筒:ふうとう
+      - ja:word:写真:しゃしん
+      - ja:word:話:はなし
+      - ja:word:外国:がいこく
+  - key: ja-en:n5:right-now:kanji-1
+    type: kanji
+    title: 'Kanji 話 聞 書'
+    status: published
+    items:
+      - ja:kanji:話
+      - ja:kanji:聞
+      - ja:kanji:書
+  - key: ja-en:n5:right-now:te-imasu
+    type: grammar
+    title: is doing; state
+    status: published
+    items:
+      - ja:grammar:te-imasu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I am reading a book.
+          options:
+            - text: ほんを読みています。
+            - text: ほんを読んでいます。
+            - text: ほんを読むています。
+            - text: ほんを読んでます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: My friend is eating bread.
+          options:
+            - text: ともだちはパンを食べるいます。
+            - text: ともだちはパンを食べいます。
+            - text: ともだちはパンを食べています。
+            - text: ともだちはパンを食べましています。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am reading a book.
+          before: ほんを読ん
+          after: 。
+          accept:
+            - text: でいます
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I live here.
+          options:
+            - text: ここで住んでいます。
+            - text: ここを住んでいます。
+            - text: ここへ住んでいます。
+            - text: ここに住んでいます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does 電話を使っています mean?
+          options:
+            - text: I am using the phone.
+            - text: I will use the phone.
+            - text: I did not use the phone.
+            - text: Please use the phone.
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I live here.
+          before: ここに住ん
+          after: 。
+          accept:
+            - text: でいます
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: My friend is sleeping.
+          options:
+            - text: ともだちは寝ります。
+            - text: ともだちは寝ています。
+            - text: ともだちは寝ていません。
+            - text: ともだちは寝ました。
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: My friend is writing a letter.
+          options:
+            - text: ともだちは手紙で書いています。
+            - text: ともだちは手紙が書きます。
+            - text: ともだちは手紙を書いています。
+            - text: ともだちは手紙へ書いています。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am eating bread.
+          before: パンを食べ
+          after: 。
+          accept:
+            - text: ています
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am watching TV.
+          before: テレビを見
+          after: 。
+          accept:
+            - text: ています
+  - key: ja-en:n5:right-now:listening
+    type: listening
+    title: 'Listening'
+    status: published

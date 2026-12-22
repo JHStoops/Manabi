@@ -67,8 +67,8 @@ topic grid (see Topics below). Copy from the real file:
 
 ```yaml
 sections:
-  - key: ja-en:n5
-    title: N5
+  - key: ja-en:n5-1
+    title: 'N5 Part 1: First conversations'
     level: N5
 topics:
   - key: ja-en:topic:colors
@@ -120,10 +120,10 @@ A `kana` lesson and its `vocabulary` lesson (`units/01-hiragana-1.yaml`):
     - ja:word:あか:あか
 ```
 
-A `grammar` lesson with authored exercises (`units/11-particles-1.yaml`):
+A `grammar` lesson with authored exercises (`units/15-eat-drink.yaml`):
 
 ```yaml
-- key: ja-en:n5:particles-1:wo
+- key: ja-en:n5:eat-drink:wo
   type: grammar
   title: を
   status: published
@@ -148,8 +148,8 @@ A `grammar` lesson with authored exercises (`units/11-particles-1.yaml`):
         accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
 ```
 
-A `kanji`, a `listening` and a `unit_review` lesson have no N5 example yet. Their shape is the same
-as above. When the first one is authored, copy it here.
+`kanji` and `listening` lessons have the same shape as above (see any N5 unit). A `unit_review` has no
+N5 example yet: when the first one is authored, copy it here.
 
 ```yaml
 - { key: ja-en:n5:kanji-1:water, type: kanji, title: 水, status: draft, items: [ja:kanji:水] }
@@ -266,23 +266,27 @@ Keys are stable: import and export match on them, and learner progress hangs on 
 key never contains whitespace and is at most 200 characters. Never rename a published key; add a
 new one and archive the old.
 
-| Thing        | Key                                                                                 | Example                   |
-| ------------ | ----------------------------------------------------------------------------------- | ------------------------- |
-| course       | `<target>-<base>`                                                                   | `ja-en`                   |
-| section      | `ja-en:<level lowercase>`                                                           | `ja-en:n5`                |
-| unit         | `<section key>:<slug>` where the slug is lowercase `a-z0-9-`, at most 60 characters | `ja-en:n5:particles-1`    |
-| lesson       | `<unit key>:<slug>`                                                                 | `ja-en:n5:particles-1:wo` |
-| kana item    | `ja:kana:<char>`                                                                    | `ja:kana:あ`              |
-| kanji item   | `ja:kanji:<char>`                                                                   | `ja:kanji:水`             |
-| word item    | `ja:word:<written>:<reading>`                                                       | `ja:word:水:みず`         |
-| grammar item | `ja:grammar:<slug>`                                                                 | `ja:grammar:wa-vs-ga`     |
-| topic        | `ja-en:topic:<name>`                                                                | `ja-en:topic:food`        |
-| story        | `ja-en:story:<slug>`                                                                | `ja-en:story:school-day`  |
-| exercise     | slug unique within its lesson: `pick-…`, `type-…`, `build-…` by type                | `pick-eat-bread`          |
+| Thing        | Key                                                                                 | Example                  |
+| ------------ | ----------------------------------------------------------------------------------- | ------------------------ |
+| course       | `<target>-<base>`                                                                   | `ja-en`                  |
+| section      | `ja-en:<level lowercase>-<part>`, or no part when the level is one section          | `ja-en:n5-1`             |
+| unit         | `ja-en:<level>:<slug>` where the slug is lowercase `a-z0-9-`, at most 60 characters | `ja-en:n5:eat-drink`     |
+| lesson       | `<unit key>:<slug>`                                                                 | `ja-en:n5:eat-drink:wo`  |
+| kana item    | `ja:kana:<char>`                                                                    | `ja:kana:あ`             |
+| kanji item   | `ja:kanji:<char>`                                                                   | `ja:kanji:水`            |
+| word item    | `ja:word:<written>:<reading>`                                                       | `ja:word:水:みず`        |
+| grammar item | `ja:grammar:<slug>`                                                                 | `ja:grammar:wa-vs-ga`    |
+| topic        | `ja-en:topic:<name>`                                                                | `ja-en:topic:food`       |
+| story        | `ja-en:story:<slug>`                                                                | `ja-en:story:school-day` |
+| exercise     | slug unique within its lesson: `pick-…`, `type-…`, `build-…` by type                | `pick-eat-bread`         |
 
 File names: `units/<nn>-<slug>.yaml` where `<nn>` is the unit's position and the slug is the last
-part of its key (`11-particles-1.yaml`). A grammar file is `<slug>.md` for the slug in its key.
+part of its key (`15-eat-drink.yaml`). A grammar file is `<slug>.md` for the slug in its key.
 Number new units after the last one; keep one section's units contiguous.
+
+A level may span several sections (N5 has three parts, #449). They share the `level`, and the unit
+keys leave the part out, so a unit can move to another part and keep its key and its learners'
+progress.
 
 Other conventions:
 
@@ -518,7 +522,7 @@ story. Stories are written by the course owner or openly licensed, never generat
 key: ja-en:story:my-cat
 title: My cat
 icon: 🐈
-recommendedFrom: ja-en:n5:particles-1
+recommendedFrom: ja-en:n5:likes
 credit:
   source: Written for Manabi by the course owner
   licence: MIT
@@ -558,12 +562,26 @@ audio), reports an unknown `recommendedFrom` unit, and warns, without failing, a
 or a grammar point that no published lesson teaches by the end of the recommended unit (in path
 order). The author decides whether to keep it.
 
+## Ordering a level (from the N5 reorganization, #449)
+
+- Stagger themes: bring family, time, food, verbs and adjectives back in several units instead of
+  finishing one theme before the next.
+- Teach a grammar point in the unit that has the words for it, or later: ます with the first verbs,
+  adjective forms with the first adjectives. Use 1 to 3 points and at most 5 kanji per unit.
+- A kanji never comes before a word written with it.
+- Each item is new in one lesson only, but it must come back: aim for once in the next 3 units and once
+  more 5 or more units later, in exercises that focus on something else.
+- When a grammar lesson moves earlier, reread its exercise text: lint does not see untaught words there.
+- A particle lesson has only 4 authored exercises, so check that `sentences.yaml` has at least 6 blanks
+  for it whose words are all taught by then.
+
 ## Lessons from N5 batch 1 (units 3 to 16)
 
-- Unit file numbers: plan unit `n` is `units/<n+10>-<slug>.yaml`, since the kana units are 01 to 10 and
-  the two particle units are 11 and 12.
+- Unit file numbers: plan unit `n` is `units/<n+10>-<slug>.yaml`, since the kana units are 01 to 10.
 - A grammar lesson without `particles` gets no generated exercises, but a session needs 10. Author
-  10: five `choice` and five `fill_blank` (or `typed_answer` when the answer is a whole word).
+  10, for example five `choice` and five `fill_blank`. Do not use `typed_answer` there: a grammar
+  lesson plays only `choice`, `fill_blank`, `conjugate`, `reorder`, `word_bank` and one
+  `listen_choose`, and leaves other types out without a lint error.
 - Pack lint only checks items named by `item:` or a tile in an exercise. It does not check the words
   in plain exercise text, so check them by hand against the plan: use only words taught by then.
 - Kana-only sentences segment badly (`がっこう` becomes `がっ`, `こう`). When writing tiles, tokenise

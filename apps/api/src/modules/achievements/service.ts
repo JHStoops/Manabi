@@ -36,6 +36,7 @@ export const LESSON_METRICS: readonly MetricFamily[] = [
   'familiar_items',
   'learned_items',
   'sections_completed',
+  'levels_completed',
   'characters_drawn',
 ];
 export const TEST_OUT_METRICS: readonly MetricFamily[] = [
@@ -44,6 +45,7 @@ export const TEST_OUT_METRICS: readonly MetricFamily[] = [
   'familiar_items',
   'learned_items',
   'sections_completed',
+  'levels_completed',
   'characters_drawn',
 ];
 export const REVIEW_METRICS: readonly MetricFamily[] = [
@@ -76,6 +78,8 @@ function computeMetric(
       return q.learnedItems(db, userId, language, types);
     case 'sections_completed':
       return q.sectionsCompleted(db, userId, language);
+    case 'levels_completed':
+      return q.levelsCompleted(db, userId, language);
     case 'perfect_lessons':
       return q.perfectLessons(db, userId);
     case 'reviews_in_day':

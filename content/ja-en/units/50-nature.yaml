@@ -1,0 +1,287 @@
+# N5 unit 40 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:nature
+section: ja-en:n5-3
+title: 'Nature and animals'
+status: published
+lessons:
+  - key: ja-en:n5:nature:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:川:かわ
+      - ja:word:河:かわ
+      - ja:word:海:うみ
+      - ja:word:池:いけ
+      - ja:word:木:き
+      - ja:word:犬:いぬ
+  - key: ja-en:n5:nature:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:猫:ねこ
+      - ja:word:鳥:とり
+      - ja:word:動物:どうぶつ
+      - ja:word:晴れ:はれ
+      - ja:word:曇り:くもり
+      - ja:word:晴れる:はれる
+  - key: ja-en:n5:nature:kanji-1
+    type: kanji
+    title: 'Kanji 山 川'
+    status: published
+    items:
+      - ja:kanji:山
+      - ja:kanji:川
+  - key: ja-en:n5:nature:ichiban
+    type: grammar
+    title: 'the most'
+    status: published
+    items: [ja:grammar:ichiban]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I like summer the most.”?'
+          options:
+            - { text: 'なつがいちばんきらいです。' }
+            - { text: 'なつがすこし好きです。' }
+            - { text: 'なつがいちばん好きです。' }
+            - { text: 'なつのほうが好きです。' }
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This mountain is the highest.”?'
+          options:
+            - { text: 'このやまがいちばんひくいです。' }
+            - { text: 'このやまはいちばんたかくないです。' }
+            - { text: 'このやまがすこしたかいです。' }
+            - { text: 'このやまがいちばんたかいです。' }
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does いちばんおいしいです mean?'
+          options:
+            - { text: 'is the tastiest' }
+            - { text: 'is a little tasty' }
+            - { text: 'is not tasty' }
+            - { text: 'is as tasty as another' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I like winter the most.'
+          before: 'ふゆが'
+          after: '好きです。'
+          accept: [{ text: 'いちばん' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'This is the cheapest.'
+          before: 'これが'
+          after: 'やすいです。'
+          accept: [{ text: 'いちばん' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Spring is the prettiest.'
+          before: 'はるがいちばん'
+          after: 'です。'
+          accept: [{ text: 'きれい' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'That mountain is the highest.'
+          before: 'あのやまが'
+          after: 'たかいです。'
+          accept: [{ text: 'いちばん' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I like summer the most.'
+          answer:
+            text: 'わたしはなつがいちばん好きです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'なつ', base: 'なつ', reading: 'なつ', item: ja:word:なつ:なつ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'いちばん', base: 'いちばん', reading: 'いちばん' }
+              - { surface: '好き', base: '好き', reading: 'すき', item: ja:word:好き:すき }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'より', base: 'より', reading: 'より' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5, 6]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'This is the cheapest.'
+          answer:
+            text: 'これがいちばんやすいです'
+            tiles:
+              - { surface: 'これ', base: 'これ', reading: 'これ', item: ja:word:これ:これ }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'いちばん', base: 'いちばん', reading: 'いちばん' }
+              - { surface: 'やすい', base: 'やすい', reading: 'やすい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'ほう', base: 'ほう', reading: 'ほう' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'That mountain is the highest.'
+          answer:
+            text: 'あのやまがいちばんたかいです'
+            tiles:
+              - { surface: 'あの', base: 'あの', reading: 'あの' }
+              - { surface: 'やま', base: 'やま', reading: 'やま', item: ja:word:やま:やま }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'いちばん', base: 'いちばん', reading: 'いちばん' }
+              - { surface: 'たかい', base: 'たかい', reading: 'たかい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:nature:onaji
+    type: grammar
+    title: 'the same as'
+    status: published
+    items: [ja:grammar:onaji]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This is the same as that.”?'
+          options:
+            - { text: 'これはそれよりおなじです。' }
+            - { text: 'これはそれがおなじです。' }
+            - { text: 'これはそれにおなじです。' }
+            - { text: 'これはそれとおなじです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I have the same book.”?'
+          options:
+            - { text: 'おなじほんがあります。' }
+            - { text: 'おなじなほんがあります。' }
+            - { text: 'おなじのほんがあります。' }
+            - { text: 'おなじでほんがあります。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: "Which sentence means “My bag is the same as my friend's.”?"
+          options:
+            - { text: 'わたしのかばんはともだちのよりおなじです。' }
+            - { text: 'わたしのかばんはともだちのとおなじです。' }
+            - { text: 'わたしのかばんはともだちのがおなじです。' }
+            - { text: 'わたしのかばんはともだちのでおなじです。' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This pen is the same as that pen.'
+          before: 'このペンはそのペン'
+          after: 'おなじです。'
+          accept: [{ text: 'と' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I read the same book.'
+          before: 'わたしは'
+          after: 'ほんを読みます。'
+          accept: [{ text: 'おなじ' }, { text: '同じ' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That bag is the same as mine.'
+          before: 'そのかばんはわたしのと'
+          after: 'です。'
+          accept: [{ text: 'おなじ' }, { text: '同じ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Is this the same as that?'
+          before: 'これはそれとおなじ'
+          after: '。'
+          accept: [{ text: 'ですか' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'This is the same as that.'
+          answer:
+            text: 'これはそれとおなじです'
+            tiles:
+              - { surface: 'これ', base: 'これ', reading: 'これ', item: ja:word:これ:これ }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'それ', base: 'それ', reading: 'それ', item: ja:word:それ:それ }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おなじ', base: 'おなじ', reading: 'おなじ' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'に', base: 'に', reading: 'に' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I read the same book.'
+          answer:
+            text: 'わたしはおなじほんを読みます'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'おなじ', base: 'おなじ', reading: 'おなじ' }
+              - { surface: 'ほん', base: 'ほん', reading: 'ほん', item: ja:word:ほん:ほん }
+              - { surface: 'を', base: 'を', reading: 'を' }
+              - { surface: '読みます', base: '読む', reading: 'よみます', item: ja:word:読む:よむ }
+          distractors:
+            - { surface: 'な', base: 'な', reading: 'な' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'My bag is the same as that bag.'
+          answer:
+            text: 'わたしのかばんはそのかばんとおなじです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'の', base: 'の', reading: 'の' }
+              - {
+                  surface: 'かばん',
+                  base: 'かばん',
+                  reading: 'かばん',
+                  item: ja:word:かばん:かばん,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'その', base: 'その', reading: 'その' }
+              - {
+                  surface: 'かばん',
+                  base: 'かばん',
+                  reading: 'かばん',
+                  item: ja:word:かばん:かばん,
+                }
+              - { surface: 'と', base: 'と', reading: 'と' }
+              - { surface: 'おなじ', base: 'おなじ', reading: 'おなじ' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5, 6, 7, 8]]
+  - key: ja-en:n5:nature:listening
+    type: listening
+    title: 'Listening'
+    status: published

@@ -1,0 +1,263 @@
+# N5 unit 13 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:big-small
+section: ja-en:n5-1
+title: 'Big and small'
+status: published
+lessons:
+  - key: ja-en:n5:big-small:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:大きい:おおきい
+      - ja:word:大きな:おおきな
+      - ja:word:小さい:ちいさい
+      - ja:word:小さな:ちいさな
+      - ja:word:高い:たかい
+      - ja:word:低い:ひくい
+      - ja:word:安い:やすい
+  - key: ja-en:n5:big-small:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:明るい:あかるい
+      - ja:word:暗い:くらい
+      - ja:word:いい:いい
+      - ja:word:悪い:わるい
+      - ja:word:若い:わかい
+      - ja:word:易しい:やさしい
+      - ja:word:難しい:むずかしい
+  - key: ja-en:n5:big-small:kanji-1
+    type: kanji
+    title: 'Kanji 大 小'
+    status: published
+    items:
+      - ja:kanji:大
+      - ja:kanji:小
+  - key: ja-en:n5:big-small:i-adjective
+    type: grammar
+    title: 'i-adjectives, present'
+    status: published
+    items: [ja:grammar:i-adjective]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “This book is expensive.”?'
+          options:
+            - { text: 'このほんはたかくないです。' }
+            - { text: 'このほんはたかいじゃありません。' }
+            - { text: 'このほんはたかくです。' }
+            - { text: 'このほんはたかいです。' }
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “That mountain is not high.”?'
+          options:
+            - { text: 'あのやまはたかくないです。' }
+            - { text: 'あのやまはたかいです。' }
+            - { text: 'あのやまはたかいじゃないです。' }
+            - { text: 'あのやまはたかくです。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What is the “not” form of くらい (dark)?'
+          options:
+            - { text: 'くらいないです' }
+            - { text: 'くらくないです' }
+            - { text: 'くらじゃないです' }
+            - { text: 'くらくありです' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'This book is cheap.'
+          before: 'このほんはやす'
+          after: 'です。'
+          accept: [{ text: 'い' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'This cake is not small.'
+          before: 'このケーキはちいさく'
+          after: 'です。'
+          accept: [{ text: 'ない' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'That bag is big.'
+          before: 'あのかばんは'
+          after: 'です。'
+          accept: [{ text: 'おおきい' }, { text: '大きい' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'The school is not big.'
+          before: 'がっこうは'
+          after: 'ないです。'
+          accept: [{ text: 'おおきく' }, { text: '大きく' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'This bag is big.'
+          answer:
+            text: 'このかばんはおおきいです'
+            tiles:
+              - { surface: 'この', base: 'この', reading: 'この' }
+              - {
+                  surface: 'かばん',
+                  base: 'かばん',
+                  reading: 'かばん',
+                  item: ja:word:かばん:かばん,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'おおきい', base: 'おおきい', reading: 'おおきい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'が', base: 'が', reading: 'が' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'That mountain is not high.'
+          answer:
+            text: 'あのやまはたかくないです'
+            tiles:
+              - { surface: 'あの', base: 'あの', reading: 'あの' }
+              - { surface: 'やま', base: 'やま', reading: 'やま', item: ja:word:やま:やま }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'たかく', base: 'たかく', reading: 'たかく' }
+              - { surface: 'ない', base: 'ない', reading: 'ない' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'たかい', base: 'たかい', reading: 'たかい' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'This ramen is cheap.'
+          answer:
+            text: 'このラーメンはやすいです'
+            tiles:
+              - { surface: 'この', base: 'この', reading: 'この' }
+              - {
+                  surface: 'ラーメン',
+                  base: 'ラーメン',
+                  reading: 'ラーメン',
+                  item: ja:word:ラーメン:ラーメン,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - { surface: 'やすい', base: 'やすい', reading: 'やすい' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:big-small:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:たぶん:たぶん
+      - ja:word:ちょうど:ちょうど
+      - ja:word:とても:とても
+      - ja:word:たいへん:たいへん
+      - ja:word:たくさん:たくさん
+      - ja:word:ちょっと:ちょっと
+      - ja:word:少し:すこし
+  - key: ja-en:n5:big-small:degree-adverbs
+    type: grammar
+    title: 'very, a little'
+    status: published
+    items:
+      - 'ja:grammar:degree-adverbs'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which word means “very”?'
+          options:
+            - { text: 'とても' }
+            - { text: 'すこし' }
+            - { text: 'ちょっと' }
+            - { text: 'あまり' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which word means “a little”?'
+          options:
+            - { text: 'とても' }
+            - { text: 'たいへん' }
+            - { text: 'すこし' }
+            - { text: 'ぜんぜん' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“I like cats very much.”'
+          options:
+            - { text: 'ねこがとても好きです。' }
+            - { text: 'ねこがすこし好きです。' }
+            - { text: 'ねこがあまり好きです。' }
+            - { text: 'ねこをとても好きです。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“Please give me a little milk.”'
+          options:
+            - { text: 'ちょっとミルクをください。' }
+            - { text: 'とてもミルクをください。' }
+            - { text: 'ぜんぜんミルクをください。' }
+            - { text: 'あまりミルクをください。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I eat a little.”'
+          options:
+            - { text: 'すこし食べます。' }
+            - { text: 'とても食べます。' }
+            - { text: 'いつも食べません。' }
+            - { text: 'あまり食べます。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I like cats very much.'
+          before: 'ねこが'
+          after: '好きです。'
+          accept: [{ text: 'とても' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I eat a little.'
+          before: ''
+          after: '食べます。'
+          accept: [{ text: 'すこし' }, { text: '少し' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Please give me a little milk.'
+          before: ''
+          after: 'ミルクをください。'
+          accept: [{ text: 'ちょっと' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I like bread very much.'
+          before: 'パンが'
+          after: '好きです。'
+          accept: [{ text: 'とても' }, { text: 'たいへん' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'I like dogs very much.'
+          before: 'いぬが'
+          after: '好きです。'
+          accept: [{ text: 'とても' }, { text: 'たいへん' }]
+  - key: ja-en:n5:big-small:listening
+    type: listening
+    title: 'Listening'
+    status: published

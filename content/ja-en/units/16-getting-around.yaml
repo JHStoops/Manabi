@@ -1,0 +1,164 @@
+# N5 unit 6 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:getting-around
+section: ja-en:n5-1
+title: 'Getting around'
+status: published
+lessons:
+  - key: ja-en:n5:getting-around:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:帰る:かえる
+      - ja:word:歩く:あるく
+      - ja:word:ある:ある
+      - ja:word:居る:いる
+      - ja:word:好き:すき
+  - key: ja-en:n5:getting-around:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:駅:えき
+      - ja:word:電車:でんしゃ
+      - ja:word:地下鉄:ちかてつ
+      - ja:word:自動車:じどうしゃ
+      - ja:word:車:くるま
+      - ja:word:自転車:じてんしゃ
+      - ja:word:飛行機:ひこうき
+  - key: ja-en:n5:getting-around:kanji-1
+    type: kanji
+    title: 'Kanji 行 来 車'
+    status: published
+    items:
+      - ja:kanji:行
+      - ja:kanji:来
+      - ja:kanji:車
+  - key: ja-en:n5:getting-around:he-vs-ni
+    type: grammar
+    title: へ or に
+    status: published
+    items: [ja:grammar:he-vs-ni]
+    exercises:
+      - key: pick-go-to-school
+        type: choice
+        payload:
+          prompt: Which particle can take the place of へ in わたしはがっこうへ行きます。?
+          options:
+            - { text: を }
+            - { text: で }
+            - { text: の }
+            - { text: に }
+          correct: 3
+      - key: pick-cat-at-home
+        type: choice
+        payload:
+          prompt: Which sentence means “The cat is at home.”?
+          options:
+            - { text: ねこはいえへいます。 }
+            - { text: ねこはいえにいます。 }
+            - { text: ねこはいえをいます。 }
+            - { text: ねこはいえのいます。 }
+          correct: 1
+      - key: type-go-home
+        type: fill_blank
+        payload:
+          prompt: My friend goes home.
+          before: ともだちはいえ
+          after: 帰ります。
+          accept:
+            [
+              { text: へ, tiles: [{ surface: へ, base: へ, reading: へ }] },
+              { text: に, tiles: [{ surface: に, base: に, reading: に }] },
+            ]
+      - key: type-at-station
+        type: fill_blank
+        payload:
+          prompt: I am at the station.
+          before: わたしはえき
+          after: います。
+          accept: [{ text: に, tiles: [{ surface: に, base: に, reading: に }] }]
+  - key: ja-en:n5:getting-around:ni-vs-de
+    type: grammar
+    title: に or で
+    status: published
+    items: [ja:grammar:ni-vs-de]
+    exercises:
+      - key: pick-eat-at-restaurant
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat at a restaurant.”?
+          options:
+            - { text: わたしはレストランに食べます。 }
+            - { text: わたしはレストランで食べます。 }
+            - { text: わたしはレストランを食べます。 }
+            - { text: わたしはレストランへ食べます。 }
+          correct: 1
+      - key: pick-dog-at-home
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog is at home.”?
+          options:
+            - { text: いぬはいえでいます。 }
+            - { text: いぬはいえをいます。 }
+            - { text: いぬはいえにいます。 }
+            - { text: いぬはいえのいます。 }
+          correct: 2
+      - key: type-cat-in-bag
+        type: fill_blank
+        payload:
+          prompt: The cat is in the bag.
+          before: ねこはかばん
+          after: います。
+          accept: [{ text: に, tiles: [{ surface: に, base: に, reading: に }] }]
+      - key: type-eat-at-home
+        type: fill_blank
+        payload:
+          prompt: I eat bread at home.
+          before: わたしはいえ
+          after: パンを食べます。
+          accept: [{ text: で, tiles: [{ surface: で, base: で, reading: で }] }]
+  - key: ja-en:n5:getting-around:to-ya-mo
+    type: grammar
+    title: と, や and も
+    status: published
+    items: [ja:grammar:to-ya-mo]
+    exercises:
+      - key: pick-student-too
+        type: choice
+        payload:
+          prompt: Which sentence means “I am a student too.”?
+          options:
+            - { text: わたしとがくせいです。 }
+            - { text: わたしもがくせいです。 }
+            - { text: わたしやがくせいです。 }
+            - { text: わたしをがくせいです。 }
+          correct: 1
+      - key: pick-and-so-on
+        type: choice
+        payload:
+          prompt: Which particle means “A, B and so on”?
+          options:
+            - { text: と }
+            - { text: も }
+            - { text: や }
+            - { text: を }
+          correct: 2
+      - key: type-friend-too
+        type: fill_blank
+        payload:
+          prompt: My friend is a student too.
+          before: ともだち
+          after: がくせいです。
+          accept: [{ text: も, tiles: [{ surface: も, base: も, reading: も }] }]
+      - key: type-with-teacher
+        type: fill_blank
+        payload:
+          prompt: I go to the station with the teacher.
+          before: わたしはせんせい
+          after: えきへ行きます。
+          accept: [{ text: と, tiles: [{ surface: と, base: と, reading: と }] }]
+  - key: ja-en:n5:getting-around:listening
+    type: listening
+    title: 'Listening'
+    status: published

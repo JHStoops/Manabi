@@ -185,7 +185,7 @@ export interface LibraryFields {
 
 /**
  * #290 (owner decision): where on the path a practice mode is recommended from: the `unit`-th unit
- * (1-based, path order) of the course's section at `levelCode`. Never a lock: a learner who has not
+ * (1-based, path order) of the course's sections at `levelCode`, counted across them (#449). Never a lock: a learner who has not
  * reached it may still practise; the web only shows a dismissible "beyond your level" notice.
  */
 export interface PracticeModeRecommendedFrom {

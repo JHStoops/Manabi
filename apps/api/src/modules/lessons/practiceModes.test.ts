@@ -188,6 +188,32 @@ describeWithDb('practice modes API', () => {
     });
   });
 
+  it('counts the recommended unit across all sections of its level (#449)', async () => {
+    const { courseId } = await seed();
+    const { session } = await learner('aiko', [courseId]);
+    const sections = await sql(
+      `INSERT INTO sections (course_id, key, position, title, level_code)
+       VALUES ($1, 's:n1-1', 2, 'N1 Part 1', 'N1'), ($1, 's:n1-2', 3, 'N1 Part 2', 'N1')
+       RETURNING id`,
+      [courseId],
+    );
+    await sql(
+      `WITH u AS (
+         INSERT INTO units (section_id, key, position, title, status)
+         VALUES ($1, 'n1-a', 0, 'First', 'published'), ($1, 'n1-b', 1, 'Second', 'published'),
+                ($2, 'n1-c', 0, 'Third', 'published'), ($2, 'n1-d', 1, 'Fourth', 'published')
+         RETURNING id, key)
+       INSERT INTO lessons (unit_id, key, position, type, title, status)
+       SELECT id, key || ':l', 0, 'vocabulary', 'l', 'published' FROM u`,
+      [sections[0]!.id, sections[1]!.id],
+    );
+    const { modes } = (await list(courseId, session)).json<PracticeModeList>();
+    expect(modes.find((m) => m.id === 'nowhere')!.beyond).toEqual({
+      levelCode: 'N1',
+      unitTitle: 'Fourth',
+    });
+  });
+
   it('lists no modes for a course whose plugin has none', async () => {
     const { bareId } = await seed();
     const { session } = await learner('aiko', [bareId]);

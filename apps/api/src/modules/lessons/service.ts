@@ -1922,9 +1922,11 @@ export async function enrolledCourse(db: Queryable, userId: number, courseId: nu
  */
 function modeBeyond(path: CoursePath, mode: PracticeMode): DrillState['beyond'] {
   const { levelCode, unit: n } = mode.recommendedFrom;
-  const unit = path.sections.find((s) => s.levelCode === levelCode)?.units[n - 1];
-  // shortcut: a recommended unit the path does not have (yet) shows no notice (lang-ja's counters
-  // point at N5 unit 3 today); name the section alone if learners start such a drill unprepared.
+  // #449: a level can span several sections; its units are counted across them.
+  const unit = path.sections.filter((s) => s.levelCode === levelCode).flatMap((s) => s.units)[
+    n - 1
+  ];
+  // shortcut: a recommended unit the path does not have (yet) shows no notice; name the section alone if learners start such a drill unprepared.
   if (!unit || unit.lessons.some((l) => l.state !== 'locked')) return null;
   return { levelCode, unitTitle: unit.title };
 }

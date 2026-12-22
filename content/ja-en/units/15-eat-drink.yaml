@@ -1,0 +1,192 @@
+# N5 unit 5 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:eat-drink
+section: ja-en:n5-1
+title: 'Eating and drinking'
+status: published
+lessons:
+  - key: ja-en:n5:eat-drink:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:食べる:たべる
+      - ja:word:飲む:のむ
+      - ja:word:読む:よむ
+      - ja:word:見る:みる
+      - ja:word:行く:いく
+      - ja:word:来る:くる
+  - key: ja-en:n5:eat-drink:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:お茶:おちゃ
+      - ja:word:紅茶:こうちゃ
+      - ja:word:コーヒー:コーヒー
+      - ja:word:お酒:おさけ
+      - ja:word:ビール:ビール
+      - ja:word:水:みず
+  - key: ja-en:n5:eat-drink:masu
+    type: grammar
+    title: polite present and future
+    status: published
+    items:
+      - ja:grammar:masu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I eat bread.
+          options:
+            - text: わたしはパンを食べるます。
+            - text: わたしはパンを食べます。
+            - text: わたしはパンを食べません。
+            - text: わたしはパンを食べますか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I don't read books.
+          options:
+            - text: わたしはほんを読みます。
+            - text: わたしはほんを読むます。
+            - text: わたしはほんを読みません。
+            - text: わたしはほんを読みますか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My friend drinks tea.
+          before: ともだちはおちゃを飲み
+          after: 。
+          accept:
+            - text: ます
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: I drink juice.
+          options:
+            - text: わたしはジュースを飲むます。
+            - text: わたしはジュースを飲みいます。
+            - text: わたしはジュースを飲ません。
+            - text: わたしはジュースを飲みます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which is the polite form of 飲む?
+          options:
+            - text: 飲みます
+            - text: 飲むます
+            - text: 飲ます
+            - text: 飲いです
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I read a book.
+          before: わたしはほんを読み
+          after: 。
+          accept:
+            - text: ます
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which is the polite form of 食べる?
+          options:
+            - text: 食べるます
+            - text: 食べます
+            - text: 食べいます
+            - text: 食べです
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which is the polite negative of 見る?
+          options:
+            - text: 見るません
+            - text: 見ますん
+            - text: 見ません
+            - text: 見ないます
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend doesn't come.
+          before: ともだちは
+          after: 。
+          accept:
+            - text: きません
+            - text: 来ません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I watch TV.
+          before: わたしはテレビを見
+          after: 。
+          accept:
+            - text: ます
+  - key: ja-en:n5:eat-drink:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:食べ物:たべもの
+      - ja:word:飲み物:のみもの
+      - ja:word:お菓子:おかし
+      - ja:word:お弁当:おべんとう
+      - ja:word:果物:くだもの
+      - ja:word:野菜:やさい
+      - ja:word:卵:たまご
+  - key: ja-en:n5:eat-drink:kanji-1
+    type: kanji
+    title: 'Kanji 食 水 見'
+    status: published
+    items:
+      - ja:kanji:食
+      - ja:kanji:水
+      - ja:kanji:見
+  - key: ja-en:n5:eat-drink:wo
+    type: grammar
+    title: を
+    status: published
+    items: [ja:grammar:wo]
+    exercises:
+      - key: pick-eat-bread
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat bread.”?
+          options:
+            - { text: わたしはパンへ食べます。 }
+            - { text: わたしはパンの食べます。 }
+            - { text: わたしはパンを食べます。 }
+            - { text: わたしはパンが食べます。 }
+          correct: 2
+      - key: pick-wo-reading
+        type: choice
+        payload:
+          prompt: How is the particle を read?
+          options:
+            - { text: o }
+            - { text: ha }
+            - { text: e }
+            - { text: wa }
+          correct: 0
+      - key: type-drink-tea
+        type: fill_blank
+        payload:
+          prompt: The teacher drinks tea.
+          before: せんせいはおちゃ
+          after: 飲みます。
+          accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
+      - key: type-watch-tv
+        type: fill_blank
+        payload:
+          prompt: My friend watches TV.
+          before: ともだちはテレビ
+          after: 見ます。
+          accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
+  - key: ja-en:n5:eat-drink:listening
+    type: listening
+    title: 'Listening'
+    status: published

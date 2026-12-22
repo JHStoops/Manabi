@@ -1,0 +1,309 @@
+# N5 unit 34 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:skills
+section: ja-en:n5-3
+title: 'Hobbies and skills'
+status: published
+lessons:
+  - key: ja-en:n5:skills:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:飛ぶ:とぶ
+      - ja:word:泳ぐ:およぐ
+      - ja:word:出かける:でかける
+      - ja:word:出る:でる
+      - ja:word:入る:はいる
+      - ja:word:行く:ゆく
+  - key: ja-en:n5:skills:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:スポーツ:スポーツ
+      - ja:word:ペット:ペット
+      - ja:word:音楽:おんがく
+      - ja:word:歌:うた
+      - ja:word:パーティー:パーティー
+      - ja:word:プール:プール
+  - key: ja-en:n5:skills:ga-jouzu
+    type: grammar
+    title: 'good at, bad at'
+    status: published
+    items: [ja:grammar:ga-jouzu]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I am good at tennis.”?'
+          options:
+            - { text: 'テニスがじょうずです。' }
+            - { text: 'テニスをじょうずです。' }
+            - { text: 'テニスがへたです。' }
+            - { text: 'テニスが好きです。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I am bad at soccer.”?'
+          options:
+            - { text: 'サッカーがじょうずです。' }
+            - { text: 'サッカーがへたです。' }
+            - { text: 'サッカーが好きです。' }
+            - { text: 'サッカーがだいすきです。' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does うたがじょうずです mean?'
+          options:
+            - { text: 'likes songs' }
+            - { text: 'is bad at singing' }
+            - { text: 'is good at singing' }
+            - { text: 'wants a song' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I am good at tennis.'
+          before: 'テニス'
+          after: 'じょうずです。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'My friend is bad at games.'
+          before: 'ともだちはゲーム'
+          after: 'へたです。'
+          accept: [{ text: 'が' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I am good at soccer.'
+          before: 'サッカーがじょうず'
+          after: '。'
+          accept: [{ text: 'です' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I am bad at singing.'
+          before: 'うたが'
+          after: 'です。'
+          accept: [{ text: 'へた' }, { text: '下手' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I am good at tennis.'
+          answer:
+            text: 'わたしはテニスがじょうずです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'テニス',
+                  base: 'テニス',
+                  reading: 'テニス',
+                  item: ja:word:テニス:テニス,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'じょうず', base: 'じょうず', reading: 'じょうず' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'My friend is bad at games.'
+          answer:
+            text: 'ともだちはゲームがへたです'
+            tiles:
+              - {
+                  surface: 'ともだち',
+                  base: 'ともだち',
+                  reading: 'ともだち',
+                  item: ja:word:ともだち:ともだち,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ゲーム',
+                  base: 'ゲーム',
+                  reading: 'ゲーム',
+                  item: ja:word:ゲーム:ゲーム,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'へた', base: 'へた', reading: 'へた' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          distractors:
+            - { surface: 'じょうず', base: 'じょうず', reading: 'じょうず' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I am good at soccer.'
+          answer:
+            text: 'わたしはサッカーがじょうずです'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'サッカー',
+                  base: 'サッカー',
+                  reading: 'サッカー',
+                  item: ja:word:サッカー:サッカー,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'じょうず', base: 'じょうず', reading: 'じょうず' }
+              - { surface: 'です', base: 'です', reading: 'です' }
+          acceptedOrders: [[0, 1, 2, 3, 4, 5]]
+  - key: ja-en:n5:skills:ga-dekiru
+    type: grammar
+    title: 'can do'
+    status: published
+    items: [ja:grammar:ga-dekiru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which sentence means “I can play tennis.”?'
+          options:
+            - { text: 'テニスをできます。' }
+            - { text: 'テニスができます。' }
+            - { text: 'テニスができません。' }
+            - { text: 'テニスが好きです。' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'Which sentence means “My friend cannot play soccer.”?'
+          options:
+            - { text: 'ともだちはサッカーができます。' }
+            - { text: 'ともだちはサッカーをできません。' }
+            - { text: 'ともだちはサッカーができません。' }
+            - { text: 'ともだちはサッカーがへたです。' }
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does ギターができます mean?'
+          options:
+            - { text: 'I want a guitar.' }
+            - { text: 'I like guitars.' }
+            - { text: 'I cannot play the guitar.' }
+            - { text: 'I can play the guitar.' }
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I can play tennis.'
+          before: 'テニス'
+          after: 'できます。'
+          accept: [{ text: 'が' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'I can ski.'
+          before: 'スキーが'
+          after: '。'
+          accept: [{ text: 'できます' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I cannot play the guitar.'
+          before: 'ギターがで'
+          after: '。'
+          accept: [{ text: 'きません' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'My friend can play soccer.'
+          before: 'ともだちはサッカー'
+          after: 'できます。'
+          accept: [{ text: 'が' }]
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I can play tennis.'
+          answer:
+            text: 'わたしはテニスができます'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'テニス',
+                  base: 'テニス',
+                  reading: 'テニス',
+                  item: ja:word:テニス:テニス,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'できます', base: 'できます', reading: 'できます' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: 'I cannot play the guitar.'
+          answer:
+            text: 'わたしはギターができません'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'ギター',
+                  base: 'ギター',
+                  reading: 'ギター',
+                  item: ja:word:ギター:ギター,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'できません', base: 'できません', reading: 'できません' }
+          distractors:
+            - { surface: 'を', base: 'を', reading: 'を' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: 'I can ski.'
+          answer:
+            text: 'わたしはスキーができます'
+            tiles:
+              - {
+                  surface: 'わたし',
+                  base: 'わたし',
+                  reading: 'わたし',
+                  item: ja:word:わたし:わたし,
+                }
+              - { surface: 'は', base: 'は', reading: 'は' }
+              - {
+                  surface: 'スキー',
+                  base: 'スキー',
+                  reading: 'スキー',
+                  item: ja:word:スキー:スキー,
+                }
+              - { surface: 'が', base: 'が', reading: 'が' }
+              - { surface: 'できます', base: 'できます', reading: 'できます' }
+          acceptedOrders: [[0, 1, 2, 3, 4]]
+  - key: ja-en:n5:skills:listening
+    type: listening
+    title: 'Listening'
+    status: published

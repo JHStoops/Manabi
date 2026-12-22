@@ -1,0 +1,240 @@
+# N5 unit 7 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:numbers
+section: ja-en:n5-1
+title: 'Numbers'
+status: published
+lessons:
+  - key: ja-en:n5:numbers:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:零:れい
+      - ja:word:一:いち
+      - ja:word:二:に
+      - ja:word:三:さん
+      - ja:word:四:し
+      - ja:word:四:よん
+      - ja:word:五:ご
+  - key: ja-en:n5:numbers:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:六:ろく
+      - ja:word:七:しち
+      - ja:word:七:なな
+      - ja:word:八:はち
+      - ja:word:九:きゅう
+      - ja:word:九:く
+      - ja:word:十:じゅう
+  - key: ja-en:n5:numbers:kanji-1
+    type: kanji
+    title: 'Kanji 一 二 三 四 五'
+    status: published
+    items:
+      - ja:kanji:一
+      - ja:kanji:二
+      - ja:kanji:三
+      - ja:kanji:四
+      - ja:kanji:五
+  - key: ja-en:n5:numbers:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:十:とお
+      - ja:word:百:ひゃく
+      - ja:word:千:せん
+      - ja:word:万:まん
+      - ja:word:一つ:ひとつ
+      - ja:word:二つ:ふたつ
+      - ja:word:三つ:みっつ
+  - key: ja-en:n5:numbers:numbers
+    type: grammar
+    title: 'numbers above ten'
+    status: published
+    items:
+      - 'ja:grammar:numbers'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'How do you say 11?'
+          options:
+            - { text: 'じゅういち' }
+            - { text: 'いちじゅう' }
+            - { text: 'じゅうに' }
+            - { text: 'にじゅういち' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: 'How do you say 20?'
+          options:
+            - { text: 'じゅうに' }
+            - { text: 'にじゅう' }
+            - { text: 'さんじゅう' }
+            - { text: 'にひゃく' }
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'How do you say 25?'
+          options:
+            - { text: 'にじゅうご' }
+            - { text: 'ごじゅうに' }
+            - { text: 'にじゅうろく' }
+            - { text: 'じゅうにご' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'How do you say 100?'
+          options:
+            - { text: 'ひゃく' }
+            - { text: 'せん' }
+            - { text: 'まん' }
+            - { text: 'じゅう' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'Which number is 1000?'
+          options:
+            - { text: 'ひゃく' }
+            - { text: 'せん' }
+            - { text: 'まん' }
+            - { text: 'にせん' }
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Write 11 in kana.'
+          before: 11は
+          after: です。
+          accept: [{ text: 'じゅういち' }, { text: '十一' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Write 30 in kana.'
+          before: 30は
+          after: です。
+          accept: [{ text: 'さんじゅう' }, { text: '三十' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Write 20 in kana.'
+          before: 20は
+          after: です。
+          accept: [{ text: 'にじゅう' }, { text: '二十' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Write 45 in kana.'
+          before: 45は
+          after: です。
+          accept: [{ text: 'よんじゅうご' }, { text: '四十五' }, { text: 'しじゅうご' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Write 100 in kana.'
+          before: 100は
+          after: です。
+          accept: [{ text: 'ひゃく' }, { text: '百' }]
+  - key: ja-en:n5:numbers:kudasai
+    type: grammar
+    title: 'please give me'
+    status: published
+    items:
+      - 'ja:grammar:kudasai'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“Please give me a notebook.”'
+          options:
+            - { text: 'ノートをください。' }
+            - { text: 'ノートがください。' }
+            - { text: 'ノートにください。' }
+            - { text: 'ノートはください。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“Please give me this pen.”'
+          options:
+            - { text: 'このペンをください。' }
+            - { text: 'このペンのください。' }
+            - { text: 'これペンをください。' }
+            - { text: 'このペンへください。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'What does ください mean?'
+          options:
+            - { text: 'please give me' }
+            - { text: 'I will give' }
+            - { text: 'there is' }
+            - { text: 'do not give' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“Two milks, please.”'
+          options:
+            - { text: 'ミルクを二つください。' }
+            - { text: 'ミルクが二つください。' }
+            - { text: 'ミルクを二つです。' }
+            - { text: 'ミルクの二つください。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“Please give me juice.”'
+          options:
+            - { text: 'ジュースをください。' }
+            - { text: 'ジュースでください。' }
+            - { text: 'ジュースはありません。' }
+            - { text: 'ジュースがです。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'Please give me bread.'
+          before: 'パン'
+          after: 'ください。'
+          accept: [{ text: 'を' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'Please give me this pen.'
+          before: 'このペン'
+          after: 'ください。'
+          accept: [{ text: 'を' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Please give me a notebook.'
+          before: 'ノート'
+          after: '一つください。'
+          accept: [{ text: 'を' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'Please give me tea.'
+          before: 'おちゃ'
+          after: 'ください。'
+          accept: [{ text: 'を' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Please give me a ticket.'
+          before: 'きっぷ'
+          after: 'ください。'
+          accept: [{ text: 'を' }]
+  - key: ja-en:n5:numbers:listening
+    type: listening
+    title: 'Listening'
+    status: published

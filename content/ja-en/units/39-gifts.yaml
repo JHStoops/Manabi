@@ -1,0 +1,222 @@
+# N5 unit 29 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:gifts
+section: ja-en:n5-3
+title: 'Gifts and guests'
+status: published
+lessons:
+  - key: ja-en:n5:gifts:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:こちら:こちら
+      - ja:word:そちら:そちら
+      - ja:word:あちら:あちら
+      - ja:word:どちら:どちら
+      - ja:word:こっち:こっち
+  - key: ja-en:n5:gifts:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:伯父さん:おじさん
+      - ja:word:伯母さん:おばさん
+      - ja:word:叔父さん:おじさん
+      - ja:word:叔母さん:おばさん
+      - ja:word:お爺さん:おじいさん
+      - ja:word:お祖父さん:おじいさん
+  - key: ja-en:n5:gifts:ageru-morau
+    type: grammar
+    title: give and receive
+    status: published
+    items:
+      - ja:grammar:ageru-morau
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: I give a book to my friend.
+          options:
+            - text: ともだちからほんをあげます。
+            - text: ともだちにほんをあげます。
+            - text: ともだちにほんをもらいます。
+            - text: ともだちをほんにあげます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: I received a photo from my friend.
+          options:
+            - text: ともだちに写真をあげます。
+            - text: ともだちを写真にもらいます。
+            - text: ともだちに写真をもらいます。
+            - text: ともだちへ写真をあげます。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I give a book to my friend.
+          before: ともだち
+          after: ほんをあげます。
+          accept:
+            - text: に
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: My friend gave me paper.
+          options:
+            - text: わたしはともだちに紙をくれました。
+            - text: ともだちはわたしに紙をもらいました。
+            - text: ともだちはわたしを紙にくれました。
+            - text: ともだちはわたしに紙をくれました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which verb means “to receive”?
+          options:
+            - text: もらう
+            - text: あげる
+            - text: くれる
+            - text: かりる
+          correct: 0
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I gave a photo to my friend.
+          before: ともだちに写真を
+          after: 。
+          accept:
+            - text: あげました
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which verb means “someone gives to me”?
+          options:
+            - text: あげる
+            - text: くれる
+            - text: もらう
+            - text: うる
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: I gave a photo to my friend.
+          options:
+            - text: ともだちに写真をもらいました。
+            - text: ともだちに写真をくれました。
+            - text: ともだちに写真をあげました。
+            - text: ともだちを写真にあげました。
+          correct: 2
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I received a book from my friend.
+          before: ともだちにほんを
+          after: 。
+          accept:
+            - text: もらいました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My friend gave me a pen.
+          before: ともだちはわたしにボールペンを
+          after: 。
+          accept:
+            - text: くれました
+  - key: ja-en:n5:gifts:kochira-sochira
+    type: grammar
+    title: 'polite this/that way, which way'
+    status: published
+    items:
+      - 'ja:grammar:kochira-sochira'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: 'Which word is the polite “this way”?'
+          options:
+            - { text: 'ここ' }
+            - { text: 'こちら' }
+            - { text: 'これ' }
+            - { text: 'この' }
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“The station is that way.” (polite)'
+          options:
+            - { text: 'えきはあちらです。' }
+            - { text: 'えきはあれです。' }
+            - { text: 'えきはあそこをです。' }
+            - { text: 'えきはどちらをです。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“Where is the hospital?” (polite)'
+          options:
+            - { text: 'びょういんはどれですか。' }
+            - { text: 'びょういんはどちらですか。' }
+            - { text: 'びょういんはだれですか。' }
+            - { text: 'びょういんはなんですか。' }
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“This is my teacher.” (introducing a person)'
+          options:
+            - { text: 'これはせんせいです。' }
+            - { text: 'こちらはせんせいです。' }
+            - { text: 'あれはせんせいです。' }
+            - { text: 'どちらはせんせいです。' }
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'Which word asks “which way” politely?'
+          options:
+            - { text: 'どこ' }
+            - { text: 'どれ' }
+            - { text: 'どちら' }
+            - { text: 'どの' }
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'The station is that way.'
+          before: 'えきは'
+          after: 'です。'
+          accept: [{ text: 'あちら' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'This is my friend.'
+          before: ''
+          after: 'はわたしのともだちです。'
+          accept: [{ text: 'こちら' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'Where is the bank? (polite)'
+          before: 'ぎんこうは'
+          after: 'ですか。'
+          accept: [{ text: 'どちら' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'The hospital is over this way.'
+          before: 'びょういんは'
+          after: 'です。'
+          accept: [{ text: 'こちら' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'Is that place (near you) a school?'
+          before: ''
+          after: 'はがっこうですか。'
+          accept: [{ text: 'そちら' }]
+  - key: ja-en:n5:gifts:listening
+    type: listening
+    title: 'Listening'
+    status: published

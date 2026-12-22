@@ -1,0 +1,240 @@
+# N5 unit 8 (#449). Plan: content/ja-en/plan/n5.md.
+key: ja-en:n5:clock
+section: ja-en:n5-1
+title: 'Morning to night'
+status: published
+lessons:
+  - key: ja-en:n5:clock:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:朝:あさ
+      - ja:word:昼:ひる
+      - ja:word:晩:ばん
+      - ja:word:夜:よる
+      - ja:word:夕方:ゆうがた
+      - ja:word:今朝:けさ
+      - ja:word:今晩:こんばん
+  - key: ja-en:n5:clock:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:半:はん
+      - ja:word:毎朝:まいあさ
+      - ja:word:毎晩:まいばん
+      - ja:word:午前:ごぜん
+      - ja:word:午後:ごご
+      - ja:word:今:いま
+      - ja:word:時間:じかん
+  - key: ja-en:n5:clock:kanji-1
+    type: kanji
+    title: 'Kanji 六 七 八 九 十'
+    status: published
+    items:
+      - ja:kanji:六
+      - ja:kanji:七
+      - ja:kanji:八
+      - ja:kanji:九
+      - ja:kanji:十
+  - key: ja-en:n5:clock:clock-time
+    type: grammar
+    title: 'telling the time'
+    status: published
+    items:
+      - 'ja:grammar:clock-time'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: "How do you say “three o'clock”?"
+          options:
+            - { text: 'さんじ' }
+            - { text: 'さんふん' }
+            - { text: 'みっつじ' }
+            - { text: 'さんかい' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: "How do you say “four o'clock”?"
+          options:
+            - { text: 'よじ' }
+            - { text: 'よんじ' }
+            - { text: 'しじ' }
+            - { text: 'よっじ' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“What time is it now?”'
+          options:
+            - { text: 'いまなんじですか。' }
+            - { text: 'いまなんふんですか。' }
+            - { text: 'いまさんじですか。' }
+            - { text: 'いまだれですか。' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: "How do you say “nine o'clock”?"
+          options:
+            - { text: 'くじ' }
+            - { text: 'きゅうじ' }
+            - { text: 'ここのじ' }
+            - { text: 'きゅじ' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: 'What is 午後?'
+          options:
+            - { text: 'p.m. (afternoon)' }
+            - { text: 'a.m. (morning)' }
+            - { text: 'night' }
+            - { text: 'today' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: "It is three o'clock now."
+          before: 'いま三'
+          after: 'です。'
+          accept: [{ text: '時' }, { text: 'じ' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'What time is it now?'
+          before: 'いま'
+          after: 'ですか。'
+          accept: [{ text: 'なんじ' }, { text: '何時' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: "It is nine o'clock now."
+          before: 'いま九'
+          after: 'です。'
+          accept: [{ text: '時' }, { text: 'じ' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'It is ten past five.'
+          before: 'いま五時十'
+          after: 'です。'
+          accept: [{ text: '分' }, { text: 'ふん' }, { text: 'ぷん' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'It is four p.m.'
+          before: 'いま午後'
+          after: 'です。'
+          accept: [{ text: '四時' }, { text: 'よじ' }]
+  - key: ja-en:n5:clock:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:寝る:ねる
+      - ja:word:起きる:おきる
+      - ja:word:洗う:あらう
+      - ja:word:着る:きる
+      - ja:word:脱ぐ:ぬぐ
+      - ja:word:磨く:みがく
+      - ja:word:あびる:あびる
+  - key: ja-en:n5:clock:ni-time
+    type: grammar
+    title: 'at/on a time'
+    status: published
+    items:
+      - 'ja:grammar:ni-time'
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: '“I eat bread at seven.”'
+          options:
+            - { text: '七時にパンを食べます。' }
+            - { text: '七時でパンを食べます。' }
+            - { text: '七時をパンを食べます。' }
+            - { text: '七時がパンを食べます。' }
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: '“A friend comes at four.”'
+          options:
+            - { text: '四時にともだちが来ます。' }
+            - { text: '四時でともだちが来ます。' }
+            - { text: '四時のともだちが来ます。' }
+            - { text: '四時をともだちが来ます。' }
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'Which word does NOT take に?'
+          options:
+            - { text: 'きょう' }
+            - { text: '三時' }
+            - { text: '九時' }
+            - { text: '八時' }
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“I go home at three p.m.”'
+          options:
+            - { text: '午後三時に帰ります。' }
+            - { text: '午後三時で帰ります。' }
+            - { text: '午後三時を帰ります。' }
+            - { text: '午後三時の帰ります。' }
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: '“I do not go at six.”'
+          options:
+            - { text: '六時に行きません。' }
+            - { text: '六時で行きません。' }
+            - { text: '六時が行きません。' }
+            - { text: '六時を行きません。' }
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: 'I eat bread at seven.'
+          before: '七時'
+          after: 'パンを食べます。'
+          accept: [{ text: 'に' }]
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: 'A friend comes at four.'
+          before: '四時'
+          after: 'ともだちが来ます。'
+          accept: [{ text: 'に' }]
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: 'I go home at three p.m.'
+          before: '午後三時'
+          after: '帰ります。'
+          accept: [{ text: 'に' }]
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: 'I go to school at eight.'
+          before: '八時'
+          after: 'がっこうへ行きます。'
+          accept: [{ text: 'に' }]
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'I drink tea at five.'
+          before: '五時'
+          after: 'おちゃを飲みます。'
+          accept: [{ text: 'に' }]
+  - key: ja-en:n5:clock:listening
+    type: listening
+    title: 'Listening'
+    status: published
