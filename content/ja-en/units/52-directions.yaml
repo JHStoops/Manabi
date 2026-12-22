@@ -16,6 +16,26 @@ lessons:
       - ja:word:角:かど
       - ja:word:まっすぐ:まっすぐ
       - ja:word:たて:たて
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 鳴く
+              match: to cry (animals)
+              item: ja:word:鳴く:なく
+            - term: 降る
+              match: to fall (rain, snow)
+              item: ja:word:降る:ふる
+            - term: 咲く
+              match: to bloom
+              item: ja:word:咲く:さく
+            - term: 曇る
+              match: to become cloudy
+              item: ja:word:曇る:くもる
+            - term: 吹く
+              match: to blow
+              item: ja:word:吹く:ふく
   - key: ja-en:n5:directions:words-2
     type: vocabulary
     title: 'Words 2'
@@ -28,6 +48,26 @@ lessons:
       - ja:word:登る:のぼる
       - ja:word:止まる:とまる
       - ja:word:走る:はしる
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 早い
+              match: early
+              item: ja:word:早い:はやい
+            - term: 北
+              match: north
+              item: ja:word:北:きた
+            - term: 東
+              match: east
+              item: ja:word:東:ひがし
+            - term: 遅い
+              match: late, slow
+              item: ja:word:遅い:おそい
+            - term: 南
+              match: south
+              item: ja:word:南:みなみ
   - key: ja-en:n5:directions:kanji-1
     type: kanji
     title: 'Kanji 東 西 南 北'
@@ -159,3 +199,230 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:directions:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カレー
+              match: curry
+              item: ja:word:カレー:カレー
+            - term: 塩
+              match: salt
+              item: ja:word:塩:しお
+            - term: しょうゆ
+              match: soy sauce
+              item: ja:word:しょうゆ:しょうゆ
+            - term: そば
+              match: soba noodles
+              item: ja:word:そば:そば
+            - term: 砂糖
+              match: sugar
+              item: ja:word:砂糖:さとう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「あしたは雨がふるでしょう。」mean?
+          options:
+            - text: It rained yesterday.
+            - text: It will not rain tomorrow.
+            - text: It will probably rain tomorrow.
+            - text: Please take an umbrella tomorrow.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please turn right at the corner.”
+          options:
+            - text: かどに右をまがってください。
+            - text: かどを左にまがってください。
+            - text: かどを右にわたってください。
+            - text: かどを右にまがってください。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which direction is the opposite of 北?
+          options:
+            - text: 南
+            - text: 東
+            - text: 西
+            - text: 右
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ラジオカセット
+              match: radio-cassette player
+              item: ja:word:ラジオカセット:ラジオカセット
+            - term: テープレコーダー
+              match: tape recorder
+              item: ja:word:テープレコーダー:テープレコーダー
+            - term: 牛乳
+              match: milk
+              item: ja:word:牛乳:ぎゅうにゅう
+            - term: テープ
+              match: tape
+              item: ja:word:テープ:テープ
+            - term: レコード
+              match: record
+              item: ja:word:レコード:レコード
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please go straight ahead.
+          before: ''
+          after: 行ってください。
+          accept:
+            - text: まっすぐ
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: It will probably be cold tomorrow.
+          before: あしたはさむい
+          after: 。
+          accept:
+            - text: でしょう
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please cross that bridge.
+          before: あのはしを
+          after: ください。
+          accept:
+            - text: わたって
+            - text: 渡って
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カレンダー
+              match: calendar
+              item: ja:word:カレンダー:カレンダー
+            - term: 閉まる
+              match: to close (by itself)
+              item: ja:word:閉まる:しまる
+            - term: フィルム
+              match: film
+              item: ja:word:フィルム:フィルム
+            - term: 開く
+              match: to open (by itself)
+              item: ja:word:開く:あく
+            - term: ラジカセ
+              match: radio-cassette player
+              item: ja:word:ラジカセ:ラジカセ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I arrived at the station at nine.
+          before: 九時にえきに
+          after: 。
+          accept:
+            - text: つきました
+            - text: 着きました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: After getting off the train, I ran.
+          answer:
+            text: 電車をおりてからはしりました。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: おりて
+                base: おりる
+                reading: おりて
+                item: ja:word:降りる:おりる
+              - surface: から
+                base: から
+                reading: から
+              - surface: はしりました
+                base: はしる
+                reading: はしりました
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to climb a high mountain.
+          answer:
+            text: 高い山にのぼりたいです。
+            tiles:
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: に
+                base: に
+                reading: に
+              - surface: のぼりたい
+                base: のぼる
+                reading: のぼりたい
+                item: ja:word:登る:のぼる
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かける
+              match: to hang, make (a call)
+              item: ja:word:かける:かける
+            - term: 消す
+              match: to turn off, erase
+              item: ja:word:消す:けす
+            - term: つける
+              match: to turn on, attach
+              item: ja:word:つける:つける
+            - term: 差す
+              match: to hold up (an umbrella)
+              item: ja:word:差す:さす
+            - term: 消える
+              match: to go out, disappear
+              item: ja:word:消える:きえる
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “east”?
+          answerLanguage: target
+          accept:
+            - text: ひがし
+            - text: 東
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I think the town in the north is the coldest.
+          before: 北の町がいちばんさむい
+          after: おもいます。
+          accept:
+            - text: と

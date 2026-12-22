@@ -172,3 +172,235 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:my-day:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 今日
+              match: today
+              item: ja:word:今日:きょう
+            - term: 一昨日
+              match: the day before yesterday
+              item: ja:word:一昨日:おととい
+            - term: 今週
+              match: this week
+              item: ja:word:今週:こんしゅう
+            - term: 明日
+              match: tomorrow
+              item: ja:word:明日:あした
+            - term: あさって
+              match: the day after tomorrow
+              item: ja:word:あさって:あさって
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「時々テニスをします。」mean?
+          options:
+            - text: I always play tennis.
+            - text: I do not play tennis much.
+            - text: I played tennis.
+            - text: I sometimes play tennis.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not drink alcohol much.”
+          options:
+            - text: おさけをあまりのみません。
+            - text: おさけをいつものみます。
+            - text: おさけをあまりのみます。
+            - text: おさけをよくのみます。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “from nine to five”?
+          options:
+            - text: 九時まで五時から
+            - text: 九時から五時まで
+            - text: 九時と五時に
+            - text: 九時に五時を
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 誕生日
+              match: birthday
+              item: ja:word:誕生日:たんじょうび
+            - term: 朝御飯
+              match: breakfast
+              item: ja:word:朝御飯:あさごはん
+            - term: 先週
+              match: last week
+              item: ja:word:先週:せんしゅう
+            - term: 暇
+              match: free time, not busy
+              item: ja:word:暇:ひま
+            - term: 昼御飯
+              match: lunch
+              item: ja:word:昼御飯:ひるごはん
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I always get up at seven.
+          before: ''
+          after: 七時におきます。
+          accept:
+            - text: いつも
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I walk from home to the station.
+          before: いえからえき
+          after: あるきます。
+          accept:
+            - text: まで
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: My mother made dinner.
+          before: 母はばんごはんを
+          after: 。
+          accept:
+            - text: つくりました
+            - text: 作りました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 駅
+              match: station
+              item: ja:word:駅:えき
+            - term: 自動車
+              match: car
+              item: ja:word:自動車:じどうしゃ
+            - term: 居る
+              match: to be (people, animals)
+              item: ja:word:居る:いる
+            - term: 地下鉄
+              match: subway
+              item: ja:word:地下鉄:ちかてつ
+            - term: 晩御飯
+              match: dinner
+              item: ja:word:晩御飯:ばんごはん
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: The class was in the morning (a.m.).
+          before: じゅぎょうは
+          after: でした。
+          accept:
+            - text: 午前
+            - text: ごぜん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do the laundry every morning.
+          answer:
+            text: まいあさせんたくをします。
+            tiles:
+              - surface: まいあさ
+                base: まいあさ
+                reading: まいあさ
+                item: ja:word:毎朝:まいあさ
+              - surface: せんたく
+                base: せんたく
+                reading: せんたく
+                item: ja:word:洗濯:せんたく
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not use the car.
+          answer:
+            text: わたしは車をつかいません。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: を
+                base: を
+                reading: を
+              - surface: つかいません
+                base: つかう
+                reading: つかいません
+                item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: だんだん
+              match: gradually
+              item: ja:word:だんだん:だんだん
+            - term: 夕飯
+              match: dinner
+              item: ja:word:夕飯:ゆうはん
+            - term: よく
+              match: often, well
+              item: ja:word:よく:よく
+            - term: すぐに
+              match: immediately
+              item: ja:word:すぐに:すぐに
+            - term: 自転車
+              match: bicycle
+              item: ja:word:自転車:じてんしゃ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: What is the ます form of 休む?
+          answerLanguage: target
+          accept:
+            - text: やすみます
+            - text: 休みます
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I make a boxed lunch in the kitchen.
+          before: だいどころ
+          after: おべんとうをつくります。
+          accept:
+            - text: で

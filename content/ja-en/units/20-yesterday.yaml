@@ -131,3 +131,232 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:yesterday:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名前
+              match: name
+              item: ja:word:名前:なまえ
+            - term: 大学
+              match: university
+              item: ja:word:大学:だいがく
+            - term: 授業
+              match: class, lesson
+              item: ja:word:授業:じゅぎょう
+            - term: 映画
+              match: movie
+              item: ja:word:映画:えいが
+            - term: 教室
+              match: classroom
+              item: ja:word:教室:きょうしつ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「きのうはたんじょうびでした。」mean?
+          options:
+            - text: Today is my birthday.
+            - text: Yesterday was not my birthday.
+            - text: Yesterday was my birthday.
+            - text: Tomorrow is my birthday.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I was not free last week.”
+          options:
+            - text: せんしゅうはひまでした。
+            - text: こんしゅうはひまじゃありません。
+            - text: せんしゅうはひまです。
+            - text: せんしゅうはひまじゃありませんでした。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Today is the 5th. Which word is the 3rd?
+          options:
+            - text: おととい
+            - text: あさって
+            - text: きのう
+            - text: あした
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: やる
+              match: to do
+              item: ja:word:やる:やる
+            - term: できる
+              match: to be able to do
+              item: ja:word:できる:できる
+            - term: 遊ぶ
+              match: to play
+              item: ja:word:遊ぶ:あそぶ
+            - term: 要る
+              match: to need
+              item: ja:word:要る:いる
+            - term: なる
+              match: to become
+              item: ja:word:なる:なる
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Breakfast was an egg.
+          before: あさごはんはたまご
+          after: 。
+          accept:
+            - text: でした
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I ate dinner at seven.
+          before: ばんごはんを七じ
+          after: 食べました。
+          accept:
+            - text: に
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Tomorrow I will go to school.
+          before: ''
+          after: 学校に行きます。
+          accept:
+            - text: あした
+            - text: 明日
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お酒
+              match: alcohol, sake
+              item: ja:word:お酒:おさけ
+            - term: 食べ物
+              match: food
+              item: ja:word:食べ物:たべもの
+            - term: 紅茶
+              match: black tea
+              item: ja:word:紅茶:こうちゃ
+            - term: ビール
+              match: beer
+              item: ja:word:ビール:ビール
+            - term: 昨夜
+              match: last night
+              item: ja:word:昨夜:ゆうべ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Yesterday I did not do the homework.
+          before: きのうしゅくだいを
+          after: 。
+          accept:
+            - text: しませんでした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Today's lunch is a boxed lunch.
+          answer:
+            text: 今日のひるごはんはおべんとうです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: ひるごはん
+                base: ひるごはん
+                reading: ひるごはん
+                item: ja:word:昼御飯:ひるごはん
+              - surface: は
+                base: は
+                reading: は
+              - surface: おべんとう
+                base: おべんとう
+                reading: おべんとう
+                item: ja:word:お弁当:おべんとう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My older brother comes home this evening.
+          answer:
+            text: あにはこんばんかえります。
+            tiles:
+              - surface: あに
+                base: あに
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: は
+                base: は
+                reading: は
+              - surface: こんばん
+                base: こんばん
+                reading: こんばん
+                item: ja:word:今晩:こんばん
+              - surface: かえります
+                base: かえる
+                reading: かえります
+                item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一昨日
+              match: the day before yesterday
+              item: ja:word:一昨日:おととい
+            - term: 飲み物
+              match: a drink
+              item: ja:word:飲み物:のみもの
+            - term: 卵
+              match: egg
+              item: ja:word:卵:たまご
+            - term: あさって
+              match: the day after tomorrow
+              item: ja:word:あさって:あさって
+            - term: お菓子
+              match: sweets, snacks
+              item: ja:word:お菓子:おかし
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “the day after tomorrow”?
+          answerLanguage: target
+          accept:
+            - text: あさって
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I saw a movie at the university.
+          before: だいがく
+          after: えいがを見ました。
+          accept:
+            - text: で

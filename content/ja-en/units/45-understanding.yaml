@@ -26,6 +26,26 @@ lessons:
       - ja:word:お手洗い:おてあらい
       - ja:word:トイレ:トイレ
       - ja:word:家庭:かてい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 言葉
+              match: word, language
+              item: ja:word:言葉:ことば
+            - term: おなか
+              match: stomach
+              item: ja:word:おなか:おなか
+            - term: 声
+              match: voice
+              item: ja:word:声:こえ
+            - term: 足
+              match: foot, leg
+              item: ja:word:足:あし
+            - term: 背
+              match: height, back
+              item: ja:word:背:せ
   - key: ja-en:n5:understanding:kanji-1
     type: kanji
     title: 'Kanji 外 右 左'
@@ -165,3 +185,237 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:understanding:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飛ぶ
+              match: to fly
+              item: ja:word:飛ぶ:とぶ
+            - term: 出る
+              match: to leave
+              item: ja:word:出る:でる
+            - term: 行く
+              match: to go
+              item: ja:word:行く:ゆく
+            - term: 出かける
+              match: to go out
+              item: ja:word:出かける:でかける
+            - term: 入る
+              match: to enter
+              item: ja:word:入る:はいる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「このことばのいみがわかりません。」mean?
+          options:
+            - text: I do not know this person.
+            - text: I understand the meaning of this word.
+            - text: I cannot write this word.
+            - text: I do not understand the meaning of this word.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I understand English a little.”
+          options:
+            - text: えいごがすこしわかります。
+            - text: えいごをすこしわかりたい。
+            - text: えいごがすこしほしいです。
+            - text: えいごがすこしへたです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do you look up a word?
+          options:
+            - text: もん
+            - text: じしょ
+            - text: エレベーター
+            - text: トイレ
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ペット
+              match: pet
+              item: ja:word:ペット:ペット
+            - term: 歌
+              match: song
+              item: ja:word:歌:うた
+            - term: スポーツ
+              match: sports
+              item: ja:word:スポーツ:スポーツ
+            - term: 音楽
+              match: music
+              item: ja:word:音楽:おんがく
+            - term: パーティー
+              match: party
+              item: ja:word:パーティー:パーティー
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Do you understand this question?
+          before: このしつもん
+          after: わかりますか。
+          accept:
+            - text: が
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The restroom is on the right.
+          before: おてあらいは右
+          after: あります。
+          accept:
+            - text: に
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please write with a pencil.
+          before: えんぴつで
+          after: ください。
+          accept:
+            - text: かいて
+            - text: 書いて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 頭
+              match: head
+              item: ja:word:頭:あたま
+            - term: 目
+              match: eye
+              item: ja:word:目:め
+            - term: 体
+              match: body
+              item: ja:word:体:からだ
+            - term: 顔
+              match: face
+              item: ja:word:顔:かお
+            - term: プール
+              match: swimming pool
+              item: ja:word:プール:プール
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I want to know the meaning.
+          before: いみを
+          after: たいです。
+          accept:
+            - text: しり
+            - text: 知り
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please do not use the elevator.
+          answer:
+            text: エレベーターをつかわないでください。
+            tiles:
+              - surface: エレベーター
+                base: エレベーター
+                reading: エレベーター
+                item: ja:word:エレベーター:エレベーター
+              - surface: を
+                base: を
+                reading: を
+              - surface: つかわない
+                base: つかう
+                reading: つかわない
+                item: ja:word:使う:つかう
+              - surface: で
+                base: で
+                reading: で
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: つかって
+              base: つかう
+              reading: つかって
+              item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Our teacher's class is fun.
+          answer:
+            text: 先生のクラスはたのしいです。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: の
+                base: の
+                reading: の
+              - surface: クラス
+                base: クラス
+                reading: クラス
+                item: ja:word:クラス:クラス
+              - surface: は
+                base: は
+                reading: は
+              - surface: たのしい
+                base: たのしい
+                reading: たのしい
+                item: ja:word:楽しい:たのしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歯
+              match: tooth
+              item: ja:word:歯:は
+            - term: 耳
+              match: ear
+              item: ja:word:耳:みみ
+            - term: 口
+              match: mouth
+              item: ja:word:口:くち
+            - term: 手
+              match: hand
+              item: ja:word:手:て
+            - term: 鼻
+              match: nose
+              item: ja:word:鼻:はな
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “dictionary”?
+          answerLanguage: target
+          accept:
+            - text: じしょ
+            - text: 辞書
+            - text: じびき
+            - text: 字引
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I learned it, but I do not understand it.
+          before: ならいました
+          after: 、わかりません。
+          accept:
+            - text: が

@@ -190,3 +190,193 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:eat-drink:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 家族
+              match: family
+              item: ja:word:家族:かぞく
+            - term: お父さん
+              match: father
+              item: ja:word:お父さん:おとうさん
+            - term: 警官
+              match: police officer
+              item: ja:word:警官:けいかん
+            - term: 両親
+              match: parents
+              item: ja:word:両親:りょうしん
+            - term: お母さん
+              match: mother
+              item: ja:word:お母さん:おかあさん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「わたしはコーヒーをのみません。」mean?
+          options:
+            - text: I drink coffee.
+            - text: I do not drink coffee.
+            - text: I do not drink black tea.
+            - text: I do not eat coffee.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My father reads a book.”
+          options:
+            - text: ちちは本をみます。
+            - text: ちちは本がよみます。
+            - text: ちちは本をよみます。
+            - text: 本はちちをよみます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a drink?
+          options:
+            - text: おかし
+            - text: やさい
+            - text: たまご
+            - text: こうちゃ
+          correct: 3
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I eat vegetables.
+          before: やさい
+          after: 食べます。
+          accept:
+            - text: を
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My mother drinks water.
+          before: 母は水を
+          after: 。
+          accept:
+            - text: のみます
+            - text: 飲みます
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The student does not eat the egg.
+          before: 学生はたまごを
+          after: 。
+          accept:
+            - text: 食べません
+            - text: たべません
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 紅茶
+              match: black tea
+              item: ja:word:紅茶:こうちゃ
+            - term: 食べ物
+              match: food
+              item: ja:word:食べ物:たべもの
+            - term: 生徒
+              match: pupil
+              item: ja:word:生徒:せいと
+            - term: お酒
+              match: alcohol, sake
+              item: ja:word:お酒:おさけ
+            - term: 飲み物
+              match: a drink
+              item: ja:word:飲み物:のみもの
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: What will you drink?
+          before: ''
+          after: をのみますか。
+          accept:
+            - text: なに
+            - text: 何
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Everyone eats fruit.
+          answer:
+            text: みんなはくだものを食べます。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: は
+                base: は
+                reading: は
+              - surface: くだもの
+                base: くだもの
+                reading: くだもの
+                item: ja:word:果物:くだもの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My older brother drinks beer.
+          answer:
+            text: あにはビールをのみます。
+            tiles:
+              - surface: あに
+                base: あに
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: は
+                base: は
+                reading: は
+              - surface: ビール
+                base: ビール
+                reading: ビール
+                item: ja:word:ビール:ビール
+              - surface: を
+                base: を
+                reading: を
+              - surface: のみます
+                base: のむ
+                reading: のみます
+                item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: What is the ます form of 見る?
+          answerLanguage: target
+          accept:
+            - text: 見ます
+            - text: みます
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: This is the teacher's boxed lunch.
+          before: これは先生
+          after: おべんとうです。
+          accept:
+            - text: の

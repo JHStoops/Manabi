@@ -28,6 +28,26 @@ lessons:
       - ja:word:午後:ごご
       - ja:word:今:いま
       - ja:word:時間:じかん
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 玄関
+              match: entrance hall
+              item: ja:word:玄関:げんかん
+            - term: 建物
+              match: building
+              item: ja:word:建物:たてもの
+            - term: 庭
+              match: garden
+              item: ja:word:庭:にわ
+            - term: みんな
+              match: everyone
+              item: ja:word:みんな:みんな
+            - term: 家
+              match: house
+              item: ja:word:家:いえ
   - key: ja-en:n5:clock:kanji-1
     type: kanji
     title: 'Kanji 六 七 八 九 十'
@@ -142,6 +162,26 @@ lessons:
       - ja:word:脱ぐ:ぬぐ
       - ja:word:磨く:みがく
       - ja:word:あびる:あびる
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 台所
+              match: kitchen
+              item: ja:word:台所:だいどころ
+            - term: 大丈夫
+              match: all right, OK
+              item: ja:word:大丈夫:だいじょうぶ
+            - term: 昼
+              match: midday, noon
+              item: ja:word:昼:ひる
+            - term: さあ
+              match: come on, well
+              item: ja:word:さあ:さあ
+            - term: 朝
+              match: morning
+              item: ja:word:朝:あさ
   - key: ja-en:n5:clock:ni-time
     type: grammar
     title: 'at/on a time'
@@ -238,3 +278,240 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:clock:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 零
+              match: zero
+              item: ja:word:零:れい
+            - term: 四
+              match: four
+              item: ja:word:四:し
+            - term: 九
+              match: nine
+              item: ja:word:九:きゅう
+            - term: 二
+              match: two
+              item: ja:word:二:に
+            - term: 七
+              match: seven
+              item: ja:word:七:しち
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「七じにおきます。」mean?
+          options:
+            - text: I get up at seven.
+            - text: I go to bed at seven.
+            - text: I get up at eight.
+            - text: I get up every morning.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: How do you say “half past four”?
+          options:
+            - text: よんじはん
+            - text: よじはん
+            - text: しじはん
+            - text: よじご
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My father goes home at night.”
+          options:
+            - text: 父はよるをかえります。
+            - text: 父はよるでかえります。
+            - text: 父はよるにかえります。
+            - text: よるは父にかえります。
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 七
+              match: seven
+              item: ja:word:七:なな
+            - term: 十
+              match: ten
+              item: ja:word:十:じゅう
+            - term: 四
+              match: four
+              item: ja:word:四:よん
+            - term: 九
+              match: nine
+              item: ja:word:九:く
+            - term: 百
+              match: hundred
+              item: ja:word:百:ひゃく
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I go to bed at eleven.
+          before: 十一じ
+          after: ねます。
+          accept:
+            - text: に
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Every morning I drink black tea.
+          before: ''
+          after: こうちゃをのみます。
+          accept:
+            - text: まいあさ
+            - text: 毎朝
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I wash the car.
+          before: 車を
+          after: 。
+          accept:
+            - text: あらいます
+            - text: 洗います
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 万
+              match: ten thousand
+              item: ja:word:万:まん
+            - term: 二つ
+              match: two (things)
+              item: ja:word:二つ:ふたつ
+            - term: 千
+              match: thousand
+              item: ja:word:千:せん
+            - term: 一つ
+              match: one (thing)
+              item: ja:word:一つ:ひとつ
+            - term: 十
+              match: ten (things)
+              item: ja:word:十:とお
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: What time is it now?
+          before: ''
+          after: なんじですか。
+          accept:
+            - text: いま
+            - text: 今
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I take a shirt off in the evening.
+          answer:
+            text: ばんにシャツをぬぎます。
+            tiles:
+              - surface: ばん
+                base: ばん
+                reading: ばん
+                item: ja:word:晩:ばん
+              - surface: に
+                base: に
+                reading: に
+              - surface: シャツ
+                base: シャツ
+                reading: シャツ
+                item: ja:word:シャツ:シャツ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ぬぎます
+                base: ぬぐ
+                reading: ぬぎます
+                item: ja:word:脱ぐ:ぬぐ
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The train comes at 9 a.m.
+          answer:
+            text: 電車はごぜん九じに来ます。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ごぜん
+                base: ごぜん
+                reading: ごぜん
+                item: ja:word:午前:ごぜん
+              - surface: 九じ
+                base: 九じ
+                reading: くじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来ます
+                base: 来る
+                reading: きます
+                item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そこ
+              match: there (near you)
+              item: ja:word:そこ:そこ
+            - term: 三つ
+              match: three (things)
+              item: ja:word:三つ:みっつ
+            - term: ここ
+              match: here
+              item: ja:word:ここ:ここ
+            - term: どこ
+              match: where
+              item: ja:word:どこ:どこ
+            - term: 皆さん
+              match: everyone
+              item: ja:word:皆さん:みなさん
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: What is the ます form of 起きる?
+          answerLanguage: target
+          accept:
+            - text: おきます
+            - text: 起きます
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I read a book at home.
+          before: いえ
+          after: 本をよみます。
+          accept:
+            - text: で

@@ -16,6 +16,26 @@ lessons:
       - ja:word:耳:みみ
       - ja:word:鼻:はな
       - ja:word:口:くち
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お皿
+              match: plate
+              item: ja:word:お皿:おさら
+            - term: フォーク
+              match: fork
+              item: ja:word:フォーク:フォーク
+            - term: カップ
+              match: cup
+              item: ja:word:カップ:カップ
+            - term: マッチ
+              match: match (for fire)
+              item: ja:word:マッチ:マッチ
+            - term: スプーン
+              match: spoon
+              item: ja:word:スプーン:スプーン
   - key: ja-en:n5:body:words-2
     type: vocabulary
     title: 'Words 2'
@@ -27,6 +47,26 @@ lessons:
       - ja:word:おなか:おなか
       - ja:word:背:せ
       - ja:word:声:こえ
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ちゃわん
+              match: rice bowl
+              item: ja:word:ちゃわん:ちゃわん
+            - term: 弾く
+              match: to play (piano, guitar)
+              item: ja:word:弾く:ひく
+            - term: 無くす
+              match: to lose (something)
+              item: ja:word:無くす:なくす
+            - term: 締める
+              match: to tie, fasten
+              item: ja:word:締める:しめる
+            - term: 撮る
+              match: to take (a photo)
+              item: ja:word:撮る:とる
   - key: ja-en:n5:body:nai-form
     type: grammar
     title: plain negative
@@ -229,3 +269,243 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:body:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こちら
+              match: this way (polite)
+              item: ja:word:こちら:こちら
+            - term: あちら
+              match: over that way (polite)
+              item: ja:word:あちら:あちら
+            - term: 伯父さん
+              match: uncle
+              item: ja:word:伯父さん:おじさん
+            - term: そちら
+              match: that way (polite)
+              item: ja:word:そちら:そちら
+            - term: どちら
+              match: which way (polite)
+              item: ja:word:どちら:どちら
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「ここでたべないでください。」mean?
+          options:
+            - text: Please eat here.
+            - text: You may eat here.
+            - text: Please do not eat here.
+            - text: I do not eat here.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is the ない-form of のむ?
+          options:
+            - text: のみない
+            - text: のむない
+            - text: のめない
+            - text: のまない
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you listen with?
+          options:
+            - text: 耳
+            - text: 目
+            - text: 口
+            - text: 足
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 叔父さん
+              match: uncle
+              item: ja:word:叔父さん:おじさん
+            - term: 頼む
+              match: to ask for, order
+              item: ja:word:頼む:たのむ
+            - term: 伯母さん
+              match: aunt
+              item: ja:word:伯母さん:おばさん
+            - term: お爺さん
+              match: grandfather, old man
+              item: ja:word:お爺さん:おじいさん
+            - term: 絵
+              match: picture
+              item: ja:word:絵:え
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please do not open the window.
+          before: まどを
+          after: でください。
+          accept:
+            - text: あけない
+            - text: 開けない
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My father is tall.
+          before: 父はせが
+          after: です。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please wash your hands.
+          before: 手を
+          after: ください。
+          accept:
+            - text: あらって
+            - text: 洗って
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 地図
+              match: map
+              item: ja:word:地図:ちず
+            - term: 雑誌
+              match: magazine
+              item: ja:word:雑誌:ざっし
+            - term: お祖父さん
+              match: grandfather, old man
+              item: ja:word:お祖父さん:おじいさん
+            - term: 図書館
+              match: library
+              item: ja:word:図書館:としょかん
+            - term: 叔母さん
+              match: aunt
+              item: ja:word:叔母さん:おばさん
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Please do not take photos.
+          before: しゃしんを
+          after: でください。
+          accept:
+            - text: とらない
+            - text: 撮らない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: That child's eyes are big.
+          answer:
+            text: あの子は目が大きいです。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 子
+                base: 子
+                reading: こ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 目
+                base: 目
+                reading: め
+                item: ja:word:目:め
+              - surface: が
+                base: が
+                reading: が
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My stomach was not good yesterday.
+          answer:
+            text: きのうはおなかがよくなかったです。
+            tiles:
+              - surface: きのう
+                base: きのう
+                reading: きのう
+                item: ja:word:昨日:きのう
+              - surface: は
+                base: は
+                reading: は
+              - surface: おなか
+                base: おなか
+                reading: おなか
+                item: ja:word:おなか:おなか
+              - surface: が
+                base: が
+                reading: が
+              - surface: よくなかった
+                base: よい
+                reading: よくなかった
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 外国
+              match: foreign country
+              item: ja:word:外国:がいこく
+            - term: 葉書
+              match: postcard
+              item: ja:word:葉書:はがき
+            - term: 封筒
+              match: envelope
+              item: ja:word:封筒:ふうとう
+            - term: たばこ
+              match: cigarette, tobacco
+              item: ja:word:たばこ:たばこ
+            - term: 切手
+              match: postage stamp
+              item: ja:word:切手:きって
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: What is the ない-form of 来る in kana?
+          answerLanguage: target
+          accept:
+            - text: こない
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: My older sister has a pretty voice.
+          before: あねは
+          after: がきれいです。
+          accept:
+            - text: こえ
+            - text: 声

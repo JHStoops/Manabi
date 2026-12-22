@@ -16,6 +16,26 @@ lessons:
       - ja:word:カップ:カップ
       - ja:word:お皿:おさら
       - ja:word:ちゃわん:ちゃわん
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: キロ
+              match: kilo
+              item: ja:word:キロ:キロ
+            - term: 土曜日
+              match: Saturday
+              item: ja:word:土曜日:どようび
+            - term: 半分
+              match: half
+              item: ja:word:半分:はんぶん
+            - term: 金曜日
+              match: Friday
+              item: ja:word:金曜日:きんようび
+            - term: 月
+              match: moon
+              item: ja:word:月:つき
   - key: ja-en:n5:rules:words-2
     type: vocabulary
     title: 'Words 2'
@@ -28,6 +48,26 @@ lessons:
       - ja:word:吸う:すう
       - ja:word:はく:はく
       - ja:word:かかる:かかる
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: キログラム
+              match: kilogram
+              item: ja:word:キログラム:キログラム
+            - term: グラム
+              match: gram
+              item: ja:word:グラム:グラム
+            - term: ページ
+              match: page
+              item: ja:word:ページ:ページ
+            - term: キロメートル
+              match: kilometer
+              item: ja:word:キロメートル:キロメートル
+            - term: メートル
+              match: meter
+              item: ja:word:メートル:メートル
   - key: ja-en:n5:rules:te-mo-ii
     type: grammar
     title: may; it is fine to
@@ -230,3 +270,241 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:rules:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 言う
+              match: to say
+              item: ja:word:言う:いう
+            - term: 観る
+              match: to watch
+              item: ja:word:観る:みる
+            - term: 頼む
+              match: to ask for, order
+              item: ja:word:頼む:たのむ
+            - term: 聞く
+              match: to listen, ask
+              item: ja:word:聞く:きく
+            - term: 呼ぶ
+              match: to call
+              item: ja:word:呼ぶ:よぶ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「ここでしゃしんをとってもいいですか。」mean?
+          options:
+            - text: Please take a photo here.
+            - text: May I take a photo here?
+            - text: You must not take photos here.
+            - text: Are you taking a photo here?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You must not smoke.”
+          options:
+            - text: たばこをすってもいいです。
+            - text: たばこをすってください。
+            - text: たばこをすってはいけません。
+            - text: たばこをすいません。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one do you use to eat ice cream?
+          options:
+            - text: マッチ
+            - text: はいざら
+            - text: ふうとう
+            - text: スプーン
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 地図
+              match: map
+              item: ja:word:地図:ちず
+            - term: 新聞
+              match: newspaper
+              item: ja:word:新聞:しんぶん
+            - term: 絵
+              match: picture
+              item: ja:word:絵:え
+            - term: 雑誌
+              match: magazine
+              item: ja:word:雑誌:ざっし
+            - term: 手紙
+              match: letter
+              item: ja:word:手紙:てがみ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: May I open the window?
+          before: まどを
+          after: もいいですか。
+          accept:
+            - text: あけて
+            - text: 開けて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: You must not write in this magazine.
+          before: このざっしにかいて
+          after: いけません。
+          accept:
+            - text: は
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please line up the plates.
+          before: おさらを
+          after: ください。
+          accept:
+            - text: ならべて
+            - text: 並べて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 封筒
+              match: envelope
+              item: ja:word:封筒:ふうとう
+            - term: 外国
+              match: foreign country
+              item: ja:word:外国:がいこく
+            - term: 切手
+              match: postage stamp
+              item: ja:word:切手:きって
+            - term: 話
+              match: talk, story
+              item: ja:word:話:はなし
+            - term: 葉書
+              match: postcard
+              item: ja:word:葉書:はがき
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I lost my wallet at the station.
+          before: えきでさいふを
+          after: 。
+          accept:
+            - text: なくしました
+            - text: 無くしました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You may use this telephone.
+          answer:
+            text: このでんわをつかってもいいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: でんわ
+                base: でんわ
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: つかって
+                base: つかう
+                reading: つかって
+                item: ja:word:使う:つかう
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You must not speak in the library.
+          answer:
+            text: としょかんで話してはいけません。
+            tiles:
+              - surface: としょかん
+                base: としょかん
+                reading: としょかん
+                item: ja:word:図書館:としょかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 話して
+                base: 話す
+                reading: はなして
+                item: ja:word:話す:はなす
+              - surface: は
+                base: は
+                reading: は
+              - surface: いけません
+                base: いける
+                reading: いけません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 水曜日
+              match: Wednesday
+              item: ja:word:水曜日:すいようび
+            - term: 一月
+              match: one month
+              item: ja:word:一月:ひとつき
+            - term: 火曜日
+              match: Tuesday
+              item: ja:word:火曜日:かようび
+            - term: 木曜日
+              match: Thursday
+              item: ja:word:木曜日:もくようび
+            - term: 月曜日
+              match: Monday
+              item: ja:word:月曜日:げつようび
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “cigarette”?
+          answerLanguage: target
+          accept:
+            - text: たばこ
+            - text: タバコ
+            - text: 煙草
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: That boy is playing the guitar.
+          before: あの男の子はギターを
+          after: います。
+          accept:
+            - text: ひいて
+            - text: 弾いて

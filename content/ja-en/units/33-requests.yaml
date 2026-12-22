@@ -28,6 +28,26 @@ lessons:
       - ja:word:並べる:ならべる
       - ja:word:並ぶ:ならぶ
       - ja:word:上げる:あげる
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 二人
+              match: two people
+              item: ja:word:二人:ふたり
+            - term: それでは
+              match: well then
+              item: ja:word:それでは:それでは
+            - term: 女
+              match: woman
+              item: ja:word:女:おんな
+            - term: 毎月
+              match: every month
+              item: ja:word:毎月:まいつき
+            - term: 男
+              match: man
+              item: ja:word:男:おとこ
   - key: ja-en:n5:requests:kanji-1
     type: kanji
     title: 'Kanji 入 出'
@@ -146,6 +166,26 @@ lessons:
       - ja:word:花:はな
       - ja:word:花瓶:かびん
       - ja:word:灰皿:はいざら
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 女の子
+              match: girl
+              item: ja:word:女の子:おんなのこ
+            - term: 留学生
+              match: foreign student
+              item: ja:word:留学生:りゅうがくせい
+            - term: あっち
+              match: over that way
+              item: ja:word:あっち:あっち
+            - term: 外国人
+              match: foreigner
+              item: ja:word:外国人:がいこくじん
+            - term: そっち
+              match: that way
+              item: ja:word:そっち:そっち
   - key: ja-en:n5:requests:te-kudasai
     type: grammar
     title: please do
@@ -249,3 +289,250 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:requests:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 雨
+              match: rain
+              item: ja:word:雨:あめ
+            - term: 風
+              match: wind
+              item: ja:word:風:かぜ
+            - term: 山
+              match: mountain
+              item: ja:word:山:やま
+            - term: 雪
+              match: snow
+              item: ja:word:雪:ゆき
+            - term: 空
+              match: sky
+              item: ja:word:空:そら
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「まどをしめてください。」mean?
+          options:
+            - text: Please open the window.
+            - text: I close the window.
+            - text: Let's close the window.
+            - text: Please close the window.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is the て-form of よむ?
+          options:
+            - text: よんで
+            - text: よみて
+            - text: よって
+            - text: よむて
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please show me the ticket.”
+          options:
+            - text: きっぷを見てください。
+            - text: きっぷを見せてください。
+            - text: きっぷを見せましょう。
+            - text: きっぷに見せてください。
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 涼しい
+              match: cool
+              item: ja:word:涼しい:すずしい
+            - term: 温い
+              match: lukewarm
+              item: ja:word:温い:ぬるい
+            - term: 寒い
+              match: cold (weather)
+              item: ja:word:寒い:さむい
+            - term: 暖かい
+              match: warm
+              item: ja:word:暖かい:あたたかい
+            - term: 熱い
+              match: hot (to touch)
+              item: ja:word:熱い:あつい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please wait at the intersection.
+          before: こうさてんで
+          after: ください。
+          accept:
+            - text: まって
+            - text: 待って
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Please put the flowers in the vase.
+          before: 花をかびん
+          after: 入れてください。
+          accept:
+            - text: に
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please push this button.
+          before: このボタンを
+          after: ください。
+          accept:
+            - text: おして
+            - text: 押して
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毎週
+              match: every week
+              item: ja:word:毎週:まいしゅう
+            - term: 来月
+              match: next month
+              item: ja:word:来月:らいげつ
+            - term: 来週
+              match: next week
+              item: ja:word:来週:らいしゅう
+            - term: 今月
+              match: this month
+              item: ja:word:今月:こんげつ
+            - term: 暑い
+              match: hot (weather)
+              item: ja:word:暑い:あつい
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I returned the umbrella on Friday.
+          before: 金曜日にかさを
+          after: 。
+          accept:
+            - text: かえしました
+            - text: 返しました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please open the box.
+          answer:
+            text: はこをあけてください。
+            tiles:
+              - surface: はこ
+                base: はこ
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: あけて
+                base: あける
+                reading: あけて
+                item: ja:word:開ける:あける
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please hand this wallet to that person.
+          answer:
+            text: このさいふをあの人にわたしてください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: さいふ
+                base: さいふ
+                reading: さいふ
+                item: ja:word:財布:さいふ
+              - surface: を
+                base: を
+                reading: を
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: わたして
+                base: わたす
+                reading: わたして
+                item: ja:word:渡す:わたす
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 6
+              - 7
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 子供
+              match: child
+              item: ja:word:子供:こども
+            - term: 毎月
+              match: every month
+              item: ja:word:毎月:まいげつ
+            - term: 奥さん
+              match: wife (someone else's)
+              item: ja:word:奥さん:おくさん
+            - term: 大人
+              match: adult
+              item: ja:word:大人:おとな
+            - term: では
+              match: well then
+              item: ja:word:では:では
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: What is the て-form of 入れる?
+          answerLanguage: target
+          accept:
+            - text: いれて
+            - text: 入れて
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: This cold water is delicious.
+          before: このつめたい水は
+          after: です。
+          accept:
+            - text: おいしい

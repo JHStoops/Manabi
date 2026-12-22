@@ -131,6 +131,26 @@ lessons:
       - ja:word:入口:いりぐち
       - ja:word:出口:でぐち
       - ja:word:窓:まど
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中
+              match: inside
+              item: ja:word:中:なか
+            - term: 十
+              match: ten (things)
+              item: ja:word:十:とお
+            - term: 万
+              match: ten thousand
+              item: ja:word:万:まん
+            - term: 九
+              match: nine
+              item: ja:word:九:く
+            - term: 千
+              match: thousand
+              item: ja:word:千:せん
   - key: ja-en:n5:where-is-it:kanji-1
     type: kanji
     title: 'Kanji 上 下 中'
@@ -235,3 +255,250 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:where-is-it:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 休む
+              match: to rest, take time off
+              item: ja:word:休む:やすむ
+            - term: 使う
+              match: to use
+              item: ja:word:使う:つかう
+            - term: 掃除
+              match: cleaning
+              item: ja:word:掃除:そうじ
+            - term: 住む
+              match: to live (in a place)
+              item: ja:word:住む:すむ
+            - term: 作る
+              match: to make
+              item: ja:word:作る:つくる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「つくえの下にかばんがあります。」mean?
+          options:
+            - text: There is a bag under the desk.
+            - text: There is a bag on the desk.
+            - text: The desk is under the bag.
+            - text: There is a desk in the bag.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a police officer in front of the
+            station.”
+          options:
+            - text: えきのまえにおまわりさんがあります。
+            - text: えきのまえにおまわりさんがいます。
+            - text: おまわりさんのまえにえきがあります。
+            - text: えきのうしろにおまわりさんがいます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 右?
+          options:
+            - text: 上
+            - text: 外
+            - text: 左
+            - text: 中
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あまり
+              match: not very, not much
+              item: ja:word:あまり:あまり
+            - term: だんだん
+              match: gradually
+              item: ja:word:だんだん:だんだん
+            - term: 洗濯
+              match: laundry
+              item: ja:word:洗濯:せんたく
+            - term: よく
+              match: often, well
+              item: ja:word:よく:よく
+            - term: すぐに
+              match: immediately
+              item: ja:word:すぐに:すぐに
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: There is a book on the bookshelf.
+          before: ほんだなに本
+          after: あります。
+          accept:
+            - text: が
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The room is next to the stairs.
+          before: へやはかいだんの
+          after: です。
+          accept:
+            - text: となり
+            - text: 隣
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: There is water in the glass.
+          before: コップの
+          after: に水があります。
+          accept:
+            - text: 中
+            - text: なか
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 四
+              match: four
+              item: ja:word:四:し
+            - term: 七
+              match: seven
+              item: ja:word:七:しち
+            - term: 零
+              match: zero
+              item: ja:word:零:れい
+            - term: 六
+              match: six
+              item: ja:word:六:ろく
+            - term: いろいろ
+              match: various
+              item: ja:word:いろいろ:いろいろ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: There are students in the corridor.
+          before: ろうかに学生が
+          after: 。
+          accept:
+            - text: います
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The exit is on the left.
+          answer:
+            text: でぐちは左です。
+            tiles:
+              - surface: でぐち
+                base: でぐち
+                reading: でぐち
+                item: ja:word:出口:でぐち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 左
+                base: 左
+                reading: ひだり
+                item: ja:word:左:ひだり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 右
+              base: 右
+              reading: みぎ
+              item: ja:word:右:みぎ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I always do my homework in my room.
+          answer:
+            text: いつもへやでしゅくだいをします。
+            tiles:
+              - surface: いつも
+                base: いつも
+                reading: いつも
+                item: ja:word:いつも:いつも
+              - surface: へや
+                base: へや
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: で
+                base: で
+                reading: で
+              - surface: しゅくだい
+                base: しゅくだい
+                reading: しゅくだい
+                item: ja:word:宿題:しゅくだい
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 3
+              - 4
+              - 1
+              - 2
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 0
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 十
+              match: ten
+              item: ja:word:十:じゅう
+            - term: 四
+              match: four
+              item: ja:word:四:よん
+            - term: 九
+              match: nine
+              item: ja:word:九:きゅう
+            - term: 百
+              match: hundred
+              item: ja:word:百:ひゃく
+            - term: 七
+              match: seven
+              item: ja:word:七:なな
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “window”?
+          answerLanguage: target
+          accept:
+            - text: まど
+            - text: 窓
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: Yesterday was my mother's birthday.
+          before: きのうは母のたんじょうび
+          after: 。
+          accept:
+            - text: でした

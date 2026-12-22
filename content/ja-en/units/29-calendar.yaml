@@ -28,6 +28,26 @@ lessons:
       - ja:word:二十日:はつか
       - ja:word:一月:ひとつき
       - ja:word:日曜日:にちようび
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大使館
+              match: embassy
+              item: ja:word:大使館:たいしかん
+            - term: 嫌い
+              match: disliked, hated
+              item: ja:word:嫌い:きらい
+            - term: 交番
+              match: police box
+              item: ja:word:交番:こうばん
+            - term: 大好き
+              match: loved, liked very much
+              item: ja:word:大好き:だいすき
+            - term: 嫌
+              match: unpleasant
+              item: ja:word:嫌:いや
   - key: ja-en:n5:calendar:words-3
     type: vocabulary
     title: 'Words 3'
@@ -40,6 +60,26 @@ lessons:
       - ja:word:金曜日:きんようび
       - ja:word:土曜日:どようび
       - ja:word:月:つき
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 村
+              match: village
+              item: ja:word:村:むら
+            - term: 一日
+              match: 1st of the month
+              item: ja:word:一日:ついたち
+            - term: 三日
+              match: 3rd of the month
+              item: ja:word:三日:みっか
+            - term: 国
+              match: country
+              item: ja:word:国:くに
+            - term: 二日
+              match: 2nd of the month
+              item: ja:word:二日:ふつか
   - key: ja-en:n5:calendar:kanji-1
     type: kanji
     title: 'Kanji 月 火 木 金 土'
@@ -238,3 +278,246 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:calendar:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おばあさん
+              match: grandmother, old woman
+              item: ja:word:おばあさん:おばあさん
+            - term: 子供
+              match: child
+              item: ja:word:子供:こども
+            - term: 女
+              match: woman
+              item: ja:word:女:おんな
+            - term: 奥さん
+              match: wife (someone else's)
+              item: ja:word:奥さん:おくさん
+            - term: 大人
+              match: adult
+              item: ja:word:大人:おとな
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is April 8th?
+          options:
+            - text: 八月四日
+            - text: 四月二十日
+            - text: 四月四日
+            - text: 四月八日
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which question asks “When is your birthday?”
+          options:
+            - text: たんじょうびはいつですか。
+            - text: たんじょうびはどうですか。
+            - text: たんじょうびはなぜですか。
+            - text: たんじょうびはどこですか。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which day comes after 水曜日?
+          options:
+            - text: 火曜日
+            - text: 木曜日
+            - text: 金曜日
+            - text: 土曜日
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 男の子
+              match: boy
+              item: ja:word:男の子:おとこのこ
+            - term: 外国人
+              match: foreigner
+              item: ja:word:外国人:がいこくじん
+            - term: 二人
+              match: two people
+              item: ja:word:二人:ふたり
+            - term: 女の子
+              match: girl
+              item: ja:word:女の子:おんなのこ
+            - term: 留学生
+              match: foreign student
+              item: ja:word:留学生:りゅうがくせい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I meet a friend on Saturday.
+          before: どようびに友だち
+          after: あいます。
+          accept:
+            - text: に
+            - text: と
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Why did you not come yesterday?
+          before: ''
+          after: きのう来ませんでしたか。
+          accept:
+            - text: どうして
+            - text: なぜ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Let's go for a walk on Sunday.
+          before: 日曜日にさんぽに
+          after: 。
+          accept:
+            - text: いきましょう
+            - text: 行きましょう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: どっち
+              match: which way
+              item: ja:word:どっち:どっち
+            - term: どんな
+              match: what kind of
+              item: ja:word:どんな:どんな
+            - term: あっち
+              match: over that way
+              item: ja:word:あっち:あっち
+            - term: こんな
+              match: this kind of
+              item: ja:word:こんな:こんな
+            - term: そっち
+              match: that way
+              item: ja:word:そっち:そっち
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I went on a trip on Monday.
+          before: 月曜日
+          after: りょこうに行きました。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The class is on Tuesday and Friday.
+          answer:
+            text: じゅぎょうは火曜日と金曜日です。
+            tiles:
+              - surface: じゅぎょう
+                base: じゅぎょう
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 火曜日
+                base: 火曜日
+                reading: かようび
+                item: ja:word:火曜日:かようび
+              - surface: と
+                base: と
+                reading: と
+              - surface: 金曜日
+                base: 金曜日
+                reading: きんようび
+                item: ja:word:金曜日:きんようび
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: On the 3rd I go to the hospital.
+          answer:
+            text: 三日にびょういんに行きます。
+            tiles:
+              - surface: 三日
+                base: 三日
+                reading: みっか
+                item: ja:word:三日:みっか
+              - surface: に
+                base: に
+                reading: に
+              - surface: びょういん
+                base: びょういん
+                reading: びょういん
+                item: ja:word:病院:びょういん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 便利
+              match: convenient
+              item: ja:word:便利:べんり
+            - term: いつ
+              match: when
+              item: ja:word:いつ:いつ
+            - term: 下手
+              match: bad at
+              item: ja:word:下手:へた
+            - term: 大切
+              match: important
+              item: ja:word:大切:たいせつ
+            - term: りっぱ
+              match: splendid
+              item: ja:word:りっぱ:りっぱ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you read 二十日?
+          answerLanguage: target
+          accept:
+            - text: はつか
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: Three people work at the company on Thursday.
+          before: 木曜日はかいしゃで三
+          after: はたらきます。
+          accept:
+            - text: 人
+            - text: にん

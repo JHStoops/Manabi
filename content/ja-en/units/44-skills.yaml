@@ -26,6 +26,26 @@ lessons:
       - ja:word:歌:うた
       - ja:word:パーティー:パーティー
       - ja:word:プール:プール
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出かける
+              match: to go out
+              item: ja:word:出かける:でかける
+            - term: 叔母さん
+              match: aunt
+              item: ja:word:叔母さん:おばさん
+            - term: 飛ぶ
+              match: to fly
+              item: ja:word:飛ぶ:とぶ
+            - term: 叔父さん
+              match: uncle
+              item: ja:word:叔父さん:おじさん
+            - term: お祖父さん
+              match: grandfather, old man
+              item: ja:word:お祖父さん:おじいさん
   - key: ja-en:n5:skills:ga-jouzu
     type: grammar
     title: 'good at, bad at'
@@ -307,3 +327,240 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:skills:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はし
+              match: chopsticks
+              item: ja:word:はし:はし
+            - term: 荷物
+              match: luggage
+              item: ja:word:荷物:にもつ
+            - term: せっけん
+              match: soap
+              item: ja:word:せっけん:せっけん
+            - term: 眼鏡
+              match: glasses
+              item: ja:word:眼鏡:めがね
+            - term: 物
+              match: thing, object
+              item: ja:word:物:もの
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「あねはうたがじょうずです。」mean?
+          options:
+            - text: My older sister likes songs.
+            - text: My older sister is bad at singing.
+            - text: My older sister is good at singing.
+            - text: My older sister is singing.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I can play tennis.”
+          options:
+            - text: テニスをできます。
+            - text: テニスがします。
+            - text: テニスにできます。
+            - text: テニスができます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do you swim?
+          options:
+            - text: プール
+            - text: パーティー
+            - text: ペット
+            - text: れいぞうこ
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 汚い
+              match: dirty
+              item: ja:word:汚い:きたない
+            - term: 丸い
+              match: round
+              item: ja:word:丸い:まるい
+            - term: コピー
+              match: copy
+              item: ja:word:コピー:コピー
+            - term: 煩い
+              match: noisy
+              item: ja:word:煩い:うるさい
+            - term: よい
+              match: good
+              item: ja:word:よい:よい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: My father is bad at cooking.
+          before: 父はりょうりが
+          after: です。
+          accept:
+            - text: へた
+            - text: 下手
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Can you speak English? (Can you do English?)
+          before: えいごが
+          after: か。
+          accept:
+            - text: できます
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I want to swim in the pool.
+          before: プールで
+          after: たいです。
+          accept:
+            - text: およぎ
+            - text: 泳ぎ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 方
+              match: person (polite)
+              item: ja:word:方:かた
+            - term: そちら
+              match: that way (polite)
+              item: ja:word:そちら:そちら
+            - term: 後
+              match: after, later
+              item: ja:word:後:あと
+            - term: こちら
+              match: this way (polite)
+              item: ja:word:こちら:こちら
+            - term: 円い
+              match: round
+              item: ja:word:円い:まるい
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I left home at eight.
+          before: 八時にいえを
+          after: 。
+          accept:
+            - text: でました
+            - text: 出ました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: An airplane is flying in the sky.
+          answer:
+            text: そらをひこうきがとんでいます。
+            tiles:
+              - surface: そら
+                base: そら
+                reading: そら
+                item: ja:word:空:そら
+              - surface: を
+                base: を
+                reading: を
+              - surface: ひこうき
+                base: ひこうき
+                reading: ひこうき
+                item: ja:word:飛行機:ひこうき
+              - surface: が
+                base: が
+                reading: が
+              - surface: とんで
+                base: とぶ
+                reading: とんで
+                item: ja:word:飛ぶ:とぶ
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I listen to music before going out.
+          answer:
+            text: 出かけるまえにおんがくを聞きます。
+            tiles:
+              - surface: 出かける
+                base: 出かける
+                reading: でかける
+                item: ja:word:出かける:でかける
+              - surface: まえに
+                base: まえに
+                reading: まえに
+              - surface: おんがく
+                base: おんがく
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞きます
+                base: 聞く
+                reading: ききます
+                item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 伯母さん
+              match: aunt
+              item: ja:word:伯母さん:おばさん
+            - term: あちら
+              match: over that way (polite)
+              item: ja:word:あちら:あちら
+            - term: 伯父さん
+              match: uncle
+              item: ja:word:伯父さん:おじさん
+            - term: お爺さん
+              match: grandfather, old man
+              item: ja:word:お爺さん:おじいさん
+            - term: こっち
+              match: this way
+              item: ja:word:こっち:こっち
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “party”?
+          answerLanguage: target
+          accept:
+            - text: パーティー
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I do sports, so I am healthy.
+          before: スポーツをします
+          after: 、元気です。
+          accept:
+            - text: から

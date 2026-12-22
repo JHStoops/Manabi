@@ -225,3 +225,164 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:greetings:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はい
+              match: yes
+              item: ja:word:はい:はい
+            - term: ごめん
+              match: sorry
+              item: ja:word:ごめん:ごめん
+            - term: 何
+              match: what
+              item: ja:word:何:なに
+            - term: ありがとう
+              match: thank you
+              item: ja:word:ありがとう:ありがとう
+            - term: あなた
+              match: you
+              item: ja:word:あなた:あなた
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「わたしはがくせいです。」mean?
+          options:
+            - text: I am a teacher.
+            - text: I am a student.
+            - text: You are a student.
+            - text: I am not a student.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Someone gives you a present. What do you say?
+          options:
+            - text: ごめん。
+            - text: いいえ。
+            - text: ありがとう。
+            - text: どなた。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This is not a car.”?
+          options:
+            - text: これはくるまです。
+            - text: くるまはこれです。
+            - text: これじゃくるまはありません。
+            - text: これはくるまじゃありません。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word asks “who”?
+          options:
+            - text: だれ
+            - text: なに
+            - text: あなた
+            - text: ええ
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: My mother is a teacher.
+          before: おかあさん
+          after: せんせいです。
+          accept:
+            - text: は
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: That is not a dog.
+          before: それはいぬ
+          after: ありません。
+          accept:
+            - text: じゃ
+            - text: では
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: That is a cat.
+          before: それはねこ
+          after: 。
+          accept:
+            - text: です
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: What is that over there?
+          before: あれは
+          after: ですか。
+          accept:
+            - text: なん
+            - text: 何
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You are a doctor.
+          answer:
+            text: あなたはいしゃです。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: は
+                base: は
+                reading: は
+              - surface: いしゃ
+                base: いしゃ
+                reading: いしゃ
+                item: ja:word:いしゃ:いしゃ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That is not water.
+          answer:
+            text: それはみずじゃありません。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: みず
+                base: みず
+                reading: みず
+                item: ja:word:みず:みず
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “no”?
+          answerLanguage: target
+          accept:
+            - text: いいえ

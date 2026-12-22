@@ -27,6 +27,26 @@ lessons:
       - ja:word:友達:ともだち
       - ja:word:外国人:がいこくじん
       - ja:word:留学生:りゅうがくせい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 奥さん
+              match: wife (someone else's)
+              item: ja:word:奥さん:おくさん
+            - term: ちょうど
+              match: exactly, just
+              item: ja:word:ちょうど:ちょうど
+            - term: ちょっと
+              match: a little
+              item: ja:word:ちょっと:ちょっと
+            - term: では
+              match: well then
+              item: ja:word:では:では
+            - term: とても
+              match: very
+              item: ja:word:とても:とても
   - key: ja-en:n5:friends:kanji-1
     type: kanji
     title: 'Kanji 人 男 女 子 友'
@@ -140,6 +160,26 @@ lessons:
       - ja:word:こんな:こんな
       - ja:word:どんな:どんな
       - ja:word:いつ:いつ
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: それでは
+              match: well then
+              item: ja:word:それでは:それでは
+            - term: 子供
+              match: child
+              item: ja:word:子供:こども
+            - term: 女
+              match: woman
+              item: ja:word:女:おんな
+            - term: たいへん
+              match: very, terribly
+              item: ja:word:たいへん:たいへん
+            - term: 大人
+              match: adult
+              item: ja:word:大人:おとな
   - key: ja-en:n5:friends:donna
     type: grammar
     title: 'what kind of, this kind of'
@@ -236,3 +276,262 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:friends:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 買い物
+              match: shopping
+              item: ja:word:買い物:かいもの
+            - term: 勤める
+              match: to be employed
+              item: ja:word:勤める:つとめる
+            - term: 知る
+              match: to know
+              item: ja:word:知る:しる
+            - term: 仕事
+              match: work, job
+              item: ja:word:仕事:しごと
+            - term: 銀行
+              match: bank
+              item: ja:word:銀行:ぎんこう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「どんな人ですか。」mean?
+          options:
+            - text: Which person is it?
+            - text: Who is it?
+            - text: What kind of person is it?
+            - text: How many people are there?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There are three children.”
+          options:
+            - text: こどもが三つあります。
+            - text: こどもが三人あります。
+            - text: 三人はこどもです。
+            - text: こどもが三人います。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: How do you say “two people”?
+          options:
+            - text: ふたり
+            - text: ふたつ
+            - text: ににん
+            - text: ふつか
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 会う
+              match: to meet
+              item: ja:word:会う:あう
+            - term: 歌う
+              match: to sing
+              item: ja:word:歌う:うたう
+            - term: 分かる
+              match: to understand
+              item: ja:word:分かる:わかる
+            - term: 待つ
+              match: to wait
+              item: ja:word:待つ:まつ
+            - term: 立つ
+              match: to stand
+              item: ja:word:立つ:たつ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: What kind of movies do you like?
+          before: ''
+          after: えいががすきですか。
+          accept:
+            - text: どんな
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The foreign student came to the university.
+          before: りゅうがくせいは大学
+          after: 来ました。
+          accept:
+            - text: に
+            - text: へ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: That boy is a friend.
+          before: あの男の子は
+          after: です。
+          accept:
+            - text: ともだち
+            - text: 友だち
+            - text: 友達
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そして
+              match: and, and then
+              item: ja:word:そして:そして
+            - term: 窓
+              match: window
+              item: ja:word:窓:まど
+            - term: じゃあ
+              match: well then
+              item: ja:word:じゃあ:じゃあ
+            - term: 階段
+              match: stairs
+              item: ja:word:階段:かいだん
+            - term: 結構
+              match: fine, no thank you
+              item: ja:word:結構:けっこう
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Let's meet at the coffee shop.
+          before: きっさてんで
+          after: 。
+          accept:
+            - text: あいましょう
+            - text: 会いましょう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is one girl in the classroom.
+          answer:
+            text: きょうしつに女の子がひとりいます。
+            tiles:
+              - surface: きょうしつ
+                base: きょうしつ
+                reading: きょうしつ
+                item: ja:word:教室:きょうしつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 女の子
+                base: 女の子
+                reading: おんなのこ
+                item: ja:word:女の子:おんなのこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ひとり
+                base: ひとり
+                reading: ひとり
+                item: ja:word:一人:ひとり
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: あります
+              base: ある
+              reading: あります
+              item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That woman is my friend.
+          answer:
+            text: あの女の人はわたしの友達です。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 女
+                base: 女
+                reading: おんな
+                item: ja:word:女:おんな
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 低い
+              match: low
+              item: ja:word:低い:ひくい
+            - term: じゃ
+              match: well then
+              item: ja:word:じゃ:じゃ
+            - term: 小さな
+              match: small
+              item: ja:word:小さな:ちいさな
+            - term: 易しい
+              match: easy
+              item: ja:word:易しい:やさしい
+            - term: 大きな
+              match: big
+              item: ja:word:大きな:おおきな
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “child”?
+          answerLanguage: target
+          accept:
+            - text: こども
+            - text: 子ども
+            - text: 子供
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I go shopping together with a friend.
+          before: 友だちといっしょにかいもの
+          after: 行きます。
+          accept:
+            - text: に

@@ -15,6 +15,26 @@ lessons:
       - ja:word:砂糖:さとう
       - ja:word:しょうゆ:しょうゆ
       - ja:word:牛乳:ぎゅうにゅう
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夏休み
+              match: summer vacation
+              item: ja:word:夏休み:なつやすみ
+            - term: 夏
+              match: summer
+              item: ja:word:夏:なつ
+            - term: 冬
+              match: winter
+              item: ja:word:冬:ふゆ
+            - term: 毎年
+              match: every year
+              item: ja:word:毎年:まいねん
+            - term: 秋
+              match: autumn
+              item: ja:word:秋:あき
   - key: ja-en:n5:opinions:words-2
     type: vocabulary
     title: 'Words 2'
@@ -27,6 +47,26 @@ lessons:
       - ja:word:レコード:レコード
       - ja:word:フィルム:フィルム
       - ja:word:カレンダー:カレンダー
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 休み
+              match: holiday, day off
+              item: ja:word:休み:やすみ
+            - term: そば
+              match: soba noodles
+              item: ja:word:そば:そば
+            - term: 砂糖
+              match: sugar
+              item: ja:word:砂糖:さとう
+            - term: カレー
+              match: curry
+              item: ja:word:カレー:カレー
+            - term: 塩
+              match: salt
+              item: ja:word:塩:しお
   - key: ja-en:n5:opinions:to-omou
     type: grammar
     title: 'I think that / say that'
@@ -142,3 +182,245 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:opinions:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 川
+              match: river
+              item: ja:word:川:かわ
+            - term: 池
+              match: pond
+              item: ja:word:池:いけ
+            - term: 犬
+              match: dog
+              item: ja:word:犬:いぬ
+            - term: 海
+              match: sea
+              item: ja:word:海:うみ
+            - term: 木
+              match: tree
+              item: ja:word:木:き
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「高いと思います。」mean?
+          options:
+            - text: I say it is cheap.
+            - text: I think it is expensive.
+            - text: I thought it was cheap.
+            - text: I want it to be expensive.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I think the teacher will come.”
+          options:
+            - text: 先生は来ますを思います。
+            - text: 先生は来て思います。
+            - text: 先生は来ると思います。
+            - text: 先生は来るに思います。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is salty?
+          options:
+            - text: さとう
+            - text: ぎゅうにゅう
+            - text: カレンダー
+            - text: しお
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 猫
+              match: cat
+              item: ja:word:猫:ねこ
+            - term: 動物
+              match: animal
+              item: ja:word:動物:どうぶつ
+            - term: 河
+              match: river
+              item: ja:word:河:かわ
+            - term: 鳥
+              match: bird
+              item: ja:word:鳥:とり
+            - term: 晴れ
+              match: sunny weather
+              item: ja:word:晴れ:はれ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I think this curry is delicious.
+          before: このカレーはおいしい
+          after: おもいます。
+          accept:
+            - text: と
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I think it will not rain tomorrow.
+          before: あした雨は
+          after: とおもいます。
+          accept:
+            - text: ふらない
+            - text: 降らない
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please put in a little sugar.
+          before: さとうをすこし
+          after: ください。
+          accept:
+            - text: いれて
+            - text: 入れて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 今年
+              match: this year
+              item: ja:word:今年:ことし
+            - term: 来年
+              match: next year
+              item: ja:word:来年:らいねん
+            - term: 晴れる
+              match: to clear up
+              item: ja:word:晴れる:はれる
+            - term: 去年
+              match: last year
+              item: ja:word:去年:きょねん
+            - term: 曇り
+              match: cloudy weather
+              item: ja:word:曇り:くもり
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: My friend said “I will not go.”
+          before: 友だちは「行きません」と
+          after: 。
+          accept:
+            - text: いいました
+            - text: 言いました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like soba more than ramen.
+          answer:
+            text: ラーメンよりそばのほうがすきです。
+            tiles:
+              - surface: ラーメン
+                base: ラーメン
+                reading: ラーメン
+                item: ja:word:ラーメン:ラーメン
+              - surface: より
+                base: より
+                reading: より
+                item: ja:word:より:より
+              - surface: そば
+                base: そば
+                reading: そば
+                item: ja:word:そば:そば
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: すき
+                base: すき
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I think the movie was interesting.
+          answer:
+            text: えいがはおもしろかったとおもいます。
+            tiles:
+              - surface: えいが
+                base: えいが
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: は
+                base: は
+                reading: は
+              - surface: おもしろかった
+                base: おもしろい
+                reading: おもしろかった
+                item: ja:word:おもしろい:おもしろい
+              - surface: と
+                base: と
+                reading: と
+              - surface: おもいます
+                base: おもう
+                reading: おもいます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 時計
+              match: clock, watch
+              item: ja:word:時計:とけい
+            - term: 毎年
+              match: every year
+              item: ja:word:毎年:まいとし
+            - term: さ来年
+              match: the year after next
+              item: ja:word:さ来年:さらいねん
+            - term: 春
+              match: spring
+              item: ja:word:春:はる
+            - term: 一昨年
+              match: the year before last
+              item: ja:word:一昨年:おととし
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “soy sauce”?
+          answerLanguage: target
+          accept:
+            - text: しょうゆ
+            - text: 醤油
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I listened to the tape once more.
+          before: テープを
+          after: 聞きました。
+          accept:
+            - text: もういちど
+            - text: もう一度

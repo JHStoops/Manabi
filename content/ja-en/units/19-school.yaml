@@ -137,3 +137,231 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:school:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 朝
+              match: morning
+              item: ja:word:朝:あさ
+            - term: 晩
+              match: evening, night
+              item: ja:word:晩:ばん
+            - term: 半
+              match: half
+              item: ja:word:半:はん
+            - term: 昼
+              match: midday, noon
+              item: ja:word:昼:ひる
+            - term: 夕方
+              match: early evening
+              item: ja:word:夕方:ゆうがた
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「しゅくだいをしませんでした。」mean?
+          options:
+            - text: I did the homework.
+            - text: I did not do the homework.
+            - text: I do not do homework.
+            - text: Please do the homework.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I saw a movie last night.”
+          options:
+            - text: ゆうべえいがを見ます。
+            - text: ゆうべえいがに見ました。
+            - text: ゆうべえいがを見ました。
+            - text: ゆうべえいがを見ません。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which question asks for a name?
+          options:
+            - text: おなまえはどこですか。
+            - text: じゅぎょうはなんじですか。
+            - text: だいがくはどこですか。
+            - text: おなまえはなんですか。
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 午後
+              match: p.m., afternoon
+              item: ja:word:午後:ごご
+            - term: 時間
+              match: time, hours
+              item: ja:word:時間:じかん
+            - term: 毎晩
+              match: every evening
+              item: ja:word:毎晩:まいばん
+            - term: 今
+              match: now
+              item: ja:word:今:いま
+            - term: 洗う
+              match: to wash
+              item: ja:word:洗う:あらう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: The students played in the garden.
+          before: 学生はにわで
+          after: 。
+          accept:
+            - text: あそびました
+            - text: 遊びました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I went to the university.
+          before: だいがく
+          after: 行きました。
+          accept:
+            - text: に
+            - text: へ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The class is at ten.
+          before: じゅぎょうは
+          after: じです。
+          accept:
+            - text: 十
+            - text: じゅう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 磨く
+              match: to brush, polish
+              item: ja:word:磨く:みがく
+            - term: 両親
+              match: parents
+              item: ja:word:両親:りょうしん
+            - term: 脱ぐ
+              match: to take off (clothes)
+              item: ja:word:脱ぐ:ぬぐ
+            - term: あびる
+              match: to take (a shower)
+              item: ja:word:あびる:あびる
+            - term: 着る
+              match: to wear
+              item: ja:word:着る:きる
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I did not read the book.
+          before: 本を
+          after: 。
+          accept:
+            - text: よみませんでした
+            - text: 読みませんでした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The teacher came to the classroom.
+          answer:
+            text: 先生はきょうしつに来ました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: きょうしつ
+                base: きょうしつ
+                reading: きょうしつ
+                item: ja:word:教室:きょうしつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来ました
+                base: 来る
+                reading: きました
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got up at six this morning.
+          answer:
+            text: けさ六じにおきました。
+            tiles:
+              - surface: けさ
+                base: けさ
+                reading: けさ
+                item: ja:word:今朝:けさ
+              - surface: 六じ
+                base: 六じ
+                reading: ろくじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: おきました
+                base: おきる
+                reading: おきました
+                item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生徒
+              match: pupil
+              item: ja:word:生徒:せいと
+            - term: お父さん
+              match: father
+              item: ja:word:お父さん:おとうさん
+            - term: 警官
+              match: police officer
+              item: ja:word:警官:けいかん
+            - term: 夜
+              match: night
+              item: ja:word:夜:よる
+            - term: お母さん
+              match: mother
+              item: ja:word:お母さん:おかあさん
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: What is the ました form of する?
+          answerLanguage: target
+          accept:
+            - text: しました
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I ate fruit and vegetables.
+          before: くだもの
+          after: やさいを食べました。
+          accept:
+            - text: と
+            - text: や

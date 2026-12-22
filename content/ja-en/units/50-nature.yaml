@@ -26,6 +26,26 @@ lessons:
       - ja:word:晴れ:はれ
       - ja:word:曇り:くもり
       - ja:word:晴れる:はれる
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 海
+              match: sea
+              item: ja:word:海:うみ
+            - term: 太い
+              match: thick, fat (round things)
+              item: ja:word:太い:ふとい
+            - term: 川
+              match: river
+              item: ja:word:川:かわ
+            - term: 家庭
+              match: household
+              item: ja:word:家庭:かてい
+            - term: 細い
+              match: thin (round things)
+              item: ja:word:細い:ほそい
   - key: ja-en:n5:nature:kanji-1
     type: kanji
     title: 'Kanji 山 川'
@@ -285,3 +305,245 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:nature:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軽い
+              match: light (weight)
+              item: ja:word:軽い:かるい
+            - term: 厚い
+              match: thick (book)
+              item: ja:word:厚い:あつい
+            - term: 強い
+              match: strong
+              item: ja:word:強い:つよい
+            - term: 狭い
+              match: narrow, small (space)
+              item: ja:word:狭い:せまい
+            - term: 薄い
+              match: thin (book)
+              item: ja:word:薄い:うすい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「この山はいちばん高いです。」mean?
+          options:
+            - text: This mountain is the highest.
+            - text: This mountain is higher.
+            - text: This mountain is not high.
+            - text: This mountain is as high as that one.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is the same as my hat.”
+          options:
+            - text: わたしのぼうしをおなじです。
+            - text: わたしのぼうしとおなじです。
+            - text: わたしのぼうしよりおなじです。
+            - text: わたしのぼうしにいちばんです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is an animal?
+          options:
+            - text: 池
+            - text: 海
+            - text: 犬
+            - text: 木
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 速い
+              match: fast
+              item: ja:word:速い:はやい
+            - term: 遠い
+              match: far
+              item: ja:word:遠い:とおい
+            - term: 弱い
+              match: weak
+              item: ja:word:弱い:よわい
+            - term: 近い
+              match: near
+              item: ja:word:近い:ちかい
+            - term: 言葉
+              match: word, language
+              item: ja:word:言葉:ことば
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I like cats the most.
+          before: ねこが
+          after: すきです。
+          accept:
+            - text: いちばん
+            - text: 一番
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: This bird is the same as that bird.
+          before: この鳥はあの鳥
+          after: おなじです。
+          accept:
+            - text: と
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The river is wider than the pond.
+          before: 川は池
+          after: ひろいです。
+          accept:
+            - text: より
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: クラス
+              match: class (group)
+              item: ja:word:クラス:クラス
+            - term: 戸
+              match: door
+              item: ja:word:戸:と
+            - term: 辞書
+              match: dictionary
+              item: ja:word:辞書:じしょ
+            - term: 鉛筆
+              match: pencil
+              item: ja:word:鉛筆:えんぴつ
+            - term: 意味
+              match: meaning
+              item: ja:word:意味:いみ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: It cleared up, so I went to the sea.
+          before: はれました
+          after: 、海へ行きました。
+          accept:
+            - text: から
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a cat under the tree.
+          answer:
+            text: 木の下にねこがいます。
+            tiles:
+              - surface: 木
+                base: 木
+                reading: き
+                item: ja:word:木:き
+              - surface: の
+                base: の
+                reading: の
+              - surface: 下
+                base: 下
+                reading: した
+                item: ja:word:下:した
+              - surface: に
+                base: に
+                reading: に
+              - surface: ねこ
+                base: ねこ
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: あります
+              base: ある
+              reading: あります
+              item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Winter is the coldest.
+          answer:
+            text: ふゆがいちばんさむいです。
+            tiles:
+              - surface: ふゆ
+                base: ふゆ
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いちばん
+                base: いちばん
+                reading: いちばん
+                item: ja:word:いちばん:いちばん
+              - surface: さむい
+                base: さむい
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お手洗い
+              match: restroom
+              item: ja:word:お手洗い:おてあらい
+            - term: 字引
+              match: dictionary
+              item: ja:word:字引:じびき
+            - term: エレベーター
+              match: elevator
+              item: ja:word:エレベーター:エレベーター
+            - term: トイレ
+              match: toilet
+              item: ja:word:トイレ:トイレ
+            - term: 門
+              match: gate
+              item: ja:word:門:もん
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “animal”?
+          answerLanguage: target
+          accept:
+            - text: どうぶつ
+            - text: 動物
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: The dog became big.
+          before: いぬは大きく
+          after: 。
+          accept:
+            - text: なりました

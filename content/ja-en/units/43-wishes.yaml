@@ -15,6 +15,26 @@ lessons:
       - ja:word:物:もの
       - ja:word:せっけん:せっけん
       - ja:word:コピー:コピー
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: また
+              match: again
+              item: ja:word:また:また
+            - term: それから
+              match: after that
+              item: ja:word:それから:それから
+            - term: でも
+              match: but
+              item: ja:word:でも:でも
+            - term: そうして
+              match: and then
+              item: ja:word:そうして:そうして
+            - term: しかし
+              match: however
+              item: ja:word:しかし:しかし
   - key: ja-en:n5:wishes:words-2
     type: vocabulary
     title: 'Words 2'
@@ -26,6 +46,26 @@ lessons:
       - ja:word:円い:まるい
       - ja:word:欲しい:ほしい
       - ja:word:よい:よい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 次
+              match: next
+              item: ja:word:次:つぎ
+            - term: 毎日
+              match: every day
+              item: ja:word:毎日:まいにち
+            - term: 先
+              match: ahead, previous
+              item: ja:word:先:さき
+            - term: 大勢
+              match: many people
+              item: ja:word:大勢:おおぜい
+            - term: ほんとう
+              match: truth, really
+              item: ja:word:ほんとう:ほんとう
   - key: ja-en:n5:wishes:kanji-1
     type: kanji
     title: 'Kanji 円'
@@ -277,3 +317,224 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:wishes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勉強
+              match: study
+              item: ja:word:勉強:べんきょう
+            - term: 質問
+              match: question
+              item: ja:word:質問:しつもん
+            - term: 答える
+              match: to answer
+              item: ja:word:答える:こたえる
+            - term: 練習
+              match: practice
+              item: ja:word:練習:れんしゅう
+            - term: 問題
+              match: problem
+              item: ja:word:問題:もんだい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「あたらしい車がほしいです。」mean?
+          options:
+            - text: I have a new car.
+            - text: I want a new car.
+            - text: I like new cars.
+            - text: I bought a new car.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to eat sushi.”
+          options:
+            - text: すしを食べてほしいです。
+            - text: すしを食べましょう。
+            - text: すしを食べたいです。
+            - text: すしが食べます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one do you use to eat ramen?
+          options:
+            - text: めがね
+            - text: せっけん
+            - text: にもつ
+            - text: はし
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 覚える
+              match: to memorize
+              item: ja:word:覚える:おぼえる
+            - term: 作文
+              match: essay
+              item: ja:word:作文:さくぶん
+            - term: 教える
+              match: to teach, tell
+              item: ja:word:教える:おしえる
+            - term: テスト
+              match: test
+              item: ja:word:テスト:テスト
+            - term: 文章
+              match: text, sentences
+              item: ja:word:文章:ぶんしょう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I want to learn English.
+          before: えいごを
+          after: たいです。
+          accept:
+            - text: ならい
+            - text: 習い
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I want new glasses.
+          before: あたらしいめがね
+          after: ほしいです。
+          accept:
+            - text: が
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: This room is noisy, so I do not like it.
+          before: このへやは
+          after: ですから、すきじゃありません。
+          accept:
+            - text: うるさい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 赤い
+              match: red
+              item: ja:word:赤い:あかい
+            - term: 白い
+              match: white
+              item: ja:word:白い:しろい
+            - term: 英語
+              match: English (language)
+              item: ja:word:英語:えいご
+            - term: 青い
+              match: blue
+              item: ja:word:青い:あおい
+            - term: 漢字
+              match: kanji
+              item: ja:word:漢字:かんじ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Please wash with soap.
+          before: せっけん
+          after: あらってください。
+          accept:
+            - text: で
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to rest after working.
+          answer:
+            text: はたらいたあとでやすみたいです。
+            tiles:
+              - surface: はたらいた
+                base: はたらく
+                reading: はたらいた
+                item: ja:word:働く:はたらく
+              - surface: あとで
+                base: あとで
+                reading: あとで
+              - surface: やすみたい
+                base: やすむ
+                reading: やすみたい
+                item: ja:word:休む:やすむ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: まえに
+              base: まえに
+              reading: まえに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want a round table.
+          answer:
+            text: まるいテーブルがほしいです。
+            tiles:
+              - surface: まるい
+                base: まるい
+                reading: まるい
+              - surface: テーブル
+                base: テーブル
+                reading: テーブル
+                item: ja:word:テーブル:テーブル
+              - surface: が
+                base: が
+                reading: が
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かわいい
+              match: cute
+              item: ja:word:かわいい:かわいい
+            - term: 黄色い
+              match: yellow
+              item: ja:word:黄色い:きいろい
+            - term: つまらない
+              match: boring
+              item: ja:word:つまらない:つまらない
+            - term: 危ない
+              match: dangerous
+              item: ja:word:危ない:あぶない
+            - term: 忙しい
+              match: busy
+              item: ja:word:忙しい:いそがしい
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “dirty”?
+          answerLanguage: target
+          accept:
+            - text: きたない
+            - text: 汚い
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: The luggage is heavy, but I want to walk.
+          before: にもつはおもいですが、
+          after: たいです。
+          accept:
+            - text: あるき
+            - text: 歩き

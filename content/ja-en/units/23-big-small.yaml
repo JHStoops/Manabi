@@ -28,6 +28,26 @@ lessons:
       - ja:word:若い:わかい
       - ja:word:易しい:やさしい
       - ja:word:難しい:むずかしい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毎晩
+              match: every evening
+              item: ja:word:毎晩:まいばん
+            - term: 今晩
+              match: this evening
+              item: ja:word:今晩:こんばん
+            - term: 毎朝
+              match: every morning
+              item: ja:word:毎朝:まいあさ
+            - term: 晩
+              match: evening, night
+              item: ja:word:晩:ばん
+            - term: 半
+              match: half
+              item: ja:word:半:はん
   - key: ja-en:n5:big-small:kanji-1
     type: kanji
     title: 'Kanji 大 小'
@@ -165,6 +185,26 @@ lessons:
       - ja:word:たくさん:たくさん
       - ja:word:ちょっと:ちょっと
       - ja:word:少し:すこし
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 午前
+              match: a.m., before noon
+              item: ja:word:午前:ごぜん
+            - term: 時間
+              match: time, hours
+              item: ja:word:時間:じかん
+            - term: 磨く
+              match: to brush, polish
+              item: ja:word:磨く:みがく
+            - term: 午後
+              match: p.m., afternoon
+              item: ja:word:午後:ごご
+            - term: 脱ぐ
+              match: to take off (clothes)
+              item: ja:word:脱ぐ:ぬぐ
   - key: ja-en:n5:big-small:degree-adverbs
     type: grammar
     title: 'very, a little'
@@ -261,3 +301,234 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:big-small:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 前
+              match: front, before
+              item: ja:word:前:まえ
+            - term: 外
+              match: outside
+              item: ja:word:外:そと
+            - term: 左
+              match: left
+              item: ja:word:左:ひだり
+            - term: 中
+              match: inside
+              item: ja:word:中:なか
+            - term: 右
+              match: right
+              item: ja:word:右:みぎ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「このへやはあかるくないです。」mean?
+          options:
+            - text: This room is bright.
+            - text: This room is not bright.
+            - text: This room is not big.
+            - text: This room was dark.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “That building is very tall.”
+          options:
+            - text: あのたてものはとてもひくいです。
+            - text: あのたてものは高くないです。
+            - text: あのたてものはとても高いです。
+            - text: あのたてものはすこし高いです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “a small garden”?
+          options:
+            - text: 小さいのにわ
+            - text: 小さくにわ
+            - text: にわ小さい
+            - text: 小さいにわ
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 隣
+              match: next to, neighboring
+              item: ja:word:隣:となり
+            - term: 向こう
+              match: over there, beyond
+              item: ja:word:向こう:むこう
+            - term: 横
+              match: beside, side
+              item: ja:word:横:よこ
+            - term: 後ろ
+              match: behind
+              item: ja:word:後ろ:うしろ
+            - term: 近く
+              match: nearby
+              item: ja:word:近く:ちかく
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: This homework is not difficult.
+          before: このしゅくだいは
+          after: です。
+          accept:
+            - text: むずかしくない
+            - text: 難しくない
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The coffee is a little expensive.
+          before: コーヒーはすこし
+          after: です。
+          accept:
+            - text: たかい
+            - text: 高い
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: There is a big window in the kitchen.
+          before: だいどころに
+          after: まどがあります。
+          accept:
+            - text: おおきい
+            - text: 大きい
+            - text: おおきな
+            - text: 大きな
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 部屋
+              match: room
+              item: ja:word:部屋:へや
+            - term: 階段
+              match: stairs
+              item: ja:word:階段:かいだん
+            - term: 所
+              match: place
+              item: ja:word:所:ところ
+            - term: 廊下
+              match: corridor
+              item: ja:word:廊下:ろうか
+            - term: 辺
+              match: area
+              item: ja:word:辺:へん
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: There is a lot of fruit under the desk.
+          before: つくえの
+          after: にくだものがたくさんあります。
+          accept:
+            - text: 下
+            - text: した
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My apartment is not big.
+          answer:
+            text: わたしのアパートは大きくないです。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: アパート
+                base: アパート
+                reading: アパート
+                item: ja:word:アパート:アパート
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きくない
+                base: 大きい
+                reading: おおきくない
+                item: ja:word:大きい:おおきい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 大きい
+              base: 大きい
+              reading: おおきい
+              item: ja:word:大きい:おおきい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The teacher is young.
+          answer:
+            text: 先生はわかいです。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: わかい
+                base: わかい
+                reading: わかい
+                item: ja:word:若い:わかい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 朝
+              match: morning
+              item: ja:word:朝:あさ
+            - term: 入口
+              match: entrance
+              item: ja:word:入口:いりぐち
+            - term: 窓
+              match: window
+              item: ja:word:窓:まど
+            - term: 昼
+              match: midday, noon
+              item: ja:word:昼:ひる
+            - term: 出口
+              match: exit
+              item: ja:word:出口:でぐち
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “cheap”?
+          answerLanguage: target
+          accept:
+            - text: やすい
+            - text: 安い
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I sometimes clean the stairs.
+          before: ときどきかいだんのそうじ
+          after: します。
+          accept:
+            - text: を

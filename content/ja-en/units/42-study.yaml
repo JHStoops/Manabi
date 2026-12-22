@@ -27,6 +27,26 @@ lessons:
       - ja:word:文章:ぶんしょう
       - ja:word:漢字:かんじ
       - ja:word:英語:えいご
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勉強
+              match: study
+              item: ja:word:勉強:べんきょう
+            - term: 黄色
+              match: yellow (the color)
+              item: ja:word:黄色:きいろ
+            - term: 緑
+              match: green (the color)
+              item: ja:word:緑:みどり
+            - term: 黒い
+              match: black
+              item: ja:word:黒い:くろい
+            - term: 茶色
+              match: brown (the color)
+              item: ja:word:茶色:ちゃいろ
   - key: ja-en:n5:study:kanji-1
     type: kanji
     title: 'Kanji 語 読'
@@ -263,3 +283,253 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:study:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 病気
+              match: illness
+              item: ja:word:病気:びょうき
+            - term: 痛い
+              match: painful
+              item: ja:word:痛い:いたい
+            - term: 結婚
+              match: marriage
+              item: ja:word:結婚:けっこん
+            - term: 風邪
+              match: a cold
+              item: ja:word:風邪:かぜ
+            - term: 丈夫
+              match: strong, durable
+              item: ja:word:丈夫:じょうぶ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「べんきょうしたあとで、あそびます。」mean?
+          options:
+            - text: I play after studying.
+            - text: I study after playing.
+            - text: I play before studying.
+            - text: I studied but did not play.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is the た-form of 書く?
+          options:
+            - text: 書きた
+            - text: 書いた
+            - text: 書った
+            - text: 書くた
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I went for a walk after dinner.”
+          options:
+            - text: ばんごはんのまえにさんぽに行きました。
+            - text: ばんごはんあとでさんぽに行きました。
+            - text: ばんごはんのあとでさんぽに行きました。
+            - text: さんぽのあとでばんごはんを食べました。
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生まれる
+              match: to be born
+              item: ja:word:生まれる:うまれる
+            - term: 困る
+              match: to be in trouble
+              item: ja:word:困る:こまる
+            - term: 死ぬ
+              match: to die
+              item: ja:word:死ぬ:しぬ
+            - term: 疲れる
+              match: to get tired
+              item: ja:word:疲れる:つかれる
+            - term: お兄さん
+              match: older brother
+              item: ja:word:お兄さん:おにいさん
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: After reading the text, please answer.
+          before: ぶんしょうを読んだ
+          after: 、こたえてください。
+          accept:
+            - text: あとで
+            - text: 後で
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The teacher teaches English.
+          before: 先生はえいごを
+          after: 。
+          accept:
+            - text: おしえます
+            - text: 教えます
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The question was difficult, but I answered.
+          before: しつもんはむずかしかったです
+          after: 、こたえました。
+          accept:
+            - text: が
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 弟
+              match: younger brother
+              item: ja:word:弟:おとうと
+            - term: 兄弟
+              match: siblings
+              item: ja:word:兄弟:きょうだい
+            - term: お姉さん
+              match: older sister
+              item: ja:word:お姉さん:おねえさん
+            - term: 妹
+              match: younger sister
+              item: ja:word:妹:いもうと
+            - term: 姉
+              match: my older sister
+              item: ja:word:姉:あね
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: After drinking medicine, I went to bed.
+          before: くすりを
+          after: あとで、ねました。
+          accept:
+            - text: のんだ
+            - text: 飲んだ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I learned kanji at school.
+          answer:
+            text: 学校でかんじをならいました。
+            tiles:
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: で
+                base: で
+                reading: で
+              - surface: かんじ
+                base: かんじ
+                reading: かんじ
+                item: ja:word:漢字:かんじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ならいました
+                base: ならう
+                reading: ならいました
+                item: ja:word:習う:ならう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I practice every day before class.
+          answer:
+            text: 毎日じゅぎょうのまえにれんしゅうをします。
+            tiles:
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: じゅぎょう
+                base: じゅぎょう
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: まえに
+                base: まえに
+                reading: まえに
+              - surface: れんしゅう
+                base: れんしゅう
+                reading: れんしゅう
+                item: ja:word:練習:れんしゅう
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 3
+              - 0
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 白
+              match: white (the color)
+              item: ja:word:白:しろ
+            - term: 色
+              match: color
+              item: ja:word:色:いろ
+            - term: 青
+              match: blue (the color)
+              item: ja:word:青:あお
+            - term: 黒
+              match: black (the color)
+              item: ja:word:黒:くろ
+            - term: 赤
+              match: red (the color)
+              item: ja:word:赤:あか
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “essay”?
+          answerLanguage: target
+          accept:
+            - text: さくぶん
+            - text: 作文
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: Please do not talk in the classroom.
+          before: きょうしつで
+          after: でください。
+          accept:
+            - text: はなさない
+            - text: 話さない

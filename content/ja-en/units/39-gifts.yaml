@@ -14,6 +14,26 @@ lessons:
       - ja:word:あちら:あちら
       - ja:word:どちら:どちら
       - ja:word:こっち:こっち
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 花瓶
+              match: flower vase
+              item: ja:word:花瓶:かびん
+            - term: 傘
+              match: umbrella
+              item: ja:word:傘:かさ
+            - term: 箱
+              match: box
+              item: ja:word:箱:はこ
+            - term: 方
+              match: person (polite)
+              item: ja:word:方:かた
+            - term: 財布
+              match: wallet
+              item: ja:word:財布:さいふ
   - key: ja-en:n5:gifts:words-2
     type: vocabulary
     title: 'Words 2'
@@ -25,6 +45,26 @@ lessons:
       - ja:word:叔母さん:おばさん
       - ja:word:お爺さん:おじいさん
       - ja:word:お祖父さん:おじいさん
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 灰皿
+              match: ashtray
+              item: ja:word:灰皿:はいざら
+            - term: 話す
+              match: to speak
+              item: ja:word:話す:はなす
+            - term: 呼ぶ
+              match: to call
+              item: ja:word:呼ぶ:よぶ
+            - term: 言う
+              match: to say
+              item: ja:word:言う:いう
+            - term: 観る
+              match: to watch
+              item: ja:word:観る:みる
   - key: ja-en:n5:gifts:ageru-morau
     type: grammar
     title: give and receive
@@ -220,3 +260,230 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:gifts:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 青い
+              match: blue
+              item: ja:word:青い:あおい
+            - term: 黄色い
+              match: yellow
+              item: ja:word:黄色い:きいろい
+            - term: 楽しい
+              match: fun
+              item: ja:word:楽しい:たのしい
+            - term: 黒い
+              match: black
+              item: ja:word:黒い:くろい
+            - term: 忙しい
+              match: busy
+              item: ja:word:忙しい:いそがしい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「友だちにかさをもらいました。」mean?
+          options:
+            - text: I gave a friend an umbrella.
+            - text: I got an umbrella from a friend.
+            - text: I lent a friend an umbrella.
+            - text: My friend lost an umbrella.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I give my mother flowers.”
+          options:
+            - text: 母に花をもらいます。
+            - text: 母が花をくれます。
+            - text: 母に花をあげます。
+            - text: 母を花にあげます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A shop worker politely shows you the way. What do they say?
+          options:
+            - text: どちらですか。
+            - text: ごめん。
+            - text: けっこうです。
+            - text: こちらへどうぞ。
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おもしろい
+              match: interesting, funny
+              item: ja:word:おもしろい:おもしろい
+            - term: 危ない
+              match: dangerous
+              item: ja:word:危ない:あぶない
+            - term: つまらない
+              match: boring
+              item: ja:word:つまらない:つまらない
+            - term: かわいい
+              match: cute
+              item: ja:word:かわいい:かわいい
+            - term: そうして
+              match: and then
+              item: ja:word:そうして:そうして
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: My older brother gave me a book.
+          before: あにが本を
+          after: 。
+          accept:
+            - text: くれました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The hospital is over that way (polite).
+          before: びょういんは
+          after: です。
+          accept:
+            - text: あちら
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Which way is the exit (polite)?
+          before: 出口は
+          after: ですか。
+          accept:
+            - text: どちら
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: でも
+              match: but
+              item: ja:word:でも:でも
+            - term: 次
+              match: next
+              item: ja:word:次:つぎ
+            - term: しかし
+              match: however
+              item: ja:word:しかし:しかし
+            - term: また
+              match: again
+              item: ja:word:また:また
+            - term: それから
+              match: after that
+              item: ja:word:それから:それから
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I will give my little brother a red hat.
+          before: おとうと
+          after: 赤いぼうしをあげます。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My aunt gave me a sweater.
+          answer:
+            text: おばさんがセーターをくれました。
+            tiles:
+              - surface: おばさん
+                base: おばさん
+                reading: おばさん
+              - surface: が
+                base: が
+                reading: が
+              - surface: セーター
+                base: セーター
+                reading: セーター
+                item: ja:word:セーター:セーター
+              - surface: を
+                base: を
+                reading: を
+              - surface: くれました
+                base: くれる
+                reading: くれました
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got a letter from my grandfather.
+          answer:
+            text: おじいさんにてがみをもらいました。
+            tiles:
+              - surface: おじいさん
+                base: おじいさん
+                reading: おじいさん
+              - surface: に
+                base: に
+                reading: に
+              - surface: てがみ
+                base: てがみ
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 先
+              match: ahead, previous
+              item: ja:word:先:さき
+            - term: 大勢
+              match: many people
+              item: ja:word:大勢:おおぜい
+            - term: ほんとう
+              match: truth, really
+              item: ja:word:ほんとう:ほんとう
+            - term: 後
+              match: after, later
+              item: ja:word:後:あと
+            - term: 毎日
+              match: every day
+              item: ja:word:毎日:まいにち
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “uncle”?
+          answerLanguage: target
+          accept:
+            - text: おじさん
+            - text: 伯父さん
+            - text: 叔父さん
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I got money, so I will buy shoes.
+          before: お金をもらいました
+          after: 、くつを買います。
+          accept:
+            - text: から

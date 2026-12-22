@@ -27,6 +27,26 @@ lessons:
       - ja:word:青い:あおい
       - ja:word:白:しろ
       - ja:word:白い:しろい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毎月
+              match: every month
+              item: ja:word:毎月:まいげつ
+            - term: 今月
+              match: this month
+              item: ja:word:今月:こんげつ
+            - term: 来月
+              match: next month
+              item: ja:word:来月:らいげつ
+            - term: 毎週
+              match: every week
+              item: ja:word:毎週:まいしゅう
+            - term: 先月
+              match: last month
+              item: ja:word:先月:せんげつ
   - key: ja-en:n5:describing:kanji-1
     type: kanji
     title: 'Kanji 白 名'
@@ -45,6 +65,26 @@ lessons:
       - ja:word:黄色い:きいろい
       - ja:word:茶色:ちゃいろ
       - ja:word:緑:みどり
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毎月
+              match: every month
+              item: ja:word:毎月:まいつき
+            - term: 姉
+              match: my older sister
+              item: ja:word:姉:あね
+            - term: 弟
+              match: younger brother
+              item: ja:word:弟:おとうと
+            - term: お兄さん
+              match: older brother
+              item: ja:word:お兄さん:おにいさん
+            - term: お姉さん
+              match: older sister
+              item: ja:word:お姉さん:おねえさん
   - key: ja-en:n5:describing:adjective-te
     type: grammar
     title: 'joining adjectives'
@@ -175,3 +215,247 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:describing:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お風呂
+              match: bath
+              item: ja:word:お風呂:おふろ
+            - term: テーブル
+              match: table
+              item: ja:word:テーブル:テーブル
+            - term: 冷蔵庫
+              match: refrigerator
+              item: ja:word:冷蔵庫:れいぞうこ
+            - term: シャワー
+              match: shower
+              item: ja:word:シャワー:シャワー
+            - term: ストーブ
+              match: heater
+              item: ja:word:ストーブ:ストーブ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「あの人は若くて、きれいです。」mean?
+          options:
+            - text: That person is young but not pretty.
+            - text: That person was young.
+            - text: That young person is quiet.
+            - text: That person is young and pretty.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The room is quiet and big.”
+          options:
+            - text: へやはしずかで、大きいです。
+            - text: へやはしずかくて、大きいです。
+            - text: へやはしずかな、大きいです。
+            - text: へやはしずかと、大きいです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which color is snow?
+          options:
+            - text: 黒
+            - text: 白
+            - text: 赤
+            - text: 緑
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 電気
+              match: electricity, light
+              item: ja:word:電気:でんき
+            - term: 洋服
+              match: Western clothes
+              item: ja:word:洋服:ようふく
+            - term: ふろ
+              match: bath
+              item: ja:word:ふろ:ふろ
+            - term: 服
+              match: clothes
+              item: ja:word:服:ふく
+            - term: 背広
+              match: business suit
+              item: ja:word:背広:せびろ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: This red sweater is cheap and warm.
+          before: この赤いセーターは
+          after: 、あたたかいです。
+          accept:
+            - text: やすくて
+            - text: 安くて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My younger brother is wearing a blue shirt.
+          before: おとうとは
+          after: シャツをきています。
+          accept:
+            - text: あおい
+            - text: 青い
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: My older sister is reading a letter.
+          before: あねはてがみを
+          after: います。
+          accept:
+            - text: よんで
+            - text: 読んで
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スカート
+              match: skirt
+              item: ja:word:スカート:スカート
+            - term: 靴
+              match: shoes
+              item: ja:word:靴:くつ
+            - term: ワイシャツ
+              match: dress shirt
+              item: ja:word:ワイシャツ:ワイシャツ
+            - term: ズボン
+              match: trousers
+              item: ja:word:ズボン:ズボン
+            - term: 上着
+              match: jacket
+              item: ja:word:上着:うわぎ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I write with a black pen.
+          before: くろいペン
+          after: 書きます。
+          accept:
+            - text: で
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My little sister has a yellow hat.
+          answer:
+            text: いもうとはきいろいぼうしをもっています。
+            tiles:
+              - surface: いもうと
+                base: いもうと
+                reading: いもうと
+                item: ja:word:妹:いもうと
+              - surface: は
+                base: は
+                reading: は
+              - surface: きいろい
+                base: きいろい
+                reading: きいろい
+                item: ja:word:黄色い:きいろい
+              - surface: ぼうし
+                base: ぼうし
+                reading: ぼうし
+                item: ja:word:帽子:ぼうし
+              - surface: を
+                base: を
+                reading: を
+              - surface: もって
+                base: もつ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: きいろ
+              base: きいろ
+              reading: きいろ
+              item: ja:word:黄色:きいろ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This town is old and famous.
+          answer:
+            text: このまちはふるくてゆうめいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: まち
+                base: まち
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: ふるくて
+                base: ふるい
+                reading: ふるくて
+                item: ja:word:古い:ふるい
+              - surface: ゆうめい
+                base: ゆうめい
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 熱い
+              match: hot (to touch)
+              item: ja:word:熱い:あつい
+            - term: 靴下
+              match: socks
+              item: ja:word:靴下:くつした
+            - term: 温い
+              match: lukewarm
+              item: ja:word:温い:ぬるい
+            - term: 来週
+              match: next week
+              item: ja:word:来週:らいしゅう
+            - term: 雪
+              match: snow
+              item: ja:word:雪:ゆき
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “siblings”?
+          answerLanguage: target
+          accept:
+            - text: きょうだい
+            - text: 兄弟
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: May I eat here?
+          before: ここで
+          after: もいいですか。
+          accept:
+            - text: たべて
+            - text: 食べて

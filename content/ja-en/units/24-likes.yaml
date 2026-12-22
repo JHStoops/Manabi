@@ -26,6 +26,26 @@ lessons:
       - ja:word:有名:ゆうめい
       - ja:word:賑やか:にぎやか
       - ja:word:静か:しずか
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: なる
+              match: to become
+              item: ja:word:なる:なる
+            - term: やる
+              match: to do
+              item: ja:word:やる:やる
+            - term: できる
+              match: to be able to do
+              item: ja:word:できる:できる
+            - term: 少し
+              match: a little
+              item: ja:word:少し:すこし
+            - term: 要る
+              match: to need
+              item: ja:word:要る:いる
   - key: ja-en:n5:likes:words-3
     type: vocabulary
     title: 'Words 3'
@@ -37,6 +57,26 @@ lessons:
       - ja:word:町:まち
       - ja:word:村:むら
       - ja:word:国:くに
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 昨夜
+              match: last night
+              item: ja:word:昨夜:ゆうべ
+            - term: 下手
+              match: bad at
+              item: ja:word:下手:へた
+            - term: 大切
+              match: important
+              item: ja:word:大切:たいせつ
+            - term: りっぱ
+              match: splendid
+              item: ja:word:りっぱ:りっぱ
+            - term: 便利
+              match: convenient
+              item: ja:word:便利:べんり
   - key: ja-en:n5:likes:kanji-1
     type: kanji
     title: 'Kanji 国'
@@ -325,3 +365,235 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:likes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大きい
+              match: big
+              item: ja:word:大きい:おおきい
+            - term: 低い
+              match: low
+              item: ja:word:低い:ひくい
+            - term: 暗い
+              match: dark
+              item: ja:word:暗い:くらい
+            - term: 小さい
+              match: small
+              item: ja:word:小さい:ちいさい
+            - term: 明るい
+              match: bright
+              item: ja:word:明るい:あかるい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「この町はしずかじゃありません。」mean?
+          options:
+            - text: This town is quiet.
+            - text: This town is not lively.
+            - text: This town is not quiet.
+            - text: This village is not quiet.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I like fruit.”
+          options:
+            - text: わたしはくだものをすきです。
+            - text: くだものはわたしがすきます。
+            - text: わたしはくだものがきらいです。
+            - text: わたしはくだものがすきです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “a famous park”?
+          options:
+            - text: ゆうめいなこうえん
+            - text: ゆうめいのこうえん
+            - text: ゆうめいこうえん
+            - text: ゆうめいいこうえん
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 小さな
+              match: small
+              item: ja:word:小さな:ちいさな
+            - term: 悪い
+              match: bad
+              item: ja:word:悪い:わるい
+            - term: 大きな
+              match: big
+              item: ja:word:大きな:おおきな
+            - term: いい
+              match: good
+              item: ja:word:いい:いい
+            - term: 若い
+              match: young
+              item: ja:word:若い:わかい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: This is a quiet village.
+          before: ここはしずか
+          after: むらです。
+          accept:
+            - text: な
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My older brother hates vegetables.
+          before: あにはやさい
+          after: きらいです。
+          accept:
+            - text: が
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The police box is next to the station.
+          before: こうばんはえきの
+          after: にあります。
+          accept:
+            - text: となり
+            - text: 隣
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たぶん
+              match: probably
+              item: ja:word:たぶん:たぶん
+            - term: とても
+              match: very
+              item: ja:word:とても:とても
+            - term: 難しい
+              match: difficult
+              item: ja:word:難しい:むずかしい
+            - term: ちょうど
+              match: exactly, just
+              item: ja:word:ちょうど:ちょうど
+            - term: 易しい
+              match: easy
+              item: ja:word:易しい:やさしい
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: The subway is convenient.
+          before: ちかてつは
+          after: です。
+          accept:
+            - text: べんり
+            - text: 便利
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is a pretty park.
+          answer:
+            text: きれいなこうえんです。
+            tiles:
+              - surface: きれい
+                base: きれい
+                reading: きれい
+                item: ja:word:きれい:きれい
+              - surface: な
+                base: な
+                reading: な
+              - surface: こうえん
+                base: こうえん
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I really like this town.
+          answer:
+            text: わたしはこのまちがだいすきです。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: まち
+                base: まち
+                reading: まち
+                item: ja:word:町:まち
+              - surface: が
+                base: が
+                reading: が
+              - surface: だいすき
+                base: だいすき
+                reading: だいすき
+                item: ja:word:大好き:だいすき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夜
+              match: night
+              item: ja:word:夜:よる
+            - term: たいへん
+              match: very, terribly
+              item: ja:word:たいへん:たいへん
+            - term: ちょっと
+              match: a little
+              item: ja:word:ちょっと:ちょっと
+            - term: あびる
+              match: to take (a shower)
+              item: ja:word:あびる:あびる
+            - term: たくさん
+              match: a lot
+              item: ja:word:たくさん:たくさん
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “famous”?
+          answerLanguage: target
+          accept:
+            - text: ゆうめい
+            - text: 有名
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: This coffee is not cheap.
+          before: このコーヒーは
+          after: です。
+          accept:
+            - text: やすくない
+            - text: 安くない

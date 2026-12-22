@@ -27,6 +27,26 @@ lessons:
       - ja:word:雑誌:ざっし
       - ja:word:新聞:しんぶん
       - ja:word:手紙:てがみ
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 六日
+              match: 6th of the month
+              item: ja:word:六日:むいか
+            - term: 三日
+              match: 3rd of the month
+              item: ja:word:三日:みっか
+            - term: 五日
+              match: 5th of the month
+              item: ja:word:五日:いつか
+            - term: 一日
+              match: one day
+              item: ja:word:一日:いちにち
+            - term: 四日
+              match: 4th of the month
+              item: ja:word:四日:よっか
   - key: ja-en:n5:right-now:words-3
     type: vocabulary
     title: 'Words 3'
@@ -38,6 +58,26 @@ lessons:
       - ja:word:写真:しゃしん
       - ja:word:話:はなし
       - ja:word:外国:がいこく
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 七日
+              match: 7th of the month
+              item: ja:word:七日:なのか
+            - term: 九日
+              match: 9th of the month
+              item: ja:word:九日:ここのか
+            - term: 二十日
+              match: 20th of the month
+              item: ja:word:二十日:はつか
+            - term: 八日
+              match: 8th of the month
+              item: ja:word:八日:ようか
+            - term: 十日
+              match: 10th of the month
+              item: ja:word:十日:とおか
   - key: ja-en:n5:right-now:kanji-1
     type: kanji
     title: 'Kanji 話 聞 書'
@@ -149,3 +189,248 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:right-now:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 切る
+              match: to cut
+              item: ja:word:切る:きる
+            - term: 引く
+              match: to pull
+              item: ja:word:引く:ひく
+            - term: 貼る
+              match: to stick, paste
+              item: ja:word:貼る:はる
+            - term: 押す
+              match: to push, press
+              item: ja:word:押す:おす
+            - term: 閉める
+              match: to close (something)
+              item: ja:word:閉める:しめる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「今、電話で話しています。」mean?
+          options:
+            - text: I am talking on the phone now.
+            - text: I talked on the phone.
+            - text: Please talk on the phone.
+            - text: I will buy a phone now.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am reading a newspaper.”
+          options:
+            - text: しんぶんをよみました。
+            - text: しんぶんをよんでいます。
+            - text: しんぶんをよんでください。
+            - text: しんぶんがよんでいます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you stick on an envelope?
+          options:
+            - text: 地図
+            - text: 雑誌
+            - text: 切手
+            - text: 灰皿
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 渡す
+              match: to hand over
+              item: ja:word:渡す:わたす
+            - term: 上げる
+              match: to raise, give
+              item: ja:word:上げる:あげる
+            - term: 返す
+              match: to give back
+              item: ja:word:返す:かえす
+            - term: 並ぶ
+              match: to stand in line
+              item: ja:word:並ぶ:ならぶ
+            - term: 傘
+              match: umbrella
+              item: ja:word:傘:かさ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I am writing a letter.
+          before: てがみを
+          after: います。
+          accept:
+            - text: かいて
+            - text: 書いて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Please listen to the teacher's talk.
+          before: 先生の話を
+          after: ください。
+          accept:
+            - text: きいて
+            - text: 聞いて
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I took a book out of my bag at the library.
+          before: としょかん
+          after: かばんから本を出しました。
+          accept:
+            - text: で
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 花瓶
+              match: flower vase
+              item: ja:word:花瓶:かびん
+            - term: どっち
+              match: which way
+              item: ja:word:どっち:どっち
+            - term: 花
+              match: flower
+              item: ja:word:花:はな
+            - term: 灰皿
+              match: ashtray
+              item: ja:word:灰皿:はいざら
+            - term: 財布
+              match: wallet
+              item: ja:word:財布:さいふ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: The weather was bad last month.
+          before: 先月は天気が
+          after: です。
+          accept:
+            - text: わるかった
+            - text: 悪かった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My friend is looking at a map.
+          answer:
+            text: 友達はちずを見ています。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: は
+                base: は
+                reading: は
+              - surface: ちず
+                base: ちず
+                reading: ちず
+                item: ja:word:地図:ちず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: みせて
+              base: みせる
+              reading: みせて
+              item: ja:word:見せる:みせる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please write your name on the postcard.
+          answer:
+            text: はがきになまえをかいてください。
+            tiles:
+              - surface: はがき
+                base: はがき
+                reading: はがき
+                item: ja:word:葉書:はがき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なまえ
+                base: なまえ
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: かいて
+                base: かく
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一日
+              match: 1st of the month
+              item: ja:word:一日:ついたち
+            - term: こんな
+              match: this kind of
+              item: ja:word:こんな:こんな
+            - term: いつ
+              match: when
+              item: ja:word:いつ:いつ
+            - term: 二日
+              match: 2nd of the month
+              item: ja:word:二日:ふつか
+            - term: どんな
+              match: what kind of
+              item: ja:word:どんな:どんな
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “photograph”?
+          answerLanguage: target
+          accept:
+            - text: しゃしん
+            - text: 写真
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: My parents live in a foreign country.
+          before: りょうしんは外国に
+          after: います。
+          accept:
+            - text: すんで
+            - text: 住んで

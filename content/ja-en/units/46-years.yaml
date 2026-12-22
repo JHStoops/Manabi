@@ -28,6 +28,26 @@ lessons:
       - ja:word:冬:ふゆ
       - ja:word:夏休み:なつやすみ
       - ja:word:休み:やすみ
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毎年
+              match: every year
+              item: ja:word:毎年:まいとし
+            - term: 今年
+              match: this year
+              item: ja:word:今年:ことし
+            - term: 来年
+              match: next year
+              item: ja:word:来年:らいねん
+            - term: 困る
+              match: to be in trouble
+              item: ja:word:困る:こまる
+            - term: 去年
+              match: last year
+              item: ja:word:去年:きょねん
   - key: ja-en:n5:years:kanji-1
     type: kanji
     title: 'Kanji 年'
@@ -156,3 +176,238 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:years:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 言葉
+              match: word, language
+              item: ja:word:言葉:ことば
+            - term: 辞書
+              match: dictionary
+              item: ja:word:辞書:じしょ
+            - term: 鉛筆
+              match: pencil
+              item: ja:word:鉛筆:えんぴつ
+            - term: 意味
+              match: meaning
+              item: ja:word:意味:いみ
+            - term: クラス
+              match: class (group)
+              item: ja:word:クラス:クラス
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「やすみは日曜日だけです。」mean?
+          options:
+            - text: Only Sunday is a day off.
+            - text: Sunday is not a day off.
+            - text: Every day but Sunday is a day off.
+            - text: The day off is Saturday and Sunday.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one comes after 春?
+          options:
+            - text: 冬
+            - text: 夏
+            - text: 秋
+            - text: 去年
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I only drank water.”
+          options:
+            - text: 水からのみました。
+            - text: 水ものみました。
+            - text: 水だけのみました。
+            - text: 水までのみました。
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 戸
+              match: door
+              item: ja:word:戸:と
+            - term: エレベーター
+              match: elevator
+              item: ja:word:エレベーター:エレベーター
+            - term: 字引
+              match: dictionary
+              item: ja:word:字引:じびき
+            - term: 門
+              match: gate
+              item: ja:word:門:もん
+            - term: お手洗い
+              match: restroom
+              item: ja:word:お手洗い:おてあらい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I want to go to Japan next year.
+          before: らいねん日本に
+          after: たいです。
+          accept:
+            - text: いき
+            - text: 行き
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: It was cold last winter.
+          before: きょねんのふゆは
+          after: です。
+          accept:
+            - text: さむかった
+            - text: 寒かった
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Only my younger brother came.
+          before: おとうと
+          after: 来ました。
+          accept:
+            - text: だけ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 病気
+              match: illness
+              item: ja:word:病気:びょうき
+            - term: 薬
+              match: medicine
+              item: ja:word:薬:くすり
+            - term: 家庭
+              match: household
+              item: ja:word:家庭:かてい
+            - term: 風邪
+              match: a cold
+              item: ja:word:風邪:かぜ
+            - term: トイレ
+              match: toilet
+              item: ja:word:トイレ:トイレ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I swim in the summer vacation.
+          before: なつやすみ
+          after: およぎます。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want a new watch.
+          answer:
+            text: あたらしいとけいがほしいです。
+            tiles:
+              - surface: あたらしい
+                base: あたらしい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: とけい
+                base: とけい
+                reading: とけい
+                item: ja:word:時計:とけい
+              - surface: が
+                base: が
+                reading: が
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is cool in autumn, so I like it.
+          answer:
+            text: あきはすずしいですからすきです。
+            tiles:
+              - surface: あき
+                base: あき
+                reading: あき
+                item: ja:word:秋:あき
+              - surface: は
+                base: は
+                reading: は
+              - surface: すずしい
+                base: すずしい
+                reading: すずしい
+                item: ja:word:涼しい:すずしい
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: すき
+                base: すき
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 死ぬ
+              match: to die
+              item: ja:word:死ぬ:しぬ
+            - term: 痛い
+              match: painful
+              item: ja:word:痛い:いたい
+            - term: 丈夫
+              match: strong, durable
+              item: ja:word:丈夫:じょうぶ
+            - term: 生まれる
+              match: to be born
+              item: ja:word:生まれる:うまれる
+            - term: 元気
+              match: healthy, lively
+              item: ja:word:元気:げんき
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “this year”?
+          answerLanguage: target
+          accept:
+            - text: ことし
+            - text: 今年
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: My older sister got married the year before last.
+          before: あねはおととしけっこん
+          after: 。
+          accept:
+            - text: しました

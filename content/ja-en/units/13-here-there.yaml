@@ -133,3 +133,199 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:here-there:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 何
+              match: what
+              item: ja:word:何:なん
+            - term: どれ
+              match: which one
+              item: ja:word:どれ:どれ
+            - term: どの
+              match: which (thing)
+              item: ja:word:どの:どの
+            - term: 自分
+              match: oneself
+              item: ja:word:自分:じぶん
+            - term: この
+              match: this (thing here)
+              item: ja:word:この:この
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「ここはだいどころです。」mean?
+          options:
+            - text: This is the entrance hall.
+            - text: Where is the kitchen?
+            - text: That is the garden.
+            - text: This is the kitchen.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You offer someone a seat. What do you say?
+          options:
+            - text: どうぞ。
+            - text: どうも。
+            - text: ごめん。
+            - text: おねがい。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Where is my umbrella?”
+          options:
+            - text: わたしのかさはどれですか。
+            - text: わたしのかさはどこですか。
+            - text: わたしのかさはそこです。
+            - text: だれのかさですか。
+          correct: 1
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: That building over there is a hospital.
+          before: あの
+          after: はびょういんです。
+          accept:
+            - text: たてもの
+            - text: 建物
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The garden is over there.
+          before: にわは
+          after: です。
+          accept:
+            - text: あそこ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: This is Dad's house.
+          before: ここはおとうさん
+          after: いえです。
+          accept:
+            - text: の
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 万年筆
+              match: fountain pen
+              item: ja:word:万年筆:まんねんひつ
+            - term: 机
+              match: desk
+              item: ja:word:机:つくえ
+            - term: ボールペン
+              match: ballpoint pen
+              item: ja:word:ボールペン:ボールペン
+            - term: 本棚
+              match: bookshelf
+              item: ja:word:本棚:ほんだな
+            - term: 紙
+              match: paper
+              item: ja:word:紙:かみ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Where is the entrance hall?
+          before: げんかんは
+          after: ですか。
+          accept:
+            - text: どこ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My house is here.
+          answer:
+            text: わたしのいえはここです。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: どこ
+              base: どこ
+              reading: どこ
+              item: ja:word:どこ:どこ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That building is a school.
+          answer:
+            text: そのたてものはがっこうです。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: たてもの
+                base: たてもの
+                reading: たてもの
+                item: ja:word:建物:たてもの
+              - surface: は
+                base: は
+                reading: は
+              - surface: がっこう
+                base: がっこう
+                reading: がっこう
+                item: ja:word:がっこう:がっこう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “everyone”?
+          answerLanguage: target
+          accept:
+            - text: みんな
+            - text: みなさん
+            - text: 皆さん
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one means “this apartment”?
+          options:
+            - text: これアパート
+            - text: このアパート
+            - text: ここアパート
+            - text: このはアパート
+          correct: 1
