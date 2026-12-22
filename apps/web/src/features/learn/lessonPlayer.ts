@@ -82,6 +82,14 @@ const cardDue = (session: PlayerSession | null, card: number, step: number) => {
   return next !== undefined && next.before <= step;
 };
 
+/** A unit or section test-out (FR-024, FR-259); a unit's challenge is none. */
+export const isTestOut = (session: PlayerSession): boolean =>
+  'sectionId' in session || ('unitId' in session && !('challenge' in session));
+
+/** FR-260: a test-out's answers so far, by exercise index; none for any other session. */
+export const savedAnswers = (session: PlayerSession): Record<string, CompletionResponse> =>
+  ('answers' in session && session.answers) || {};
+
 /** FR-134: how long "can't listen now" skips listening exercises. */
 export const LISTENING_SKIP_MS = 15 * 60_000;
 
@@ -220,6 +228,7 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
               teachingCards: [...action.session.teachingCards].sort((a, b) => a.before - b.before),
             }
           : action.session;
+      const saved = savedAnswers(action.session);
       return {
         ...initialPlayerState,
         canSpeak: state.canSpeak,
@@ -227,10 +236,11 @@ export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): P
         phase: 'intro',
         session,
         // FR-114: a resumed review skips exercises already answered (the server rejects a second answer).
+        // FR-260: a resumed test-out goes on after the answers the server kept.
         queue: action.session.exercises.flatMap((e, i) =>
-          'correct' in e && (e.correct !== null || e.skipped) ? [] : [i],
+          ('correct' in e && (e.correct !== null || e.skipped)) || saved[i] ? [] : [i],
         ),
-        responses: action.session.exercises.map(() => undefined),
+        responses: action.session.exercises.map((_, i) => saved[i]),
       };
     }
 

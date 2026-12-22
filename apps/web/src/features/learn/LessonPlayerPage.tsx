@@ -57,7 +57,13 @@ import { BoosterChip } from './BoosterChip';
 import { LessonResults } from './LessonResults';
 import { ReportAnswerButton } from './ReportAnswerButton';
 
-import { LISTENING_SKIP_MS, initialPlayerState, lessonPlayerReducer } from './lessonPlayer';
+import {
+  LISTENING_SKIP_MS,
+  initialPlayerState,
+  isTestOut,
+  lessonPlayerReducer,
+  savedAnswers,
+} from './lessonPlayer';
 import type { PlayerAction, PlayerCompletion, PlayerSession, PlayerState } from './lessonPlayer';
 
 // FR-071: Hanzi Writer loads only when a teaching card animates strokes (NFR-04 first load).
@@ -600,7 +606,8 @@ export default function LessonPlayerPage({
 
   // FR-257: "Next round" on the results loads the lesson's next session in place.
   const [playing, setPlaying] = useState(0);
-  // FR-050: starting again within 24 hours resumes the same server session; leaving keeps it.
+  // FR-050: starting again within 24 hours (a test-out: an hour, FR-260) resumes the same server
+  // session; leaving keeps it.
   useEffect(() => {
     let current = true;
     const params = { path: { id: unitId || lessonId } };
@@ -711,18 +718,17 @@ export default function LessonPlayerPage({
     let current = true;
     const params = { path: { id: String(session.id) } };
     // FR-058: a challenge completes like a lesson.
-    const done: Promise<PlayerCompletion> =
-      'sectionId' in session || ('unitId' in session && !('challenge' in session))
-        ? api.POST('/api/v1/test-out-sessions/{id}/complete', {
-            params,
-            body,
-            idempotencyKey: `test-out-session-${session.id}`,
-          })
-        : api.POST('/api/v1/lesson-sessions/{id}/complete', {
-            params,
-            body,
-            idempotencyKey: `lesson-session-${session.id}`,
-          });
+    const done: Promise<PlayerCompletion> = isTestOut(session)
+      ? api.POST('/api/v1/test-out-sessions/{id}/complete', {
+          params,
+          body,
+          idempotencyKey: `test-out-session-${session.id}`,
+        })
+      : api.POST('/api/v1/lesson-sessions/{id}/complete', {
+          params,
+          body,
+          idempotencyKey: `lesson-session-${session.id}`,
+        });
     done.then(
       (completion) => {
         if (!current) return;
@@ -736,6 +742,27 @@ export default function LessonPlayerPage({
       current = false;
     };
   }, [api, phase, error, session, responses, celebrate]);
+
+  // FR-260 (#456): each answer of a test-out is kept on the server as soon as it is final, so a
+  // refresh loses none. A save that fails is sent again with the next answer; completion sends
+  // every answer anyway, so a failure never stops the learner.
+  const testOutId =
+    session && isTestOut(session) && 'id' in session ? String(session.id) : undefined;
+  const keptAnswers = useRef(new Set<number>());
+  useEffect(() => {
+    if (!testOutId || !session) return;
+    const already = savedAnswers(session);
+    responses.forEach((body, index) => {
+      if (!body || already[index] || keptAnswers.current.has(index)) return;
+      keptAnswers.current.add(index);
+      api
+        .PUT('/api/v1/test-out-sessions/{id}/answers/{index}', {
+          params: { path: { id: testOutId, index } },
+          body,
+        })
+        .catch(() => keptAnswers.current.delete(index));
+    });
+  }, [api, testOutId, session, responses]);
 
   const exerciseIndex = state.queue[0];
   const exercise = exerciseIndex === undefined ? undefined : session?.exercises[exerciseIndex];
@@ -937,6 +964,12 @@ export default function LessonPlayerPage({
       ? (done.rounds ?? 0) - (done.roundsDone ?? 0)
       : 0;
 
+  // FR-260: a resumed test-out says how far the learner had come.
+  const answered = session ? session.exercises.length - state.queue.length : 0;
+  const resumedNote = answered > 0 && session && (
+    <p role="note">{t('testOut.resumed', { count: answered, total: session.exercises.length })}</p>
+  );
+
   let content;
   let actionLabel = t('player.next');
   if (error && phase !== 'completing' && phase !== 'answering') {
@@ -1112,9 +1145,10 @@ export default function LessonPlayerPage({
         <p>
           {t('testOut.intro', { count: session.exercises.length, pass: TEST_OUT_PASS_ACCURACY })}
         </p>
+        {resumedNote}
       </>
     );
-    actionLabel = t('player.start');
+    actionLabel = t(answered ? 'testOut.resume' : 'player.start');
   } else if (phase === 'intro' && session && 'sectionId' in session) {
     // FR-259: a section test-out also says how many units it covers.
     content = (
@@ -1127,9 +1161,10 @@ export default function LessonPlayerPage({
             pass: TEST_OUT_PASS_ACCURACY,
           })}
         </p>
+        {resumedNote}
       </>
     );
-    actionLabel = t('player.start');
+    actionLabel = t(answered ? 'testOut.resume' : 'player.start');
   } else if (phase === 'intro' && session && 'lessonTitle' in session && plugin) {
     // Product Spec section 4: the lesson's title, type and the items it will teach (a kanji has
     // two cards, one item).

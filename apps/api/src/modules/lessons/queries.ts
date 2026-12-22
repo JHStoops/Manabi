@@ -6,6 +6,7 @@ import type {
   ListeningState,
   LessonType,
   PracticeModeState,
+  CompletionResponse,
   SectionTestOutState,
   SentenceCredit,
   StoryState,
@@ -14,6 +15,7 @@ import type {
   TopicState,
   UnitChallengeState,
 } from '@manabi/core';
+import { TEST_OUT_RESUME_HOURS } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { insertReturning, query, queryOne } from '../../db/db';
 import type { ExerciseRow, ItemRow, SentenceRow } from '../content/rows';
@@ -134,7 +136,7 @@ export async function lockSectionSessions(db: Queryable, userId: number, section
   ]);
 }
 
-/** FR-259, FR-050: the learner's newest unexpired test-out of the section, kept 24 more hours. */
+/** FR-259, FR-260: the learner's newest unexpired test-out of the section, kept another hour. */
 export function resumeOpenSectionSession(
   db: Queryable,
   userId: number,
@@ -143,17 +145,17 @@ export function resumeOpenSectionSession(
   return queryOne<LessonSessionRow>(
     db,
     `UPDATE lesson_sessions
-        SET expires_at = now() + interval '24 hours', updated_at = now()
+        SET expires_at = now() + make_interval(hours => $3), updated_at = now()
       WHERE id = (SELECT id FROM lesson_sessions
                    WHERE user_id = $1 AND section_id = $2 AND expires_at > now()
                    ORDER BY id DESC
                    LIMIT 1)
       RETURNING *`,
-    [userId, sectionId],
+    [userId, sectionId, TEST_OUT_RESUME_HOURS],
   );
 }
 
-/** FR-259, FR-050: a new section test-out session, resumable for 24 hours. */
+/** FR-259, FR-260: a new section test-out session, resumable for `TEST_OUT_RESUME_HOURS`. */
 export function insertSectionSession(
   db: Queryable,
   userId: number,
@@ -163,9 +165,9 @@ export function insertSectionSession(
   return insertReturning<LessonSessionRow>(
     db,
     `INSERT INTO lesson_sessions (user_id, section_id, state, expires_at)
-     VALUES ($1, $2, $3, now() + interval '24 hours')
+     VALUES ($1, $2, $3, now() + make_interval(hours => $4))
      RETURNING *`,
-    [userId, sectionId, state],
+    [userId, sectionId, state, TEST_OUT_RESUME_HOURS],
   );
 }
 
@@ -191,42 +193,44 @@ export async function lockUnitSessions(db: Queryable, userId: number, unitId: nu
 }
 
 /**
- * FR-024, FR-057, FR-050: the learner's newest unexpired test-out (or, with `challenge`, unit
- * challenge) for the unit, kept 24 more hours. A challenge's state is marked `challenge`.
+ * FR-024, FR-057, FR-050, FR-260: the learner's newest unexpired test-out (or, with `challenge`,
+ * unit challenge) for the unit, kept `hours` more. A challenge's state is marked `challenge`.
  */
 export function resumeOpenUnitSession(
   db: Queryable,
   userId: number,
   unitId: number,
   challenge: boolean,
+  hours: number,
 ): Promise<LessonSessionRow | null> {
   return queryOne<LessonSessionRow>(
     db,
     `UPDATE lesson_sessions
-        SET expires_at = now() + interval '24 hours', updated_at = now()
+        SET expires_at = now() + make_interval(hours => $4), updated_at = now()
       WHERE id = (SELECT id FROM lesson_sessions
                    WHERE user_id = $1 AND unit_id = $2 AND expires_at > now()
                      AND (state ? 'challenge') = $3
                    ORDER BY id DESC
                    LIMIT 1)
       RETURNING *`,
-    [userId, unitId, challenge],
+    [userId, unitId, challenge, hours],
   );
 }
 
-/** FR-024, FR-057, FR-050: a new test-out or challenge session, resumable for 24 hours. */
+/** FR-024, FR-057, FR-050, FR-260: a new test-out or challenge session, resumable for `hours`. */
 export function insertUnitSession(
   db: Queryable,
   userId: number,
   unitId: number,
   state: TestOutState | UnitChallengeState,
+  hours: number,
 ): Promise<LessonSessionRow> {
   return insertReturning<LessonSessionRow>(
     db,
     `INSERT INTO lesson_sessions (user_id, unit_id, state, expires_at)
-     VALUES ($1, $2, $3, now() + interval '24 hours')
+     VALUES ($1, $2, $3, now() + make_interval(hours => $4))
      RETURNING *`,
-    [userId, unitId, state],
+    [userId, unitId, state, hours],
   );
 }
 
@@ -981,6 +985,29 @@ export function lockOwnSession(
       WHERE id = $1 AND user_id = $2
       FOR UPDATE`,
     [sessionId, userId],
+  );
+}
+
+/**
+ * FR-260: saves an answer of a test-out in progress and keeps the session another
+ * `TEST_OUT_RESUME_HOURS`. An answer already saved for the exercise stays.
+ */
+export async function saveTestOutAnswer(
+  db: Queryable,
+  sessionId: number,
+  index: number,
+  response: CompletionResponse,
+) {
+  await query(
+    db,
+    `UPDATE lesson_sessions
+        SET state = jsonb_set(state, '{answers}',
+                              jsonb_build_object($2::text, $3::jsonb)
+                                || COALESCE(state->'answers', '{}'::jsonb)),
+            expires_at = now() + make_interval(hours => $4),
+            updated_at = now()
+      WHERE id = $1`,
+    [sessionId, String(index), JSON.stringify(response), TEST_OUT_RESUME_HOURS],
   );
 }
 

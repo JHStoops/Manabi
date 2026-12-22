@@ -8,6 +8,7 @@ on desktop and mobile. These replace manual click-through checks of new screens.
 | `auth.setup.ts`            | Admin signs in                                                          | The only UI sign-in (NFR-12); all specs reuse its state       |
 | `smoke.spec.ts`            | App shell, tabs, keyboard, own origin                                   | NFR-60, IF-03                                                 |
 | `firstLesson.spec.ts`      | Invite to first lesson in under a minute                                | NFR-32, v1.0 checklist                                        |
+| `testOutResume.spec.ts`    | A refresh in a test-out keeps the answers                               | FR-260 (#456): the server and player must agree               |
 | `review.spec.ts`           | Items come due and move up a stage                                      | v1.0 checklist                                                |
 | `drawing.spec.ts`          | Draw a kanji with mouse and finger                                      | v1.0 checklist                                                |
 | `leaderboard.spec.ts`      | Weekly XP, opt-out                                                      | v1.0 checklist                                                |

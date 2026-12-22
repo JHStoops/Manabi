@@ -1,6 +1,8 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
+import { z } from 'zod';
 import {
   apiErrorSchema,
+  completionResponseSchema,
   drillSessionSchema,
   emptyBodySchema,
   emptyQuerySchema,
@@ -11,6 +13,7 @@ import {
   lessonSessionIdParamsSchema,
   lessonSessionSchema,
   libraryItemKeyParamsSchema,
+  testOutAnswerParamsSchema,
   testOutCompletionRequestSchema,
   sectionIdParamsSchema,
   sectionTestOutSessionSchema,
@@ -107,7 +110,8 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         summary: 'Start a unit test-out, or resume the unexpired one',
         description:
           "20 exercises drawn from the unit's items. Offered for an open unit that is not " +
-          'finished. A session is kept for 24 hours; starting again within that time returns it.',
+          'finished. A session is kept for an hour after the last answer; starting again within ' +
+          'that time returns it with the answers saved so far.',
         tags: ['lessons'],
         querystring: emptyQuerySchema,
         params: unitIdParamsSchema,
@@ -138,8 +142,9 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         summary: 'Start a section test-out, or resume the unexpired one',
         description:
           "40 exercises drawn from the items of the section's units that are not finished. " +
-          'Offered for an open section with at least two such units. A session is kept for 24 ' +
-          'hours; starting again within that time returns it.',
+          'Offered for an open section with at least two such units. A session is kept for an ' +
+          'hour after the last answer; starting again within that time returns it with the ' +
+          'answers saved so far.',
         tags: ['lessons'],
         querystring: emptyQuerySchema,
         params: sectionIdParamsSchema,
@@ -162,6 +167,35 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
         app.config.challengeMinSentences,
       ),
   );
+  // FR-260
+  app.put(
+    '/test-out-sessions/:id/answers/:index',
+    {
+      schema: {
+        summary: 'Save one answer of a unit or section test-out in progress',
+        description:
+          'Keeps the response to the exercise at this index, so starting the test-out again ' +
+          'resumes after it. The first response saved for an exercise counts; a later one ' +
+          'changes nothing.',
+        tags: ['lessons'],
+        querystring: emptyQuerySchema,
+        params: testOutAnswerParamsSchema,
+        body: completionResponseSchema,
+        response: {
+          204: z.null(),
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          403: apiErrorSchema,
+          404: apiErrorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id, index } = request.params;
+      await lessons.saveTestOutAnswer(app.db, scopedUserId(request), id, index, request.body);
+      return reply.status(204).send(null);
+    },
+  );
   // FR-024, FR-259, FR-021, FR-052, FR-053, NFR-20
   app.post(
     '/test-out-sessions/:id/complete',
@@ -169,7 +203,8 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: {
         summary: 'Complete a unit or section test-out',
         description:
-          'Re-grades the responses on the server. At 85% or better the unit, or each unit the ' +
+          'Re-grades the responses on the server; an answer saved while playing counts over the ' +
+          'one sent here. At 85% or better the unit, or each unit the ' +
           'section test-out covered, is finished and test-out XP is earned, in one transaction. A retry with the same Idempotency-Key returns ' +
           'the first response.',
         tags: ['lessons'],

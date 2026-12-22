@@ -88,7 +88,11 @@ function show(
   ),
   entry: string | { pathname: string; search?: string; state: unknown } = '/lesson/3',
 ) {
-  const api = { POST: post, GET: jest.fn(() => Promise.resolve({ settings: {} })) };
+  const api = {
+    POST: post,
+    GET: jest.fn(() => Promise.resolve({ settings: {} })),
+    PUT: jest.fn(() => Promise.resolve()),
+  };
   render(
     <ApiContext.Provider value={api as unknown as ApiClient}>
       <AppThemeProvider>
@@ -975,6 +979,58 @@ describe('LessonPlayerPage test-out', () => {
     await play(false);
     expect(screen.getByRole('heading', { name: /you need 85% to pass/ })).toBeTruthy();
     expect(screen.getByText('Accuracy 80%')).toBeTruthy();
+  });
+
+  it('saves each answer once, as it becomes final (FR-260)', async () => {
+    const api = await play(true);
+    expect(api.PUT.mock.calls).toEqual(
+      testOut.exercises.map((_, index) => [
+        '/api/v1/test-out-sessions/{id}/answers/{index}',
+        { params: { path: { id: '9', index } }, body: { attempts: [`t${index}`] } },
+      ]),
+    );
+  });
+
+  it('goes on after the answers the server kept, and completes with them (FR-260)', async () => {
+    const answers = Object.fromEntries(
+      Array.from({ length: 18 }, (_, i) => [i, { attempts: [i === 3 ? 'no' : `t${i}`] }]),
+    );
+    const api = show(
+      jest.fn((path: string) =>
+        Promise.resolve(
+          path === '/api/v1/units/{id}/test-out'
+            ? { ...testOut, answers }
+            : {
+                unitId: 5,
+                passed: true,
+                accuracy: 95,
+                totalXp: 30,
+                level: 1,
+                xpEarned: 30,
+                path: {},
+              },
+        ),
+      ),
+      '/unit/5/test-out',
+    );
+    expect(
+      await screen.findByText('You have answered 18 of 20. Your answers are saved.'),
+    ).toBeTruthy();
+    fireEvent.click(button('Continue'));
+    for (const i of [18, 19]) {
+      await answer(`t${i}`);
+      fireEvent.click(button('Continue'));
+    }
+    await screen.findByRole('link', { name: 'Done' });
+    expect(api.PUT).toHaveBeenCalledTimes(2);
+    expect(api.POST).toHaveBeenLastCalledWith(
+      '/api/v1/test-out-sessions/{id}/complete',
+      expect.objectContaining({
+        body: {
+          responses: [...Object.values(answers), { attempts: ['t18'] }, { attempts: ['t19'] }],
+        },
+      }),
+    );
   });
 });
 

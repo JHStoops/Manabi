@@ -7092,7 +7092,7 @@
       "post": {
         "summary": "Start a unit test-out, or resume the unexpired one",
         "tags": ["lessons"],
-        "description": "20 exercises drawn from the unit's items. Offered for an open unit that is not finished. A session is kept for 24 hours; starting again within that time returns it.",
+        "description": "20 exercises drawn from the unit's items. Offered for an open unit that is not finished. A session is kept for an hour after the last answer; starting again within that time returns it with the answers saved so far.",
         "requestBody": {
           "required": true,
           "content": {
@@ -7117,6 +7117,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "exercises": {
                       "minItems": 20,
                       "maxItems": 20,
@@ -7387,7 +7413,7 @@
       "post": {
         "summary": "Start a section test-out, or resume the unexpired one",
         "tags": ["lessons"],
-        "description": "40 exercises drawn from the items of the section's units that are not finished. Offered for an open section with at least two such units. A session is kept for 24 hours; starting again within that time returns it.",
+        "description": "40 exercises drawn from the items of the section's units that are not finished. Offered for an open section with at least two such units. A session is kept for an hour after the last answer; starting again within that time returns it with the answers saved so far.",
         "requestBody": {
           "required": true,
           "content": {
@@ -7412,6 +7438,32 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "answers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "attempts": {
+                                "minItems": 1,
+                                "maxItems": 2,
+                                "type": "array",
+                                "items": {}
+                              }
+                            },
+                            "required": ["attempts"],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                            "required": ["skipped"],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
                     "unitIds": {
                       "minItems": 1,
                       "type": "array",
@@ -7689,11 +7741,226 @@
         }
       }
     },
+    "/api/v1/test-out-sessions/{id}/answers/{index}": {
+      "put": {
+        "summary": "Save one answer of a unit or section test-out in progress",
+        "tags": ["lessons"],
+        "description": "Keeps the response to the exercise at this index, so starting the test-out again resumes after it. The first response saved for an exercise counts; a later one changes nothing.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "attempts": { "minItems": 1, "maxItems": 2, "type": "array", "items": {} }
+                    },
+                    "required": ["attempts"]
+                  },
+                  {
+                    "type": "object",
+                    "properties": { "skipped": { "type": "boolean", "enum": [true] } },
+                    "required": ["skipped"],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": { "type": "string", "pattern": "^[1-9][0-9]{0,15}$" },
+            "in": "path",
+            "name": "id",
+            "required": true
+          },
+          {
+            "schema": { "type": "integer", "minimum": 0, "maximum": 39 },
+            "in": "path",
+            "name": "index",
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": { "type": "string", "nullable": true, "enum": [null] }
+              }
+            }
+          },
+          "400": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "bad_request",
+                            "validation_failed",
+                            "unauthenticated",
+                            "password_change_required",
+                            "forbidden",
+                            "not_found",
+                            "conflict",
+                            "idempotency_conflict",
+                            "payload_too_large",
+                            "rate_limited",
+                            "internal_error",
+                            "service_unavailable"
+                          ]
+                        },
+                        "message": { "type": "string", "minLength": 1 },
+                        "details": {}
+                      },
+                      "required": ["code", "message"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["error"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/test-out-sessions/{id}/complete": {
       "post": {
         "summary": "Complete a unit or section test-out",
         "tags": ["lessons"],
-        "description": "Re-grades the responses on the server. At 85% or better the unit, or each unit the section test-out covered, is finished and test-out XP is earned, in one transaction. A retry with the same Idempotency-Key returns the first response.",
+        "description": "Re-grades the responses on the server; an answer saved while playing counts over the one sent here. At 85% or better the unit, or each unit the section test-out covered, is finished and test-out XP is earned, in one transaction. A retry with the same Idempotency-Key returns the first response.",
         "requestBody": {
           "required": true,
           "content": {

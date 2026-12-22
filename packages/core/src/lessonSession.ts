@@ -408,8 +408,18 @@ export const SECTION_TEST_OUT_EXERCISES = 40;
 /** `/units/:id/...`. */
 export const unitIdParamsSchema = z.object({ id: idParamSchema });
 
+/** FR-260: how long an unfinished test-out is kept after the learner last started or answered. */
+export const TEST_OUT_RESUME_HOURS = 1;
+
+/**
+ * FR-260 (#456): the answers checked so far, by exercise index: each exercise's response as
+ * completion takes it. The first one saved for an exercise counts; it is never replaced.
+ */
+const testOutAnswersSchema = z.record(z.string().regex(/^\d+$/), completionResponseSchema);
+
 /** What `lesson_sessions.state` holds for a test-out: exercises only, no teaching cards. */
 export const testOutStateSchema = z.object({
+  answers: testOutAnswersSchema.optional(),
   exercises: z.array(sessionExerciseSchema).length(TEST_OUT_EXERCISES),
 });
 export type TestOutState = z.infer<typeof testOutStateSchema>;
@@ -427,6 +437,7 @@ export type TestOutSession = z.infer<typeof testOutSessionSchema>;
 
 /** FR-259: a section test-out's state also names the units it tests, which a pass completes. */
 export const sectionTestOutStateSchema = z.object({
+  answers: testOutAnswersSchema.optional(),
   unitIds: z.array(idSchema).min(1),
   exercises: z.array(sessionExerciseSchema).length(SECTION_TEST_OUT_EXERCISES),
 });
@@ -457,6 +468,16 @@ export const testOutCompletionRequestSchema = z.object({
     .max(SECTION_TEST_OUT_EXERCISES),
 });
 export type TestOutCompletionRequest = z.infer<typeof testOutCompletionRequestSchema>;
+
+/** FR-260: `/test-out-sessions/:id/answers/:index`, one exercise of a test-out in progress. */
+export const testOutAnswerParamsSchema = z.object({
+  id: idParamSchema,
+  index: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(SECTION_TEST_OUT_EXERCISES - 1),
+});
 
 /** FR-024: the result of a test-out; a pass completes the unit and earns test-out XP. */
 export const testOutCompletionSchema = lessonCompletionSchema.omit({ lessonId: true }).extend({
