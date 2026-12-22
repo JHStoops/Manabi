@@ -53,6 +53,8 @@ const surfaces = (tiles: readonly Tile[]) => tiles.map((t) => t.surface).join(' 
 export const spanish: LanguagePlugin = {
   code: 'es',
   name: 'Spanish',
+  // The civil flag, without the coat of arms.
+  flag: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><path fill="#aa151b" d="M0 0h900v600H0z"/><path fill="#f1bf00" d="M0 150h900v300H0z"/></svg>',
   scripts: [{ id: 'latin', readingsAbove: false }],
   features: {
     characterStudy: false,

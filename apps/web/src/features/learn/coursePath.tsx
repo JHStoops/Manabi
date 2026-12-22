@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useReducer } from 'react';
 import type { Dispatch, ReactNode } from 'react';
 import type { CourseListEntry, CoursePath, UserStats } from '@manabi/core';
-import { useApi } from '../../state/session';
+import { useApi, useSettings } from '../../state/session';
 
 /** FR-020, FR-023: the learner's courses and the active course's path, a cache of the API. */
 export interface CoursePathState {
@@ -92,7 +92,19 @@ export function CoursePathProvider({ children }: { children: ReactNode }) {
     };
   }, [api]);
 
-  const { activeId } = state;
+  const { activeId, courses } = state;
+
+  // FR-261: follows a switch made in the side rail's selector.
+  const { activeCourseId } = useSettings();
+  const loaded = courses !== null;
+  useEffect(() => {
+    if (activeCourseId === null || activeCourseId === activeId) return;
+    if (courses?.some((c) => c.id === activeCourseId)) {
+      dispatch({ type: 'activated', courseId: activeCourseId });
+    }
+    // Only when the session's course changes: a switch on this page changes activeId first.
+  }, [activeCourseId, loaded]);
+
   useEffect(() => {
     if (activeId === null) return;
     let current = true;

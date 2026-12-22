@@ -272,6 +272,11 @@ export interface LanguagePlugin {
   code: string;
   /** Human-readable name, e.g. "Japanese". */
   name: string;
+  /**
+   * FR-261 (#447): the flag shown beside the language in the course selector, as the text of an
+   * SVG image (3:2). An image, because Windows draws flag emoji as two letters.
+   */
+  flag: string;
   /** Writing systems used, and whether each has readings shown above text. */
   scripts: readonly ScriptInfo[];
   /** Optional features this language supports (FR-241). */

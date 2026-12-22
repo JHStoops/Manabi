@@ -49,4 +49,17 @@ test('stub second language lesson', async ({ page }, testInfo) => {
   await expect(page.getByText('Light or dark')).toBeVisible();
   await expect(page.getByText('Furigana')).toHaveCount(0);
   await expect(page.getByText('Drawing exercises')).toHaveCount(0);
+
+  // FR-261 (#447): from 768 px the side rail switches the course; below, the Learn tab does.
+  await nav.getByRole('link', { name: 'Learn' }).click();
+  await page.getByRole('button', { name: 'Enroll in Japanese for English speakers' }).click();
+  const title = (name: string) => page.getByRole('heading', { level: 1, name });
+  await expect(title('Japanese for English speakers')).toBeVisible();
+  if (testInfo.project.name === 'desktop') {
+    await nav.getByRole('button', { name: 'Japanese' }).click();
+    await nav.getByRole('button', { name: 'Spanish' }).click();
+  } else {
+    await page.getByLabel('Course').selectOption({ label: 'Spanish for English speakers' });
+  }
+  await expect(title('Spanish for English speakers')).toBeVisible();
 });

@@ -73,6 +73,7 @@ Adding a language means writing one plugin package and one content pack; core, A
 | `teachingCard(item, sectionLevel, card?)` | What an item's teaching card shows: the item, its reading and its meaning, each null when there is none (Japanese: romaji only in the kana section). `card.facet` asks for a kanji's meaning card or its reading card (Product Spec section 5) |
 | `generators` | Functions that build exercises of each type from an item and its course context |
 | `reviewFacets(itemType, item?)` | Which facets an item is reviewed on (meaning, reading, listening), each with the exercise types that review it; given an item, only the facets that item has (a word written only in kana has no reading facet) |
+| `flag` | The flag shown beside the language in the course selector, as SVG text (FR-261) |
 | `ttsVoice` | Provider, voice id, any provider language option, the locale for the device-voice fallback, and which text to send (reading or written form) (Japanese: Kokoro, `jf_alpha`, `lang_code` `j`, `ja-JP`, always the kana reading) |
 | `lookupKeys(tiles)` | FR-093: the item keys a run of tiles may be filed under, most likely first: one tile by its base form, several by their surfaces joined (Japanese: `ja:word:<written>:<reading>`); a key ending in `:` stands for every key it starts (Japanese: single tiles only); empty for text not in the language |
 | `phrases(tiles, known)` | FR-093: the text's phrases, left to right, each the longest run of 2 or more tiles one of whose lookup keys is known (Japanese: up to 6 tiles), so a phrase beats its words |

@@ -245,6 +245,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-258 | Show one section of the path at a time: the one the learner is working on (the first not completed, or the last of a completed course) opens by default and the others show only their title. The learner can open any section, also a locked or finished one; the choice lasts while they stay signed in and the page is open, until they move on to another section | PR-1 | v1.0 |
 | FR-259 | Offer a section test-out of 40 exercises for an open section with at least two units not finished: it draws on the items of every such unit, and 85% or better completes them all as a unit test-out would (FR-021, FR-024), for one award of XP; below that nothing changes. The server decides the result, in one transaction | PR-5 | v1.0 |
 | FR-260 | Keep a unit or section test-out in progress on the server, with every answer checked so far, for one hour after the learner last opened it or answered; reopening it within that time goes on with the exercises not answered yet, after it a new one starts. The first answer saved for an exercise is the one graded on completion | PR-5 | v1.0 |
+| FR-261 | Show, at the top of the side rail, a selector with the active course's language and its flag that lists the learner's enrolled courses and switches the active one; the flag comes from the language plugin. Below 768 px the Learn tab offers the switch | PR-80 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -395,7 +396,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-74 | Content editor | FR-022, FR-049, FR-220 to FR-225, FR-228, FR-229, FR-234, FR-237, FR-238, FR-059 |
 | PR-75 | Dataset importer | FR-226, FR-230, FR-233 to FR-239, DR-11, DR-12, DR-13, NFR-62 |
 | PR-76 | Export and delete | FR-008, DR-07, DR-10 |
-| PR-80 | Languages as packs and plugins | FR-023, FR-227, FR-240, FR-242, FR-244, FR-256 |
+| PR-80 | Languages as packs and plugins | FR-023, FR-227, FR-240, FR-242, FR-244, FR-256, FR-261 |
 | PR-81 | Script features per language | FR-241 |
 | PR-82 | Translatable interface | FR-243 |
 | PR-83 | Responsive, installable | IF-01, IF-02, IF-12, NFR-40 |
