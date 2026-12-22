@@ -1,0 +1,1211 @@
+# N2 unit 57 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:machines
+section: ja-en:n2-4
+title: How machines work
+status: published
+lessons:
+  - key: ja-en:n2:machines:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:器具:きぐ
+      - ja:word:性能:せいのう
+      - ja:word:整備:せいび
+      - ja:word:調整:ちょうせい
+      - ja:word:調節:ちょうせつ
+      - ja:word:ナンバー:ナンバー
+      - ja:word:バック:バック
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 自衛
+              match: self-defense
+              item: ja:word:自衛:じえい
+            - term: 基地
+              match: base (military)
+              item: ja:word:基地:きち
+            - term: 対立
+              match: opposition, conflict
+              item: ja:word:対立:たいりつ
+            - term: 友好
+              match: friendship
+              item: ja:word:友好:ゆうこう
+            - term: 統一
+              match: unity
+              item: ja:word:統一:とういつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生存
+              match: survival
+              item: ja:word:生存:せいぞん
+            - term: 災難
+              match: disaster, misfortune
+              item: ja:word:災難:さいなん
+            - term: 亡くす
+              match: to lose (someone)
+              item: ja:word:亡くす:なくす
+            - term: 強化
+              match: strengthening
+              item: ja:word:強化:きょうか
+            - term: 前兆
+              match: omen, sign
+              item: ja:word:前兆:ぜんちょう
+  - key: ja-en:n2:machines:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:シャッター:シャッター
+      - ja:word:レンズ:レンズ
+      - ja:word:ダイヤル:ダイヤル
+      - ja:word:受話器:じゅわき
+      - ja:word:スタート:スタート
+      - ja:word:ストップ:ストップ
+      - ja:word:クーラー:クーラー
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 解放
+              match: setting free
+              item: ja:word:解放:かいほう
+            - term: 退く
+              match: to step aside
+              item: ja:word:退く:どく
+            - term: 連合
+              match: union, alliance
+              item: ja:word:連合:れんごう
+            - term: 争う
+              match: to fight, to compete
+              item: ja:word:争う:あらそう
+            - term: 迫る
+              match: to draw near, to press
+              item: ja:word:迫る:せまる
+  - key: ja-en:n2:machines:you-ni-dekite-iru
+    type: grammar
+    title: 'Is built to: ようにできている'
+    status: published
+    items:
+      - ja:grammar:you-ni-dekite-iru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This door is built to close by itself.”?
+          options:
+            - text: このドアは一人で閉まるそうにできている。
+            - text: このドアは一人で閉まるようにできている。
+            - text: このドアは一人で閉まってようにできている。
+            - text: このドアは一人で閉まりようにできている。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The bag is made so that water does not get in.”?
+          options:
+            - text: かばんは水が入らないようにできている。
+            - text: かばんは水が入らないそうにできている。
+            - text: かばんは水が入らなくようにできている。
+            - text: かばんは水が入らないようをできている。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “People are made so that they get sleepy at night.”?
+          options:
+            - text: 人は夜眠いなるようにできている。
+            - text: 人は夜眠くなるようにできている。
+            - text: 人は夜眠くなりようにできている。
+            - text: 人は夜眠くなったようにできた。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「このいすは子供が座れるようにできている。」mean?
+          options:
+            - text: This chair is built so that a child can sit on it.
+            - text: A child made this chair.
+            - text: This chair was broken by a child.
+            - text: No child can sit on this chair.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この箱は簡単に開かないようにできている。」mean?
+          options:
+            - text: This box is made so that it does not open easily.
+            - text: This box was not made well.
+            - text: This box opens easily.
+            - text: This box was made in an easy way.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「世の中はうまくいかないようにできている。」mean?
+          options:
+            - text: The world was made well.
+            - text: The world is made so that things do not go well.
+            - text: The world goes well if you try.
+            - text: Nobody can make a world.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it talk about?
+          options:
+            - text: how something is made or designed
+            - text: who bought something
+            - text: when something was lost
+            - text: why someone is late
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form comes before ようにできている?
+          options:
+            - text: the て-form
+            - text: the た-form only
+            - text: the dictionary form or the ない-form
+            - text: the ます-stem
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「泳げるようになった」different?
+          options:
+            - text: It means “is built to swim”.
+            - text: It means “it looks like swimming”.
+            - text: It is the same pattern.
+            - text: It means “became able to swim”.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A pen writes under water. How do you say so?
+          options:
+            - text: 水の中でも書けるはずがない。
+            - text: 水の中でも書けたらいいのに。
+            - text: 水の中でも書けないばかりだ。
+            - text: 水の中でも書けるようにできている。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The watch is built not to stop. (use 止まる)
+          before: この時計は
+          after: ようにできている。
+          accept:
+            - text: 止まらない
+            - text: とまらない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This house is built to stand up to earthquakes. (use 倒れる)
+          before: この家は地震でも
+          after: ようにできている。
+          accept:
+            - text: 倒れない
+            - text: たおれない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The machine is made to stop at night. (use 止まる)
+          before: 機械は夜
+          after: ようにできている。
+          accept:
+            - text: 止まる
+            - text: とまる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The shoes are made to be easy to run in.
+          before: この靴は走りやすい
+          after: 。
+          accept:
+            - text: ようにできている
+            - text: ように出来ている
+            - text: ようにできています
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This cup is made so that it does not fall over. (use 倒れる)
+          before: このコップは
+          after: ようにできている。
+          accept:
+            - text: 倒れない
+            - text: たおれない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The book is made for children to be able to read. (use 読める)
+          before: この本は子供でも
+          after: ようにできている。
+          accept:
+            - text: 読める
+            - text: よめる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The bed is made to be folded. (use 折りたためる or 小さくなる)
+          before: このベッドは
+          after: ようにできている。
+          accept:
+            - text: 小さくなる
+            - text: ちいさくなる
+            - text: 折りたためる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Birds are made to be able to fly. (use 飛べる)
+          before: 鳥は
+          after: ようにできている。
+          accept:
+            - text: 飛べる
+            - text: とべる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The door is made so that it does not open.
+          answer:
+            text: ドアは開かないようにできている。
+            tiles:
+              - surface: ドア
+                base: ドア
+                reading: どあ
+                item: ja:word:ドア:ドア
+              - surface: は
+                base: は
+                reading: は
+              - surface: 開かない
+                base: 開く
+                reading: ひらかない
+                item: ja:word:開く:あく
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: できている
+                base: できる
+                reading: できている
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This car is made to run on electricity.
+          answer:
+            text: この車は電気で走るようにできている。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 電気
+                base: 電気
+                reading: でんき
+                item: ja:word:電気:でんき
+              - surface: で
+                base: で
+                reading: で
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: できている
+                base: できる
+                reading: できている
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The light is made to go on at night.
+          answer:
+            text: 電気は夜になるとつくようにできている。
+            tiles:
+              - surface: 電気
+                base: 電気
+                reading: でんき
+                item: ja:word:電気:でんき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夜
+                base: 夜
+                reading: よる
+                item: ja:word:夜:よる
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: つく
+                base: つく
+                reading: つく
+                item: ja:word:着く:つく
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: できている
+                base: できる
+                reading: できている
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bottle is made not to break.
+          answer:
+            text: 瓶は割れないようにできている。
+            tiles:
+              - surface: 瓶
+                base: 瓶
+                reading: びん
+                item: ja:word:瓶:びん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 割れない
+                base: 割れる
+                reading: われない
+                item: ja:word:割れる:われる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: できている
+                base: できる
+                reading: できている
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The body is made to get better by sleeping.
+          answer:
+            text: 体は寝ると治るようにできている。
+            tiles:
+              - surface: 体
+                base: 体
+                reading: からだ
+                item: ja:word:体:からだ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 治る
+                base: 治る
+                reading: なおる
+                item: ja:word:治る:なおる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: できている
+                base: できる
+                reading: できている
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:machines:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:モノレール:モノレール
+      - ja:word:ヘリコプター:ヘリコプター
+      - ja:word:造船:ぞうせん
+      - ja:word:人造:じんぞう
+      - ja:word:実用:じつよう
+      - ja:word:つなげる:つなげる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き返す
+              match: to turn back
+              item: ja:word:引き返す:ひきかえす
+            - term: 倉庫
+              match: warehouse
+              item: ja:word:倉庫:そうこ
+            - term: 飢饉
+              match: famine
+              item: ja:word:飢饉:ききん
+            - term: 動作
+              match: movement, action
+              item: ja:word:動作:どうさ
+            - term: 人命
+              match: human life
+              item: ja:word:人命:じんめい
+  - key: ja-en:n2:machines:kanji-1
+    type: kanji
+    title: Kanji 丸 城 訓 塗
+    status: published
+    items:
+      - ja:kanji:丸
+      - ja:kanji:城
+      - ja:kanji:訓
+      - ja:kanji:塗
+  - key: ja-en:n2:machines:mono-ga-aru
+    type: grammar
+    title: 'There is something about: ものがある'
+    status: published
+    items:
+      - ja:grammar:mono-ga-aru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is something sad about that song.”?
+          options:
+            - text: あの歌には悲しくものがある。
+            - text: あの歌には悲しいのがものだ。
+            - text: あの歌には悲しいものがある。
+            - text: あの歌には悲しいものをある。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is quite hard to get up at five every day.”?
+          options:
+            - text: 毎日五時に起きるのは、つらいものがある。
+            - text: 毎日五時に起きるのは、つらくものがある。
+            - text: 毎日五時に起きるのは、つらいものがいる。
+            - text: 毎日五時に起きるのは、つらいものではある。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Their growth is really surprising.”?
+          options:
+            - text: 彼の成長には驚くものがある。
+            - text: 彼の成長には驚きものがある。
+            - text: 彼の成長には驚いてものがある。
+            - text: 彼の成長には驚くものをある。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼の絵には人の心を動かすものがある。」mean?
+          options:
+            - text: They paint people who move.
+            - text: They have moved the pictures.
+            - text: People do not like their pictures.
+            - text: There is something about their pictures that moves people.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この町にはどこか懐かしいものがある。」mean?
+          options:
+            - text: There is an old thing somewhere in this town.
+            - text: I left something in this town.
+            - text: I have never been to this town.
+            - text: There is something about this town that takes me back.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「一人で全部やるのは、無理なものがある。」mean?
+          options:
+            - text: One person has done it all.
+            - text: There is something impossible about doing it all alone.
+            - text: You can do it all alone if you try.
+            - text: There is one thing that you cannot do.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ものがある express?
+          options:
+            - text: that a thing lies on the table
+            - text: a strong impression that the speaker gets
+            - text: a rule
+            - text: a plan
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between a な-adjective and ものがある?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: に
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「机の上に赤いものがある」different?
+          options:
+            - text: It says that red has something about it.
+            - text: It says that a red thing is there.
+            - text: It says that a desk is red.
+            - text: It is the same pattern.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You hear a child play the violin very well. What do you say?
+          options:
+            - text: あの子の音には、すばらしいものか。
+            - text: あの子の音には、すばらしいものの。
+            - text: あの子の音には、すばらしいものがある。
+            - text: あの子の音には、すばらしいもので。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is something scary about their eyes. (use 怖い)
+          before: 彼の目には
+          after: ものがある。
+          accept:
+            - text: 怖い
+            - text: こわい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is something strange about this story. (use 不思議)
+          before: この話には
+          after: ものがある。
+          accept:
+            - text: 不思議な
+            - text: ふしぎな
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is something about their voice that moves me.
+          before: 彼の声には心を動かす
+          after: 。
+          accept:
+            - text: ものがある
+            - text: ものがあります
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is quite lonely to live alone. (use 寂しい)
+          before: 一人で住むのは、
+          after: ものがある。
+          accept:
+            - text: 寂しい
+            - text: さびしい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is something interesting about their way of thinking. (use おもしろい)
+          before: 彼女の考えには
+          after: ものがある。
+          accept:
+            - text: おもしろい
+            - text: 面白い
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The changes in this town are really surprising. (use 驚く)
+          before: この町の変化には
+          after: ものがある。
+          accept:
+            - text: 驚く
+            - text: おどろく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is quite hard to say no. (use 難しい)
+          before: 断るのは、
+          after: ものがある。
+          accept:
+            - text: 難しい
+            - text: むずかしい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is something nice about this house. (use いい)
+          before: この家には
+          after: ものがある。
+          accept:
+            - text: いい
+            - text: よい
+            - text: 良い
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is something beautiful about old machines.
+          answer:
+            text: 古い機械には美しいものがある。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is something severe about their words.
+          answer:
+            text: 彼の言葉には厳しいものがある。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 厳しい
+                base: 厳しい
+                reading: きびしい
+                item: ja:word:厳しい:きびしい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is quite sad to say goodbye.
+          answer:
+            text: 別れるのは悲しいものがある。
+            tiles:
+              - surface: 別れる
+                base: 別れる
+                reading: わかれる
+                item: ja:word:別れる:わかれる
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 悲しい
+                base: 悲しい
+                reading: かなしい
+                item: ja:word:悲しい:かなしい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is something about their film that makes one think.
+          answer:
+            text: 彼の映画には考えさせるものがある。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 考えさせる
+                base: 考える
+                reading: かんがえさせる
+                item: ja:word:考える:かんがえる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is quite hard to work at night.
+          answer:
+            text: 夜働くのはつらいものがある。
+            tiles:
+              - surface: 夜
+                base: 夜
+                reading: よる
+                item: ja:word:夜:よる
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: つらい
+                base: つらい
+                reading: つらい
+                item: ja:word:つらい:つらい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:machines:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:machines:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 基盤
+              match: base, foundation
+              item: ja:word:基盤:きばん
+            - term: 基礎
+              match: basics
+              item: ja:word:基礎:きそ
+            - term: 構造
+              match: structure
+              item: ja:word:構造:こうぞう
+            - term: 高層
+              match: high-rise
+              item: ja:word:高層:こうそう
+            - term: 改造
+              match: remodeling
+              item: ja:word:改造:かいぞう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you hold to your ear on an old phone?
+          options:
+            - text: 受話器
+            - text: ダイヤル
+            - text: レンズ
+            - text: シャッター
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What keeps a room cool in summer?
+          options:
+            - text: クーラー
+            - text: モノレール
+            - text: バック
+            - text: ナンバー
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 工事
+              match: construction work
+              item: ja:word:工事:こうじ
+            - term: 腰かける
+              match: to sit down (on a chair)
+              item: ja:word:腰かける:こしかける
+            - term: 盛る
+              match: to heap up, to serve
+              item: ja:word:盛る:もる
+            - term: 建つ
+              match: to be built
+              item: ja:word:建つ:たつ
+            - term: 崩す
+              match: to pull down, to break
+              item: ja:word:崩す:くずす
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「部屋の温度を調節する」mean?
+          options:
+            - text: to measure the size of the room
+            - text: to control the temperature of the room
+            - text: to clean the room
+            - text: to look for a room
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This car's performance is good. (use 性能)
+          before: この車は
+          after: がいい。
+          accept:
+            - text: 性能
+            - text: せいのう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 崩れる
+              match: to collapse
+              item: ja:word:崩れる:くずれる
+            - term: 傾く
+              match: to lean, to tilt
+              item: ja:word:傾く:かたむく
+            - term: 寺院
+              match: temple (formal)
+              item: ja:word:寺院:じいん
+            - term: 敷地
+              match: site, lot
+              item: ja:word:敷地:しきち
+            - term: 正面
+              match: front
+              item: ja:word:正面:しょうめん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I saw the town from a helicopter.
+          before: ''
+          after: から町を見た。
+          accept:
+            - text: ヘリコプター
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is built not to break. (use 壊れる)
+          before: ''
+          after: ようにできている。
+          accept:
+            - text: 壊れない
+            - text: こわれない
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下降
+              match: going down
+              item: ja:word:下降:かこう
+            - term: 敷く
+              match: to spread, to lay
+              item: ja:word:敷く:しく
+            - term: 埋める
+              match: to bury
+              item: ja:word:埋める:うめる
+            - term: 掘る
+              match: to dig
+              item: ja:word:掘る:ほる
+            - term: 積む
+              match: to pile up, to load
+              item: ja:word:積む:つむ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is something sad about it.
+          before: 悲しい
+          after: 。
+          accept:
+            - text: ものがある
+            - text: ものがあります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They practice before the start of the game.
+          answer:
+            text: 試合のスタート前に練習する。
+            tiles:
+              - surface: 試合
+                base: 試合
+                reading: しあい
+                item: ja:word:試合:しあい
+              - surface: の
+                base: の
+                reading: の
+              - surface: スタート
+                base: スタート
+                reading: すたーと
+                item: ja:word:スタート:スタート
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 練習する
+                base: 練習する
+                reading: れんしゅうする
+                item: ja:word:練習:れんしゅう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 重ねる
+              match: to put on top of each other
+              item: ja:word:重ねる:かさねる
+            - term: 重なる
+              match: to overlap
+              item: ja:word:重なる:かさなる
+            - term: 組み合わせ
+              match: combination
+              item: ja:word:組み合わせ:くみあわせ
+            - term: 理科
+              match: science (school subject)
+              item: ja:word:理科:りか
+            - term: 顕微鏡
+              match: microscope
+              item: ja:word:顕微鏡:けんびきょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let us connect the two tables.
+          answer:
+            text: 二つのテーブルをつなげましょう。
+            tiles:
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: テーブル
+                base: テーブル
+                reading: てーぶる
+                item: ja:word:テーブル:テーブル
+              - surface: を
+                base: を
+                reading: を
+              - surface: つなげましょう
+                base: つなげる
+                reading: つなげましょう
+                item: ja:word:つなげる:つなげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “shipbuilding”?
+          answerLanguage: target
+          accept:
+            - text: 造船
+            - text: ぞうせん

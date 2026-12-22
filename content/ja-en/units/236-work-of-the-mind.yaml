@@ -1,0 +1,1157 @@
+# N2 unit 64 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:work-of-the-mind
+section: ja-en:n2-4
+title: The work of the mind
+status: published
+lessons:
+  - key: ja-en:n2:work-of-the-mind:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:観念:かんねん
+      - ja:word:架空:かくう
+      - ja:word:空想:くうそう
+      - ja:word:抽象:ちゅうしょう
+      - ja:word:意義:いぎ
+      - ja:word:思い込む:おもいこむ
+      - ja:word:勘違い:かんちがい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 原始
+              match: primitive
+              item: ja:word:原始:げんし
+            - term: 中世
+              match: the Middle Ages
+              item: ja:word:中世:ちゅうせい
+            - term: 伝記
+              match: biography
+              item: ja:word:伝記:でんき
+            - term: 功績
+              match: achievement
+              item: ja:word:功績:こうせき
+            - term: 剃る
+              match: to shave
+              item: ja:word:剃る:そる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物語る
+              match: to tell, to show
+              item: ja:word:物語る:ものがたる
+            - term: 神様
+              match: God, god
+              item: ja:word:神様:かみさま
+            - term: 神話
+              match: myth
+              item: ja:word:神話:しんわ
+            - term: 迷信
+              match: superstition
+              item: ja:word:迷信:めいしん
+            - term: 拝む
+              match: to worship, to pray
+              item: ja:word:拝む:おがむ
+  - key: ja-en:n2:work-of-the-mind:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:探る:さぐる
+      - ja:word:推定:すいてい
+      - ja:word:確率:かくりつ
+      - ja:word:統計:とうけい
+      - ja:word:気配:けはい
+      - ja:word:きっかけ:きっかけ
+      - ja:word:符号:ふごう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さかのぼる
+              match: to go back (in time)
+              item: ja:word:さかのぼる:さかのぼる
+            - term: 冠
+              match: crown
+              item: ja:word:冠:かんむり
+            - term: 伝わる
+              match: to be handed down, to spread
+              item: ja:word:伝わる:つたわる
+            - term: 蘇る
+              match: to come back to life
+              item: ja:word:蘇る:よみがえる
+            - term: 対照
+              match: contrast
+              item: ja:word:対照:たいしょう
+  - key: ja-en:n2:work-of-the-mind:ni-soui-nai
+    type: grammar
+    title: 'Without doubt: に相違ない'
+    status: published
+    items:
+      - ja:grammar:ni-soui-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They are without doubt the criminal.”?
+          options:
+            - text: 彼が犯人を相違ない。
+            - text: 彼が犯人に相違ない。
+            - text: 彼が犯人だに相違ない。
+            - text: 彼が犯人の相違ない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It must be true.” (formal)?
+          options:
+            - text: それは事実に相違ない。
+            - text: それは事実と相違だ。
+            - text: それは事実が相違ない。
+            - text: それは事実へ相違ない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They must have known it.”?
+          options:
+            - text: 彼は知っていてに相違ない。
+            - text: 彼は知っていたが相違ない。
+            - text: 彼は知っていたに相違ない。
+            - text: 彼は知っていたのを相違ない。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この絵は本物に相違ない。」mean?
+          options:
+            - text: This picture is surely a copy.
+            - text: This picture is not like the real one.
+            - text: I do not know if this picture is real.
+            - text: This picture is surely real.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「何かあったに相違ない。」mean?
+          options:
+            - text: Nothing has happened.
+            - text: Something must have happened.
+            - text: Something will happen soon.
+            - text: It does not matter what happened.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「道に迷ったに相違ない。」mean?
+          options:
+            - text: They cannot have lost their way.
+            - text: They must have lost their way.
+            - text: They did not mind losing their way.
+            - text: They must not lose their way.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How sure is the speaker?
+          options:
+            - text: not sure at all
+            - text: very sure
+            - text: half sure
+            - text: only a little
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means the same and is more common?
+          options:
+            - text: に違いない
+            - text: かもしれない
+            - text: とは限らない
+            - text: はずがない
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does に相違ない sound?
+          options:
+            - text: formal, as in writing
+            - text: very casual
+            - text: childish
+            - text: rude
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「このとおり相違ありません。」on a form mean?
+          options:
+            - text: It is wrong, as written here.
+            - text: It is true, as written here.
+            - text: There are two forms.
+            - text: Please write it here.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It must be a lie. (use うそ)
+          before: それは
+          after: に相違ない。
+          accept:
+            - text: うそ
+            - text: 嘘
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They must be at home. (use いる)
+          before: 彼は家に
+          after: に相違ない。
+          accept:
+            - text: いる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This must be their bag.
+          before: これは彼のかばん
+          after: 。
+          accept:
+            - text: に相違ない
+            - text: に相違ありません
+            - text: に違いない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It must have been expensive. (use 高い)
+          before: ''
+          after: に相違ない。
+          accept:
+            - text: 高かった
+            - text: たかかった
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They must have forgotten. (use 忘れる)
+          before: 彼女は
+          after: に相違ない。
+          accept:
+            - text: 忘れた
+            - text: わすれた
+            - text: 忘れている
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The cause must be a cigarette. (use たばこ)
+          before: 原因は
+          after: に相違ない。
+          accept:
+            - text: たばこ
+            - text: タバコ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The one who won must be glad. (use うれしい)
+          before: 勝った人は
+          after: に相違ない。
+          accept:
+            - text: うれしい
+            - text: 嬉しい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It must be his voice. (use 声)
+          before: これは彼の
+          after: に相違ない。
+          accept:
+            - text: 声
+            - text: こえ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They must be angry.
+          answer:
+            text: 彼は怒っているに相違ない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 怒っている
+                base: 怒る
+                reading: おこっている
+                item: ja:word:怒る:おこる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 相違
+                base: 相違
+                reading: そうい
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It must be a mistake.
+          answer:
+            text: それは間違いに相違ない。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 間違い
+                base: 間違い
+                reading: まちがい
+                item: ja:word:間違い:まちがい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 相違
+                base: 相違
+                reading: そうい
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It must have rained last night.
+          answer:
+            text: ゆうべ雨が降ったに相違ない。
+            tiles:
+              - surface: ゆうべ雨
+                base: ゆうべ雨
+                reading: ゆうべう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降った
+                base: 降る
+                reading: ふった
+                item: ja:word:降る:ふる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 相違
+                base: 相違
+                reading: そうい
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They must have had a reason.
+          answer:
+            text: 何か理由があったに相違ない。
+            tiles:
+              - surface: 何か
+                base: 何か
+                reading: なにか
+                item: ja:word:何か:なにか
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: が
+                base: が
+                reading: が
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+              - surface: に
+                base: に
+                reading: に
+              - surface: 相違
+                base: 相違
+                reading: そうい
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That person must be the teacher.
+          answer:
+            text: あの人が先生に相違ない。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 相違
+                base: 相違
+                reading: そうい
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:work-of-the-mind:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:心得る:こころえる
+      - ja:word:心当たり:こころあたり
+      - ja:word:反省:はんせい
+      - ja:word:発揮:はっき
+      - ja:word:素質:そしつ
+      - ja:word:特長:とくちょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かみそり
+              match: razor
+              item: ja:word:かみそり:かみそり
+            - term: 順序
+              match: order, sequence
+              item: ja:word:順序:じゅんじょ
+            - term: 以後
+              match: after this, from now on
+              item: ja:word:以後:いご
+            - term: 以降
+              match: from ... onward
+              item: ja:word:以降:いこう
+            - term: あらすじ
+              match: outline of a story
+              item: ja:word:あらすじ:あらすじ
+  - key: ja-en:n2:work-of-the-mind:kanji-1
+    type: kanji
+    title: Kanji 象 令 胸 祈 符
+    status: published
+    items:
+      - ja:kanji:象
+      - ja:kanji:令
+      - ja:kanji:胸
+      - ja:kanji:祈
+      - ja:kanji:符
+  - key: ja-en:n2:work-of-the-mind:mono-desu-kara
+    type: grammar
+    title: 'Because, you see: ものですから'
+    status: published
+    items:
+      - ja:grammar:mono-desu-kara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am late because, you see, the train was late.”?
+          options:
+            - text: 電車が遅れたものですから、遅くなりました。
+            - text: 電車が遅れてものですから、遅くなりました。
+            - text: 電車が遅れものですから、遅くなりました。
+            - text: 電車が遅れたものですが、遅くなりました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I did not know, you see.”?
+          options:
+            - text: 知らなかったものですから。
+            - text: 知らなくてものですから。
+            - text: 知らないでものですから。
+            - text: 知らずものですから。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It was cheap, you see, so I bought it.”?
+          options:
+            - text: 安くてものですから、買ってしまいました。
+            - text: 安かったものですから、買ってしまいました。
+            - text: 安いだものですから、買ってしまいました。
+            - text: 安さものですから、買ってしまいました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「急いでいたものですから、失礼しました。」mean?
+          options:
+            - text: I was in a hurry, you see. I am sorry.
+            - text: Please hurry, or you will be rude.
+            - text: I hurried because you were rude.
+            - text: I was not in a hurry.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「初めてなものですから、教えてください。」mean?
+          options:
+            - text: Please show me the first one.
+            - text: It is my first time, you see, so please show me.
+            - text: I have done it many times.
+            - text: It is not my first time, but show me.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「子供が病気なものですから、今日は帰ります。」mean?
+          options:
+            - text: My child went home ill.
+            - text: My child is ill, you see, so I am going home today.
+            - text: I am going home to become ill.
+            - text: My child is not ill today.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ものですから do?
+          options:
+            - text: gives an order
+            - text: gives a reason as an excuse, politely
+            - text: asks for a reason
+            - text: tells a rule
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between a noun or な-adjective and ものですから?
+          options:
+            - text: の
+            - text: だ
+            - text: な
+            - text: を
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does it become in casual speech?
+          options:
+            - text: もんだから
+            - text: もんなら
+            - text: もんか
+            - text: もんね
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one does NOT fit after ものですから?
+          options:
+            - text: 遅れました。
+            - text: 早く来なさい。
+            - text: 失礼しました。
+            - text: 買ってしまいました。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I had a headache, you see, so I was absent. (use 痛い)
+          before: 頭が
+          after: ものですから、休みました。
+          accept:
+            - text: 痛かった
+            - text: いたかった
+            - text: 痛い
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was busy, you see. (use 忙しい)
+          before: ''
+          after: ものですから。
+          accept:
+            - text: 忙しかった
+            - text: いそがしかった
+            - text: 忙しい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have no money, you see, so I cannot go.
+          before: お金がない
+          after: 、行けません。
+          accept:
+            - text: ものですから
+            - text: もんですから
+            - text: ものだから
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It rained, you see, so I took a taxi. (use 降る)
+          before: 雨が
+          after: ものですから、タクシーに乗りました。
+          accept:
+            - text: 降った
+            - text: ふった
+            - text: 降っていた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It looked so good, you see, that I ate it. (use おいしそう)
+          before: ''
+          after: ものですから、食べてしまいました。
+          accept:
+            - text: おいしそうな
+            - text: おいしそうだった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am a student, you see, so I have no time. (use 学生)
+          before: ''
+          after: ものですから、時間がありません。
+          accept:
+            - text: 学生な
+            - text: がくせいな
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I forgot, you see. I am sorry. (use 忘れる)
+          before: ''
+          after: ものですから、すみません。
+          accept:
+            - text: 忘れた
+            - text: わすれた
+            - text: 忘れていた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My Japanese is bad, you see. (use 下手)
+          before: 日本語が
+          after: ものですから。
+          accept:
+            - text: 下手な
+            - text: へたな
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I did not hear it, you see. I am sorry.
+          answer:
+            text: 聞こえなかったものですからすみません。
+            tiles:
+              - surface: 聞こえなかった
+                base: 聞こえる
+                reading: きこえなかった
+                item: ja:word:聞こえる:きこえる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: すみません
+                base: すみません
+                reading: すみません
+                item: ja:word:すみません:すみません
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The road was crowded, you see, so I was late.
+          answer:
+            text: 道が混んでいたものですから遅れました。
+            tiles:
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 混んでいた
+                base: 混む
+                reading: こんでいた
+                item: ja:word:込む:こむ
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: 遅れました
+                base: 遅れる
+                reading: おくれました
+                item: ja:word:遅れる:おくれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I live far away, you see, so I leave early.
+          answer:
+            text: 家が遠いものですから早く出ます。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 遠い
+                base: 遠い
+                reading: とおい
+                item: ja:word:遠い:とおい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 出ます
+                base: 出る
+                reading: でます
+                item: ja:word:出る:でる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I had no key, you see, so I waited outside.
+          answer:
+            text: かぎがなかったものですから外で待ちました。
+            tiles:
+              - surface: かぎ
+                base: かぎ
+                reading: かぎ
+                item: ja:word:かぎ:かぎ
+              - surface: が
+                base: が
+                reading: が
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: 外
+                base: 外
+                reading: そと
+                item: ja:word:外:そと
+              - surface: で
+                base: で
+                reading: で
+              - surface: 待ちました
+                base: 待つ
+                reading: まちました
+                item: ja:word:待つ:まつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I was tired, you see, so I slept.
+          answer:
+            text: 疲れていたものですから寝てしまいました。
+            tiles:
+              - surface: 疲れていた
+                base: 疲れる
+                reading: つかれていた
+                item: ja:word:疲れる:つかれる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+              - surface: から
+                base: から
+                reading: から
+              - surface: 寝てしまいました
+                base: 寝る
+                reading: ねてしまいました
+                item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:work-of-the-mind:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:work-of-the-mind:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 留守番
+              match: looking after the house
+              item: ja:word:留守番:るすばん
+            - term: 待合室
+              match: waiting room
+              item: ja:word:待合室:まちあいしつ
+            - term: 窓口
+              match: counter, window (of an office)
+              item: ja:word:窓口:まどぐち
+            - term: 出入口
+              match: entrance and exit
+              item: ja:word:出入口:でいりぐち
+            - term: 満員
+              match: full of people
+              item: ja:word:満員:まんいん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is not real?
+          options:
+            - text: 統計
+            - text: 特長
+            - text: 架空の人物
+            - text: 反省
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「雨が降る確率は八十パーセントだ。」mean?
+          options:
+            - text: It rained for eighty days.
+            - text: There is an eighty percent chance of rain.
+            - text: Eighty percent of the people like rain.
+            - text: The rain is eighty percent water.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 交替
+              match: taking turns
+              item: ja:word:交替:こうたい
+            - term: ひっくり返る
+              match: to turn over
+              item: ja:word:ひっくり返る:ひっくりかえる
+            - term: ぶらさげる
+              match: to hang (something)
+              item: ja:word:ぶらさげる:ぶらさげる
+            - term: 上下
+              match: up and down
+              item: ja:word:上下:じょうげ
+            - term: 両側
+              match: both sides
+              item: ja:word:両側:りょうがわ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「勘違いだった」mean?
+          options:
+            - text: It was a misunderstanding.
+            - text: It was a good idea.
+            - text: It was a real story.
+            - text: It was a strong point.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I was convinced that it was Monday. (use 思い込む)
+          before: 月曜日だと
+          after: いた。
+          accept:
+            - text: 思い込んで
+            - text: おもいこんで
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手前
+              match: this side, just before
+              item: ja:word:手前:てまえ
+            - term: 中間
+              match: middle, midway
+              item: ja:word:中間:ちゅうかん
+            - term: 逆さ
+              match: inverted
+              item: ja:word:逆さ:さかさ
+            - term: 逆さま
+              match: upside down
+              item: ja:word:逆さま:さかさま
+            - term: 裏返す
+              match: to turn inside out
+              item: ja:word:裏返す:うらがえす
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They showed their real power in the final. (use 発揮)
+          before: 最後の試合で本当の力を
+          after: した。
+          accept:
+            - text: 発揮
+            - text: はっき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They must be the criminal. (formal)
+          before: 彼が犯人
+          after: 。
+          accept:
+            - text: に相違ない
+            - text: に相違ありません
+            - text: に違いない
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 隔てる
+              match: to separate
+              item: ja:word:隔てる:へだてる
+            - term: 外れる
+              match: to come off
+              item: ja:word:外れる:はずれる
+            - term: 通りかかる
+              match: to happen to pass by
+              item: ja:word:通りかかる:とおりかかる
+            - term: 近寄る
+              match: to go near
+              item: ja:word:近寄る:ちかよる
+            - term: 近づける
+              match: to bring near
+              item: ja:word:近づける:ちかづける
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I did not know, you see.
+          before: 知らなかった
+          after: 。
+          accept:
+            - text: ものですから
+            - text: もんですから
+            - text: ものだから
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They have the makings of a singer.
+          answer:
+            text: 彼女には歌手の素質がある。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 歌手
+                base: 歌手
+                reading: かしゅ
+                item: ja:word:歌手:かしゅ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 素質
+                base: 素質
+                reading: そしつ
+                item: ja:word:素質:そしつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立ち止まる
+              match: to stop (walking)
+              item: ja:word:立ち止まる:たちどまる
+            - term: 飛び込む
+              match: to jump in
+              item: ja:word:飛び込む:とびこむ
+            - term: 補う
+              match: to make up for
+              item: ja:word:補う:おぎなう
+            - term: 助かる
+              match: to be saved, to be helped
+              item: ja:word:助かる:たすかる
+            - term: 受け持つ
+              match: to be in charge of
+              item: ja:word:受け持つ:うけもつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I felt that someone was there.
+          answer:
+            text: 人の気配がした。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: の
+                base: の
+                reading: の
+              - surface: 気配
+                base: 気配
+                reading: けはい
+                item: ja:word:気配:けはい
+              - surface: が
+                base: が
+                reading: が
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “daydream”?
+          answerLanguage: target
+          accept:
+            - text: 空想
+            - text: くうそう

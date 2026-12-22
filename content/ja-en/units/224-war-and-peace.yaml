@@ -1,0 +1,1141 @@
+# N2 unit 52 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:war-and-peace
+section: ja-en:n2-4
+title: War and peace
+status: published
+lessons:
+  - key: ja-en:n2:war-and-peace:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:自衛:じえい
+      - ja:word:基地:きち
+      - ja:word:対立:たいりつ
+      - ja:word:友好:ゆうこう
+      - ja:word:統一:とういつ
+      - ja:word:解放:かいほう
+      - ja:word:退く:どく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 彫刻
+              match: sculpture
+              item: ja:word:彫刻:ちょうこく
+            - term: 彫る
+              match: to carve
+              item: ja:word:彫る:ほる
+            - term: 書道
+              match: calligraphy
+              item: ja:word:書道:しょどう
+            - term: 習字
+              match: penmanship
+              item: ja:word:習字:しゅうじ
+            - term: 扇子
+              match: folding fan
+              item: ja:word:扇子:せんす
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 俳句
+              match: haiku
+              item: ja:word:俳句:はいく
+            - term: 将棋
+              match: shogi, Japanese chess
+              item: ja:word:将棋:しょうぎ
+            - term: 碁
+              match: the game of go
+              item: ja:word:碁:ご
+            - term: チェス
+              match: chess
+              item: ja:word:チェス:チェス
+            - term: コレクション
+              match: collection
+              item: ja:word:コレクション:コレクション
+  - key: ja-en:n2:war-and-peace:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:連合:れんごう
+      - ja:word:争う:あらそう
+      - ja:word:迫る:せまる
+      - ja:word:引き返す:ひきかえす
+      - ja:word:倉庫:そうこ
+      - ja:word:飢饉:ききん
+      - ja:word:動作:どうさ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 瀬戸物
+              match: china, crockery
+              item: ja:word:瀬戸物:せともの
+            - term: ダイヤモンド
+              match: diamond
+              item: ja:word:ダイヤモンド:ダイヤモンド
+            - term: 挿す
+              match: to put in (a flower, a pin)
+              item: ja:word:挿す:さす
+            - term: 作成
+              match: drawing up (a document)
+              item: ja:word:作成:さくせい
+            - term: 制作
+              match: making (art, film)
+              item: ja:word:制作:せいさく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: モデル
+              match: model
+              item: ja:word:モデル:モデル
+            - term: こしらえる
+              match: to make
+              item: ja:word:こしらえる:こしらえる
+            - term: 楽器
+              match: musical instrument
+              item: ja:word:楽器:がっき
+            - term: オルガン
+              match: organ (instrument)
+              item: ja:word:オルガン:オルガン
+            - term: 琴
+              match: koto (Japanese harp)
+              item: ja:word:琴:こと
+  - key: ja-en:n2:war-and-peace:mono-da-general
+    type: grammar
+    title: 'It is natural that, should: ものだ'
+    status: published
+    items:
+      - ja:grammar:mono-da-general
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Time passes quickly (that is how it is).”?
+          options:
+            - text: 時間は早く過ぎものだ。
+            - text: 時間は早く過ぎてものだ。
+            - text: 時間は早く過ぎるものだ。
+            - text: 時間は早く過ぎるものを。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Children cry (that is what children do).”?
+          options:
+            - text: 子供は泣きものだ。
+            - text: 子供は泣くものだ。
+            - text: 子供は泣いてものだ。
+            - text: 子供は泣くものか。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You should listen when people talk.”?
+          options:
+            - text: 人の話は聞くものだ。
+            - text: 人の話は聞きものだ。
+            - text: 人の話は聞いてものだ。
+            - text: 人の話は聞くものの。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「人の心は変わるものだ。」mean?
+          options:
+            - text: Someone changed my heart.
+            - text: People must change their hearts today.
+            - text: People's hearts never change.
+            - text: People's hearts change; that is how it is.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お年寄りには席を譲るものだ。」mean?
+          options:
+            - text: Old people gave me their seat.
+            - text: Old people do not want a seat.
+            - text: I gave my seat to an old person yesterday.
+            - text: One should give one's seat to old people.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「赤ん坊はよく寝るものだ。」mean?
+          options:
+            - text: This baby is asleep now.
+            - text: The baby should be woken up.
+            - text: I want to sleep like a baby.
+            - text: Babies sleep a lot; it is their nature.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of thing does ものだ talk about here?
+          options:
+            - text: one event yesterday
+            - text: what is true in general
+            - text: a plan for tomorrow
+            - text: something in a box
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is「子供の時、よく泳いだものだ」different?
+          options:
+            - text: It gives a rule.
+            - text: It says what is natural.
+            - text: It looks back on what one used to do.
+            - text: It says that one must swim.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is it in casual speech?
+          options:
+            - text: もんだ
+            - text: こんだ
+            - text: とんだ
+            - text: なんだ
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A child does not say thank you. What does the grandmother say?
+          options:
+            - text: お礼は言うものだよ。
+            - text: お礼は言うものかよ。
+            - text: お礼は言うばかりだよ。
+            - text: お礼は言ったものだよ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Everyone gets old; that is life. (use 取る)
+          before: 人は年を
+          after: ものだ。
+          accept:
+            - text: 取る
+            - text: とる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Money goes away quickly; that is how it is. (use なくなる)
+          before: お金はすぐ
+          after: ものだ。
+          accept:
+            - text: なくなる
+            - text: 無くなる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Winters are cold; that is natural. (use 寒い)
+          before: 冬は
+          after: ものだ。
+          accept:
+            - text: 寒い
+            - text: さむい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: One should keep one's promises.
+          before: 約束は守る
+          after: 。
+          accept:
+            - text: ものだ
+            - text: もんだ
+            - text: ものです
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Everyone makes mistakes. (use 間違える)
+          before: 誰でも
+          after: ものだ。
+          accept:
+            - text: 間違える
+            - text: まちがえる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Parents worry; that is what they do. (use 心配する)
+          before: 親は
+          after: ものだ。
+          accept:
+            - text: 心配する
+            - text: しんぱいする
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When you meet people, you should greet them. (use あいさつする)
+          before: 人に会ったら、
+          after: ものだ。
+          accept:
+            - text: あいさつする
+            - text: 挨拶する
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Dogs run after things; that is their nature. (use 追う)
+          before: 犬は動く物を
+          after: ものだ。
+          accept:
+            - text: 追う
+            - text: おう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Good medicine tastes bad.
+          answer:
+            text: いい薬は苦いものだ。
+            tiles:
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 苦い
+                base: 苦い
+                reading: にがい
+                item: ja:word:苦い:にがい
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Birds fly; it is their nature.
+          answer:
+            text: 鳥は飛ぶものだ。
+            tiles:
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 飛ぶ
+                base: 飛ぶ
+                reading: とぶ
+                item: ja:word:飛ぶ:とぶ
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You should be quiet in a library.
+          answer:
+            text: 図書館では静かにするものだ。
+            tiles:
+              - surface: 図書館
+                base: 図書館
+                reading: としょかん
+                item: ja:word:図書館:としょかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: に
+                base: に
+                reading: に
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Life does not go as one would like.
+          answer:
+            text: 人生は思うようにいかないものだ。
+            tiles:
+              - surface: 人生
+                base: 人生
+                reading: じんせい
+                item: ja:word:人生:じんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: いかない
+                base: いく
+                reading: いかない
+                item: ja:word:行く:いく
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: People forget; that is natural.
+          answer:
+            text: 人は忘れるものだ。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 忘れる
+                base: 忘れる
+                reading: わすれる
+                item: ja:word:忘れる:わすれる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:war-and-peace:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:人命:じんめい
+      - ja:word:生存:せいぞん
+      - ja:word:災難:さいなん
+      - ja:word:亡くす:なくす
+      - ja:word:強化:きょうか
+      - ja:word:前兆:ぜんちょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 創作
+              match: creation (of a work)
+              item: ja:word:創作:そうさく
+            - term: 図表
+              match: chart
+              item: ja:word:図表:ずひょう
+            - term: スライド
+              match: slide
+              item: ja:word:スライド:スライド
+            - term: 撮影
+              match: filming, photographing
+              item: ja:word:撮影:さつえい
+            - term: 紙くず
+              match: waste paper
+              item: ja:word:紙くず:かみくず
+  - key: ja-en:n2:war-and-peace:kanji-1
+    type: kanji
+    title: Kanji 細 軽 貯 兆
+    status: published
+    items:
+      - ja:kanji:細
+      - ja:kanji:軽
+      - ja:kanji:貯
+      - ja:kanji:兆
+  - key: ja-en:n2:war-and-peace:mono-dewa-nai
+    type: grammar
+    title: 'One should not: ものではない'
+    status: published
+    items:
+      - ja:grammar:mono-dewa-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You should not speak ill of people.”?
+          options:
+            - text: 人の悪口を言いものではない。
+            - text: 人の悪口を言ってものではない。
+            - text: 人の悪口を言うものでなら。
+            - text: 人の悪口を言うものではない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “One should not waste money.”?
+          options:
+            - text: お金を無駄に使うものではない。
+            - text: お金を無駄に使いものではない。
+            - text: お金を無駄に使ってものではない。
+            - text: お金を無駄に使ったものがない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You should not walk alone at night.”?
+          options:
+            - text: 夜、一人で歩きものではない。
+            - text: 夜、一人で歩くものではない。
+            - text: 夜、一人で歩いてものではない。
+            - text: 夜、一人で歩くものはある。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「食べながら話すものではない。」mean?
+          options:
+            - text: One should not talk while eating.
+            - text: They are not talking while eating.
+            - text: There is nothing to talk about at dinner.
+            - text: One cannot talk about food.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「親にうそをつくものじゃない。」mean?
+          options:
+            - text: Your parents do not lie.
+            - text: That is not your parents' lie.
+            - text: You have not lied to your parents.
+            - text: You should not lie to your parents.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「簡単にあきらめるものではない。」mean?
+          options:
+            - text: It is not easy to give up.
+            - text: They gave up, because it was not easy.
+            - text: It is easy, so do not give up.
+            - text: You should not give up easily.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ものではない do here?
+          options:
+            - text: says what a thing is made of
+            - text: says that nothing is there
+            - text: teaches what is right in general
+            - text: tells of one event
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Who often says it?
+          options:
+            - text: an older person to a younger one
+            - text: a child to a teacher
+            - text: a clerk to a customer
+            - text: a student to the president
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「これは私のものではない」different?
+          options:
+            - text: It means “you should not do this”.
+            - text: It means “this is not mine”.
+            - text: It means “this is not true”.
+            - text: It is the same pattern.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A child laughs at someone who failed. What do you say?
+          options:
+            - text: 人の失敗を笑うばかりだ。
+            - text: 人の失敗を笑うものではない。
+            - text: 人の失敗を笑ったものだ。
+            - text: 人の失敗を笑うに限る。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You should not throw away food. (use 捨てる)
+          before: 食べ物を
+          after: ものではない。
+          accept:
+            - text: 捨てる
+            - text: すてる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You should not read other people's letters. (use 読む)
+          before: 人の手紙を
+          after: ものではない。
+          accept:
+            - text: 読む
+            - text: よむ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You should not judge people by their looks.
+          before: 人を顔で判断する
+          after: 。
+          accept:
+            - text: ものではない
+            - text: ものじゃない
+            - text: もんじゃない
+            - text: ものではありません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You should not talk like that to your teacher. (use 言う)
+          before: 先生にそんなことを
+          after: ものではない。
+          accept:
+            - text: 言う
+            - text: いう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You should not drink too much. (use 飲みすぎる)
+          before: 酒は
+          after: ものではない。
+          accept:
+            - text: 飲みすぎる
+            - text: 飲み過ぎる
+            - text: のみすぎる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You should not hurry when you drive. (use 急ぐ)
+          before: 運転する時は
+          after: ものではない。
+          accept:
+            - text: 急ぐ
+            - text: いそぐ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You should not leave a small child alone. (use 一人にする)
+          before: 小さい子供を
+          after: ものではない。
+          accept:
+            - text: 一人にする
+            - text: ひとりにする
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You should not borrow money from friends. (use 借りる)
+          before: 友達にお金を
+          after: ものではない。
+          accept:
+            - text: 借りる
+            - text: かりる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You should not be late for work.
+          answer:
+            text: 仕事に遅れるものではない。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 遅れる
+                base: 遅れる
+                reading: おくれる
+                item: ja:word:遅れる:おくれる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: ではない
+                base: だ
+                reading: ではない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You should not run in the hospital.
+          answer:
+            text: 病院で走るものではない。
+            tiles:
+              - surface: 病院
+                base: 病院
+                reading: びょういん
+                item: ja:word:病院:びょういん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: ではない
+                base: だ
+                reading: ではない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You should not break a promise.
+          answer:
+            text: 約束を破るものではない。
+            tiles:
+              - surface: 約束
+                base: 約束
+                reading: やくそく
+                item: ja:word:約束:やくそく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 破る
+                base: 破る
+                reading: やぶる
+                item: ja:word:破る:やぶる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: ではない
+                base: だ
+                reading: ではない
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You should not fight with your brother.
+          answer:
+            text: 兄弟とけんかするものではない。
+            tiles:
+              - surface: 兄弟
+                base: 兄弟
+                reading: きょうだい
+                item: ja:word:兄弟:きょうだい
+              - surface: と
+                base: と
+                reading: と
+              - surface: けんか
+                base: けんか
+                reading: けんか
+                item: ja:word:けんか:けんか
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: ではない
+                base: だ
+                reading: ではない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You should not say that something is impossible.
+          answer:
+            text: 無理だと言うものではない。
+            tiles:
+              - surface: 無理
+                base: 無理
+                reading: むり
+                item: ja:word:無理:むり
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言う
+                base: 言う
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: ではない
+                base: だ
+                reading: ではない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:war-and-peace:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:war-and-peace:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 防犯
+              match: crime prevention
+              item: ja:word:防犯:ぼうはん
+            - term: 防止
+              match: prevention
+              item: ja:word:防止:ぼうし
+            - term: 盗難
+              match: theft
+              item: ja:word:盗難:とうなん
+            - term: ピストル
+              match: pistol
+              item: ja:word:ピストル:ピストル
+            - term: 侵入
+              match: breaking in
+              item: ja:word:侵入:しんにゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「台風が迫っている」mean?
+          options:
+            - text: The typhoon is close.
+            - text: The typhoon has gone.
+            - text: The typhoon is small.
+            - text: The typhoon turned back.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do they keep a lot of goods?
+          options:
+            - text: 飢饉
+            - text: 倉庫
+            - text: 動作
+            - text: 前兆
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「二つの国は対立している」mean?
+          options:
+            - text: The two countries are friends.
+            - text: The two countries are against each other.
+            - text: The two countries became one.
+            - text: The two countries are far apart.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: くし
+              match: comb
+              item: ja:word:くし:くし
+            - term: 警備
+              match: guarding
+              item: ja:word:警備:けいび
+            - term: 物騒
+              match: dangerous, unsafe
+              item: ja:word:物騒:ぶっそう
+            - term: 過失
+              match: error, negligence
+              item: ja:word:過失:かしつ
+            - term: 卑怯
+              match: cowardly, unfair
+              item: ja:word:卑怯:ひきょう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They lost their father in the war. (use 亡くす)
+          before: 戦争で父を
+          after: 。
+          accept:
+            - text: 亡くした
+            - text: なくした
+            - text: 亡くしました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The road was closed, so we turned back. (use 引き返す)
+          before: 道が通れないので、
+          after: 。
+          accept:
+            - text: 引き返した
+            - text: ひきかえした
+            - text: 引き返しました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Children cry; that is what they do.
+          before: 子供は泣く
+          after: 。
+          accept:
+            - text: ものだ
+            - text: もんだ
+            - text: ものです
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 遭う
+              match: to meet with (an accident)
+              item: ja:word:遭う:あう
+            - term: 死体
+              match: dead body
+              item: ja:word:死体:したい
+            - term: 巡る
+              match: to go around
+              item: ja:word:巡る:めぐる
+            - term: 落とし物
+              match: lost property
+              item: ja:word:落とし物:おとしもの
+            - term: 喫煙
+              match: smoking
+              item: ja:word:喫煙:きつえん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You should not lie.
+          before: うそをつく
+          after: 。
+          accept:
+            - text: ものではない
+            - text: ものじゃない
+            - text: もんじゃない
+            - text: ものではありません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The two teams fought for first place.
+          answer:
+            text: 二つのチームが一番を争った。
+            tiles:
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: チーム
+                base: チーム
+                reading: ちーむ
+                item: ja:word:チーム:チーム
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 争った
+                base: 争う
+                reading: あらそった
+                item: ja:word:争う:あらそう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 隻
+              match: counter for ships
+              item: ja:word:隻:せき
+            - term: 国王
+              match: king
+              item: ja:word:国王:こくおう
+            - term: 天皇
+              match: emperor of Japan
+              item: ja:word:天皇:てんのう
+            - term: 王女
+              match: princess
+              item: ja:word:王女:おうじょ
+            - term: 総理大臣
+              match: prime minister
+              item: ja:word:総理大臣:そうりだいじん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is an army base near the town.
+          answer:
+            text: 町の近くに軍隊の基地がある。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: の
+                base: の
+                reading: の
+              - surface: 近く
+                base: 近く
+                reading: ちかく
+                item: ja:word:近く:ちかく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 軍隊
+                base: 軍隊
+                reading: ぐんたい
+                item: ja:word:軍隊:ぐんたい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 基地
+                base: 基地
+                reading: きち
+                item: ja:word:基地:きち
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “famine”?
+          answerLanguage: target
+          accept:
+            - text: 飢饉
+            - text: ききん
