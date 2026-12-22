@@ -93,6 +93,14 @@ const GOLD_CUES = new Set([
   ...['指輪', 'メダル'],
 ]);
 
+// #102: kuromoji reads 辛い as つらい (painful), but all 15 sentences with it in the Tatoeba import mean
+// からい (spicy). つらい is taught and mostly written in kana.
+const readingOf = (tile: Draft, isGold: boolean): string => {
+  const reading = toHiragana(tile.reading);
+  if (tile.surface === '金' && !isGold) return 'かね';
+  return tile.base === '辛い' ? reading.replace(/^つら/, 'から') : reading;
+};
+
 const KIND_BY_POS: Record<string, Kind> = { 名詞: 'noun', 動詞: 'verb', 形容詞: 'adj' };
 
 /**
@@ -240,10 +248,10 @@ export function segment(input: readonly AnalyzerToken[]): SegmentedTile[] {
   });
 
   const isGold = tiles.some((t) => GOLD_CUES.has(t.base));
-  return tiles.map(({ surface, base, reading, counted }) => ({
-    surface,
-    base,
-    reading: surface === '金' && !isGold ? 'かね' : toHiragana(reading),
-    counted,
+  return tiles.map((tile) => ({
+    surface: tile.surface,
+    base: tile.base,
+    reading: readingOf(tile, isGold),
+    counted: tile.counted,
   }));
 }

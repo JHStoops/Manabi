@@ -25,6 +25,7 @@ const KANJI_ONLY = new Set([
   ...['場', '幕', '除く', '棒', '泥', '霧', '茶', '便'],
   ...['胃', '濃い', '豆', '腐る', '過ごす', '象'],
   ...['題', '案', '解く', '解ける', '向く'],
+  ...['差', '王', '際', '鬼', '愛', '減る'],
 ]);
 
 /**
@@ -85,6 +86,8 @@ export function tileForms(tile: Tile): string[] {
   const { base, surface, reading } = tile;
   // #446: "please" (下さい), which kuromoji reads as a form of 下さる. It goes first, or listing
   // くださる at a later level (#100) would take every ～てください sentence there.
+  // #102: 度 after a verb is たび (every time), not ど (degree).
+  if (base === '度' && reading === 'たび') return ['たび'];
   const forms = surface === 'ください' || surface === '下さい' ? ['ください', base] : [base];
   const add = (form: string) => {
     if (form && !forms.includes(form)) forms.push(form);
