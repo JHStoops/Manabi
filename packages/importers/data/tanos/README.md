@@ -40,6 +40,7 @@ alternatives give more than one entry here, and four rows are left out (below).
 | N5    | より、ほう より、ほう                                                      | より, ほう (two words)                                                                                            |
 | N5    | コピーする コピーする                                                      | コピー (する dropped)                                                                                             |
 | N5    | 散歩 さんぽする, 掃除 そうじする, 勉強 べんきょうする, 練習 れんしゅうする | readings without する                                                                                             |
+| N5    | 曲る まがる                                                                | 曲がる まがる (usual modern spelling)                                                                             |
 | N4    | 堅/硬/固い かたい                                                          | 堅い/硬い/固い かたい (shorthand expanded)                                                                        |
 | N4    | お・金持ち かねもち/おかねもち                                             | 金持ち かねもち, お金持ち おかねもち (two words)                                                                  |
 | N4    | 明日 あす・あした                                                          | 明日 あす (あした is in N5)                                                                                       |
