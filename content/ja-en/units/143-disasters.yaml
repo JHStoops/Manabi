@@ -360,16 +360,25 @@ lessons:
       - key: order-1
         type: reorder
         payload:
-          prompt: You might be misunderstood.
+          prompt: You might be misunderstood by people.
           answer:
-            text: 誤解されかねない。
+            text: 人に誤解されかねない。
             tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
               - surface: 誤解されかねない
                 base: 誤解する
                 reading: ごかいされかねない
                 item: ja:word:誤解:ごかい
           acceptedOrders:
             - - 0
+              - 1
+              - 2
       - key: order-2
         type: reorder
         payload:
