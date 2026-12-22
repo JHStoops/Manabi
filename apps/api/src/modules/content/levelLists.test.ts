@@ -1,0 +1,29 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { readPack } from './packFiles';
+
+// #100: a word takes the level of the list it is on, and a level list beats the supplementary
+// words. A word repeated at a harder level would move a published word there, so none may repeat.
+// This reads the files themselves: `readLevelLists` drops repeats without saying so.
+
+const ROOT = join(__dirname, '../../../../..');
+const LEVELS = ['N5', 'N4', 'N3'];
+
+const rows = async (file: string) =>
+  (await readFile(join(ROOT, 'packages/importers/data/tanos', file), 'utf8'))
+    .split('\n')
+    .filter(Boolean);
+const repeated = (all: string[]) => all.filter((entry, i) => all.indexOf(entry) !== i);
+
+test('no word is on two level lists, or on one and in the supplementary words (FR-233, FR-234)', async () => {
+  const listed = (await Promise.all(LEVELS.map((level) => rows(`${level}-words.tsv`)))).flat();
+  const { supplementaryWords } = await readPack(join(ROOT, 'content/ja-en'));
+  const added = supplementaryWords.map(({ written, reading }) => `${written}\t${reading}`);
+  expect(added.length).toBeGreaterThan(0);
+  expect(repeated([...listed, ...added])).toEqual([]);
+});
+
+test('no kanji is on two level lists (FR-233)', async () => {
+  const kanji = (await Promise.all(LEVELS.map((level) => rows(`${level}-kanji.txt`)))).flat();
+  expect(repeated(kanji)).toEqual([]);
+});

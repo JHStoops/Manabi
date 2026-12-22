@@ -64,7 +64,7 @@ has is left out (#100). The owner approved the N3 plan with these choices on 202
 - Modern spelling: 曇, 祭, 釣, 支払, 年寄 and 濠 are 曇り, 祭り, 釣り, 支払い, 年寄り and 堀.
 - する, な and the second reading in brackets are dropped as for N5 and N4 (案内 あんない・する, 陽気な,
   熱中する, 二十（歳）).
-- Usually written in kana, so listed in kana: 従兄弟, 否, 言わば, 兎, 居る, 籠, 被る, 下さる, 諺, 塵, 頃, 更に, 猿, 直に じかに, 叱る, 随分, 既に, 所為, 精々, 偶々, 遂に, 掴む, 繋ぐ, 辛い つらい, 出来るだけ, 共に, 何でも, 何とか, 鼠, 紐, 埃, 程, 先ず, 寧ろ, 様, 止す, 僅か, 噂, 贅沢, 咳.
+- Usually written in kana, so listed in kana: 従兄弟, 否, 言わば, 兎, 居る, 籠, 被る, 下さる, 諺, 塵, 頃, 更に, 猿, 直に じかに, 叱る, 随分, 既に, 所為, 精々, 唯 たった, 偶々, 遂に, 掴む, 繋ぐ, 辛い つらい, 出来るだけ, 共に, 何でも, 何とか, 鼠, 紐, 埃, 程, 先ず, 寧ろ, 様, 止す, 僅か, 噂, 贅沢, 咳.
 
 **Left out**
 

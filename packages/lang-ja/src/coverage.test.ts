@@ -58,6 +58,20 @@ describe('tileForms (FR-235, #147, #446)', () => {
     expect(tileForms({ surface: 'カエル', base: 'カエル', reading: 'かえる' })).toEqual(['カエル']);
   });
 
+  // #100: words the rules would take for an N3 word.
+  it.each([
+    ['ジム', 'じむ'],
+    ['ダン', 'だん'],
+    ['シャベル', 'しゃべる'],
+    ['キジ', 'きじ'],
+    ['たん', 'たん'],
+    ['しまいに', 'しまいに'],
+    ['お袋', 'おふくろ'],
+    ['あきれる', 'あきれる'],
+  ])('takes %s as no other word', (base, reading) => {
+    expect(tileForms({ surface: base, base, reading })).toEqual([base]);
+  });
+
   it('takes ください as the listed word, but not another form of 下さる', () => {
     const request = { surface: '下さい', base: '下さる', reading: 'ください' };
     // First, so that listing くださる at a later level does not take the sentence (#100).

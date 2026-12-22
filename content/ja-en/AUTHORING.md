@@ -375,12 +375,13 @@ Example: N4. Do it on a branch `issue-<n>-<slug>`.
    npm run manabi -- import level-lists ja-en
    npm run manabi -- import jmdict ja-en packages/importers/datasets/jmdict/JMdict_e
    npm run manabi -- import kanjivg ja-en packages/importers/datasets/kanjivg/kanjivg-20260714.xml
+   npm run manabi -- pack import content/ja-en
    npm run manabi -- import tatoeba ja-en packages/importers/datasets/tatoeba
    ```
    (The KanjiVG file name follows `datasets.ts`.) Read the run summaries: `unmatched` words need a
    supplementary entry or a different reading, and `skippedOwned` keys belong to an authored item.
-   On a new database, run the Tatoeba import again after the full pack import of step 6: only then
-   do the pack's own spellings (本当 for ほんとう) match, which recovers several hundred sentences.
+   Keep the full pack import before Tatoeba: it brings the pack's own spellings (本当 for ほんとう),
+   without which several hundred sentences are dropped.
    Compare the sentences per level before and after: a new word can take sentences from an easier
    one that shares its spelling.
 4. **Draft units.** For each unit, add `units/<nn>-<slug>.yaml` with `status: draft` lessons,
