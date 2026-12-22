@@ -3,7 +3,7 @@ import type { PackLesson } from '@manabi/core';
 import { loadAnalyzer } from '@manabi/importers';
 import { readPack } from './packFiles';
 
-// The repetition targets of the level plans (#449, content/ja-en/plan/n5.md to n2.md): every word
+// The repetition targets of the level plans (#449, content/ja-en/plan/n5.md to n1.md): every word
 // comes back in the next 3 units and again 5 or more units later. A word counts as back when an authored exercise of
 // a later unit links it, or has it in its text or its correct answer.
 //
@@ -38,7 +38,7 @@ function texts(payload: Payload): string[] {
   ];
 }
 
-const PLANNED = ['ja-en:n5:', 'ja-en:n4:', 'ja-en:n3:', 'ja-en:n2:'];
+const PLANNED = ['ja-en:n5:', 'ja-en:n4:', 'ja-en:n3:', 'ja-en:n2:', 'ja-en:n1:'];
 const isPlanned = (unit: { key: string }) => PLANNED.some((prefix) => unit.key.startsWith(prefix));
 
 test('every word comes back within 3 units and again 5 or more units later', async () => {

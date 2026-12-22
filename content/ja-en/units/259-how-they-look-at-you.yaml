@@ -1,0 +1,770 @@
+# N1 unit 7 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:how-they-look-at-you
+section: ja-en:n1-1
+title: A look says it all
+status: published
+lessons:
+  - key: ja-en:n1:how-they-look-at-you:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:眉:まゆ
+      - ja:word:顎:あご
+      - ja:word:まばたき:まばたき
+      - ja:word:つぶる:つぶる
+      - ja:word:ほっぺた:ほっぺた
+      - ja:word:しわ:しわ
+      - ja:word:左利き:ひだりきき
+      - ja:word:なめる:なめる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 肉親
+              match: blood relative
+              item: ja:word:肉親:にくしん
+            - term: 甥
+              match: nephew
+              item: ja:word:甥:おい
+            - term: 婿
+              match: son-in-law, groom
+              item: ja:word:婿:むこ
+            - term: 旦那
+              match: husband, master
+              item: ja:word:旦那:だんな
+            - term: 子息
+              match: (someone's) son
+              item: ja:word:子息:しそく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 既婚
+              match: already married
+              item: ja:word:既婚:きこん
+            - term: 配偶者
+              match: spouse
+              item: ja:word:配偶者:はいぐうしゃ
+            - term: 戸籍
+              match: family register
+              item: ja:word:戸籍:こせき
+            - term: 扶養
+              match: supporting (a family)
+              item: ja:word:扶養:ふよう
+            - term: 同居
+              match: living together
+              item: ja:word:同居:どうきょ
+  - key: ja-en:n1:how-they-look-at-you:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:にきび:にきび
+      - ja:word:垢:あか
+      - ja:word:裸足:はだし
+      - ja:word:手のひら:てのひら
+      - ja:word:かかと:かかと
+      - ja:word:股:また
+      - ja:word:腿:もも
+      - ja:word:丈:たけ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: せがれ
+              match: (my) son
+              item: ja:word:せがれ:せがれ
+            - term: 世帯
+              match: household
+              item: ja:word:世帯:せたい
+            - term: 跡継ぎ
+              match: heir
+              item: ja:word:跡継ぎ:あとつぎ
+            - term: 受け継ぐ
+              match: to inherit, to take over
+              item: ja:word:受け継ぐ:うけつぐ
+            - term: 先代
+              match: predecessor, previous head
+              item: ja:word:先代:せんだい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 孤児
+              match: orphan
+              item: ja:word:孤児:こじ
+            - term: お宮
+              match: Shinto shrine
+              item: ja:word:お宮:おみや
+            - term: 再会
+              match: meeting again
+              item: ja:word:再会:さいかい
+            - term: 旧知
+              match: old acquaintance
+              item: ja:word:旧知:きゅうち
+            - term: 久しい
+              match: long (time)
+              item: ja:word:久しい:ひさしい
+  - key: ja-en:n1:how-they-look-at-you:kanji-1
+    type: kanji
+    title: Kanji 胴 眉 振 微 眼 裸
+    status: published
+    items:
+      - ja:kanji:胴
+      - ja:kanji:眉
+      - ja:kanji:振
+      - ja:kanji:微
+      - ja:kanji:眼
+      - ja:kanji:裸
+  - key: ja-en:n1:how-they-look-at-you:zukume
+    type: grammar
+    title: 'All of one kind: ずくめ'
+    status: published
+    items:
+      - ja:grammar:zukume
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They always dress all in black.”?
+          options:
+            - text: 彼はいつも黒まみれだ。
+            - text: 彼はいつも黒ずくめだ。
+            - text: 彼はいつも黒がちだ。
+            - text: 彼はいつも黒めいだ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This year was nothing but good things.”?
+          options:
+            - text: 今年はいいことずくめだった。
+            - text: 今年はいいことずくめるだった。
+            - text: 今年はいいずくめことだった。
+            - text: 今年はいいのずくめだった。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This school is nothing but rules.”?
+          options:
+            - text: この学校は規則ずくめだ。
+            - text: この学校は規則ぬきだ。
+            - text: この学校は規則次第だ。
+            - text: この学校は規則向けだ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「黒ずくめの男」mean?
+          options:
+            - text: a man who likes the night
+            - text: a man covered in dirt
+            - text: a man dressed all in black
+            - text: a man with a black dog
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「結婚に就職、今年はいいことずくめだ。」mean?
+          options:
+            - text: A wedding and a new job are both hard.
+            - text: 'A wedding, a new job: this year is all good things.'
+            - text: After this year, good things will come.
+            - text: This year, only one good thing happened.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「記録ずくめの大会」mean?
+          options:
+            - text: a contest without any records
+            - text: a contest that nobody wrote about
+            - text: a contest about writing
+            - text: a contest with one record after another
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ずくめ follow?
+          options:
+            - text: a verb in the て-form
+            - text: a number
+            - text: a question word
+            - text: a noun
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one goes with ずくめ?
+          options:
+            - text: 泥
+            - text: 間違い
+            - text: ほこり
+            - text: いいこと
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is for bad or messy things, as in 間違い〜?
+          options:
+            - text: ずくめ
+            - text: らしい
+            - text: ぶり
+            - text: だらけ
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend got a job, a house and a baby. What do you say?
+          options:
+            - text: いいことまみれですね。
+            - text: いいことどころですね。
+            - text: いいこと抜きですね。
+            - text: いいことずくめですね。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They were dressed all in black. (use 黒)
+          before: 彼女は
+          after: ずくめの服を着ていた。
+          accept:
+            - text: 黒
+            - text: くろ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It was a year of nothing but good things.
+          before: いいこと
+          after: の一年だった。
+          accept:
+            - text: ずくめ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Life in the dormitory was nothing but rules. (use 規則)
+          before: 寮の生活は
+          after: ずくめだった。
+          accept:
+            - text: 規則
+            - text: きそく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They came in, dressed all in white. (use 白)
+          before: ''
+          after: ずくめの服で入ってきた。
+          accept:
+            - text: 白
+            - text: しろ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This plan is nothing but good points.
+          before: この計画はいいこと
+          after: だ。
+          accept:
+            - text: ずくめ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was a contest of nothing but records. (use 記録)
+          before: ''
+          after: ずくめの大会だった。
+          accept:
+            - text: 記録
+            - text: きろく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: A man all in black stood in front of the door.
+          before: 黒
+          after: 男がドアの前に立っていた。
+          accept:
+            - text: ずくめの
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There are no trips that are nothing but fun. (use 楽しい)
+          before: ''
+          after: ことずくめの旅行はない。
+          accept:
+            - text: 楽しい
+            - text: たのしい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Nothing but good things have happened lately.
+          answer:
+            text: 最近はいいことずくめだ。
+            tiles:
+              - surface: 最近
+                base: 最近
+                reading: さいきん
+                item: ja:word:最近:さいきん
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: ことずくめ
+                base: ことずくめ
+                reading: ことずくめ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I saw a person dressed all in black.
+          answer:
+            text: 黒ずくめの人を見た。
+            tiles:
+              - surface: 黒ずくめ
+                base: 黒ずくめ
+                reading: くろずくめ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I got tired of a life of nothing but rules.
+          answer:
+            text: 規則ずくめの生活に疲れた。
+            tiles:
+              - surface: 規則ずくめ
+                base: 規則ずくめ
+                reading: きそくずくめ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 生活
+                base: 生活
+                reading: せいかつ
+                item: ja:word:生活:せいかつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 疲れた
+                base: 疲れる
+                reading: つかれた
+                item: ja:word:疲れる:つかれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The new job is not all good things.
+          answer:
+            text: 新しい仕事はいいことずくめではない。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: ことずくめ
+                base: ことずくめ
+                reading: ことずくめ
+              - surface: ではない
+                base: だ
+                reading: ではない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They always wear clothes that are all black.
+          answer:
+            text: 彼はいつも黒ずくめの服を着ている。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いつも
+                base: いつも
+                reading: いつも
+                item: ja:word:いつも:いつも
+              - surface: 黒ずくめ
+                base: 黒ずくめ
+                reading: くろずくめ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 着ている
+                base: 着る
+                reading: きている
+                item: ja:word:着る:きる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:how-they-look-at-you:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:微笑:びしょう
+      - ja:word:口ずさむ:くちずさむ
+      - ja:word:つぶやく:つぶやく
+      - ja:word:ちらっと:ちらっと
+      - ja:word:身振り:みぶり
+      - ja:word:眼球:がんきゅう
+      - ja:word:胴:どう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 縁談
+              match: marriage proposal
+              item: ja:word:縁談:えんだん
+            - term: 仲人
+              match: matchmaker
+              item: ja:word:仲人:なこうど
+            - term: 見合い
+              match: arranged meeting with a view to marriage
+              item: ja:word:見合い:みあい
+            - term: 新婚
+              match: newlywed
+              item: ja:word:新婚:しんこん
+            - term: 未婚
+              match: unmarried
+              item: ja:word:未婚:みこん
+  - key: ja-en:n1:how-they-look-at-you:kanji-2
+    type: kanji
+    title: Kanji 墨 扇 乃 匡 爾
+    status: published
+    items:
+      - ja:kanji:墨
+      - ja:kanji:扇
+      - ja:kanji:乃
+      - ja:kanji:匡
+      - ja:kanji:爾
+  - key: ja-en:n1:how-they-look-at-you:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:how-they-look-at-you:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 怠慢
+              match: negligence
+              item: ja:word:怠慢:たいまん
+            - term: 臆病
+              match: cowardly, timid
+              item: ja:word:臆病:おくびょう
+            - term: 卑しい
+              match: vulgar, base
+              item: ja:word:卑しい:いやしい
+            - term: 浅ましい
+              match: shameful
+              item: ja:word:浅ましい:あさましい
+            - term: 頑固
+              match: stubborn
+              item: ja:word:頑固:がんこ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「裸足で歩く」mean?
+          options:
+            - text: to walk without shoes
+            - text: to walk quickly
+            - text: to walk without a shirt
+            - text: to walk in a line
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「ちらっと見る」mean?
+          options:
+            - text: to look for a long time
+            - text: to give a quick look
+            - text: to look up at the sky
+            - text: to look the other way
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しぶとい
+              match: tenacious
+              item: ja:word:しぶとい:しぶとい
+            - term: いい加減
+              match: irresponsible, sloppy
+              item: ja:word:いい加減:いいかげん
+            - term: ルーズ
+              match: loose, not punctual
+              item: ja:word:ルーズ:ルーズ
+            - term: だらけ
+              match: full of, covered in
+              item: ja:word:だらけ:だらけ
+            - term: ぞんざい
+              match: rude, careless
+              item: ja:word:ぞんざい:ぞんざい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「目をつぶる」mean?
+          options:
+            - text: to open one's eyes
+            - text: to shut one's eyes
+            - text: to hurt one's eyes
+            - text: to paint one's eyes
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where are「にきび」?
+          options:
+            - text: on the skin of the face
+            - text: under the shoe
+            - text: in the sea
+            - text: on the ceiling
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軽率
+              match: rash
+              item: ja:word:軽率:けいそつ
+            - term: きざ
+              match: affected, pretentious
+              item: ja:word:きざ:きざ
+            - term: 自惚れ
+              match: conceit
+              item: ja:word:自惚れ:うぬぼれ
+            - term: 欲深い
+              match: greedy
+              item: ja:word:欲深い:よくふかい
+            - term: 欲望
+              match: desire
+              item: ja:word:欲望:よくぼう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My older brother is left-handed. (use 左利き)
+          before: 兄は
+          after: だ。
+          accept:
+            - text: 左利き
+            - text: ひだりきき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They hummed a song. (use 口ずさむ)
+          before: 歌を
+          after: 。
+          accept:
+            - text: 口ずさんだ
+            - text: くちずさんだ
+            - text: 口ずさんでいた
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貧弱
+              match: meager
+              item: ja:word:貧弱:ひんじゃく
+            - term: 冷酷
+              match: cruel, heartless
+              item: ja:word:冷酷:れいこく
+            - term: 冷淡
+              match: cold, indifferent
+              item: ja:word:冷淡:れいたん
+            - term: 残酷
+              match: brutal
+              item: ja:word:残酷:ざんこく
+            - term: 無口
+              match: quiet, of few words
+              item: ja:word:無口:むくち
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They always dress all in black.
+          before: 彼はいつも黒
+          after: だ。
+          accept:
+            - text: ずくめ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The dog licked my hand.
+          answer:
+            text: 犬が私の手をなめた。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 手
+                base: 手
+                reading: て
+                item: ja:word:手:て
+              - surface: を
+                base: を
+                reading: を
+              - surface: なめた
+                base: なめる
+                reading: なめた
+                item: ja:word:なめる:なめる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 陰気
+              match: gloomy
+              item: ja:word:陰気:いんき
+            - term: 嘘つき
+              match: liar
+              item: ja:word:嘘つき:うそつき
+            - term: 浮気
+              match: (love) affair
+              item: ja:word:浮気:うわき
+            - term: 朝寝坊
+              match: oversleeping
+              item: ja:word:朝寝坊:あさねぼう
+            - term: 誠実
+              match: sincere
+              item: ja:word:誠実:せいじつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They muttered something.
+          answer:
+            text: 彼は何かつぶやいた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何か
+                base: 何か
+                reading: なにか
+                item: ja:word:何か:なにか
+              - surface: つぶやいた
+                base: つぶやく
+                reading: つぶやいた
+                item: ja:word:つぶやく:つぶやく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “gesture”?
+          answerLanguage: target
+          accept:
+            - text: 身振り
+            - text: みぶり

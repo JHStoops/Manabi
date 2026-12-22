@@ -1,0 +1,771 @@
+# N1 unit 11 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:cooking-at-home
+section: ja-en:n1-1
+title: In the kitchen
+status: published
+lessons:
+  - key: ja-en:n1:cooking-at-home:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:調理:ちょうり
+      - ja:word:練る:ねる
+      - ja:word:すくう:すくう
+      - ja:word:冷蔵:れいぞう
+      - ja:word:焦げ茶:こげちゃ
+      - ja:word:とろける:とろける
+      - ja:word:加味:かみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 怠慢
+              match: negligence
+              item: ja:word:怠慢:たいまん
+            - term: 臆病
+              match: cowardly, timid
+              item: ja:word:臆病:おくびょう
+            - term: 卑しい
+              match: vulgar, base
+              item: ja:word:卑しい:いやしい
+            - term: 浅ましい
+              match: shameful
+              item: ja:word:浅ましい:あさましい
+            - term: 頑固
+              match: stubborn
+              item: ja:word:頑固:がんこ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 陰気
+              match: gloomy
+              item: ja:word:陰気:いんき
+            - term: 嘘つき
+              match: liar
+              item: ja:word:嘘つき:うそつき
+            - term: 浮気
+              match: (love) affair
+              item: ja:word:浮気:うわき
+            - term: 朝寝坊
+              match: oversleeping
+              item: ja:word:朝寝坊:あさねぼう
+            - term: 誠実
+              match: sincere
+              item: ja:word:誠実:せいじつ
+  - key: ja-en:n1:cooking-at-home:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:きのこ:きのこ
+      - ja:word:レバー:レバー
+      - ja:word:レンジ:レンジ
+      - ja:word:ポット:ポット
+      - ja:word:ストロー:ストロー
+      - ja:word:たき火:たきび
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しぶとい
+              match: tenacious
+              item: ja:word:しぶとい:しぶとい
+            - term: いい加減
+              match: irresponsible, sloppy
+              item: ja:word:いい加減:いいかげん
+            - term: ルーズ
+              match: loose, not punctual
+              item: ja:word:ルーズ:ルーズ
+            - term: だらけ
+              match: full of, covered in
+              item: ja:word:だらけ:だらけ
+            - term: ぞんざい
+              match: rude, careless
+              item: ja:word:ぞんざい:ぞんざい
+  - key: ja-en:n1:cooking-at-home:kanji-1
+    type: kanji
+    title: Kanji 菌 器 焦 智 潟 恩
+    status: published
+    items:
+      - ja:kanji:菌
+      - ja:kanji:器
+      - ja:kanji:焦
+      - ja:kanji:智
+      - ja:kanji:潟
+      - ja:kanji:恩
+  - key: ja-en:n1:cooking-at-home:tara-tara-de
+    type: grammar
+    title: 'It still has its troubles: たらたで'
+    status: published
+    items:
+      - ja:grammar:tara-tara-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you have money, you still have worries.”?
+          options:
+            - text: お金はあってあったで、心配がある。
+            - text: お金はあったらあったで、心配がある。
+            - text: お金はあればあって、心配がある。
+            - text: お金はあるならあるに、心配がある。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If there is none, we will manage even so.”?
+          options:
+            - text: なかったらなかったで、何とかなる。
+            - text: なかったらなくて、何とかなる。
+            - text: ないならなかって、何とかなる。
+            - text: なくてもないで、何とかなろう。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If I have free time, then that is boring too.”?
+          options:
+            - text: 暇なら暇たで、つまらない。
+            - text: 暇だったら暇にで、つまらない。
+            - text: 暇だったら暇だったで、つまらない。
+            - text: 暇だったので暇で、つまらない。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「子供はいたらいたでたいへんだ。」mean?
+          options:
+            - text: It is hard not to have children.
+            - text: The children are in trouble.
+            - text: If the children come, all is easy.
+            - text: Children are hard work too, if you have them.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「結婚したらしたで、苦労がある。」mean?
+          options:
+            - text: One should not marry.
+            - text: All troubles end when one marries.
+            - text: They married after many troubles.
+            - text: Even if one marries, there are still troubles.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「負けたら負けたで、いい勉強になる。」mean?
+          options:
+            - text: We lost because we did not study.
+            - text: We must not lose.
+            - text: Even if we lose, we learn from it.
+            - text: If we lose, we must study more.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does たらたで repeat?
+          options:
+            - text: the same verb or adjective
+            - text: two different nouns
+            - text: a question word
+            - text: the subject
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What idea does it show?
+          options:
+            - text: Things are not simple in that case either.
+            - text: It happened at once.
+            - text: It will never happen.
+            - text: It is forbidden.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one fits:「なければ困るが、___、また困る。」?
+          options:
+            - text: あるなりあるなり
+            - text: あるだのあるだの
+            - text: あるといいあるといい
+            - text: あったらあったで
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend worries that they may fail. How do you cheer them up?
+          options:
+            - text: 落ちるなり、また受ければいい。
+            - text: 落ちるまで、また受ければいい。
+            - text: 落ちずに、また受ければいい。
+            - text: 落ちたら落ちたで、また受ければいい。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it is hot, that is hard too. (use 暑い)
+          before: 夏は暑かったら
+          after: で、たいへんだ。
+          accept:
+            - text: 暑かった
+            - text: あつかった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If they come, that is trouble too. (use 来る)
+          before: 客は来たら
+          after: で、忙しい。
+          accept:
+            - text: 来た
+            - text: きた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you win, there is still pressure. (use 勝つ)
+          before: ''
+          after: 勝ったで、次がたいへんだ。
+          accept:
+            - text: 勝ったら
+            - text: かったら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If there is no car, we can walk.
+          before: 車がなかったらなかった
+          after: 、歩けばいい。
+          accept:
+            - text: で
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If the house is big, cleaning is hard. (use 広い)
+          before: 家は広かったら
+          after: で、掃除がたいへんだ。
+          accept:
+            - text: 広かった
+            - text: ひろかった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If I go, I will enjoy it. (use 行く)
+          before: 行ったら
+          after: で、楽しいだろう。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If you become president, there are still troubles. (use なる)
+          before: 社長に
+          after: なったで、苦労がある。
+          accept:
+            - text: なったら
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If I cannot do it, so be it. (use できる)
+          before: できなかったら
+          after: で、仕方がない。
+          accept:
+            - text: できなかった
+            - text: 出来なかった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If there is snow, that is trouble too.
+          answer:
+            text: 雪は降ったら降ったで困る。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 降ったら
+                base: 降る
+                reading: ふったら
+                item: ja:word:降る:ふる
+              - surface: 降った
+                base: 降る
+                reading: ふった
+                item: ja:word:降る:ふる
+              - surface: で
+                base: だ
+                reading: で
+              - surface: 困る
+                base: 困る
+                reading: こまる
+                item: ja:word:困る:こまる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you have a dog, that is hard work too.
+          answer:
+            text: 犬はいたらいたでたいへんだ。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いたらいたで
+                base: いたる
+                reading: いたらいたで
+                item: ja:word:至る:いたる
+              - surface: たいへん
+                base: たいへん
+                reading: たいへん
+                item: ja:word:たいへん:たいへん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If there is none, we will manage.
+          answer:
+            text: なかったらなかったで何とかなる。
+            tiles:
+              - surface: なかったら
+                base: ない
+                reading: なかったら
+                item: ja:word:ない:ない
+              - surface: なかったで
+                base: ない
+                reading: なかったで
+                item: ja:word:ない:ない
+              - surface: 何とか
+                base: 何とか
+                reading: なんとか
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If you are famous, there are still worries.
+          answer:
+            text: 有名になったらなったで心配がある。
+            tiles:
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: に
+                base: に
+                reading: に
+              - surface: なったら
+                base: なる
+                reading: なったら
+                item: ja:word:なる:なる
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+              - surface: で
+                base: で
+                reading: で
+              - surface: 心配
+                base: 心配
+                reading: しんぱい
+                item: ja:word:心配:しんぱい
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If it is cheap, I worry about that too.
+          answer:
+            text: 安かったら安かったで心配だ。
+            tiles:
+              - surface: 安かったら
+                base: 安い
+                reading: やすかったら
+                item: ja:word:安い:やすい
+              - surface: 安かった
+                base: 安い
+                reading: やすかった
+                item: ja:word:安い:やすい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 心配
+                base: 心配
+                reading: しんぱい
+                item: ja:word:心配:しんぱい
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:cooking-at-home:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:煙る:けむる
+      - ja:word:煙たい:けむたい
+      - ja:word:緑茶:りょくちゃ
+      - ja:word:器:うつわ
+      - ja:word:茶の湯:ちゃのゆ
+      - ja:word:茶の間:ちゃのま
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軽率
+              match: rash
+              item: ja:word:軽率:けいそつ
+            - term: きざ
+              match: affected, pretentious
+              item: ja:word:きざ:きざ
+            - term: 自惚れ
+              match: conceit
+              item: ja:word:自惚れ:うぬぼれ
+            - term: 欲深い
+              match: greedy
+              item: ja:word:欲深い:よくふかい
+            - term: 欲望
+              match: desire
+              item: ja:word:欲望:よくぼう
+  - key: ja-en:n1:cooking-at-home:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:喫茶:きっさ
+      - ja:word:飲み込む:のみこむ
+      - ja:word:ばい菌:ばいきん
+      - ja:word:熱湯:ねっとう
+      - ja:word:生ぬるい:なまぬるい
+      - ja:word:ちりとり:ちりとり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貧弱
+              match: meager
+              item: ja:word:貧弱:ひんじゃく
+            - term: 冷酷
+              match: cruel, heartless
+              item: ja:word:冷酷:れいこく
+            - term: 冷淡
+              match: cold, indifferent
+              item: ja:word:冷淡:れいたん
+            - term: 残酷
+              match: brutal
+              item: ja:word:残酷:ざんこく
+            - term: 無口
+              match: quiet, of few words
+              item: ja:word:無口:むくち
+  - key: ja-en:n1:cooking-at-home:kanji-2
+    type: kanji
+    title: Kanji 劣 楊 槙 嵯 莞
+    status: published
+    items:
+      - ja:kanji:劣
+      - ja:kanji:楊
+      - ja:kanji:槙
+      - ja:kanji:嵯
+      - ja:kanji:莞
+  - key: ja-en:n1:cooking-at-home:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:cooking-at-home:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主食
+              match: staple food
+              item: ja:word:主食:しゅしょく
+            - term: 味覚
+              match: sense of taste
+              item: ja:word:味覚:みかく
+            - term: 味わい
+              match: flavor
+              item: ja:word:味わい:あじわい
+            - term: 渋い
+              match: astringent, tasteful
+              item: ja:word:渋い:しぶい
+            - term: 甘口
+              match: sweet, mild (taste)
+              item: ja:word:甘口:あまくち
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What color is「焦げ茶」?
+          options:
+            - text: light green
+            - text: dark brown
+            - text: pure white
+            - text: bright red
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you drink through?
+          options:
+            - text: レバー
+            - text: ストロー
+            - text: ちりとり
+            - text: レンジ
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生臭い
+              match: smelling of fish
+              item: ja:word:生臭い:なまぐさい
+            - term: 香辛料
+              match: spices
+              item: ja:word:香辛料:こうしんりょう
+            - term: 酪農
+              match: dairy farming
+              item: ja:word:酪農:らくのう
+            - term: はちみつ
+              match: honey (はちみつ)
+              item: ja:word:はちみつ:はちみつ
+            - term: 蜜
+              match: honey, nectar
+              item: ja:word:蜜:みつ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you need to pick up dust from the floor?
+          options:
+            - text: ちりとり
+            - text: ストロー
+            - text: ポット
+            - text: 緑茶
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「生ぬるいビール」mean?
+          options:
+            - text: beer that is too cold
+            - text: beer that is not cold
+            - text: beer that is free
+            - text: dark beer
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 粥
+              match: rice porridge
+              item: ja:word:粥:かゆ
+            - term: 梅干
+              match: pickled plum
+              item: ja:word:梅干:うめぼし
+            - term: 炒める
+              match: to stir-fry
+              item: ja:word:炒める:いためる
+            - term: 定食
+              match: set meal
+              item: ja:word:定食:ていしょく
+            - term: 給食
+              match: school lunch
+              item: ja:word:給食:きゅうしょく
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They scooped up water with their hands. (use すくう)
+          before: 手で水を
+          after: 。
+          accept:
+            - text: すくった
+            - text: すくいました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you have money, you still have worries.
+          before: お金はあったら
+          after: 、心配がある。
+          accept:
+            - text: あったで
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 昼飯
+              match: lunch (casual)
+              item: ja:word:昼飯:ひるめし
+            - term: 膳
+              match: small dining tray
+              item: ja:word:膳:ぜん
+            - term: 杯
+              match: sake cup
+              item: ja:word:杯:さかずき
+            - term: デザート
+              match: dessert
+              item: ja:word:デザート:デザート
+            - term: ゼリー
+              match: jelly
+              item: ja:word:ゼリー:ゼリー
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They swallowed the medicine. (use 飲み込む)
+          before: 薬を
+          after: 。
+          accept:
+            - text: 飲み込んだ
+            - text: のみこんだ
+            - text: 飲み込みました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please keep this in the refrigerator.
+          answer:
+            text: これは冷蔵してください。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 冷蔵して
+                base: 冷蔵する
+                reading: れいぞうして
+                item: ja:word:冷蔵:れいぞう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ライス
+              match: rice (on a plate)
+              item: ja:word:ライス:ライス
+            - term: カクテル
+              match: cocktail
+              item: ja:word:カクテル:カクテル
+            - term: ナプキン
+              match: napkin
+              item: ja:word:ナプキン:ナプキン
+            - term: 刺繍
+              match: embroidery
+              item: ja:word:刺繍:ししゅう
+            - term: 織る
+              match: to weave
+              item: ja:word:織る:おる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's drink tea in the living room.
+          answer:
+            text: 茶の間でお茶を飲みましょう。
+            tiles:
+              - surface: 茶の間
+                base: 茶の間
+                reading: ちゃのま
+                item: ja:word:茶の間:ちゃのま
+              - surface: で
+                base: で
+                reading: で
+              - surface: お茶
+                base: お茶
+                reading: おちゃ
+                item: ja:word:お茶:おちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みましょう
+                base: 飲む
+                reading: のみましょう
+                item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “green tea”?
+          answerLanguage: target
+          accept:
+            - text: 緑茶
+            - text: りょくちゃ

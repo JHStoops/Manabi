@@ -1,0 +1,862 @@
+# N1 unit 6 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:bad-habits
+section: ja-en:n1-1
+title: Bad habits
+status: published
+lessons:
+  - key: ja-en:n1:bad-habits:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:怠慢:たいまん
+      - ja:word:臆病:おくびょう
+      - ja:word:卑しい:いやしい
+      - ja:word:浅ましい:あさましい
+      - ja:word:頑固:がんこ
+      - ja:word:しぶとい:しぶとい
+      - ja:word:いい加減:いいかげん
+      - ja:word:ルーズ:ルーズ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 再会
+              match: meeting again
+              item: ja:word:再会:さいかい
+            - term: 旧知
+              match: old acquaintance
+              item: ja:word:旧知:きゅうち
+            - term: 久しい
+              match: long (time)
+              item: ja:word:久しい:ひさしい
+            - term: 訪れる
+              match: to visit, to arrive (seasons)
+              item: ja:word:訪れる:おとずれる
+            - term: お供
+              match: going along with someone
+              item: ja:word:お供:おとも
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 行方
+              match: whereabouts
+              item: ja:word:行方:ゆくえ
+            - term: ひところ
+              match: at one time, once
+              item: ja:word:ひところ:ひところ
+            - term: かつて
+              match: formerly
+              item: ja:word:かつて:かつて
+            - term: 待ち遠しい
+              match: hard to wait for
+              item: ja:word:待ち遠しい:まちどおしい
+            - term: 待ち望む
+              match: to look forward to
+              item: ja:word:待ち望む:まちのぞむ
+  - key: ja-en:n1:bad-habits:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:だらけ:だらけ
+      - ja:word:ぞんざい:ぞんざい
+      - ja:word:軽率:けいそつ
+      - ja:word:きざ:きざ
+      - ja:word:自惚れ:うぬぼれ
+      - ja:word:欲深い:よくふかい
+      - ja:word:欲望:よくぼう
+      - ja:word:貧弱:ひんじゃく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 招き
+              match: invitation
+              item: ja:word:招き:まねき
+            - term: もてなす
+              match: to entertain (guests)
+              item: ja:word:もてなす:もてなす
+            - term: 見回す
+              match: to look around
+              item: ja:word:見回す:みまわす
+            - term: 顔付き
+              match: (facial) expression
+              item: ja:word:顔付き:かおつき
+            - term: 目つき
+              match: look in one's eyes
+              item: ja:word:目つき:めつき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 待ち合わせ
+              match: meeting up (as arranged)
+              item: ja:word:待ち合わせ:まちあわせ
+            - term: お使い
+              match: errand
+              item: ja:word:お使い:おつかい
+            - term: おまけ
+              match: extra, freebie
+              item: ja:word:おまけ:おまけ
+            - term: 呼び止める
+              match: to call out to stop someone
+              item: ja:word:呼び止める:よびとめる
+            - term: 出くわす
+              match: to run into
+              item: ja:word:出くわす:でくわす
+  - key: ja-en:n1:bad-habits:kanji-1
+    type: kanji
+    title: Kanji 酷 率 頑 慢 陰 淡
+    status: published
+    items:
+      - ja:kanji:酷
+      - ja:kanji:率
+      - ja:kanji:頑
+      - ja:kanji:慢
+      - ja:kanji:陰
+      - ja:kanji:淡
+  - key: ja-en:n1:bad-habits:to-ii-to-ii
+    type: grammar
+    title: 'Both this and that: といい〜といい'
+    status: published
+    items:
+      - ja:grammar:to-ii-to-ii
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Both the color and the shape are wonderful.”?
+          options:
+            - text: 色といい形といい、すばらしい。
+            - text: 色をいい形をいい、すばらしい。
+            - text: 色にいい形にいい、すばらしい。
+            - text: 色がいい形がいい、すばらしい。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Both in face and in voice, they are just like their father.”?
+          options:
+            - text: 顔として声として、父親にそっくりだ。
+            - text: 顔とか声ばかり、父親にそっくりだ。
+            - text: 顔といい声といい、父親にそっくりだ。
+            - text: 顔より声より、父親にそっくりだ。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 味といいねだんといい、食べてください。
+            - text: 味といいねだんといい、食べましょう。
+            - text: 味といいねだんといい、いい店だ。
+            - text: 味といいねだんといい、食べたか。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「景色といい食べ物といい、最高だった。」mean?
+          options:
+            - text: Both the view and the food were the best.
+            - text: The view was good, but the food was not.
+            - text: I would like a good view and good food.
+            - text: People say that the view and the food are good.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「性格といい頭といい、彼は社長に向いている。」mean?
+          options:
+            - text: They have neither the character nor the brains.
+            - text: Their character is better than their brains.
+            - text: The president likes their character.
+            - text: In character and in brains, they are suited to be president.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「形といい色といい、私の好みだ。」show?
+          options:
+            - text: a question about two things
+            - text: an opinion about one thing, seen from two sides
+            - text: an order to choose one
+            - text: a plan for the future
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What do the two nouns belong to?
+          options:
+            - text: two people who fight
+            - text: two different countries
+            - text: the listener only
+            - text: the same person or thing
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What follows といい〜といい?
+          options:
+            - text: a request
+            - text: an invitation
+            - text: a question about time
+            - text: an opinion
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one only adds, and is neutral?
+          options:
+            - text: といい〜といい
+            - text: も〜も
+            - text: だの〜だの
+            - text: ばかり
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You liked a hotel, its rooms and its service. What do you say?
+          options:
+            - text: 部屋だのサービスだの、文句なしだ。
+            - text: 部屋ときたらサービスで、文句なしだ。
+            - text: 部屋なりサービスなり、文句なしだ。
+            - text: 部屋といいサービスといい、文句なしだ。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Both in taste and in smell, it is a fine tea. (use 味)
+          before: ''
+          after: といい香りといい、いいお茶だ。
+          accept:
+            - text: 味
+            - text: あじ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Both the story and the music were good.
+          before: 話といい音楽
+          after: 、いい映画だった。
+          accept:
+            - text: といい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In size and in price, it is just right. (use ねだん)
+          before: 大きさといい
+          after: といい、ちょうどいい。
+          accept:
+            - text: ねだん
+            - text: 値段
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The older brother and the younger brother both dislike studying. (use 弟)
+          before: 兄といい
+          after: といい、勉強が嫌いだ。
+          accept:
+            - text: 弟
+            - text: おとうと
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In looks and in character, they are wonderful. (use 性格)
+          before: 顔といい
+          after: といい、すばらしい人だ。
+          accept:
+            - text: 性格
+            - text: せいかく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: In its walls and its roof, it is an odd house.
+          before: 壁
+          after: 屋根といい、変な家だ。
+          accept:
+            - text: といい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The place and the time are both bad. (use 時間)
+          before: 場所といい
+          after: といい、都合が悪い。
+          accept:
+            - text: 時間
+            - text: じかん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: In weather and in food, it was the best trip. (use 天気)
+          before: ''
+          after: といい食事といい、最高の旅行だった。
+          accept:
+            - text: 天気
+            - text: てんき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Both in color and in size, it is just what I like.
+          answer:
+            text: 色といい大きさといい私の好みだ。
+            tiles:
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: 大き
+                base: 大きい
+                reading: おおき
+                item: ja:word:大きい:おおきい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 好み
+                base: 好み
+                reading: このみ
+                item: ja:word:好み:このみ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Both the song and the dance were wonderful.
+          answer:
+            text: 歌といい踊りといいすばらしかった。
+            tiles:
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 踊り
+                base: 踊り
+                reading: おどり
+                item: ja:word:踊り:おどり
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: すばらしかった
+                base: すばらしい
+                reading: すばらしかった
+                item: ja:word:素晴らしい:すばらしい
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In face and in voice, they are like their mother.
+          answer:
+            text: 顔といい声といい母親に似ている。
+            tiles:
+              - surface: 顔
+                base: 顔
+                reading: かお
+                item: ja:word:顔:かお
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: 声
+                base: 声
+                reading: ごえ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 母親
+                base: 母親
+                reading: ははおや
+                item: ja:word:母親:ははおや
+              - surface: に
+                base: に
+                reading: に
+              - surface: 似ている
+                base: 似る
+                reading: にている
+                item: ja:word:似る:にる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In service and in taste, it is a good restaurant.
+          answer:
+            text: サービスといい味といいいい店だ。
+            tiles:
+              - surface: サービス
+                base: サービス
+                reading: さーびす
+                item: ja:word:サービス:サービス
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: 味
+                base: 味
+                reading: み
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The sea and the mountains here are both beautiful.
+          answer:
+            text: 海といい山といいここは美しい。
+            tiles:
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: と
+                base: と
+                reading: と
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n1:bad-habits:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:冷酷:れいこく
+      - ja:word:冷淡:れいたん
+      - ja:word:残酷:ざんこく
+      - ja:word:無口:むくち
+      - ja:word:陰気:いんき
+      - ja:word:嘘つき:うそつき
+      - ja:word:浮気:うわき
+      - ja:word:朝寝坊:あさねぼう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名札
+              match: name tag
+              item: ja:word:名札:なふだ
+            - term: 愛想
+              match: friendliness
+              item: ja:word:愛想:あいそ
+            - term: 人目
+              match: people's eyes, notice
+              item: ja:word:人目:ひとめ
+            - term: 手元
+              match: at hand
+              item: ja:word:手元:てもと
+            - term: 似通う
+              match: to resemble closely
+              item: ja:word:似通う:にかよう
+  - key: ja-en:n1:bad-habits:kanji-2
+    type: kanji
+    title: Kanji 怠 卑 礁 彬 洵
+    status: published
+    items:
+      - ja:kanji:怠
+      - ja:kanji:卑
+      - ja:kanji:礁
+      - ja:kanji:彬
+      - ja:kanji:洵
+  - key: ja-en:n1:bad-habits:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:bad-habits:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 誠実
+              match: sincere
+              item: ja:word:誠実:せいじつ
+            - term: 勤勉
+              match: hardworking
+              item: ja:word:勤勉:きんべん
+            - term: 温和
+              match: mild, gentle
+              item: ja:word:温和:おんわ
+            - term: 寛容
+              match: tolerant
+              item: ja:word:寛容:かんよう
+            - term: 善良
+              match: good-hearted
+              item: ja:word:善良:ぜんりょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「しぶとい」say about a person?
+          options:
+            - text: They are bitter.
+            - text: They sleep a lot.
+            - text: They do not give up easily.
+            - text: They laugh easily.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「無口な人」do?
+          options:
+            - text: They eat little.
+            - text: They lie a lot.
+            - text: They talk behind people's backs.
+            - text: They speak little.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 几帳面
+              match: methodical, precise
+              item: ja:word:几帳面:きちょうめん
+            - term: 生真面目
+              match: overly serious
+              item: ja:word:生真面目:きまじめ
+            - term: 弾力
+              match: elasticity
+              item: ja:word:弾力:だんりょく
+            - term: 気立て
+              match: disposition
+              item: ja:word:気立て:きだて
+            - term: 気品
+              match: grace, dignity
+              item: ja:word:気品:きひん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ルーズ」mean, as in 時間にルーズ?
+          options:
+            - text: always on time
+            - text: having free time
+            - text: always late
+            - text: counting hours
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「残酷な話」mean?
+          options:
+            - text: a brutal story
+            - text: a long story
+            - text: a love story
+            - text: a story that is left over
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 情け深い
+              match: compassionate
+              item: ja:word:情け深い:なさけぶかい
+            - term: 清らか
+              match: pure
+              item: ja:word:清らか:きよらか
+            - term: 忠実
+              match: faithful
+              item: ja:word:忠実:ちゅうじつ
+            - term: 賢明
+              match: wise
+              item: ja:word:賢明:けんめい
+            - term: 自立
+              match: independence
+              item: ja:word:自立:じりつ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I overslept and was late for school. (use 朝寝坊)
+          before: ''
+          after: をして、学校に遅れた。
+          accept:
+            - text: 朝寝坊
+            - text: あさねぼう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are stubborn and do not listen. (use 頑固)
+          before: 彼は
+          after: で、人の話を聞かない。
+          accept:
+            - text: 頑固
+            - text: がんこ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無邪気
+              match: innocent, childlike
+              item: ja:word:無邪気:むじゃき
+            - term: 気軽
+              match: casual, light-hearted
+              item: ja:word:気軽:きがる
+            - term: 気楽
+              match: carefree
+              item: ja:word:気楽:きらく
+            - term: 明朗
+              match: bright and cheerful
+              item: ja:word:明朗:めいろう
+            - term: 勇敢
+              match: brave
+              item: ja:word:勇敢:ゆうかん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Both the color and the shape are good.
+          before: 色
+          after: 形といい、すばらしい。
+          accept:
+            - text: といい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not believe that liar.
+          answer:
+            text: あの嘘つきの話を信じるな。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 嘘つき
+                base: 嘘つき
+                reading: うそつき
+                item: ja:word:嘘つき:うそつき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 信じる
+                base: 信じる
+                reading: しんじる
+                item: ja:word:信じる:しんじる
+              - surface: な
+                base: な
+                reading: な
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大胆
+              match: bold
+              item: ja:word:大胆:だいたん
+            - term: 人柄
+              match: personality
+              item: ja:word:人柄:ひとがら
+            - term: 人格
+              match: character, personhood
+              item: ja:word:人格:じんかく
+            - term: 世代
+              match: generation
+              item: ja:word:世代:せだい
+            - term: 年長
+              match: senior, older
+              item: ja:word:年長:ねんちょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not give such a sloppy answer.
+          answer:
+            text: そんないい加減な返事をするな。
+            tiles:
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: いい加減
+                base: いい加減
+                reading: いいかげん
+                item: ja:word:いい加減:いいかげん
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 返事
+                base: 返事
+                reading: へんじ
+                item: ja:word:返事:へんじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: な
+                base: な
+                reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “desire”?
+          answerLanguage: target
+          accept:
+            - text: 欲望
+            - text: よくぼう

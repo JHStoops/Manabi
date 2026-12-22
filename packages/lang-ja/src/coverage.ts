@@ -46,6 +46,9 @@ const KANJI_ONLY = new Set([
   // #492: うみ (pus) not 有無, あまりいない (not many) not 余る, 目くばせ (wink) not 配る, いいこと尽くめだった not 目立つ,
   // にもかかわらず (despite) not 関わる, and 髪をとく and 髪をとかす (comb) not 溶く and 溶かす.
   ...['有無', '余る', '配る', '目立つ', '関わる', '溶く', '溶かす'],
+  // #494: おい！ (hey) not 甥, うみ (pus) not 産む, 空想にふける not 老ける, モモ (peach) not 腿, カビ (mold) not 華美, くらだない
+  // not 蔵, ハグ (hug) not 剥ぐ, ひび (crack) not 日々, 攻撃をかわす (dodge) not 交わす, and ようし！ (all right) not 用紙.
+  ...['甥', '産む', '老ける', '腿', '華美', '蔵', '剥ぐ', '日々', '交わす', '用紙'],
 ]);
 
 /**

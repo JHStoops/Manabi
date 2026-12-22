@@ -1,0 +1,762 @@
+# N1 unit 1 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:meeting-again
+section: ja-en:n1-1
+title: Meeting again
+status: published
+lessons:
+  - key: ja-en:n1:meeting-again:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:再会:さいかい
+      - ja:word:旧知:きゅうち
+      - ja:word:久しい:ひさしい
+      - ja:word:訪れる:おとずれる
+      - ja:word:お供:おとも
+      - ja:word:招き:まねき
+      - ja:word:もてなす:もてなす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あいまい
+              match: vague
+              item: ja:word:あいまい:あいまい
+            - term: 正味
+              match: net (amount)
+              item: ja:word:正味:しょうみ
+            - term: 本来
+              match: essentially, originally
+              item: ja:word:本来:ほんらい
+            - term: もともと
+              match: from the start
+              item: ja:word:もともと:もともと
+            - term: 現に
+              match: actually
+              item: ja:word:現に:げんに
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 系統
+              match: system, lineage
+              item: ja:word:系統:けいとう
+            - term: 御殿
+              match: palace
+              item: ja:word:御殿:ごてん
+            - term: いきなり
+              match: all of a sudden
+              item: ja:word:いきなり:いきなり
+            - term: 思いがけない
+              match: unexpected
+              item: ja:word:思いがけない:おもいがけない
+            - term: 案外
+              match: surprisingly
+              item: ja:word:案外:あんがい
+  - key: ja-en:n1:meeting-again:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:見回す:みまわす
+      - ja:word:顔付き:かおつき
+      - ja:word:目つき:めつき
+      - ja:word:名札:なふだ
+      - ja:word:愛想:あいそ
+      - ja:word:人目:ひとめ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一応
+              match: just in case, more or less
+              item: ja:word:一応:いちおう
+            - term: 形式
+              match: form, format
+              item: ja:word:形式:けいしき
+            - term: 一通り
+              match: in general, briefly
+              item: ja:word:一通り:ひととおり
+            - term: なんとなく
+              match: somehow
+              item: ja:word:なんとなく:なんとなく
+            - term: 見慣れる
+              match: to get used to seeing
+              item: ja:word:見慣れる:みなれる
+  - key: ja-en:n1:meeting-again:kanji-1
+    type: kanji
+    title: Kanji 氏 環 塁 宗 旗 棟
+    status: published
+    items:
+      - ja:kanji:氏
+      - ja:kanji:環
+      - ja:kanji:塁
+      - ja:kanji:宗
+      - ja:kanji:旗
+      - ja:kanji:棟
+  - key: ja-en:n1:meeting-again:kagiri-da
+    type: grammar
+    title: 'I feel so: 限りだ'
+    status: published
+    items:
+      - ja:grammar:kagiri-da
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am so envious.”?
+          options:
+            - text: うらやましい限りだ。
+            - text: うらやましいに限りだ。
+            - text: うらやましくて限りだ。
+            - text: うらやましいを限りだ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am as happy as can be to have won.”?
+          options:
+            - text: 勝ててうれしがる限りだ。
+            - text: 勝ててうれしいの限りだ。
+            - text: 勝ててうれしく限りだ。
+            - text: 勝ててうれしい限りだ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is such a shame.”?
+          options:
+            - text: 残念に限りだ。
+            - text: 残念で限りだ。
+            - text: 残念な限りだ。
+            - text: 残念と限りだ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「寂しい限りだ。」mean?
+          options:
+            - text: I am only a little lonely.
+            - text: I feel so lonely.
+            - text: I am not lonely any more.
+            - text: As long as I am lonely, I will wait.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「また会えて、うれしい限りです。」mean?
+          options:
+            - text: I am happy only when we meet.
+            - text: I am so very happy that we have met again.
+            - text: I hope that we will meet again.
+            - text: We cannot meet again, sadly.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「恥ずかしい限りだ。」mean?
+          options:
+            - text: There is no need to feel ashamed.
+            - text: I am ashamed for the last time.
+            - text: They look a little shy.
+            - text: I feel so ashamed.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of word goes before 限りだ?
+          options:
+            - text: a word for a feeling
+            - text: a number
+            - text: a place
+            - text: a time of day
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Whose feeling is it?
+          options:
+            - text: a third person's
+            - text: the speaker's
+            - text: nobody's
+            - text: always the listener's
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does 限り mean in「生きている限り、忘れない」?
+          options:
+            - text: extremely
+            - text: only once
+            - text: as long as
+            - text: in spite of
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend shows you photos of a long trip. What do you say?
+          options:
+            - text: うらやましくない限りですね。
+            - text: うらやましいまでもないですね。
+            - text: うらやましい限りですね。
+            - text: うらやましいどころですね。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I feel so uneasy, being alone. (use 寂しい)
+          before: 一人で
+          after: 限りだ。
+          accept:
+            - text: 寂しい
+            - text: さびしい
+            - text: さみしい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am so happy to get your letter.
+          before: お手紙をいただき、うれしい
+          after: です。
+          accept:
+            - text: 限り
+            - text: かぎり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is such a shame that they lost. (use 残念)
+          before: 負けてしまって、
+          after: 限りだ。
+          accept:
+            - text: 残念な
+            - text: ざんねんな
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am so envious of your garden. (use うらやましい)
+          before: 広い庭があって、
+          after: 限りだ。
+          accept:
+            - text: うらやましい
+            - text: 羨ましい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I feel so ashamed of my mistake. (use 恥ずかしい)
+          before: こんな間違いをして、
+          after: 限りだ。
+          accept:
+            - text: 恥ずかしい
+            - text: はずかしい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am so glad that you came. (use うれしい)
+          before: 来てくださって、
+          after: 限りです。
+          accept:
+            - text: うれしい
+            - text: 嬉しい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is so sad that the school will close. (use 悲しい)
+          before: 学校がなくなるのは
+          after: 限りだ。
+          accept:
+            - text: 悲しい
+            - text: かなしい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am so grateful for your help. (use ありがたい)
+          before: 手伝ってくださって、
+          after: 限りです。
+          accept:
+            - text: ありがたい
+            - text: 有り難い
+            - text: 有難い
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am so envious of their success.
+          answer:
+            text: 彼の成功はうらやましい限りだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 成功
+                base: 成功
+                reading: せいこう
+                item: ja:word:成功:せいこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: うらやましい
+                base: うらやましい
+                reading: うらやましい
+                item: ja:word:羨ましい:うらやましい
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+                item: ja:word:限り:かぎり
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am so happy to meet you again.
+          answer:
+            text: また会えてうれしい限りです。
+            tiles:
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 会えて
+                base: 会える
+                reading: あえて
+                item: ja:word:会う:あう
+              - surface: うれしい
+                base: うれしい
+                reading: うれしい
+                item: ja:word:嬉しい:うれしい
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+                item: ja:word:限り:かぎり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is so sad to say goodbye.
+          answer:
+            text: 別れるのは悲しい限りだ。
+            tiles:
+              - surface: 別れる
+                base: 別れる
+                reading: わかれる
+                item: ja:word:別れる:わかれる
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 悲しい
+                base: 悲しい
+                reading: かなしい
+                item: ja:word:悲しい:かなしい
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+                item: ja:word:限り:かぎり
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is such a shame that it rained.
+          answer:
+            text: 雨が降って残念な限りだ。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降って
+                base: 降る
+                reading: ふって
+                item: ja:word:降る:ふる
+              - surface: 残念
+                base: 残念
+                reading: ざんねん
+                item: ja:word:残念:ざんねん
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+                item: ja:word:限り:かぎり
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I feel so lonely without friends.
+          answer:
+            text: 友達がいなくて寂しい限りだ。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: いなくて
+                base: いる
+                reading: いなくて
+                item: ja:word:居る:いる
+              - surface: 寂しい
+                base: 寂しい
+                reading: さびしい
+                item: ja:word:寂しい:さびしい
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+                item: ja:word:限り:かぎり
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:meeting-again:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:手元:てもと
+      - ja:word:似通う:にかよう
+      - ja:word:行方:ゆくえ
+      - ja:word:ひところ:ひところ
+      - ja:word:かつて:かつて
+      - ja:word:待ち遠しい:まちどおしい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見直す
+              match: to look at again
+              item: ja:word:見直す:みなおす
+            - term: まれ
+              match: rare
+              item: ja:word:まれ:まれ
+            - term: ところどころ
+              match: here and there
+              item: ja:word:ところどころ:ところどころ
+            - term: やっぱり
+              match: as I thought
+              item: ja:word:やっぱり:やっぱり
+            - term: 普及
+              match: spread, wide use
+              item: ja:word:普及:ふきゅう
+  - key: ja-en:n1:meeting-again:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:待ち望む:まちのぞむ
+      - ja:word:待ち合わせ:まちあわせ
+      - ja:word:お使い:おつかい
+      - ja:word:おまけ:おまけ
+      - ja:word:呼び止める:よびとめる
+      - ja:word:出くわす:でくわす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一定
+              match: fixed, constant
+              item: ja:word:一定:いってい
+            - term: 一流
+              match: first-class
+              item: ja:word:一流:いちりゅう
+            - term: 成立
+              match: coming into being
+              item: ja:word:成立:せいりつ
+            - term: あてはまる
+              match: to apply, to fit
+              item: ja:word:あてはまる:あてはまる
+            - term: あてはめる
+              match: to apply (something)
+              item: ja:word:あてはめる:あてはめる
+  - key: ja-en:n1:meeting-again:kanji-2
+    type: kanji
+    title: Kanji 辰 塊 癖 馨 痘
+    status: published
+    items:
+      - ja:kanji:辰
+      - ja:kanji:塊
+      - ja:kanji:癖
+      - ja:kanji:馨
+      - ja:kanji:痘
+  - key: ja-en:n1:meeting-again:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:meeting-again:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見下ろす
+              match: to look down on
+              item: ja:word:見下ろす:みおろす
+            - term: 目立つ
+              match: to stand out
+              item: ja:word:目立つ:めだつ
+            - term: 目覚まし
+              match: alarm clock
+              item: ja:word:目覚まし:めざまし
+            - term: 日時
+              match: date and time
+              item: ja:word:日時:にちじ
+            - term: 日課
+              match: daily routine
+              item: ja:word:日課:にっか
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do people wear a「名札」?
+          options:
+            - text: in a pan
+            - text: under a bridge
+            - text: in the sky
+            - text: on a person's chest
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「行方が分からない」mean?
+          options:
+            - text: Nobody knows their name.
+            - text: Nobody knows where they went.
+            - text: They do not know how to go.
+            - text: The road is closed.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「待ち遠しい」say?
+          options:
+            - text: that a place is far away
+            - text: that one can hardly wait
+            - text: that one was late
+            - text: that one waited in vain
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Many people visit here in spring. (use 訪れる)
+          before: 春には多くの人がここを
+          after: 。
+          accept:
+            - text: 訪れる
+            - text: おとずれる
+            - text: 訪れます
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 月日
+              match: time, days and months
+              item: ja:word:月日:つきひ
+            - term: 月末
+              match: end of the month
+              item: ja:word:月末:げつまつ
+            - term: 短期
+              match: short term
+              item: ja:word:短期:たんき
+            - term: 可能性
+              match: possibility
+              item: ja:word:可能性:かのうせい
+            - term: 実力
+              match: real ability
+              item: ja:word:実力:じつりょく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I ran into my teacher at the station. (use 出くわす)
+          before: 駅で先生に
+          after: 。
+          accept:
+            - text: 出くわした
+            - text: でくわした
+            - text: 出くわしました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am so envious.
+          before: うらやましい
+          after: だ。
+          accept:
+            - text: 限り
+            - text: かぎり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This town was once a big port.
+          before: この町は
+          after: 大きな港だった。
+          accept:
+            - text: かつて
+            - text: 昔
+            - text: むかし
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They looked around the room. (use 見回す)
+          before: 部屋の中を
+          after: 。
+          accept:
+            - text: 見回した
+            - text: みまわした
+            - text: 見回しました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 採る
+              match: to adopt, to hire
+              item: ja:word:採る:とる
+            - term: いろんな
+              match: various
+              item: ja:word:いろんな:いろんな
+            - term: こういう
+              match: this kind of
+              item: ja:word:こういう:こういう
+            - term: やつ
+              match: guy, thing
+              item: ja:word:やつ:やつ
+            - term: 使い方
+              match: way of using
+              item: ja:word:使い方:つかいかた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My mother asked me to go on an errand.
+          answer:
+            text: 母にお使いを頼まれた。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: お使い
+                base: お使い
+                reading: おつかい
+                item: ja:word:お使い:おつかい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 頼まれた
+                base: 頼む
+                reading: たのまれた
+                item: ja:word:頼む:たのむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got an extra apple.
+          answer:
+            text: りんごを一つおまけしてもらった。
+            tiles:
+              - surface: りんご
+                base: りんご
+                reading: りんご
+                item: ja:word:りんご:りんご
+              - surface: を
+                base: を
+                reading: を
+              - surface: 一つ
+                base: 一つ
+                reading: ひとつ
+                item: ja:word:一つ:ひとつ
+              - surface: おまけしてもらった
+                base: おまけする
+                reading: おまけしてもらった
+                item: ja:word:おまけ:おまけ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “a meeting again”?
+          answerLanguage: target
+          accept:
+            - text: 再会
+            - text: さいかい

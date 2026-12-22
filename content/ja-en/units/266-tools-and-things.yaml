@@ -1,0 +1,794 @@
+# N1 unit 14 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:tools-and-things
+section: ja-en:n1-1
+title: Odds and ends
+status: published
+lessons:
+  - key: ja-en:n1:tools-and-things:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:竿:さお
+      - ja:word:筒:つつ
+      - ja:word:壷:つぼ
+      - ja:word:弓:ゆみ
+      - ja:word:金槌:かなづち
+      - ja:word:ねじ回し:ねじまわし
+      - ja:word:うちわ:うちわ
+      - ja:word:碁盤:ごばん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 刺繍
+              match: embroidery
+              item: ja:word:刺繍:ししゅう
+            - term: 織る
+              match: to weave
+              item: ja:word:織る:おる
+            - term: 織物
+              match: woven cloth
+              item: ja:word:織物:おりもの
+            - term: 繊維
+              match: fiber
+              item: ja:word:繊維:せんい
+            - term: 化繊
+              match: synthetic fiber
+              item: ja:word:化繊:かせん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: デザイン
+              match: design
+              item: ja:word:デザイン:デザイン
+            - term: デコレーション
+              match: decoration
+              item: ja:word:デコレーション:デコレーション
+            - term: 洒落る
+              match: to be stylish, to joke
+              item: ja:word:洒落る:しゃれる
+            - term: バッジ
+              match: badge
+              item: ja:word:バッジ:バッジ
+            - term: 覆面
+              match: mask
+              item: ja:word:覆面:ふくめん
+  - key: ja-en:n1:tools-and-things:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ホース:ホース
+      - ja:word:ポンプ:ポンプ
+      - ja:word:ボルト:ボルト
+      - ja:word:コンパス:コンパス
+      - ja:word:用品:ようひん
+      - ja:word:ランプ:ランプ
+      - ja:word:タイマー:タイマー
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 紡績
+              match: spinning (thread)
+              item: ja:word:紡績:ぼうせき
+            - term: 染める
+              match: to dye
+              item: ja:word:染める:そめる
+            - term: 染まる
+              match: to be dyed
+              item: ja:word:染まる:そまる
+            - term: ほころびる
+              match: to come apart at the seams
+              item: ja:word:ほころびる:ほころびる
+            - term: 繕う
+              match: to mend
+              item: ja:word:繕う:つくろう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 制服
+              match: uniform
+              item: ja:word:制服:せいふく
+            - term: 軍服
+              match: military uniform
+              item: ja:word:軍服:ぐんぷく
+            - term: 衣類
+              match: clothing
+              item: ja:word:衣類:いるい
+            - term: 衣料
+              match: clothes (as goods)
+              item: ja:word:衣料:いりょう
+            - term: 衣装
+              match: costume
+              item: ja:word:衣装:いしょう
+  - key: ja-en:n1:tools-and-things:kanji-1
+    type: kanji
+    title: Kanji 弓 盤 碁 銃 嫌 豆
+    status: published
+    items:
+      - ja:kanji:弓
+      - ja:kanji:盤
+      - ja:kanji:碁
+      - ja:kanji:銃
+      - ja:kanji:嫌
+      - ja:kanji:豆
+  - key: ja-en:n1:tools-and-things:iza-to-naru-to
+    type: grammar
+    title: 'When the moment comes: いざとなると'
+    status: published
+    items:
+      - ja:grammar:iza-to-naru-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When it comes to the point, no words come out.”?
+          options:
+            - text: いざになると、言葉が出ない。
+            - text: いざをなると、言葉が出ない。
+            - text: いざがなると、言葉が出ない。
+            - text: いざとなると、言葉が出ない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If it comes to it, I will help you.”?
+          options:
+            - text: いざとなっても、私が助けません。
+            - text: いざとなるまで、私が助けます。
+            - text: いざとなるなり、私が助けます。
+            - text: いざとなったら、私が助けます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I buy water for a time of need.”?
+          options:
+            - text: いざをいう時のために、水を買っておく。
+            - text: いざにいう時のために、水を買っておく。
+            - text: いざがいう時のために、水を買っておく。
+            - text: いざという時のために、水を買っておく。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「いざとなれば、車を売る。」mean?
+          options:
+            - text: I sold the car at once.
+            - text: I will never sell the car.
+            - text: When I have a car, I will sell it.
+            - text: If it comes to it, I will sell the car.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「練習ではうまくいくのに、いざとなると失敗する。」mean?
+          options:
+            - text: I fail in practice, but it goes well when it counts.
+            - text: It goes well in practice, but I fail when it counts.
+            - text: I practice because I failed.
+            - text: I never fail if I practice.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「いざという時に役に立つ」mean?
+          options:
+            - text: to be useful in time of need
+            - text: to be useful all the time
+            - text: to be useful only once a year
+            - text: to be of no use at all
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What moment is いざとなると about?
+          options:
+            - text: when nothing happens
+            - text: when something is long over
+            - text: when something important really happens
+            - text: when one is asleep
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often follows いざとなれば?
+          options:
+            - text: what one ate yesterday
+            - text: what one would do in an emergency
+            - text: the date
+            - text: a greeting
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “in time of need”?
+          options:
+            - text: いつという時
+            - text: いざという時
+            - text: どうという時
+            - text: なんという時
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You carry some extra money. Why?
+          options:
+            - text: いざといい時のためです。
+            - text: いざずくめの時です。
+            - text: いざという時のためです。
+            - text: いざまみれの時です。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They talk big, but do nothing when it comes to it.
+          before: 口では大きいことを言うが、いざ
+          after: 、何もしない。
+          accept:
+            - text: となると
+            - text: となれば
+            - text: となったら
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If it comes to it, we can walk.
+          before: いざと
+          after: 、歩けばいい。
+          accept:
+            - text: なれば
+            - text: なったら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I put money aside for a time of need.
+          before: いざという
+          after: のために、お金を取っておく。
+          accept:
+            - text: 時
+            - text: とき
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When the time came, I was afraid. (use 怖い)
+          before: いざとなると、
+          after: なった。
+          accept:
+            - text: 怖く
+            - text: こわく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If it comes to it, call me.
+          before: ''
+          after: となったら、電話してください。
+          accept:
+            - text: いざ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You can rely on them in time of need. (use 頼る)
+          before: いざという時に
+          after: ことができる人だ。
+          accept:
+            - text: 頼る
+            - text: たよる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When it comes to parting, it is sad. (use 寂しい)
+          before: いざ別れるとなると、
+          after: 。
+          accept:
+            - text: 寂しい
+            - text: さびしい
+            - text: さみしい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: When it comes to buying it, I cannot decide. (use 買う)
+          before: いざ
+          after: となると、迷ってしまう。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When it comes to it, I cannot say it.
+          answer:
+            text: いざとなると言えなくなる。
+            tiles:
+              - surface: いざ
+                base: いざ
+                reading: いざ
+              - surface: と
+                base: と
+                reading: と
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言えなく
+                base: 言える
+                reading: いえなく
+                item: ja:word:言う:いう
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If it comes to it, my brother will help.
+          answer:
+            text: いざとなったら兄が助けてくれる。
+            tiles:
+              - surface: いざ
+                base: いざ
+                reading: いざ
+              - surface: と
+                base: と
+                reading: と
+              - surface: なったら
+                base: なる
+                reading: なったら
+                item: ja:word:なる:なる
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: が
+                base: が
+                reading: が
+              - surface: 助けてくれる
+                base: 助ける
+                reading: たすけてくれる
+                item: ja:word:助ける:たすける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I keep medicine for a time of need.
+          answer:
+            text: いざという時のために薬を置いておく。
+            tiles:
+              - surface: いざ
+                base: いざ
+                reading: いざ
+              - surface: という
+                base: という
+                reading: という
+              - surface: 時
+                base: 時
+                reading: とき
+                item: ja:word:時:とき
+              - surface: の
+                base: の
+                reading: の
+              - surface: ため
+                base: ため
+                reading: ため
+                item: ja:word:為:ため
+              - surface: に
+                base: に
+                reading: に
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: を
+                base: を
+                reading: を
+              - surface: 置いておく
+                base: 置く
+                reading: おいておく
+                item: ja:word:置く:おく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When the time comes, everyone is nervous.
+          answer:
+            text: いざとなると誰でも緊張する。
+            tiles:
+              - surface: いざ
+                base: いざ
+                reading: いざ
+              - surface: と
+                base: と
+                reading: と
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: でも
+                base: でも
+                reading: でも
+              - surface: 緊張する
+                base: 緊張する
+                reading: きんちょうする
+                item: ja:word:緊張:きんちょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If it comes to it, I will quit my job.
+          answer:
+            text: いざとなれば仕事をやめる。
+            tiles:
+              - surface: いざ
+                base: いざ
+                reading: いざ
+              - surface: と
+                base: と
+                reading: と
+              - surface: なれば
+                base: なる
+                reading: なれば
+                item: ja:word:なる:なる
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: やめる
+                base: やめる
+                reading: やめる
+                item: ja:word:止める:やめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:tools-and-things:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:ブザー:ブザー
+      - ja:word:ロープ:ロープ
+      - ja:word:チャイム:チャイム
+      - ja:word:ティッシュペーパー:ティッシュペーパー
+      - ja:word:フィルター:フィルター
+      - ja:word:ラベル:ラベル
+      - ja:word:ファイル:ファイル
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 布巾
+              match: dishcloth
+              item: ja:word:布巾:ふきん
+            - term: 刺
+              match: thorn, splinter
+              item: ja:word:刺:とげ
+            - term: 縮まる
+              match: to be shortened
+              item: ja:word:縮まる:ちぢまる
+            - term: シック
+              match: chic
+              item: ja:word:シック:シック
+            - term: エレガント
+              match: elegant
+              item: ja:word:エレガント:エレガント
+  - key: ja-en:n1:tools-and-things:kanji-2
+    type: kanji
+    title: Kanji 淳 漬 擬 翠 宥
+    status: published
+    items:
+      - ja:kanji:淳
+      - ja:kanji:漬
+      - ja:kanji:擬
+      - ja:kanji:翠
+      - ja:kanji:宥
+  - key: ja-en:n1:tools-and-things:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:tools-and-things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 居住
+              match: residence, dwelling
+              item: ja:word:居住:きょじゅう
+            - term: 移住
+              match: migration
+              item: ja:word:移住:いじゅう
+            - term: 転居
+              match: moving house
+              item: ja:word:転居:てんきょ
+            - term: 荷造り
+              match: packing
+              item: ja:word:荷造り:にづくり
+            - term: 社宅
+              match: company housing
+              item: ja:word:社宅:しゃたく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you hit with a「金槌」?
+          options:
+            - text: a drum
+            - text: a ball
+            - text: nails
+            - text: a cake
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you cool yourself with in summer?
+          options:
+            - text: ランプ
+            - text: ねじ回し
+            - text: うちわ
+            - text: 筒
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 地主
+              match: landowner
+              item: ja:word:地主:じぬし
+            - term: 家出
+              match: running away from home
+              item: ja:word:家出:いえで
+            - term: 新築
+              match: new building
+              item: ja:word:新築:しんちく
+            - term: 和風
+              match: Japanese style
+              item: ja:word:和風:わふう
+            - term: 洋風
+              match: Western style
+              item: ja:word:洋風:ようふう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you put water on the garden with?
+          options:
+            - text: ホース
+            - text: コンパス
+            - text: ブザー
+            - text: ラベル
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What rings at school when the lesson is over?
+          options:
+            - text: ボルト
+            - text: フィルター
+            - text: チャイム
+            - text: 弓
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 天井
+              match: ceiling
+              item: ja:word:天井:てんじょう
+            - term: 柱
+              match: pillar
+              item: ja:word:柱:はしら
+            - term: 土台
+              match: foundation
+              item: ja:word:土台:どだい
+            - term: 荷
+              match: load, cargo
+              item: ja:word:荷:に
+            - term: 小銭
+              match: small change
+              item: ja:word:小銭:こぜに
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When it comes to the point, no words come out.
+          before: いざ
+          after: 、言葉が出ない。
+          accept:
+            - text: となると
+            - text: となれば
+            - text: となったら
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I tied it with a rope. (use ロープ)
+          before: ''
+          after: で結んだ。
+          accept:
+            - text: ロープ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 共稼ぎ
+              match: both husband and wife earning
+              item: ja:word:共稼ぎ:ともかせぎ
+            - term: 共働き
+              match: two-income family
+              item: ja:word:共働き:ともばたらき
+            - term: 民宿
+              match: guest house
+              item: ja:word:民宿:みんしゅく
+            - term: 名残
+              match: remains, traces
+              item: ja:word:名残:なごり
+            - term: ガレージ
+              match: garage
+              item: ja:word:ガレージ:ガレージ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please put the papers in this file. (use ファイル)
+          before: 書類をこの
+          after: に入れてください。
+          accept:
+            - text: ファイル
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please read the label on the medicine.
+          answer:
+            text: 薬のラベルを読んでください。
+            tiles:
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: の
+                base: の
+                reading: の
+              - surface: ラベル
+                base: ラベル
+                reading: らべる
+                item: ja:word:ラベル:ラベル
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: インターホン
+              match: intercom
+              item: ja:word:インターホン:インターホン
+            - term: 屋敷
+              match: mansion
+              item: ja:word:屋敷:やしき
+            - term: 縁側
+              match: veranda
+              item: ja:word:縁側:えんがわ
+            - term: 軒並み
+              match: row of houses, across the board
+              item: ja:word:軒並み:のきなみ
+            - term: 扉
+              match: door
+              item: ja:word:扉:とびら
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I set the timer for three minutes.
+          answer:
+            text: タイマーを三分にした。
+            tiles:
+              - surface: タイマー
+                base: タイマー
+                reading: たいまー
+                item: ja:word:タイマー:タイマー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 三分
+                base: 三分
+                reading: さんふん
+              - surface: に
+                base: に
+                reading: に
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “screwdriver”?
+          answerLanguage: target
+          accept:
+            - text: ねじ回し
+            - text: ねじまわし

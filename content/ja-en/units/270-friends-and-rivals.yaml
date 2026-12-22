@@ -1,0 +1,816 @@
+# N1 unit 18 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:friends-and-rivals
+section: ja-en:n1-1
+title: Between people
+status: published
+lessons:
+  - key: ja-en:n1:friends-and-rivals:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:間柄:あいだがら
+      - ja:word:相対:あいたい
+      - ja:word:食い違う:くいちがう
+      - ja:word:行き違い:いきちがい
+      - ja:word:もめる:もめる
+      - ja:word:こじれる:こじれる
+      - ja:word:短気:たんき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 居住
+              match: residence, dwelling
+              item: ja:word:居住:きょじゅう
+            - term: 移住
+              match: migration
+              item: ja:word:移住:いじゅう
+            - term: 転居
+              match: moving house
+              item: ja:word:転居:てんきょ
+            - term: 荷造り
+              match: packing
+              item: ja:word:荷造り:にづくり
+            - term: 社宅
+              match: company housing
+              item: ja:word:社宅:しゃたく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: インターホン
+              match: intercom
+              item: ja:word:インターホン:インターホン
+            - term: 屋敷
+              match: mansion
+              item: ja:word:屋敷:やしき
+            - term: 縁側
+              match: veranda
+              item: ja:word:縁側:えんがわ
+            - term: 軒並み
+              match: row of houses, across the board
+              item: ja:word:軒並み:のきなみ
+            - term: 扉
+              match: door
+              item: ja:word:扉:とびら
+  - key: ja-en:n1:friends-and-rivals:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ぺこぺこ:ぺこぺこ
+      - ja:word:お兄ちゃん:おにいちゃん
+      - ja:word:内緒:ないしょ
+      - ja:word:敵:かたき
+      - ja:word:冷やかす:ひやかす
+      - ja:word:いじる:いじる
+      - ja:word:誤る:あやまる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 地主
+              match: landowner
+              item: ja:word:地主:じぬし
+            - term: 家出
+              match: running away from home
+              item: ja:word:家出:いえで
+            - term: 新築
+              match: new building
+              item: ja:word:新築:しんちく
+            - term: 和風
+              match: Japanese style
+              item: ja:word:和風:わふう
+            - term: 洋風
+              match: Western style
+              item: ja:word:洋風:ようふう
+  - key: ja-en:n1:friends-and-rivals:kanji-1
+    type: kanji
+    title: Kanji 辱 侮 抗 傷 敵 悔
+    status: published
+    items:
+      - ja:kanji:辱
+      - ja:kanji:侮
+      - ja:kanji:抗
+      - ja:kanji:傷
+      - ja:kanji:敵
+      - ja:kanji:悔
+  - key: ja-en:n1:friends-and-rivals:ikani-ka
+    type: grammar
+    title: 'How very: いかに〜か'
+    status: published
+    items:
+      - ja:grammar:ikani-ka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have learned how important health is.”?
+          options:
+            - text: 健康がいかで大切に、よく分かった。
+            - text: 健康がいかに大切か、よく分かった。
+            - text: 健康がいかの大切さ、よく分かった。
+            - text: 健康がいかも大切で、よく分かった。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Nobody knows how hard they tried.”?
+          options:
+            - text: 彼がいかを努力したか、誰も知らない。
+            - text: 彼がいかと努力したか、誰も知らない。
+            - text: 彼がいかが努力したか、誰も知らない。
+            - text: 彼がいかに努力したか、誰も知らない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “However busy I am, I eat breakfast.”?
+          options:
+            - text: いかに忙しくても、朝ご飯は食べる。
+            - text: いかに忙しいか、朝ご飯は食べる。
+            - text: いかに忙しくて、朝ご飯は食べる。
+            - text: いかに忙しいから、朝ご飯は食べる。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「いかに生きるべきか」mean?
+          options:
+            - text: how one should live
+            - text: how long one lives
+            - text: where one should live
+            - text: that one should not live
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この写真を見れば、いかに寒かったか分かる。」mean?
+          options:
+            - text: This photo shows how cold it was.
+            - text: This photo was taken because it was cold.
+            - text: Nobody can see how cold it is.
+            - text: It is too cold to take a photo.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「いかに努力しても、できないことがある。」mean?
+          options:
+            - text: However hard one tries, some things cannot be done.
+            - text: If one tries hard, one can do anything.
+            - text: One should try only what one can do.
+            - text: How does one try hard?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday word for いかに?
+          options:
+            - text: どこに
+            - text: いつに
+            - text: だれに
+            - text: どんなに
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does いかに sound?
+          options:
+            - text: casual
+            - text: like a child
+            - text: formal
+            - text: rude
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What ends the clause in「いかに大切か」?
+          options:
+            - text: よ
+            - text: ね
+            - text: か
+            - text: な
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You write about the danger of the sea. What do you write?
+          options:
+            - text: 海がいかに危なく、知ってほしい。
+            - text: 海がいかに危ないか、知ってほしい。
+            - text: 海がいかに危ないと、知ってほしい。
+            - text: 海がいかに危ないを、知ってほしい。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I understand how hard your work is.
+          before: あなたの仕事が
+          after: きついか、分かります。
+          accept:
+            - text: いかに
+            - text: どんなに
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They told us how terrible war is. (use ひどい)
+          before: 戦争がいかに
+          after: か、話してくれた。
+          accept:
+            - text: ひどい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: However expensive it is, I will buy it. (use 高い)
+          before: いかに
+          after: 、買う。
+          accept:
+            - text: 高くても
+            - text: たかくても
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We think about how one should live. (use 生きる)
+          before: いかに
+          after: べきか考える。
+          accept:
+            - text: 生きる
+            - text: いきる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I learned how difficult it is to teach. (use 難しい)
+          before: 教えることがいかに
+          after: か、分かった。
+          accept:
+            - text: 難しい
+            - text: むずかしい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You can see how old this temple is.
+          before: この寺がいかに古い
+          after: 、よく分かる。
+          accept:
+            - text: か
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: However cold it is, they swim. (use 寒い)
+          before: いかに
+          after: 、彼は泳ぐ。
+          accept:
+            - text: 寒くても
+            - text: さむくても
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I told them how happy I was. (use うれしい)
+          before: 私がいかに
+          after: か、彼に話した。
+          accept:
+            - text: うれしかった
+            - text: 嬉しかった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I learned how important a friend is.
+          answer:
+            text: 友達がいかに大切か分かった。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: いかに
+                base: いかに
+                reading: いかに
+                item: ja:word:以下:いか
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: か
+                base: か
+                reading: か
+              - surface: 分かった
+                base: 分かる
+                reading: わかった
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Look at how small this machine is.
+          answer:
+            text: この機械がいかに小さいか見てください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: が
+                base: が
+                reading: が
+              - surface: いかに
+                base: いかに
+                reading: いかに
+                item: ja:word:以下:いか
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: However hard I study, I forget.
+          answer:
+            text: いかに勉強しても忘れてしまう。
+            tiles:
+              - surface: いかに
+                base: いかに
+                reading: いかに
+                item: ja:word:以下:いか
+              - surface: 勉強して
+                base: 勉強する
+                reading: べんきょうして
+                item: ja:word:勉強:べんきょう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 忘れてしまう
+                base: 忘れる
+                reading: わすれてしまう
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They do not know how dangerous it is.
+          answer:
+            text: それがいかに危ないか彼は知らない。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いかに
+                base: いかに
+                reading: いかに
+                item: ja:word:以下:いか
+              - surface: 危ない
+                base: 危ない
+                reading: あぶない
+                item: ja:word:危ない:あぶない
+              - surface: か
+                base: か
+                reading: か
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This story shows how strong love is.
+          answer:
+            text: この話で愛がいかに強いか分かる。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: で
+                base: で
+                reading: で
+              - surface: 愛
+                base: 愛
+                reading: あい
+                item: ja:word:愛:あい
+              - surface: が
+                base: が
+                reading: が
+              - surface: いかに
+                base: いかに
+                reading: いかに
+                item: ja:word:以下:いか
+              - surface: 強い
+                base: 強い
+                reading: つよい
+                item: ja:word:強い:つよい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 分かる
+                base: 分かる
+                reading: わかる
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n1:friends-and-rivals:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:過ち:あやまち
+      - ja:word:後悔:こうかい
+      - ja:word:抗議:こうぎ
+      - ja:word:あいつ:あいつ
+      - ja:word:お姉ちゃん:おねえちゃん
+      - ja:word:あざ笑う:あざわらう
+      - ja:word:罵る:ののしる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 天井
+              match: ceiling
+              item: ja:word:天井:てんじょう
+            - term: 柱
+              match: pillar
+              item: ja:word:柱:はしら
+            - term: 土台
+              match: foundation
+              item: ja:word:土台:どだい
+            - term: 荷
+              match: load, cargo
+              item: ja:word:荷:に
+            - term: 小銭
+              match: small change
+              item: ja:word:小銭:こぜに
+  - key: ja-en:n1:friends-and-rivals:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:けなす:けなす
+      - ja:word:侮辱:ぶじょく
+      - ja:word:軽蔑:けいべつ
+      - ja:word:無礼:ぶれい
+      - ja:word:中傷:ちゅうしょう
+      - ja:word:悪者:わるもの
+      - ja:word:いたわる:いたわる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 共稼ぎ
+              match: both husband and wife earning
+              item: ja:word:共稼ぎ:ともかせぎ
+            - term: 共働き
+              match: two-income family
+              item: ja:word:共働き:ともばたらき
+            - term: 民宿
+              match: guest house
+              item: ja:word:民宿:みんしゅく
+            - term: 名残
+              match: remains, traces
+              item: ja:word:名残:なごり
+            - term: ガレージ
+              match: garage
+              item: ja:word:ガレージ:ガレージ
+  - key: ja-en:n1:friends-and-rivals:kanji-2
+    type: kanji
+    title: Kanji 悼 坪 閑 艶 朕
+    status: published
+    items:
+      - ja:kanji:悼
+      - ja:kanji:坪
+      - ja:kanji:閑
+      - ja:kanji:艶
+      - ja:kanji:朕
+  - key: ja-en:n1:friends-and-rivals:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:friends-and-rivals:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恋する
+              match: to be in love
+              item: ja:word:恋する:こいする
+            - term: 片思い
+              match: unrequited love
+              item: ja:word:片思い:かたおもい
+            - term: 慕う
+              match: to adore
+              item: ja:word:慕う:したう
+            - term: 誘惑
+              match: temptation
+              item: ja:word:誘惑:ゆうわく
+            - term: 憧れ
+              match: longing, admiration
+              item: ja:word:憧れ:あこがれ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「内緒にする」mean?
+          options:
+            - text: to say it in a loud voice
+            - text: to keep it a secret
+            - text: to put it inside a box
+            - text: to write it in a letter
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「短気な人」do?
+          options:
+            - text: They get angry easily.
+            - text: They sleep little.
+            - text: They are not tall.
+            - text: They talk for a short time.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 切ない
+              match: painful, heartrending
+              item: ja:word:切ない:せつない
+            - term: 心中
+              match: lovers' suicide
+              item: ja:word:心中:しんじゅう
+            - term: 恥じらう
+              match: to be shy
+              item: ja:word:恥じらう:はじらう
+            - term: 恥じる
+              match: to feel ashamed
+              item: ja:word:恥じる:はじる
+            - term: 恥
+              match: shame
+              item: ja:word:恥:はじ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「話が食い違う」mean?
+          options:
+            - text: The story is too long.
+            - text: They talk while they eat.
+            - text: The stories do not match.
+            - text: The story is about food.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「軽蔑する」mean?
+          options:
+            - text: to look up to someone
+            - text: to look after someone
+            - text: to look down on someone
+            - text: to look like someone
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 交わす
+              match: to exchange
+              item: ja:word:交わす:かわす
+            - term: 束の間
+              match: brief moment
+              item: ja:word:束の間:つかのま
+            - term: 未練
+              match: lingering attachment
+              item: ja:word:未練:みれん
+            - term: 恋愛
+              match: love, romance
+              item: ja:word:恋愛:れんあい
+            - term: 親しむ
+              match: to be familiar with
+              item: ja:word:親しむ:したしむ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I regret what I said. (use 後悔)
+          before: 言ったことを
+          after: している。
+          accept:
+            - text: 後悔
+            - text: こうかい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have learned how important health is.
+          before: 健康が
+          after: 大切か、分かった。
+          accept:
+            - text: いかに
+            - text: どんなに
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 馴れ馴れしい
+              match: overly familiar
+              item: ja:word:馴れ馴れしい:なれなれしい
+            - term: ちやほや
+              match: making a fuss of
+              item: ja:word:ちやほや:ちやほや
+            - term: 妬む
+              match: to envy
+              item: ja:word:妬む:ねたむ
+            - term: 嫉妬
+              match: jealousy
+              item: ja:word:嫉妬:しっと
+            - term: 憎しみ
+              match: hatred
+              item: ja:word:憎しみ:にくしみ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They insulted me. (use 侮辱)
+          before: 彼は私を
+          after: した。
+          accept:
+            - text: 侮辱
+            - text: ぶじょく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We must take care of old people.
+          answer:
+            text: お年寄りをいたわらなければならない。
+            tiles:
+              - surface: お年寄り
+                base: お年寄り
+                reading: おとしより
+                item: ja:word:年寄り:としより
+              - surface: を
+                base: を
+                reading: を
+              - surface: いたわらなければならない
+                base: いたわる
+                reading: いたわらなければならない
+                item: ja:word:いたわる:いたわる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 情熱
+              match: passion
+              item: ja:word:情熱:じょうねつ
+            - term: ロマンチック
+              match: romantic
+              item: ja:word:ロマンチック:ロマンチック
+            - term: ムード
+              match: mood, atmosphere
+              item: ja:word:ムード:ムード
+            - term: 寝かせる
+              match: to put to bed
+              item: ja:word:寝かせる:ねかせる
+            - term: 眠たい
+              match: sleepy
+              item: ja:word:眠たい:ねむたい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Who is the villain in this story?
+          answer:
+            text: この話の悪者は誰ですか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 悪者
+                base: 悪者
+                reading: わるもの
+                item: ja:word:悪者:わるもの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “protest”?
+          answerLanguage: target
+          accept:
+            - text: 抗議
+            - text: こうぎ

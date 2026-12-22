@@ -1,0 +1,798 @@
+# N1 unit 19 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:polite-society
+section: ja-en:n1-1
+title: Mind your manners
+status: published
+lessons:
+  - key: ja-en:n1:polite-society:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:お世辞:おせじ
+      - ja:word:詫び:わび
+      - ja:word:敬具:けいぐ
+      - ja:word:拝啓:はいけい
+      - ja:word:何卒:なにとぞ
+      - ja:word:恐れ入る:おそれいる
+      - ja:word:参上:さんじょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 竿
+              match: pole, rod
+              item: ja:word:竿:さお
+            - term: 筒
+              match: tube
+              item: ja:word:筒:つつ
+            - term: 壷
+              match: jar
+              item: ja:word:壷:つぼ
+            - term: 弓
+              match: bow (for arrows)
+              item: ja:word:弓:ゆみ
+            - term: 金槌
+              match: hammer
+              item: ja:word:金槌:かなづち
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ラベル
+              match: label
+              item: ja:word:ラベル:ラベル
+            - term: ファイル
+              match: file
+              item: ja:word:ファイル:ファイル
+            - term: 居住
+              match: residence, dwelling
+              item: ja:word:居住:きょじゅう
+            - term: 移住
+              match: migration
+              item: ja:word:移住:いじゅう
+            - term: 転居
+              match: moving house
+              item: ja:word:転居:てんきょ
+  - key: ja-en:n1:polite-society:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:行い:おこない
+      - ja:word:娘さん:むすめさん
+      - ja:word:拝借:はいしゃく
+      - ja:word:召す:めす
+      - ja:word:賜る:たまわる
+      - ja:word:奉る:たてまつる
+      - ja:word:謝絶:しゃぜつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ねじ回し
+              match: screwdriver
+              item: ja:word:ねじ回し:ねじまわし
+            - term: うちわ
+              match: round fan
+              item: ja:word:うちわ:うちわ
+            - term: 碁盤
+              match: go board
+              item: ja:word:碁盤:ごばん
+            - term: ホース
+              match: hose
+              item: ja:word:ホース:ホース
+            - term: ポンプ
+              match: pump
+              item: ja:word:ポンプ:ポンプ
+  - key: ja-en:n1:polite-society:kanji-1
+    type: kanji
+    title: Kanji 遇 啓 諾 奉 賜 恵
+    status: published
+    items:
+      - ja:kanji:遇
+      - ja:kanji:啓
+      - ja:kanji:諾
+      - ja:kanji:奉
+      - ja:kanji:賜
+      - ja:kanji:恵
+  - key: ja-en:n1:polite-society:wo-oshite
+    type: grammar
+    title: 'Ill, but there all the same: をおして'
+    status: published
+    items:
+      - ja:grammar:wo-oshite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They attended the meeting in spite of their illness.”?
+          options:
+            - text: 彼は病気がおして会議に出た。
+            - text: 彼は病気におして会議に出た。
+            - text: 彼は病気をおして会議に出た。
+            - text: 彼は病気でおして会議に出た。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She went on stage in spite of a fever.”?
+          options:
+            - text: 彼女は熱をよそに舞台に立った。
+            - text: 彼女は熱をはじめ舞台に立った。
+            - text: 彼女は熱をおして舞台に立った。
+            - text: 彼女は熱をめぐって舞台に立った。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 彼はけがをおして試合に出た。
+            - text: 彼は元気をおして試合に出た。
+            - text: 彼は朝をおして試合に出た。
+            - text: 彼は友達をおして試合に出た。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二人は親の反対をおして結婚した。」mean?
+          options:
+            - text: The two did not marry because of their parents.
+            - text: The parents married in spite of the two.
+            - text: The two married in spite of their parents' objections.
+            - text: The two asked their parents before they married.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「病気をおして働く」say?
+          options:
+            - text: The person is well and works.
+            - text: It is hard, but the person works.
+            - text: The person rests and does not work.
+            - text: The person works in a hospital.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ひどい雨をおして出かけた。」mean?
+          options:
+            - text: They went out after the heavy rain.
+            - text: They stayed home because of the heavy rain.
+            - text: They went out in spite of the heavy rain.
+            - text: They went out to see the heavy rain.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes before をおして?
+          options:
+            - text: good news
+            - text: a place
+            - text: a number
+            - text: illness, injury or trouble
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is をものともせず different?
+          options:
+            - text: There, the person stays at home.
+            - text: There, the person is ill.
+            - text: There, the person is not troubled at all.
+            - text: It is the same.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does をおして sound?
+          options:
+            - text: casual
+            - text: like a child
+            - text: like a joke
+            - text: formal
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your boss came to work with a fever. How do you tell it?
+          options:
+            - text: 課長は熱をおして会社に来た。
+            - text: 課長は熱をずくめで会社に来た。
+            - text: 課長は熱をなりに会社に来た。
+            - text: 課長は熱をこめて会社に来た。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They ran in spite of their injury. (use けが)
+          before: 彼は
+          after: をおして走った。
+          accept:
+            - text: けが
+            - text: 怪我
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They came in spite of illness.
+          before: 彼は病気
+          after: 来てくれた。
+          accept:
+            - text: をおして
+            - text: を押して
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They sang in spite of a fever. (use 熱)
+          before: 彼女は
+          after: をおして歌った。
+          accept:
+            - text: 熱
+            - text: ねつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They went abroad in spite of their family's objections. (use 反対)
+          before: 家族の
+          after: をおして外国に行った。
+          accept:
+            - text: 反対
+            - text: はんたい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They worked in spite of the pain. (use 痛み)
+          before: ''
+          after: をおして働いた。
+          accept:
+            - text: 痛み
+            - text: いたみ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They left in spite of the storm. (use 嵐)
+          before: ''
+          after: をおして出発した。
+          accept:
+            - text: 嵐
+            - text: あらし
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They made a speech in spite of their illness. (use 病気)
+          before: 大統領は
+          after: をおして演説をした。
+          accept:
+            - text: 病気
+            - text: びょうき
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My father went to work in spite of a high fever.
+          before: 父は高い熱
+          after: 仕事に行った。
+          accept:
+            - text: をおして
+            - text: を押して
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They took the exam in spite of a fever.
+          answer:
+            text: 熱をおして試験を受けた。
+            tiles:
+              - surface: 熱
+                base: 熱
+                reading: ねつ
+                item: ja:word:熱:ねつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: おして
+                base: おして
+                reading: おして
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 受けた
+                base: 受ける
+                reading: うけた
+                item: ja:word:受ける:うける
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My grandfather came in spite of his illness.
+          answer:
+            text: 祖父は病気をおして来てくれた。
+            tiles:
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: を
+                base: を
+                reading: を
+              - surface: おして来てくれた
+                base: おす
+                reading: おしてきてくれた
+                item: ja:word:押す:おす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They played in spite of their injury.
+          answer:
+            text: けがをおして試合に出た。
+            tiles:
+              - surface: けが
+                base: けが
+                reading: けが
+                item: ja:word:怪我:けが
+              - surface: を
+                base: を
+                reading: を
+              - surface: おして
+                base: おして
+                reading: おして
+              - surface: 試合
+                base: 試合
+                reading: しあい
+                item: ja:word:試合:しあい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They married in spite of the objections.
+          answer:
+            text: 反対をおして結婚した。
+            tiles:
+              - surface: 反対
+                base: 反対
+                reading: はんたい
+                item: ja:word:反対:はんたい
+              - surface: を
+                base: を
+                reading: を
+              - surface: おして
+                base: おして
+                reading: おして
+              - surface: 結婚した
+                base: 結婚する
+                reading: けっこんした
+                item: ja:word:結婚:けっこん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The teacher taught us in spite of illness.
+          answer:
+            text: 先生は病気をおして教えてくれた。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: を
+                base: を
+                reading: を
+              - surface: おして
+                base: おして
+                reading: おして
+              - surface: 教えてくれた
+                base: 教える
+                reading: おしえてくれた
+                item: ja:word:教える:おしえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:polite-society:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:承諾:しょうだく
+      - ja:word:扱い:あつかい
+      - ja:word:諦め:あきらめ
+      - ja:word:お医者さん:おいしゃさん
+      - ja:word:何気ない:なにげない
+      - ja:word:恵む:めぐむ
+      - ja:word:恵み:めぐみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ボルト
+              match: bolt
+              item: ja:word:ボルト:ボルト
+            - term: コンパス
+              match: compass
+              item: ja:word:コンパス:コンパス
+            - term: 用品
+              match: supplies
+              item: ja:word:用品:ようひん
+            - term: ランプ
+              match: lamp
+              item: ja:word:ランプ:ランプ
+            - term: タイマー
+              match: timer
+              item: ja:word:タイマー:タイマー
+  - key: ja-en:n1:polite-society:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:慎む:つつしむ
+      - ja:word:へりくだる:へりくだる
+      - ja:word:待遇:たいぐう
+      - ja:word:こまやか:こまやか
+      - ja:word:奥様:おくさま
+      - ja:word:お手伝い:おてつだい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ブザー
+              match: buzzer
+              item: ja:word:ブザー:ブザー
+            - term: ロープ
+              match: rope
+              item: ja:word:ロープ:ロープ
+            - term: チャイム
+              match: chime
+              item: ja:word:チャイム:チャイム
+            - term: ティッシュペーパー
+              match: tissue
+              item: ja:word:ティッシュペーパー:ティッシュペーパー
+            - term: フィルター
+              match: filter
+              item: ja:word:フィルター:フィルター
+  - key: ja-en:n1:polite-society:kanji-2
+    type: kanji
+    title: Kanji 慎 謝 扱 惣 迪
+    status: published
+    items:
+      - ja:kanji:慎
+      - ja:kanji:謝
+      - ja:kanji:扱
+      - ja:kanji:惣
+      - ja:kanji:迪
+  - key: ja-en:n1:polite-society:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:polite-society:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 間柄
+              match: relationship
+              item: ja:word:間柄:あいだがら
+            - term: 相対
+              match: between the two parties only
+              item: ja:word:相対:あいたい
+            - term: 食い違う
+              match: to differ, to clash
+              item: ja:word:食い違う:くいちがう
+            - term: 行き違い
+              match: misunderstanding, missing each other
+              item: ja:word:行き違い:いきちがい
+            - term: もめる
+              match: to have trouble, to quarrel
+              item: ja:word:もめる:もめる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「お世辞を言う」mean?
+          options:
+            - text: to flatter someone
+            - text: to thank someone
+            - text: to say goodbye
+            - text: to tell a secret
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do you write「拝啓」?
+          options:
+            - text: at the end of a letter
+            - text: on the envelope
+            - text: on a name tag
+            - text: at the start of a letter
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こじれる
+              match: to get complicated
+              item: ja:word:こじれる:こじれる
+            - term: 短気
+              match: short temper
+              item: ja:word:短気:たんき
+            - term: ぺこぺこ
+              match: bowing and scraping, very hungry
+              item: ja:word:ぺこぺこ:ぺこぺこ
+            - term: お兄ちゃん
+              match: (big) brother
+              item: ja:word:お兄ちゃん:おにいちゃん
+            - term: 内緒
+              match: secret
+              item: ja:word:内緒:ないしょ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word ends a letter?
+          options:
+            - text: 拝啓
+            - text: 参上
+            - text: 敬具
+            - text: 何卒
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am going to the doctor. (use お医者さん)
+          before: ''
+          after: に行きます。
+          accept:
+            - text: お医者さん
+            - text: おいしゃさん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 敵
+              match: enemy, rival
+              item: ja:word:敵:かたき
+            - term: 冷やかす
+              match: to tease
+              item: ja:word:冷やかす:ひやかす
+            - term: いじる
+              match: to fiddle with
+              item: ja:word:いじる:いじる
+            - term: 誤る
+              match: to make a mistake
+              item: ja:word:誤る:あやまる
+            - term: 過ち
+              match: fault, error
+              item: ja:word:過ち:あやまち
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They attended the meeting in spite of illness.
+          before: 病気
+          after: 会議に出た。
+          accept:
+            - text: をおして
+            - text: を押して
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They gave their consent. (use 承諾)
+          before: 彼は
+          after: してくれた。
+          accept:
+            - text: 承諾
+            - text: しょうだく
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 後悔
+              match: regret
+              item: ja:word:後悔:こうかい
+            - term: 抗議
+              match: protest
+              item: ja:word:抗議:こうぎ
+            - term: あいつ
+              match: that guy
+              item: ja:word:あいつ:あいつ
+            - term: お姉ちゃん
+              match: (big) sister
+              item: ja:word:お姉ちゃん:おねえちゃん
+            - term: あざ笑う
+              match: to sneer at
+              item: ja:word:あざ笑う:あざわらう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please be careful how you handle this machine.
+          answer:
+            text: この機械の扱いに気をつけてください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 扱い
+                base: 扱い
+                reading: あつかい
+                item: ja:word:扱い:あつかい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 気をつけて
+                base: 気をつけて
+                reading: きをつけて
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 罵る
+              match: to curse at
+              item: ja:word:罵る:ののしる
+            - term: けなす
+              match: to speak ill of
+              item: ja:word:けなす:けなす
+            - term: 侮辱
+              match: insult
+              item: ja:word:侮辱:ぶじょく
+            - term: 軽蔑
+              match: contempt
+              item: ja:word:軽蔑:けいべつ
+            - term: 無礼
+              match: rude, impolite
+              item: ja:word:無礼:ぶれい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please refrain from smoking here.
+          answer:
+            text: ここでのたばこはお慎みください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: の
+                base: の
+                reading: の
+              - surface: たばこ
+                base: たばこ
+                reading: たばこ
+                item: ja:word:たばこ:たばこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: お慎み
+                base: お慎む
+                reading: おつつしみ
+                item: ja:word:慎む:つつしむ
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中傷
+              match: slander
+              item: ja:word:中傷:ちゅうしょう
+            - term: 悪者
+              match: villain
+              item: ja:word:悪者:わるもの
+            - term: いたわる
+              match: to be kind to, to care for
+              item: ja:word:いたわる:いたわる
+            - term: 恋する
+              match: to be in love
+              item: ja:word:恋する:こいする
+            - term: 片思い
+              match: unrequited love
+              item: ja:word:片思い:かたおもい
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “blessing”, as in “a blessing of nature”?
+          answerLanguage: target
+          accept:
+            - text: 恵み
+            - text: めぐみ

@@ -1,0 +1,800 @@
+# N1 unit 20 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:names-and-notes
+section: ja-en:n1-1
+title: In so many words
+status: published
+lessons:
+  - key: ja-en:n1:names-and-notes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:姓名:せいめい
+      - ja:word:名簿:めいぼ
+      - ja:word:記名:きめい
+      - ja:word:本名:ほんみょう
+      - ja:word:名付ける:なづける
+      - ja:word:印鑑:いんかん
+      - ja:word:用紙:ようし
+      - ja:word:当人:とうにん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: すすぐ
+              match: to rinse
+              item: ja:word:すすぐ:すすぐ
+            - term: 水洗
+              match: washing with water
+              item: ja:word:水洗:すいせん
+            - term: ドライクリーニング
+              match: dry cleaning
+              item: ja:word:ドライクリーニング:ドライクリーニング
+            - term: 衛生
+              match: hygiene
+              item: ja:word:衛生:えいせい
+            - term: 汚れ
+              match: dirt, stain
+              item: ja:word:汚れ:よごれ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: つまむ
+              match: to pinch, to pick up
+              item: ja:word:つまむ:つまむ
+            - term: 埋め込む
+              match: to embed
+              item: ja:word:埋め込む:うめこむ
+            - term: 折り返す
+              match: to fold back, to call back
+              item: ja:word:折り返す:おりかえす
+            - term: 綴じる
+              match: to bind (pages)
+              item: ja:word:綴じる:とじる
+            - term: 裏返し
+              match: inside out
+              item: ja:word:裏返し:うらがえし
+  - key: ja-en:n1:names-and-notes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:用件:ようけん
+      - ja:word:返答:へんとう
+      - ja:word:言い訳:いいわけ
+      - ja:word:告げる:つげる
+      - ja:word:口頭:こうとう
+      - ja:word:片言:かたこと
+      - ja:word:口述:こうじゅつ
+      - ja:word:主人公:しゅじんこう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しみる
+              match: to soak in, to sting
+              item: ja:word:しみる:しみる
+            - term: 汚らわしい
+              match: filthy, disgusting
+              item: ja:word:汚らわしい:けがらわしい
+            - term: 取り除く
+              match: to remove
+              item: ja:word:取り除く:とりのぞく
+            - term: 剥ぐ
+              match: to tear off
+              item: ja:word:剥ぐ:はぐ
+            - term: 台無し
+              match: ruined, spoiled
+              item: ja:word:台無し:だいなし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぼうぜん
+              match: dumbfounded
+              item: ja:word:ぼうぜん:ぼうぜん
+            - term: 竿
+              match: pole, rod
+              item: ja:word:竿:さお
+            - term: 筒
+              match: tube
+              item: ja:word:筒:つつ
+            - term: 壷
+              match: jar
+              item: ja:word:壷:つぼ
+            - term: 弓
+              match: bow (for arrows)
+              item: ja:word:弓:ゆみ
+  - key: ja-en:n1:names-and-notes:kanji-1
+    type: kanji
+    title: Kanji 控 簿 士 訳 鑑 緯
+    status: published
+    items:
+      - ja:kanji:控
+      - ja:kanji:簿
+      - ja:kanji:士
+      - ja:kanji:訳
+      - ja:kanji:鑑
+      - ja:kanji:緯
+  - key: ja-en:n1:names-and-notes:soba-kara
+    type: grammar
+    title: 'It never ends: そばから'
+    status: published
+    items:
+      - ja:grammar:soba-kara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “No sooner do I tidy up than the children make a mess.”?
+          options:
+            - text: 片付けてそばから、子供が散らかす。
+            - text: 片付けるそばから、子供が散らかす。
+            - text: 片付けのそばから、子供が散らかす。
+            - text: 片付けそばから、子供が散らかす。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I forget things as fast as I learn them.”?
+          options:
+            - text: 覚えるそばに忘れてしまう。
+            - text: 覚えるそばで忘れてしまう。
+            - text: 覚えるそばから忘れてしまう。
+            - text: 覚えるそばまで忘れてしまう。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They sell as fast as we make them.”?
+          options:
+            - text: 作るよりほかに売れていく。
+            - text: 作るくせに売れていく。
+            - text: 作るそばから売れていく。
+            - text: 作るまいと売れていく。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「洗うそばから汚される。」mean?
+          options:
+            - text: It gets dirty again as soon as I wash it.
+            - text: I wash it next to the river.
+            - text: I wash it because it is dirty.
+            - text: It never gets dirty.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「聞いたそばから忘れる。」mean?
+          options:
+            - text: to hear something from someone nearby
+            - text: to forget to ask
+            - text: to ask someone who forgets
+            - text: to forget something as soon as one hears it
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「もらうそばから使ってしまう。」mean?
+          options:
+            - text: They get it from someone nearby.
+            - text: They spend it as fast as they get it.
+            - text: They save all that they get.
+            - text: They get nothing.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of thing is it about?
+          options:
+            - text: something that happened only once
+            - text: something that happens again and again
+            - text: something that will never happen
+            - text: something that is planned
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does the speaker often feel?
+          options:
+            - text: annoyed
+            - text: proud
+            - text: frightened
+            - text: sleepy
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is for something that happened once?
+          options:
+            - text: そばから
+            - text: ては〜ては
+            - text: とたんに
+            - text: ずくめ
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You pick up leaves, but more keep falling. What do you say?
+          options:
+            - text: 掃くまでもなく葉が落ちてくる。
+            - text: 掃いてみせて葉が落ちてくる。
+            - text: 掃きそびれて葉が落ちてくる。
+            - text: 掃くそばから葉が落ちてくる。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They eat the cakes as fast as I bake them. (use 焼く)
+          before: ケーキを
+          after: そばから食べてしまう。
+          accept:
+            - text: 焼く
+            - text: やく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The child breaks toys as fast as we buy them. (use 買う)
+          before: おもちゃを
+          after: そばから壊す。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I forget the words as fast as I learn them.
+          before: 言葉を習う
+          after: 忘れてしまう。
+          accept:
+            - text: そばから
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The snow piles up again as fast as I clear it. (use 積もる)
+          before: 片付けるそばから雪が
+          after: 。
+          accept:
+            - text: 積もる
+            - text: つもる
+            - text: 積もっていく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They break the promise as soon as they make it. (use する)
+          before: 約束を
+          after: そばから破る。
+          accept:
+            - text: する
+            - text: した
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They spend the money as fast as they earn it. (use 稼ぐ)
+          before: お金を
+          after: そばから使ってしまう。
+          accept:
+            - text: 稼ぐ
+            - text: かせぐ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: New work comes as fast as I finish it. (use 終わらせる)
+          before: ''
+          after: そばから新しい仕事が来る。
+          accept:
+            - text: 終わらせる
+            - text: おわらせる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The sweat came out as fast as I wiped it.
+          before: ふく
+          after: 汗が出てきた。
+          accept:
+            - text: そばから
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I forget the names as fast as I hear them.
+          answer:
+            text: 名前を聞くそばから忘れてしまう。
+            tiles:
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞く
+                base: 聞く
+                reading: きく
+                item: ja:word:聞く:きく
+              - surface: そば
+                base: そば
+                reading: そば
+                item: ja:word:そば:そば
+              - surface: から
+                base: から
+                reading: から
+              - surface: 忘れてしまう
+                base: 忘れる
+                reading: わすれてしまう
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The children eat them as fast as I make them.
+          answer:
+            text: 作るそばから子供たちが食べてしまう。
+            tiles:
+              - surface: 作る
+                base: 作る
+                reading: つくる
+                item: ja:word:作る:つくる
+              - surface: そば
+                base: そば
+                reading: そば
+                item: ja:word:そば:そば
+              - surface: から
+                base: から
+                reading: から
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: が
+                base: が
+                reading: が
+              - surface: 食べてしまう
+                base: 食べる
+                reading: たべてしまう
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The room gets dirty as fast as I clean it.
+          answer:
+            text: 掃除するそばから部屋が汚くなる。
+            tiles:
+              - surface: 掃除する
+                base: 掃除する
+                reading: そうじする
+                item: ja:word:掃除:そうじ
+              - surface: そば
+                base: そば
+                reading: そば
+                item: ja:word:そば:そば
+              - surface: から
+                base: から
+                reading: から
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: が
+                base: が
+                reading: が
+              - surface: 汚く
+                base: 汚い
+                reading: きたなく
+                item: ja:word:汚い:きたない
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bread sells as fast as they bake it.
+          answer:
+            text: パンは焼くそばから売れていく。
+            tiles:
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: は
+                base: は
+                reading: は
+              - surface: 焼く
+                base: 焼く
+                reading: やく
+                item: ja:word:焼く:やく
+              - surface: そば
+                base: そば
+                reading: そば
+                item: ja:word:そば:そば
+              - surface: から
+                base: から
+                reading: から
+              - surface: 売れていく
+                base: 売れる
+                reading: うれていく
+                item: ja:word:売れる:うれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They forget it as soon as I say it.
+          answer:
+            text: 彼は言うそばから忘れる。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 言う
+                base: 言う
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: そば
+                base: そば
+                reading: そば
+                item: ja:word:そば:そば
+              - surface: から
+                base: から
+                reading: から
+              - surface: 忘れる
+                base: 忘れる
+                reading: わすれる
+                item: ja:word:忘れる:わすれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:names-and-notes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:一同:いちどう
+      - ja:word:諸君:しょくん
+      - ja:word:連中:れんちゅう
+      - ja:word:俺:おれ
+      - ja:word:同士:どうし
+      - ja:word:何より:なにより
+      - ja:word:記す:しるす
+      - ja:word:控える:ひかえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はげる
+              match: to come off, to go bald
+              item: ja:word:はげる:はげる
+            - term: しずく
+              match: drop (of water)
+              item: ja:word:しずく:しずく
+            - term: 膨れる
+              match: to swell
+              item: ja:word:膨れる:ふくれる
+            - term: 掻き回す
+              match: to stir
+              item: ja:word:掻き回す:かきまわす
+            - term: ひっかく
+              match: to scratch
+              item: ja:word:ひっかく:ひっかく
+  - key: ja-en:n1:names-and-notes:kanji-2
+    type: kanji
+    title: Kanji 桑 紺 胡 蔦 綸
+    status: published
+    items:
+      - ja:kanji:桑
+      - ja:kanji:紺
+      - ja:kanji:胡
+      - ja:kanji:蔦
+      - ja:kanji:綸
+  - key: ja-en:n1:names-and-notes:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:names-and-notes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お世辞
+              match: flattery
+              item: ja:word:お世辞:おせじ
+            - term: 詫び
+              match: apology
+              item: ja:word:詫び:わび
+            - term: 敬具
+              match: yours sincerely
+              item: ja:word:敬具:けいぐ
+            - term: 拝啓
+              match: dear (in a letter)
+              item: ja:word:拝啓:はいけい
+            - term: 何卒
+              match: kindly, please
+              item: ja:word:何卒:なにとぞ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「片言の日本語」mean?
+          options:
+            - text: broken Japanese
+            - text: perfect Japanese
+            - text: old Japanese
+            - text: written Japanese
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who is the「主人公」of a story?
+          options:
+            - text: the writer
+            - text: the reader
+            - text: the main character
+            - text: the bad person
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恐れ入る
+              match: to be much obliged
+              item: ja:word:恐れ入る:おそれいる
+            - term: 参上
+              match: calling on (humble)
+              item: ja:word:参上:さんじょう
+            - term: 行い
+              match: deed, conduct
+              item: ja:word:行い:おこない
+            - term: 娘さん
+              match: (someone's) daughter
+              item: ja:word:娘さん:むすめさん
+            - term: 拝借
+              match: borrowing (humble)
+              item: ja:word:拝借:はいしゃく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「酒を控える」mean?
+          options:
+            - text: to cut down on alcohol
+            - text: to drink a lot
+            - text: to buy alcohol
+            - text: to sell alcohol
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please write your full name here. (use 姓名)
+          before: ここに
+          after: を書いてください。
+          accept:
+            - text: 姓名
+            - text: せいめい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 召す
+              match: to wear, to eat (honorific)
+              item: ja:word:召す:めす
+            - term: 賜る
+              match: to be granted
+              item: ja:word:賜る:たまわる
+            - term: 奉る
+              match: to offer up
+              item: ja:word:奉る:たてまつる
+            - term: 謝絶
+              match: refusal
+              item: ja:word:謝絶:しゃぜつ
+            - term: 承諾
+              match: consent
+              item: ja:word:承諾:しょうだく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I forget things as fast as I learn them.
+          before: 覚える
+          after: 忘れてしまう。
+          accept:
+            - text: そばから
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not want to hear excuses. (use 言い訳)
+          before: ''
+          after: は聞きたくない。
+          accept:
+            - text: 言い訳
+            - text: いいわけ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 扱い
+              match: treatment, handling
+              item: ja:word:扱い:あつかい
+            - term: 諦め
+              match: giving up
+              item: ja:word:諦め:あきらめ
+            - term: お医者さん
+              match: doctor
+              item: ja:word:お医者さん:おいしゃさん
+            - term: 何気ない
+              match: casual, unconcerned
+              item: ja:word:何気ない:なにげない
+            - term: 恵む
+              match: to bless, to give (charity)
+              item: ja:word:恵む:めぐむ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They named the dog Hana.
+          answer:
+            text: 犬にハナと名付けた。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ハナ
+                base: ハナ
+                reading: はな
+              - surface: と
+                base: と
+                reading: と
+              - surface: 名付けた
+                base: 名付ける
+                reading: なづけた
+                item: ja:word:名付ける:なづける
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恵み
+              match: blessing
+              item: ja:word:恵み:めぐみ
+            - term: 慎む
+              match: to refrain from
+              item: ja:word:慎む:つつしむ
+            - term: へりくだる
+              match: to be humble
+              item: ja:word:へりくだる:へりくだる
+            - term: 待遇
+              match: treatment, working conditions
+              item: ja:word:待遇:たいぐう
+            - term: こまやか
+              match: tender, thoughtful
+              item: ja:word:こまやか:こまやか
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My name is not on the list.
+          answer:
+            text: 名簿に私の名前がない。
+            tiles:
+              - surface: 名簿
+                base: 名簿
+                reading: めいぼ
+                item: ja:word:名簿:めいぼ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 奥様
+              match: (someone's) wife, madam
+              item: ja:word:奥様:おくさま
+            - term: お手伝い
+              match: help
+              item: ja:word:お手伝い:おてつだい
+            - term: 間柄
+              match: relationship
+              item: ja:word:間柄:あいだがら
+            - term: 相対
+              match: between the two parties only
+              item: ja:word:相対:あいたい
+            - term: 食い違う
+              match: to differ, to clash
+              item: ja:word:食い違う:くいちがう
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “real name”?
+          answerLanguage: target
+          accept:
+            - text: 本名
+            - text: ほんみょう

@@ -1,0 +1,863 @@
+# N1 unit 17 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:sweet-romance
+section: ja-en:n1-1
+title: In love
+status: published
+lessons:
+  - key: ja-en:n1:sweet-romance:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:恋する:こいする
+      - ja:word:片思い:かたおもい
+      - ja:word:慕う:したう
+      - ja:word:誘惑:ゆうわく
+      - ja:word:憧れ:あこがれ
+      - ja:word:切ない:せつない
+      - ja:word:心中:しんじゅう
+      - ja:word:恥じらう:はじらう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 屋敷
+              match: mansion
+              item: ja:word:屋敷:やしき
+            - term: 縁側
+              match: veranda
+              item: ja:word:縁側:えんがわ
+            - term: 軒並み
+              match: row of houses, across the board
+              item: ja:word:軒並み:のきなみ
+            - term: 扉
+              match: door
+              item: ja:word:扉:とびら
+            - term: 戸締まり
+              match: locking up
+              item: ja:word:戸締まり:とじまり
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夜具
+              match: bedding
+              item: ja:word:夜具:やぐ
+            - term: 骨董品
+              match: antique
+              item: ja:word:骨董品:こっとうひん
+            - term: 宮殿
+              match: palace (Western)
+              item: ja:word:宮殿:きゅうでん
+            - term: 邸宅
+              match: residence
+              item: ja:word:邸宅:ていたく
+            - term: タイル
+              match: tile
+              item: ja:word:タイル:タイル
+  - key: ja-en:n1:sweet-romance:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:恥じる:はじる
+      - ja:word:恥:はじ
+      - ja:word:交わす:かわす
+      - ja:word:束の間:つかのま
+      - ja:word:未練:みれん
+      - ja:word:恋愛:れんあい
+      - ja:word:親しむ:したしむ
+      - ja:word:馴れ馴れしい:なれなれしい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 蔵
+              match: storehouse
+              item: ja:word:蔵:くら
+            - term: こたつ
+              match: heated table
+              item: ja:word:こたつ:こたつ
+            - term: 浴室
+              match: bathroom
+              item: ja:word:浴室:よくしつ
+            - term: 風車
+              match: pinwheel
+              item: ja:word:風車:かざぐるま
+            - term: 藁
+              match: straw
+              item: ja:word:藁:わら
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カーペット
+              match: carpet
+              item: ja:word:カーペット:カーペット
+            - term: 調理
+              match: cooking
+              item: ja:word:調理:ちょうり
+            - term: 練る
+              match: to knead
+              item: ja:word:練る:ねる
+            - term: すくう
+              match: to scoop
+              item: ja:word:すくう:すくう
+            - term: 冷蔵
+              match: refrigeration
+              item: ja:word:冷蔵:れいぞう
+  - key: ja-en:n1:sweet-romance:kanji-1
+    type: kanji
+    title: Kanji 慕 惑 誘 憧 礎 陛
+    status: published
+    items:
+      - ja:kanji:慕
+      - ja:kanji:惑
+      - ja:kanji:誘
+      - ja:kanji:憧
+      - ja:kanji:礎
+      - ja:kanji:陛
+  - key: ja-en:n1:sweet-romance:te-kara-to-iu-mono
+    type: grammar
+    title: 'It has been so since then: てからというもの'
+    status: published
+    items:
+      - ja:grammar:te-kara-to-iu-mono
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ever since the child was born, every day has been busy.”?
+          options:
+            - text: 子供が生まれたからというもの、毎日が忙しい。
+            - text: 子供が生まれてからというもの、毎日が忙しい。
+            - text: 子供が生まれるからというもの、毎日が忙しい。
+            - text: 子供が生まれからというもの、毎日が忙しい。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Ever since I quit smoking, I have felt well.”?
+          options:
+            - text: たばこをやめてからといって、体の調子がいい。
+            - text: たばこをやめてからでないと、体の調子がいい。
+            - text: たばこをやめたかというと、体の調子がいい。
+            - text: たばこをやめてからというもの、体の調子がいい。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 彼が来てからというもの、店を閉めた。
+            - text: 彼が来てからというもの、店が明るくなった。
+            - text: 彼が来てからというもの、お茶を一杯飲んだ。
+            - text: 彼が来てからというもの、待ってください。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼女に会ってからというもの、彼は変わった。」mean?
+          options:
+            - text: They changed before they met her.
+            - text: They have been a different person ever since they met her.
+            - text: They met her because they had changed.
+            - text: They want to meet her again.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「それからというもの、彼は酒を飲んでいない。」mean?
+          options:
+            - text: They have not drunk alcohol ever since then.
+            - text: After that, they drank a lot.
+            - text: They drank alcohol only then.
+            - text: They will drink after that.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「仕事を始めてからというもの、本を読む時間がない。」mean?
+          options:
+            - text: Ever since I began to work, I have had no time to read.
+            - text: I read before I begin to work.
+            - text: I began to work because I read a book.
+            - text: I will read when my work is over.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it say about the change?
+          options:
+            - text: It lasted one day.
+            - text: It has stayed that way ever since.
+            - text: It never happened.
+            - text: It will happen soon.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What form goes before からというもの?
+          options:
+            - text: the た-form
+            - text: the dictionary form
+            - text: the verb stem
+            - text: the て-form
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is neutral, and does not say that things changed?
+          options:
+            - text: てから
+            - text: てからというもの
+            - text: てやまない
+            - text: てみせる
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You moved here and have slept badly ever since. What do you say?
+          options:
+            - text: 引っ越してみせて、よく眠れない。
+            - text: 引っ越しかたがた、よく眠れない。
+            - text: 引っ越してからというもの、よく眠れない。
+            - text: 引っ越すなり、よく眠れない。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Ever since I got a dog, I have walked every morning. (use 飼う)
+          before: 犬を
+          after: からというもの、毎朝散歩している。
+          accept:
+            - text: 飼って
+            - text: かって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Ever since my wife died, the house has been quiet.
+          before: 妻が亡くなってから
+          after: 、家は静かだ。
+          accept:
+            - text: というもの
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Ever since I fell ill, I have not drunk. (use なる)
+          before: 病気に
+          after: からというもの、酒を飲んでいない。
+          accept:
+            - text: なって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Ever since they left, I have been lonely. (use 行く)
+          before: 彼が
+          after: からというもの、寂しい。
+          accept:
+            - text: 行って
+            - text: いって
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Ever since I read that book, I have thought about life. (use 読む)
+          before: その本を
+          after: からというもの、人生について考えている。
+          accept:
+            - text: 読んで
+            - text: よんで
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They have been cheerful ever since then.
+          before: それから
+          after: 、彼は明るくなった。
+          accept:
+            - text: というもの
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Ever since I came to Japan, I have eaten rice every day. (use 来る)
+          before: 日本に
+          after: からというもの、毎日ご飯を食べている。
+          accept:
+            - text: 来て
+            - text: きて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Ever since they won, they have been famous. (use 勝つ)
+          before: 大会で
+          after: からというもの、彼は有名だ。
+          accept:
+            - text: 勝って
+            - text: かって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Ever since I began to live alone, I have cooked every day.
+          answer:
+            text: 一人で住んでからというもの毎日料理をしている。
+            tiles:
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 住んで
+                base: 住む
+                reading: すんで
+                item: ja:word:住む:すむ
+              - surface: から
+                base: から
+                reading: から
+              - surface: という
+                base: という
+                reading: という
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: を
+                base: を
+                reading: を
+              - surface: している
+                base: する
+                reading: している
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Ever since they came, the class has been fun.
+          answer:
+            text: 彼が来てからというものクラスが楽しい。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: から
+                base: から
+                reading: から
+              - surface: という
+                base: という
+                reading: という
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: クラス
+                base: クラス
+                reading: くらす
+                item: ja:word:クラス:クラス
+              - surface: が
+                base: が
+                reading: が
+              - surface: 楽しい
+                base: 楽しい
+                reading: たのしい
+                item: ja:word:楽しい:たのしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Ever since the accident, I have been afraid of cars.
+          answer:
+            text: 事故があってからというもの車が怖い。
+            tiles:
+              - surface: 事故
+                base: 事故
+                reading: じこ
+                item: ja:word:事故:じこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あって
+                base: ある
+                reading: あって
+                item: ja:word:ある:ある
+              - surface: から
+                base: から
+                reading: から
+              - surface: という
+                base: という
+                reading: という
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: が
+                base: が
+                reading: が
+              - surface: 怖い
+                base: 怖い
+                reading: こわい
+                item: ja:word:怖い:こわい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Ever since I bought a car, I have not walked.
+          answer:
+            text: 車を買ってからというもの歩いていない。
+            tiles:
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買って
+                base: 買う
+                reading: かって
+                item: ja:word:買う:かう
+              - surface: から
+                base: から
+                reading: から
+              - surface: という
+                base: という
+                reading: という
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: 歩いていない
+                base: 歩く
+                reading: あるいていない
+                item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Ever since they fell in love, they have been happy.
+          answer:
+            text: 恋をしてからというもの彼は幸せそうだ。
+            tiles:
+              - surface: 恋
+                base: 恋
+                reading: こい
+                item: ja:word:恋:こい
+              - surface: を
+                base: を
+                reading: を
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: から
+                base: から
+                reading: から
+              - surface: という
+                base: という
+                reading: という
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 幸せそう
+                base: 幸せそう
+                reading: しあわせそう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+  - key: ja-en:n1:sweet-romance:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:ちやほや:ちやほや
+      - ja:word:妬む:ねたむ
+      - ja:word:嫉妬:しっと
+      - ja:word:憎しみ:にくしみ
+      - ja:word:情熱:じょうねつ
+      - ja:word:ロマンチック:ロマンチック
+      - ja:word:ムード:ムード
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 杖
+              match: cane
+              item: ja:word:杖:つえ
+            - term: 壇
+              match: platform, altar
+              item: ja:word:壇:だん
+            - term: 片付け
+              match: tidying up
+              item: ja:word:片付け:かたづけ
+            - term: 据え付ける
+              match: to install
+              item: ja:word:据え付ける:すえつける
+            - term: 備え付ける
+              match: to equip with
+              item: ja:word:備え付ける:そなえつける
+  - key: ja-en:n1:sweet-romance:kanji-2
+    type: kanji
+    title: Kanji 佳 墳 睦 凹 伎
+    status: published
+    items:
+      - ja:kanji:佳
+      - ja:kanji:墳
+      - ja:kanji:睦
+      - ja:kanji:凹
+      - ja:kanji:伎
+  - key: ja-en:n1:sweet-romance:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:sweet-romance:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 寝かせる
+              match: to put to bed
+              item: ja:word:寝かせる:ねかせる
+            - term: 眠たい
+              match: sleepy
+              item: ja:word:眠たい:ねむたい
+            - term: いびき
+              match: snoring
+              item: ja:word:いびき:いびき
+            - term: 目覚める
+              match: to wake up
+              item: ja:word:目覚める:めざめる
+            - term: 日夜
+              match: day and night
+              item: ja:word:日夜:にちや
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「片思い」mean?
+          options:
+            - text: love at first sight
+            - text: love between parents and children
+            - text: the end of a love
+            - text: love for someone who does not love you back
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「誘惑に負ける」mean?
+          options:
+            - text: to lose a game
+            - text: to win someone's heart
+            - text: to give in to temptation
+            - text: to be afraid of love
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夜更かし
+              match: staying up late
+              item: ja:word:夜更かし:よふかし
+            - term: 夜更け
+              match: late at night
+              item: ja:word:夜更け:よふけ
+            - term: 月曜
+              match: Monday
+              item: ja:word:月曜:げつよう
+            - term: 今週末
+              match: this weekend
+              item: ja:word:今週末:こんしゅうまつ
+            - term: 夕焼け
+              match: sunset glow
+              item: ja:word:夕焼け:ゆうやけ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「情熱」mean?
+          options:
+            - text: a high fever
+            - text: hot water
+            - text: summer heat
+            - text: passion
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They envied my success. (use 妬む)
+          before: 彼は私の成功を
+          after: 。
+          accept:
+            - text: 妬んだ
+            - text: ねたんだ
+            - text: 妬んでいた
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夕暮れ
+              match: dusk
+              item: ja:word:夕暮れ:ゆうぐれ
+            - term: 西日
+              match: afternoon sun
+              item: ja:word:西日:にしび
+            - term: 終日
+              match: all day
+              item: ja:word:終日:しゅうじつ
+            - term: 日々
+              match: every day, days
+              item: ja:word:日々:ひび
+            - term: 日頃
+              match: usually
+              item: ja:word:日頃:ひごろ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Ever since they came, the shop has been brighter.
+          before: 彼が来てから
+          after: 、店が明るくなった。
+          accept:
+            - text: というもの
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The two exchanged letters. (use 交わす)
+          before: 二人は手紙を
+          after: 。
+          accept:
+            - text: 交わした
+            - text: かわした
+            - text: 交わしました
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 連日
+              match: day after day
+              item: ja:word:連日:れんじつ
+            - term: 日曜
+              match: Sunday
+              item: ja:word:日曜:にちよう
+            - term: 連休
+              match: consecutive holidays
+              item: ja:word:連休:れんきゅう
+            - term: 隔週
+              match: every other week
+              item: ja:word:隔週:かくしゅう
+            - term: 時折
+              match: from time to time
+              item: ja:word:時折:ときおり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The restaurant had a romantic atmosphere.
+          answer:
+            text: その店はロマンチックなムードだった。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ロマンチック
+                base: ロマンチック
+                reading: ろまんちっく
+                item: ja:word:ロマンチック:ロマンチック
+              - surface: な
+                base: だ
+                reading: な
+              - surface: ムード
+                base: ムード
+                reading: むーど
+                item: ja:word:ムード:ムード
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しょっちゅう
+              match: constantly
+              item: ja:word:しょっちゅう:しょっちゅう
+            - term: ちょくちょく
+              match: every now and then
+              item: ja:word:ちょくちょく:ちょくちょく
+            - term: 時差
+              match: time difference
+              item: ja:word:時差:じさ
+            - term: 一息
+              match: one breath, a short rest
+              item: ja:word:一息:ひといき
+            - term: 休める
+              match: to rest (something)
+              item: ja:word:休める:やすめる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I feel ashamed of what I did.
+          answer:
+            text: 自分のしたことを恥じている。
+            tiles:
+              - surface: 自分
+                base: 自分
+                reading: じぶん
+                item: ja:word:自分:じぶん
+              - surface: の
+                base: の
+                reading: の
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 恥じている
+                base: 恥じる
+                reading: はじている
+                item: ja:word:恥じる:はじる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ヶ月
+              match: (number of) months
+              item: ja:word:ヶ月:かげつ
+            - term: すすぐ
+              match: to rinse
+              item: ja:word:すすぐ:すすぐ
+            - term: 水洗
+              match: washing with water
+              item: ja:word:水洗:すいせん
+            - term: ドライクリーニング
+              match: dry cleaning
+              item: ja:word:ドライクリーニング:ドライクリーニング
+            - term: 衛生
+              match: hygiene
+              item: ja:word:衛生:えいせい
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “jealousy”?
+          answerLanguage: target
+          accept:
+            - text: 嫉妬
+            - text: しっと
