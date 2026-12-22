@@ -1,0 +1,1212 @@
+# N3 unit 7 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:around-the-house
+section: ja-en:n3-1
+title: Rooms and rent
+status: published
+lessons:
+  - key: ja-en:n3:around-the-house:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:居間:いま
+      - ja:word:書斎:しょさい
+      - ja:word:屋根:やね
+      - ja:word:塀:へい
+      - ja:word:家具:かぐ
+      - ja:word:食卓:しょくたく
+      - ja:word:ソファー:ソファー
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 父親
+              match: father
+              item: ja:word:父親:ちちおや
+            - term: 母親
+              match: mother
+              item: ja:word:母親:ははおや
+            - term: パパ
+              match: dad
+              item: ja:word:パパ:パパ
+            - term: ママ
+              match: mom
+              item: ja:word:ママ:ママ
+            - term: 夫婦
+              match: married couple
+              item: ja:word:夫婦:ふうふ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 青年
+              match: young man
+              item: ja:word:青年:せいねん
+            - term: 老人
+              match: old person
+              item: ja:word:老人:ろうじん
+            - term: こんにちは
+              match: hello, good day
+              item: ja:word:こんにちは:こんにちは
+            - term: 相変わらず
+              match: as always
+              item: ja:word:相変わらず:あいかわらず
+            - term: 体調
+              match: physical condition
+              item: ja:word:体調:たいちょう
+  - key: ja-en:n3:around-the-house:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:明かり:あかり
+      - ja:word:軒:けん
+      - ja:word:住まい:すまい
+      - ja:word:住宅:じゅうたく
+      - ja:word:住民:じゅうみん
+      - ja:word:大家:おおや
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主婦
+              match: housewife
+              item: ja:word:主婦:しゅふ
+            - term: 姉妹
+              match: sisters
+              item: ja:word:姉妹:しまい
+            - term: 誰か
+              match: someone
+              item: ja:word:誰か:だれか
+            - term: いとこ
+              match: cousin
+              item: ja:word:いとこ:いとこ
+            - term: 孫
+              match: grandchild
+              item: ja:word:孫:まご
+  - key: ja-en:n3:around-the-house:tsuide-ni
+    type: grammar
+    title: 'While you are at it: ついでに'
+    status: published
+    items:
+      - ja:grammar:tsuide-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “While I was out for a walk, I bought bread.”?
+          options:
+            - text: 散歩ついでに、パンを買いました。
+            - text: 散歩のついでに、パンを買いました。
+            - text: 散歩なついでに、パンを買いました。
+            - text: 散歩をついでに、パンを買いました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When you go to the post office, buy stamps too.”?
+          options:
+            - text: 郵便局へ行ってついでに、切手を買ってきてください。
+            - text: 郵便局へ行きついでに、切手を買ってきてください。
+            - text: 郵便局へ行くついでに、切手を買ってきてください。
+            - text: 郵便局へ行こうついでに、切手を買ってきてください。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “While cleaning my room, I cleaned my sister's too.”?
+          options:
+            - text: 自分の部屋を掃除したついでに、妹の部屋も掃除しました。
+            - text: 自分の部屋を掃除したせいで、妹の部屋も掃除しました。
+            - text: 自分の部屋を掃除しないで、妹の部屋も掃除しました。
+            - text: 自分の部屋を掃除したことに、妹の部屋も掃除しました。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「買い物のついでに、友達の家に寄りました。」mean?
+          options:
+            - text: I went shopping with my friend.
+            - text: I went to my friend's house instead of shopping.
+            - text: I dropped by my friend's house while out shopping.
+            - text: My friend went shopping for me.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「東京へ行ったついでに、おばに会いました。」mean?
+          options:
+            - text: I went to Tokyo because of my aunt.
+            - text: I could not see my aunt in Tokyo.
+            - text: Since I was in Tokyo anyway, I saw my aunt.
+            - text: My aunt went to Tokyo with me.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ついでに、これも洗って。」mean?
+          options:
+            - text: Wash only this.
+            - text: Do not wash this.
+            - text: While you are at it, wash this too.
+            - text: Wash this first.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which is the main purpose in「仕事で東京へ行くついでに、お寺を見ます。」?
+          options:
+            - text: the temples
+            - text: food
+            - text: work
+            - text: nothing
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between a noun and ついでに?
+          options:
+            - text: な
+            - text: の
+            - text: を
+            - text: で
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You go to the kitchen. Your sister says ...
+          options:
+            - text: ついでにお茶もお願い。
+            - text: せいでお茶もお願い。
+            - text: たびにお茶もお願い。
+            - text: うちにお茶もお願い。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「本を返しに行く＿、新しい本を借ります。」
+          options:
+            - text: せいで
+            - text: ついでに
+            - text: ように
+            - text: のに
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: While I was walking the dog, I went to the bank.
+          before: 犬の散歩
+          after: ついでに、銀行へ行きました。
+          accept:
+            - text: の
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When you go out, please mail this letter as well. (use 出かける)
+          before: ''
+          after: ついでに、この手紙を出してください。
+          accept:
+            - text: 出かける
+            - text: でかける
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: While you are up, turn on the light.
+          before: 立った
+          after: 、電気をつけて。
+          accept:
+            - text: ついでに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: On my way to the station, I bought a newspaper.
+          before: 駅へ行く
+          after: 、新聞を買いました。
+          accept:
+            - text: ついでに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: While making dinner, I made tomorrow's lunch too. (use 作る)
+          before: 晩ご飯を
+          after: ついでに、明日の昼ご飯も作りました。
+          accept:
+            - text: 作る
+            - text: 作った
+            - text: つくる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: While I was at the hospital, I visited him.
+          before: 病院へ行った
+          after: 、お見舞いもしました。
+          accept:
+            - text: ついでに
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: While at it, please clean the window.
+          before: ''
+          after: 、窓も掃除してください。
+          accept:
+            - text: ついでに
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: On my trip I also met an old friend.
+          before: 旅行の
+          after: 、古い友達に会いました。
+          accept:
+            - text: ついでに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: While shopping, I drank coffee.
+          answer:
+            text: 買い物のついでにコーヒーを飲みました。
+            tiles:
+              - surface: 買い物
+                base: 買い物
+                reading: かいもの
+                item: ja:word:買い物:かいもの
+              - surface: の
+                base: の
+                reading: の
+              - surface: ついで
+                base: ついで
+                reading: ついで
+              - surface: に
+                base: に
+                reading: に
+              - surface: コーヒー
+                base: コーヒー
+                reading: こーひー
+                item: ja:word:コーヒー:コーヒー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みました
+                base: 飲む
+                reading: のみました
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: せい
+              base: せい
+              reading: せい
+              item: ja:word:背:せい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When you go to the shop, buy milk too.
+          answer:
+            text: 店へ行くついでに牛乳も買ってください。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: ついで
+                base: ついで
+                reading: ついで
+              - surface: に
+                base: に
+                reading: に
+              - surface: 牛乳
+                base: 牛乳
+                reading: ぎゅうにゅう
+                item: ja:word:牛乳:ぎゅうにゅう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 買って
+                base: 買う
+                reading: かって
+                item: ja:word:買う:かう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: While I was cleaning, I washed the curtains.
+          answer:
+            text: 掃除のついでにカーテンも洗いました。
+            tiles:
+              - surface: 掃除
+                base: 掃除
+                reading: そうじ
+                item: ja:word:掃除:そうじ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ついで
+                base: ついで
+                reading: ついで
+              - surface: に
+                base: に
+                reading: に
+              - surface: カーテン
+                base: カーテン
+                reading: かーてん
+                item: ja:word:カーテン:カーテン
+              - surface: も
+                base: も
+                reading: も
+              - surface: 洗いました
+                base: 洗う
+                reading: あらいました
+                item: ja:word:洗う:あらう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: While in this town, I went to see him.
+          answer:
+            text: この町に来たついでに彼に会いに行きました。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: ついで
+                base: ついで
+                reading: ついで
+              - surface: に
+                base: に
+                reading: に
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会い
+                base: 会う
+                reading: あい
+                item: ja:word:会う:あう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きました
+                base: 行く
+                reading: いきました
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: While at it, please carry this chair too.
+          answer:
+            text: ついでにこのいすも運んでください。
+            tiles:
+              - surface: ついでに
+                base: ついでに
+                reading: ついでに
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: いす
+                base: いす
+                reading: いす
+                item: ja:word:いす:いす
+              - surface: も
+                base: も
+                reading: も
+              - surface: 運んで
+                base: 運ぶ
+                reading: はこんで
+                item: ja:word:運ぶ:はこぶ
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:around-the-house:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:家賃:やちん
+      - ja:word:小屋:こや
+      - ja:word:宿:やど
+      - ja:word:空き:あき
+      - ja:word:スイッチ:スイッチ
+      - ja:word:アイロン:アイロン
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 双子
+              match: twins
+              item: ja:word:双子:ふたご
+            - term: 親戚
+              match: relatives
+              item: ja:word:親戚:しんせき
+            - term: 嫁
+              match: bride, son's wife
+              item: ja:word:嫁:よめ
+            - term: 夫人
+              match: wife, Mrs.
+              item: ja:word:夫人:ふじん
+            - term: 婦人
+              match: lady, woman (formal)
+              item: ja:word:婦人:ふじん
+  - key: ja-en:n3:around-the-house:kanji-1
+    type: kanji
+    title: Kanji 官 宅 民 具 宿
+    status: published
+    items:
+      - ja:kanji:官
+      - ja:kanji:宅
+      - ja:kanji:民
+      - ja:kanji:具
+      - ja:kanji:宿
+  - key: ja-en:n3:around-the-house:kawari-ni
+    type: grammar
+    title: 'Instead of: 代わりに'
+    status: published
+    items:
+      - ja:grammar:kawari-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I went instead of my father.”?
+          options:
+            - text: 父の代わりに、私が行きました。
+            - text: 父代わりに、私が行きました。
+            - text: 父な代わりに、私が行きました。
+            - text: 父を代わりに、私が行きました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I use this instead of sugar.”?
+          options:
+            - text: 砂糖の代わりに、これを使います。
+            - text: 砂糖の代わりを、これを使います。
+            - text: 砂糖が代わりに、これを使います。
+            - text: 砂糖のついでに、これを使います。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please go in my place.”?
+          options:
+            - text: 私の代わりで行ってください。
+            - text: 私の代わりに行ってください。
+            - text: 私は代わりに行ってください。
+            - text: 私へ代わりに行ってください。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ご飯の代わりに、パンを食べました。」mean?
+          options:
+            - text: I ate bread instead of rice.
+            - text: I ate rice with bread.
+            - text: I ate rice after bread.
+            - text: I ate more rice than bread.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「英語を教える代わりに、日本語を教えてもらいます。」mean?
+          options:
+            - text: I teach English because I do not know Japanese.
+            - text: I stopped teaching English and teach Japanese.
+            - text: I teach English and am taught Japanese in return.
+            - text: He teaches both English and Japanese.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼の代わりに会議に出ました。」mean?
+          options:
+            - text: I attended the meeting with him.
+            - text: He attended the meeting for me.
+            - text: He left the meeting because of me.
+            - text: I attended the meeting in his place.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes between a noun and 代わりに?
+          options:
+            - text: な
+            - text: と
+            - text: を
+            - text: の
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form fits? 「出かける＿、家で映画を見ました。」
+          options:
+            - text: 代わりを
+            - text: 代わりだ
+            - text: 代わりに
+            - text: 代わりの
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: There is no table. What can you do?
+          options:
+            - text: 箱をテーブルの代わりに使います。
+            - text: 箱をテーブルのせいで使います。
+            - text: 箱をテーブルのたびに使います。
+            - text: 箱をテーブルのおかげで使います。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend is sick and cannot work today. What do you offer?
+          options:
+            - text: 私が代わりに働きます。
+            - text: 私がついでに働きます。
+            - text: 私がせいで働きます。
+            - text: 私がいつも働きます。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My brother came in my mother's place.
+          before: 母
+          after: 代わりに、兄が来ました。
+          accept:
+            - text: の
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I drank tea instead of coffee.
+          before: コーヒーの
+          after: 、お茶を飲みました。
+          accept:
+            - text: 代わりに
+            - text: かわりに
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Use this cloth instead of paper.
+          before: 紙の
+          after: 、これを使ってください。
+          accept:
+            - text: 代わりに
+            - text: かわりに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Instead of buying a car, I bought a bicycle. (use 買う)
+          before: 車を
+          after: 代わりに、自転車を買いました。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will wash the dishes in return for you cooking. (use 作る)
+          before: 料理を
+          after: 代わりに、私がお皿を洗います。
+          accept:
+            - text: 作ってもらう
+            - text: つくってもらう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Who will go in place of Tanaka?
+          before: たなかさんの
+          after: 、誰が行きますか。
+          accept:
+            - text: 代わりに
+            - text: かわりに
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Instead of going out, we watched TV at home. (use 出かける)
+          before: ''
+          after: 代わりに、家でテレビを見ました。
+          accept:
+            - text: 出かける
+            - text: でかける
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I will teach in place of the teacher.
+          before: 先生の
+          after: 、私が教えます。
+          accept:
+            - text: 代わりに
+            - text: かわりに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I ate fruit instead of cake.
+          answer:
+            text: ケーキの代わりに果物を食べました。
+            tiles:
+              - surface: ケーキ
+                base: ケーキ
+                reading: けーき
+                item: ja:word:ケーキ:ケーキ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 代わり
+                base: 代わり
+                reading: かわり
+                item: ja:word:代わり:かわり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 果物
+                base: 果物
+                reading: くだもの
+                item: ja:word:果物:くだもの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べました
+                base: 食べる
+                reading: たべました
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My sister will go in my place.
+          answer:
+            text: 私の代わりに姉が行きます。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 代わり
+                base: 代わり
+                reading: かわり
+                item: ja:word:代わり:かわり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: が
+                base: が
+                reading: が
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: せい
+              base: せい
+              reading: せい
+              item: ja:word:背:せい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I use this box instead of a chair.
+          answer:
+            text: いすの代わりにこの箱を使います。
+            tiles:
+              - surface: いす
+                base: いす
+                reading: いす
+                item: ja:word:いす:いす
+              - surface: の
+                base: の
+                reading: の
+              - surface: 代わり
+                base: 代わり
+                reading: かわり
+                item: ja:word:代わり:かわり
+              - surface: に
+                base: に
+                reading: に
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 箱
+                base: 箱
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使います
+                base: 使う
+                reading: つかいます
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I called instead of writing a letter.
+          answer:
+            text: 手紙を書く代わりに電話をしました。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書く
+                base: 書く
+                reading: かく
+                item: ja:word:書く:かく
+              - surface: 代わり
+                base: 代わり
+                reading: かわり
+                item: ja:word:代わり:かわり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Let's walk instead of taking the bus.
+          answer:
+            text: バスに乗る代わりに歩きましょう。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗る
+                base: 乗る
+                reading: のる
+                item: ja:word:乗る:のる
+              - surface: 代わり
+                base: 代わり
+                reading: かわり
+                item: ja:word:代わり:かわり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 歩きましょう
+                base: 歩く
+                reading: あるきましょう
+                item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:around-the-house:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:毛布:もうふ
+      - ja:word:タオル:タオル
+      - ja:word:鍋:なべ
+      - ja:word:皿:さら
+      - ja:word:グラス:グラス
+      - ja:word:台:だい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 少女
+              match: girl
+              item: ja:word:少女:しょうじょ
+            - term: 女子
+              match: girls, women (school, sports)
+              item: ja:word:女子:じょし
+            - term: 男子
+              match: boys, men (school, sports)
+              item: ja:word:男子:だんし
+            - term: 男の人
+              match: man
+              item: ja:word:男の人:おとこのひと
+            - term: 成人
+              match: adult
+              item: ja:word:成人:せいじん
+  - key: ja-en:n3:around-the-house:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:around-the-house:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 目的
+              match: purpose
+              item: ja:word:目的:もくてき
+            - term: 日常
+              match: everyday life
+              item: ja:word:日常:にちじょう
+            - term: 早起き
+              match: getting up early
+              item: ja:word:早起き:はやおき
+            - term: 夜明け
+              match: dawn
+              item: ja:word:夜明け:よあけ
+            - term: 午前中
+              match: during the morning
+              item: ja:word:午前中:ごぜんちゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you pay every month for a room?
+          options:
+            - text: 塀
+            - text: 台
+            - text: 空き
+            - text: 家賃
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who owns the apartment you rent?
+          options:
+            - text: 住民
+            - text: 患者
+            - text: 主婦
+            - text: 大家
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 正午
+              match: noon
+              item: ja:word:正午:しょうご
+            - term: 日中
+              match: daytime
+              item: ja:word:日中:にっちゅう
+            - term: 支度
+              match: getting ready
+              item: ja:word:支度:したく
+            - term: 夕べ
+              match: last night, evening
+              item: ja:word:夕べ:ゆうべ
+            - term: 夜中
+              match: middle of the night
+              item: ja:word:夜中:よなか
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: While you are out shopping, buy a towel.
+          before: 買い物の
+          after: 、タオルを買ってきて。
+          accept:
+            - text: ついでに
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I slept on the sofa instead of the bed.
+          before: ベッドの
+          after: 、ソファーで寝ました。
+          accept:
+            - text: 代わりに
+            - text: かわりに
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暮れ
+              match: end of the year
+              item: ja:word:暮れ:くれ
+            - term: 覚ます
+              match: to wake (someone, oneself) up
+              item: ja:word:覚ます:さます
+            - term: 覚める
+              match: to wake up
+              item: ja:word:覚める:さめる
+            - term: 居眠り
+              match: dozing off
+              item: ja:word:居眠り:いねむり
+            - term: 睡眠
+              match: sleep
+              item: ja:word:睡眠:すいみん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「お住まいはどちらですか。」ask?
+          options:
+            - text: Where is the living room?
+            - text: Where do you live?
+            - text: Which one do you want?
+            - text: How much is the rent?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この宿は空きがありません。」mean?
+          options:
+            - text: This inn is not open.
+            - text: This inn has no vacancies.
+            - text: This inn has no windows.
+            - text: This inn is not clean.
+          correct: 1
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぐっすり
+              match: (sleeping) soundly
+              item: ja:word:ぐっすり:ぐっすり
+            - term: 徹夜
+              match: staying up all night
+              item: ja:word:徹夜:てつや
+            - term: 過ごす
+              match: to spend (time)
+              item: ja:word:過ごす:すごす
+            - term: のんびり
+              match: at one's leisure
+              item: ja:word:のんびり:のんびり
+            - term: 夢中
+              match: absorbed in
+              item: ja:word:夢中:むちゅう
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「アイロンのスイッチを切ってください。」mean?
+          options:
+            - text: Please turn off the iron.
+            - text: Please buy an iron.
+            - text: Please turn on the iron.
+            - text: Please cut the cloth.
+          correct: 0
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a cat on the roof.
+          answer:
+            text: 屋根の上に猫がいます。
+            tiles:
+              - surface: 屋根
+                base: 屋根
+                reading: やね
+                item: ja:word:屋根:やね
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: います
+                base: いる
+                reading: います
+                item: ja:word:居る:いる
+          distractors:
+            - surface: 鍋
+              base: 鍋
+              reading: なべ
+              item: ja:word:鍋:なべ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 休憩
+              match: a break
+              item: ja:word:休憩:きゅうけい
+            - term: 済ませる
+              match: to finish, get done
+              item: ja:word:済ませる:すませる
+            - term: 頭痛
+              match: headache
+              item: ja:word:頭痛:ずつう
+            - term: せい
+              match: fault, because of
+              item: ja:word:せい:せい
+            - term: せき
+              match: cough
+              item: ja:word:せき:せき
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The family sits around the dining table.
+          answer:
+            text: 家族が食卓に座っています。
+            tiles:
+              - surface: 家族
+                base: 家族
+                reading: かぞく
+                item: ja:word:家族:かぞく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 食卓
+                base: 食卓
+                reading: しょくたく
+                item: ja:word:食卓:しょくたく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 座っています
+                base: 座る
+                reading: すわっています
+                item: ja:word:座る:すわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4

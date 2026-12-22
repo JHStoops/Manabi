@@ -1,0 +1,1582 @@
+# N3 unit 13 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:weather
+section: ja-en:n3-1
+title: Rain again
+status: published
+lessons:
+  - key: ja-en:n3:weather:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:気温:きおん
+      - ja:word:気候:きこう
+      - ja:word:天候:てんこう
+      - ja:word:嵐:あらし
+      - ja:word:雷:かみなり
+      - ja:word:霧:きり
+      - ja:word:霜:しも
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 家事
+              match: housework
+              item: ja:word:家事:かじ
+            - term: 手伝い
+              match: help
+              item: ja:word:手伝い:てつだい
+            - term: ごみ
+              match: garbage
+              item: ja:word:ごみ:ごみ
+            - term: ほこり
+              match: dust
+              item: ja:word:ほこり:ほこり
+            - term: はさみ
+              match: scissors
+              item: ja:word:はさみ:はさみ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 綿
+              match: cotton
+              item: ja:word:綿:わた
+            - term: しまう
+              match: to put away
+              item: ja:word:しまう:しまう
+            - term: 詰める
+              match: to pack, stuff
+              item: ja:word:詰める:つめる
+            - term: 外す
+              match: to take off, remove
+              item: ja:word:外す:はずす
+            - term: 分ける
+              match: to divide, separate
+              item: ja:word:分ける:わける
+  - key: ja-en:n3:weather:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:梅雨:つゆ
+      - ja:word:蒸し暑い:むしあつい
+      - ja:word:予報:よほう
+      - ja:word:日光:にっこう
+      - ja:word:温暖:おんだん
+      - ja:word:温度:おんど
+      - ja:word:梅:うめ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ひも
+              match: string
+              item: ja:word:ひも:ひも
+            - term: 袋
+              match: bag, sack
+              item: ja:word:袋:ふくろ
+            - term: 縄
+              match: rope
+              item: ja:word:縄:なわ
+            - term: 整理
+              match: putting in order
+              item: ja:word:整理:せいり
+            - term: 清潔
+              match: clean, hygienic
+              item: ja:word:清潔:せいけつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手間
+              match: time and effort
+              item: ja:word:手間:てま
+            - term: 面倒
+              match: trouble, bother
+              item: ja:word:面倒:めんどう
+            - term: 棒
+              match: stick
+              item: ja:word:棒:ぼう
+            - term: 居間
+              match: living room
+              item: ja:word:居間:いま
+            - term: 書斎
+              match: study (room)
+              item: ja:word:書斎:しょさい
+  - key: ja-en:n3:weather:ni-yoru-to
+    type: grammar
+    title: 'According to: によると'
+    status: published
+    items:
+      - ja:grammar:ni-yoru-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “According to the news, there was an accident.”?
+          options:
+            - text: ニュースにとって、事故があったそうです。
+            - text: ニュースのよると、事故があったそうです。
+            - text: ニュースをよると、事故があったそうです。
+            - text: ニュースによると、事故があったそうです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “According to him, the shop is closed.”?
+          options:
+            - text: 彼の話によると、店は休みにするつもりだ。
+            - text: 彼の話によると、店は休みだそうです。
+            - text: 彼の話による、店は休みだそうです。
+            - text: 彼の話でよると、店は休みだそうです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “According to the forecast, it will rain tomorrow.”?
+          options:
+            - text: 予報として、明日は雨だそうです。
+            - text: 予報によると、明日は雨だそうです。
+            - text: 予報によるに、明日は雨だそうです。
+            - text: 予報がよると、明日は雨だそうです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「新聞によると、東京の人口が増えるそうです。」mean?
+          options:
+            - text: According to the newspaper, the population of Tokyo will grow.
+            - text: More people will read the newspaper in Tokyo.
+            - text: I read the newspaper because I live in Tokyo.
+            - text: The newspaper does not write about Tokyo.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「母によると、私は小さい時、よく泣いたそうです。」mean?
+          options:
+            - text: My mother cried a lot when she was small.
+            - text: I cried because of my mother.
+            - text: According to my mother, I cried a lot when I was small.
+            - text: My mother is said to be small.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この本によると、猫は一日十六時間寝ます。」mean?
+          options:
+            - text: The cat slept on this book for sixteen hours.
+            - text: I read this book for sixteen hours.
+            - text: This book is about sleeping.
+            - text: According to this book, cats sleep sixteen hours a day.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes before によると?
+          options:
+            - text: the source of the information
+            - text: the person who listens
+            - text: the place you go
+            - text: the reason
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which ending goes well with によると?
+          options:
+            - text: 〜てください
+            - text: 〜ましょう
+            - text: 〜そうです
+            - text: 〜たいです
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You heard from Tanaka that Suzuki is getting married. What do you say?
+          options:
+            - text: たなかさんによると、すずきさんは結婚するそうです。
+            - text: すずきさんによると、たなかさんは結婚するそうです。
+            - text: たなかさんにとって、すずきさんは結婚するそうです。
+            - text: たなかさんとして、すずきさんは結婚するそうです。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is NOT right before によると?
+          options:
+            - text: おいしい
+            - text: 手紙
+            - text: 先生の話
+            - text: テレビのニュース
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: According to this map, the bank is near the station.
+          before: この地図
+          after: 、銀行は駅の近くです。
+          accept:
+            - text: によると
+            - text: によれば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: According to my friend, the movie is good.
+          before: 友達の話に
+          after: 、その映画はおもしろいそうです。
+          accept:
+            - text: よると
+            - text: よれば
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: According to the letter, he is well.
+          before: 手紙
+          after: 、彼は元気だそうです。
+          accept:
+            - text: によると
+            - text: によれば
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: According to the doctor, it is not a cold. (hearsay)
+          before: 医者によると、風邪ではない
+          after: です。
+          accept:
+            - text: そう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: According to the news, many people came.
+          before: ニュース
+          after: 、たくさんの人が来たそうです。
+          accept:
+            - text: によると
+            - text: によれば
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: According to the teacher's talk, there is no exam.
+          before: 先生の
+          after: によると、試験はないそうです。
+          accept:
+            - text: 話
+            - text: はなし
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: According to the radio, the train is late.
+          before: ラジオに
+          after: 、電車が遅れているそうです。
+          accept:
+            - text: よると
+            - text: よれば
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: According to grandfather, there was a river here.
+          before: 祖父
+          after: 、ここに川があったそうです。
+          accept:
+            - text: によると
+            - text: によれば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: According to the news, a typhoon is coming.
+          answer:
+            text: ニュースによると台風が来るそうです。
+            tiles:
+              - surface: ニュース
+                base: ニュース
+                reading: にゅーす
+                item: ja:word:ニュース:ニュース
+              - surface: に
+                base: に
+                reading: に
+              - surface: よる
+                base: よる
+                reading: よる
+                item: ja:word:よる:よる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 台風
+                base: 台風
+                reading: たいふう
+                item: ja:word:台風:たいふう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来る
+                base: 来る
+                reading: くる
+                item: ja:word:来る:くる
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: According to him, the exam was easy.
+          answer:
+            text: 彼によると試験は簡単だったそうです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: よる
+                base: よる
+                reading: よる
+                item: ja:word:よる:よる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 簡単
+                base: 簡単
+                reading: かんたん
+                item: ja:word:簡単:かんたん
+              - surface: だった
+                base: だ
+                reading: だった
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: According to this book, it is an old dish.
+          answer:
+            text: この本によると昔の料理だそうです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: に
+                base: に
+                reading: に
+              - surface: よる
+                base: よる
+                reading: よる
+                item: ja:word:よる:よる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 昔
+                base: 昔
+                reading: むかし
+                item: ja:word:昔:むかし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: According to the forecast, it will be hot.
+          answer:
+            text: 予報によると暑くなるそうです。
+            tiles:
+              - surface: 予報
+                base: 予報
+                reading: よほう
+                item: ja:word:予報:よほう
+              - surface: に
+                base: に
+                reading: に
+              - surface: よる
+                base: よる
+                reading: よる
+                item: ja:word:よる:よる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 暑く
+                base: 暑い
+                reading: あつく
+                item: ja:word:暑い:あつい
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: According to my sister, that shop is good.
+          answer:
+            text: 姉によるとあの店はいいそうです。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: に
+                base: に
+                reading: に
+              - surface: よる
+                base: よる
+                reading: よる
+                item: ja:word:よる:よる
+              - surface: と
+                base: と
+                reading: と
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いう
+                reading: いい
+                item: ja:word:言う:いう
+              - surface: そう
+                base: そう
+                reading: そう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+  - key: ja-en:n3:weather:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:積もる:つもる
+      - ja:word:明ける:あける
+      - ja:word:沈む:しずむ
+      - ja:word:昇る:のぼる
+      - ja:word:激しい:はげしい
+      - ja:word:穏やか:おだやか
+      - ja:word:松:まつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 泡
+              match: bubble, foam
+              item: ja:word:泡:あわ
+            - term: 布
+              match: cloth
+              item: ja:word:布:ぬの
+            - term: 針
+              match: needle
+              item: ja:word:針:はり
+            - term: 板
+              match: board
+              item: ja:word:板:いた
+            - term: 包み
+              match: package, bundle
+              item: ja:word:包み:つつみ
+  - key: ja-en:n3:weather:kanji-1
+    type: kanji
+    title: Kanji 形 報 予 候
+    status: published
+    items:
+      - ja:kanji:形
+      - ja:kanji:報
+      - ja:kanji:予
+      - ja:kanji:候
+  - key: ja-en:n3:weather:osore-ga-aru
+    type: grammar
+    title: 'There is a danger that: おそれがある'
+    status: published
+    items:
+      - ja:grammar:osore-ga-aru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a danger that a typhoon will come.”?
+          options:
+            - text: 台風が来てのおそれがあります。
+            - text: 台風が来ておそれがあります。
+            - text: 台風が来りおそれがあります。
+            - text: 台風が来るおそれがあります。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a danger of snow.”?
+          options:
+            - text: 雪おそれがあります。
+            - text: 雪のおそれがあります。
+            - text: 雪なおそれがあります。
+            - text: 雪をおそれがあります。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a danger that the tree will fall.”?
+          options:
+            - text: 木が倒れるおそれがあります。
+            - text: 木が倒れるおそれがいます。
+            - text: 木が倒れるおそれをあります。
+            - text: 木が倒れるおかげがあります。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この動物はいなくなるおそれがあります。」mean?
+          options:
+            - text: This animal is dangerous.
+            - text: This animal is afraid of people.
+            - text: There is a danger that this animal will disappear.
+            - text: This animal has already disappeared.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この薬は眠くなるおそれがあります。」mean?
+          options:
+            - text: This medicine is for people who cannot sleep.
+            - text: You must sleep after this medicine.
+            - text: This medicine does not make you sleepy.
+            - text: This medicine might make you sleepy.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「電車が止まるおそれがあります。」mean?
+          options:
+            - text: The trains must stop.
+            - text: The trains may stop.
+            - text: The trains have stopped.
+            - text: The trains will never stop.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of thing goes with おそれがある?
+          options:
+            - text: something fun
+            - text: something bad
+            - text: something in the past
+            - text: something you want
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where do you often hear おそれがあります?
+          options:
+            - text: at a birthday party
+            - text: in the news and in warnings
+            - text: in love letters
+            - text: in songs for children
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one can you NOT say?
+          options:
+            - text: 幸せになるおそれがあります
+            - text: 病気になるおそれがあります
+            - text: 雨が降るおそれがあります
+            - text: 遅れるおそれがあります
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The forecast says strong wind. What may it say?
+          options:
+            - text: 木が倒れるおそれがあります。
+            - text: 木が大きくなるおそれがあります。
+            - text: 木を植えるおそれがあります。
+            - text: 木が好きなおそれがあります。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a danger of earthquakes.
+          before: 地震
+          after: おそれがあります。
+          accept:
+            - text: の
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is a danger that the house will burn. (use 焼ける)
+          before: 家が
+          after: おそれがあります。
+          accept:
+            - text: 焼ける
+            - text: やける
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The river may overflow (the water may increase). (use 増える)
+          before: 川の水が
+          after: おそれがあります。
+          accept:
+            - text: 増える
+            - text: ふえる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is a danger that you will catch a cold. (use 引く)
+          before: 風邪を
+          after: おそれがあります。
+          accept:
+            - text: 引く
+            - text: ひく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is a danger that the store will close down.
+          before: 店がなくなるおそれ
+          after: あります。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The flight may be late because of the storm. (use 遅れる)
+          before: 嵐のせいで、飛行機が
+          after: おそれがあります。
+          accept:
+            - text: 遅れる
+            - text: おくれる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is a risk of accidents on this road.
+          before: この道は事故の
+          after: があります。
+          accept:
+            - text: おそれ
+            - text: 恐れ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is a danger that the glass will break. (use 割れる)
+          before: ガラスが
+          after: おそれがあります。
+          accept:
+            - text: 割れる
+            - text: われる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a danger that it will rain hard.
+          answer:
+            text: 激しい雨が降るおそれがあります。
+            tiles:
+              - surface: 激しい
+                base: 激しい
+                reading: はげしい
+                item: ja:word:激しい:はげしい
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降る
+                base: 降る
+                reading: ふる
+                item: ja:word:降る:ふる
+              - surface: おそれ
+                base: おそれ
+                reading: おそれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: おかげ
+              base: おかげ
+              reading: おかげ
+              item: ja:word:おかげ:おかげ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is a danger of a storm.
+          answer:
+            text: 嵐のおそれがあります。
+            tiles:
+              - surface: 嵐
+                base: 嵐
+                reading: あらし
+                item: ja:word:嵐:あらし
+              - surface: の
+                base: の
+                reading: の
+              - surface: おそれ
+                base: おそれ
+                reading: おそれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The river water may increase.
+          answer:
+            text: 川の水が増えるおそれがあります。
+            tiles:
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: が
+                base: が
+                reading: が
+              - surface: 増える
+                base: 増える
+                reading: ふえる
+                item: ja:word:増える:ふえる
+              - surface: おそれ
+                base: おそれ
+                reading: おそれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a danger that the food will go bad.
+          answer:
+            text: 食べ物が腐るおそれがあります。
+            tiles:
+              - surface: 食べ物
+                base: 食べ物
+                reading: たべもの
+                item: ja:word:食べ物:たべもの
+              - surface: が
+                base: が
+                reading: が
+              - surface: 腐る
+                base: 腐る
+                reading: くさる
+                item: ja:word:腐る:くさる
+              - surface: おそれ
+                base: おそれ
+                reading: おそれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You may forget it.
+          answer:
+            text: 忘れるおそれがあります。
+            tiles:
+              - surface: 忘れる
+                base: 忘れる
+                reading: わすれる
+                item: ja:word:忘れる:わすれる
+              - surface: おそれ
+                base: おそれ
+                reading: おそれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n3:weather:douyara
+    type: grammar
+    title: 'It seems that: どうやら'
+    status: published
+    items:
+      - ja:grammar:douyara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It seems he is not coming.”?
+          options:
+            - text: どうやら彼は来ないでください。
+            - text: どうやら彼は来ないようです。
+            - text: どうやら彼は来ないつもりですか。
+            - text: どうやら彼は来ないほどです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Apparently I have caught a cold.”?
+          options:
+            - text: どうやら風邪を引いたようです。
+            - text: どうやら風邪を引きましょう。
+            - text: どうやら風邪を引きたいです。
+            - text: どうやら風邪を引いてください。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It seems the shop is closed today.”?
+          options:
+            - text: どうやら今日は店が休みのようです。
+            - text: どうやら今日は店が休みでください。
+            - text: どうしたら今日は店が休みのようです。
+            - text: どうやって今日は店が休みです。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「どうやら道を間違えたらしいです。」mean?
+          options:
+            - text: How did you find the road?
+            - text: It seems we took the wrong road.
+            - text: Do not take the wrong road.
+            - text: We must not make a mistake.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「どうやら雨がやんだようです。」mean?
+          options:
+            - text: It looks like the rain has stopped.
+            - text: How can we stop the rain?
+            - text: I hope the rain stops.
+            - text: The rain will not stop.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「どうやら彼は何も知らないようです。」mean?
+          options:
+            - text: How does he know?
+            - text: It seems he knows nothing.
+            - text: Nobody knows him.
+            - text: He wants to know everything.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which ending goes with どうやら?
+          options:
+            - text: 〜てください
+            - text: 〜ようです
+            - text: 〜ませんか
+            - text: 〜なさい
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does どうやら show?
+          options:
+            - text: a plan you made
+            - text: a guess from what you see or hear
+            - text: a question about how to do it
+            - text: something you are sure of
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: The lights are out in his house. What do you say?
+          options:
+            - text: どうやら留守にしましょう。
+            - text: どうして留守のようですね。
+            - text: どうやら留守のようですね。
+            - text: どうぞ留守のようですね。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word is it? 「＿誰もいないようです。」 (apparently)
+          options:
+            - text: どうやら
+            - text: どうやって
+            - text: どうぞ
+            - text: どうも
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It seems that spring has come.
+          before: どうやら春が来た
+          after: です。
+          accept:
+            - text: よう
+            - text: みたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Apparently, she is angry.
+          before: ''
+          after: 彼女は怒っているようです。
+          accept:
+            - text: どうやら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It seems the exam was difficult. (use 難しい)
+          before: どうやら試験は
+          after: ようです。
+          accept:
+            - text: 難しかった
+            - text: むずかしかった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It seems that this is his umbrella.
+          before: どうやらこれは彼の傘
+          after: ようです。
+          accept:
+            - text: の
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Apparently I forgot my wallet. (use 忘れる)
+          before: どうやら財布を
+          after: ようです。
+          accept:
+            - text: 忘れた
+            - text: わすれた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It seems the two are getting married.
+          before: どうやら二人は結婚する
+          after: です。
+          accept:
+            - text: らしい
+            - text: よう
+            - text: みたい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It seems the bus has already gone. (use 行く)
+          before: どうやらバスはもう
+          after: ようです。
+          accept:
+            - text: 行った
+            - text: 行ってしまった
+            - text: いった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It seems nobody is home.
+          before: ''
+          after: 家には誰もいないらしいです。
+          accept:
+            - text: どうやら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It seems he has forgotten.
+          answer:
+            text: どうやら彼は忘れたようです。
+            tiles:
+              - surface: どうやら
+                base: どうやら
+                reading: どうやら
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 忘れた
+                base: 忘れる
+                reading: わすれた
+                item: ja:word:忘れる:わすれる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It seems it is going to rain.
+          answer:
+            text: どうやら雨が降るようです。
+            tiles:
+              - surface: どうやら
+                base: どうやら
+                reading: どうやら
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降る
+                base: 降る
+                reading: ふる
+                item: ja:word:降る:ふる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: ください
+              base: くださる
+              reading: ください
+              item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It seems this answer is right.
+          answer:
+            text: どうやらこの答えが正しいようです。
+            tiles:
+              - surface: どうやら
+                base: どうやら
+                reading: どうやら
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 正しい
+                base: 正しい
+                reading: ただしい
+                item: ja:word:正しい:ただしい
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: どうぞ
+              base: どうぞ
+              reading: どうぞ
+              item: ja:word:どうぞ:どうぞ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It seems the storm has passed.
+          answer:
+            text: どうやら嵐は行ってしまったようです。
+            tiles:
+              - surface: どうやら
+                base: どうやら
+                reading: どうやら
+              - surface: 嵐
+                base: 嵐
+                reading: あらし
+                item: ja:word:嵐:あらし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 行ってしまった
+                base: 行う
+                reading: おこなってしまった
+                item: ja:word:行う:おこなう
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Apparently, the train is late.
+          answer:
+            text: どうやら電車は遅れているらしいです。
+            tiles:
+              - surface: どうやら
+                base: どうやら
+                reading: どうやら
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 遅れているらしい
+                base: 遅れる
+                reading: おくれているらしい
+                item: ja:word:遅れる:おくれる
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:weather:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:weather:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: マーケット
+              match: market
+              item: ja:word:マーケット:マーケット
+            - term: スーパー
+              match: supermarket
+              item: ja:word:スーパー:スーパー
+            - term: 商品
+              match: goods, product
+              item: ja:word:商品:しょうひん
+            - term: 販売
+              match: sale, selling
+              item: ja:word:販売:はんばい
+            - term: 価格
+              match: price (of goods)
+              item: ja:word:価格:かかく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you call the season in June with a lot of rain?
+          options:
+            - text: 霜
+            - text: 梅雨
+            - text: 天候
+            - text: 日光
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「今日は蒸し暑いですね。」mean?
+          options:
+            - text: It is cold and dry today, isn't it?
+            - text: It is foggy today, isn't it?
+            - text: It is hot and humid today, isn't it?
+            - text: It is windy today, isn't it?
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 料金
+              match: fee, charge
+              item: ja:word:料金:りょうきん
+            - term: 代金
+              match: payment, the money for it
+              item: ja:word:代金:だいきん
+            - term: 札
+              match: bill, banknote
+              item: ja:word:札:さつ
+            - term: 合計
+              match: total
+              item: ja:word:合計:ごうけい
+            - term: 金額
+              match: amount of money
+              item: ja:word:金額:きんがく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「夜が明けました。」mean?
+          options:
+            - text: It got dark.
+            - text: Day has broken.
+            - text: The night was cold.
+            - text: The door opened at night.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: According to the forecast, there will be a storm.
+          before: 予報
+          after: 、嵐になるそうです。
+          accept:
+            - text: によると
+            - text: によれば
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 現金
+              match: cash
+              item: ja:word:現金:げんきん
+            - term: サイン
+              match: signature
+              item: ja:word:サイン:サイン
+            - term: 支払い
+              match: payment
+              item: ja:word:支払い:しはらい
+            - term: 支払う
+              match: to pay
+              item: ja:word:支払う:しはらう
+            - term: 無料
+              match: free of charge
+              item: ja:word:無料:むりょう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is a danger of thunder.
+          before: 雷
+          after: おそれがあります。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It seems that snow piled up. (use 積もる)
+          before: どうやら雪が
+          after: ようです。
+          accept:
+            - text: 積もった
+            - text: つもった
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 豊富
+              match: plentiful, rich in
+              item: ja:word:豊富:ほうふ
+            - term: 広告
+              match: advertisement
+              item: ja:word:広告:こうこく
+            - term: 売れる
+              match: to sell well
+              item: ja:word:売れる:うれる
+            - term: 高価
+              match: expensive (formal)
+              item: ja:word:高価:こうか
+            - term: 豪華
+              match: luxurious, splendid
+              item: ja:word:豪華:ごうか
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where does the sun go in the evening? 「日が＿。」
+          options:
+            - text: 沈みます
+            - text: 昇ります
+            - text: 積もります
+            - text: 明けます
+          correct: 0
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The temperature is high today.
+          answer:
+            text: 今日は気温が高いです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 気温
+                base: 気温
+                reading: きおん
+                item: ja:word:気温:きおん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 予報
+              base: 予報
+              reading: よほう
+              item: ja:word:予報:よほう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぜいたく
+              match: luxury
+              item: ja:word:ぜいたく:ぜいたく
+            - term: 節約
+              match: saving, economizing
+              item: ja:word:節約:せつやく
+            - term: 種類
+              match: kind, type
+              item: ja:word:種類:しゅるい
+            - term: かご
+              match: basket
+              item: ja:word:かご:かご
+            - term: 衣服
+              match: clothing (formal)
+              item: ja:word:衣服:いふく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The sea is calm today.
+          answer:
+            text: 今日の海は穏やかです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 穏やか
+                base: 穏やか
+                reading: おだやか
+                item: ja:word:穏やか:おだやか
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “thunder”?
+          answerLanguage: target
+          accept:
+            - text: 雷
+            - text: かみなり

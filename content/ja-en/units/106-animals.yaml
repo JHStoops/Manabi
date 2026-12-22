@@ -1,0 +1,1142 @@
+# N3 unit 14 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:animals
+section: ja-en:n3-1
+title: Creatures big and small
+status: published
+lessons:
+  - key: ja-en:n3:animals:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:うさぎ:うさぎ
+      - ja:word:さる:さる
+      - ja:word:ねずみ:ねずみ
+      - ja:word:虎:とら
+      - ja:word:象:ぞう
+      - ja:word:牛:うし
+      - ja:word:生き物:いきもの
+      - ja:word:追う:おう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いただきます
+              match: (said before eating)
+              item: ja:word:いただきます:いただきます
+            - term: ちょうだい
+              match: please give me
+              item: ja:word:ちょうだい:ちょうだい
+            - term: たっぷり
+              match: plenty
+              item: ja:word:たっぷり:たっぷり
+            - term: 食欲
+              match: appetite
+              item: ja:word:食欲:しょくよく
+            - term: 栄養
+              match: nutrition
+              item: ja:word:栄養:えいよう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生
+              match: raw, fresh
+              item: ja:word:生:なま
+            - term: 飯
+              match: meal, rice (casual)
+              item: ja:word:飯:めし
+            - term: 氷
+              match: ice
+              item: ja:word:氷:こおり
+            - term: 粉
+              match: powder, flour
+              item: ja:word:粉:こな
+            - term: 油
+              match: oil
+              item: ja:word:油:あぶら
+  - key: ja-en:n3:animals:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:巣:す
+      - ja:word:餌:えさ
+      - ja:word:角:つの
+      - ja:word:羽:はね
+      - ja:word:翼:つばさ
+      - ja:word:飛び出す:とびだす
+      - ja:word:吠える:ほえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 食品
+              match: food product
+              item: ja:word:食品:しょくひん
+            - term: 食料
+              match: food supplies
+              item: ja:word:食料:しょくりょう
+            - term: 材料
+              match: ingredients, material
+              item: ja:word:材料:ざいりょう
+            - term: セット
+              match: set
+              item: ja:word:セット:セット
+            - term: 菓子
+              match: sweets
+              item: ja:word:菓子:かし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 小麦
+              match: wheat
+              item: ja:word:小麦:こむぎ
+            - term: 食物
+              match: food (formal)
+              item: ja:word:食物:しょくもつ
+            - term: ランチ
+              match: lunch
+              item: ja:word:ランチ:ランチ
+            - term: 弁当
+              match: boxed lunch
+              item: ja:word:弁当:べんとう
+            - term: 実
+              match: fruit, nut (of a plant)
+              item: ja:word:実:み
+  - key: ja-en:n3:animals:you-to-suru
+    type: grammar
+    title: 'Try to, be about to: ようとする'
+    status: published
+    items:
+      - ja:grammar:you-to-suru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The dog tried to go out.”?
+          options:
+            - text: 犬は外に出るとしました。
+            - text: 犬は外に出ようとしました。
+            - text: 犬は外に出てようとしました。
+            - text: 犬は外に出たいとしました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I was about to sleep when the phone rang.”?
+          options:
+            - text: 寝るようとした時、電話が鳴りました。
+            - text: 寝ようとした時、電話が鳴りました。
+            - text: 寝てとした時、電話が鳴りました。
+            - text: 寝ようとしない時、電話が鳴りました。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He tried to open the door.”?
+          options:
+            - text: 彼はドアを開けろうとしました。
+            - text: 彼はドアを開けるようにしました。
+            - text: 彼はドアを開けようとしました。
+            - text: 彼はドアを開けようにしました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「子供は泣くのをやめようとしません。」mean?
+          options:
+            - text: The child will not (even try to) stop crying.
+            - text: The child tries not to cry.
+            - text: The child stopped crying.
+            - text: The child is about to cry.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「出かけようとしたら、雨が降ってきました。」mean?
+          options:
+            - text: Just as I was about to go out, it started raining.
+            - text: I went out in the rain.
+            - text: I tried to stop the rain.
+            - text: I decided to go out because it rained.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「電車に乗ろうとしましたが、ドアが閉まりました。」mean?
+          options:
+            - text: I got on the train and the door closed.
+            - text: I wanted to close the train door.
+            - text: I tried to get on the train, but the door closed.
+            - text: The train did not come.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the form of 行く before とする?
+          options:
+            - text: 行きよう
+            - text: 行こう
+            - text: 行くよう
+            - text: 行けよう
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the difference? 「食べてみる」 is to eat it and see. 「食べようとする」 is ...
+          options:
+            - text: to have eaten already
+            - text: to eat very often
+            - text: to be told to eat
+            - text: to make a move to eat
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You could not lift the bag. What do you say?
+          options:
+            - text: 持とうとしましたが、重すぎました。
+            - text: 持ってみるとしましたが、軽すぎました。
+            - text: 持つことにしましたので、軽かったです。
+            - text: 持とうとしませんが、軽かったです。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “won't even try to eat”?
+          options:
+            - text: 食べないようとする
+            - text: 食べたくしない
+            - text: 食べるとしない
+            - text: 食べようとしない
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The cat tried to catch the bird. (use 取る)
+          before: 猫は鳥を
+          after: としました。
+          accept:
+            - text: 取ろう
+            - text: とろう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was about to say it. (use 言う)
+          before: 今、それを
+          after: としていました。
+          accept:
+            - text: 言おう
+            - text: いおう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I tried to remember his name. (use 思い出す)
+          before: 彼の名前を
+          after: としました。
+          accept:
+            - text: 思い出そう
+            - text: おもいだそう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She tried to stand up. (use 立つ)
+          before: 彼女は
+          after: としました。
+          accept:
+            - text: 立とう
+            - text: たとう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He won't listen to me. (use 聞く)
+          before: 彼は私の話を
+          after: としません。
+          accept:
+            - text: 聞こう
+            - text: きこう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When I was about to pay, there was no money. (use 払う)
+          before: お金を
+          after: とした時、お金がありませんでした。
+          accept:
+            - text: 払おう
+            - text: はらおう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I tried to sleep but could not.
+          before: 寝よう
+          after: しましたが、眠れませんでした。
+          accept:
+            - text: と
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The boy is trying to swim across the river. (use 泳ぐ)
+          before: 男の子は川を
+          after: としています。
+          accept:
+            - text: 泳ごう
+            - text: およごう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bird is about to fly.
+          answer:
+            text: 鳥が飛ぼうとしています。
+            tiles:
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 飛ぼう
+                base: 飛ぶ
+                reading: とぼう
+                item: ja:word:飛ぶ:とぶ
+              - surface: と
+                base: と
+                reading: と
+              - surface: しています
+                base: する
+                reading: しています
+                item: ja:word:する:する
+          distractors:
+            - surface: 飛ぶ
+              base: 飛ぶ
+              reading: とぶ
+              item: ja:word:飛ぶ:とぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The dog tried to eat my bread.
+          answer:
+            text: 犬は私のパンを食べようとしました。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べよう
+                base: 食べる
+                reading: たべよう
+                item: ja:word:食べる:たべる
+              - surface: と
+                base: と
+                reading: と
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I tried to help him.
+          answer:
+            text: 彼を手伝おうとしました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 手伝おう
+                base: 手伝う
+                reading: てつだおう
+                item: ja:word:手伝う:てつだう
+              - surface: と
+                base: と
+                reading: と
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My brother won't clean his room.
+          answer:
+            text: 弟は部屋を掃除しようとしません。
+            tiles:
+              - surface: 弟
+                base: 弟
+                reading: おとうと
+                item: ja:word:弟:おとうと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掃除しよう
+                base: 掃除する
+                reading: そうじしよう
+                item: ja:word:掃除:そうじ
+              - surface: と
+                base: と
+                reading: と
+              - surface: しません
+                base: する
+                reading: しません
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I was about to call you.
+          answer:
+            text: 今あなたに電話しようとしていました。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話しよう
+                base: 電話する
+                reading: でんわしよう
+                item: ja:word:電話:でんわ
+              - surface: と
+                base: と
+                reading: と
+              - surface: していました
+                base: する
+                reading: していました
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:animals:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:うなる:うなる
+      - ja:word:鎖:くさり
+      - ja:word:放す:はなす
+      - ja:word:離す:はなす
+      - ja:word:桜:さくら
+      - ja:word:稲:いね
+      - ja:word:狂う:くるう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: クッキー
+              match: cookie
+              item: ja:word:クッキー:クッキー
+            - term: クリーム
+              match: cream
+              item: ja:word:クリーム:クリーム
+            - term: アイスクリーム
+              match: ice cream
+              item: ja:word:アイスクリーム:アイスクリーム
+            - term: オレンジ
+              match: orange
+              item: ja:word:オレンジ:オレンジ
+            - term: 豆
+              match: beans
+              item: ja:word:豆:まめ
+  - key: ja-en:n3:animals:kanji-1
+    type: kanji
+    title: Kanji 渡 放 追 飛 連
+    status: published
+    items:
+      - ja:kanji:渡
+      - ja:kanji:放
+      - ja:kanji:追
+      - ja:kanji:飛
+      - ja:kanji:連
+  - key: ja-en:n3:animals:kakeru
+    type: grammar
+    title: 'Half-done, about to: かける'
+    status: published
+    items:
+      - ja:grammar:kakeru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a half-read book on the desk.”?
+          options:
+            - text: 机の上に読むかけの本があります。
+            - text: 机の上に読んでかけの本があります。
+            - text: 机の上に読みかけの本があります。
+            - text: 机の上に読みかけな本があります。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He started to say something and stopped.”?
+          options:
+            - text: 彼は何か言うかけてやめました。
+            - text: 彼は何か言ってかけてやめました。
+            - text: 彼は何か言いかけるでやめました。
+            - text: 彼は何か言いかけてやめました。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This is half-eaten bread.”?
+          options:
+            - text: これは食べるかけのパンです。
+            - text: これは食べてかけのパンです。
+            - text: これは食べかけのパンです。
+            - text: これは食べかけいのパンです。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「眠りかけた時、大きい音がしました。」mean?
+          options:
+            - text: I slept because there was no noise.
+            - text: I woke up and made a noise.
+            - text: When I was falling asleep, there was a loud noise.
+            - text: I could not hear the noise in my sleep.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「書きかけの手紙が見つかりました。」mean?
+          options:
+            - text: A letter written long ago was found.
+            - text: A half-written letter was found.
+            - text: I found someone writing a letter.
+            - text: I found a letter and wrote back.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「忘れかけていました。」mean?
+          options:
+            - text: I had almost forgotten.
+            - text: I had never forgotten.
+            - text: I tried to forget.
+            - text: I forgot long ago.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before かける?
+          options:
+            - text: 飲む
+            - text: 飲んで
+            - text: 飲もう
+            - text: 飲み
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between かけ and a noun?
+          options:
+            - text: の
+            - text: な
+            - text: を
+            - text: に
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your coffee is still half there. What is it?
+          options:
+            - text: 飲んだコーヒー
+            - text: 飲みたいコーヒー
+            - text: 飲みかけのコーヒー
+            - text: 飲まないコーヒー
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does 〜かけ tell you?
+          options:
+            - text: It was finished long ago.
+            - text: It cannot be started.
+            - text: It is done again and again.
+            - text: It was started but not finished.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a half-watched movie. (use 見る)
+          before: ''
+          after: かけの映画があります。
+          accept:
+            - text: 見
+            - text: み
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She started to cry but laughed. (use 泣く)
+          before: 彼女は
+          after: かけましたが、笑いました。
+          accept:
+            - text: 泣き
+            - text: なき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Whose half-eaten cake is this?
+          before: この食べ
+          after: のケーキは誰のですか。
+          accept:
+            - text: かけ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The fish was about to die, but it got well. (use 死ぬ)
+          before: 魚は
+          after: かけましたが、元気になりました。
+          accept:
+            - text: 死に
+            - text: しに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I left my work half-done. (use やる)
+          before: ''
+          after: かけの仕事があります。
+          accept:
+            - text: やり
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He started to stand but sat down again. (use 立つ)
+          before: 彼は
+          after: かけて、また座りました。
+          accept:
+            - text: 立ち
+            - text: たち
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The sweater I am making is only half made. (use 作る)
+          before: これは
+          after: かけのセーターです。
+          accept:
+            - text: 作り
+            - text: つくり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The fire is about to go out. (use 消える)
+          before: 火が
+          after: かけています。
+          accept:
+            - text: 消え
+            - text: きえ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I drank the half-drunk milk.
+          answer:
+            text: 飲みかけの牛乳を飲みました。
+            tiles:
+              - surface: 飲み
+                base: 飲む
+                reading: のみ
+                item: ja:word:飲む:のむ
+              - surface: かけ
+                base: かけ
+                reading: かけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 牛乳
+                base: 牛乳
+                reading: ぎゅうにゅう
+                item: ja:word:牛乳:ぎゅうにゅう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みました
+                base: 飲む
+                reading: のみました
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He started to say something.
+          answer:
+            text: 彼は何か言いかけました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何か
+                base: 何か
+                reading: なにか
+              - surface: 言いかけました
+                base: 言う
+                reading: いいかけました
+                item: ja:word:言う:いう
+          distractors:
+            - surface: 言う
+              base: 言う
+              reading: いう
+              item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This is a half-written letter.
+          answer:
+            text: これは書きかけの手紙です。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 書きかけ
+                base: 書く
+                reading: かきかけ
+                item: ja:word:書く:かく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 書く
+              base: 書く
+              reading: かく
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I put the half-read book away in the box.
+          answer:
+            text: 読みかけの本を箱にしまいました。
+            tiles:
+              - surface: 読みかけ
+                base: 読みかける
+                reading: よみかけ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 箱
+                base: 箱
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: しまいました
+                base: しまう
+                reading: しまいました
+                item: ja:word:しまう:しまう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I had almost forgotten his name.
+          answer:
+            text: 彼の名前を忘れかけていました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 忘れかけていました
+                base: 忘れかける
+                reading: わすれかけていました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:animals:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:animals:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気温
+              match: air temperature
+              item: ja:word:気温:きおん
+            - term: 気候
+              match: climate
+              item: ja:word:気候:きこう
+            - term: 天候
+              match: weather (formal)
+              item: ja:word:天候:てんこう
+            - term: 嵐
+              match: storm
+              item: ja:word:嵐:あらし
+            - term: 雷
+              match: thunder
+              item: ja:word:雷:かみなり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which animal has a very long nose?
+          options:
+            - text: 虎
+            - text: 象
+            - text: 牛
+            - text: さる
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is like a big cat?
+          options:
+            - text: 虎
+            - text: 象
+            - text: うさぎ
+            - text: 牛
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 霧
+              match: fog
+              item: ja:word:霧:きり
+            - term: 霜
+              match: frost
+              item: ja:word:霜:しも
+            - term: 梅雨
+              match: rainy season
+              item: ja:word:梅雨:つゆ
+            - term: 蒸し暑い
+              match: hot and humid
+              item: ja:word:蒸し暑い:むしあつい
+            - term: 予報
+              match: forecast
+              item: ja:word:予報:よほう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「犬が吠えています。」mean?
+          options:
+            - text: The dog is sleeping.
+            - text: The dog is running.
+            - text: The dog is barking.
+            - text: The dog is eating.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The rabbit tried to jump out of the box. (use 飛び出す)
+          before: うさぎは箱から
+          after: としました。
+          accept:
+            - text: 飛び出そう
+            - text: とびだそう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 日光
+              match: sunlight
+              item: ja:word:日光:にっこう
+            - term: 温暖
+              match: warm, mild
+              item: ja:word:温暖:おんだん
+            - term: 温度
+              match: temperature
+              item: ja:word:温度:おんど
+            - term: 梅
+              match: plum (tree)
+              item: ja:word:梅:うめ
+            - term: 積もる
+              match: to pile up
+              item: ja:word:積もる:つもる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is the mouse's half-eaten bread.
+          before: これはねずみの食べ
+          after: のパンです。
+          accept:
+            - text: かけ
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where does a bird live?
+          options:
+            - text: 角
+            - text: 巣
+            - text: 鎖
+            - text: 餌
+          correct: 1
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 明ける
+              match: to dawn, end
+              item: ja:word:明ける:あける
+            - term: 沈む
+              match: to sink, set
+              item: ja:word:沈む:しずむ
+            - term: 昇る
+              match: to rise
+              item: ja:word:昇る:のぼる
+            - term: 激しい
+              match: violent, intense
+              item: ja:word:激しい:はげしい
+            - term: 穏やか
+              match: calm, gentle
+              item: ja:word:穏やか:おだやか
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which verb fits? 「鳥を空に＿。」 (set free)
+          options:
+            - text: うなりました
+            - text: 吠えました
+            - text: 狂いました
+            - text: 放しました
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cat is chasing the mouse.
+          answer:
+            text: 猫がねずみを追っています。
+            tiles:
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ねずみ
+                base: ねずみ
+                reading: ねずみ
+                item: ja:word:ねずみ:ねずみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 追っています
+                base: 追う
+                reading: おっています
+                item: ja:word:追う:おう
+          distractors:
+            - surface: 巣
+              base: 巣
+              reading: す
+              item: ja:word:巣:す
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 松
+              match: pine tree
+              item: ja:word:松:まつ
+            - term: マーケット
+              match: market
+              item: ja:word:マーケット:マーケット
+            - term: スーパー
+              match: supermarket
+              item: ja:word:スーパー:スーパー
+            - term: 商品
+              match: goods, product
+              item: ja:word:商品:しょうひん
+            - term: 販売
+              match: sale, selling
+              item: ja:word:販売:はんばい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Spring came and the cherry trees bloomed.
+          answer:
+            text: 春が来て桜が咲きました。
+            tiles:
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: 桜
+                base: 桜
+                reading: さくら
+                item: ja:word:桜:さくら
+              - surface: が
+                base: が
+                reading: が
+              - surface: 咲きました
+                base: 咲く
+                reading: さきました
+                item: ja:word:咲く:さく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “rabbit”?
+          answerLanguage: target
+          accept:
+            - text: うさぎ
+            - text: ウサギ
