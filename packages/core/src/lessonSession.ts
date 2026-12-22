@@ -471,7 +471,7 @@ export const testOutCompletionRequestSchema = z.object({
 });
 export type TestOutCompletionRequest = z.infer<typeof testOutCompletionRequestSchema>;
 
-/** FR-260, FR-262: `/test-out-sessions/:id/answers/:index` and the same for lesson sessions. */
+/** FR-260, FR-262: `/test-out-sessions/:id/answers/:index` and the same for lesson sessions; also `/lesson-sessions/:id/audio/:index` (#394). */
 export const sessionAnswerParamsSchema = z.object({
   id: idParamSchema,
   index: z.coerce

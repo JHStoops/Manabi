@@ -1,5 +1,5 @@
 import type { TeachingCardFields } from '@manabi/core';
-import type { Exercise } from '@manabi/core';
+import type { DictationPayload, Exercise } from '@manabi/core';
 import { getExerciseType, gradeResponse } from '@manabi/core';
 import { questionKey } from './generators';
 import japanese from './index';
@@ -203,7 +203,9 @@ describe('numbers practice mode', () => {
 
   it('asks every kind of question', () => {
     const prompts = exercises.map((e) => (e.payload as Pay).prompt);
-    expect(new Set(exercises.map((e) => e.type))).toEqual(new Set(['choice', 'typed_answer']));
+    expect(new Set(exercises.map((e) => e.type))).toEqual(
+      new Set(['choice', 'typed_answer', 'dictation']),
+    );
     expect(prompts.some((p) => /^Read \d+月\d+日/.test(p))).toBe(true);
     expect(prompts.some((p) => /^Read [\d,]+$/.test(p))).toBe(true);
     expect(prompts.some((p) => /^Say "\d+:\d\d (am|pm)"/.test(p))).toBe(true);
@@ -240,6 +242,40 @@ describe('numbers practice mode', () => {
         result: 'correct',
       },
     );
+  });
+
+  it('asks to type each kind of spoken value, in kana or as written (#394)', () => {
+    const heard = exercises
+      .filter((e) => e.type === 'dictation')
+      .map((e) => ({ e, p: e.payload as unknown as DictationPayload }));
+    const kinds: [RegExp, (text: string) => string[]][] = [
+      [/^[\d,]+$/, (t) => [t, t.replaceAll(',', '')]],
+      [/^¥/, (t) => [`${t.slice(1)}円`, `${t.slice(1).replaceAll(',', '')}円`]],
+      [/^午[前後]\d+時/, (t) => [t, t.replace('半', '30分')]],
+      [/^\d+月\d+日$/, (t) => [t]],
+      [/曜日$/, (t) => [t]],
+    ];
+    for (const [re, written] of kinds) {
+      const some = heard.filter(({ p }) => re.test(p.audio.text));
+      expect(some.length).toBeGreaterThan(0);
+      for (const { e, p } of some) {
+        // What is spoken is kana (FR-136) and is an accepted answer, as is what is written.
+        expect(p.audio.reading).toMatch(/^[ぁ-ん]+$/);
+        for (const answer of [p.audio.reading, ...written(p.audio.text)]) {
+          expect(gradeResponse(e, { attempts: [answer] }, japanese).result).toBe('correct');
+        }
+        expect(p.audio).not.toHaveProperty('itemId');
+      }
+    }
+    // Numbers of 10,000 and up can be written with 万, and a digit off is wrong, not a typo.
+    const big = heard.find(({ p }) => /^\d+,\d{3}$/.test(p.audio.text))!;
+    const digits = big.p.audio.text.replaceAll(',', '');
+    const off = digits.slice(0, -1) + ((Number(digits.at(-1)) + 1) % 10);
+    expect(gradeResponse(big.e, { attempts: [off] }, japanese).result).toBe('wrong');
+    const man = heard.find(({ p }) => p.accept.some((a) => /^\d+万\d*$/.test(a.text)))!;
+    const written = man.p.accept.find((a) => /^\d+万\d*$/.test(a.text))!.text;
+    const [high, low] = written.split('万');
+    expect(Number(high) * 10_000 + Number(low)).toBe(Number(man.p.audio.text.replaceAll(',', '')));
   });
 
   it('offers the right reading among four different options', () => {

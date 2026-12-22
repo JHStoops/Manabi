@@ -20,6 +20,7 @@ import {
   GRAMMAR_EXERCISE_ORDER,
   LESSON_MAX_EXERCISES,
   LISTENING_EXERCISE_TYPES,
+  listeningAudioSchema,
   listeningSessionSchema,
   listeningStateSchema,
   LESSON_MIN_EXERCISES,
@@ -139,6 +140,7 @@ import {
 import type { ChallengeSentenceRow } from '../courses/queries';
 import { findCourse, lockEnrollmentForAward } from '../courses/queries';
 import type { LessonSessionRow } from './rows';
+import { spokenClip } from '../media/service';
 import { listStoredReviewExercises } from '../reviews/queries';
 import { applyReviewAnswers, createReviewEntries, pinsByOriginal } from '../reviews/service';
 import * as q from './queries';
@@ -1589,6 +1591,36 @@ export async function saveAnswer(
   });
 }
 
+/**
+ * FR-247 (#394): the clip of a listening exercise about a value the plugin made up, from the
+ * learner's own session. An item's or a sentence's clip has its own route (FR-131).
+ */
+export async function sessionClip(
+  db: Pool,
+  userId: ScopedUserId,
+  sessionId: number,
+  index: number,
+  media: Parameters<typeof spokenClip>[0],
+): Promise<Buffer> {
+  const session = await q.findOwnSessionState(db, userId, sessionId);
+  const exercise = session && answeredStateSchema.parse(session.state).exercises[index];
+  const audio = listeningAudioSchema.safeParse(exercise?.payload.audio).data;
+  const course = audio && (await q.findSessionPlugin(db, sessionId));
+  if (!course || audio.itemId || audio.sentenceId) {
+    throw new AppError('not_found', 'No such clip');
+  }
+  return spokenClip(media, languagePlugins.get(course.plugin), audio);
+}
+
+/** #394: listening exercises about made-up values, each told where the session's clip of it is. */
+const withSessionClips = (sessionId: number, exercises: SessionExercise[]): SessionExercise[] =>
+  exercises.map((exercise, index) => {
+    const audio = listeningAudioSchema.safeParse(exercise.payload.audio).data;
+    if (!audio || audio.itemId || audio.sentenceId) return exercise;
+    const payload = { ...exercise.payload, audio: { ...audio, sessionClip: { sessionId, index } } };
+    return { ...exercise, payload };
+  });
+
 /** FR-260, FR-262: the responses to grade: an answer saved while playing is the one that counts. */
 function withSavedAnswers<T extends { responses: CompletionResponse[] }>(
   session: LessonSessionRow | null,
@@ -2534,8 +2566,10 @@ export async function startPracticeModeSession(
       }),
     );
   });
+  const state = practiceModeStateSchema.parse(row.state);
   return practiceModeSessionSchema.parse({
-    ...practiceModeStateSchema.parse(row.state),
+    ...state,
+    exercises: withSessionClips(row.id, state.exercises),
     id: row.id,
     courseId,
     modeId: mode.id,

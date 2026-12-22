@@ -4,10 +4,11 @@ import type { ClipOwner } from '../audio/speech';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { Prompt } from './ui';
 
-/** FR-130: the item or sentence whose clip a listening exercise plays; null when it has none. */
+/** FR-130, #394: what a listening exercise plays the clip of; null when it has none. */
 export function audioOwner(audio: unknown): ClipOwner | null {
   const parsed = listeningAudioSchema.safeParse(audio).data;
   if (parsed?.sentenceId) return { type: 'sentence', id: parsed.sentenceId };
+  if (parsed?.sessionClip) return { type: 'session', ...parsed.sessionClip };
   return parsed?.itemId ? { type: 'item', id: parsed.itemId } : null;
 }
 

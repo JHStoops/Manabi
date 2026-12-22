@@ -17,7 +17,8 @@ const MIN_TYPO_LENGTH = 4;
 // upgrade by checking the tile's part of speech if tiles gain one.
 const PARTICLE_SOUNDS: Record<string, string> = { は: 'わ', を: 'お', へ: 'え' };
 
-const isJapanese = (text: string) => JAPANESE.test(text);
+// A number (3,600) has no letters to misspell, so it is compared exactly, like Japanese (#394).
+const isJapanese = (text: string) => JAPANESE.test(text) || !/\p{L}/u.test(text);
 
 /** Hiragana for katakana; everything else unchanged. */
 export const toHiragana = (text: string) =>

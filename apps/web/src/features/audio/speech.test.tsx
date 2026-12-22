@@ -1,8 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '../../i18n';
 import { AppThemeProvider } from '../../theme';
+import { audioOwner } from '../exercises/Heard';
 import { SpeakerButton, SpeakerButtons } from './SpeakerButton';
 import { SpeechProvider, findVoice } from './speech';
+import type { ClipOwner } from './speech';
 
 const jaVoice = { lang: 'ja-JP', name: 'Kyoko' } as SpeechSynthesisVoice;
 const enVoice = { lang: 'en-US', name: 'Alex' } as SpeechSynthesisVoice;
@@ -111,7 +113,7 @@ describe('SpeakerButton', () => {
 });
 
 describe('SpeakerButtons (FR-130, FR-133)', () => {
-  function renderPair(owner?: { type: 'item' | 'sentence'; id: number }) {
+  function renderPair(owner?: ClipOwner) {
     render(
       <AppThemeProvider>
         <SpeechProvider locale="ja-JP">
@@ -137,6 +139,16 @@ describe('SpeakerButtons (FR-130, FR-133)', () => {
       expect.objectContaining({ src: '/api/v1/media/audio/item/3', playbackRate: 1 }),
     ]);
     expect(synth.speak).not.toHaveBeenCalled();
+  });
+
+  it("plays the session's clip of a value that is no item (#394)", async () => {
+    const audio = { text: '¥4', reading: 'よえん', sessionClip: { sessionId: 8, index: 2 } };
+    renderPair(audioOwner(audio)!);
+    fireEvent.click(screen.getByRole('button', { name: 'Play example' }));
+    await waitFor(() => expect(play).toHaveBeenCalled());
+    expect(audios).toEqual([
+      expect.objectContaining({ src: '/api/v1/lesson-sessions/8/audio/2', playbackRate: 1 }),
+    ]);
   });
 
   it('plays the server clip at 0.5 speed from the slow button', async () => {

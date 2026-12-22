@@ -1,15 +1,20 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import type {
   LanguagePlugin,
   PracticeModeCompletion,
   PracticeModeList,
   PracticeModeSession,
+  TtsRequest,
 } from '@manabi/core';
 import type * as Core from '@manabi/core';
 import type * as LangJa from '@manabi/lang-ja';
 import { query } from '../../db/db';
 import { testApp } from '../../test/app';
 import type { TestApp } from '../../test/app';
+import { wav } from '../../test/audio';
 import { describeWithDb, useTestDatabase } from '../../test/db';
 import { seedUser } from '../../test/fixtures';
 import { SESSION_COOKIE } from '../auth/guard';
@@ -31,17 +36,27 @@ jest.mock('../../plugins', () => {
     recommendedFrom: { levelCode, unit },
     generate: (count: number) => ({
       exercises: Array.from({ length: count }, (_, n) =>
-        // 'typed' has an accept list, which an answer report needs.
-        id === 'typed'
+        // 'heard' asks about spoken values among other exercises, as Japanese numbers do (#394).
+        id === 'heard' && n < 8
           ? {
-              type: 'typed_answer',
+              type: 'dictation',
               payload: {
                 prompt: `${id}-${n}`,
-                answerLanguage: 'target',
-                accept: [{ text: 'みず', tiles: [] }],
+                audio: { text: `¥${n}`, reading: n === 1 ? 'いちえん' : 'にえん' },
+                accept: [{ text: 'Water', tiles: [] }],
               },
             }
-          : { type: 'test_echo', payload: { prompt: `${id}-${n}`, answer: 'Water' } },
+          : // 'typed' has an accept list, which an answer report needs.
+            id === 'typed'
+            ? {
+                type: 'typed_answer',
+                payload: {
+                  prompt: `${id}-${n}`,
+                  answerLanguage: 'target',
+                  accept: [{ text: 'みず', tiles: [] }],
+                },
+              }
+            : { type: 'test_echo', payload: { prompt: `${id}-${n}`, answer: 'Water' } },
       ),
       cards: [{ term: id, reading: null, meaning: `Meaning ${id}`, spoken: id }],
     }),
@@ -56,6 +71,7 @@ jest.mock('../../plugins', () => {
       mode('nowhere', 'N1', 4),
       mode('past-end', 'N5', 9),
       mode('typed', 'N5', 1),
+      mode('heard', 'N5', 1),
     ],
   };
   const bare: LanguagePlugin = { ...test, code: 'bare', practiceModes: undefined };
@@ -68,15 +84,20 @@ describeWithDb('practice modes API', () => {
   const pool = useTestDatabase();
   let current: TestApp | undefined;
   let app: FastifyInstance;
+  let mediaDir: string;
+  const tts = { synthesize: jest.fn<Promise<Uint8Array>, [TtsRequest]>() };
 
   beforeEach(async () => {
-    current = await testApp({ pool: pool(), env: {} });
+    tts.synthesize.mockReset().mockImplementation(() => Promise.resolve(wav()));
+    mediaDir = await mkdtemp(join(tmpdir(), 'manabi-media-'));
+    current = await testApp({ pool: pool(), env: { MEDIA_DIR: mediaDir }, tts });
     app = current.app;
   });
 
   afterEach(async () => {
     await current?.close();
     current = undefined;
+    await rm(mediaDir, { recursive: true, force: true });
   });
 
   const sql = <R extends object = { id: number }>(text: string, params: unknown[] = []) =>
@@ -184,6 +205,7 @@ describeWithDb('practice modes API', () => {
           options: [],
         },
         { id: 'typed', title: 'Mode typed', description: 'About typed', beyond: null, options: [] },
+        { id: 'heard', title: 'Mode heard', description: 'About heard', beyond: null, options: [] },
       ],
     });
   });
@@ -375,6 +397,88 @@ describeWithDb('practice modes API', () => {
     const done = await complete(started.id, session, 'nope');
     expect(done.statusCode).toBe(200);
     expect(done.json<PracticeModeCompletion>()).toMatchObject({ accuracy: 0, xpEarned: 5 });
+  });
+
+  describe('spoken values (#394, FR-247)', () => {
+    const clip = (id: number, index: number | string, session: Session) =>
+      app.inject({
+        method: 'GET',
+        url: `/api/v1/lesson-sessions/${id}/audio/${index}`,
+        ...session,
+      });
+
+    it('names the clip of each exercise, spoken from its kana once and then cached', async () => {
+      const { courseId } = await seed();
+      const { session } = await learner('amy', [courseId]);
+      const started = (await start(courseId, 'heard', session)).json<PracticeModeSession>();
+      expect(started.exercises[1]!.payload.audio).toEqual({
+        text: '¥1',
+        reading: 'いちえん',
+        sessionClip: { sessionId: started.id, index: 1 },
+      });
+
+      const first = await clip(started.id, 1, session);
+      expect(first.statusCode).toBe(200);
+      expect(first.headers['content-type']).toBe('audio/ogg');
+      expect(first.headers['cache-control']).toBe('private, max-age=86400, immutable');
+      expect(first.rawPayload.subarray(0, 4).toString()).toBe('OggS');
+      // FR-136: the engine gets the reading. Exercises 2 and 3 say the same, so share a clip.
+      for (const index of [1, 2, 3]) {
+        expect((await clip(started.id, index, session)).statusCode).toBe(200);
+      }
+      expect(tts.synthesize.mock.calls.map(([r]) => [r.reading, r.voice])).toEqual([
+        ['いちえん', 'jf_alpha'],
+        ['にえん', 'jf_alpha'],
+      ]);
+
+      // The resumed session names the same clips, and nothing of it is stored.
+      const again = (await start(courseId, 'heard', session)).json<PracticeModeSession>();
+      expect(again.exercises).toEqual(started.exercises);
+      const [row] = await sql<{ n: number }>(
+        `SELECT count(*)::int AS n FROM lesson_sessions WHERE state::text LIKE '%sessionClip%'`,
+      );
+      expect(row!.n).toBe(0);
+      expect((await complete(started.id, session)).json()).toMatchObject({ accuracy: 100 });
+    });
+
+    it("answers 404 for another learner's session and for an exercise without a clip", async () => {
+      const { courseId } = await seed();
+      const amy = await learner('amy', [courseId]);
+      const bob = await learner('bob', [courseId]);
+      const heard = (await start(courseId, 'heard', amy.session)).json<PracticeModeSession>();
+      const near = (await start(courseId, 'near', amy.session)).json<PracticeModeSession>();
+      const answers = [
+        await clip(heard.id, 0, bob.session),
+        await clip(heard.id, 9, amy.session),
+        await clip(heard.id, 10, amy.session),
+        await clip(near.id, 0, amy.session),
+        await clip(999_999, 0, amy.session),
+      ];
+      expect(answers.map((r) => [r.statusCode, r.json().error.code])).toEqual(
+        answers.map(() => [404, 'not_found']),
+      );
+      expect((await clip(heard.id, 'x', amy.session)).statusCode).toBe(400);
+      expect(tts.synthesize).not.toHaveBeenCalled();
+    });
+
+    it('answers 503 when the engine is down, and lets the learner skip them all (FR-134)', async () => {
+      const { courseId } = await seed();
+      const { session } = await learner('amy', [courseId]);
+      const { id } = (await start(courseId, 'heard', session)).json<PracticeModeSession>();
+      tts.synthesize.mockRejectedValue(new Error('down'));
+      expect((await clip(id, 0, session)).statusCode).toBe(503);
+      const done = await app.inject({
+        method: 'POST',
+        url: `/api/v1/lesson-sessions/${id}/complete`,
+        ...session,
+        payload: {
+          responses: Array.from({ length: 10 }, (_, n) =>
+            n < 8 ? { skipped: true } : { attempts: ['Water'] },
+          ),
+        },
+      });
+      expect(done.json()).toMatchObject({ accuracy: 100, xpEarned: 5 });
+    });
   });
 
   it("does not let another learner complete someone else's session", async () => {

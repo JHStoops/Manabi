@@ -3,7 +3,14 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { FastifyBaseLogger } from 'fastify';
 import type { Pool } from 'pg';
-import type { AuthoringAudioStatus, StrokeData, TtsProvider } from '@manabi/core';
+import type {
+  AuthoringAudioStatus,
+  LanguagePlugin,
+  ListeningAudio,
+  StrokeData,
+  TtsProvider,
+  TtsRequest,
+} from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { AppError } from '../../errors';
@@ -96,15 +103,29 @@ export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
   if (current) return clipFile(current.path, textHash);
 
   const path = `audio/${ownerType}/${ownerId}-${voice}.opus`;
+  await generateOnce(
+    req,
+    path,
+    { text: owner.text, reading, voice, language: providerLanguage },
+    () => upsertGeneratedAudio(db, { ownerType, ownerId, voice, path, textHash }),
+  );
+  return clipFile(path, textHash);
+}
+
+/** FR-131: speaks `request` into the clip file at `path`, unless that is already under way. */
+async function generateOnce(
+  { tts, mediaDir, log }: Pick<ClipRequest, 'tts' | 'mediaDir' | 'log'>,
+  path: string,
+  request: TtsRequest,
+  record?: () => Promise<void>,
+): Promise<void> {
   let pending = generating.get(path);
   if (!pending) {
     pending = (async () => {
-      const opus = await encodeOpus(
-        await req.tts.synthesize({ text: owner.text, reading, voice, language: providerLanguage }),
-      );
+      const opus = await encodeOpus(await tts.synthesize(request));
       // Written whole then renamed, so a concurrent read of the stale clip never sees half a file.
-      await writeClip(req.mediaDir, path, opus);
-      await upsertGeneratedAudio(db, { ownerType, ownerId, voice, path, textHash });
+      await writeClip(mediaDir, path, opus);
+      await record?.();
     })().finally(() => generating.delete(path));
     generating.set(path, pending);
   }
@@ -112,10 +133,34 @@ export async function resolveClip(req: ClipRequest): Promise<ClipFile> {
     await pending;
   } catch (err) {
     // NFR-23: the client falls back to the device voice on this code.
-    req.log.warn({ err, ownerType, ownerId }, 'Audio generation failed');
+    log.warn({ err, path }, 'Audio generation failed');
     throw new AppError('service_unavailable', 'Speech engine unavailable');
   }
-  return clipFile(path, textHash);
+}
+
+/**
+ * FR-247 (#394): the Opus clip of a value a language plugin made up (a price, a time), which is no
+ * item or sentence. The file is named by what it says, so it needs no audio_assets row, is never
+ * stale and is shared by every session that asks the same value. The caller checks the learner may
+ * have it: only values the server made are spoken, never text a client sends.
+ */
+// shortcut: nothing removes these files (a few KB each, generated again when missing); delete
+// audio/spoken/ if it ever grows too large.
+export async function spokenClip(
+  req: Pick<ClipRequest, 'tts' | 'mediaDir' | 'log'>,
+  plugin: Pick<LanguagePlugin, 'ttsVoice'>,
+  audio: Pick<ListeningAudio, 'text' | 'reading'>,
+): Promise<Buffer> {
+  const { voice, providerLanguage: language, input } = plugin.ttsVoice;
+  const reading = input === 'written' ? audio.text : audio.reading;
+  const path = `audio/spoken/${voice}-${sha256(reading)}.opus`;
+  try {
+    return await readClip(req.mediaDir, path);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
+  }
+  await generateOnce(req, path, { text: audio.text, reading, voice, language });
+  return readClip(req.mediaDir, path);
 }
 
 /** The bytes of the clip resolveClip finds or generates. */

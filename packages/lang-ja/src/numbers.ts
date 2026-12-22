@@ -1,10 +1,12 @@
 import type {
   ChoicePayload,
+  DictationPayload,
   Exercise,
   PracticeMode,
   TeachingCardFields,
   TypedAnswerPayload,
 } from '@manabi/core';
+import { DICTATION_TYPE } from '@manabi/core';
 import { drawDistinct, questionKey, shuffled } from './generators';
 
 // #292, FR-247: numbers, prices, times and dates, a Japanese practice mode (FR-246). Readings are
@@ -201,6 +203,19 @@ const choice = (prompt: string, correct: string, wrong: readonly string[]): Exer
   return { type: 'choice', payload };
 };
 
+/**
+ * EX-08 (#394): hear a value and type it in kana or as it is written. The value is no item, so its
+ * clip is the session's (`sessionClip`). The first reading is the one spoken and the one shown as the answer.
+ */
+const heard = (written: readonly string[], readings: readonly string[]): Exercise => {
+  const payload: DictationPayload = {
+    prompt: 'Type what you hear, in kana or in numbers.',
+    audio: { text: written[0]!, reading: readings[0]! },
+    accept: [...readings, ...written].map((text) => ({ text, tiles: [] })),
+  };
+  return { type: DICTATION_TYPE, payload };
+};
+
 // Value ranges: up to 4 significant digits (3,680, 12,500, 47,000,000) hit the sound changes and
 // stay within 99,999,999; prices run from ¥1 to ¥999,900 (¥1,280).
 const number = () => randInt(1, 9999) * 10 ** randInt(0, 4);
@@ -221,18 +236,42 @@ const timeWritten = (hour: number, minute: number, pm: boolean) => {
   return minute === 30 ? [`${base}半`, `${base}30分`] : [`${base}${minute}分`];
 };
 
+/** A number's readings: 1000万 and the like have いっせん or せん before まん. */
+const numberReadings = (n: number) => {
+  const reading = readNumber(n);
+  return [reading, reading.replace(/^いっせん/, 'せん')];
+};
+/** 12,500 and 1万2500; checking ignores the comma. */
+const numberWritten = (n: number) => [
+  grouped(n),
+  ...(n >= 10_000 ? [`${Math.floor(n / 10_000)}万${n % 10_000 || ''}`] : []),
+];
+
 /** EX-04: "Read 3,600" → さんぜんろっぴゃく. */
 function readNumberEx(): Exercise {
   const n = number();
-  const reading = readNumber(n);
-  // 1000万 and the like: いっせん or せん before まん.
-  return typed(`Read ${grouped(n)}`, [reading, reading.replace(/^いっせん/, 'せん')]);
+  return typed(`Read ${grouped(n)}`, numberReadings(n));
+}
+
+/** EX-08: hear さんぜんろっぴゃく → 3,600 or the kana. */
+function hearNumber(): Exercise {
+  const n = number();
+  return heard(numberWritten(n), numberReadings(n));
 }
 
 /** EX-04: "Read ¥1,280" → せんにひゃくはちじゅうえん. */
 function readPrice(): Exercise {
   const yen = price();
   return typed(`Read ¥${grouped(yen)}`, [priceReading(yen)]);
+}
+
+/** EX-08: hear せんにひゃくはちじゅうえん → ¥1,280, 1280円 or the kana. */
+function hearPrice(): Exercise {
+  const yen = price();
+  return heard(
+    [`¥${grouped(yen)}`, ...numberWritten(yen).map((n) => `${n}円`)],
+    [priceReading(yen)],
+  );
 }
 
 /** EX-04: "Read 午後3時半" → ごごさんじはん. */
@@ -249,6 +288,12 @@ function writeTime(): Exercise {
     ...timeWritten(hour, minute, pm),
     ...timeReadings(hour, minute, pm),
   ]);
+}
+
+/** EX-08: hear ごごさんじはん → 午後3時半, 午後3時30分 or the kana. */
+function hearTime(): Exercise {
+  const { hour, minute, pm } = time();
+  return heard(timeWritten(hour, minute, pm), timeReadings(hour, minute, pm));
 }
 
 /** EX-01: "How do you read 6分?" ろっぷん against ろくふん, ろくぷん, ろっふん and the like. */
@@ -278,6 +323,12 @@ function writeDate(): Exercise {
     `${month}月${day}日`,
     ...dateReadings(month, day),
   ]);
+}
+
+/** EX-08: hear しがつようか → 4月8日 or the kana. */
+function hearDate(): Exercise {
+  const { month, day } = date();
+  return heard([`${month}月${day}日`], dateReadings(month, day));
 }
 
 /** Days easily mixed up: よっか and ようか, みっか and むいか, ふつか and はつか. */
@@ -320,6 +371,12 @@ function writeWeekday(): Exercise {
   return typed(`Say "${english}" in Japanese`, [`${kanji}曜日`, `${kana}ようび`]);
 }
 
+/** EX-08: hear すいようび → 水曜日 or the kana. */
+function hearWeekday(): Exercise {
+  const [kanji, kana] = pick(WEEKDAYS);
+  return heard([`${kanji}曜日`], [`${kana}ようび`]);
+}
+
 const list = (pairs: readonly (readonly [string, readonly string[]])[]) =>
   pairs.map(([written, readings]) => `${written} ${readings.join('/')}`).join('、');
 const spoken = (pairs: readonly (readonly [string, readonly string[]])[]) =>
@@ -346,7 +403,7 @@ const TOPICS: readonly Topic[] = [
       'Hundreds, thousands and 万 (ten thousand): big numbers group by 万, so 120,000 is 12万',
       BIG.map((n) => [grouped(n), [readNumber(n)]]),
     ),
-    exercises: [readNumberEx],
+    exercises: [readNumberEx, hearNumber],
   },
   {
     card: card('円', 'Yen: the number, then えん; a final 4 is よ', [
@@ -354,7 +411,7 @@ const TOPICS: readonly Topic[] = [
       ['¥4', [priceReading(4)]],
       ['¥14', [priceReading(14)]],
     ]),
-    exercises: [readPrice],
+    exercises: [readPrice, hearPrice],
   },
   {
     card: card(
@@ -365,7 +422,7 @@ const TOPICS: readonly Topic[] = [
         ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20].map((m) => [`${m}分`, minuteReadings(m)] as const),
       ],
     ),
-    exercises: [readTime, writeTime, chooseMinute],
+    exercises: [readTime, writeTime, chooseMinute, hearTime],
   },
   {
     card: card(
@@ -373,7 +430,7 @@ const TOPICS: readonly Topic[] = [
       'Months, and days of the month: these days are irregular, the others are the number + にち',
       [...[4, 7, 9].map((m) => [`${m}月`, [monthReading(m)]] as const), ...DAY_CARD],
     ),
-    exercises: [readDate, writeDate, chooseDay],
+    exercises: [readDate, writeDate, chooseDay, hearDate],
   },
   {
     card: card(
@@ -381,7 +438,7 @@ const TOPICS: readonly Topic[] = [
       'Days of the week, Monday to Sunday',
       WEEKDAYS.map(([kanji, kana]) => [`${kanji}曜日`, [`${kana}ようび`]]),
     ),
-    exercises: [readWeekday, writeWeekday],
+    exercises: [readWeekday, writeWeekday, hearWeekday],
   },
 ];
 

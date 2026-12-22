@@ -225,6 +225,42 @@ export const lessonsRoutes: FastifyPluginAsyncZod = async (app) => {
       return reply.status(204).send(null);
     },
   );
+  // FR-247, FR-131 (#394): a 503 tells the client to use the device voice instead (NFR-23).
+  app.get(
+    '/lesson-sessions/:id/audio/:index',
+    {
+      schema: {
+        summary: 'Ogg Opus clip of a listening exercise about a generated value',
+        description:
+          'For values a practice mode made up (a price, a time), generated on first request. ' +
+          'Items and sentences have GET /media/audio.',
+        tags: ['media'],
+        querystring: emptyQuerySchema,
+        params: sessionAnswerParamsSchema,
+        // The body is the Ogg file; Fastify sends a Buffer as is, unserialized.
+        response: {
+          200: z.unknown(),
+          400: apiErrorSchema,
+          401: apiErrorSchema,
+          404: apiErrorSchema,
+          503: apiErrorSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id, index } = request.params;
+      const clip = await lessons.sessionClip(app.db, scopedUserId(request), id, index, {
+        tts: app.tts,
+        mediaDir: app.config.mediaDir,
+        log: request.log,
+      });
+      // An exercise of a session never changes, so the browser need not ask again.
+      return reply
+        .header('cache-control', 'private, max-age=86400, immutable')
+        .type('audio/ogg')
+        .send(clip);
+    },
+  );
   // FR-024, FR-259, FR-021, FR-052, FR-053, NFR-20
   app.post(
     '/test-out-sessions/:id/complete',

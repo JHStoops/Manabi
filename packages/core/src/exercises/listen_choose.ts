@@ -5,7 +5,7 @@ import { choiceAnswerSchema, choicePayloadSchema, gradeChoice } from './choice';
 
 /**
  * What a listening exercise plays (FR-045, Product Spec section 8): the server clip of its item
- * or sentence (FR-130), else the device voice saying `reading`. `text` is what was said, shown
+ * or sentence (FR-130) or of a made-up value (`sessionClip`), else the device voice saying `reading`. `text` is what was said, shown
  * only once the answer is checked.
  */
 export const listeningAudioSchema = z
@@ -15,6 +15,14 @@ export const listeningAudioSchema = z
     reading: nonEmptyTextSchema,
     itemId: idSchema.nullable().optional(),
     sentenceId: idSchema.nullable().optional(),
+    /**
+     * FR-247 (#394): the learner's session and exercise index whose clip says `reading`, for a value
+     * the plugin made up (a price, a time) that is no item. The server adds it to what it sends.
+     */
+    sessionClip: z
+      .object({ sessionId: idSchema, index: z.number().int().min(0) })
+      .strict()
+      .optional(),
   })
   .strict();
 export type ListeningAudio = z.infer<typeof listeningAudioSchema>;

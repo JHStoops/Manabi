@@ -373,3 +373,15 @@ describe('long vowel direction (FR-143, #423)', () => {
     expect(check('keekiotaberu', sentence)).toEqual(CORRECT);
   });
 });
+
+describe('checkAnswer on numbers (#394)', () => {
+  const accept = [{ text: '3,600', tiles: [] }];
+
+  it.each(['3600', '3,600', '３６００', ' 3 600 '])('accepts %s for 3,600', (given) => {
+    expect(checkAnswer(given, accept, false)).toEqual({ result: 'correct' });
+  });
+
+  it.each(['3601', '360', '36000'])('does not take %s for a typo of it', (given) => {
+    expect(checkAnswer(given, accept, false)).toEqual({ result: 'wrong' });
+  });
+});

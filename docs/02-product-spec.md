@@ -202,6 +202,7 @@ A session has 10 exercises from three sub-skills drawn at random (numbers, price
 
 - read a number, price, time, date or weekday in kana ("Read ¥1,280" → せんにひゃくはちじゅうえん; "Read 午後3時半" → ごごさんじはん);
 - say an English time, date or weekday in Japanese ("3:30 pm" → 午後3時半, 午後3時30分 or the kana; "April 8" → 4月8日 or しがつようか);
+- hear a number, price, time, date or weekday and type it, in kana or as written (せんにひゃくはちじゅうえん → ¥1,280, 1280円 or the kana); it can be skipped like any listening exercise;
 - choose a reading against near-misses ("How do you read 8日?" ようか, not よっか or はちにち; "6分" ろっぷん, not ろくふん).
 
 Like counters, nothing is locked: the mode is recommended from an early unit of the N5 path, a learner who has not reached it sees the dismissible note, and the session earns drill XP without review entries or path progress.

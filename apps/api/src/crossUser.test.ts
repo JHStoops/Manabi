@@ -24,6 +24,8 @@ const ID_ROUTES: Record<string, string> = {
   'POST /test-out-sessions/:id/complete': 'probed',
   'PUT /lesson-sessions/:id/answers/:index': 'probed',
   'PUT /test-out-sessions/:id/answers/:index': 'probed',
+  'GET /lesson-sessions/:id/audio/:index':
+    "probed in practiceModes.test.ts (another learner's clip is 404)",
   'PATCH /items/:key/progress': 'probed',
   'GET /items/:key': 'probed',
   'PUT /items/:key/note': 'probed',
