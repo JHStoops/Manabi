@@ -71,8 +71,13 @@ export function SpeechProvider({ locale, children }: { locale: string; children:
       if (clip) {
         try {
           const audio = new Audio(await clip());
+          // FR-133 (#455): loading a clip resets playbackRate to defaultPlaybackRate (HTML, media
+          // load algorithm), and when that happens differs per browser: set both, and once more
+          // when it plays.
+          audio.defaultPlaybackRate = rate;
           audio.playbackRate = rate;
           await audio.play();
+          if (audio.playbackRate !== rate) audio.playbackRate = rate;
           return;
         } catch {
           // NFR-23: no clip (engine stopped or failing, none stored): use the device voice.
