@@ -15,7 +15,7 @@ Manabi is a self-hosted, Duolingo-style language learning web app that puts voca
 | Topic | Decision |
 | --- | --- |
 | First language | Japanese, taught from English |
-| Course depth | Kana through JLPT N1 (owner decision, 2026-12-22): v1.0 through N3, then N2 and N1 as content, without code changes |
+| Course depth | Kana through JLPT N1, all in v1.0 (owner decision, 2026-12-22) |
 | Content source | Open datasets for kanji, vocab and sentences; grammar lessons hand-authored in an admin editor |
 | Access | Reachable over the internet, invite-only accounts |
 | Look and feel | Gamified and colorful like Duolingo, with no mascot characters |
@@ -173,7 +173,7 @@ Each requirement has an ID that the Product Spec, SDD and SRS trace back to. Pri
 
 ## 5. Release scope
 
-v1.0 ships the full platform with Japanese content through N3 (owner decision, 2026-12-22; it was N5 before). N2 and N1 follow in v1.x and need no new code.
+v1.0 ships the full platform with Japanese content through N1 (owner decision, 2026-12-22; it was N5 before, then N3).
 
 | Release | What it adds |
 | --- | --- |
@@ -181,8 +181,8 @@ v1.0 ships the full platform with Japanese content through N3 (owner decision, 2
 | M1 Core loop | Learning path, lesson player with the core exercise types, kana course, XP and streaks |
 | M2 Depth | Kanji pages and lessons, stroke animation and drawing, grammar lessons and reference, spaced-repetition reviews |
 | M3 Sound and social | Audio and listening exercises, leaderboard, friends, achievements, themes |
-| v1.0 | M0 to M3 complete, Japanese kana plus N5, N4 and N3 content published, content authoring guide written, family invited |
-| v1.x content | Unit test-outs; dictionary polish; N2 and N1 content |
+| v1.0 | M0 to M3 complete, Japanese kana plus N5 to N1 content published, content authoring guide written, family invited |
+| v1.x content | Unit test-outs; dictionary polish |
 | v2 candidates | Second language, mobile app, items from the ideas backlog |
 
 **Japanese course size (approximate, for planning)**
