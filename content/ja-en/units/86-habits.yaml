@@ -1,0 +1,1474 @@
+# N4 unit 34 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:habits
+section: ja-en:n4-3
+title: 'Growing up'
+status: published
+lessons:
+  - key: ja-en:n4:habits:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:生活:せいかつ
+      - ja:word:自由:じゆう
+      - ja:word:下宿:げしゅく
+      - ja:word:とこや:とこや
+      - ja:word:携帯:けいたい
+      - ja:word:調子:ちょうし
+  - key: ja-en:n4:habits:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:足りる:たりる
+      - ja:word:増える:ふえる
+      - ja:word:残る:のこる
+      - ja:word:下がる:さがる
+      - ja:word:下げる:さげる
+      - ja:word:合う:あう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国際
+              match: international
+              item: ja:word:国際:こくさい
+            - term: 見つける
+              match: to find
+              item: ja:word:見つける:みつける
+            - term: 原因
+              match: cause
+              item: ja:word:原因:げんいん
+            - term: 亡くなる
+              match: to pass away
+              item: ja:word:亡くなる:なくなる
+            - term: 九つ
+              match: nine (things)
+              item: ja:word:九つ:ここのつ
+  - key: ja-en:n4:habits:koto-ni-suru
+    type: grammar
+    title: 'I have decided to'
+    status: published
+    items: [ja:grammar:koto-ni-suru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have decided to quit my job.”?
+          options:
+            - text: 仕事を止めることにしました。
+            - text: 仕事を止めたことにします。
+            - text: 仕事を止めてことにしました。
+            - text: 仕事を止めることがしました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have decided not to go.”?
+          options:
+            - text: 行かなくことにしました。
+            - text: 行かないことがありました。
+            - text: 行くことにしませんか。
+            - text: 行かないことにしました。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I make it a rule to walk every day.”?
+          options:
+            - text: 毎日歩いてことにしています。
+            - text: 毎日歩くことがしています。
+            - text: 毎日歩くことにしています。
+            - text: 毎日歩いたことがあります。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今夜は早く寝ることにします。」mean?
+          options:
+            - text: I went to bed early last night.
+            - text: I will go to bed early tonight (I have decided).
+            - text: I cannot go to bed early tonight.
+            - text: I always go to bed late.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼と別れることにしました。」mean?
+          options:
+            - text: He wants to break up with me.
+            - text: I have decided to break up with him.
+            - text: I broke up with him long ago.
+            - text: I do not want to break up with him.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お酒を飲まないことにしています。」mean?
+          options:
+            - text: I make it a rule not to drink alcohol.
+            - text: I cannot find any alcohol.
+            - text: I drank no alcohol yesterday.
+            - text: I have never drunk alcohol.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who decides in「引っ越すことにしました」?
+          options:
+            - text: the company
+            - text: the weather
+            - text: nobody
+            - text: the speaker
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before ことにします?
+          options:
+            - text: 習って
+            - text: 習い
+            - text: 習う
+            - text: 習った
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “I have decided to study abroad”?
+          options:
+            - text: 海外で勉強したことがあります。
+            - text: 海外で勉強しています。
+            - text: 海外で勉強することにしました。
+            - text: 海外で勉強しなくてもいいです。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is about choosing a thing, not an action?
+          options:
+            - text: 飲むことにします。
+            - text: コーヒーにします。
+            - text: 行くことにします。
+            - text: 休むことにします。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have decided to buy a mobile phone. (use 買う)
+          before: 携帯を
+          after: ことにしました。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have decided not to eat sweets. (use 食べる)
+          before: お菓子を
+          after: ことにしました。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have decided to live in the countryside. (use 住む)
+          before: 田舎に
+          after: ことにしました。
+          accept:
+            - text: 住む
+            - text: すむ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I have decided to tell him. (use 話す)
+          before: 彼に
+          after: ことにしました。
+          accept:
+            - text: 話す
+            - text: はなす
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We have decided to marry next year.
+          before: 来年結婚することに
+          after: 。
+          accept:
+            - text: しました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I make it a rule to get up at six.
+          before: 六時に起きることに
+          after: 。
+          accept:
+            - text: しています
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I have decided to go by bus. (one word)
+          before: バスで行く
+          after: にしました。
+          accept:
+            - text: こと
+            - text: 事
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I have decided to stop smoking. (use 止める)
+          before: たばこを
+          after: ことにしました。
+          accept:
+            - text: 止める
+            - text: やめる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have decided to learn the piano.
+          answer:
+            text: ピアノを習うことにしました。
+            tiles:
+              - surface: ピアノ
+                base: ピアノ
+                reading: ピアノ
+                item: ja:word:ピアノ:ピアノ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 習う
+                base: 習う
+                reading: ならう
+                item: ja:word:習う:ならう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: 習って
+              base: 習う
+              reading: ならって
+              item: ja:word:習う:ならう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have decided not to take a taxi.
+          answer:
+            text: タクシーに乗らないことにしました。
+            tiles:
+              - surface: タクシー
+                base: タクシー
+                reading: タクシー
+                item: ja:word:タクシー:タクシー
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗らない
+                base: 乗る
+                reading: のらない
+                item: ja:word:乗る:のる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: 乗らなくて
+              base: 乗る
+              reading: のらなくて
+              item: ja:word:乗る:のる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I make it a rule to read before I sleep.
+          answer:
+            text: 寝る前に本を読むことにしています。
+            tiles:
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 読んで
+              base: 読む
+              reading: よんで
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have decided to work in Tokyo.
+          answer:
+            text: 東京で働くことにしました。
+            tiles:
+              - surface: 東京
+                base: 東京
+                reading: とうきょう
+                item: ja:word:東京:とうきょう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I have decided to go on a trip alone.
+          answer:
+            text: 一人で旅行することにしました。
+            tiles:
+              - surface: 一人
+                base: 一人
+                reading: ひとり
+                item: ja:word:一人:ひとり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 旅行する
+                base: 旅行
+                reading: りょこうする
+                item: ja:word:旅行:りょこう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:habits:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:尋ねる:たずねる
+      - ja:word:訪ねる:たずねる
+      - ja:word:拾う:ひろう
+      - ja:word:探す:さがす
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 揺れる
+              match: to shake
+              item: ja:word:揺れる:ゆれる
+            - term: 倒れる
+              match: to fall over
+              item: ja:word:倒れる:たおれる
+            - term: 降り出す
+              match: to start to rain
+              item: ja:word:降り出す:ふりだす
+            - term: 焼ける
+              match: to burn, be burnt
+              item: ja:word:焼ける:やける
+            - term: 起こる
+              match: to happen, occur
+              item: ja:word:起こる:おこる
+  - key: ja-en:n4:habits:kanji-1
+    type: kanji
+    title: 'Kanji 計 飯 自'
+    status: published
+    items:
+      - ja:kanji:計
+      - ja:kanji:飯
+      - ja:kanji:自
+  - key: ja-en:n4:habits:koto-ni-naru
+    type: grammar
+    title: 'It has been decided'
+    status: published
+    items: [ja:grammar:koto-ni-naru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It has been decided that I will work in Tokyo.”?
+          options:
+            - text: 東京で働いてことになりました。
+            - text: 東京で働くことがなりました。
+            - text: 東京で働くようになりました。
+            - text: 東京で働くことになりました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It has been decided that the match will not take
+            place.”?
+          options:
+            - text: 試合をしなくことになりました。
+            - text: 試合をしないことがあります。
+            - text: 試合をしないことになりました。
+            - text: 試合をすることになりました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You are supposed to take off your shoes here.”?
+          options:
+            - text: ここでは靴を脱いだことがあります。
+            - text: ここでは靴を脱ぐことになっています。
+            - text: ここでは靴を脱ぐことがなっています。
+            - text: ここでは靴を脱がないことになっています。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私たちは六月に結婚することになりました。」mean?
+          options:
+            - text: We are going to get married in June (it has been settled).
+            - text: We got married in June.
+            - text: We want to get married in June.
+            - text: We decided not to get married in June.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この部屋では食べてはいけないことになっています。」mean?
+          options:
+            - text: The rule is that you must not eat in this room.
+            - text: You may eat in this room.
+            - text: I decided not to eat in this room.
+            - text: Nobody wants to eat in this room.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼も一緒に行くことになりました。」mean?
+          options:
+            - text: He came along too.
+            - text: He has become able to go.
+            - text: He decided that we will not go.
+            - text: It has been decided that he will come along too.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Your company sends you to Paris. Which one do you say?
+          options:
+            - text: パリで働くことにしました。
+            - text: パリで働いたことがあります。
+            - text: パリで働くことになりました。
+            - text: パリで働くようになりました。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is a rule?
+          options:
+            - text: 十時に閉めることにします。
+            - text: 十時に閉めることになっています。
+            - text: 十時に閉めたことがあります。
+            - text: 十時に閉めてください。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「来月から大学で教える＿なりました。」 Which one fits?
+          options:
+            - text: ことが
+            - text: ことに
+            - text: ものに
+            - text: ために
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before ことになります?
+          options:
+            - text: 帰る
+            - text: 帰って
+            - text: 帰り
+            - text: 帰った
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It has been decided that I will go to France. (use 行く)
+          before: フランスへ
+          after: ことになりました。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It has been decided that he will leave the hospital tomorrow. (use 退院する)
+          before: 彼は明日
+          after: ことになりました。
+          accept:
+            - text: 退院する
+            - text: たいいんする
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It has been decided that we will not build the school. (use 建てる)
+          before: 学校を
+          after: ことになりました。
+          accept:
+            - text: 建てない
+            - text: たてない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Students are supposed to wear this. (use 着る)
+          before: 学生はこの服を
+          after: ことになっています。
+          accept:
+            - text: 着る
+            - text: きる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It has been decided that I will live in a boarding house. (past)
+          before: 下宿に住むことに
+          after: 。
+          accept:
+            - text: なりました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You are supposed to pay at the register.
+          before: レジで払うことに
+          after: 。
+          accept:
+            - text: なっています
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It has been decided that we will meet on Friday. (use 会う)
+          before: 金曜日に
+          after: ことになりました。
+          accept:
+            - text: 会う
+            - text: あう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It has been decided that my grandmother will live with us. (one word)
+          before: 祖母と一緒に住む
+          after: になりました。
+          accept:
+            - text: こと
+            - text: 事
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It has been decided that he will become the principal.
+          answer:
+            text: 彼が校長になることになりました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 校長
+                base: 校長
+                reading: こうちょう
+                item: ja:word:校長:こうちょう
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: なって
+              base: なる
+              reading: なって
+              item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It has been decided that the shop will close.
+          answer:
+            text: 店を閉めることになりました。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 閉める
+                base: 閉める
+                reading: しめる
+                item: ja:word:閉める:しめる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 閉めて
+              base: 閉める
+              reading: しめて
+              item: ja:word:閉める:しめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You are not supposed to smoke here.
+          answer:
+            text: ここではたばこを吸わないことになっています。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: たばこ
+                base: たばこ
+                reading: たばこ
+                item: ja:word:たばこ:たばこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 吸わない
+                base: 吸う
+                reading: すわない
+                item: ja:word:吸う:すう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なって
+                base: なる
+                reading: なって
+                item: ja:word:なる:なる
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 吸って
+              base: 吸う
+              reading: すって
+              item: ja:word:吸う:すう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It has been decided that I will move next month.
+          answer:
+            text: 来月引っ越すことになりました。
+            tiles:
+              - surface: 来月
+                base: 来月
+                reading: らいげつ
+                item: ja:word:来月:らいげつ
+              - surface: 引っ越す
+                base: 引っ越す
+                reading: ひっこす
+                item: ja:word:引っ越す:ひっこす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It has been decided that they will marry.
+          answer:
+            text: あの二人は結婚することになりました。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 二人
+                base: 二人
+                reading: ふたり
+                item: ja:word:二人:ふたり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 結婚する
+                base: 結婚
+                reading: けっこんする
+                item: ja:word:結婚:けっこん
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:habits:ku-suru
+    type: grammar
+    title: 'Changing things'
+    status: published
+    items: [ja:grammar:ku-suru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please make it cheaper.”?
+          options:
+            - text: 安くしてください。
+            - text: 安いしてください。
+            - text: 安くなってください。
+            - text: 安いにしてください。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cleaned the room (made it clean).”?
+          options:
+            - text: 部屋をきれくしました。
+            - text: 部屋がきれいにしました。
+            - text: 部屋をきれいなしました。
+            - text: 部屋をきれいにしました。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I made the soup hot.”?
+          options:
+            - text: スープが熱くなりました。
+            - text: スープを熱いしました。
+            - text: スープを熱くしました。
+            - text: スープを熱いにしました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「部屋を暖かくしておきました。」mean?
+          options:
+            - text: The room got warm by itself.
+            - text: I made the room warm in advance.
+            - text: The room is too warm.
+            - text: I want the room to be warm.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「子供が寝ていますから、静かにしましょう。」mean?
+          options:
+            - text: The children are quiet, so they are sleeping.
+            - text: The children are sleeping, so let's be quiet.
+            - text: Let's make the children sleep.
+            - text: The children became quiet and slept.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「少し小さくしてもらえませんか。」mean?
+          options:
+            - text: Could you make it a little smaller?
+            - text: Could you give me a small one?
+            - text: Is it a little too small?
+            - text: It got a little smaller.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「スカートを＿します。」 You make it shorter. Which one fits?
+          options:
+            - text: 短い
+            - text: 短いに
+            - text: 短くに
+            - text: 短く
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「部屋を静か＿します。」 You make it quiet. Which one fits?
+          options:
+            - text: く
+            - text: な
+            - text: に
+            - text: だ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one happens by itself?
+          options:
+            - text: 暗くしました。
+            - text: 電気を消しました。
+            - text: 暗くなりました。
+            - text: カーテンを閉めました。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The music is too loud. What do you say?
+          options:
+            - text: 音を大きくしてください。
+            - text: 音を小さくしてください。
+            - text: 音が小さくなります。
+            - text: 音を小さいしてください。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I made the skirt longer. (use 長い)
+          before: スカートを
+          after: しました。
+          accept:
+            - text: 長く
+            - text: ながく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please make the room brighter. (use 明るい)
+          before: 部屋を
+          after: してください。
+          accept:
+            - text: 明るく
+            - text: あかるく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please take good care of your parents. (use 大切)
+          before: ご両親を
+          after: してください。
+          accept:
+            - text: 大切に
+            - text: たいせつに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will make the beer cold. (use 冷たい)
+          before: ビールを
+          after: します。
+          accept:
+            - text: 冷たく
+            - text: つめたく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I made the question easier. (use 簡単)
+          before: 問題を
+          after: しました。
+          accept:
+            - text: 簡単に
+            - text: かんたんに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please cut the meat small. (use 小さい)
+          before: 肉を
+          after: してください。
+          accept:
+            - text: 小さく
+            - text: ちいさく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I made the wall white. (use 白い)
+          before: 壁を
+          after: しました。
+          accept:
+            - text: 白く
+            - text: しろく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please keep your hands clean. (use きれい)
+          before: 手を
+          after: してください。
+          accept:
+            - text: きれいに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please turn down the TV.
+          answer:
+            text: テレビの音を小さくしてください。
+            tiles:
+              - surface: テレビ
+                base: テレビ
+                reading: テレビ
+                item: ja:word:テレビ:テレビ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 音
+                base: 音
+                reading: おと
+                item: ja:word:音:おと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 小さく
+                base: 小さい
+                reading: ちいさく
+                item: ja:word:小さい:ちいさい
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 小さい
+              base: 小さい
+              reading: ちいさい
+              item: ja:word:小さい:ちいさい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I made the room cool.
+          answer:
+            text: 部屋を涼しくしました。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 涼しく
+                base: 涼しい
+                reading: すずしく
+                item: ja:word:涼しい:すずしい
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: 涼しい
+              base: 涼しい
+              reading: すずしい
+              item: ja:word:涼しい:すずしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please be quiet in the library.
+          answer:
+            text: 図書館では静かにしてください。
+            tiles:
+              - surface: 図書館
+                base: 図書館
+                reading: としょかん
+                item: ja:word:図書館:としょかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 静かな
+              base: 静かな
+              reading: しずかな
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The barber made my hair short.
+          answer:
+            text: とこやさんが髪を短くしました。
+            tiles:
+              - surface: とこや
+                base: とこや
+                reading: とこや
+                item: ja:word:とこや:とこや
+              - surface: さん
+                base: さん
+                reading: さん
+                item: ja:word:三:さん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 髪
+                base: 髪
+                reading: かみ
+                item: ja:word:髪:かみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 短く
+                base: 短い
+                reading: みじかく
+                item: ja:word:短い:みじかい
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I made the box a little bigger.
+          answer:
+            text: 箱を少し大きくしました。
+            tiles:
+              - surface: 箱
+                base: 箱
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: 大きく
+                base: 大きい
+                reading: おおきく
+                item: ja:word:大きい:おおきい
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+  - key: ja-en:n4:habits:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:habits:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はず
+              match: expectation, should be
+              item: ja:word:はず:はず
+            - term: 年上
+              match: older (person)
+              item: ja:word:年上:としうえ
+            - term: 大体
+              match: roughly, mostly
+              item: ja:word:大体:だいたい
+            - term: お金持ち
+              match: rich person
+              item: ja:word:お金持ち:おかねもち
+            - term: すっかり
+              match: completely
+              item: ja:word:すっかり:すっかり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do men get a haircut?
+          options:
+            - text: 下宿
+            - text: 美術館
+            - text: とこや
+            - text: 教会
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You have only 80 yen, and it costs 100 yen. What do you say?
+          options:
+            - text: お金が残りました。
+            - text: お金が足りません。
+            - text: お金が増えました。
+            - text: お金を拾いました。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「留学生が増えています。」mean?
+          options:
+            - text: The number of foreign students is going up.
+            - text: The number of foreign students is going down.
+            - text: There are no foreign students.
+            - text: Foreign students are leaving.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かなり
+              match: quite, considerably
+              item: ja:word:かなり:かなり
+            - term: ただ
+              match: only, just, free
+              item: ja:word:ただ:ただ
+            - term: 金持ち
+              match: rich person (plain)
+              item: ja:word:金持ち:かねもち
+            - term: 珍しい
+              match: rare, unusual
+              item: ja:word:珍しい:めずらしい
+            - term: まま
+              match: as it is, unchanged
+              item: ja:word:まま:まま
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「体の調子がよくないので、休むことにしました。」mean?
+          options:
+            - text: I feel well, so I decided to work.
+            - text: I rested, and I feel better.
+            - text: I was told to rest because I was ill.
+            - text: I do not feel well, so I decided to rest.
+          correct: 3
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I decided to study abroad. (one word)
+          before: 海外で勉強する
+          after: しました。
+          accept:
+            - text: ことに
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: It has been decided that I will work in Kyoto. (use なる)
+          before: 京都で働くことに
+          after: 。
+          accept:
+            - text: なりました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 思い出す
+              match: to remember, recall
+              item: ja:word:思い出す:おもいだす
+            - term: 地震
+              match: earthquake
+              item: ja:word:地震:じしん
+            - term: 小説
+              match: novel
+              item: ja:word:小説:しょうせつ
+            - term: 違い
+              match: difference
+              item: ja:word:違い:ちがい
+            - term: けんか
+              match: quarrel, fight
+              item: ja:word:けんか:けんか
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please lower the price. (use 安い)
+          before: 少し
+          after: してください。
+          accept:
+            - text: 安く
+            - text: やすく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am looking for my mobile phone.
+          answer:
+            text: 携帯を探しています。
+            tiles:
+              - surface: 携帯
+                base: 携帯
+                reading: けいたい
+                item: ja:word:携帯:けいたい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 探して
+                base: 探す
+                reading: さがして
+                item: ja:word:探す:さがす
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I picked up a wallet on the road.
+          answer:
+            text: 道で財布を拾いました。
+            tiles:
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: で
+                base: で
+                reading: で
+              - surface: 財布
+                base: 財布
+                reading: さいふ
+                item: ja:word:財布:さいふ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 拾いました
+                base: 拾う
+                reading: ひろいました
+                item: ja:word:拾う:ひろう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 警察
+              match: police
+              item: ja:word:警察:けいさつ
+            - term: 台風
+              match: typhoon
+              item: ja:word:台風:たいふう
+            - term: 戦争
+              match: war
+              item: ja:word:戦争:せんそう
+            - term: 番組
+              match: TV program
+              item: ja:word:番組:ばんぐみ
+            - term: 天気予報
+              match: weather forecast
+              item: ja:word:天気予報:てんきよほう
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “freedom”?
+          answerLanguage: target
+          accept:
+            - text: 自由
+            - text: じゆう

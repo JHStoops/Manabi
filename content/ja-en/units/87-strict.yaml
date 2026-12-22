@@ -1,0 +1,1322 @@
+# N4 unit 35 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:strict
+section: ja-en:n4-3
+title: 'Do your homework!'
+status: published
+lessons:
+  - key: ja-en:n4:strict:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:もう少し:もうすこし
+      - ja:word:いっぱい:いっぱい
+      - ja:word:仕方:しかた
+      - ja:word:代わり:かわり
+      - ja:word:やり方:やりかた
+      - ja:word:行う:おこなう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あんな
+              match: that kind of (over there)
+              item: ja:word:あんな:あんな
+            - term: それほど
+              match: to that extent
+              item: ja:word:それほど:それほど
+            - term: こう
+              match: like this
+              item: ja:word:こう:こう
+            - term: そんなに
+              match: so much, that much
+              item: ja:word:そんなに:そんなに
+            - term: 郵便局
+              match: post office
+              item: ja:word:郵便局:ゆうびんきょく
+  - key: ja-en:n4:strict:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:アルコール:アルコール
+      - ja:word:開く:ひらく
+      - ja:word:ひきだす:ひきだす
+      - ja:word:為:ため
+      - ja:word:皆:みな
+      - ja:word:場合:ばあい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 反対
+              match: opposite, against
+              item: ja:word:反対:はんたい
+            - term: 関係
+              match: relation
+              item: ja:word:関係:かんけい
+            - term: ああ
+              match: like that (over there)
+              item: ja:word:ああ:ああ
+            - term: 両方
+              match: both
+              item: ja:word:両方:りょうほう
+            - term: 訳
+              match: meaning, reason (わけ)
+              item: ja:word:訳:わけ
+  - key: ja-en:n4:strict:imperative
+    type: grammar
+    title: 'Do it!'
+    status: published
+    items: [ja:grammar:imperative]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Run!”? (command)
+          options:
+            - text: 走ろ。
+            - text: 走れ。
+            - text: 走られ。
+            - text: 走り。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Come here!”? (command)
+          options:
+            - text: こっちに来い。
+            - text: こっちに来ろ。
+            - text: こっちに来れ。
+            - text: こっちに来え。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do your homework!”? (command)
+          options:
+            - text: 宿題をせれ。
+            - text: 宿題をすれ。
+            - text: 宿題をすろ。
+            - text: 宿題をしろ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「火事だ。逃げろ。」mean?
+          options:
+            - text: Fire! Do not run!
+            - text: There was a fire, and I ran.
+            - text: Fire! Run!
+            - text: Did you run from the fire?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「先生に「静かにしろ」と言われました。」mean?
+          options:
+            - text: I told the teacher to be quiet.
+            - text: The teacher was quiet.
+            - text: The teacher told me to be quiet.
+            - text: The teacher said that the room is quiet.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「黙れ。」mean?
+          options:
+            - text: Speak up!
+            - text: Shut up!
+            - text: Please speak quietly.
+            - text: I will be silent.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the command form of 待つ?
+          options:
+            - text: 待て
+            - text: 待ち
+            - text: 待ろ
+            - text: 待たれ
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the command form of 見る?
+          options:
+            - text: 見れ
+            - text: 見え
+            - text: 見い
+            - text: 見ろ
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where is it natural to shout「頑張れ」?
+          options:
+            - text: in a letter to a teacher
+            - text: to a customer in a shop
+            - text: to an older person you do not know
+            - text: at a football match
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is a polite request?
+          options:
+            - text: 止まれ。
+            - text: 止まろう。
+            - text: 止まってください。
+            - text: 止まるな。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Stop! (command; use 止まる)
+          before: そこで
+          after: 。
+          accept:
+            - text: 止まれ
+            - text: とまれ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Drink it! (command; use 飲む)
+          before: 早く薬を
+          after: 。
+          accept:
+            - text: 飲め
+            - text: のめ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Eat your vegetables! (command; use 食べる)
+          before: 野菜を
+          after: 。
+          accept:
+            - text: 食べろ
+            - text: たべろ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Go to school! (command; use 行く)
+          before: 学校へ
+          after: 。
+          accept:
+            - text: 行け
+            - text: いけ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Open the door! (command; use 開ける)
+          before: ドアを
+          after: 。
+          accept:
+            - text: 開けろ
+            - text: あけろ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Hurry! (command; use 急ぐ)
+          before: 時間がないから、
+          after: 。
+          accept:
+            - text: 急げ
+            - text: いそげ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Go to bed already! (command; use 寝る)
+          before: もう
+          after: 。
+          accept:
+            - text: 寝ろ
+            - text: ねろ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My older brother told me to do it myself. (command; use やる)
+          before: 兄に「自分で
+          after: 」と言われました。
+          accept:
+            - text: やれ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Bring water! (command)
+          answer:
+            text: 水を持って来い。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 持って
+                base: 持つ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: 来い
+                base: 来る
+                reading: こい
+                item: ja:word:来る:くる
+          distractors:
+            - surface: 来て
+              base: 来る
+              reading: きて
+              item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Give me back my money! (command)
+          answer:
+            text: お金を返せ。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 返せ
+                base: 返せる
+                reading: かえせ
+          distractors:
+            - surface: 返して
+              base: 返す
+              reading: かえして
+              item: ja:word:返す:かえす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Read this letter! (command)
+          answer:
+            text: この手紙を読め。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読め
+                base: 読む
+                reading: よめ
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: 読んで
+              base: 読む
+              reading: よんで
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Turn off the TV and study! (command)
+          answer:
+            text: テレビを消して勉強しろ。
+            tiles:
+              - surface: テレビ
+                base: テレビ
+                reading: テレビ
+                item: ja:word:テレビ:テレビ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 消して
+                base: 消す
+                reading: けして
+                item: ja:word:消す:けす
+              - surface: 勉強しろ
+                base: 勉強
+                reading: べんきょうしろ
+                item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Throw away the old papers! (command)
+          answer:
+            text: 古い紙を捨てろ。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 紙
+                base: 紙
+                reading: かみ
+                item: ja:word:紙:かみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 捨てろ
+                base: 捨てる
+                reading: すてろ
+                item: ja:word:捨てる:すてる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:strict:kanji-1
+    type: kanji
+    title: 'Kanji 死 勉 開 仕 少'
+    status: published
+    items:
+      - ja:kanji:死
+      - ja:kanji:勉
+      - ja:kanji:開
+      - ja:kanji:仕
+      - ja:kanji:少
+  - key: ja-en:n4:strict:nasai
+    type: grammar
+    title: 'What parents say'
+    status: published
+    items: [ja:grammar:nasai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Go to bed now.”? (mother to child)
+          options:
+            - text: 早く寝るなさい。
+            - text: 早く寝てなさい。
+            - text: 早く寝なさり。
+            - text: 早く寝なさい。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Eat your vegetables.”? (mother to child)
+          options:
+            - text: 野菜を食べるなさい。
+            - text: 野菜を食べてなさい。
+            - text: 野菜を食べなさい。
+            - text: 野菜を食べないなさい。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Be quiet.”? (teacher to pupils)
+          options:
+            - text: 静かになさいする。
+            - text: 静かにしなさい。
+            - text: 静かしなさい。
+            - text: 静かにするなさい。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「部屋を片付けなさい。」mean?
+          options:
+            - text: Tidy up your room.
+            - text: I tidied up the room.
+            - text: Please let me tidy up the room.
+            - text: Do not tidy up the room.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「正しい答えを選びなさい。」mean?
+          options:
+            - text: Choose the right answer.
+            - text: I chose the right answer.
+            - text: Your answer is right.
+            - text: Do not choose this answer.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「母はいつも「勉強しなさい」と言います。」mean?
+          options:
+            - text: My mother always studies.
+            - text: My mother never tells me to study.
+            - text: I always tell my mother to study.
+            - text: My mother always says, “Study!”
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who can say「歯を磨きなさい」 to whom?
+          options:
+            - text: a pupil to a teacher
+            - text: a clerk to a customer
+            - text: a mother to her child
+            - text: a worker to the president
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before なさい?
+          options:
+            - text: 行く
+            - text: 行き
+            - text: 行って
+            - text: 行け
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your teacher has not seen the letter. What do you say to the teacher?
+          options:
+            - text: 読みなさい。
+            - text: 読んでください。
+            - text: 読め。
+            - text: 読むな。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is the roughest?
+          options:
+            - text: 来い。
+            - text: 来なさい。
+            - text: 来てください。
+            - text: 来てくださいませんか。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Wash your hands. (use 洗う + なさい)
+          before: 手を
+          after: 。
+          accept:
+            - text: 洗いなさい
+            - text: あらいなさい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Come home by six. (use 帰る + なさい)
+          before: 六時までに
+          after: 。
+          accept:
+            - text: 帰りなさい
+            - text: かえりなさい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Take your medicine. (use 飲む + なさい)
+          before: 薬を
+          after: 。
+          accept:
+            - text: 飲みなさい
+            - text: のみなさい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Stand up. (use 立つ + なさい)
+          before: みんな、
+          after: 。
+          accept:
+            - text: 立ちなさい
+            - text: たちなさい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do your homework first. (use する + なさい)
+          before: 先に宿題を
+          after: 。
+          accept:
+            - text: しなさい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Write your name here. (use 書く + なさい)
+          before: ここに名前を
+          after: 。
+          accept:
+            - text: 書きなさい
+            - text: かきなさい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Apologize to your little sister. (use 謝る + なさい)
+          before: 妹に
+          after: 。
+          accept:
+            - text: 謝りなさい
+            - text: あやまりなさい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Listen well to what the teacher says. (use 聞く + なさい)
+          before: 先生の話をよく
+          after: 。
+          accept:
+            - text: 聞きなさい
+            - text: ききなさい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Put your toys away.
+          answer:
+            text: おもちゃを片付けなさい。
+            tiles:
+              - surface: おもちゃ
+                base: おもちゃ
+                reading: おもちゃ
+                item: ja:word:おもちゃ:おもちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 片付け
+                base: 片付け
+                reading: かたづけ
+              - surface: なさい
+                base: なさる
+                reading: なさい
+          distractors:
+            - surface: 片付けて
+              base: 片付ける
+              reading: かたづけて
+              item: ja:word:片付ける:かたづける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Come here a moment.
+          answer:
+            text: ちょっとこっちに来なさい。
+            tiles:
+              - surface: ちょっと
+                base: ちょっと
+                reading: ちょっと
+                item: ja:word:ちょっと:ちょっと
+              - surface: こっち
+                base: こっち
+                reading: こっち
+                item: ja:word:こっち:こっち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来
+                base: 来
+                reading: き
+              - surface: なさい
+                base: なさる
+                reading: なさい
+          distractors:
+            - surface: 来い
+              base: 来る
+              reading: こい
+              item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Brush your teeth before you go to bed.
+          answer:
+            text: 寝る前に歯を磨きなさい。
+            tiles:
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 歯
+                base: 歯
+                reading: は
+                item: ja:word:歯:は
+              - surface: を
+                base: を
+                reading: を
+              - surface: 磨き
+                base: 磨き
+                reading: みがき
+              - surface: なさい
+                base: なさる
+                reading: なさい
+          distractors:
+            - surface: 磨く
+              base: 磨く
+              reading: みがく
+              item: ja:word:磨く:みがく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Read the text and answer the question.
+          answer:
+            text: テキストを読んで質問に答えなさい。
+            tiles:
+              - surface: テキスト
+                base: テキスト
+                reading: テキスト
+                item: ja:word:テキスト:テキスト
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: 質問
+                base: 質問
+                reading: しつもん
+                item: ja:word:質問:しつもん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: なさい
+                base: なさる
+                reading: なさい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Eat more fish.
+          answer:
+            text: もっと魚を食べなさい。
+            tiles:
+              - surface: もっと
+                base: もっと
+                reading: もっと
+                item: ja:word:もっと:もっと
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べ
+                base: 食べる
+                reading: たべ
+                item: ja:word:食べる:たべる
+              - surface: なさい
+                base: なさる
+                reading: なさい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+  - key: ja-en:n4:strict:prohibitive
+    type: grammar
+    title: "Don't do it!"
+    status: published
+    items: [ja:grammar:prohibitive]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not touch!”? (strong)
+          options:
+            - text: 触るな。
+            - text: 触れな。
+            - text: 触ってな。
+            - text: 触らないな。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not run in the corridor!”? (strong)
+          options:
+            - text: 廊下で走りな。
+            - text: 廊下で走れ。
+            - text: 廊下を走ろう。
+            - text: 廊下で走るな。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Do not forget!”? (strong)
+          options:
+            - text: 忘れろ。
+            - text: 忘れてな。
+            - text: 忘れるな。
+            - text: 忘れないな。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ここに車を止めるな。」mean?
+          options:
+            - text: Park here!
+            - text: Do not park here!
+            - text: You may park here.
+            - text: Nobody parks here.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「先生に「笑うな」と言われました。」mean?
+          options:
+            - text: I told the teacher not to laugh.
+            - text: The teacher told me not to laugh.
+            - text: The teacher laughed at me.
+            - text: The teacher asked why I laughed.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「動くな。」mean?
+          options:
+            - text: Do not move!
+            - text: Move!
+            - text: It does not move.
+            - text: Please move it.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the strong negative command of する?
+          options:
+            - text: しな
+            - text: すな
+            - text: しろな
+            - text: するな
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the opposite of「行け」?
+          options:
+            - text: 行こう
+            - text: 行きなさい
+            - text: 行くな
+            - text: 行って
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one do you say to a guest who must not go in?
+          options:
+            - text: 入るな。
+            - text: 入れ。
+            - text: 入らないでください。
+            - text: 入りなさい。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You see「飲むな」 on a bottle. What must you do?
+          options:
+            - text: drink it all
+            - text: not drink it
+            - text: drink it slowly
+            - text: buy it
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do not open the window! (strong; use 開ける)
+          before: 窓を
+          after: 。
+          accept:
+            - text: 開けるな
+            - text: あけるな
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do not laugh! (strong; use 笑う)
+          before: 人を
+          after: 。
+          accept:
+            - text: 笑うな
+            - text: わらうな
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do not eat it! (strong; use 食べる)
+          before: それを
+          after: 。
+          accept:
+            - text: 食べるな
+            - text: たべるな
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do not come here! (strong; use 来る)
+          before: こっちに
+          after: 。
+          accept:
+            - text: 来るな
+            - text: くるな
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do not go alone! (strong; use 行く)
+          before: 一人で
+          after: 。
+          accept:
+            - text: 行くな
+            - text: いくな
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Do not tell anyone! (strong; use 言う)
+          before: 誰にも
+          after: 。
+          accept:
+            - text: 言うな
+            - text: いうな
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Do not smoke here! (strong; use 吸う)
+          before: ここでたばこを
+          after: 。
+          accept:
+            - text: 吸うな
+            - text: すうな
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Do not throw that away! (strong; use 捨てる)
+          before: それを
+          after: 。
+          accept:
+            - text: 捨てるな
+            - text: すてるな
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do not be late! (strong)
+          answer:
+            text: 絶対に遅れるな。
+            tiles:
+              - surface: 絶対
+                base: 絶対
+                reading: ぜったい
+                item: ja:word:絶対:ぜったい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 遅れる
+                base: 遅れる
+                reading: おくれる
+                item: ja:word:遅れる:おくれる
+              - surface: な
+                base: な
+                reading: な
+          distractors:
+            - surface: 遅れろ
+              base: 遅れる
+              reading: おくれろ
+              item: ja:word:遅れる:おくれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Do not swim in this river! (strong)
+          answer:
+            text: この川で泳ぐな。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 泳ぐ
+                base: 泳ぐ
+                reading: およぐ
+                item: ja:word:泳ぐ:およぐ
+              - surface: な
+                base: な
+                reading: な
+          distractors:
+            - surface: 泳げ
+              base: 泳げる
+              reading: およげ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do not drink too much alcohol! (strong)
+          answer:
+            text: お酒を飲みすぎるな。
+            tiles:
+              - surface: お酒
+                base: お酒
+                reading: おさけ
+                item: ja:word:お酒:おさけ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みすぎる
+                base: 飲む
+                reading: のみすぎる
+                item: ja:word:飲む:のむ
+              - surface: な
+                base: な
+                reading: な
+          distractors:
+            - surface: 飲みすぎ
+              base: 飲む
+              reading: のみすぎ
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Do not get angry over such a thing! (strong)
+          answer:
+            text: そんなことで怒るな。
+            tiles:
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: で
+                base: で
+                reading: で
+              - surface: 怒る
+                base: 怒る
+                reading: おこる
+                item: ja:word:怒る:おこる
+              - surface: な
+                base: な
+                reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do not write in this book! (strong)
+          answer:
+            text: この本に書くな。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 書く
+                base: 書く
+                reading: かく
+                item: ja:word:書く:かく
+              - surface: な
+                base: な
+                reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:strict:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:strict:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生活
+              match: daily life
+              item: ja:word:生活:せいかつ
+            - term: 下宿
+              match: lodging, boarding house
+              item: ja:word:下宿:げしゅく
+            - term: 調子
+              match: condition, tone
+              item: ja:word:調子:ちょうし
+            - term: 自由
+              match: freedom, free
+              item: ja:word:自由:じゆう
+            - term: とこや
+              match: barber
+              item: ja:word:とこや:とこや
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which word means “everyone”?
+          options:
+            - text: 為
+            - text: 場合
+            - text: 皆
+            - text: 代わり
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You ate a lot. What do you say?
+          options:
+            - text: おなかがすきました。
+            - text: おなかがいっぱいです。
+            - text: おなかが小さいです。
+            - text: おなかを探しています。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「仕方がありません。ほかのやり方を考えましょう。」mean?
+          options:
+            - text: It cannot be helped. Let's think of another way.
+            - text: There is no other way, so let's stop.
+            - text: This way of working is the best.
+            - text: I cannot think of a job.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 増える
+              match: to increase
+              item: ja:word:増える:ふえる
+            - term: 下がる
+              match: to go down
+              item: ja:word:下がる:さがる
+            - term: 足りる
+              match: to be enough
+              item: ja:word:足りる:たりる
+            - term: 残る
+              match: to remain, be left
+              item: ja:word:残る:のこる
+            - term: 下げる
+              match: to lower
+              item: ja:word:下げる:さげる
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「来週、大学で試験を行います。」mean?
+          options:
+            - text: I will go to the university next week for a trip.
+            - text: The university will be closed next week.
+            - text: I took the exam at the university last week.
+            - text: The exam will be held at the university next week.
+          correct: 3
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Do your homework. (mother to child; use する)
+          before: 早く宿題を
+          after: 。
+          accept:
+            - text: しなさい
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Do not enter! (strong; use 入る)
+          before: ここに
+          after: 。
+          accept:
+            - text: 入るな
+            - text: はいるな
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 拾う
+              match: to pick up
+              item: ja:word:拾う:ひろう
+            - term: 社会
+              match: society
+              item: ja:word:社会:しゃかい
+            - term: 尋ねる
+              match: to ask, inquire
+              item: ja:word:尋ねる:たずねる
+            - term: 探す
+              match: to look for
+              item: ja:word:探す:さがす
+            - term: 合う
+              match: to fit, match
+              item: ja:word:合う:あう
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Go for it! (command; use 頑張る)
+          before: もう少しだ。
+          after: 。
+          accept:
+            - text: 頑張れ
+            - text: がんばれ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I went to the meeting in place of my father.
+          answer:
+            text: 父の代わりに行きました。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: の
+                base: の
+                reading: の
+              - surface: 代わり
+                base: 代わり
+                reading: かわり
+                item: ja:word:代わり:かわり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きました
+                base: 行く
+                reading: いきました
+                item: ja:word:行く:いく
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please wait a little more.
+          answer:
+            text: もう少し待ってください。
+            tiles:
+              - surface: もう少し
+                base: もう少し
+                reading: もうすこし
+                item: ja:word:もう少し:もうすこし
+              - surface: 待って
+                base: 待つ
+                reading: まって
+                item: ja:word:待つ:まつ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 非常に
+              match: extremely
+              item: ja:word:非常に:ひじょうに
+            - term: 訪ねる
+              match: to visit
+              item: ja:word:訪ねる:たずねる
+            - term: 盛ん
+              match: popular, active
+              item: ja:word:盛ん:さかん
+            - term: 別
+              match: separate, different
+              item: ja:word:別:べつ
+            - term: 習慣
+              match: custom, habit
+              item: ja:word:習慣:しゅうかん
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “way of doing”?
+          answerLanguage: target
+          accept:
+            - text: やり方
+            - text: やりかた

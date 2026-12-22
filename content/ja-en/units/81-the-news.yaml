@@ -1,0 +1,1066 @@
+# N4 unit 29 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:the-news
+section: ja-en:n4-3
+title: 'In the news'
+status: published
+lessons:
+  - key: ja-en:n4:the-news:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:火事:かじ
+      - ja:word:地震:じしん
+      - ja:word:台風:たいふう
+      - ja:word:天気予報:てんきよほう
+      - ja:word:戦争:せんそう
+      - ja:word:警察:けいさつ
+      - ja:word:番組:ばんぐみ
+  - key: ja-en:n4:the-news:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:揺れる:ゆれる
+      - ja:word:焼ける:やける
+      - ja:word:倒れる:たおれる
+      - ja:word:起こる:おこる
+      - ja:word:逃げる:にげる
+      - ja:word:降り出す:ふりだす
+      - ja:word:原因:げんいん
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一昨日
+              match: the day before yesterday
+              item: ja:word:一昨日:おととい
+            - term: 昼御飯
+              match: lunch
+              item: ja:word:昼御飯:ひるごはん
+            - term: 経済
+              match: economy
+              item: ja:word:経済:けいざい
+            - term: あさって
+              match: the day after tomorrow
+              item: ja:word:あさって:あさって
+            - term: りっぱ
+              match: splendid
+              item: ja:word:りっぱ:りっぱ
+  - key: ja-en:n4:the-news:sou-hearsay
+    type: grammar
+    title: 'I hear that...'
+    status: published
+    items: [ja:grammar:sou-hearsay]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I hear that it will rain tomorrow.”?
+          options:
+            - text: 明日雨が降りそうです。
+            - text: 明日雨が降ってそうです。
+            - text: 明日雨が降ろうそうです。
+            - text: 明日雨が降るそうです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I hear that he is a doctor.”?
+          options:
+            - text: 彼は医者そうです。
+            - text: 彼は医者のそうです。
+            - text: 彼は医者だそうです。
+            - text: 彼は医者なそうです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They say that the restaurant is expensive.”?
+          options:
+            - text: そのレストランは高そうです。
+            - text: そのレストランは高いそうです。
+            - text: そのレストランは高くそうです。
+            - text: そのレストランは高いだそうです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「台風が来るそうです。」mean?
+          options:
+            - text: I hear that a typhoon is coming.
+            - text: A typhoon has just come.
+            - text: I am afraid of typhoons.
+            - text: A typhoon might not come.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「火事の原因はたばこだそうです。」mean?
+          options:
+            - text: They say that the fire was caused by a cigarette.
+            - text: I do not know what caused the fire.
+            - text: The fire looks like cigarette smoke.
+            - text: Please be careful with cigarettes and fire.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「たなかさんは昨日退院したそうです。」mean?
+          options:
+            - text: Tanaka looks as if they will leave the hospital.
+            - text: Tanaka wanted to leave the hospital yesterday.
+            - text: I met Tanaka at the hospital yesterday.
+            - text: I hear that Tanaka left the hospital yesterday.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 'What is the difference: 降るそうです and 降りそうです?'
+          options:
+            - text: The first is how it looks; the second is news you heard.
+            - text: The first is past; the second is future.
+            - text: The first is news you heard; the second is how it looks.
+            - text: There is no difference.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「あの町は静か＿そうです。」 It is news you heard. Which one fits?
+          options:
+            - text: な
+            - text: だ
+            - text: の
+            - text: に
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one passes on news?
+          options:
+            - text: 試合に勝ちたいです。
+            - text: 試合に勝ったそうです。
+            - text: 試合に勝ちそうです。
+            - text: 試合に勝ってください。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before the hearsay そうです?
+          options:
+            - text: 来ない
+            - text: 来なく
+            - text: 来なくて
+            - text: 来なさ
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I hear that there was an accident. (use ある)
+          before: 事故が
+          after: そうです。
+          accept:
+            - text: あった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I hear that he can speak French. (use the "can" form of 話す)
+          before: 彼はフランス語が
+          after: そうです。
+          accept:
+            - text: 話せる
+            - text: はなせる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I hear that the exam is difficult. (use 難しい)
+          before: 試験は
+          after: そうです。
+          accept:
+            - text: 難しい
+            - text: むずかしい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: According to the weather forecast, it will snow. (use 降る)
+          before: 天気予報では、雪が
+          after: そうです。
+          accept:
+            - text: 降る
+            - text: ふる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I hear that she got married. (use 結婚する)
+          before: 彼女は
+          after: そうです。
+          accept:
+            - text: 結婚した
+            - text: けっこんした
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I hear that the program is interesting.
+          before: その番組はおもしろい
+          after: 。
+          accept:
+            - text: そうです
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I hear that the shop is closed today. (one kana)
+          before: 店は今日休み
+          after: そうです。
+          accept:
+            - text: だ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I hear that my old teacher does not work now. (use 働く)
+          before: 昔の先生は今
+          after: そうです。
+          accept:
+            - text: 働いていない
+            - text: はたらいていない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I hear that the train will be late.
+          answer:
+            text: 電車が遅れるそうです。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 遅れる
+                base: 遅れる
+                reading: おくれる
+                item: ja:word:遅れる:おくれる
+              - surface: そうです
+                base: そうです
+                reading: そうです
+          distractors:
+            - surface: 遅れ
+              base: 遅れ
+              reading: おくれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I hear that the war is over.
+          answer:
+            text: 戦争が終わったそうです。
+            tiles:
+              - surface: 戦争
+                base: 戦争
+                reading: せんそう
+                item: ja:word:戦争:せんそう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 終わった
+                base: 終わる
+                reading: おわった
+                item: ja:word:終わる:おわる
+              - surface: そうです
+                base: そうです
+                reading: そうです
+          distractors:
+            - surface: 終わり
+              base: 終わり
+              reading: おわり
+              item: ja:word:終わり:おわり
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They say that this lake is very deep.
+          answer:
+            text: この湖はとても深いそうです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 湖
+                base: 湖
+                reading: みずうみ
+                item: ja:word:湖:みずうみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 深い
+                base: 深い
+                reading: ふかい
+                item: ja:word:深い:ふかい
+              - surface: そうです
+                base: そうです
+                reading: そうです
+          distractors:
+            - surface: 深く
+              base: 深い
+              reading: ふかく
+              item: ja:word:深い:ふかい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I hear that the police came last night.
+          answer:
+            text: 昨夜警察が来たそうです。
+            tiles:
+              - surface: 昨夜
+                base: 昨夜
+                reading: ゆうべ
+                item: ja:word:昨夜:ゆうべ
+              - surface: 警察
+                base: 警察
+                reading: けいさつ
+                item: ja:word:警察:けいさつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: そうです
+                base: そうです
+                reading: そうです
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I hear that his house is big.
+          answer:
+            text: 彼の家は大きいそうです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: そうです
+                base: そうです
+                reading: そうです
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:the-news:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:アナウンサー:アナウンサー
+      - ja:word:国際:こくさい
+      - ja:word:亡くなる:なくなる
+      - ja:word:見つける:みつける
+      - ja:word:見つかる:みつかる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歴史
+              match: history
+              item: ja:word:歴史:れきし
+            - term: 文学
+              match: literature
+              item: ja:word:文学:ぶんがく
+            - term: 法律
+              match: law
+              item: ja:word:法律:ほうりつ
+            - term: 地理
+              match: geography
+              item: ja:word:地理:ちり
+            - term: 政治
+              match: politics
+              item: ja:word:政治:せいじ
+  - key: ja-en:n4:the-news:kanji-1
+    type: kanji
+    title: 'Kanji 元 借 台 風'
+    status: published
+    items:
+      - ja:kanji:元
+      - ja:kanji:借
+      - ja:kanji:台
+      - ja:kanji:風
+  - key: ja-en:n4:the-news:te-iru-result
+    type: grammar
+    title: 'The result is still there'
+    status: published
+    items: [ja:grammar:te-iru-result]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The window is broken.”?
+          options:
+            - text: 窓を壊しています。
+            - text: 窓が壊してあります。
+            - text: 窓が壊れています。
+            - text: 窓が壊れましょう。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The door is open.”?
+          options:
+            - text: ドアを開けています。
+            - text: ドアが開いています。
+            - text: ドアが開きています。
+            - text: ドアを開いてください。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The trains have stopped (and are not moving).”?
+          options:
+            - text: 電車が止まっています。
+            - text: 電車が止まりそうです。
+            - text: 電車を止めています。
+            - text: 電車が止まりましょう。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「道に木が倒れています。」mean?
+          options:
+            - text: A tree is about to fall on the road.
+            - text: Someone is cutting a tree on the road.
+            - text: There are many trees along the road.
+            - text: There is a fallen tree on the road.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この魚は死んでいます。」mean?
+          options:
+            - text: This fish is dying in front of me.
+            - text: This fish will die soon.
+            - text: I killed this fish.
+            - text: This fish is dead.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「シャツが汚れていますよ。」mean?
+          options:
+            - text: You are washing your shirt.
+            - text: Your shirt will get dirty.
+            - text: Your shirt is dirty.
+            - text: Please take off your shirt.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which「〜ています」 describes a state, not an action?
+          options:
+            - text: 本を読んでいます。
+            - text: 電気が消えています。
+            - text: 公園を走っています。
+            - text: 手紙を書いています。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You see a coat on the ground. What do you say?
+          options:
+            - text: コートが落ちています。
+            - text: コートが落ちます。
+            - text: コートを落としています。
+            - text: コートが落ちてあります。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「彼は結婚しています」mean?
+          options:
+            - text: He is married.
+            - text: He is getting married now.
+            - text: He will marry soon.
+            - text: He wants to marry.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「電気が＿います。」 The light is on. Which one fits?
+          options:
+            - text: つけて
+            - text: つく
+            - text: つき
+            - text: ついて
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The cup is broken into pieces. (use 割れる)
+          before: コップが
+          after: います。
+          accept:
+            - text: 割れて
+            - text: われて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The shop is closed. (use 閉まる)
+          before: 店が
+          after: います。
+          accept:
+            - text: 閉まって
+            - text: しまって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There is money on the floor. (use 落ちる)
+          before: 床にお金が
+          after: います。
+          accept:
+            - text: 落ちて
+            - text: おちて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The bus is full of people. (use 込む)
+          before: バスが
+          after: います。
+          accept:
+            - text: 込んで
+            - text: こんで
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The light in the next room is off. (use 消える)
+          before: 隣の部屋の電気が
+          after: います。
+          accept:
+            - text: 消えて
+            - text: きえて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: A car is parked in front of the house. (use 止まる)
+          before: 家の前に車が
+          after: います。
+          accept:
+            - text: 止まって
+            - text: とまって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This clock is broken. (use 壊れる)
+          before: この時計は
+          after: います。
+          accept:
+            - text: 壊れて
+            - text: こわれて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Many houses have fallen down because of the earthquake. (use 倒れる)
+          before: 地震で家がたくさん
+          after: います。
+          accept:
+            - text: 倒れて
+            - text: たおれて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: His glasses are broken.
+          answer:
+            text: 彼の眼鏡が壊れています。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 眼鏡
+                base: 眼鏡
+                reading: めがね
+                item: ja:word:眼鏡:めがね
+              - surface: が
+                base: が
+                reading: が
+              - surface: 壊れて
+                base: 壊れる
+                reading: こわれて
+                item: ja:word:壊れる:こわれる
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 壊して
+              base: 壊す
+              reading: こわして
+              item: ja:word:壊す:こわす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The clothes are still wet.
+          answer:
+            text: 服がまだぬれています。
+            tiles:
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: が
+                base: が
+                reading: が
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: ぬれて
+                base: ぬれる
+                reading: ぬれて
+                item: ja:word:ぬれる:ぬれる
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: ぬれる
+              base: ぬれる
+              reading: ぬれる
+              item: ja:word:ぬれる:ぬれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There is a dead bird on the road.
+          answer:
+            text: 道に鳥が死んでいます。
+            tiles:
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 死んで
+                base: 死ぬ
+                reading: しんで
+                item: ja:word:死ぬ:しぬ
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 死ぬ
+              base: 死ぬ
+              reading: しぬ
+              item: ja:word:死ぬ:しぬ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The window of the classroom is open.
+          answer:
+            text: 教室の窓が開いています。
+            tiles:
+              - surface: 教室
+                base: 教室
+                reading: きょうしつ
+                item: ja:word:教室:きょうしつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: が
+                base: が
+                reading: が
+              - surface: 開いて
+                base: 開く
+                reading: あいて
+                item: ja:word:開く:あく
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: A branch is lying in the garden.
+          answer:
+            text: 庭に枝が落ちています。
+            tiles:
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 枝
+                base: 枝
+                reading: えだ
+                item: ja:word:枝:えだ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 落ちて
+                base: 落ちる
+                reading: おちて
+                item: ja:word:落ちる:おちる
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ja-en:n4:the-news:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:the-news:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お宅
+              match: home (someone else's, polite)
+              item: ja:word:お宅:おたく
+            - term: 鏡
+              match: mirror
+              item: ja:word:鏡:かがみ
+            - term: 道具
+              match: tool
+              item: ja:word:道具:どうぐ
+            - term: 糸
+              match: thread
+              item: ja:word:糸:いと
+            - term: 消しゴム
+              match: eraser
+              item: ja:word:消しゴム:けしゴム
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: The ground shakes. What is it?
+          options:
+            - text: 地震
+            - text: 火事
+            - text: 台風
+            - text: 戦争
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who reads the news on TV?
+          options:
+            - text: 警察
+            - text: 運転手
+            - text: 店員
+            - text: アナウンサー
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 乾く
+              match: to dry, get dry
+              item: ja:word:乾く:かわく
+            - term: 移る
+              match: to move, transfer
+              item: ja:word:移る:うつる
+            - term: 布団
+              match: futon
+              item: ja:word:布団:ふとん
+            - term: 塗る
+              match: to paint, spread
+              item: ja:word:塗る:ぬる
+            - term: 写す
+              match: to copy
+              item: ja:word:写す:うつす
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「地震で家が揺れましたから、外へ逃げました。」mean?
+          options:
+            - text: The house fell down in the earthquake.
+            - text: I was outside when the earthquake came.
+            - text: The house shook in the earthquake, so I ran outside.
+            - text: I stayed in the house during the earthquake.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「祖父は去年亡くなりました。」mean?
+          options:
+            - text: My grandfather got ill last year.
+            - text: My grandfather passed away last year.
+            - text: My grandfather moved last year.
+            - text: My grandfather was born last year.
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 以下
+              match: or less
+              item: ja:word:以下:いか
+            - term: 以外
+              match: except, other than
+              item: ja:word:以外:いがい
+            - term: 以上
+              match: or more
+              item: ja:word:以上:いじょう
+            - term: 以内
+              match: within
+              item: ja:word:以内:いない
+            - term: 冷える
+              match: to get cold
+              item: ja:word:冷える:ひえる
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: It suddenly started to rain. (use 降り出す)
+          before: 雨が
+          after: 。
+          accept:
+            - text: 降り出しました
+            - text: ふりだしました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I hear that the cause of the accident is not known. (use 分からない)
+          before: 事故の原因は
+          after: そうです。
+          accept:
+            - text: 分からない
+            - text: わからない
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 医学
+              match: medical science
+              item: ja:word:医学:いがく
+            - term: 億
+              match: hundred million
+              item: ja:word:億:おく
+            - term: 割合
+              match: ratio, proportion
+              item: ja:word:割合:わりあい
+            - term: 科学
+              match: science
+              item: ja:word:科学:かがく
+            - term: 倍
+              match: double, times
+              item: ja:word:倍:ばい
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: A tree has fallen in the park. (use 倒れる)
+          before: 公園で木が
+          after: います。
+          accept:
+            - text: 倒れて
+            - text: たおれて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I found my wallet.
+          answer:
+            text: 財布を見つけました。
+            tiles:
+              - surface: 財布
+                base: 財布
+                reading: さいふ
+                item: ja:word:財布:さいふ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見つけました
+                base: 見つける
+                reading: みつけました
+                item: ja:word:見つける:みつける
+          distractors:
+            - surface: 見つかりました
+              base: 見つかる
+              reading: みつかりました
+              item: ja:word:見つかる:みつかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 考える
+              match: to think about
+              item: ja:word:考える:かんがえる
+            - term: 研究
+              match: research
+              item: ja:word:研究:けんきゅう
+            - term: 調べる
+              match: to look up, investigate
+              item: ja:word:調べる:しらべる
+            - term: 技術
+              match: technology
+              item: ja:word:技術:ぎじゅつ
+            - term: 研究室
+              match: laboratory, professor's office
+              item: ja:word:研究室:けんきゅうしつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A big fire broke out in the town.
+          answer:
+            text: 町で大きい火事が起こりました。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: で
+                base: で
+                reading: で
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 火事
+                base: 火事
+                reading: かじ
+                item: ja:word:火事:かじ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 起こりました
+                base: 起こる
+                reading: おこりました
+                item: ja:word:起こる:おこる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “weather forecast”?
+          answerLanguage: target
+          accept:
+            - text: 天気予報
+            - text: てんきよほう

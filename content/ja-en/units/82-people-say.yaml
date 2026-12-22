@@ -1,0 +1,1073 @@
+# N4 unit 30 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:people-say
+section: ja-en:n4-3
+title: 'They say that...'
+status: published
+lessons:
+  - key: ja-en:n4:people-say:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:社会:しゃかい
+      - ja:word:文化:ぶんか
+      - ja:word:習慣:しゅうかん
+      - ja:word:盛ん:さかん
+      - ja:word:非常に:ひじょうに
+  - key: ja-en:n4:people-say:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:別:べつ
+      - ja:word:反対:はんたい
+      - ja:word:両方:りょうほう
+      - ja:word:関係:かんけい
+      - ja:word:理由:りゆう
+      - ja:word:訳:わけ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 浅い
+              match: shallow
+              item: ja:word:浅い:あさい
+            - term: 大使館
+              match: embassy
+              item: ja:word:大使館:たいしかん
+            - term: 固い
+              match: stiff, tight
+              item: ja:word:固い:かたい
+            - term: 嫌
+              match: unpleasant
+              item: ja:word:嫌:いや
+            - term: 卵
+              match: egg
+              item: ja:word:卵:たまご
+  - key: ja-en:n4:people-say:to-itte-ita
+    type: grammar
+    title: 'Passing on what someone said'
+    status: published
+    items: [ja:grammar:to-itte-ita]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He said that he is busy.”?
+          options:
+            - text: 彼は忙しいを言っていました。
+            - text: 彼は忙しいだと言っていました。
+            - text: 彼は忙しくて言っていました。
+            - text: 彼は忙しいと言っていました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She said that she is a student.”?
+          options:
+            - text: 彼女は学生だを言っていました。
+            - text: 彼女は学生なと言っていました。
+            - text: 彼女は学生だと言っていました。
+            - text: 彼女は学生のと言っていました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My father said that he will not go.”?
+          options:
+            - text: 父は行きませんを言っていました。
+            - text: 父は行かないと言っていました。
+            - text: 父は行かなくと言っていました。
+            - text: 父は行くと言っていませんか。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「たなかさんはもう帰ると言っていました。」mean?
+          options:
+            - text: Tanaka said that they were going home now.
+            - text: Tanaka told me to go home.
+            - text: I told Tanaka to go home.
+            - text: I heard that Tanaka did not go home.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「医者は大丈夫だと言っていました。」mean?
+          options:
+            - text: The doctor said that it is all right.
+            - text: I told the doctor that I am all right.
+            - text: The doctor is all right now.
+            - text: The doctor asked if I was all right.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「明日来られないと彼に伝えてください。」mean?
+          options:
+            - text: Please tell him to come tomorrow.
+            - text: He told me that he cannot come tomorrow.
+            - text: Please ask him if he can come tomorrow.
+            - text: Please tell him that I cannot come tomorrow.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「行く＿言っていました。」 Which particle fits?
+          options:
+            - text: を
+            - text: が
+            - text: と
+            - text: に
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one repeats someone's exact words?
+          options:
+            - text: 行くと言っていました。
+            - text: 「行きます」と言いました。
+            - text: 行くそうです。
+            - text: 行くかもしれません。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Who wants to go in「弟は海へ行きたいと言っていました」?
+          options:
+            - text: the speaker
+            - text: the little brother
+            - text: the listener
+            - text: nobody
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before と 言っていました?
+          options:
+            - text: 食べた
+            - text: 食べて
+            - text: 食べ
+            - text: 食べよ
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He said that he will come at eight. (use 来る)
+          before: 彼は八時に
+          after: と言っていました。
+          accept:
+            - text: 来る
+            - text: くる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My mother said that the soup is hot. (use 熱い)
+          before: 母はスープが
+          after: と言っていました。
+          accept:
+            - text: 熱い
+            - text: あつい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The doctor said that I may drink alcohol. (one kana)
+          before: 医者はお酒を飲んでもいい
+          after: 言っていました。
+          accept:
+            - text: と
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She said that she does not like meat. (one kana)
+          before: 彼女は肉が嫌いだ
+          after: 言っていました。
+          accept:
+            - text: と
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My friend said that the movie was good. (use おもしろい)
+          before: 友達は映画が
+          after: と言っていました。
+          accept:
+            - text: おもしろかった
+            - text: 面白かった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He said that he is ill. (one kana)
+          before: 彼は病気
+          after: と言っていました。
+          accept:
+            - text: だ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The teacher said that culture is important. (use 言う)
+          before: 先生は文化は大切だと
+          after: 。
+          accept:
+            - text: 言っていました
+            - text: いっていました
+            - text: 言いました
+            - text: いいました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please tell her that I will be late. (use 遅れる)
+          before: 私が
+          after: と彼女に伝えてください。
+          accept:
+            - text: 遅れる
+            - text: おくれる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He said that he does not know.
+          answer:
+            text: 彼は知らないと言っていました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 知らない
+                base: 知る
+                reading: しらない
+                item: ja:word:知る:しる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: いました
+                base: いる
+                reading: いました
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My sister said that she wants to become a teacher.
+          answer:
+            text: 姉は先生になりたいと言っていました。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: は
+                base: は
+                reading: は
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりたい
+                base: なる
+                reading: なりたい
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: いました
+                base: いる
+                reading: いました
+          distractors:
+            - surface: なって
+              base: なる
+              reading: なって
+              item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The clerk said that they do not have it here.
+          answer:
+            text: 店員はここにないと言っていました。
+            tiles:
+              - surface: 店員
+                base: 店員
+                reading: てんいん
+                item: ja:word:店員:てんいん
+              - surface: は
+                base: は
+                reading: は
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: いました
+                base: いる
+                reading: いました
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My father said that he is tired.
+          answer:
+            text: 父は疲れたと言っていました。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 疲れた
+                base: 疲れる
+                reading: つかれた
+                item: ja:word:疲れる:つかれる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: いました
+                base: いる
+                reading: いました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The president said that the work is finished.
+          answer:
+            text: 社長は仕事が終わったと言っていました。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 終わった
+                base: 終わる
+                reading: おわった
+                item: ja:word:終わる:おわる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: いました
+                base: いる
+                reading: いました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:people-say:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:ああ:ああ
+      - ja:word:こう:こう
+      - ja:word:そう:そう
+      - ja:word:あんな:あんな
+      - ja:word:そんな:そんな
+      - ja:word:そんなに:そんなに
+      - ja:word:それほど:それほど
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 点
+              match: dot, point
+              item: ja:word:点:てん
+            - term: 堅い
+              match: solid, firm
+              item: ja:word:堅い:かたい
+            - term: 細かい
+              match: small, fine, detailed
+              item: ja:word:細かい:こまかい
+            - term: 線
+              match: line
+              item: ja:word:線:せん
+            - term: 柔らかい
+              match: soft
+              item: ja:word:柔らかい:やわらかい
+  - key: ja-en:n4:people-say:kanji-1
+    type: kanji
+    title: 'Kanji 重 曜 習 社 方'
+    status: published
+    items:
+      - ja:kanji:重
+      - ja:kanji:曜
+      - ja:kanji:習
+      - ja:kanji:社
+      - ja:kanji:方
+  - key: ja-en:n4:people-say:kou-sou-aa
+    type: grammar
+    title: 'This way, that way'
+    status: published
+    items: [ja:grammar:kou-sou-aa]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please hold it like this.”?
+          options:
+            - text: これ持ってください。
+            - text: こんな持ってください。
+            - text: こう持ってください。
+            - text: この持ってください。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not think so.”?
+          options:
+            - text: それ思いません。
+            - text: そう思いません。
+            - text: そんな思いません。
+            - text: その思いません。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not know a person like that.”?
+          options:
+            - text: そんな人は知りません。
+            - text: そう人は知りません。
+            - text: そうな人は知りません。
+            - text: それ人は知りません。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「どう説明すればいいですか。」mean?
+          options:
+            - text: Why should I explain it?
+            - text: Who should explain it?
+            - text: May I explain it?
+            - text: How should I explain it?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「あんなに大きい犬は見たことがありません。」mean?
+          options:
+            - text: I have seen a big dog over there.
+            - text: I do not want to see a big dog.
+            - text: That dog is not so big.
+            - text: I have never seen a dog as big as that.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「そんなに急がなくてもいいですよ。」mean?
+          options:
+            - text: You must hurry more.
+            - text: Why are you in a hurry?
+            - text: You do not have to hurry so much.
+            - text: Please hurry like that.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: You show with your hands how to do it. Which one fits「＿切ってください」?
+          options:
+            - text: どう
+            - text: こう
+            - text: こんな
+            - text: これ
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one goes before a noun?
+          options:
+            - text: こんな
+            - text: こう
+            - text: こんなに
+            - text: ここ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: A friend says「日本語は難しいですね」 and you agree. What do you say?
+          options:
+            - text: そう思います。
+            - text: ああ思います。
+            - text: どう思います。
+            - text: こう思います。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one asks how something is read?
+          options:
+            - text: これはどんな読みますか。
+            - text: これはどれ読みますか。
+            - text: これはどこ読みますか。
+            - text: これはどう読みますか。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please write this kanji like this. (I am showing you)
+          before: この漢字は
+          after: 書いてください。
+          accept:
+            - text: こう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: How do you say this in Japanese? (one word)
+          before: 日本語で
+          after: 言いますか。
+          accept:
+            - text: どう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I think so too. (one word)
+          before: 私も
+          after: 思います。
+          accept:
+            - text: そう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not want to work in a place like that (over there). (one word)
+          before: 私は
+          after: 所で働きたくないです。
+          accept:
+            - text: あんな
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is not that cold today. (four kana)
+          before: 今日は
+          after: 寒くないです。
+          accept:
+            - text: そんなに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want a car like this one. (one word)
+          before: 私は
+          after: 車が欲しいです。
+          accept:
+            - text: こんな
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: What do you think about it? (one word)
+          before: 社会について
+          after: 思いますか。
+          accept:
+            - text: どう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I cannot run as fast as that (over there). (four kana)
+          before: 私は
+          after: 速く走れません。
+          accept:
+            - text: あんなに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Everyone says so.
+          answer:
+            text: みんながそう言っています。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: が
+                base: が
+                reading: が
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: それ
+              base: それ
+              reading: それ
+              item: ja:word:それ:それ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I like music like this.
+          answer:
+            text: こんな音楽が好きです。
+            tiles:
+              - surface: こんな
+                base: こんな
+                reading: こんな
+                item: ja:word:こんな:こんな
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: こう
+              base: こう
+              reading: こう
+              item: ja:word:こう:こう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please do not get so angry.
+          answer:
+            text: そんなに怒らないでください。
+            tiles:
+              - surface: そんなに
+                base: そんなに
+                reading: そんなに
+                item: ja:word:そんなに:そんなに
+              - surface: 怒らないで
+                base: 怒る
+                reading: おこらないで
+                item: ja:word:怒る:おこる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: そんな
+              base: そんな
+              reading: そんな
+              item: ja:word:そんな:そんな
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How do you use this machine?
+          answer:
+            text: このパソコンはどう使いますか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: パソコン
+                base: パソコン
+                reading: パソコン
+                item: ja:word:パソコン:パソコン
+              - surface: は
+                base: は
+                reading: は
+              - surface: どう
+                base: どう
+                reading: どう
+                item: ja:word:どう:どう
+              - surface: 使います
+                base: 使う
+                reading: つかいます
+                item: ja:word:使う:つかう
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I do not want to say a thing like that.
+          answer:
+            text: そんなことは言いたくないです。
+            tiles:
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 言いたく
+                base: 言う
+                reading: いいたく
+                item: ja:word:言う:いう
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:people-say:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:people-say:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 火事
+              match: fire (a building burns)
+              item: ja:word:火事:かじ
+            - term: 台風
+              match: typhoon
+              item: ja:word:台風:たいふう
+            - term: 戦争
+              match: war
+              item: ja:word:戦争:せんそう
+            - term: 地震
+              match: earthquake
+              item: ja:word:地震:じしん
+            - term: 天気予報
+              match: weather forecast
+              item: ja:word:天気予報:てんきよほう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You do not agree. Which word do you use?
+          options:
+            - text: 反対
+            - text: 関係
+            - text: 習慣
+            - text: 文化
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word asks for or gives a reason?
+          options:
+            - text: 社会
+            - text: 両方
+            - text: 別
+            - text: 理由
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 揺れる
+              match: to shake
+              item: ja:word:揺れる:ゆれる
+            - term: 倒れる
+              match: to fall over
+              item: ja:word:倒れる:たおれる
+            - term: 番組
+              match: TV program
+              item: ja:word:番組:ばんぐみ
+            - term: 焼ける
+              match: to burn, be burnt
+              item: ja:word:焼ける:やける
+            - term: 起こる
+              match: to happen, occur
+              item: ja:word:起こる:おこる
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「日本では野球が盛んです。」mean?
+          options:
+            - text: Baseball is not played in Japan.
+            - text: I played baseball in Japan.
+            - text: Baseball is very popular in Japan.
+            - text: Japan won the baseball game.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この二つは関係がありません。」mean?
+          options:
+            - text: These two are the same.
+            - text: These two are not related.
+            - text: There are not two of these.
+            - text: Both of these are important.
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 原因
+              match: cause
+              item: ja:word:原因:げんいん
+            - term: 国際
+              match: international
+              item: ja:word:国際:こくさい
+            - term: 降り出す
+              match: to start to rain
+              item: ja:word:降り出す:ふりだす
+            - term: アナウンサー
+              match: announcer
+              item: ja:word:アナウンサー:アナウンサー
+            - term: 逃げる
+              match: to run away
+              item: ja:word:逃げる:にげる
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: He said that he is against it. (one kana)
+          before: 彼は反対だ
+          after: 言っていました。
+          accept:
+            - text: と
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I think so too. (one word)
+          before: 私も
+          after: 思います。
+          accept:
+            - text: そう
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 聞こえる
+              match: to be heard
+              item: ja:word:聞こえる:きこえる
+            - term: 亡くなる
+              match: to pass away
+              item: ja:word:亡くなる:なくなる
+            - term: 見つかる
+              match: to be found
+              item: ja:word:見つかる:みつかる
+            - term: 鳴る
+              match: to ring, make a sound
+              item: ja:word:鳴る:なる
+            - term: 見つける
+              match: to find
+              item: ja:word:見つける:みつける
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I will buy both. (one word)
+          before: 私は
+          after: 買います。
+          accept:
+            - text: 両方
+            - text: りょうほう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is a custom of this country.
+          answer:
+            text: これはこの国の習慣です。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: の
+                base: の
+                reading: の
+              - surface: 習慣
+                base: 習慣
+                reading: しゅうかん
+                item: ja:word:習慣:しゅうかん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 形
+              match: shape
+              item: ja:word:形:かたち
+            - term: はっきり
+              match: clearly
+              item: ja:word:はっきり:はっきり
+            - term: 突然
+              match: suddenly
+              item: ja:word:突然:とつぜん
+            - term: 騒ぐ
+              match: to make noise
+              item: ja:word:騒ぐ:さわぐ
+            - term: すっと
+              match: straight, quickly
+              item: ja:word:すっと:すっと
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please tell me the reason why you are late.
+          answer:
+            text: 遅れた理由を教えてください。
+            tiles:
+              - surface: 遅れた
+                base: 遅れる
+                reading: おくれた
+                item: ja:word:遅れる:おくれる
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “culture”?
+          answerLanguage: target
+          accept:
+            - text: 文化
+            - text: ぶんか

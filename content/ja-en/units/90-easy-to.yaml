@@ -1,0 +1,1382 @@
+# N4 unit 38 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:easy-to
+section: ja-en:n4-3
+title: 'Easy to use'
+status: published
+lessons:
+  - key: ja-en:n4:easy-to:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:ごちそう:ごちそう
+      - ja:word:食料品:しょくりょうひん
+      - ja:word:湯:ゆ
+      - ja:word:ステーキ:ステーキ
+      - ja:word:サンドイッチ:サンドイッチ
+      - ja:word:ジャム:ジャム
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冗談
+              match: joke
+              item: ja:word:冗談:じょうだん
+            - term: 違い
+              match: difference
+              item: ja:word:違い:ちがい
+            - term: けんか
+              match: quarrel, fight
+              item: ja:word:けんか:けんか
+            - term: 思い出す
+              match: to remember, recall
+              item: ja:word:思い出す:おもいだす
+            - term: 交差点
+              match: intersection
+              item: ja:word:交差点:こうさてん
+  - key: ja-en:n4:easy-to:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:ハンドバッグ:ハンドバッグ
+      - ja:word:アクセサリー:アクセサリー
+      - ja:word:スクリーン:スクリーン
+      - ja:word:ソフト:ソフト
+      - ja:word:タイプ:タイプ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 金持ち
+              match: rich person (plain)
+              item: ja:word:金持ち:かねもち
+            - term: かなり
+              match: quite, considerably
+              item: ja:word:かなり:かなり
+            - term: ただ
+              match: only, just, free
+              item: ja:word:ただ:ただ
+            - term: 大体
+              match: roughly, mostly
+              item: ja:word:大体:だいたい
+            - term: 珍しい
+              match: rare, unusual
+              item: ja:word:珍しい:めずらしい
+  - key: ja-en:n4:easy-to:yasui-nikui
+    type: grammar
+    title: 'Easy or hard to do'
+    status: published
+    items: [ja:grammar:yasui-nikui]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This dictionary is easy to use.”?
+          options:
+            - text: この辞書は使うやすいです。
+            - text: この辞書は使いやすいです。
+            - text: この辞書は使ってやすいです。
+            - text: この辞書は使い安いですか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “These shoes are hard to walk in.”?
+          options:
+            - text: この靴は歩きにくいです。
+            - text: この靴は歩くにくいです。
+            - text: この靴は歩きやすいです。
+            - text: この靴は歩いてにくいです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher's explanation was easy to understand.”?
+          options:
+            - text: 先生の説明は分かりやすいかったです。
+            - text: 先生の説明は分かるやすかったです。
+            - text: 先生の説明は分かりにくかったです。
+            - text: 先生の説明は分かりやすかったです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この町は住みやすいです。」mean?
+          options:
+            - text: Houses in this town are cheap.
+            - text: I want to live in this town.
+            - text: This town is a comfortable place to live.
+            - text: This town is hard to live in.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「このステーキは硬くて、食べにくいです。」mean?
+          options:
+            - text: This steak is soft and easy to eat.
+            - text: I do not want to eat this steak.
+            - text: This steak is tough and hard to eat.
+            - text: This steak is too big to eat.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「冬は風邪を引きやすいです。」mean?
+          options:
+            - text: I caught a cold this winter.
+            - text: It is easy to catch a cold in winter.
+            - text: It is hard to catch a cold in winter.
+            - text: I do not catch colds in winter.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before やすい?
+          options:
+            - text: 飲み
+            - text: 飲む
+            - text: 飲んで
+            - text: 飲め
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the opposite of「書きやすい」?
+          options:
+            - text: 書きやすくて
+            - text: 書かない
+            - text: 書けない
+            - text: 書きにくい
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Glass is like this. Which one fits?
+          options:
+            - text: 割れにくい
+            - text: 食べやすい
+            - text: 歩きにくい
+            - text: 割れやすい
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「使いやす＿、便利です。」 Which one fits?
+          options:
+            - text: いで
+            - text: で
+            - text: くて
+            - text: いて
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This word is hard to remember. (use 覚える)
+          before: この言葉は
+          after: です。
+          accept:
+            - text: 覚えにくい
+            - text: おぼえにくい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This software is easy to use. (use 使う)
+          before: このソフトは
+          after: です。
+          accept:
+            - text: 使いやすい
+            - text: つかいやすい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The letters are small and hard to read. (use 読む)
+          before: 字が小さくて、
+          after: です。
+          accept:
+            - text: 読みにくい
+            - text: よみにくい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This medicine is easy to take. (use 飲む)
+          before: この薬は
+          after: です。
+          accept:
+            - text: 飲みやすい
+            - text: のみやすい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is hard to say, but please go home. (use 言う)
+          before: 言い
+          after: ですが、帰ってください。
+          accept:
+            - text: にくい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This road slips easily in the rain. (use 滑る)
+          before: 雨の日は道が
+          after: です。
+          accept:
+            - text: 滑りやすい
+            - text: すべりやすい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This handbag is easy to carry. (use 持つ)
+          before: このハンドバッグは
+          after: です。
+          accept:
+            - text: 持ちやすい
+            - text: もちやすい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The screen was hard to see. (past; use 見る)
+          before: スクリーンが
+          after: です。
+          accept:
+            - text: 見にくかった
+            - text: みにくかった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: His story is easy to understand.
+          answer:
+            text: 彼の話は分かりやすいです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 分かり
+                base: 分かる
+                reading: わかり
+                item: ja:word:分かる:わかる
+              - surface: やすい
+                base: やすい
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 分かる
+              base: 分かる
+              reading: わかる
+              item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: A big sandwich is hard to eat.
+          answer:
+            text: 大きいサンドイッチは食べにくいです。
+            tiles:
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: サンドイッチ
+                base: サンドイッチ
+                reading: サンドイッチ
+                item: ja:word:サンドイッチ:サンドイッチ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べ
+                base: 食べる
+                reading: たべ
+                item: ja:word:食べる:たべる
+              - surface: にくい
+                base: にくい
+                reading: にくい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 食べる
+              base: 食べる
+              reading: たべる
+              item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This kitchen is easy to clean.
+          answer:
+            text: この台所は掃除しやすいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 台所
+                base: 台所
+                reading: だいどころ
+                item: ja:word:台所:だいどころ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 掃除し
+                base: 掃除
+                reading: そうじし
+                item: ja:word:掃除:そうじ
+              - surface: やすい
+                base: やすい
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 掃除する
+              base: 掃除
+              reading: そうじする
+              item: ja:word:掃除:そうじ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This type of computer breaks easily.
+          answer:
+            text: このタイプのパソコンは壊れやすいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: タイプ
+                base: タイプ
+                reading: タイプ
+                item: ja:word:タイプ:タイプ
+              - surface: の
+                base: の
+                reading: の
+              - surface: パソコン
+                base: パソコン
+                reading: パソコン
+                item: ja:word:パソコン:パソコン
+              - surface: は
+                base: は
+                reading: は
+              - surface: 壊れ
+                base: 壊れる
+                reading: こわれ
+                item: ja:word:壊れる:こわれる
+              - surface: やすい
+                base: やすい
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Long names are hard to remember.
+          answer:
+            text: 長い名前は覚えにくいです。
+            tiles:
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 覚え
+                base: 覚える
+                reading: おぼえ
+                item: ja:word:覚える:おぼえる
+              - surface: にくい
+                base: にくい
+                reading: にくい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:easy-to:kanji-1
+    type: kanji
+    title: 'Kanji 有 弟 料'
+    status: published
+    items:
+      - ja:kanji:有
+      - ja:kanji:弟
+      - ja:kanji:料
+  - key: ja-en:n4:easy-to:mama
+    type: grammar
+    title: 'Just as it is'
+    status: published
+    items: [ja:grammar:mama]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I fell asleep with the light on.”?
+          options:
+            - text: 電気をつけるまま寝てしまいました。
+            - text: 電気をつけてまま寝てしまいました。
+            - text: 電気をつけないまま寝てしまいました。
+            - text: 電気をつけたまま寝てしまいました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please leave it as it is.”?
+          options:
+            - text: それままにしておいてください。
+            - text: そうままにしておいてください。
+            - text: そのままにしておいてください。
+            - text: そのままがしておいてください。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He went out with the window open.”?
+          options:
+            - text: 彼は窓を開けるまま出かけました。
+            - text: 彼は窓を開けたまま出かけました。
+            - text: 彼は窓を開いてまま出かけました。
+            - text: 彼は窓が開くまま出かけました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「眼鏡をかけたままおふろに入りました。」mean?
+          options:
+            - text: I got into the bath with my glasses on.
+            - text: I took off my glasses and got into the bath.
+            - text: I put on my glasses after the bath.
+            - text: I lost my glasses in the bath.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この町は昔のままです。」mean?
+          options:
+            - text: This town is just as it was long ago.
+            - text: This town has changed a lot.
+            - text: This town is very old and dirty.
+            - text: I lived in this town long ago.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「立ったまま食べないでください。」mean?
+          options:
+            - text: Please stand up after you eat.
+            - text: Please do not stand up while others are eating.
+            - text: Please eat before you stand up.
+            - text: Please do not eat standing up.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「この＿食べられますか。」 You ask if you can eat it as it is. Which one fits?
+          options:
+            - text: ほど
+            - text: だけ
+            - text: まま
+            - text: ばかり
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before まま?
+          options:
+            - text: 開ける
+            - text: 開けた
+            - text: 開けて
+            - text: 開け
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「この部屋は子供の時＿ままです。」 Which one fits?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: を
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You did not say goodbye. Which one describes it?
+          options:
+            - text: 何も言わないまま帰りました。
+            - text: 何か言ったまま帰りました。
+            - text: 何も言ってまま帰りました。
+            - text: 何も言うまま帰りました。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I went to bed with the heating on. (use つける)
+          before: 暖房を
+          after: まま寝ました。
+          accept:
+            - text: つけた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He came in with his coat on. (use 着る)
+          before: 彼はコートを
+          after: まま入ってきました。
+          accept:
+            - text: 着た
+            - text: きた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please leave the door open. (use 開ける)
+          before: ドアは
+          after: ままにしてください。
+          accept:
+            - text: 開けた
+            - text: あけた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It has been broken since last week. (use 壊れる)
+          before: 時計は先週から
+          after: ままです。
+          accept:
+            - text: 壊れた
+            - text: こわれた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The room is just as it was yesterday. (one kana)
+          before: 部屋は昨日
+          after: ままです。
+          accept:
+            - text: の
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I borrowed the book and never returned it. (use 借りる)
+          before: 本を
+          after: まま、返していません。
+          accept:
+            - text: 借りた
+            - text: かりた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: He stayed sitting and said nothing. (use 座る)
+          before: 彼は
+          after: まま、黙っていました。
+          accept:
+            - text: 座った
+            - text: すわった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Is it all right as it is? (one word)
+          before: この
+          after: でいいですか。
+          accept:
+            - text: まま
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I slept with my clothes on.
+          answer:
+            text: 服を着たまま寝ました。
+            tiles:
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 着た
+                base: 着る
+                reading: きた
+                item: ja:word:着る:きる
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: 寝ました
+                base: 寝る
+                reading: ねました
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: 着る
+              base: 着る
+              reading: きる
+              item: ja:word:着る:きる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please do not leave the TV on.
+          answer:
+            text: テレビをつけたままにしないでください。
+            tiles:
+              - surface: テレビ
+                base: テレビ
+                reading: テレビ
+                item: ja:word:テレビ:テレビ
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけた
+                base: つける
+                reading: つけた
+                item: ja:word:つける:つける
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: に
+                base: に
+                reading: に
+              - surface: しないで
+                base: する
+                reading: しないで
+                item: ja:word:する:する
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: つける
+              base: つける
+              reading: つける
+              item: ja:word:つける:つける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He left without paying the money.
+          answer:
+            text: 彼はお金を払わないまま帰りました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 払わない
+                base: 払う
+                reading: はらわない
+                item: ja:word:払う:はらう
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: 帰りました
+                base: 帰る
+                reading: かえりました
+                item: ja:word:帰る:かえる
+          distractors:
+            - surface: 払って
+              base: 払う
+              reading: はらって
+              item: ja:word:払う:はらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My older brother went out and has not come back.
+          answer:
+            text: 兄は出かけたまま帰りません。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: は
+                base: は
+                reading: は
+              - surface: 出かけた
+                base: 出かける
+                reading: でかけた
+                item: ja:word:出かける:でかける
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: 帰りません
+                base: 帰る
+                reading: かえりません
+                item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The garden is as it was in the old days.
+          answer:
+            text: 庭は昔のままです。
+            tiles:
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 昔
+                base: 昔
+                reading: むかし
+                item: ja:word:昔:むかし
+              - surface: の
+                base: の
+                reading: の
+              - surface: まま
+                base: まま
+                reading: まま
+                item: ja:word:まま:まま
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:easy-to:dake-bakari
+    type: grammar
+    title: 'Just that, only that'
+    status: published
+    items: [ja:grammar:dake-bakari]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I understood it just by reading it once.”?
+          options:
+            - text: 一度読んだだけで分かりました。
+            - text: 一度読んだばかりで分かりません。
+            - text: 一度読んでだけで分かりました。
+            - text: 一度読みだけで分かりました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My little brother does nothing but play.”?
+          options:
+            - text: 弟は遊ぶばかりいます。
+            - text: 弟は遊びばかりあります。
+            - text: 弟は遊んだだけでいます。
+            - text: 弟は遊んでばかりいます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He eats nothing but steak.”?
+          options:
+            - text: 彼はステーキだけに食べています。
+            - text: 彼はステーキをばかりに食べています。
+            - text: 彼はステーキばかり食べています。
+            - text: 彼はステーキほど食べています。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ボタンを押すだけでいいです。」mean?
+          options:
+            - text: You must not press the button.
+            - text: You only have to press the button.
+            - text: I only pressed the button once.
+            - text: The button is good.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「赤ん坊は泣いてばかりいます。」mean?
+          options:
+            - text: The baby has just cried.
+            - text: The baby does nothing but cry.
+            - text: Only the baby is crying.
+            - text: The baby is about to cry.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「名前を聞いただけで怖くなりました。」mean?
+          options:
+            - text: I got scared just from hearing the name.
+            - text: I asked only for the name.
+            - text: I was scared to ask the name.
+            - text: I heard the name and laughed.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one sounds like a complaint?
+          options:
+            - text: ゲームをしています。
+            - text: ゲームをしました。
+            - text: ゲームをしてみます。
+            - text: ゲームをしてばかりいます。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: In a shop you are only looking. What do you say?
+          options:
+            - text: 見てばかりです。
+            - text: 見たばかりです。
+            - text: 見ているだけです。
+            - text: 見るところでした。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before ばかりいます?
+          options:
+            - text: 食べる
+            - text: 食べた
+            - text: 食べて
+            - text: 食べ
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「写真を見た＿行きたくなりました。」 The photo was enough. Which one fits?
+          options:
+            - text: ばかりに
+            - text: だけで
+            - text: までに
+            - text: ほどで
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He does nothing but sleep. (use 寝る)
+          before: 彼は
+          after: ばかりいます。
+          accept:
+            - text: 寝て
+            - text: ねて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I became happy just by meeting her. (use 会う)
+          before: 彼女に
+          after: だけで、嬉しくなりました。
+          accept:
+            - text: 会った
+            - text: あった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My son reads nothing but comics. (three kana)
+          before: 息子は漫画
+          after: 読んでいます。
+          accept:
+            - text: ばかり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is fine just to write your name. (use 書く)
+          before: 名前を
+          after: だけでいいです。
+          accept:
+            - text: 書く
+            - text: かく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She does nothing but laugh. (use 笑う)
+          before: 彼女は
+          after: ばかりいます。
+          accept:
+            - text: 笑って
+            - text: わらって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I got tired just from walking a little.
+          before: 少し歩いた
+          after: 疲れました。
+          accept:
+            - text: だけで
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Do not do nothing but work; rest a little too. (use 働く)
+          before: 働いて
+          after: いないで、少し休んでください。
+          accept:
+            - text: ばかり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I ate only bread and jam.
+          before: パンとジャム
+          after: 食べました。
+          accept:
+            - text: だけ
+            - text: ばかり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He does nothing but talk on the phone.
+          answer:
+            text: 彼は電話してばかりいます。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 電話して
+                base: 電話
+                reading: でんわして
+                item: ja:word:電話:でんわ
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: だけ
+              base: だけ
+              reading: だけ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You just add hot water.
+          answer:
+            text: お湯を入れるだけです。
+            tiles:
+              - surface: お湯
+                base: お湯
+                reading: おゆ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 入れる
+                base: 入れる
+                reading: いれる
+                item: ja:word:入れる:いれる
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 入れて
+              base: 入れる
+              reading: いれて
+              item: ja:word:入れる:いれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I know it just by looking.
+          answer:
+            text: 見ただけで分かります。
+            tiles:
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 分かります
+                base: 分かる
+                reading: わかります
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: 見て
+              base: 見る
+              reading: みて
+              item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My husband does nothing but drink alcohol.
+          answer:
+            text: 夫はお酒を飲んでばかりいます。
+            tiles:
+              - surface: 夫
+                base: 夫
+                reading: おっと
+                item: ja:word:夫:おっと
+              - surface: は
+                base: は
+                reading: は
+              - surface: お酒
+                base: お酒
+                reading: おさけ
+                item: ja:word:お酒:おさけ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲んで
+                base: 飲む
+                reading: のんで
+                item: ja:word:飲む:のむ
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It does nothing but rain.
+          answer:
+            text: 雨が降ってばかりいます。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降って
+                base: 降る
+                reading: ふって
+                item: ja:word:降る:ふる
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:easy-to:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:easy-to:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 楽しみ
+              match: something to look forward to
+              item: ja:word:楽しみ:たのしみ
+            - term: 素敵
+              match: lovely, wonderful
+              item: ja:word:素敵:すてき
+            - term: 幸せ
+              match: happiness, happy
+              item: ja:word:幸せ:しあわせ
+            - term: 役に立つ
+              match: to be useful
+              item: ja:word:役に立つ:やくにたつ
+            - term: 暮らす
+              match: to live, spend one's life
+              item: ja:word:暮らす:くらす
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do you buy food?
+          options:
+            - text: 美術館
+            - text: 会議室
+            - text: 食料品売り場
+            - text: 飛行場
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one do you put on bread?
+          options:
+            - text: ソフト
+            - text: ジャム
+            - text: スクリーン
+            - text: アクセサリー
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ごちそうをたくさん作りました。」mean?
+          options:
+            - text: I made a lot of delicious food.
+            - text: I ate a lot of delicious food.
+            - text: I bought a lot of food.
+            - text: I want to make a lot of food.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「このアクセサリーは軽くて、使いやすいです。」mean?
+          options:
+            - text: This accessory is heavy and hard to use.
+            - text: This accessory is light but expensive.
+            - text: I use this accessory every day.
+            - text: This accessory is light and easy to use.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 星
+              match: star
+              item: ja:word:星:ほし
+            - term: 光る
+              match: to shine
+              item: ja:word:光る:ひかる
+            - term: 祈る
+              match: to pray, wish
+              item: ja:word:祈る:いのる
+            - term: 光
+              match: light
+              item: ja:word:光:ひかり
+            - term: 火
+              match: fire
+              item: ja:word:火:ひ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: This steak is hard to cut. (use 切る)
+          before: このステーキは
+          after: です。
+          accept:
+            - text: 切りにくい
+            - text: きりにくい
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I went out with the window open. (use 開ける)
+          before: 窓を
+          after: まま出かけました。
+          accept:
+            - text: 開けた
+            - text: あけた
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: He does nothing but eat. (use 食べる)
+          before: 彼は
+          after: ばかりいます。
+          accept:
+            - text: 食べて
+            - text: たべて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This handbag is easy to use.
+          answer:
+            text: このハンドバッグは使いやすいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ハンドバッグ
+                base: ハンドバッグ
+                reading: ハンドバッグ
+                item: ja:word:ハンドバッグ:ハンドバッグ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 使い
+                base: 使い
+                reading: つかい
+              - surface: やすい
+                base: やすい
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 使って
+              base: 使う
+              reading: つかって
+              item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お金持ち
+              match: rich person
+              item: ja:word:お金持ち:おかねもち
+            - term: すっかり
+              match: completely
+              item: ja:word:すっかり:すっかり
+            - term: はず
+              match: expectation, should be
+              item: ja:word:はず:はず
+            - term: 年上
+              match: older (person)
+              item: ja:word:年上:としうえ
+            - term: 舟
+              match: small boat
+              item: ja:word:舟:ふね
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I boiled the hot water for tea.
+          answer:
+            text: お茶のお湯を沸かしました。
+            tiles:
+              - surface: お茶
+                base: お茶
+                reading: おちゃ
+                item: ja:word:お茶:おちゃ
+              - surface: の
+                base: の
+                reading: の
+              - surface: お湯
+                base: お湯
+                reading: おゆ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 沸かしました
+                base: 沸かす
+                reading: わかしました
+                item: ja:word:沸かす:わかす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “sandwich”?
+          answerLanguage: target
+          accept:
+            - text: サンドイッチ
