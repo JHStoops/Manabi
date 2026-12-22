@@ -4,22 +4,41 @@ Issue #449, with #398. Status: **draft, not approved**. No unit file changes unt
 
 ## What changes
 
-- The 42 N5 units become 39, in three sections of 13. Every N5 word, kanji and grammar point of the current pack is still taught exactly once.
+- The N5 path keeps 42 units, regrouped into three sections of 14, 13 and 15. Section sizes follow the content, not an equal split.
+- Every N5 word, kanji and grammar point is introduced as new in one lesson. After that it keeps coming back (see Repetition).
 - Themes are staggered. Family, time, food, verbs, adjectives and places each come back in several units instead of filling a block, and all three parts mix nouns, verbs and adjectives.
-- Grammar comes when the learner has the words for it and a reason to use it. ます moves from unit 18 to unit 5, い-adjectives from 31 to 12, な-adjectives from 33 to 13, the て-form from 23 to 22.
+- Grammar comes when the learner has the words for it and a reason to use it. ます moves from unit 18 to unit 5, い-adjectives from 31 to 13, な-adjectives from 33 to 14. The て-form stays in unit 23.
 - Each unit has 1 to 3 grammar points, at most 5 kanji, and word lessons of 4 to 7 words.
 - Each unit ends with a listening lesson and a new unit review (10 to 15 exercises). No unit has a review today.
 - Two grammar points are added: `wa-desu` (X は Y です), which has a page but is in no lesson today, and `nakatta` (plain past negative), which conjugation practice needs (#398).
 
 | Section                        | Units    | The learner can                                                                                  |
 | ------------------------------ | -------- | ------------------------------------------------------------------------------------------------ |
-| N5 Part 1: First conversations | 1 to 13  | introduce people, say what they do and did, tell the time, find things, describe and like things |
-| N5 Part 2: Daily life          | 14 to 26 | shop, invite, make plans, talk about dates and weather, ask for help and permission              |
-| N5 Part 3: Saying more         | 27 to 39 | give reasons, use plain forms, say what they want and can do, compare, give opinions             |
+| N5 Part 1: First conversations | 1 to 14  | introduce people, say what they do and did, tell the time, find things, describe and like things |
+| N5 Part 2: Daily life          | 15 to 27 | shop, invite, make plans, talk about dates and weather, ask for help and permission              |
+| N5 Part 3: Saying more         | 28 to 42 | give reasons, use plain forms, say what they want and can do, compare, give opinions             |
+
+## Repetition
+
+Today a vocabulary lesson has 5 to 7 new words and usually 10 exercises, so a word gets about two exercises. After that it returns in spaced reviews, on refresher cards while it is still weak, and when a later sentence happens to use it. Lessons do not plan for it.
+
+**In the content (part of this reorganization)**
+
+- Each unit's review mixes that unit's items with items from earlier units.
+- Grammar exercises and sentences reuse words from earlier units on purpose. Those words are not the focus of the lesson.
+- Target: every word comes back at least once in the next 3 units and at least once more 5 or more units later. Words introduced too late for that come back in the first N4 units. A script reports words that miss the target.
+
+**In the app (proposal, needs an owner decision and its own issue)**
+
+- Each vocabulary, kanji and grammar lesson is played in rounds: 3 by default, and 1 to 6 per lesson as content data. Listening lessons and unit reviews stay at 1.
+- Round 1 introduces the items with easy recognition exercises. Round 2 mixes in earlier items. Round 3 asks the learner to produce the answer, with more earlier items.
+- The next lesson opens when all rounds are done. Unit test-out still skips everything.
+- N5 has 214 vocabulary, kanji and grammar lessons, so 3 rounds make 642 sessions, plus 84 listening and review sessions.
+- Grammar lessons need more exercises: most have only 10 authored ones, so rounds 2 and 3 would repeat them.
 
 ## Checked by script
 
-- All 663 words, 79 kanji and 79 grammar points appear once.
+- All 663 words, 79 kanji and 79 grammar points are introduced once: none is missing and none is introduced as new twice.
 - No kanji comes before a word written with it.
 - Grammar points that depend on particular words or on another point come in the same unit as those or later (about 100 such rules, for example て ください after the て-form, いちばん after its word).
 
@@ -30,14 +49,14 @@ Not checked: the words inside existing exercise text. See step 3 below.
 1. Section keys are `ja-en:n5-1`, `ja-en:n5-2` and `ja-en:n5-3`, all with level `N5`. Unit and lesson keys keep the `ja-en:n5:` prefix, so a unit can later move between parts without a new key.
 2. Nobody has used the course yet, so units and lessons get new keys that match their new theme. After the first learner starts, keys are fixed again (DR-02).
 3. The existing grammar exercises move with their grammar point. Points that now come earlier need their exercises reworded, so they use only words taught by then.
-4. The 39 unit reviews are written after the reorder.
+4. The 42 unit reviews are written after the reorder.
 5. `masen` and `mashita` in conjugation practice point at the existing `masu` and `masu-past` pages; `nakatta` gets a new page (#398).
 6. Practice modes find their recommended unit by level and number, which reads only the first N5 section. They need to name the unit instead. The two stories need new `recommendedFrom` units.
 7. Achievements: sections completed stays, with more steps for the longer path, and a new "level completed" group (Kana, N5, N4, N3) is added.
 
-N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 grammar points a unit, and a review in every unit.
+N4 and N3 follow the same pattern: sections sized by their content, staggered themes, 1 to 3 grammar points a unit, planned repetition, and a review in every unit.
 
-## N5 Part 1: First conversations (units 1 to 13)
+## N5 Part 1: First conversations (units 1 to 14)
 
 223 words, 35 kanji, 28 grammar points.
 
@@ -125,29 +144,35 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `clock-time`: ～じ～ふん (telling the time)
 - Grammar: `ni-time`: Time に Verb (at/on a time)
 
-### 9. Yesterday, today, tomorrow
+### 9. At school
+
+`ja-en:n5:school`
+
+- Words 1: 名前（なまえ）、映画（えいが）、学校（がっこう）、大学（だいがく）、教室（きょうしつ）、授業（じゅぎょう）、宿題（しゅくだい）
+- Words 2: 遊ぶ（あそぶ）、する、やる、要る（いる）、できる、なる、昨夜（ゆうべ）
+- Kanji: 校
+- Grammar: `masu-past`: Verb-ました／ませんでした (polite past)
+
+### 10. Yesterday, today, tomorrow
 
 `ja-en:n5:yesterday`
 
 - Words 1: 今日（きょう）、明日（あした）、昨日（きのう）、一昨日（おととい）、あさって、今週（こんしゅう）、先週（せんしゅう）
-- Words 2: 名前（なまえ）、映画（えいが）、学校（がっこう）、大学（だいがく）、教室（きょうしつ）、授業（じゅぎょう）、宿題（しゅくだい）
-- Words 3: 遊ぶ（あそぶ）、する、やる、要る（いる）、できる、なる、昨夜（ゆうべ）
-- Kanji: 今 日 校
-- Grammar: `masu-past`: Verb-ました／ませんでした (polite past)
+- Words 2: 誕生日（たんじょうび）、暇（ひま）、朝御飯（あさごはん）、昼御飯（ひるごはん）、晩御飯（ばんごはん）、夕飯（ゆうはん）、御飯（ごはん）
+- Kanji: 今 日
 - Grammar: `desu-past`: Noun でした／じゃありませんでした (X was / was not Y)
 
-### 10. My day
+### 11. My day
 
 `ja-en:n5:my-day`
 
 - Words 1: 休む（やすむ）、住む（すむ）、使う（つかう）、作る（つくる）、掃除（そうじ）、洗濯（せんたく）
-- Words 2: 誕生日（たんじょうび）、暇（ひま）、朝御飯（あさごはん）、昼御飯（ひるごはん）、晩御飯（ばんごはん）、夕飯（ゆうはん）、御飯（ごはん）
-- Words 3: あまり、いつも、よく、時々（ときどき）、だんだん、すぐに、いろいろ
+- Words 2: あまり、いつも、よく、時々（ときどき）、だんだん、すぐに、いろいろ
 - Kanji: 時 午 前 後
 - Grammar: `kara-made`: Noun から Noun まで (from X to Y)
 - Grammar: `frequency-adverbs`: いつも／よく／ときどき／あまり／ぜんぜん (how often)
 
-### 11. Where is it?
+### 12. Where is it?
 
 `ja-en:n5:where-is-it`
 
@@ -158,7 +183,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `ga-aru`: Noun が あります／います (there is / I have)
 - Grammar: `position-words`: Noun の うえ／した／まえ／うしろ／となり に (above, below, in front of, behind, next to)
 
-### 12. Big and small
+### 13. Big and small
 
 `ja-en:n5:big-small`
 
@@ -169,7 +194,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `i-adjective`: Adj-い です／Adj-くない です (i-adjectives, present)
 - Grammar: `degree-adverbs`: とても／すこし／ちょっと／たいへん (very, a little)
 
-### 13. Likes and dislikes
+### 14. Likes and dislikes
 
 `ja-en:n5:likes`
 
@@ -179,11 +204,11 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `ga-suki`: Noun が すき／きらい です (like and dislike)
 - Grammar: `wa-vs-ga`: Topic は ... Noun が ... (は the topic; が the one that is, or that is liked)
 
-## N5 Part 2: Daily life (units 14 to 26)
+## N5 Part 2: Daily life (units 15 to 27)
 
 245 words, 26 kanji, 25 grammar points.
 
-### 14. Shopping
+### 15. Shopping
 
 `ja-en:n5:shopping`
 
@@ -195,7 +220,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `native-counters`: ひとつ／ふたつ…とお (counting things one to ten)
 - Grammar: `onegai-shimasu`: Noun を おねがいします (polite request, please)
 
-### 15. Invitations
+### 16. Invitations
 
 `ja-en:n5:invitations`
 
@@ -206,7 +231,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `masen-ka`: Verb-ませんか (would you like to...? (an invitation))
 - Grammar: `mashou`: Verb-ましょう (let's...)
 
-### 16. Going to do something
+### 17. Going to do something
 
 `ja-en:n5:going-to-do`
 
@@ -217,7 +242,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `ni-iku`: Verb stem + に いきます／きます (go or come in order to do)
 - Grammar: `to-issho`: Noun と いっしょに Verb (together with)
 
-### 17. Friends and other people
+### 18. Friends and other people
 
 `ja-en:n5:friends`
 
@@ -228,7 +253,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `counters-people`: ひとり／ふたり／～にん (counting people)
 - Grammar: `donna`: どんな + Noun／こんな + Noun (what kind of, this kind of)
 
-### 18. Dates and the calendar
+### 19. Dates and the calendar
 
 `ja-en:n5:calendar`
 
@@ -239,7 +264,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `dates`: ～がつ～にち、～ようび (months, days of the month, weekdays)
 - Grammar: `itsu-doushite`: いつ／どうして／なぜ／どう (when, why, how)
 
-### 19. Counting things
+### 20. Counting things
 
 `ja-en:n5:counting-things`
 
@@ -250,7 +275,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `counters-things`: ～まい／～ほん／～こ／～だい／～さつ (counters for flat, long, small, machine, bound things)
 - Grammar: `ka-or`: A か B (A or B)
 
-### 20. Weather and how it was
+### 21. Weather and how it was
 
 `ja-en:n5:weather`
 
@@ -261,7 +286,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `i-adjective-past`: Adj-かった／Adj-くなかった (i-adjectives, past)
 - Grammar: `na-adjective-past`: Adj でした／Adj じゃ ありませんでした (na-adjectives, past)
 
-### 21. Food and tastes
+### 22. Food and tastes
 
 `ja-en:n5:tastes`
 
@@ -271,7 +296,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `amari-nai`: あまり／ぜんぜん + negative (not very, not at all)
 - Grammar: `no-pronoun`: Noun の (mine, the one of (noun replaced by の))
 
-### 22. Asking for help
+### 23. Asking for help
 
 `ja-en:n5:requests`
 
@@ -281,7 +306,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `te-form`: Verb-て (the te-form)
 - Grammar: `te-kudasai`: Verb-て ください (please do)
 
-### 23. What are you doing?
+### 24. What are you doing?
 
 `ja-en:n5:right-now`
 
@@ -291,7 +316,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Kanji: 話 聞 書
 - Grammar: `te-imasu`: Verb-て います (is doing; a state)
 
-### 24. May I?
+### 25. May I?
 
 `ja-en:n5:rules`
 
@@ -301,7 +326,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `te-mo-ii`: Verb-て も いいです (may; it is fine to)
 - Grammar: `te-wa-ikenai`: Verb-て は いけません (must not)
 
-### 25. Getting ready
+### 26. Getting ready
 
 `ja-en:n5:getting-ready`
 
@@ -312,7 +337,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `te-kara`: Verb-て から (after doing)
 - Grammar: `de-means`: Noun で Verb (by means of, using)
 
-### 26. Describing people and things
+### 27. Describing people and things
 
 `ja-en:n5:describing`
 
@@ -322,11 +347,11 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Kanji: 白 名
 - Grammar: `adjective-te`: Adj-くて／Adj-で (joining adjectives)
 
-## N5 Part 3: Saying more (units 27 to 39)
+## N5 Part 3: Saying more (units 28 to 42)
 
 195 words, 18 kanji, 26 grammar points.
 
-### 27. Reasons and contrasts
+### 28. Reasons and contrasts
 
 `ja-en:n5:reasons`
 
@@ -337,17 +362,16 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `ga-but`: Sentence が、Sentence (but)
 - Grammar: `kara-reason`: Sentence から、Sentence (because, so)
 
-### 28. Gifts and guests
+### 29. Gifts and guests
 
 `ja-en:n5:gifts`
 
-- Words 1: はし、眼鏡（めがね）、荷物（にもつ）、物（もの）、せっけん、コピー
-- Words 2: こちら、そちら、あちら、どちら、こっち
-- Words 3: 伯父さん（おじさん）、伯母さん（おばさん）、叔父さん（おじさん）、叔母さん（おばさん）、お爺さん（おじいさん）、お祖父さん（おじいさん）
+- Words 1: こちら、そちら、あちら、どちら、こっち
+- Words 2: 伯父さん（おじさん）、伯母さん（おばさん）、叔父さん（おじさん）、叔母さん（おばさん）、お爺さん（おじいさん）、お祖父さん（おじいさん）
 - Grammar: `ageru-morau`: Noun に あげます／もらいます／くれます (give and receive)
 - Grammar: `kochira-sochira`: こちら／そちら／あちら／どちら (polite: this/that way, this person, which way)
 
-### 29. The body
+### 30. The body
 
 `ja-en:n5:body`
 
@@ -356,7 +380,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `nai-form`: Verb-ない (plain negative)
 - Grammar: `nai-de-kudasai`: Verb-ない で ください (please do not)
 
-### 30. Health and life events
+### 31. Health and life events
 
 `ja-en:n5:health`
 
@@ -366,7 +390,7 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `plain-present`: Verb-dictionary form (plain present, dictionary form)
 - Grammar: `mae-ni`: Verb-dictionary + まえに／Noun の まえに (before doing)
 
-### 31. Studying
+### 32. Studying
 
 `ja-en:n5:study`
 
@@ -376,17 +400,17 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `ta-form`: Verb-た (plain past)
 - Grammar: `ato-de`: Verb-た あとで／Noun の あとで (after doing)
 
-### 32. Seasons and wishes
+### 33. Things I want
 
 `ja-en:n5:wishes`
 
-- Words 1: 時計（とけい）、春（はる）、夏（なつ）、秋（あき）、冬（ふゆ）、夏休み（なつやすみ）、休み（やすみ）
+- Words 1: はし、眼鏡（めがね）、荷物（にもつ）、物（もの）、せっけん、コピー
 - Words 2: 汚い（きたない）、煩い（うるさい）、丸い（まるい）、円い（まるい）、欲しい（ほしい）、よい
 - Kanji: 円
 - Grammar: `tai`: Verb-stem + たい (want to do)
 - Grammar: `ga-hoshii`: Noun が ほしい (want a thing)
 
-### 33. Hobbies and skills
+### 34. Hobbies and skills
 
 `ja-en:n5:skills`
 
@@ -395,27 +419,34 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `ga-jouzu`: Noun が じょうず／へた です (good at, bad at)
 - Grammar: `ga-dekiru`: Noun が できます (can do)
 
-### 34. Town and country
+### 35. Town and country
 
 `ja-en:n5:town`
 
 - Words 1: 公園（こうえん）、交番（こうばん）、大使館（たいしかん）、町（まち）、村（むら）、国（くに）
-- Words 2: 今年（ことし）、去年（きょねん）、来年（らいねん）、毎年（まいとし）、毎年（まいねん）、一昨年（おととし）、さ来年（さらいねん）
-- Kanji: 国 外 年 右 左
+- Words 2: 戸（と）、門（もん）、エレベーター、お手洗い（おてあらい）、トイレ、家庭（かてい）
+- Kanji: 国 外 右 左
 - Grammar: `ga-wakaru`: Noun が わかります (understand)
+
+### 36. Years and seasons
+
+`ja-en:n5:years`
+
+- Words 1: 今年（ことし）、去年（きょねん）、来年（らいねん）、毎年（まいとし）、毎年（まいねん）、一昨年（おととし）、さ来年（さらいねん）
+- Words 2: 時計（とけい）、春（はる）、夏（なつ）、秋（あき）、冬（ふゆ）、夏休み（なつやすみ）、休み（やすみ）
+- Kanji: 年
 - Grammar: `dake`: Noun だけ (only)
 
-### 35. Things that change
+### 37. Things that change
 
 `ja-en:n5:changes`
 
 - Words 1: 開く（あく）、閉まる（しまる）、消す（けす）、消える（きえる）、つける、かける、差す（さす）
 - Words 2: 曇る（くもる）、降る（ふる）、吹く（ふく）、咲く（さく）、鳴く（なく）
-- Words 3: 戸（と）、門（もん）、エレベーター、お手洗い（おてあらい）、トイレ、家庭（かてい）
 - Grammar: `ni-naru`: Noun／Adj-く／Adj-に なります (become)
 - Grammar: `adjective-adverb`: Adj-く／Adj-に + Verb (adjective as adverb)
 
-### 36. Already and not yet
+### 38. Already and not yet
 
 `ja-en:n5:already`
 
@@ -424,18 +455,17 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `mou-mada`: もう／まだ (already, yet, still)
 - Grammar: `nakatta`: Verb-なかった (plain past negative; new page)
 
-### 37. Comparing
+### 39. Comparing
 
 `ja-en:n5:comparing`
 
 - Words 1: 軽い（かるい）、広い（ひろい）、狭い（せまい）、厚い（あつい）、薄い（うすい）、太い（ふとい）、細い（ほそい）
 - Words 2: 強い（つよい）、弱い（よわい）、早い（はやい）、速い（はやい）、遅い（おそい）、近い（ちかい）、遠い（とおい）
-- Words 3: 降りる（おりる）、着く（つく）、渡る（わたる）、曲る（まがる）、登る（のぼる）、止まる（とまる）、走る（はしる）
 - Kanji: 高 長
 - Grammar: `yori`: A は B より Adj (A is more ... than B)
 - Grammar: `hou-ga`: A の ほうが Adj (A is the more...)
 
-### 38. Nature and animals
+### 40. Nature and animals
 
 `ja-en:n5:nature`
 
@@ -445,13 +475,19 @@ N4 and N3 follow the same pattern: three parts each, staggered themes, 1 to 3 gr
 - Grammar: `ichiban`: いちばん + Adj (the most)
 - Grammar: `onaji`: Noun と おなじ です (the same as)
 
-### 39. Opinions and directions
+### 41. Opinions
 
 `ja-en:n5:opinions`
 
-- Words 1: 北（きた）、南（みなみ）、東（ひがし）、西（にし）、角（かど）、まっすぐ、たて
-- Words 2: カレー、そば、塩（しお）、砂糖（さとう）、しょうゆ、牛乳（ぎゅうにゅう）
-- Words 3: ラジオカセット、ラジカセ、テープ、テープレコーダー、レコード、フィルム、カレンダー
-- Kanji: 東 西 南 北
+- Words 1: カレー、そば、塩（しお）、砂糖（さとう）、しょうゆ、牛乳（ぎゅうにゅう）
+- Words 2: ラジオカセット、ラジカセ、テープ、テープレコーダー、レコード、フィルム、カレンダー
 - Grammar: `to-omou`: Plain form と おもいます／いいます (I think that / say that)
+
+### 42. Directions and guesses
+
+`ja-en:n5:directions`
+
+- Words 1: 北（きた）、南（みなみ）、東（ひがし）、西（にし）、角（かど）、まっすぐ、たて
+- Words 2: 降りる（おりる）、着く（つく）、渡る（わたる）、曲る（まがる）、登る（のぼる）、止まる（とまる）、走る（はしる）
+- Kanji: 東 西 南 北
 - Grammar: `deshou`: Sentence でしょう (probably)
