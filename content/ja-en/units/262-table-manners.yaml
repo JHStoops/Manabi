@@ -1,0 +1,791 @@
+# N1 unit 10 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:table-manners
+section: ja-en:n1-1
+title: At the table
+status: published
+lessons:
+  - key: ja-en:n1:table-manners:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:主食:しゅしょく
+      - ja:word:味覚:みかく
+      - ja:word:味わい:あじわい
+      - ja:word:渋い:しぶい
+      - ja:word:甘口:あまくち
+      - ja:word:生臭い:なまぐさい
+      - ja:word:香辛料:こうしんりょう
+      - ja:word:酪農:らくのう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 誠実
+              match: sincere
+              item: ja:word:誠実:せいじつ
+            - term: 勤勉
+              match: hardworking
+              item: ja:word:勤勉:きんべん
+            - term: 温和
+              match: mild, gentle
+              item: ja:word:温和:おんわ
+            - term: 寛容
+              match: tolerant
+              item: ja:word:寛容:かんよう
+            - term: 善良
+              match: good-hearted
+              item: ja:word:善良:ぜんりょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無邪気
+              match: innocent, childlike
+              item: ja:word:無邪気:むじゃき
+            - term: 気軽
+              match: casual, light-hearted
+              item: ja:word:気軽:きがる
+            - term: 気楽
+              match: carefree
+              item: ja:word:気楽:きらく
+            - term: 明朗
+              match: bright and cheerful
+              item: ja:word:明朗:めいろう
+            - term: 勇敢
+              match: brave
+              item: ja:word:勇敢:ゆうかん
+  - key: ja-en:n1:table-manners:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:はちみつ:はちみつ
+      - ja:word:蜜:みつ
+      - ja:word:粥:かゆ
+      - ja:word:梅干:うめぼし
+      - ja:word:炒める:いためる
+      - ja:word:定食:ていしょく
+      - ja:word:給食:きゅうしょく
+      - ja:word:昼飯:ひるめし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 几帳面
+              match: methodical, precise
+              item: ja:word:几帳面:きちょうめん
+            - term: 生真面目
+              match: overly serious
+              item: ja:word:生真面目:きまじめ
+            - term: 弾力
+              match: elasticity
+              item: ja:word:弾力:だんりょく
+            - term: 気立て
+              match: disposition
+              item: ja:word:気立て:きだて
+            - term: 気品
+              match: grace, dignity
+              item: ja:word:気品:きひん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大胆
+              match: bold
+              item: ja:word:大胆:だいたん
+            - term: 人柄
+              match: personality
+              item: ja:word:人柄:ひとがら
+            - term: 人格
+              match: character, personhood
+              item: ja:word:人格:じんかく
+            - term: 世代
+              match: generation
+              item: ja:word:世代:せだい
+            - term: 年長
+              match: senior, older
+              item: ja:word:年長:ねんちょう
+  - key: ja-en:n1:table-manners:kanji-1
+    type: kanji
+    title: Kanji 酪 渋 梅 臭 翼 旭
+    status: published
+    items:
+      - ja:kanji:酪
+      - ja:kanji:渋
+      - ja:kanji:梅
+      - ja:kanji:臭
+      - ja:kanji:翼
+      - ja:kanji:旭
+  - key: ja-en:n1:table-manners:katagata
+    type: grammar
+    title: 'On a polite visit: かたがた'
+    status: published
+    items:
+      - ja:grammar:katagata
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I visited my teacher, also to thank them.”?
+          options:
+            - text: お礼かたがた、先生を訪ねた。
+            - text: お礼のかたがた、先生を訪ねた。
+            - text: お礼をかたがた、先生を訪ねた。
+            - text: お礼なかたがた、先生を訪ねた。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am calling you, also to report to you.”?
+          options:
+            - text: ご報告がちに、お電話しました。
+            - text: ご報告かたがた、お電話しました。
+            - text: ご報告ずくめで、お電話しました。
+            - text: ご報告どころか、お電話しました。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 昼寝かたがた、うかがいました。
+            - text: けんかかたがた、うかがいました。
+            - text: ごあいさつかたがた、うかがいました。
+            - text: 雨かたがた、うかがいました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お見舞いかたがた、彼に会ってきた。」mean?
+          options:
+            - text: I went to see them, also to ask after their health.
+            - text: I was ill, so I could not see them.
+            - text: I saw them instead of going to the hospital.
+            - text: They came to see me when I was ill.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ごあいさつかたがた、お願いにうかがいました。」mean?
+          options:
+            - text: I have come to say goodbye and not to ask anything.
+            - text: I asked them to greet you.
+            - text: I have come to pay my respects and also to ask a favor.
+            - text: I will come if you greet me first.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「散歩がてら、パンを買ってきた。」mean?
+          options:
+            - text: I walked because there was no bread.
+            - text: I bought bread and ate it at home.
+            - text: I took a walk and bought bread on the way.
+            - text: I will take a walk after I eat bread.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does かたがた say?
+          options:
+            - text: Two people act together.
+            - text: One thing follows at once.
+            - text: One action serves two purposes.
+            - text: Nothing can be done.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What kind of word goes before it?
+          options:
+            - text: a verb in the て-form
+            - text: an adjective
+            - text: a noun of a polite visit, such as お礼
+            - text: a number
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is がてら different?
+          options:
+            - text: It is more formal.
+            - text: It is casual, for walks and shopping.
+            - text: It is only for letters.
+            - text: It means “instead of”.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You bring a gift to your new neighbors. What do you say?
+          options:
+            - text: ごあいさつかたがたうかがいました。
+            - text: ごあいさつまみれでうかがいました。
+            - text: ごあいさつときたらうかがいました。
+            - text: ごあいさつくせにうかがいました。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I went to see my uncle, also to thank him. (use お礼)
+          before: ''
+          after: かたがた、おじを訪ねた。
+          accept:
+            - text: お礼
+            - text: おれい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I went to the hospital to see them, and also to talk about work.
+          before: お見舞い
+          after: 、仕事の話をしに行った。
+          accept:
+            - text: かたがた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will visit you, also to report. (use 報告)
+          before: ご
+          after: かたがた、うかがいます。
+          accept:
+            - text: 報告
+            - text: ほうこく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wrote a letter, also to thank them.
+          before: お礼
+          after: 、手紙を書いた。
+          accept:
+            - text: かたがた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I went to the new office, also to say hello. (use あいさつ)
+          before: ご
+          after: かたがた、新しい会社に行った。
+          accept:
+            - text: あいさつ
+            - text: 挨拶
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I went to see the sick teacher, and took flowers. (use お見舞い)
+          before: ''
+          after: かたがた、花を持っていった。
+          accept:
+            - text: お見舞い
+            - text: おみまい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I took a walk and posted the letter.
+          before: 散歩
+          after: 、手紙を出してきた。
+          accept:
+            - text: がてら
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am writing also to tell you of our move. (use お知らせ)
+          before: 引っ越しの
+          after: かたがた、お手紙を書きました。
+          accept:
+            - text: お知らせ
+            - text: おしらせ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I visited my teacher, also to thank them.
+          answer:
+            text: お礼かたがた先生の家を訪ねた。
+            tiles:
+              - surface: お礼
+                base: お礼
+                reading: おれい
+                item: ja:word:お礼:おれい
+              - surface: かたがた
+                base: かたがた
+                reading: かたがた
+                item: ja:word:方々:かたがた
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 訪ねた
+                base: 訪ねる
+                reading: たずねた
+                item: ja:word:訪ねる:たずねる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I called them, also to report.
+          answer:
+            text: 報告かたがた電話をした。
+            tiles:
+              - surface: 報告
+                base: 報告
+                reading: ほうこく
+                item: ja:word:報告:ほうこく
+              - surface: かたがた
+                base: かたがた
+                reading: かたがた
+                item: ja:word:方々:かたがた
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I went to see my friend in hospital, and took a book.
+          answer:
+            text: お見舞いかたがた本を持っていった。
+            tiles:
+              - surface: お見舞い
+                base: お見舞い
+                reading: おみまい
+                item: ja:word:お見舞い:おみまい
+              - surface: かたがた
+                base: かたがた
+                reading: かたがた
+                item: ja:word:方々:かたがた
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 持っていった
+                base: 持つ
+                reading: もっていった
+                item: ja:word:持つ:もつ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I wrote them a letter, also to thank them.
+          answer:
+            text: お礼かたがた手紙を書いた。
+            tiles:
+              - surface: お礼
+                base: お礼
+                reading: おれい
+                item: ja:word:お礼:おれい
+              - surface: かたがた
+                base: かたがた
+                reading: かたがた
+                item: ja:word:方々:かたがた
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I went to see them, also to ask after their health.
+          answer:
+            text: お見舞いかたがた彼に会いに行った。
+            tiles:
+              - surface: お見舞い
+                base: お見舞い
+                reading: おみまい
+                item: ja:word:お見舞い:おみまい
+              - surface: かたがた
+                base: かたがた
+                reading: かたがた
+                item: ja:word:方々:かたがた
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会い
+                base: 会う
+                reading: あい
+                item: ja:word:会う:あう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:table-manners:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:膳:ぜん
+      - ja:word:杯:さかずき
+      - ja:word:デザート:デザート
+      - ja:word:ゼリー:ゼリー
+      - ja:word:ライス:ライス
+      - ja:word:カクテル:カクテル
+      - ja:word:ナプキン:ナプキン
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 情け深い
+              match: compassionate
+              item: ja:word:情け深い:なさけぶかい
+            - term: 清らか
+              match: pure
+              item: ja:word:清らか:きよらか
+            - term: 忠実
+              match: faithful
+              item: ja:word:忠実:ちゅうじつ
+            - term: 賢明
+              match: wise
+              item: ja:word:賢明:けんめい
+            - term: 自立
+              match: independence
+              item: ja:word:自立:じりつ
+  - key: ja-en:n1:table-manners:kanji-2
+    type: kanji
+    title: Kanji 洞 慈 樺 褐 銑
+    status: published
+    items:
+      - ja:kanji:洞
+      - ja:kanji:慈
+      - ja:kanji:樺
+      - ja:kanji:褐
+      - ja:kanji:銑
+  - key: ja-en:n1:table-manners:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:table-manners:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 刺繍
+              match: embroidery
+              item: ja:word:刺繍:ししゅう
+            - term: 織る
+              match: to weave
+              item: ja:word:織る:おる
+            - term: 織物
+              match: woven cloth
+              item: ja:word:織物:おりもの
+            - term: 繊維
+              match: fiber
+              item: ja:word:繊維:せんい
+            - term: 化繊
+              match: synthetic fiber
+              item: ja:word:化繊:かせん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「渋いお茶」taste like?
+          options:
+            - text: sweet as honey
+            - text: bitter and dry in the mouth
+            - text: salty
+            - text: like fish
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do schoolchildren eat at noon at school?
+          options:
+            - text: 給食
+            - text: 香辛料
+            - text: カクテル
+            - text: 蜜
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 紡績
+              match: spinning (thread)
+              item: ja:word:紡績:ぼうせき
+            - term: 染める
+              match: to dye
+              item: ja:word:染める:そめる
+            - term: 染まる
+              match: to be dyed
+              item: ja:word:染まる:そまる
+            - term: ほころびる
+              match: to come apart at the seams
+              item: ja:word:ほころびる:ほころびる
+            - term: 繕う
+              match: to mend
+              item: ja:word:繕う:つくろう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a dessert?
+          options:
+            - text: ゼリー
+            - text: 梅干
+            - text: 粥
+            - text: 主食
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I stir-fried the vegetables. (use 炒める)
+          before: 野菜を
+          after: 。
+          accept:
+            - text: 炒めた
+            - text: いためた
+            - text: 炒めました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 布巾
+              match: dishcloth
+              item: ja:word:布巾:ふきん
+            - term: 刺
+              match: thorn, splinter
+              item: ja:word:刺:とげ
+            - term: 縮まる
+              match: to be shortened
+              item: ja:word:縮まる:ちぢまる
+            - term: シック
+              match: chic
+              item: ja:word:シック:シック
+            - term: エレガント
+              match: elegant
+              item: ja:word:エレガント:エレガント
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Rice is the staple food of Japan. (use 主食)
+          before: 日本の
+          after: は米だ。
+          accept:
+            - text: 主食
+            - text: しゅしょく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I visited my teacher, also to thank them.
+          before: お礼
+          after: 、先生を訪ねた。
+          accept:
+            - text: かたがた
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: デザイン
+              match: design
+              item: ja:word:デザイン:デザイン
+            - term: デコレーション
+              match: decoration
+              item: ja:word:デコレーション:デコレーション
+            - term: 洒落る
+              match: to be stylish, to joke
+              item: ja:word:洒落る:しゃれる
+            - term: バッジ
+              match: badge
+              item: ja:word:バッジ:バッジ
+            - term: 覆面
+              match: mask
+              item: ja:word:覆面:ふくめん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will have the set meal. (use 定食)
+          before: 昼は
+          after: にします。
+          accept:
+            - text: 定食
+            - text: ていしょく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I ate rice porridge because I had a cold.
+          answer:
+            text: 風邪をひいたので粥を食べた。
+            tiles:
+              - surface: 風邪
+                base: 風邪
+                reading: かぜ
+                item: ja:word:風邪:かぜ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ひいた
+                base: ひく
+                reading: ひいた
+                item: ja:word:引く:ひく
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: 粥
+                base: 粥
+                reading: かゆ
+                item: ja:word:粥:かゆ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べた
+                base: 食べる
+                reading: たべた
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 制服
+              match: uniform
+              item: ja:word:制服:せいふく
+            - term: 軍服
+              match: military uniform
+              item: ja:word:軍服:ぐんぷく
+            - term: 衣類
+              match: clothing
+              item: ja:word:衣類:いるい
+            - term: 衣料
+              match: clothes (as goods)
+              item: ja:word:衣料:いりょう
+            - term: 衣装
+              match: costume
+              item: ja:word:衣装:いしょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I like tea with honey.
+          answer:
+            text: はちみつを入れたお茶が好きだ。
+            tiles:
+              - surface: はちみつ
+                base: はちみつ
+                reading: はちみつ
+                item: ja:word:はちみつ:はちみつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 入れた
+                base: 入れる
+                reading: いれた
+                item: ja:word:入れる:いれる
+              - surface: お茶
+                base: お茶
+                reading: おちゃ
+                item: ja:word:お茶:おちゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “sense of taste”?
+          answerLanguage: target
+          accept:
+            - text: 味覚
+            - text: みかく

@@ -1,0 +1,1113 @@
+# N1 unit 12 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:the-old-house
+section: ja-en:n1-1
+title: The old house
+status: published
+lessons:
+  - key: ja-en:n1:the-old-house:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:屋敷:やしき
+      - ja:word:縁側:えんがわ
+      - ja:word:軒並み:のきなみ
+      - ja:word:扉:とびら
+      - ja:word:戸締まり:とじまり
+      - ja:word:蔵:くら
+      - ja:word:こたつ:こたつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 眉
+              match: eyebrow
+              item: ja:word:眉:まゆ
+            - term: 顎
+              match: chin, jaw
+              item: ja:word:顎:あご
+            - term: まばたき
+              match: blink
+              item: ja:word:まばたき:まばたき
+            - term: つぶる
+              match: to shut (one's eyes)
+              item: ja:word:つぶる:つぶる
+            - term: ほっぺた
+              match: cheek
+              item: ja:word:ほっぺた:ほっぺた
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 丈
+              match: height, length
+              item: ja:word:丈:たけ
+            - term: 微笑
+              match: smile
+              item: ja:word:微笑:びしょう
+            - term: 口ずさむ
+              match: to hum
+              item: ja:word:口ずさむ:くちずさむ
+            - term: つぶやく
+              match: to mutter
+              item: ja:word:つぶやく:つぶやく
+            - term: ちらっと
+              match: at a glance
+              item: ja:word:ちらっと:ちらっと
+  - key: ja-en:n1:the-old-house:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:浴室:よくしつ
+      - ja:word:風車:かざぐるま
+      - ja:word:藁:わら
+      - ja:word:杖:つえ
+      - ja:word:壇:だん
+      - ja:word:片付け:かたづけ
+      - ja:word:据え付ける:すえつける
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しわ
+              match: wrinkle
+              item: ja:word:しわ:しわ
+            - term: 左利き
+              match: left-handed
+              item: ja:word:左利き:ひだりきき
+            - term: なめる
+              match: to lick
+              item: ja:word:なめる:なめる
+            - term: にきび
+              match: pimple
+              item: ja:word:にきび:にきび
+            - term: 垢
+              match: dirt, grime
+              item: ja:word:垢:あか
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 身振り
+              match: gesture
+              item: ja:word:身振り:みぶり
+            - term: 眼球
+              match: eyeball
+              item: ja:word:眼球:がんきゅう
+            - term: 胴
+              match: torso
+              item: ja:word:胴:どう
+            - term: 怠慢
+              match: negligence
+              item: ja:word:怠慢:たいまん
+            - term: 臆病
+              match: cowardly, timid
+              item: ja:word:臆病:おくびょう
+  - key: ja-en:n1:the-old-house:kanji-1
+    type: kanji
+    title: Kanji 邸 据 壇 扉 締 敷
+    status: published
+    items:
+      - ja:kanji:邸
+      - ja:kanji:据
+      - ja:kanji:壇
+      - ja:kanji:扉
+      - ja:kanji:締
+      - ja:kanji:敷
+  - key: ja-en:n1:the-old-house:nari-nari
+    type: grammar
+    title: 'One or the other: なり〜なり'
+    status: published
+    items:
+      - ja:grammar:nari-nari
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please call or write a letter, or something.”?
+          options:
+            - text: 電話してなり手紙を書いてなりしてください。
+            - text: 電話しなり手紙を書きなりしてください。
+            - text: 電話するなり手紙を書くなりしてください。
+            - text: 電話したなり手紙を書いたなりしてください。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You should talk to a teacher, or your parents, or someone.”?
+          options:
+            - text: 先生なり親なりに相談した方がいい。
+            - text: 先生のなり親のなりに相談した方がいい。
+            - text: 先生だり親だりに相談した方がいい。
+            - text: 先生といい親といいに相談した方がいい。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 休むなり帰るなりしなさい。
+            - text: 昨日は休むなり帰るなりした。
+            - text: 毎日休むなり帰るなりしていた。
+            - text: 休むなり帰るなりしたことがある。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「煮るなり焼くなり、好きにしてください。」mean?
+          options:
+            - text: Boil it first and then fry it.
+            - text: Boil it or fry it, do as you like.
+            - text: Do not boil it or fry it.
+            - text: It was boiled and fried.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「地図を見るなり人に聞くなりして、来てください。」mean?
+          options:
+            - text: Look at a map as soon as you ask someone.
+            - text: Look at a map or ask someone, and come.
+            - text: Come without a map.
+            - text: Someone will show you a map.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「大なり小なり」mean?
+          options:
+            - text: big or not at all
+            - text: neither big nor small
+            - text: more or less
+            - text: only the small one
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What usually follows なり〜なり?
+          options:
+            - text: a fact in the past
+            - text: a question about time
+            - text: a surprise
+            - text: a request or advice
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Why should you be careful with a superior?
+          options:
+            - text: It sounds like a child.
+            - text: They will not understand it.
+            - text: It can sound careless.
+            - text: It is only for letters.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「帰るなり寝た」different?
+          options:
+            - text: There, なり means “or”.
+            - text: There, なり means “about”.
+            - text: It is the same.
+            - text: There, なり means “the moment that”.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend has a fever at work. What do you say?
+          options:
+            - text: 帰ってみせ病院に行ってみせた方がいいよ。
+            - text: 帰るだの病院に行くだのした方がいいよ。
+            - text: 帰るといい病院に行くといいした方がいいよ。
+            - text: 帰るなり病院に行くなりした方がいいよ。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please call me or send an e-mail. (use 電話する)
+          before: ''
+          after: なりメールを送るなりしてください。
+          accept:
+            - text: 電話する
+            - text: でんわする
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You had better throw it away or sell it. (use 売る)
+          before: 捨てるなり
+          after: なりした方がいい。
+          accept:
+            - text: 売る
+            - text: うる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Ask a doctor or a nurse.
+          before: 医者なり看護師
+          after: に聞いてください。
+          accept:
+            - text: なり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Look it up in a dictionary or ask someone. (use 調べる)
+          before: 辞書で
+          after: なり人に聞くなりしなさい。
+          accept:
+            - text: 調べる
+            - text: しらべる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Drink water or something.
+          before: 水
+          after: 飲んだらどうですか。
+          accept:
+            - text: なり
+            - text: なりと
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Go by bus or by taxi.
+          before: バスなりタクシーなり
+          after: 行ってください。
+          accept:
+            - text: で
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Sing or dance, enjoy yourself. (use 踊る)
+          before: 歌うなり
+          after: なり、楽しんでください。
+          accept:
+            - text: 踊る
+            - text: おどる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If you are tired, sit down or lie down. (use 座る)
+          before: 疲れたら、
+          after: なり横になるなりしてください。
+          accept:
+            - text: 座る
+            - text: すわる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Call me or write to me, please.
+          answer:
+            text: 電話するなり手紙を書くなりしてください。
+            tiles:
+              - surface: 電話する
+                base: 電話する
+                reading: でんわする
+                item: ja:word:電話:でんわ
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書く
+                base: 書く
+                reading: かく
+                item: ja:word:書く:かく
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Ask your father or your mother.
+          answer:
+            text: 父なり母なりに聞きなさい。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 聞きなさい
+                base: 聞く
+                reading: ききなさい
+                item: ja:word:聞く:きく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You should eat something or sleep.
+          answer:
+            text: 食べるなり寝るなりした方がいい。
+            tiles:
+              - surface: 食べる
+                base: 食べる
+                reading: たべる
+                item: ja:word:食べる:たべる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: 方
+                base: 方
+                reading: ほう
+                item: ja:word:方:かた
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Rest or go home, please.
+          answer:
+            text: 休むなり帰るなりしてください。
+            tiles:
+              - surface: 休む
+                base: 休む
+                reading: やすむ
+                item: ja:word:休む:やすむ
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 帰る
+                base: 帰る
+                reading: かえる
+                item: ja:word:帰る:かえる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Give it to someone or throw it away.
+          answer:
+            text: 人にあげるなり捨てるなりしなさい。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: あげる
+                base: あげる
+                reading: あげる
+                item: ja:word:上げる:あげる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 捨てる
+                base: 捨てる
+                reading: すてる
+                item: ja:word:捨てる:すてる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: しなさい
+                base: する
+                reading: しなさい
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:the-old-house:makuru
+    type: grammar
+    title: 'Like mad: まくる'
+    status: published
+    items:
+      - ja:grammar:makuru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday I ate and ate.”?
+          options:
+            - text: 昨日は食べてまくった。
+            - text: 昨日は食べるまくった。
+            - text: 昨日は食べまくった。
+            - text: 昨日は食べたまくった。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They talked like mad all night.”?
+          options:
+            - text: 彼は一晩中しゃべりかけた。
+            - text: 彼は一晩中しゃべりまくった。
+            - text: 彼は一晩中しゃべりかねた。
+            - text: 彼は一晩中しゃべりえた。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I solved problem after problem before the exam.”?
+          options:
+            - text: 試験の前に問題を解くまくった。
+            - text: 試験の前に問題を解きまくった。
+            - text: 試験の前に問題を解きがちだった。
+            - text: 試験の前に問題を解きかけた。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「妹は買いまくっている。」mean?
+          options:
+            - text: My younger sister cannot buy anything.
+            - text: My younger sister is buying one thing after another.
+            - text: My younger sister forgot to buy it.
+            - text: My younger sister has begun to buy it.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「走りまくったので、足が痛い。」mean?
+          options:
+            - text: My legs hurt, so I did not run.
+            - text: I ran a little, and my legs hurt.
+            - text: My legs hurt because I ran so much.
+            - text: I will run until my legs hurt.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「そでをまくる」mean?
+          options:
+            - text: to roll up one's sleeves
+            - text: to wash one's sleeves
+            - text: to cut off one's sleeves
+            - text: to hold someone's sleeve
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What form goes before まくる?
+          options:
+            - text: the verb stem
+            - text: the て-form
+            - text: the dictionary form
+            - text: the た-form
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: formal
+            - text: like a law
+            - text: very humble
+            - text: casual
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is 食べすぎた different?
+          options:
+            - text: It says that the food was bad.
+            - text: It says that one ate nothing.
+            - text: It is more casual.
+            - text: It says that the amount was too much.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend wrote e-mails all day. What do you say?
+          options:
+            - text: メールを書きっこないね。
+            - text: メールを書きかねたね。
+            - text: メールを書きがたいね。
+            - text: メールを書きまくったね。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I sang and sang at the party. (use 歌う)
+          before: パーティーで
+          after: まくった。
+          accept:
+            - text: 歌い
+            - text: うたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They worked like mad when they were young. (use 働く)
+          before: 若い時は
+          after: まくった。
+          accept:
+            - text: 働き
+            - text: はたらき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We drank and drank last night. (use 飲む)
+          before: 昨夜は
+          after: まくった。
+          accept:
+            - text: 飲み
+            - text: のみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I took photo after photo on the trip. (use 撮る)
+          before: 旅行で写真を
+          after: まくった。
+          accept:
+            - text: 撮り
+            - text: とり
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The baby cried and cried.
+          before: 赤ん坊が泣き
+          after: 。
+          accept:
+            - text: まくった
+            - text: まくりました
+            - text: まくっていた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They ran and ran to escape. (use 逃げる)
+          before: 警察から
+          after: まくった。
+          accept:
+            - text: 逃げ
+            - text: にげ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I read book after book in the summer holidays. (use 読む)
+          before: 夏休みに本を
+          after: まくった。
+          accept:
+            - text: 読み
+            - text: よみ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I slept and slept on Sunday. (use 寝る)
+          before: 日曜日は
+          after: まくった。
+          accept:
+            - text: 寝
+            - text: ね
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I bought one thing after another at the sale.
+          answer:
+            text: 安いので買いまくった。
+            tiles:
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: 買いまくった
+                base: 買う
+                reading: かいまくった
+                item: ja:word:買う:かう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They lost game after game.
+          answer:
+            text: あのチームは負けまくっている。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: チーム
+                base: チーム
+                reading: ちーむ
+                item: ja:word:チーム:チーム
+              - surface: は
+                base: は
+                reading: は
+              - surface: 負けまくっている
+                base: 負ける
+                reading: まけまくっている
+                item: ja:word:負ける:まける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I ate and ate on the trip.
+          answer:
+            text: 旅行でおいしい物を食べまくった。
+            tiles:
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: で
+                base: で
+                reading: で
+              - surface: おいしい
+                base: おいしい
+                reading: おいしい
+                item: ja:word:おいしい:おいしい
+              - surface: 物
+                base: 物
+                reading: もの
+                item: ja:word:物:もの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べまくった
+                base: 食べる
+                reading: たべまくった
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I walked and walked around the town.
+          answer:
+            text: 町を歩きまくった。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 歩きまくった
+                base: 歩く
+                reading: あるきまくった
+                item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They wrote and wrote until morning.
+          answer:
+            text: 朝まで書きまくった。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 書きまくった
+                base: 書く
+                reading: かきまくった
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n1:the-old-house:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:備え付ける:そなえつける
+      - ja:word:夜具:やぐ
+      - ja:word:骨董品:こっとうひん
+      - ja:word:宮殿:きゅうでん
+      - ja:word:邸宅:ていたく
+      - ja:word:タイル:タイル
+      - ja:word:カーペット:カーペット
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 裸足
+              match: barefoot
+              item: ja:word:裸足:はだし
+            - term: 手のひら
+              match: palm
+              item: ja:word:手のひら:てのひら
+            - term: かかと
+              match: heel
+              item: ja:word:かかと:かかと
+            - term: 股
+              match: crotch
+              item: ja:word:股:また
+            - term: 腿
+              match: thigh
+              item: ja:word:腿:もも
+  - key: ja-en:n1:the-old-house:kanji-2
+    type: kanji
+    title: Kanji 殴 伐 姻 綜 伶
+    status: published
+    items:
+      - ja:kanji:殴
+      - ja:kanji:伐
+      - ja:kanji:姻
+      - ja:kanji:綜
+      - ja:kanji:伶
+  - key: ja-en:n1:the-old-house:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:the-old-house:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 調理
+              match: cooking
+              item: ja:word:調理:ちょうり
+            - term: 練る
+              match: to knead
+              item: ja:word:練る:ねる
+            - term: すくう
+              match: to scoop
+              item: ja:word:すくう:すくう
+            - term: 冷蔵
+              match: refrigeration
+              item: ja:word:冷蔵:れいぞう
+            - term: 焦げ茶
+              match: dark brown
+              item: ja:word:焦げ茶:こげちゃ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「戸締まりをする」mean?
+          options:
+            - text: to open the shop
+            - text: to clean the door
+            - text: to lock up the house
+            - text: to move house
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: How do you keep warm in winter at home?
+          options:
+            - text: 風車
+            - text: こたつ
+            - text: 藁
+            - text: 骨董品
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: とろける
+              match: to melt (in the mouth)
+              item: ja:word:とろける:とろける
+            - term: 加味
+              match: seasoning, adding
+              item: ja:word:加味:かみ
+            - term: きのこ
+              match: mushroom
+              item: ja:word:きのこ:きのこ
+            - term: レバー
+              match: liver
+              item: ja:word:レバー:レバー
+            - term: レンジ
+              match: stove, microwave
+              item: ja:word:レンジ:レンジ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does an old person lean on?
+          options:
+            - text: 扉
+            - text: 壇
+            - text: 杖
+            - text: タイル
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please call or write a letter. (use 書く)
+          before: 電話するなり手紙を
+          after: なりしてください。
+          accept:
+            - text: 書く
+            - text: かく
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ポット
+              match: pot, thermos
+              item: ja:word:ポット:ポット
+            - term: ストロー
+              match: (drinking) straw
+              item: ja:word:ストロー:ストロー
+            - term: たき火
+              match: bonfire
+              item: ja:word:たき火:たきび
+            - term: 煙る
+              match: to be smoky
+              item: ja:word:煙る:けむる
+            - term: 煙たい
+              match: smoky, awkward to be with
+              item: ja:word:煙たい:けむたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I ate and ate. (use 食べる)
+          before: ''
+          after: まくった。
+          accept:
+            - text: 食べ
+            - text: たべ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They live in a big mansion. (use 屋敷)
+          before: 大きな
+          after: に住んでいる。
+          accept:
+            - text: 屋敷
+            - text: やしき
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 緑茶
+              match: green tea
+              item: ja:word:緑茶:りょくちゃ
+            - term: 器
+              match: container, vessel
+              item: ja:word:器:うつわ
+            - term: 茶の湯
+              match: tea ceremony
+              item: ja:word:茶の湯:ちゃのゆ
+            - term: 茶の間
+              match: living room
+              item: ja:word:茶の間:ちゃのま
+            - term: 喫茶
+              match: tea drinking
+              item: ja:word:喫茶:きっさ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They installed a new machine. (use 据え付ける)
+          before: 新しい機械を
+          after: 。
+          accept:
+            - text: 据え付けた
+            - text: すえつけた
+            - text: 据え付けました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cat is sleeping on the veranda.
+          answer:
+            text: 縁側で猫が寝ている。
+            tiles:
+              - surface: 縁側
+                base: 縁側
+                reading: えんがわ
+                item: ja:word:縁側:えんがわ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 寝ている
+                base: 寝る
+                reading: ねている
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飲み込む
+              match: to swallow
+              item: ja:word:飲み込む:のみこむ
+            - term: ばい菌
+              match: germ
+              item: ja:word:ばい菌:ばいきん
+            - term: 熱湯
+              match: boiling water
+              item: ja:word:熱湯:ねっとう
+            - term: 生ぬるい
+              match: lukewarm
+              item: ja:word:生ぬるい:なまぬるい
+            - term: ちりとり
+              match: dustpan
+              item: ja:word:ちりとり:ちりとり
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The door opened slowly.
+          answer:
+            text: 扉がゆっくり開いた。
+            tiles:
+              - surface: 扉
+                base: 扉
+                reading: とびら
+                item: ja:word:扉:とびら
+              - surface: が
+                base: が
+                reading: が
+              - surface: ゆっくり
+                base: ゆっくり
+                reading: ゆっくり
+                item: ja:word:ゆっくり:ゆっくり
+              - surface: 開いた
+                base: 開く
+                reading: ひらいた
+                item: ja:word:開く:あく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “palace”?
+          answerLanguage: target
+          accept:
+            - text: 宮殿
+            - text: きゅうでん

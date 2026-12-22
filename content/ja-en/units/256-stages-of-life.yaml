@@ -1,0 +1,1168 @@
+# N1 unit 4 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:stages-of-life
+section: ja-en:n1-1
+title: Stages of life
+status: published
+lessons:
+  - key: ja-en:n1:stages-of-life:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:世代:せだい
+      - ja:word:年長:ねんちょう
+      - ja:word:年頃:としごろ
+      - ja:word:同い年:おないどし
+      - ja:word:青春:せいしゅん
+      - ja:word:成年:せいねん
+      - ja:word:還暦:かんれき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いろんな
+              match: various
+              item: ja:word:いろんな:いろんな
+            - term: こういう
+              match: this kind of
+              item: ja:word:こういう:こういう
+            - term: やつ
+              match: guy, thing
+              item: ja:word:やつ:やつ
+            - term: 使い方
+              match: way of using
+              item: ja:word:使い方:つかいかた
+            - term: 持ち主
+              match: owner
+              item: ja:word:持ち主:もちぬし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 言いつける
+              match: to tell to do, to tell on
+              item: ja:word:言いつける:いいつける
+            - term: 教わる
+              match: to be taught
+              item: ja:word:教わる:おそわる
+            - term: 配る
+              match: to hand out
+              item: ja:word:配る:くばる
+            - term: 寄せる
+              match: to bring near
+              item: ja:word:寄せる:よせる
+            - term: よこす
+              match: to send (to me)
+              item: ja:word:よこす:よこす
+  - key: ja-en:n1:stages-of-life:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:老いる:おいる
+      - ja:word:老ける:ふける
+      - ja:word:老衰:ろうすい
+      - ja:word:隠居:いんきょ
+      - ja:word:故人:こじん
+      - ja:word:葬る:ほうむる
+      - ja:word:介護:かいご
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 興味深い
+              match: very interesting
+              item: ja:word:興味深い:きょうみぶかい
+            - term: 別々
+              match: separate
+              item: ja:word:別々:べつべつ
+            - term: おねがいします
+              match: please
+              item: ja:word:おねがいします:おねがいします
+            - term: ごちそうさま
+              match: thank you for the meal
+              item: ja:word:ごちそうさま:ごちそうさま
+            - term: こちらこそ
+              match: it is I who should say so
+              item: ja:word:こちらこそ:こちらこそ
+  - key: ja-en:n1:stages-of-life:kanji-1
+    type: kanji
+    title: Kanji 還 衰 護 故 葬 隠
+    status: published
+    items:
+      - ja:kanji:還
+      - ja:kanji:衰
+      - ja:kanji:護
+      - ja:kanji:故
+      - ja:kanji:葬
+      - ja:kanji:隠
+  - key: ja-en:n1:stages-of-life:no-dano
+    type: grammar
+    title: 'This and that: だの〜だの'
+    status: published
+    items:
+      - ja:grammar:no-dano
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They complain that it is expensive and tastes bad.”?
+          options:
+            - text: 高いのだまずいのだと文句を言う。
+            - text: 高いともまずいともと文句を言う。
+            - text: 高いばかりまずいばかりと文句を言う。
+            - text: 高いだのまずいだのと文句を言う。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There are books, clothes and such in the room.”?
+          options:
+            - text: 部屋には本の服だのがある。
+            - text: 部屋には本だ服だのにある。
+            - text: 部屋には本のだ服のだがある。
+            - text: 部屋には本だの服だのがある。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They say that they will go, then that they will not.”?
+          options:
+            - text: 行こうだの行ってだのと言う。
+            - text: 行くだの行かないだのと言う。
+            - text: 行きだの行かだのと言う。
+            - text: 行くなり行かないなりと言う。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「頭が痛いだの眠いだのと言って、休む」mean?
+          options:
+            - text: to rest because of a bad headache only
+            - text: to sleep so as not to get a headache
+            - text: to stay home, saying “I have a headache”, “I am sleepy” and so on
+            - text: to say that one never rests
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「好きだの嫌いだの言わないで食べなさい。」mean?
+          options:
+            - text: Eat, and stop saying what you like and do not like.
+            - text: Eat only what you like.
+            - text: Say what you like before you eat.
+            - text: Do not eat what you do not like.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「野菜だの果物だのを買った。」mean?
+          options:
+            - text: I bought vegetables, fruit and such.
+            - text: I bought neither vegetables nor fruit.
+            - text: I bought vegetables instead of fruit.
+            - text: I sold vegetables and fruit.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What note does だの often add?
+          options:
+            - text: respect
+            - text: surprise at good luck
+            - text: a promise
+            - text: annoyance
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is neutral and more common?
+          options:
+            - text: とか
+            - text: だの
+            - text: くせに
+            - text: ものか
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does だの go?
+          options:
+            - text: only before the first example
+            - text: after each example
+            - text: only after the verb at the end
+            - text: before each example
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend always finds a reason not to run. What do you say?
+          options:
+            - text: 暑いだの寒いだのと言って、走らない。
+            - text: 暑いほど寒いほどと言って、走らない。
+            - text: 暑いうちに寒いうちにと言って、走らない。
+            - text: 暑い上に寒い上にと言って、走らない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They complain that it is hot, that it is cold and so on. (use 寒い)
+          before: 暑いだの
+          after: だのと文句を言う。
+          accept:
+            - text: 寒い
+            - text: さむい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They say that they have no money, no time and so on.
+          before: お金がないだの時間がない
+          after: と言う。
+          accept:
+            - text: だの
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I threw away old newspapers, magazines and such. (use 雑誌)
+          before: 古い新聞だの
+          after: だのを捨てた。
+          accept:
+            - text: 雑誌
+            - text: ざっし
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They say that they will quit, then that they will not. (use やめる)
+          before: ''
+          after: だのやめないだのと言っている。
+          accept:
+            - text: やめる
+            - text: 辞める
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They bought hats, shoes and such.
+          before: 帽子
+          after: 靴だのを買った。
+          accept:
+            - text: だの
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They are always saying that work is hard, boring and so on. (use つまらない)
+          before: 仕事がきついだの
+          after: だのと言う。
+          accept:
+            - text: つまらない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Do not say things like “I am tired”. (use 疲れた)
+          before: ''
+          after: だの眠いだのと言うな。
+          accept:
+            - text: 疲れた
+            - text: つかれた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The desk is full of pens, paper and such. (use 紙)
+          before: 机の上はペンだの
+          after: だのでいっぱいだ。
+          accept:
+            - text: 紙
+            - text: かみ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They always complain that it is far, narrow and so on.
+          answer:
+            text: 遠いだの狭いだのと文句を言う。
+            tiles:
+              - surface: 遠い
+                base: 遠い
+                reading: とおい
+                item: ja:word:遠い:とおい
+              - surface: だの
+                base: だの
+                reading: だの
+              - surface: 狭い
+                base: 狭い
+                reading: せまい
+                item: ja:word:狭い:せまい
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: の
+                base: の
+                reading: の
+              - surface: と
+                base: と
+                reading: と
+              - surface: 文句
+                base: 文句
+                reading: もんく
+                item: ja:word:文句:もんく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言う
+                base: 言う
+                reading: いう
+                item: ja:word:言う:いう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I got sweets, toys and such.
+          answer:
+            text: お菓子だのおもちゃだのをもらった。
+            tiles:
+              - surface: お菓子
+                base: お菓子
+                reading: おかし
+                item: ja:word:お菓子:おかし
+              - surface: だの
+                base: だの
+                reading: だの
+              - surface: おもちゃ
+                base: おもちゃ
+                reading: おもちゃ
+                item: ja:word:おもちゃ:おもちゃ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: の
+                base: の
+                reading: の
+              - surface: を
+                base: を
+                reading: を
+              - surface: もらった
+                base: もらう
+                reading: もらった
+                item: ja:word:もらう:もらう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They say that they like it, then that they hate it.
+          answer:
+            text: 好きだの嫌いだのと言っている。
+            tiles:
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: だの
+                base: だの
+                reading: だの
+              - surface: 嫌い
+                base: 嫌い
+                reading: きらい
+                item: ja:word:嫌い:きらい
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: の
+                base: の
+                reading: の
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言っている
+                base: 言う
+                reading: いっている
+                item: ja:word:言う:いう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They bought bread, eggs and such.
+          answer:
+            text: パンだの卵だのを買った。
+            tiles:
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: だの
+                base: だの
+                reading: だの
+              - surface: 卵
+                base: 卵
+                reading: たまご
+                item: ja:word:卵:たまご
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: の
+                base: の
+                reading: の
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They say that it is dear, cheap and so on.
+          answer:
+            text: 高いだの安いだのと言う。
+            tiles:
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: だの
+                base: だの
+                reading: だの
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: の
+                base: の
+                reading: の
+              - surface: と
+                base: と
+                reading: と
+              - surface: 言う
+                base: 言う
+                reading: いう
+                item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:stages-of-life:nari-as-soon
+    type: grammar
+    title: 'The moment that: なり'
+    status: published
+    items:
+      - ja:grammar:nari-as-soon
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They fell asleep the moment they got home.”?
+          options:
+            - text: 彼は帰ったなり寝てしまった。
+            - text: 彼は帰りなり寝てしまった。
+            - text: 彼は帰ってなり寝てしまった。
+            - text: 彼は帰るなり寝てしまった。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The child began to cry as soon as they saw their mother.”?
+          options:
+            - text: 子供は母を見るなら泣き出した。
+            - text: 子供は母を見るまで泣き出した。
+            - text: 子供は母を見るより泣き出した。
+            - text: 子供は母を見るなり泣き出した。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 私は座るなり話してください。
+            - text: 彼は座るなり話しましょう。
+            - text: 彼は座るなり話し始めた。
+            - text: 彼は座るなり話しなさい。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼女は電話を切るなり出ていった。」mean?
+          options:
+            - text: She went out the moment she hung up.
+            - text: She hung up because she had to go out.
+            - text: She went out without hanging up.
+            - text: She will go out if the phone rings.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は一口食べるなり、変な顔をした。」mean?
+          options:
+            - text: They ate it all and made no face.
+            - text: They made a face the moment they took a bite.
+            - text: They made a face, so I took a bite.
+            - text: They ate one mouthful at a time.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「会うなり、彼は怒り出した。」mean?
+          options:
+            - text: They were angry, so we did not meet.
+            - text: They got angry the moment we met.
+            - text: They got angry because we did not meet.
+            - text: We met so that they would not be angry.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What form goes before this なり?
+          options:
+            - text: the dictionary form
+            - text: the た-form
+            - text: the て-form
+            - text: the verb stem
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Who does the two actions?
+          options:
+            - text: always two different people
+            - text: the same person, not the speaker
+            - text: only the speaker
+            - text: nobody
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one takes the た-form?
+          options:
+            - text: なり
+            - text: とたんに
+            - text: 前に
+            - text: ために
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend came in and asked for water at once. How do you tell it?
+          options:
+            - text: 入ってくるくせに「水！」と言った。
+            - text: 入ってくるなり「水！」と言った。
+            - text: 入ってくるとおり「水！」と言った。
+            - text: 入ってくるかわりに「水！」と言った。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They began to laugh the moment they saw me. (use 見る)
+          before: 私の顔を
+          after: なり笑い出した。
+          accept:
+            - text: 見る
+            - text: みる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They fell down the moment they stood up.
+          before: 立ち上がる
+          after: 倒れた。
+          accept:
+            - text: なり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The child ran out the moment they ate. (use 食べ終わる)
+          before: 子供は
+          after: なり飛び出していった。
+          accept:
+            - text: 食べ終わる
+            - text: たべおわる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They cried the moment they read the letter. (use 読む)
+          before: 手紙を
+          after: なり泣き出した。
+          accept:
+            - text: 読む
+            - text: よむ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They went to bed the moment they got home. (use 帰る)
+          before: 家に
+          after: なり寝てしまった。
+          accept:
+            - text: 帰る
+            - text: かえる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They ran off the moment they heard it. (use 聞く)
+          before: それを
+          after: なり走っていった。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They opened the window the moment they came in. (use 入る)
+          before: 部屋に
+          after: なり窓を開けた。
+          accept:
+            - text: 入る
+            - text: はいる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They asked for money the moment we met. (use 会う)
+          before: ''
+          after: なりお金を貸してくれと言った。
+          accept:
+            - text: 会う
+            - text: あう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They went out the moment they got up.
+          answer:
+            text: 彼は起きるなり出かけていった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 起きる
+                base: 起きる
+                reading: おきる
+                item: ja:word:起きる:おきる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 出かけていった
+                base: 出かける
+                reading: でかけていった
+                item: ja:word:出かける:でかける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The child fell asleep the moment they got in the car.
+          answer:
+            text: 子供は車に乗るなり寝てしまった。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗る
+                base: 乗る
+                reading: のる
+                item: ja:word:乗る:のる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 寝てしまった
+                base: 寝る
+                reading: ねてしまった
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They shouted the moment they opened the door.
+          answer:
+            text: 彼はドアを開けるなり叫んだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ドア
+                base: ドア
+                reading: どあ
+                item: ja:word:ドア:ドア
+              - surface: を
+                base: を
+                reading: を
+              - surface: 開ける
+                base: 開ける
+                reading: あける
+                item: ja:word:開ける:あける
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 叫んだ
+                base: 叫ぶ
+                reading: さけんだ
+                item: ja:word:叫ぶ:さけぶ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They sat down at once when they arrived.
+          answer:
+            text: 彼は着くなりすぐ座った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 着く
+                base: 着く
+                reading: つく
+                item: ja:word:着く:つく
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: すぐ
+                base: すぐ
+                reading: すぐ
+                item: ja:word:すぐに:すぐに
+              - surface: 座った
+                base: 座る
+                reading: すわった
+                item: ja:word:座る:すわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They ran away the moment they saw the dog.
+          answer:
+            text: 彼は犬を見るなり逃げていった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見る
+                base: 見る
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: なり
+                base: なり
+                reading: なり
+              - surface: 逃げていった
+                base: 逃げる
+                reading: にげていった
+                item: ja:word:逃げる:にげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:stages-of-life:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:宿命:しゅくめい
+      - ja:word:運命:うんめい
+      - ja:word:生死:せいし
+      - ja:word:生身:なまみ
+      - ja:word:人体:じんたい
+      - ja:word:人情:にんじょう
+      - ja:word:余暇:よか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ええと
+              match: let me see
+              item: ja:word:ええと:ええと
+            - term: まあまあ
+              match: so-so
+              item: ja:word:まあまあ:まあまあ
+            - term: 毎度
+              match: every time
+              item: ja:word:毎度:まいど
+            - term: 呼びかける
+              match: to call out to
+              item: ja:word:呼びかける:よびかける
+            - term: 呼び出す
+              match: to call (someone) over
+              item: ja:word:呼び出す:よびだす
+  - key: ja-en:n1:stages-of-life:kanji-2
+    type: kanji
+    title: Kanji 暇 暦 寅 楼 裟
+    status: published
+    items:
+      - ja:kanji:暇
+      - ja:kanji:暦
+      - ja:kanji:寅
+      - ja:kanji:楼
+      - ja:kanji:裟
+  - key: ja-en:n1:stages-of-life:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:stages-of-life:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お産
+              match: childbirth
+              item: ja:word:お産:おさん
+            - term: 産む
+              match: to give birth to
+              item: ja:word:産む:うむ
+            - term: 出産
+              match: giving birth
+              item: ja:word:出産:しゅっさん
+            - term: 出生
+              match: birth (registered)
+              item: ja:word:出生:しゅっしょう
+            - term: 産休
+              match: maternity leave
+              item: ja:word:産休:さんきゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: How old is one at「還暦」?
+          options:
+            - text: twenty
+            - text: forty
+            - text: sixty
+            - text: a hundred
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「同い年」mean?
+          options:
+            - text: an old year
+            - text: the end of the year
+            - text: the same age
+            - text: a year older
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 産後
+              match: after childbirth
+              item: ja:word:産後:さんご
+            - term: 妊娠
+              match: pregnancy
+              item: ja:word:妊娠:にんしん
+            - term: 産婦人科
+              match: obstetrics and gynecology
+              item: ja:word:産婦人科:さんふじんか
+            - term: おむつ
+              match: diaper
+              item: ja:word:おむつ:おむつ
+            - term: 乳
+              match: milk, breast
+              item: ja:word:乳:ちち
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「余暇を楽しむ」mean?
+          options:
+            - text: to enjoy one's work
+            - text: to enjoy one's free time
+            - text: to look for a job
+            - text: to remember old times
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「老ける」mean?
+          options:
+            - text: to look older
+            - text: to get well
+            - text: to grow taller
+            - text: to become a child again
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 保育
+              match: childcare
+              item: ja:word:保育:ほいく
+            - term: 保母
+              match: nursery teacher (old word)
+              item: ja:word:保母:ほぼ
+            - term: 育ち
+              match: upbringing
+              item: ja:word:育ち:そだち
+            - term: 発育
+              match: (physical) growth
+              item: ja:word:発育:はついく
+            - term: しつけ
+              match: discipline, training
+              item: ja:word:しつけ:しつけ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I look after my mother, who needs nursing care. (use 介護)
+          before: 母の
+          after: をしている。
+          accept:
+            - text: 介護
+            - text: かいご
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They complain that it is hot, cold and so on.
+          before: 暑いだの寒い
+          after: と文句を言う。
+          accept:
+            - text: だの
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しつける
+              match: to train (a child)
+              item: ja:word:しつける:しつける
+            - term: 褒美
+              match: reward
+              item: ja:word:褒美:ほうび
+            - term: なつく
+              match: to become attached to
+              item: ja:word:なつく:なつく
+            - term: おだてる
+              match: to flatter
+              item: ja:word:おだてる:おだてる
+            - term: ねだる
+              match: to pester for
+              item: ja:word:ねだる:ねだる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They fell asleep the moment they got home. (use 帰る)
+          before: ''
+          after: なり寝てしまった。
+          accept:
+            - text: 帰る
+            - text: かえる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I think that it was fate that we met.
+          answer:
+            text: 会ったのは運命だと思う。
+            tiles:
+              - surface: 会った
+                base: 会う
+                reading: あった
+                item: ja:word:会う:あう
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 運命
+                base: 運命
+                reading: うんめい
+                item: ja:word:運命:うんめい
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 甘える
+              match: to act like a spoiled child
+              item: ja:word:甘える:あまえる
+            - term: 生まれつき
+              match: by nature, from birth
+              item: ja:word:生まれつき:うまれつき
+            - term: 肉親
+              match: blood relative
+              item: ja:word:肉親:にくしん
+            - term: 甥
+              match: nephew
+              item: ja:word:甥:おい
+            - term: 婿
+              match: son-in-law, groom
+              item: ja:word:婿:むこ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The young generation does not read newspapers.
+          answer:
+            text: 若い世代は新聞を読まない。
+            tiles:
+              - surface: 若い
+                base: 若い
+                reading: わかい
+                item: ja:word:若い:わかい
+              - surface: 世代
+                base: 世代
+                reading: せだい
+                item: ja:word:世代:せだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 新聞
+                base: 新聞
+                reading: しんぶん
+                item: ja:word:新聞:しんぶん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読まない
+                base: 読む
+                reading: よまない
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “youth” (the time of life)?
+          answerLanguage: target
+          accept:
+            - text: 青春
+            - text: せいしゅん

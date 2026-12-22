@@ -1,0 +1,767 @@
+# N1 unit 16 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:a-days-routine
+section: ja-en:n1-1
+title: One day at a time
+status: published
+lessons:
+  - key: ja-en:n1:a-days-routine:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:寝かせる:ねかせる
+      - ja:word:眠たい:ねむたい
+      - ja:word:いびき:いびき
+      - ja:word:目覚める:めざめる
+      - ja:word:日夜:にちや
+      - ja:word:夜更かし:よふかし
+      - ja:word:夜更け:よふけ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 調理
+              match: cooking
+              item: ja:word:調理:ちょうり
+            - term: 練る
+              match: to knead
+              item: ja:word:練る:ねる
+            - term: すくう
+              match: to scoop
+              item: ja:word:すくう:すくう
+            - term: 冷蔵
+              match: refrigeration
+              item: ja:word:冷蔵:れいぞう
+            - term: 焦げ茶
+              match: dark brown
+              item: ja:word:焦げ茶:こげちゃ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飲み込む
+              match: to swallow
+              item: ja:word:飲み込む:のみこむ
+            - term: ばい菌
+              match: germ
+              item: ja:word:ばい菌:ばいきん
+            - term: 熱湯
+              match: boiling water
+              item: ja:word:熱湯:ねっとう
+            - term: 生ぬるい
+              match: lukewarm
+              item: ja:word:生ぬるい:なまぬるい
+            - term: ちりとり
+              match: dustpan
+              item: ja:word:ちりとり:ちりとり
+  - key: ja-en:n1:a-days-routine:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:月曜:げつよう
+      - ja:word:今週末:こんしゅうまつ
+      - ja:word:夕焼け:ゆうやけ
+      - ja:word:夕暮れ:ゆうぐれ
+      - ja:word:西日:にしび
+      - ja:word:終日:しゅうじつ
+      - ja:word:日々:ひび
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: とろける
+              match: to melt (in the mouth)
+              item: ja:word:とろける:とろける
+            - term: 加味
+              match: seasoning, adding
+              item: ja:word:加味:かみ
+            - term: きのこ
+              match: mushroom
+              item: ja:word:きのこ:きのこ
+            - term: レバー
+              match: liver
+              item: ja:word:レバー:レバー
+            - term: レンジ
+              match: stove, microwave
+              item: ja:word:レンジ:レンジ
+  - key: ja-en:n1:a-days-routine:kanji-1
+    type: kanji
+    title: Kanji 隔 姿 伊 誕 擁 岐
+    status: published
+    items:
+      - ja:kanji:隔
+      - ja:kanji:姿
+      - ja:kanji:伊
+      - ja:kanji:誕
+      - ja:kanji:擁
+      - ja:kanji:岐
+  - key: ja-en:n1:a-days-routine:zu-jimai
+    type: grammar
+    title: 'Never, in the end: ずじまい'
+    status: published
+    items:
+      - ja:grammar:zu-jimai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I never got to meet them in the end.”?
+          options:
+            - text: 彼には会えないじまいだった。
+            - text: 彼には会えてじまいだった。
+            - text: 彼には会えるじまいだった。
+            - text: 彼には会えずじまいだった。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I never read the book that I bought.”?
+          options:
+            - text: 買った本は読みじまいだ。
+            - text: 買った本は読むじまいだ。
+            - text: 買った本は読んでじまいだ。
+            - text: 買った本は読まずじまいだ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “In the end, nobody ever learned the reason.”?
+          options:
+            - text: 理由は分からずじまいになった。
+            - text: 理由は分かったじまいになった。
+            - text: 理由は分かりずじまいになった。
+            - text: 理由は分からなくじまいになった。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お礼を言えずじまいだった。」mean?
+          options:
+            - text: I said thank you at the very end.
+            - text: I never got to say thank you in the end.
+            - text: I did not need to say thank you.
+            - text: I said thank you too often.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「夏休みはどこへも行かずじまいだった。」mean?
+          options:
+            - text: I went everywhere in the summer holidays.
+            - text: In the end, I went nowhere in the summer holidays.
+            - text: I did not want the summer holidays to end.
+            - text: I will go somewhere after the summer.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「使わずじまいの皿」mean?
+          options:
+            - text: plates that are used every day
+            - text: plates that are broken
+            - text: plates that must be used now
+            - text: plates that were never used in the end
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What feeling does ずじまい carry?
+          options:
+            - text: joy
+            - text: regret
+            - text: anger at the listener
+            - text: pride
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is する + ずじまい?
+          options:
+            - text: しずじまい
+            - text: すずじまい
+            - text: せずじまい
+            - text: さずじまい
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What follows ずじまい?
+          options:
+            - text: を
+            - text: ます
+            - text: だ, で or になる
+            - text: たい
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The trip is over and you did not see Mt. Fuji. What do you say?
+          options:
+            - text: 富士山は見られずじまいだった。
+            - text: 富士山は見られまくりだった。
+            - text: 富士山は見られるなりだった。
+            - text: 富士山は見られずくめだった。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I never got to use the umbrella. (use 使う)
+          before: 傘は
+          after: じまいだった。
+          accept:
+            - text: 使わず
+            - text: つかわず
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In the end, I never asked their name. (use 聞く)
+          before: 名前を
+          after: じまいだった。
+          accept:
+            - text: 聞かず
+            - text: きかず
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The thief was never caught in the end.
+          before: 犯人は捕まらず
+          after: だった。
+          accept:
+            - text: じまい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In the end, I never sent the letter. (use 出す)
+          before: 手紙は
+          after: じまいになった。
+          accept:
+            - text: 出さず
+            - text: ださず
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In the end, I never bought anything. (use 買う)
+          before: 何も
+          after: じまいで帰った。
+          accept:
+            - text: 買わず
+            - text: かわず
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I never got to see the film. (use 見る)
+          before: あの映画は
+          after: じまいだった。
+          accept:
+            - text: 見ず
+            - text: みず
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: In the end, we never talked. (use 話す)
+          before: 彼女とは
+          after: じまいだった。
+          accept:
+            - text: 話さず
+            - text: はなさず
+            - text: 話せず
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: In the end, they never came. (use 来る)
+          before: 彼は
+          after: じまいだった。
+          accept:
+            - text: 来ず
+            - text: こず
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In the end, I never wore the new shoes.
+          answer:
+            text: 新しい靴ははかずじまいだった。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: はかず
+                base: はく
+                reading: はかず
+                item: ja:word:はく:はく
+              - surface: じまい
+                base: じまい
+                reading: じまい
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In the end, I never got to say it.
+          answer:
+            text: 結局言えずじまいだった。
+            tiles:
+              - surface: 結局
+                base: 結局
+                reading: けっきょく
+                item: ja:word:結局:けっきょく
+              - surface: 言えず
+                base: 言える
+                reading: いえず
+                item: ja:word:言う:いう
+              - surface: じまい
+                base: じまい
+                reading: じまい
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In the end, I never ate that cake.
+          answer:
+            text: あのケーキは食べずじまいだった。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: ケーキ
+                base: ケーキ
+                reading: けーき
+                item: ja:word:ケーキ:ケーキ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べず
+                base: 食べる
+                reading: たべず
+                item: ja:word:食べる:たべる
+              - surface: じまい
+                base: じまい
+                reading: じまい
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In the end, I never learned the answer.
+          answer:
+            text: 答えは分からずじまいだった。
+            tiles:
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 分からず
+                base: 分かる
+                reading: わからず
+                item: ja:word:分かる:わかる
+              - surface: じまい
+                base: じまい
+                reading: じまい
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In the end, I never went to that town.
+          answer:
+            text: あの町へは行かずじまいだった。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 行かず
+                base: 行く
+                reading: いかず
+                item: ja:word:行く:いく
+              - surface: じまい
+                base: じまい
+                reading: じまい
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:a-days-routine:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:日頃:ひごろ
+      - ja:word:連日:れんじつ
+      - ja:word:日曜:にちよう
+      - ja:word:連休:れんきゅう
+      - ja:word:隔週:かくしゅう
+      - ja:word:時折:ときおり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ポット
+              match: pot, thermos
+              item: ja:word:ポット:ポット
+            - term: ストロー
+              match: (drinking) straw
+              item: ja:word:ストロー:ストロー
+            - term: たき火
+              match: bonfire
+              item: ja:word:たき火:たきび
+            - term: 煙る
+              match: to be smoky
+              item: ja:word:煙る:けむる
+            - term: 煙たい
+              match: smoky, awkward to be with
+              item: ja:word:煙たい:けむたい
+  - key: ja-en:n1:a-days-routine:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:しょっちゅう:しょっちゅう
+      - ja:word:ちょくちょく:ちょくちょく
+      - ja:word:時差:じさ
+      - ja:word:一息:ひといき
+      - ja:word:休める:やすめる
+      - ja:word:ヶ月:かげつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 緑茶
+              match: green tea
+              item: ja:word:緑茶:りょくちゃ
+            - term: 器
+              match: container, vessel
+              item: ja:word:器:うつわ
+            - term: 茶の湯
+              match: tea ceremony
+              item: ja:word:茶の湯:ちゃのゆ
+            - term: 茶の間
+              match: living room
+              item: ja:word:茶の間:ちゃのま
+            - term: 喫茶
+              match: tea drinking
+              item: ja:word:喫茶:きっさ
+  - key: ja-en:n1:a-days-routine:kanji-2
+    type: kanji
+    title: Kanji 穫 亮 唇 榛 晏
+    status: published
+    items:
+      - ja:kanji:穫
+      - ja:kanji:亮
+      - ja:kanji:唇
+      - ja:kanji:榛
+      - ja:kanji:晏
+  - key: ja-en:n1:a-days-routine:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:a-days-routine:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: すすぐ
+              match: to rinse
+              item: ja:word:すすぐ:すすぐ
+            - term: 水洗
+              match: washing with water
+              item: ja:word:水洗:すいせん
+            - term: ドライクリーニング
+              match: dry cleaning
+              item: ja:word:ドライクリーニング:ドライクリーニング
+            - term: 衛生
+              match: hygiene
+              item: ja:word:衛生:えいせい
+            - term: 汚れ
+              match: dirt, stain
+              item: ja:word:汚れ:よごれ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「夜更かし」mean?
+          options:
+            - text: getting up early
+            - text: staying up late
+            - text: sleeping all day
+            - text: working in the morning
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: When do you see a「夕焼け」?
+          options:
+            - text: at noon
+            - text: at the end of the day
+            - text: at midnight
+            - text: in the early morning
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しみる
+              match: to soak in, to sting
+              item: ja:word:しみる:しみる
+            - term: 汚らわしい
+              match: filthy, disgusting
+              item: ja:word:汚らわしい:けがらわしい
+            - term: 取り除く
+              match: to remove
+              item: ja:word:取り除く:とりのぞく
+            - term: 剥ぐ
+              match: to tear off
+              item: ja:word:剥ぐ:はぐ
+            - term: 台無し
+              match: ruined, spoiled
+              item: ja:word:台無し:だいなし
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「連休」mean?
+          options:
+            - text: days off in a row
+            - text: one day off
+            - text: a day off for illness
+            - text: a rest at noon
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一息つく」mean?
+          options:
+            - text: to hold one's breath
+            - text: to finish in one day
+            - text: to take a short rest
+            - text: to sleep deeply
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はげる
+              match: to come off, to go bald
+              item: ja:word:はげる:はげる
+            - term: しずく
+              match: drop (of water)
+              item: ja:word:しずく:しずく
+            - term: 膨れる
+              match: to swell
+              item: ja:word:膨れる:ふくれる
+            - term: 掻き回す
+              match: to stir
+              item: ja:word:掻き回す:かきまわす
+            - term: ひっかく
+              match: to scratch
+              item: ja:word:ひっかく:ひっかく
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a time difference between Japan and America. (use 時差)
+          before: 日本とアメリカには
+          after: がある。
+          accept:
+            - text: 時差
+            - text: じさ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I never got to meet them in the end. (use 会える)
+          before: 彼には
+          after: じまいだった。
+          accept:
+            - text: 会えず
+            - text: あえず
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: つまむ
+              match: to pinch, to pick up
+              item: ja:word:つまむ:つまむ
+            - term: 埋め込む
+              match: to embed
+              item: ja:word:埋め込む:うめこむ
+            - term: 折り返す
+              match: to fold back, to call back
+              item: ja:word:折り返す:おりかえす
+            - term: 綴じる
+              match: to bind (pages)
+              item: ja:word:綴じる:とじる
+            - term: 裏返し
+              match: inside out
+              item: ja:word:裏返し:うらがえし
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My father's snoring is loud. (use いびき)
+          before: 父の
+          after: がうるさい。
+          accept:
+            - text: いびき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I put the baby to bed.
+          answer:
+            text: 赤ん坊をベッドに寝かせた。
+            tiles:
+              - surface: 赤ん坊
+                base: 赤ん坊
+                reading: あかんぼう
+                item: ja:word:赤ん坊:あかんぼう
+              - surface: を
+                base: を
+                reading: を
+              - surface: ベッド
+                base: ベッド
+                reading: べっど
+                item: ja:word:ベッド:ベッド
+              - surface: に
+                base: に
+                reading: に
+              - surface: 寝かせた
+                base: 寝かせる
+                reading: ねかせた
+                item: ja:word:寝かせる:ねかせる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぼうぜん
+              match: dumbfounded
+              item: ja:word:ぼうぜん:ぼうぜん
+            - term: 竿
+              match: pole, rod
+              item: ja:word:竿:さお
+            - term: 筒
+              match: tube
+              item: ja:word:筒:つつ
+            - term: 壷
+              match: jar
+              item: ja:word:壷:つぼ
+            - term: 弓
+              match: bow (for arrows)
+              item: ja:word:弓:ゆみ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I woke up at six in the morning.
+          answer:
+            text: 朝六時に目覚めた。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: 六時
+                base: 六時
+                reading: ろくじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 目覚めた
+                base: 目覚める
+                reading: めざめた
+                item: ja:word:目覚める:めざめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “every other week”?
+          answerLanguage: target
+          accept:
+            - text: 隔週
+            - text: かくしゅう
