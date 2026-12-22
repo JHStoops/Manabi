@@ -1,0 +1,1159 @@
+# N3 unit 69 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:cause-and-effect
+section: ja-en:n3-5
+title: Why did it happen?
+status: published
+lessons:
+  - key: ja-en:n3:cause-and-effect:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:効果:こうか
+      - ja:word:目標:もくひょう
+      - ja:word:関連:かんれん
+      - ja:word:関する:かんする
+      - ja:word:関心:かんしん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: およそ
+              match: roughly
+              item: ja:word:およそ:およそ
+            - term: 約
+              match: about (in numbers)
+              item: ja:word:約:やく
+            - term: ほぼ
+              match: almost, nearly
+              item: ja:word:ほぼ:ほぼ
+            - term: わずか
+              match: slight, only a little
+              item: ja:word:わずか:わずか
+            - term: たった
+              match: merely, just
+              item: ja:word:たった:たった
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 位
+              match: about (くらい)
+              item: ja:word:位:くらい
+            - term: 数える
+              match: to count
+              item: ja:word:数える:かぞえる
+            - term: プラス
+              match: plus
+              item: ja:word:プラス:プラス
+            - term: 余分
+              match: extra
+              item: ja:word:余分:よぶん
+            - term: 莫大
+              match: enormous (amount)
+              item: ja:word:莫大:ばくだい
+  - key: ja-en:n3:cause-and-effect:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:生じる:しょうじる
+      - ja:word:至る:いたる
+      - ja:word:達する:たっする
+      - ja:word:傾向:けいこう
+      - ja:word:事情:じじょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大半
+              match: the majority
+              item: ja:word:大半:たいはん
+            - term: 大部分
+              match: the greater part
+              item: ja:word:大部分:だいぶぶん
+            - term: 残り
+              match: the rest, remainder
+              item: ja:word:残り:のこり
+            - term: 半ば
+              match: middle, half
+              item: ja:word:半ば:なかば
+            - term: 部分
+              match: part
+              item: ja:word:部分:ぶぶん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 多少
+              match: somewhat, more or less
+              item: ja:word:多少:たしょう
+            - term: 多く
+              match: many, much
+              item: ja:word:多く:おおく
+            - term: 割る
+              match: to divide, to break
+              item: ja:word:割る:わる
+            - term: スピーチ
+              match: speech
+              item: ja:word:スピーチ:スピーチ
+            - term: 講演
+              match: lecture, talk
+              item: ja:word:講演:こうえん
+  - key: ja-en:n3:cause-and-effect:kekka
+    type: grammar
+    title: 'As a result of: た結果'
+    status: published
+    items:
+      - ja:grammar:kekka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As a result of our talk, we decided to stop.”?
+          options:
+            - text: 話し合った結果、やめることにした。
+            - text: 話し合って結果、やめることにした。
+            - text: 話し合い結果、やめることにした。
+            - text: 話し合うの結果、やめることにした。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As a result of the investigation, the cause became clear.”?
+          options:
+            - text: 調査結果の、原因が分かった。
+            - text: 調査の結果、原因が分かった。
+            - text: 調査な結果、原因が分かった。
+            - text: 調査して結果、原因が分かった。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I looked for it, and as a result I found it.”?
+          options:
+            - text: 探す結果、見つかった。
+            - text: 探した結果、見つかった。
+            - text: 探しの結果を、見つかった。
+            - text: 探せば結果、見つかった。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「考えた結果、行かないことにした。」mean?
+          options:
+            - text: After thinking about it, I decided not to go.
+            - text: I decided to go without thinking.
+            - text: I will think about it after I go.
+            - text: I thought that I should go.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「練習した結果、上手になった。」mean?
+          options:
+            - text: I practiced because I was good.
+            - text: I got better as a result of practice.
+            - text: I got better without practice.
+            - text: I practiced, but I did not get better.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「検査の結果、病気ではなかった。」mean?
+          options:
+            - text: The tests showed that it was not an illness.
+            - text: They got ill after the tests.
+            - text: There were no tests.
+            - text: The tests are not finished.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before 結果?
+          options:
+            - text: dictionary form
+            - text: た-form
+            - text: て-form
+            - text: ない-form only
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between a noun such as 調査 and 結果?
+          options:
+            - text: な
+            - text: だ
+            - text: を
+            - text: の
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes after た結果?
+          options:
+            - text: what came out of it
+            - text: why you did it
+            - text: when you will do it
+            - text: a wish for the future
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does た結果 sound?
+          options:
+            - text: very casual
+            - text: childish
+            - text: rude
+            - text: a little formal, as in reports
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As a result of asking the doctor, I stopped drinking. (use 相談する)
+          before: 医者に
+          after: 結果、お酒をやめた。
+          accept:
+            - text: 相談した
+            - text: そうだんした
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As a result of overwork, he got ill. (use 働きすぎる)
+          before: ''
+          after: 結果、彼は病気になった。
+          accept:
+            - text: 働きすぎた
+            - text: はたらきすぎた
+            - text: 働き過ぎた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As a result of the vote, he became the head.
+          before: 投票の
+          after: 、彼が社長になった。
+          accept:
+            - text: 結果
+            - text: けっか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I compared the two, and chose this one. (use 比べる)
+          before: 二つを
+          after: 結果、こちらを選んだ。
+          accept:
+            - text: 比べた
+            - text: くらべた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: As a result of the test, I passed.
+          before: 試験
+          after: 結果、合格でした。
+          accept:
+            - text: の
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As a result of trying many times, it worked. (use やってみる)
+          before: 何度も
+          after: 結果、うまくいった。
+          accept:
+            - text: やってみた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As a result of the investigation, he was caught. (use 調べる)
+          before: 警察が
+          after: 結果、彼は捕まった。
+          accept:
+            - text: 調べた
+            - text: しらべた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I saved money, and as a result I could buy a house. (use 貯金する)
+          before: ''
+          after: 結果、家が買えた。
+          accept:
+            - text: 貯金した
+            - text: ちょきんした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As a result of thinking hard, I quit.
+          answer:
+            text: よく考えた結果辞めることにした。
+            tiles:
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 考えた
+                base: 考える
+                reading: かんがえた
+                item: ja:word:考える:かんがえる
+              - surface: 結果
+                base: 結果
+                reading: けっか
+                item: ja:word:結果:けっか
+              - surface: 辞める
+                base: 辞める
+                reading: やめる
+                item: ja:word:辞める:やめる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: 考えて
+              base: 考える
+              reading: かんがえて
+              item: ja:word:考える:かんがえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As a result of the trial, he was not guilty.
+          answer:
+            text: 裁判の結果彼に罪はなかった。
+            tiles:
+              - surface: 裁判
+                base: 裁判
+                reading: さいばん
+                item: ja:word:裁判:さいばん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 結果
+                base: 結果
+                reading: けっか
+                item: ja:word:結果:けっか
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 罪
+                base: 罪
+                reading: つみ
+                item: ja:word:罪:つみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As a result of hard work, he passed.
+          answer:
+            text: 努力した結果合格した。
+            tiles:
+              - surface: 努力した
+                base: 努力する
+                reading: どりょくした
+                item: ja:word:努力:どりょく
+              - surface: 結果
+                base: 結果
+                reading: けっか
+                item: ja:word:結果:けっか
+              - surface: 合格した
+                base: 合格する
+                reading: ごうかくした
+                item: ja:word:合格:ごうかく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As a result of talking, we became friends.
+          answer:
+            text: 話した結果友達になった。
+            tiles:
+              - surface: 話した
+                base: 話す
+                reading: はなした
+                item: ja:word:話す:はなす
+              - surface: 結果
+                base: 結果
+                reading: けっか
+                item: ja:word:結果:けっか
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As a result of the game, our team is first.
+          answer:
+            text: 試合の結果私たちのチームが一番だ。
+            tiles:
+              - surface: 試合
+                base: 試合
+                reading: しあい
+                item: ja:word:試合:しあい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 結果
+                base: 結果
+                reading: けっか
+                item: ja:word:結果:けっか
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: チーム
+                base: チーム
+                reading: ちーむ
+                item: ja:word:チーム:チーム
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n3:cause-and-effect:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:そこで:そこで
+      - ja:word:それでも:それでも
+      - ja:word:ところが:ところが
+      - ja:word:だが:だが
+      - ja:word:それとも:それとも
+      - ja:word:あるいは:あるいは
+      - ja:word:とにかく:とにかく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 全体
+              match: the whole
+              item: ja:word:全体:ぜんたい
+            - term: 一種
+              match: a kind of
+              item: ja:word:一種:いっしゅ
+            - term: 単位
+              match: unit
+              item: ja:word:単位:たんい
+            - term: パーセント
+              match: percent
+              item: ja:word:パーセント:パーセント
+            - term: 幾つか
+              match: several, some
+              item: ja:word:幾つか:いくつか
+  - key: ja-en:n3:cause-and-effect:kanji-1
+    type: kanji
+    title: Kanji 達 情 優 違 段
+    status: published
+    items:
+      - ja:kanji:達
+      - ja:kanji:情
+      - ja:kanji:優
+      - ja:kanji:違
+      - ja:kanji:段
+  - key: ja-en:n3:cause-and-effect:no-wa-kara-da
+    type: grammar
+    title: 'The reason is that: のは～からだ'
+    status: published
+    items:
+      - ja:grammar:no-wa-kara-da
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The reason I did not go is that I was ill.”?
+          options:
+            - text: 行かなかったのが、病気だったのだから。
+            - text: 行かなかったは、病気だったからだ。
+            - text: 行かなかったのに、病気だったからだ。
+            - text: 行かなかったのは、病気だったからだ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The reason I study is that I want to be a doctor.”?
+          options:
+            - text: 勉強するのは、医者になりたいです。
+            - text: 勉強するのは、医者になりたいからです。
+            - text: 勉強するのから、医者になりたいのです。
+            - text: 勉強してのは、医者になりたいからです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The reason he is late is the traffic.”?
+          options:
+            - text: 彼が遅れたのは、道が込んでいたまでだ。
+            - text: 彼が遅れたのは、道が込んでいたのにだ。
+            - text: 彼が遅れたのは、道が込んでいたからだ。
+            - text: 彼が遅れたのは、道が込んでいただけにだ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「泣いているのは、うれしいからです。」mean?
+          options:
+            - text: I am happy because I am crying.
+            - text: I am crying because I am happy.
+            - text: I cry when I am not happy.
+            - text: I am crying, but I am happy to stop.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この店が好きなのは、静かだからだ。」mean?
+          options:
+            - text: This shop is quiet because I like it.
+            - text: I do not like this shop, as it is quiet.
+            - text: I like shops that are not quiet.
+            - text: I like this shop because it is quiet.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「電気が消えたのは、台風が来たからだ。」mean?
+          options:
+            - text: The lights went out because a typhoon came.
+            - text: A typhoon came because the lights went out.
+            - text: The lights went out before the typhoon.
+            - text: The lights did not go out in the typhoon.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which part comes first in 〜のは〜からだ?
+          options:
+            - text: the reason
+            - text: the result
+            - text: the time
+            - text: the person
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does this pattern stress?
+          options:
+            - text: the result
+            - text: the reason
+            - text: the place
+            - text: the speaker
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes between a な-adjective and のは?
+          options:
+            - text: な
+            - text: だ
+            - text: に
+            - text: を
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone asks why you came to Japan. What do you say?
+          options:
+            - text: 日本に来たから、文化が好きです。
+            - text: 日本に来たのに、文化が好きです。
+            - text: 日本に来たら、文化が好きだからです。
+            - text: 日本に来たのは、文化が好きだからです。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The reason I was late is that I overslept. (use 寝坊する)
+          before: 遅れたのは、
+          after: からです。
+          accept:
+            - text: 寝坊した
+            - text: ねぼうした
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The reason I am not eating is that I am not hungry. (use 食べる)
+          before: ''
+          after: のは、お腹が空いていないからだ。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The reason we won is that we practiced.
+          before: 勝ったのは、練習した
+          after: 。
+          accept:
+            - text: からだ
+            - text: からです
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The reason I called is that I was worried. (use 心配)
+          before: 電話したのは、
+          after: からです。
+          accept:
+            - text: 心配だった
+            - text: しんぱいだった
+            - text: 心配した
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The reason she is angry is that you lied.
+          before: 彼女が怒っている
+          after: 、君がうそをついたからだ。
+          accept:
+            - text: のは
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The reason I do not buy it is that it is expensive. (use 高い)
+          before: 買わないのは、
+          after: からです。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The reason he is famous is that he wrote this song. (use 有名)
+          before: 彼が
+          after: のは、この歌を作ったからだ。
+          accept:
+            - text: 有名な
+            - text: ゆうめいな
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The reason I said nothing is that I did not know. (use 知る)
+          before: 何も言わなかったのは、
+          after: からだ。
+          accept:
+            - text: 知らなかった
+            - text: しらなかった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cried because the film was sad.
+          answer:
+            text: 泣いたのは映画が悲しかったからだ。
+            tiles:
+              - surface: 泣いた
+                base: 泣く
+                reading: ないた
+                item: ja:word:泣く:なく
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: が
+                base: が
+                reading: が
+              - surface: 悲しかった
+                base: 悲しい
+                reading: かなしかった
+                item: ja:word:悲しい:かなしい
+              - surface: から
+                base: から
+                reading: から
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I go by bus because it is cheap.
+          answer:
+            text: バスで行くのは安いからです。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: で
+                base: で
+                reading: で
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: から
+                base: から
+                reading: から
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am tired because I walked a lot.
+          answer:
+            text: 疲れたのはたくさん歩いたからだ。
+            tiles:
+              - surface: 疲れた
+                base: 疲れる
+                reading: つかれた
+                item: ja:word:疲れる:つかれる
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: 歩いた
+                base: 歩く
+                reading: あるいた
+                item: ja:word:歩く:あるく
+              - surface: から
+                base: から
+                reading: から
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I came because I wanted to see you.
+          answer:
+            text: 来たのはあなたに会いたかったからだ。
+            tiles:
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会いたかった
+                base: 会う
+                reading: あいたかった
+                item: ja:word:会う:あう
+              - surface: から
+                base: から
+                reading: から
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The river is dirty because of the factory.
+          answer:
+            text: 川が汚いのは工場があるからだ。
+            tiles:
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 汚い
+                base: 汚い
+                reading: きたない
+                item: ja:word:汚い:きたない
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 工場
+                base: 工場
+                reading: こうじょう
+                item: ja:word:工場:こうじょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: から
+                base: から
+                reading: から
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+  - key: ja-en:n3:cause-and-effect:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:cause-and-effect:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 移す
+              match: to move (something)
+              item: ja:word:移す:うつす
+            - term: 移動
+              match: movement
+              item: ja:word:移動:いどう
+            - term: 替える
+              match: to replace
+              item: ja:word:替える:かえる
+            - term: 換える
+              match: to exchange
+              item: ja:word:換える:かえる
+            - term: 交換
+              match: exchange
+              item: ja:word:交換:こうかん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you try to reach?
+          options:
+            - text: 目標
+            - text: 傾向
+            - text: 事情
+            - text: 関連
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この薬は効果がある。」mean?
+          options:
+            - text: This medicine works.
+            - text: This medicine is expensive.
+            - text: This medicine is bitter.
+            - text: This medicine is new.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word fits? 「コーヒー、＿紅茶にしますか。」
+          options:
+            - text: ところが
+            - text: だが
+            - text: それとも
+            - text: そこで
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 修正
+              match: correction
+              item: ja:word:修正:しゅうせい
+            - term: 加える
+              match: to add
+              item: ja:word:加える:くわえる
+            - term: 加わる
+              match: to join in
+              item: ja:word:加わる:くわわる
+            - term: 除く
+              match: to remove
+              item: ja:word:除く:のぞく
+            - term: 合わせる
+              match: to match, put together
+              item: ja:word:合わせる:あわせる
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As a result of thinking, I decided to go. (use 考える)
+          before: ''
+          after: 結果、行くことにした。
+          accept:
+            - text: 考えた
+            - text: かんがえた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The reason I was late is that it rained.
+          before: 遅れたのは、雨が降った
+          after: 。
+          accept:
+            - text: からだ
+            - text: からです
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私は歴史に関心がある。」mean?
+          options:
+            - text: I am bad at history.
+            - text: I am interested in history.
+            - text: I teach history.
+            - text: I do not know history.
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 進める
+              match: to move forward (something)
+              item: ja:word:進める:すすめる
+            - term: 越える
+              match: to go over, exceed
+              item: ja:word:越える:こえる
+            - term: 回
+              match: times, round
+              item: ja:word:回:かい
+            - term: 連続
+              match: in a row
+              item: ja:word:連続:れんぞく
+            - term: 次々
+              match: one after another
+              item: ja:word:次々:つぎつぎ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was tired. Even so, I went.
+          before: 疲れていた。
+          after: 、行った。
+          accept:
+            - text: それでも
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A new problem arose.
+          answer:
+            text: 新しい問題が生じた。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 生じた
+                base: 生じる
+                reading: しょうじた
+                item: ja:word:生じる:しょうじる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 徐々に
+              match: gradually
+              item: ja:word:徐々に:じょじょに
+            - term: ますます
+              match: increasingly
+              item: ja:word:ますます:ますます
+            - term: 一層
+              match: all the more
+              item: ja:word:一層:いっそう
+            - term: 時期
+              match: time, period
+              item: ja:word:時期:じき
+            - term: 定期
+              match: fixed period
+              item: ja:word:定期:ていき
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot go because of family circumstances.
+          answer:
+            text: 家の事情で行けない。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 事情
+                base: 事情
+                reading: じじょう
+                item: ja:word:事情:じじょう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 行けない
+                base: 行ける
+                reading: いけない
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “goal”?
+          answerLanguage: target
+          accept:
+            - text: 目標
+            - text: もくひょう

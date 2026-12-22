@@ -1,0 +1,1094 @@
+# N3 unit 71 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:checking
+section: ja-en:n3-5
+title: Making sure
+status: published
+lessons:
+  - key: ja-en:n3:checking:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:確かめる:たしかめる
+      - ja:word:間違い:まちがい
+      - ja:word:適度:てきど
+      - ja:word:適用:てきよう
+      - ja:word:適する:てきする
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 位置
+              match: position
+              item: ja:word:位置:いち
+            - term: 方向
+              match: direction
+              item: ja:word:方向:ほうこう
+            - term: 向かい
+              match: the opposite side
+              item: ja:word:向かい:むかい
+            - term: 右側
+              match: right side
+              item: ja:word:右側:みぎがわ
+            - term: 脇
+              match: beside, side
+              item: ja:word:脇:わき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 場
+              match: place, spot
+              item: ja:word:場:ば
+            - term: 幅
+              match: width
+              item: ja:word:幅:はば
+            - term: 面
+              match: face, surface side
+              item: ja:word:面:めん
+            - term: 表面
+              match: surface
+              item: ja:word:表面:ひょうめん
+            - term: 列
+              match: row, line
+              item: ja:word:列:れつ
+  - key: ja-en:n3:checking:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:記録:きろく
+      - ja:word:記憶:きおく
+      - ja:word:参考:さんこう
+      - ja:word:思い出:おもいで
+      - ja:word:詳しい:くわしい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 奥
+              match: inner part, back
+              item: ja:word:奥:おく
+            - term: 範囲
+              match: range, scope
+              item: ja:word:範囲:はんい
+            - term: 周囲
+              match: surroundings
+              item: ja:word:周囲:しゅうい
+            - term: 境
+              match: border, boundary
+              item: ja:word:境:さかい
+            - term: 辺り
+              match: vicinity
+              item: ja:word:辺り:あたり
+  - key: ja-en:n3:checking:ni-kakawarazu
+    type: grammar
+    title: 'Regardless of whether: にかかわらず'
+    status: published
+    items:
+      - ja:grammar:ni-kakawarazu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The game will be held, rain or shine.”?
+          options:
+            - text: 天気をかかわらず、試合をします。
+            - text: 天気にかかわらず、試合をします。
+            - text: 天気がかかわらず、試合をします。
+            - text: 天気でかかわらず、試合をします。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether you go or not, please call me.”?
+          options:
+            - text: 行く行かないにかかわらず、電話してください。
+            - text: 行くか行かないをかかわらず、電話してください。
+            - text: 行って行かないでかかわらず、電話してください。
+            - text: 行くと行かないがかかわらず、電話してください。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “In spite of the rain, many people came.”?
+          options:
+            - text: 雨をもかかわらず、大勢の人が来た。
+            - text: 雨にもかかわらず、大勢の人が来た。
+            - text: 雨がもかかわらず、大勢の人が来た。
+            - text: 雨ともかかわらず、大勢の人が来た。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「年齢にかかわらず、参加できます。」mean?
+          options:
+            - text: You cannot take part because of your age.
+            - text: Only old people can take part.
+            - text: You can take part whatever your age.
+            - text: You must tell us your age.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「好き嫌いにかかわらず、食べなさい。」mean?
+          options:
+            - text: Eat it, whether you like it or not.
+            - text: Eat only what you like.
+            - text: Tell me what you like.
+            - text: Do not eat what you dislike.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「努力したにもかかわらず、失敗した。」mean?
+          options:
+            - text: They failed in spite of their hard work.
+            - text: They failed because they did not work.
+            - text: They worked hard after they failed.
+            - text: They worked hard, so they did not fail.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does にかかわらず say about the thing before it?
+          options:
+            - text: It is the cause.
+            - text: It makes no difference.
+            - text: It is the goal.
+            - text: It is a secret.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is にもかかわらず different?
+          options:
+            - text: It means the same.
+            - text: It means “in spite of”.
+            - text: It means “because of”.
+            - text: It means “together with”.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close to 年齢にかかわらず?
+          options:
+            - text: 年齢によって
+            - text: 年齢のせいで
+            - text: 年齢を問わず
+            - text: 年齢に反して
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which pair often comes before にかかわらず?
+          options:
+            - text: する・します
+            - text: した・している
+            - text: して・しよう
+            - text: する・しない
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whatever the price, I will buy it. (use 価格)
+          before: ''
+          after: にかかわらず、買います。
+          accept:
+            - text: 価格
+            - text: かかく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Whether it is large or small, the fee is the same.
+          before: 大きさに
+          after: 、料金は同じです。
+          accept:
+            - text: かかわらず
+            - text: 関わらず
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We work on every day, holiday or not. (use 休日)
+          before: ''
+          after: にかかわらず、働きます。
+          accept:
+            - text: 休日
+            - text: きゅうじつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Whether you win or lose, it was a good game. (use 負ける)
+          before: 勝つ
+          after: にかかわらず、いい試合だ。
+          accept:
+            - text: 負ける
+            - text: まける
+            - text: 負けない
+            - text: まけない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In spite of his illness, he came.
+          before: 病気
+          after: かかわらず、彼は来た。
+          accept:
+            - text: にも
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whatever the result, let's be happy. (use 結果)
+          before: ''
+          after: にかかわらず、喜びましょう。
+          accept:
+            - text: 結果
+            - text: けっか
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: In spite of the late hour, he was still working. (use 遅い)
+          before: ''
+          after: にもかかわらず、彼はまだ働いていた。
+          accept:
+            - text: 遅い
+            - text: おそい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Whatever the distance, the price is the same. (use 距離)
+          before: ''
+          after: にかかわらず、料金は同じだ。
+          accept:
+            - text: 距離
+            - text: きょり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I run every day, whatever the weather.
+          answer:
+            text: 天気にかかわらず毎日走ります。
+            tiles:
+              - surface: 天気
+                base: 天気
+                reading: てんき
+                item: ja:word:天気:てんき
+              - surface: に
+                base: に
+                reading: に
+              - surface: かかわらず
+                base: かかわる
+                reading: かかわらず
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 走ります
+                base: 走る
+                reading: はしります
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In spite of the danger, he went.
+          answer:
+            text: 危険にもかかわらず彼は行った。
+            tiles:
+              - surface: 危険
+                base: 危険
+                reading: きけん
+                item: ja:word:危険:きけん
+              - surface: にもかかわらず
+                base: にもかかわらず
+                reading: にもかかわらず
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 行った
+                base: 行う
+                reading: おこなった
+                item: ja:word:行う:おこなう
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Anyone can join, whatever their experience.
+          answer:
+            text: 経験にかかわらず誰でも参加できます。
+            tiles:
+              - surface: 経験
+                base: 経験
+                reading: けいけん
+                item: ja:word:経験:けいけん
+              - surface: に
+                base: に
+                reading: に
+              - surface: かかわらず
+                base: かかわる
+                reading: かかわらず
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: でも
+                base: でも
+                reading: でも
+              - surface: 参加
+                base: 参加
+                reading: さんか
+                item: ja:word:参加:さんか
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The fee is the same, whatever the number of people.
+          answer:
+            text: 人数にかかわらず料金は同じです。
+            tiles:
+              - surface: 人数
+                base: 人数
+                reading: にんずう
+              - surface: に
+                base: に
+                reading: に
+              - surface: かかわらず
+                base: かかわる
+                reading: かかわらず
+              - surface: 料金
+                base: 料金
+                reading: りょうきん
+                item: ja:word:料金:りょうきん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 同じ
+                base: 同じ
+                reading: おなじ
+                item: ja:word:同じ:おなじ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In spite of the snow, the train came.
+          answer:
+            text: 雪にもかかわらず電車は来た。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: にもかかわらず
+                base: にもかかわらず
+                reading: にもかかわらず
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:checking:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:気付く:きづく
+      - ja:word:勘:かん
+      - ja:word:感覚:かんかく
+      - ja:word:勘定:かんじょう
+      - ja:word:閉じる:とじる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あちこち
+              match: here and there
+              item: ja:word:あちこち:あちこち
+            - term: 空
+              match: empty
+              item: ja:word:空:から
+            - term: 横切る
+              match: to cross
+              item: ja:word:横切る:よこぎる
+            - term: 囲む
+              match: to surround
+              item: ja:word:囲む:かこむ
+            - term: 覆う
+              match: to cover
+              item: ja:word:覆う:おおう
+  - key: ja-en:n3:checking:kanji-1
+    type: kanji
+    title: Kanji 閉 留 婚 遅
+    status: published
+    items:
+      - ja:kanji:閉
+      - ja:kanji:留
+      - ja:kanji:婚
+      - ja:kanji:遅
+  - key: ja-en:n3:checking:toka-iu
+    type: grammar
+    title: 'Something like, I hear: とかいう'
+    status: published
+    items:
+      - ja:grammar:toka-iu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A person called Tanaka or something came.”?
+          options:
+            - text: 田中とかをいう人が来た。
+            - text: 田中をとかいう人が来た。
+            - text: 田中とかいう人が来た。
+            - text: 田中のとかいう人が来た。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I hear that he quit, or something like that.”?
+          options:
+            - text: 彼は辞めてとかいう話だ。
+            - text: 彼は辞めとかいう話だ。
+            - text: 彼は辞めたのとかいう話だ。
+            - text: 彼は辞めたとかいう話だ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a dish called paella or something.”?
+          options:
+            - text: パエリアとかいう料理が。
+            - text: パエリアにとかいう料理です。
+            - text: パエリアへとかいう料理です。
+            - text: パエリアとかいう料理です。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「山本とかいう人から電話があったよ。」mean?
+          options:
+            - text: Yamamoto did not phone.
+            - text: I phoned my friend Yamamoto.
+            - text: Someone called Yamamoto, I think, phoned.
+            - text: Yamamoto said that he would phone.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「来週は休みだとかいうことだ。」mean?
+          options:
+            - text: Next week is surely a holiday.
+            - text: They say that next week is a holiday, or something.
+            - text: I want a holiday next week.
+            - text: Next week is not a holiday.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「何とかいう薬を飲んだ。」mean?
+          options:
+            - text: I took all the medicine.
+            - text: I took a medicine called something or other.
+            - text: I did not take the medicine.
+            - text: I managed to take the medicine.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How sure is the speaker with とかいう?
+          options:
+            - text: completely sure
+            - text: not very sure
+            - text: sure that it is a lie
+            - text: sure that it is good
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one shows that you know the name well?
+          options:
+            - text: 田中とかいう人
+            - text: 田中とか何とかいう人
+            - text: 田中という人
+            - text: 何とかいう人
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Why can とかいう sound a little rude about a person?
+          options:
+            - text: It sounds as if the person does not matter.
+            - text: It is too formal.
+            - text: It means “bad”.
+            - text: It is only used for animals.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You heard a rumor but are not sure. What do you say?
+          options:
+            - text: あの店は閉まるとかいう話だ。
+            - text: あの店は閉まるに決まっている。
+            - text: あの店は必ず閉まる。
+            - text: あの店は閉まるべきだ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I met a student called Kim or something.
+          before: キムと
+          after: 学生に会った。
+          accept:
+            - text: かいう
+            - text: か言う
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A man called Suzuki or something is here.
+          before: 鈴木
+          after: 男の人が来ています。
+          accept:
+            - text: とかいう
+            - text: とか言う
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I hear that they will marry, or something. (use 結婚する)
+          before: あの二人は
+          after: とかいう話だ。
+          accept:
+            - text: 結婚する
+            - text: けっこんする
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He lives in a town called something or other.
+          before: 彼は
+          after: とかいう町に住んでいる。
+          accept:
+            - text: 何
+            - text: なん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I read a book called “Snow” or something. (use 読む)
+          before: 「雪」とかいう本を
+          after: 。
+          accept:
+            - text: 読んだ
+            - text: 読みました
+            - text: よんだ
+            - text: よみました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They say that he is ill or something. (use 病気)
+          before: 彼は
+          after: とかいうことだ。
+          accept:
+            - text: 病気だ
+            - text: びょうきだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is a rumor that a ghost appears, or something.
+          before: 幽霊が出るとかいう
+          after: がある。
+          accept:
+            - text: うわさ
+            - text: 噂
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I hear that she went abroad, or something. (use 行く)
+          before: 彼女は外国へ
+          after: とかいう話です。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A person called Sato or something came.
+          answer:
+            text: 佐藤とかいう人が来た。
+            tiles:
+              - surface: 佐藤
+                base: 佐藤
+                reading: さとう
+              - surface: とかいう
+                base: とかいう
+                reading: とかいう
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I hear that the shop will close.
+          answer:
+            text: あの店は閉まるとかいう話だ。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 閉まる
+                base: 閉まる
+                reading: しまる
+                item: ja:word:閉まる:しまる
+              - surface: とかいう
+                base: とかいう
+                reading: とかいう
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I bought a game called something or other.
+          answer:
+            text: 何とかいうゲームを買った。
+            tiles:
+              - surface: 何とか
+                base: 何とか
+                reading: なんとか
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: ゲーム
+                base: ゲーム
+                reading: げーむ
+                item: ja:word:ゲーム:ゲーム
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I hear that he lost his job.
+          answer:
+            text: 彼は仕事を失ったとかいう話だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 失った
+                base: 失う
+                reading: うしなった
+                item: ja:word:失う:うしなう
+              - surface: とかいう
+                base: とかいう
+                reading: とかいう
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Do you know a singer called Aki or something?
+          answer:
+            text: アキとかいう歌手を知っていますか。
+            tiles:
+              - surface: アキ
+                base: アキ
+                reading: あき
+              - surface: とかいう
+                base: とかいう
+                reading: とかいう
+              - surface: 歌手
+                base: 歌手
+                reading: かしゅ
+                item: ja:word:歌手:かしゅ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 知っています
+                base: 知る
+                reading: しっています
+                item: ja:word:知る:しる
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:checking:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:checking:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 語る
+              match: to tell, talk about
+              item: ja:word:語る:かたる
+            - term: 語
+              match: word, language
+              item: ja:word:語:ご
+            - term: 一言
+              match: a single word
+              item: ja:word:一言:ひとこと
+            - term: 表す
+              match: to express
+              item: ja:word:表す:あらわす
+            - term: どういう
+              match: what kind of
+              item: ja:word:どういう:どういう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you do when you are not sure that the door is locked?
+          options:
+            - text: 適する
+            - text: 閉じる
+            - text: 気付く
+            - text: 確かめる
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「忘れ物に気付いた。」mean?
+          options:
+            - text: I forgot what I noticed.
+            - text: I found nothing.
+            - text: I left it on purpose.
+            - text: I noticed that I had left something.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「詳しい地図がほしい。」mean?
+          options:
+            - text: I want a new map.
+            - text: I want a small map.
+            - text: I want an old map.
+            - text: I want a detailed map.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そういう
+              match: that kind of
+              item: ja:word:そういう:そういう
+            - term: 示す
+              match: to show, indicate
+              item: ja:word:示す:しめす
+            - term: 指す
+              match: to point at
+              item: ja:word:指す:さす
+            - term: 印
+              match: mark, sign
+              item: ja:word:印:しるし
+            - term: 掲示
+              match: notice (posted)
+              item: ja:word:掲示:けいじ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Rain or shine, we will go. (use 天気)
+          before: ''
+          after: にかかわらず、行きます。
+          accept:
+            - text: 天気
+            - text: てんき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: A person called Mori or something came.
+          before: 森
+          after: 人が来た。
+          accept:
+            - text: とかいう
+            - text: とか言う
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you ask for at the end of a meal in a restaurant?
+          options:
+            - text: 記録
+            - text: 参考
+            - text: お勘定
+            - text: 適用
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合図
+              match: signal
+              item: ja:word:合図:あいず
+            - term: 名
+              match: name (な)
+              item: ja:word:名:な
+            - term: 要求
+              match: demand
+              item: ja:word:要求:ようきゅう
+            - term: 依頼
+              match: request
+              item: ja:word:依頼:いらい
+            - term: 推薦
+              match: recommendation
+              item: ja:word:推薦:すいせん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please close your eyes. (use 閉じる)
+          before: 目を
+          after: ください。
+          accept:
+            - text: 閉じて
+            - text: とじて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have good memories of summer.
+          answer:
+            text: 夏のいい思い出があります。
+            tiles:
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 思い出
+                base: 思い出
+                reading: おもいで
+                item: ja:word:思い出:おもいで
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勧める
+              match: to recommend, advise
+              item: ja:word:勧める:すすめる
+            - term: 強力
+              match: powerful
+              item: ja:word:強力:きょうりょく
+            - term: 求める
+              match: to seek, ask for
+              item: ja:word:求める:もとめる
+            - term: 効果
+              match: effect
+              item: ja:word:効果:こうか
+            - term: 目標
+              match: goal
+              item: ja:word:目標:もくひょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This water is not suited for drinking.
+          answer:
+            text: この水は飲むのに適していない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 飲む
+                base: 飲む
+                reading: のむ
+                item: ja:word:飲む:のむ
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 適していない
+                base: 適す
+                reading: てきしていない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “mistake”?
+          answerLanguage: target
+          accept:
+            - text: 間違い
+            - text: まちがい

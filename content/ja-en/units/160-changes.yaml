@@ -1,0 +1,1456 @@
+# N3 unit 68 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:changes
+section: ja-en:n3-5
+title: Before and after
+status: published
+lessons:
+  - key: ja-en:n3:changes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:移す:うつす
+      - ja:word:移動:いどう
+      - ja:word:替える:かえる
+      - ja:word:換える:かえる
+      - ja:word:交換:こうかん
+      - ja:word:修正:しゅうせい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スピーチ
+              match: speech
+              item: ja:word:スピーチ:スピーチ
+            - term: 講演
+              match: lecture, talk
+              item: ja:word:講演:こうえん
+            - term: 質
+              match: quality
+              item: ja:word:質:しつ
+            - term: 応じる
+              match: to respond to
+              item: ja:word:応じる:おうじる
+            - term: 通じる
+              match: to get through, to lead to
+              item: ja:word:通じる:つうじる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: なぜなら
+              match: because
+              item: ja:word:なぜなら:なぜなら
+            - term: さらに
+              match: furthermore
+              item: ja:word:さらに:さらに
+            - term: 世話
+              match: care
+              item: ja:word:世話:せわ
+            - term: 助け
+              match: help
+              item: ja:word:助け:たすけ
+            - term: 支える
+              match: to support
+              item: ja:word:支える:ささえる
+  - key: ja-en:n3:changes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:加える:くわえる
+      - ja:word:加わる:くわわる
+      - ja:word:除く:のぞく
+      - ja:word:合わせる:あわせる
+      - ja:word:進める:すすめる
+      - ja:word:越える:こえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主に
+              match: mainly
+              item: ja:word:主に:おもに
+            - term: 確実
+              match: certain
+              item: ja:word:確実:かくじつ
+            - term: 明確
+              match: definite, clear
+              item: ja:word:明確:めいかく
+            - term: 完全
+              match: complete
+              item: ja:word:完全:かんぜん
+            - term: 完璧
+              match: perfect
+              item: ja:word:完璧:かんぺき
+  - key: ja-en:n3:changes:tsutsu
+    type: grammar
+    title: 'While, although: つつ'
+    status: published
+    items:
+      - ja:grammar:tsutsu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He walked while thinking.” (written)?
+          options:
+            - text: 彼は考えるつつ歩いた。
+            - text: 彼は考えてつつ歩いた。
+            - text: 彼は考えたつつ歩いた。
+            - text: 彼は考えつつ歩いた。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Although I know that it is bad, I smoke.”?
+          options:
+            - text: 悪いと知るつつ、たばこを吸う。
+            - text: 悪いと知りつつ、たばこを吸う。
+            - text: 悪いと知ってつつ、たばこを吸う。
+            - text: 悪いと知らつつ、たばこを吸う。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is right with 見る (while looking)?
+          options:
+            - text: 見るつつ
+            - text: 見てつつ
+            - text: 見りつつ
+            - text: 見つつ
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「笑いつつ、彼は話した。」mean?
+          options:
+            - text: He laughed after he talked.
+            - text: He stopped laughing and talked.
+            - text: He talked while laughing.
+            - text: He talked about laughing.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「早く寝ようと思いつつ、本を読んでしまった。」mean?
+          options:
+            - text: I went to bed early and read a book.
+            - text: I read a book to go to sleep early.
+            - text: I thought that the book was early.
+            - text: I meant to go to bed early, but I read a book.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「心配しつつも、何も言わなかった。」mean?
+          options:
+            - text: They said that they were worried.
+            - text: They were not worried, so they said nothing.
+            - text: Though they were worried, they said nothing.
+            - text: They were worried because nobody spoke.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What two meanings does つつ have?
+          options:
+            - text: “while” and “although”
+            - text: “because” and “so”
+            - text: “before” and “after”
+            - text: “only” and “also”
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the everyday word for つつ?
+          options:
+            - text: だけ
+            - text: ながら
+            - text: から
+            - text: まで
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Who does the two actions in 考えつつ歩く?
+          options:
+            - text: the same person
+            - text: two different people
+            - text: nobody
+            - text: everyone but the speaker
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word can follow つつ to make “although” clearer?
+          options:
+            - text: も
+            - text: を
+            - text: へ
+            - text: で
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: While looking at the sea, we talked. (use 見る)
+          before: 海を
+          after: つつ、話した。
+          accept:
+            - text: 見
+            - text: み
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Though I know that it is not good, I eat at night. (use 知る)
+          before: よくないと
+          after: つつ、夜に食べてしまう。
+          accept:
+            - text: 知り
+            - text: しり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: While crying, she wrote a letter. (use 泣く)
+          before: ''
+          after: つつ、彼女は手紙を書いた。
+          accept:
+            - text: 泣き
+            - text: なき
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I keep thinking that I must write, but I have not.
+          before: 書かなければと思い
+          after: 、まだ書いていない。
+          accept:
+            - text: つつ
+            - text: つつも
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We went on while helping together. (use 手伝う)
+          before: みんなで
+          after: つつ、前へ進んだ。
+          accept:
+            - text: 手伝い
+            - text: てつだい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: While working, he studies at night. (use 働く)
+          before: ''
+          after: つつ、彼は夜に勉強している。
+          accept:
+            - text: 働き
+            - text: はたらき
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Though I felt the danger, I went on. (use 感じる)
+          before: 危険を
+          after: つつ、進んだ。
+          accept:
+            - text: 感じ
+            - text: かんじ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: While feeling thankful, I ate it. (use 感謝する)
+          before: ''
+          after: つつ、食べた。
+          accept:
+            - text: 感謝し
+            - text: かんしゃし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He waited while reading a book.
+          answer:
+            text: 彼は本を読みつつ待った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みつつ
+                base: 読む
+                reading: よみつつ
+                item: ja:word:読む:よむ
+              - surface: 待った
+                base: 待つ
+                reading: まった
+                item: ja:word:待つ:まつ
+          distractors:
+            - surface: 読んで
+              base: 読む
+              reading: よんで
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Though I know it is a lie, I believe it.
+          answer:
+            text: うそだと知りつつ信じてしまう。
+            tiles:
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 知りつつ
+                base: 知る
+                reading: しりつつ
+                item: ja:word:知る:しる
+              - surface: 信じてしまう
+                base: 信じる
+                reading: しんじてしまう
+                item: ja:word:信じる:しんじる
+          distractors:
+            - surface: 知る
+              base: 知る
+              reading: しる
+              item: ja:word:知る:しる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We talked while climbing the mountain.
+          answer:
+            text: 山を登りつつ話した。
+            tiles:
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 登りつつ
+                base: 登る
+                reading: のぼりつつ
+                item: ja:word:登る:のぼる
+              - surface: 話した
+                base: 話す
+                reading: はなした
+                item: ja:word:話す:はなす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: While listening to music, I cook.
+          answer:
+            text: 音楽を聞きつつ料理をする。
+            tiles:
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞きつつ
+                base: 聞く
+                reading: ききつつ
+                item: ja:word:聞く:きく
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: を
+                base: を
+                reading: を
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Though I was scared, I opened the door.
+          answer:
+            text: 怖いと思いつつドアを開けた。
+            tiles:
+              - surface: 怖い
+                base: 怖い
+                reading: こわい
+                item: ja:word:怖い:こわい
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思いつつ
+                base: 思う
+                reading: おもいつつ
+                item: ja:word:思う:おもう
+              - surface: ドア
+                base: ドア
+                reading: どあ
+                item: ja:word:ドア:ドア
+              - surface: を
+                base: を
+                reading: を
+              - surface: 開けた
+                base: 開ける
+                reading: あけた
+                item: ja:word:開ける:あける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:changes:tsutsu-aru
+    type: grammar
+    title: 'Is in the process of: つつある'
+    status: published
+    items:
+      - ja:grammar:tsutsu-aru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The town is changing.” (written)?
+          options:
+            - text: 町は変わるつつある。
+            - text: 町は変わってつつある。
+            - text: 町は変わりつつある。
+            - text: 町は変わったつつある。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The illness is getting better.”?
+          options:
+            - text: 病気は治るつつあります。
+            - text: 病気は治りつつあります。
+            - text: 病気は治ってつつあります。
+            - text: 病気は治れつつあります。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The number of children is going down.”?
+          options:
+            - text: 子供の数は減るつつある。
+            - text: 子供の数は減ってつつある。
+            - text: 子供の数は減らつつある。
+            - text: 子供の数は減りつつある。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「日が沈みつつある。」mean?
+          options:
+            - text: The sun has gone down.
+            - text: The sun will not go down.
+            - text: The sun went down quickly.
+            - text: The sun is going down.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「台風は近付きつつある。」mean?
+          options:
+            - text: The typhoon has passed.
+            - text: The typhoon is far away.
+            - text: The typhoon has stopped.
+            - text: The typhoon is coming nearer.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「古い町がなくなりつつある。」mean?
+          options:
+            - text: There are no old towns.
+            - text: There are many old towns.
+            - text: The town is getting old.
+            - text: Old towns are disappearing.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does つつある show?
+          options:
+            - text: something that is finished
+            - text: something that you do every day
+            - text: something that you want
+            - text: a change that is going on now
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: formal, as in the news
+            - text: very casual
+            - text: childish
+            - text: rude
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one sounds strange?
+          options:
+            - text: 人口は増えつつある。
+            - text: 今、ご飯を食べつつある。
+            - text: 経済はよくなりつつある。
+            - text: 船は沈みつつある。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: もう変わってしまった
+            - text: だんだん変わっている
+            - text: 変わったことがない
+            - text: 変わらないでほしい
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The world is getting smaller. (use なる)
+          before: 世界は小さく
+          after: つつある。
+          accept:
+            - text: なり
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The population is increasing. (use 増える)
+          before: 人口は
+          after: つつある。
+          accept:
+            - text: 増え
+            - text: ふえ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: That custom is being lost. (use 失われる)
+          before: その習慣は
+          after: つつある。
+          accept:
+            - text: 失われ
+            - text: うしなわれ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The snow is melting.
+          before: 雪が溶けつつ
+          after: 。
+          accept:
+            - text: ある
+            - text: あります
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The economy is recovering. (use 回復する)
+          before: 経済は
+          after: つつある。
+          accept:
+            - text: 回復し
+            - text: かいふくし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The new building is nearly being completed. (use 完成する)
+          before: 新しい建物が
+          after: つつある。
+          accept:
+            - text: 完成し
+            - text: かんせいし
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The ship is sinking. (use 沈む)
+          before: 船が
+          after: つつある。
+          accept:
+            - text: 沈み
+            - text: しずみ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: His dream is coming true.
+          before: 彼の夢は現実になり
+          after: ある。
+          accept:
+            - text: つつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The wind is getting stronger.
+          answer:
+            text: 風が強くなりつつある。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 強く
+                base: 強い
+                reading: つよく
+                item: ja:word:強い:つよい
+              - surface: なりつつ
+                base: なる
+                reading: なりつつ
+                item: ja:word:なる:なる
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: なって
+              base: なる
+              reading: なって
+              item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Winter is coming nearer.
+          answer:
+            text: 冬が近付きつつある。
+            tiles:
+              - surface: 冬
+                base: 冬
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 近付きつつ
+                base: 近付く
+                reading: ちかづきつつ
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The number of old people is increasing.
+          answer:
+            text: 年寄りの数が増えつつある。
+            tiles:
+              - surface: 年寄り
+                base: 年寄り
+                reading: としより
+                item: ja:word:年寄り:としより
+              - surface: の
+                base: の
+                reading: の
+              - surface: 数
+                base: 数
+                reading: かず
+                item: ja:word:数:かず
+              - surface: が
+                base: が
+                reading: が
+              - surface: 増えつつ
+                base: 増える
+                reading: ふえつつ
+                item: ja:word:増える:ふえる
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 増えて
+              base: 増える
+              reading: ふえて
+              item: ja:word:増える:ふえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The forest is dying.
+          answer:
+            text: 森が死につつある。
+            tiles:
+              - surface: 森
+                base: 森
+                reading: もり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 死につつ
+                base: 死ぬ
+                reading: しにつつ
+                item: ja:word:死ぬ:しぬ
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The world is changing greatly.
+          answer:
+            text: 世界は大きく変わりつつある。
+            tiles:
+              - surface: 世界
+                base: 世界
+                reading: せかい
+                item: ja:word:世界:せかい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きく
+                base: 大きい
+                reading: おおきく
+                item: ja:word:大きい:おおきい
+              - surface: 変わりつつ
+                base: 変わる
+                reading: かわりつつ
+                item: ja:word:変わる:かわる
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:changes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:回:かい
+      - ja:word:連続:れんぞく
+      - ja:word:次々:つぎつぎ
+      - ja:word:徐々に:じょじょに
+      - ja:word:ますます:ますます
+      - ja:word:一層:いっそう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 適切
+              match: suitable
+              item: ja:word:適切:てきせつ
+            - term: したがって
+              match: therefore
+              item: ja:word:したがって:したがって
+            - term: しかも
+              match: moreover
+              item: ja:word:しかも:しかも
+            - term: すなわち
+              match: namely
+              item: ja:word:すなわち:すなわち
+            - term: つまり
+              match: in other words
+              item: ja:word:つまり:つまり
+  - key: ja-en:n3:changes:kanji-1
+    type: kanji
+    title: Kanji 除 越 構 難
+    status: published
+    items:
+      - ja:kanji:除
+      - ja:kanji:越
+      - ja:kanji:構
+      - ja:kanji:難
+  - key: ja-en:n3:changes:sara-ni
+    type: grammar
+    title: 'Even more, furthermore: さらに'
+    status: published
+    items:
+      - ja:grammar:sara-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The wind got even stronger.”?
+          options:
+            - text: 風がさらに強くなった。
+            - text: 風がせいぜい強くなった。
+            - text: 風がたった強くなった。
+            - text: 風がわずか強くなった。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cheap. Furthermore, it is good.”?
+          options:
+            - text: 安い。さらに、おいしい。
+            - text: 安い。しかし、おいしい。
+            - text: 安い。それとも、おいしい。
+            - text: 安い。なぜなら、おいしい。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I waited another ten minutes.”?
+          options:
+            - text: やっと十分待った。
+            - text: せめて十分待った。
+            - text: さらに十分待った。
+            - text: まるで十分待った。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「価格はさらに上がるでしょう。」mean?
+          options:
+            - text: The price will come down again.
+            - text: The price will stay the same.
+            - text: The price will go up even more.
+            - text: The price went up once.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「さらに詳しく話してください。」mean?
+          options:
+            - text: Please tell me again from the start.
+            - text: Please tell me in more detail.
+            - text: Please say it in short.
+            - text: Please stop talking.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「さらに三人が来た。」mean?
+          options:
+            - text: Only three people came.
+            - text: Three people left.
+            - text: Three people came first.
+            - text: Three more people came.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does さらに do to a state?
+          options:
+            - text: It takes it one step further.
+            - text: It makes it weaker.
+            - text: It turns it around.
+            - text: It ends it.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the everyday word for さらに?
+          options:
+            - text: ちょっと
+            - text: やっと
+            - text: もっと
+            - text: ずっと
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What can さらに do at the start of a sentence?
+          options:
+            - text: add one more point
+            - text: give a reason
+            - text: ask a question
+            - text: end the talk
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You climbed for an hour, but the top is still far. What do you say?
+          options:
+            - text: せいぜい一時間歩いた。
+            - text: たった一時間で着いた。
+            - text: さらに一時間歩こう。
+            - text: もう一時間も休んだ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It got even colder at night.
+          before: 夜は
+          after: 寒くなった。
+          accept:
+            - text: さらに
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The rain got even heavier. (use ひどい)
+          before: 雨はさらに
+          after: なった。
+          accept:
+            - text: ひどく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He is tall, but his brother is even taller. (use 高い)
+          before: 彼は背が高いが、弟はさらに
+          after: 。
+          accept:
+            - text: 高い
+            - text: たかい
+            - text: 高いです
+            - text: たかいです
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She speaks English and French. Furthermore, she speaks German.
+          before: 英語とフランス語、
+          after: ドイツ語も話せる。
+          accept:
+            - text: さらに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Practice will make you even better. (use 上手)
+          before: 練習すれば、さらに
+          after: なる。
+          accept:
+            - text: 上手に
+            - text: じょうずに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Go straight, and then go on for another hundred meters.
+          before: まっすぐ行って、
+          after: 百メートル進んでください。
+          accept:
+            - text: さらに
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The number increased even more. (use 増える)
+          before: 数はさらに
+          after: 。
+          accept:
+            - text: 増えた
+            - text: 増えました
+            - text: ふえた
+            - text: ふえました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I bought bread, milk, and eggs on top of that. (use 卵)
+          before: パンと牛乳、さらに
+          after: も買った。
+          accept:
+            - text: 卵
+            - text: たまご
+            - text: 玉子
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The story got even more interesting.
+          answer:
+            text: 話はさらにおもしろくなった。
+            tiles:
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: は
+                base: は
+                reading: は
+              - surface: さらに
+                base: さらに
+                reading: さらに
+                item: ja:word:さらに:さらに
+              - surface: おもしろく
+                base: おもしろい
+                reading: おもしろく
+                item: ja:word:おもしろい:おもしろい
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It takes another two hours from here.
+          answer:
+            text: ここからさらに二時間かかります。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: から
+                base: から
+                reading: から
+              - surface: さらに
+                base: さらに
+                reading: さらに
+                item: ja:word:さらに:さらに
+              - surface: 二時間
+                base: 二時間
+                reading: にじかん
+              - surface: かかります
+                base: かかる
+                reading: かかります
+                item: ja:word:かかる:かかる
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He became even more famous.
+          answer:
+            text: 彼はさらに有名になった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: さらに
+                base: さらに
+                reading: さらに
+                item: ja:word:さらに:さらに
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The problem got even bigger.
+          answer:
+            text: 問題はさらに大きくなった。
+            tiles:
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: さらに
+                base: さらに
+                reading: さらに
+                item: ja:word:さらに:さらに
+              - surface: 大きく
+                base: 大きい
+                reading: おおきく
+                item: ja:word:大きい:おおきい
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want to study even more.
+          answer:
+            text: さらに勉強したいです。
+            tiles:
+              - surface: さらに
+                base: さらに
+                reading: さらに
+                item: ja:word:さらに:さらに
+              - surface: 勉強したい
+                base: 勉強する
+                reading: べんきょうしたい
+                item: ja:word:勉強:べんきょう
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n3:changes:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:changes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 時期
+              match: time, period
+              item: ja:word:時期:じき
+            - term: 定期
+              match: fixed period
+              item: ja:word:定期:ていき
+            - term: 長期
+              match: long term
+              item: ja:word:長期:ちょうき
+            - term: 週
+              match: week
+              item: ja:word:週:しゅう
+            - term: 再び
+              match: once again
+              item: ja:word:再び:ふたたび
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do two people do when each gives something to the other?
+          options:
+            - text: 交換
+            - text: 修正
+            - text: 移動
+            - text: 連続
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「メンバーに加わりませんか。」mean?
+          options:
+            - text: Won't you leave the group?
+            - text: Won't you choose a member?
+            - text: Won't you join us as a member?
+            - text: Won't you count the members?
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ころ
+              match: around the time
+              item: ja:word:ころ:ころ
+            - term: じき
+              match: soon
+              item: ja:word:じき:じき
+            - term: 週間
+              match: weeks (length)
+              item: ja:word:週間:しゅうかん
+            - term: 始まり
+              match: beginning
+              item: ja:word:始まり:はじまり
+            - term: 開始
+              match: start (formal)
+              item: ja:word:開始:かいし
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「三日連続で雨だ。」mean?
+          options:
+            - text: It has rained three days in a row.
+            - text: It rained three days ago.
+            - text: It rains every third day.
+            - text: It will rain for three hours.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: While thinking, he walked. (use 考える)
+          before: ''
+          after: つつ、彼は歩いた。
+          accept:
+            - text: 考え
+            - text: かんがえ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 終える
+              match: to finish
+              item: ja:word:終える:おえる
+            - term: 完了
+              match: completion (of a task)
+              item: ja:word:完了:かんりょう
+            - term: 完成
+              match: being finished (of a thing made)
+              item: ja:word:完成:かんせい
+            - term: 来
+              match: since, next
+              item: ja:word:来:らい
+            - term: 次第
+              match: depending on, order
+              item: ja:word:次第:しだい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The town is changing.
+          before: 町は変わりつつ
+          after: 。
+          accept:
+            - text: ある
+            - text: あります
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It got even hotter.
+          before: ''
+          after: 暑くなった。
+          accept:
+            - text: さらに
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 延期
+              match: postponement
+              item: ja:word:延期:えんき
+            - term: 中止
+              match: calling off
+              item: ja:word:中止:ちゅうし
+            - term: 今に
+              match: before long
+              item: ja:word:今に:いまに
+            - term: 今にも
+              match: at any moment
+              item: ja:word:今にも:いまにも
+            - term: いつまでも
+              match: forever
+              item: ja:word:いつまでも:いつまでも
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word means “little by little”?
+          options:
+            - text: 次々
+            - text: 一層
+            - text: 再び
+            - text: 徐々に
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I moved the desk to the window.
+          answer:
+            text: 机を窓の方に移した。
+            tiles:
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: の
+                base: の
+                reading: の
+              - surface: 方
+                base: 方
+                reading: ほう
+                item: ja:word:方:かた
+              - surface: に
+                base: に
+                reading: に
+              - surface: 移した
+                base: 移す
+                reading: うつした
+                item: ja:word:移す:うつす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いずれ
+              match: someday, sooner or later
+              item: ja:word:いずれ:いずれ
+            - term: 位置
+              match: position
+              item: ja:word:位置:いち
+            - term: 方向
+              match: direction
+              item: ja:word:方向:ほうこう
+            - term: 向かい
+              match: the opposite side
+              item: ja:word:向かい:むかい
+            - term: 右側
+              match: right side
+              item: ja:word:右側:みぎがわ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Add some salt to the soup.
+          answer:
+            text: スープに塩を加えてください。
+            tiles:
+              - surface: スープ
+                base: スープ
+                reading: すーぷ
+                item: ja:word:スープ:スープ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 塩
+                base: 塩
+                reading: しお
+                item: ja:word:塩:しお
+              - surface: を
+                base: を
+                reading: を
+              - surface: 加えて
+                base: 加える
+                reading: くわえて
+                item: ja:word:加える:くわえる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “exchange”?
+          answerLanguage: target
+          accept:
+            - text: 交換
+            - text: こうかん

@@ -1,0 +1,1419 @@
+# N3 unit 64 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:numbers-and-amounts
+section: ja-en:n3-5
+title: Give or take
+status: published
+lessons:
+  - key: ja-en:n3:numbers-and-amounts:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:およそ:およそ
+      - ja:word:約:やく
+      - ja:word:ほぼ:ほぼ
+      - ja:word:わずか:わずか
+      - ja:word:たった:たった
+      - ja:word:大半:たいはん
+      - ja:word:大部分:だいぶぶん
+      - ja:word:残り:のこり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 化学
+              match: chemistry
+              item: ja:word:化学:かがく
+            - term: 物理
+              match: physics
+              item: ja:word:物理:ぶつり
+            - term: 物質
+              match: substance
+              item: ja:word:物質:ぶっしつ
+            - term: 金属
+              match: metal
+              item: ja:word:金属:きんぞく
+            - term: 鉄
+              match: iron
+              item: ja:word:鉄:てつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 正確
+              match: accurate
+              item: ja:word:正確:せいかく
+            - term: 具体
+              match: concrete
+              item: ja:word:具体:ぐたい
+            - term: 可能
+              match: possible
+              item: ja:word:可能:かのう
+            - term: 不可
+              match: not allowed
+              item: ja:word:不可:ふか
+            - term: 特徴
+              match: feature
+              item: ja:word:特徴:とくちょう
+  - key: ja-en:n3:numbers-and-amounts:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:半ば:なかば
+      - ja:word:部分:ぶぶん
+      - ja:word:全体:ぜんたい
+      - ja:word:一種:いっしゅ
+      - ja:word:単位:たんい
+      - ja:word:パーセント:パーセント
+      - ja:word:幾つか:いくつか
+      - ja:word:位:くらい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 性
+              match: nature, sex
+              item: ja:word:性:せい
+            - term: 活気
+              match: liveliness
+              item: ja:word:活気:かっき
+            - term: 分析
+              match: analysis
+              item: ja:word:分析:ぶんせき
+            - term: 観察
+              match: observation
+              item: ja:word:観察:かんさつ
+            - term: 比較
+              match: comparison
+              item: ja:word:比較:ひかく
+  - key: ja-en:n3:numbers-and-amounts:ni-suginai
+    type: grammar
+    title: 'No more than, merely: にすぎない'
+    status: published
+    items:
+      - ja:grammar:ni-suginai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is nothing but a rumor.”?
+          options:
+            - text: それはうわさにすぎない。
+            - text: それはうわさがすぎない。
+            - text: それはうわさをすぎない。
+            - text: それはうわさですぎない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am merely a student.”?
+          options:
+            - text: 私はただの学生へすぎません。
+            - text: 私はただの学生とすぎません。
+            - text: 私はただの学生ですぎません。
+            - text: 私はただの学生にすぎません。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I only did my duty.”?
+          options:
+            - text: 自分の義務をしてにすぎない。
+            - text: 自分の義務をしにすぎない。
+            - text: 自分の義務をしたにすぎない。
+            - text: 自分の義務をしようにすぎない。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「賛成した人は二割にすぎない。」mean?
+          options:
+            - text: More than twenty percent agreed.
+            - text: No more than twenty percent agreed.
+            - text: Two people agreed.
+            - text: Everyone but two agreed.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「それは彼の考えにすぎない。」mean?
+          options:
+            - text: That is not his idea.
+            - text: That is only his idea.
+            - text: That is his best idea.
+            - text: He has no idea about that.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「まだ始まったにすぎない。」mean?
+          options:
+            - text: It has not begun.
+            - text: It is nearly over.
+            - text: It began too early.
+            - text: It has only just begun.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does にすぎない say about the thing before it?
+          options:
+            - text: It is small or not so important.
+            - text: It is too much.
+            - text: It is very important.
+            - text: It is not true.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is it different from すぎる in 食べすぎる?
+          options:
+            - text: They mean the same thing.
+            - text: すぎる means “too much”; にすぎない means “no more than”.
+            - text: すぎる means “only”; にすぎない means “too much”.
+            - text: すぎる is only for food; にすぎない is for people.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word often comes before it, with the same feeling?
+          options:
+            - text: とても
+            - text: もっと
+            - text: ただの
+            - text: きっと
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does にすぎない sound?
+          options:
+            - text: very casual
+            - text: childish
+            - text: formal, as in news and reports
+            - text: rude
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is only a small part. (use 部分)
+          before: これは小さい
+          after: にすぎない。
+          accept:
+            - text: 部分
+            - text: ぶぶん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: That is merely a dream.
+          before: それは夢に
+          after: 。
+          accept:
+            - text: すぎない
+            - text: 過ぎない
+            - text: すぎません
+            - text: 過ぎません
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: No more than ten percent passed. (use パーセント)
+          before: 合格したのは十
+          after: にすぎない。
+          accept:
+            - text: パーセント
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I only heard it from my friend. (use 聞く)
+          before: 友達から
+          after: にすぎません。
+          accept:
+            - text: 聞いた
+            - text: きいた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is no more than a joke. (use 冗談)
+          before: それは
+          after: にすぎない。
+          accept:
+            - text: 冗談
+            - text: じょうだん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is only a child.
+          before: 彼は子供
+          after: すぎない。
+          accept:
+            - text: に
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is only one of many. (use 一つ)
+          before: それは多くの中の
+          after: にすぎない。
+          accept:
+            - text: 一つ
+            - text: ひとつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is only a guess. (use 想像)
+          before: それは私の
+          after: にすぎない。
+          accept:
+            - text: 想像
+            - text: そうぞう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is only the beginning.
+          answer:
+            text: これは最初にすぎない。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 最初
+                base: 最初
+                reading: さいしょ
+                item: ja:word:最初:さいしょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: すぎない
+                base: すぎる
+                reading: すぎない
+                item: ja:word:過ぎる:すぎる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I merely said the truth.
+          answer:
+            text: 本当のことを言ったにすぎない。
+            tiles:
+              - surface: 本当
+                base: 本当
+                reading: ほんとう
+                item: ja:word:ほんとう:ほんとう
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言った
+                base: 言う
+                reading: いった
+                item: ja:word:言う:いう
+              - surface: に
+                base: に
+                reading: に
+              - surface: すぎない
+                base: すぎる
+                reading: すぎない
+                item: ja:word:過ぎる:すぎる
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He is no more than a member.
+          answer:
+            text: 彼は会員の一人にすぎない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 会員
+                base: 会員
+                reading: かいいん
+                item: ja:word:会員:かいいん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: に
+                base: に
+                reading: に
+              - surface: すぎない
+                base: すぎる
+                reading: すぎない
+                item: ja:word:過ぎる:すぎる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This is only one kind.
+          answer:
+            text: これは一種にすぎない。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一種
+                base: 一種
+                reading: いっしゅ
+                item: ja:word:一種:いっしゅ
+              - surface: に
+                base: に
+                reading: に
+              - surface: すぎない
+                base: すぎる
+                reading: すぎない
+                item: ja:word:過ぎる:すぎる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am merely an employee.
+          answer:
+            text: 私はただの会社員にすぎません。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: ただ
+                base: ただ
+                reading: ただ
+                item: ja:word:ただ:ただ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 会社員
+                base: 会社員
+                reading: かいしゃいん
+              - surface: に
+                base: に
+                reading: に
+              - surface: すぎません
+                base: すぎる
+                reading: すぎません
+                item: ja:word:過ぎる:すぎる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:numbers-and-amounts:nomi
+    type: grammar
+    title: 'Only (formal): のみ'
+    status: published
+    items:
+      - ja:grammar:nomi
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sign means “Women only”?
+          options:
+            - text: 女性をのみ
+            - text: 女性にのみは
+            - text: 女性のだけみ
+            - text: 女性のみ
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Only members can use it.” (formal)?
+          options:
+            - text: 会員ののみ使えます。
+            - text: 会員のみ使えます。
+            - text: 会員はのみ使えます。
+            - text: 会員がのみ使えます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Only God knows.”?
+          options:
+            - text: 神がのみに知っている。
+            - text: 神のみが知っている。
+            - text: 神をのみ知っている。
+            - text: 神にのみが知っている。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「現金のみ」mean in a shop?
+          options:
+            - text: no cash
+            - text: cash or card
+            - text: cash only
+            - text: free of charge
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この切符は今日のみ有効です。」mean?
+          options:
+            - text: This ticket is not valid today.
+            - text: This ticket is valid from today.
+            - text: You can buy this ticket every day.
+            - text: This ticket is valid today only.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「出口のみ」mean on a door?
+          options:
+            - text: entrance only
+            - text: exit only
+            - text: no entrance
+            - text: no exit
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday word for のみ?
+          options:
+            - text: だけ
+            - text: も
+            - text: まで
+            - text: ほど
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where do you often see のみ?
+          options:
+            - text: in talk with a pet
+            - text: in talk between children
+            - text: in songs for babies
+            - text: on signs and forms
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is too formal? You talk to your brother.
+          options:
+            - text: お茶だけ飲む？
+            - text: お茶のみ飲む？
+            - text: お茶、飲む？
+            - text: お茶でも飲む？
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does のみならず mean?
+          options:
+            - text: only
+            - text: no one
+            - text: not only
+            - text: never
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Saturdays only (use 土曜日)
+          before: ''
+          after: のみ
+          accept:
+            - text: 土曜日
+            - text: どようび
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Only the results are shown here.
+          before: 結果
+          after: をここに書きます。
+          accept:
+            - text: のみ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Only the first ten people can go in. (use 十人)
+          before: 最初の
+          after: のみ入れます。
+          accept:
+            - text: 十人
+            - text: じゅうにん
+            - text: １０人
+            - text: 10人
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Students only (use 学生)
+          before: ''
+          after: のみ
+          accept:
+            - text: 学生
+            - text: がくせい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Only one answer is right.
+          before: 正しい答えは一つ
+          after: です。
+          accept:
+            - text: のみ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Only those who have a ticket can go in. (use 人)
+          before: 切符を持っている
+          after: のみ入れます。
+          accept:
+            - text: 人
+            - text: ひと
+            - text: 方
+            - text: かた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This bus runs only in summer. (use 夏)
+          before: このバスは
+          after: のみ走ります。
+          accept:
+            - text: 夏
+            - text: なつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Only the water is free.
+          before: 無料なのは水
+          after: です。
+          accept:
+            - text: のみ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Only adults can go in.
+          answer:
+            text: 大人のみ入れます。
+            tiles:
+              - surface: 大人
+                base: 大人
+                reading: おとな
+                item: ja:word:大人:おとな
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: 入れます
+                base: 入れる
+                reading: いれます
+                item: ja:word:入れる:いれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This shop takes only cash.
+          answer:
+            text: この店は現金のみです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 現金
+                base: 現金
+                reading: げんきん
+                item: ja:word:現金:げんきん
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please write only your name.
+          answer:
+            text: 名前のみ書いてください。
+            tiles:
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will answer only one question.
+          answer:
+            text: 質問に一つのみ答えます。
+            tiles:
+              - surface: 質問
+                base: 質問
+                reading: しつもん
+                item: ja:word:質問:しつもん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 一つ
+                base: 一つ
+                reading: ひとつ
+                item: ja:word:一つ:ひとつ
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: 答えます
+                base: 答える
+                reading: こたえます
+                item: ja:word:答える:こたえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Only the truth is important.
+          answer:
+            text: 事実のみが大切だ。
+            tiles:
+              - surface: 事実
+                base: 事実
+                reading: じじつ
+                item: ja:word:事実:じじつ
+              - surface: のみ
+                base: のみ
+                reading: のみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:numbers-and-amounts:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:数える:かぞえる
+      - ja:word:プラス:プラス
+      - ja:word:余分:よぶん
+      - ja:word:莫大:ばくだい
+      - ja:word:多少:たしょう
+      - ja:word:多く:おおく
+      - ja:word:割る:わる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 調査
+              match: investigation
+              item: ja:word:調査:ちょうさ
+            - term: 計る
+              match: to measure
+              item: ja:word:計る:はかる
+            - term: 知能
+              match: intelligence
+              item: ja:word:知能:ちのう
+            - term: 人工
+              match: man-made
+              item: ja:word:人工:じんこう
+            - term: 理解
+              match: understanding
+              item: ja:word:理解:りかい
+  - key: ja-en:n3:numbers-and-amounts:kanji-1
+    type: kanji
+    title: Kanji 割 幾 残 単
+    status: published
+    items:
+      - ja:kanji:割
+      - ja:kanji:幾
+      - ja:kanji:残
+      - ja:kanji:単
+  - key: ja-en:n3:numbers-and-amounts:seizei
+    type: grammar
+    title: 'At most: せいぜい'
+    status: published
+    items:
+      - ja:grammar:seizei
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It will take ten minutes at most.”?
+          options:
+            - text: せいぜい十分しかかからない。
+            - text: せいぜい十分もかかる。
+            - text: せいぜい十分以上かかる。
+            - text: せいぜい十分のかかる。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “At most twenty people will come.”?
+          options:
+            - text: 来るのは少なくとも二十人だ。
+            - text: 来るのは二十人以上だ。
+            - text: 来るのはちょうど二十人だ。
+            - text: 来るのはせいぜい二十人だ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「高くても、せいぜい千円だ。」mean?
+          options:
+            - text: It is a thousand yen or more.
+            - text: It costs exactly a thousand yen.
+            - text: Even if it is expensive, it is a thousand yen at most.
+            - text: It is too expensive at a thousand yen.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「休みはせいぜい三日です。」mean?
+          options:
+            - text: We get at least three days off.
+            - text: We get no days off.
+            - text: We have worked for three days.
+            - text: We get three days off at the very most.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「私にできるのは、せいぜい掃除ぐらいだ。」mean?
+          options:
+            - text: The most that I can do is clean.
+            - text: I can do anything but cleaning.
+            - text: I am very good at cleaning.
+            - text: I clean as often as I can.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does せいぜい say about the amount?
+          options:
+            - text: It is the lower limit, and it is a lot.
+            - text: It is exact.
+            - text: It is not known.
+            - text: It is the upper limit, and it is not much.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is the opposite of せいぜい?
+          options:
+            - text: たった
+            - text: わずか
+            - text: 少なくとも
+            - text: ほぼ
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word often comes after the amount?
+          options:
+            - text: ぐらい or しか
+            - text: も
+            - text: へ
+            - text: を
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one sounds strange?
+          options:
+            - text: せいぜい五人しか来ない。
+            - text: せいぜい千円ぐらいだ。
+            - text: せいぜい一時間だ。
+            - text: せいぜい一億人も来た。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone asks how old the boy is. You think that he is ten or less. What do you say?
+          options:
+            - text: 少なくとも十歳だろう。
+            - text: せいぜい十歳だろう。
+            - text: 十歳以上だろう。
+            - text: もう十歳になっただろう。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I sleep six hours at most.
+          before: 寝るのは
+          after: 六時間だ。
+          accept:
+            - text: せいぜい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is one kilometer at most. (use 一キロ)
+          before: 駅まではせいぜい
+          after: だ。
+          accept:
+            - text: 一キロ
+            - text: いちキロ
+            - text: １キロ
+            - text: 1キロ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: At most, five percent of people know this. (use 知っている)
+          before: これを
+          after: 人は、せいぜい五パーセントだ。
+          accept:
+            - text: 知っている
+            - text: しっている
+            - text: 知ってる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I can lend you a thousand yen at most. (use 貸せる)
+          before: ''
+          after: のは、せいぜい千円だ。
+          accept:
+            - text: 貸せる
+            - text: かせる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It will last three days at the very most.
+          before: 続いても、
+          after: 三日だろう。
+          accept:
+            - text: せいぜい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I can wait for ten minutes at most. (use 待てる)
+          before: ''
+          after: のは、せいぜい十分だ。
+          accept:
+            - text: 待てる
+            - text: まてる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: In a week, I only read one book at most.
+          before: 一週間にせいぜい一冊
+          after: 読まない。
+          accept:
+            - text: しか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: At most, half of them will come. (use 半分)
+          before: 来るのは、せいぜい
+          after: だ。
+          accept:
+            - text: 半分
+            - text: はんぶん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There are thirty people at most.
+          answer:
+            text: せいぜい三十人しかいない。
+            tiles:
+              - surface: せいぜい
+                base: せいぜい
+                reading: せいぜい
+                item: ja:word:せいぜい:せいぜい
+              - surface: 三十人
+                base: 三十人
+                reading: さんじゅうにん
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: いない
+                base: いる
+                reading: いない
+                item: ja:word:居る:いる
+          distractors:
+            - surface: も
+              base: も
+              reading: も
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is about two hours at most.
+          answer:
+            text: せいぜい二時間ぐらいです。
+            tiles:
+              - surface: せいぜい
+                base: せいぜい
+                reading: せいぜい
+                item: ja:word:せいぜい:せいぜい
+              - surface: 二時間
+                base: 二時間
+                reading: にじかん
+              - surface: ぐらい
+                base: ぐらい
+                reading: ぐらい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I go out once a week at most.
+          answer:
+            text: 出かけるのはせいぜい週に一回だ。
+            tiles:
+              - surface: 出かける
+                base: 出かける
+                reading: でかける
+                item: ja:word:出かける:でかける
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: せいぜい
+                base: せいぜい
+                reading: せいぜい
+                item: ja:word:せいぜい:せいぜい
+              - surface: 週
+                base: 週
+                reading: しゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 一回
+                base: 一回
+                reading: いちかい
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I can pay ten thousand yen at most.
+          answer:
+            text: 払えるのはせいぜい一万円だ。
+            tiles:
+              - surface: 払える
+                base: 払える
+                reading: はらえる
+                item: ja:word:払う:はらう
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: せいぜい
+                base: せいぜい
+                reading: せいぜい
+                item: ja:word:せいぜい:せいぜい
+              - surface: 一万円
+                base: 一万円
+                reading: いちまんえん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He is thirty at most.
+          answer:
+            text: 彼はせいぜい三十歳だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: せいぜい
+                base: せいぜい
+                reading: せいぜい
+                item: ja:word:せいぜい:せいぜい
+              - surface: 三十歳
+                base: 三十歳
+                reading: さんじゅうさい
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:numbers-and-amounts:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:numbers-and-amounts:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スピーチ
+              match: speech
+              item: ja:word:スピーチ:スピーチ
+            - term: 講演
+              match: lecture, talk
+              item: ja:word:講演:こうえん
+            - term: 質
+              match: quality
+              item: ja:word:質:しつ
+            - term: 応じる
+              match: to respond to
+              item: ja:word:応じる:おうじる
+            - term: 通じる
+              match: to get through, to lead to
+              item: ja:word:通じる:つうじる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「約百人」mean?
+          options:
+            - text: exactly a hundred people
+            - text: about a hundred people
+            - text: over a thousand people
+            - text: not even a hundred people
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「残りは明日やります。」mean?
+          options:
+            - text: I will do the rest tomorrow.
+            - text: I did it all yesterday.
+            - text: I will rest tomorrow.
+            - text: I will start it tomorrow.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is 100割る5?
+          options:
+            - text: '20'
+            - text: '105'
+            - text: '95'
+            - text: '500'
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主に
+              match: mainly
+              item: ja:word:主に:おもに
+            - term: 確実
+              match: certain
+              item: ja:word:確実:かくじつ
+            - term: 明確
+              match: definite, clear
+              item: ja:word:明確:めいかく
+            - term: 完全
+              match: complete
+              item: ja:word:完全:かんぜん
+            - term: 完璧
+              match: perfect
+              item: ja:word:完璧:かんぺき
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is only a rumor.
+          before: それはうわさに
+          after: 。
+          accept:
+            - text: すぎない
+            - text: 過ぎない
+            - text: すぎません
+            - text: 過ぎません
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Members only (use 会員)
+          before: ''
+          after: のみ
+          accept:
+            - text: 会員
+            - text: かいいん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It takes ten minutes at most.
+          before: ''
+          after: 十分しかかからない。
+          accept:
+            - text: せいぜい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 適切
+              match: suitable
+              item: ja:word:適切:てきせつ
+            - term: したがって
+              match: therefore
+              item: ja:word:したがって:したがって
+            - term: しかも
+              match: moreover
+              item: ja:word:しかも:しかも
+            - term: すなわち
+              match: namely
+              item: ja:word:すなわち:すなわち
+            - term: つまり
+              match: in other words
+              item: ja:word:つまり:つまり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please count the people. (use 数える)
+          before: 人を
+          after: ください。
+          accept:
+            - text: 数えて
+            - text: かぞえて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The greater part of the work is finished.
+          answer:
+            text: 仕事の大部分は終わった。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: の
+                base: の
+                reading: の
+              - surface: 大部分
+                base: 大部分
+                reading: だいぶぶん
+                item: ja:word:大部分:だいぶぶん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 終わった
+                base: 終わる
+                reading: おわった
+                item: ja:word:終わる:おわる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: なぜなら
+              match: because
+              item: ja:word:なぜなら:なぜなら
+            - term: さらに
+              match: furthermore
+              item: ja:word:さらに:さらに
+            - term: 世話
+              match: care
+              item: ja:word:世話:せわ
+            - term: 助け
+              match: help
+              item: ja:word:助け:たすけ
+            - term: 支える
+              match: to support
+              item: ja:word:支える:ささえる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I read the whole of the book.
+          answer:
+            text: 本の全体を読んだ。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 全体
+                base: 全体
+                reading: ぜんたい
+                item: ja:word:全体:ぜんたい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んだ
+                base: 読む
+                reading: よんだ
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “part”?
+          answerLanguage: target
+          accept:
+            - text: 部分
+            - text: ぶぶん
