@@ -5,7 +5,13 @@ export const en = {
     confirmAction: '{{action}}: {{name}}?',
     courseLoadFailed: 'Your course could not be loaded. Check your connection and reload the page.',
   },
-  nav: { label: 'Main', skip: 'Skip to content' },
+  nav: {
+    // FR-261
+    course: 'Course',
+    courseFailed: 'Could not switch the course.',
+    label: 'Main',
+    skip: 'Skip to content',
+  },
   // FR-135: the speaker buttons.
   audio: {
     play: 'Play {{what}}',

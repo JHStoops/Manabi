@@ -11,8 +11,9 @@ import {
   usePathSection,
   usePathSectionDispatch,
 } from '../../state/pathSection';
-import { useApi, useSession, useSessionDispatch } from '../../state/session';
-import { readableOn, tapTarget } from '../../theme';
+import { useApi } from '../../state/session';
+import { useSwitchCourse } from '../../state/switchCourse';
+import { readableOn, tapTarget, useMediaQuery } from '../../theme';
 import { Button } from '../../ui';
 import { apiErrorMessage } from '../auth/ui';
 import { BoosterChip } from './BoosterChip';
@@ -271,10 +272,10 @@ function ChallengeNode(props: { unit: PathUnit; offset: number }) {
 
 function CourseHeader() {
   const { t } = useTranslation();
-  const api = useApi();
   const dispatch = useCoursePathDispatch();
-  const { user } = useSession();
-  const sessionDispatch = useSessionDispatch();
+  const switchCourse = useSwitchCourse();
+  // FR-261: from here up the side rail has the course selector.
+  const wide = useMediaQuery('(min-width: 768px)');
   const { courses, activeId, path } = useCoursePath();
   const enrolled = courses?.filter((c) => c.enrolled) ?? [];
   const available = courses?.filter((c) => !c.enrolled && c.status === 'published') ?? [];
@@ -282,18 +283,8 @@ function CourseHeader() {
   // FR-023: enrolling enrolls in a new course; in an enrolled one it only makes it the active one.
   async function switchTo(courseId: number) {
     try {
-      await api.POST('/api/v1/courses/{id}/enroll', {
-        params: { path: { id: String(courseId) } },
-        body: {},
-      });
+      await switchCourse(courseId);
       dispatch({ type: 'activated', courseId });
-      // The server set settings.activeCourseId; the session copy drives the course's features.
-      if (user) {
-        sessionDispatch({
-          type: 'signedIn',
-          user: { ...user, settings: { ...user.settings, activeCourseId: courseId } },
-        });
-      }
     } catch (error) {
       dispatch({ type: 'failed', error });
     }
@@ -303,7 +294,7 @@ function CourseHeader() {
     <>
       <Header>
         <h1>{path?.course.title ?? t('area.learn')}</h1>
-        {enrolled.length > 1 && (
+        {!wide && enrolled.length > 1 && (
           <select
             aria-label={t('learn.course')}
             value={activeId ?? ''}

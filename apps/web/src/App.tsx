@@ -6,6 +6,7 @@ import './i18n';
 import { CelebrationHost } from './features/achievements/CelebrationHost';
 import { CelebrationProvider, CelebrationScope } from './state/celebrations';
 import { PathSectionProvider } from './state/pathSection';
+import { CourseSelector } from './CourseSelector';
 import { ActivePluginProvider } from './state/plugins';
 import { useSession, useSessionDispatch } from './state/session';
 import { tapTarget, useMediaQuery } from './theme';
@@ -95,7 +96,7 @@ const Nav = styled.nav<{ wide: boolean }>`
     wide
       ? `top: 0;
          flex: 0 0 auto;
-         width: 120px;
+         width: 144px;
          height: 100dvh;
          padding: ${theme.spacing(4)} ${theme.spacing(2)};
          border-right: 1px solid ${theme.colors.border};`
@@ -177,6 +178,7 @@ function Layout() {
   const wide = useMediaQuery('(min-width: 768px)');
   const nav = (
     <Nav wide={wide} aria-label={t('nav.label')} data-layout={wide ? 'rail' : 'tab-bar'}>
+      {wide && <CourseSelector />}
       {tabs.map((tab) => (
         <Tab key={tab} to={`/${tab}`}>
           <TabIcon name={tab} />
@@ -193,18 +195,18 @@ function Layout() {
   );
   // IF-03: DOM order matches visual order, so the rail comes before main and the tab bar after.
   return (
-    <Shell wide={wide}>
-      <SkipLink href="#main">{t('nav.skip')}</SkipLink>
-      {wide && nav}
-      <Main id="main" tabIndex={-1}>
-        <Suspense fallback={<Loading />}>
-          <ActivePluginProvider>
+    <ActivePluginProvider>
+      <Shell wide={wide}>
+        <SkipLink href="#main">{t('nav.skip')}</SkipLink>
+        {wide && nav}
+        <Main id="main" tabIndex={-1}>
+          <Suspense fallback={<Loading />}>
             <Outlet />
-          </ActivePluginProvider>
-        </Suspense>
-      </Main>
-      {!wide && nav}
-    </Shell>
+          </Suspense>
+        </Main>
+        {!wide && nav}
+      </Shell>
+    </ActivePluginProvider>
   );
 }
 

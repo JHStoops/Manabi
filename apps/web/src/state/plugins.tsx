@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createLanguagePluginRegistry } from '@manabi/core';
-import type { LanguageFeatures, LanguagePlugin } from '@manabi/core';
+import type { CourseListEntry, LanguageFeatures, LanguagePlugin } from '@manabi/core';
 import { japanese } from '@manabi/lang-ja';
 import { spanish } from '@manabi/lang-es';
 import { useApi, useSettings } from './session';
@@ -22,6 +22,9 @@ export type ActivePluginStatus = 'loading' | 'ready' | 'none' | 'error';
 /** Without a provider the plugin is reported as still loading. */
 export const ActivePluginStatusContext = createContext<ActivePluginStatus>('loading');
 
+/** FR-261: the learner's enrolled courses; empty while loading or with no active course. */
+export const EnrolledCoursesContext = createContext<readonly CourseListEntry[]>([]);
+
 /** Looks up the active course's plugin from GET /courses whenever the active course changes. */
 export function ActivePluginProvider({ children }: { children: ReactNode }) {
   const api = useApi();
@@ -33,6 +36,8 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
     plugin: LanguagePlugin | null;
     failed: boolean;
   } | null>(null);
+  // Kept while a changed course is looked up, so the selector does not blink.
+  const [enrolled, setEnrolled] = useState<readonly CourseListEntry[]>([]);
 
   useEffect(() => {
     let current = true;
@@ -40,12 +45,13 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
     api.GET('/api/v1/courses').then(
       ({ courses }) => {
         const code = courses.find((c) => c.id === activeCourseId)?.plugin;
-        if (current)
-          setLooked({
-            courseId: activeCourseId,
-            plugin: code && plugins.has(code) ? plugins.get(code) : null,
-            failed: false,
-          });
+        if (!current) return;
+        setEnrolled(courses.filter((c) => c.enrolled));
+        setLooked({
+          courseId: activeCourseId,
+          plugin: code && plugins.has(code) ? plugins.get(code) : null,
+          failed: false,
+        });
       },
       // Features stay off when courses cannot be loaded; the Learn tab shows the error.
       () => current && setLooked({ courseId: activeCourseId, plugin: null, failed: true }),
@@ -70,7 +76,11 @@ export function ActivePluginProvider({ children }: { children: ReactNode }) {
 
   return (
     <ActivePluginStatusContext.Provider value={status}>
-      <ActivePluginContext.Provider value={plugin}>{children}</ActivePluginContext.Provider>
+      <ActivePluginContext.Provider value={plugin}>
+        <EnrolledCoursesContext.Provider value={enrolled}>
+          {children}
+        </EnrolledCoursesContext.Provider>
+      </ActivePluginContext.Provider>
     </ActivePluginStatusContext.Provider>
   );
 }

@@ -34,6 +34,7 @@ export { readingOf, splitByScript, tokenize } from './tokenize';
 export const japanese: LanguagePlugin = {
   code: 'ja',
   name: 'Japanese',
+  flag: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"><path fill="#fff" d="M0 0h900v600H0z"/><circle fill="#bc002d" cx="450" cy="300" r="180"/></svg>',
   scripts: [
     { id: 'hiragana', readingsAbove: false },
     { id: 'katakana', readingsAbove: false },
