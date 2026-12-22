@@ -33,7 +33,7 @@ export function clipUrl(owner: ClipOwner): string {
 export interface Utterance {
   reading: string;
   clip?: () => Promise<string>;
-  /** Playback speed; 0.75 for the slow button. */
+  /** Playback speed; 0.5 for the slow button. */
   rate?: number;
 }
 

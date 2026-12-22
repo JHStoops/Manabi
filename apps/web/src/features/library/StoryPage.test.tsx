@@ -258,7 +258,7 @@ describe('StoryPage', () => {
     await waitFor(() => expect(played).toHaveLength(2));
     expect(played).toEqual([
       { src: '/api/v1/media/audio/sentence/11', playbackRate: 1 },
-      { src: '/api/v1/media/audio/sentence/11', playbackRate: 0.75 },
+      { src: '/api/v1/media/audio/sentence/11', playbackRate: 0.5 },
     ]);
   });
 

@@ -259,7 +259,7 @@ Every word and sentence has a speaker button, and Japanese text follows the lear
 
 **Audio**
 
-- Speaker button on teaching cards, feedback bars, detail pages and example sentences; a second button plays at 0.75 speed.
+- Speaker button on teaching cards, feedback bars, detail pages and example sentences; a second button plays at half speed.
 - Audio auto-plays when a new item is shown and when an answer is revealed; auto-play can be turned off.
 - Listening exercises hide the text until the answer is checked. A "can't listen now" button skips listening exercises for 15 minutes with no penalty.
 - Clips are generated on the server by a free text-to-speech voice the first time they are played (a wait of under a second) and kept for every later play, so nobody records anything. If the server cannot produce a clip, the app speaks with the Japanese voice built into the learner's device; if the device has none, speaker buttons are hidden and listening exercises are skipped. An author can still replace any clip with an uploaded recording.
