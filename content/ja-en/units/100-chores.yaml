@@ -1,0 +1,1521 @@
+# N3 unit 8 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:chores
+section: ja-en:n3-1
+title: Whose turn is it?
+status: published
+lessons:
+  - key: ja-en:n3:chores:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:家事:かじ
+      - ja:word:手伝い:てつだい
+      - ja:word:ごみ:ごみ
+      - ja:word:ほこり:ほこり
+      - ja:word:はさみ:はさみ
+      - ja:word:ひも:ひも
+      - ja:word:袋:ふくろ
+      - ja:word:縄:なわ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 性格
+              match: character, personality
+              item: ja:word:性格:せいかく
+            - term: 正直
+              match: honest
+              item: ja:word:正直:しょうじき
+            - term: 真面目
+              match: serious, earnest
+              item: ja:word:真面目:まじめ
+            - term: 陽気
+              match: cheerful
+              item: ja:word:陽気:ようき
+            - term: わがまま
+              match: selfish
+              item: ja:word:わがまま:わがまま
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冷静
+              match: calm, cool-headed
+              item: ja:word:冷静:れいせい
+            - term: 慎重
+              match: careful, cautious
+              item: ja:word:慎重:しんちょう
+            - term: 熱心
+              match: enthusiastic
+              item: ja:word:熱心:ねっしん
+            - term: 積極的
+              match: active, outgoing
+              item: ja:word:積極的:せっきょくてき
+            - term: 気味
+              match: feeling, sensation
+              item: ja:word:気味:きみ
+  - key: ja-en:n3:chores:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:整理:せいり
+      - ja:word:清潔:せいけつ
+      - ja:word:泡:あわ
+      - ja:word:布:ぬの
+      - ja:word:針:はり
+      - ja:word:板:いた
+      - ja:word:包み:つつみ
+      - ja:word:綿:わた
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: けち
+              match: stingy
+              item: ja:word:けち:けち
+            - term: おしゃべり
+              match: talkative, a chat
+              item: ja:word:おしゃべり:おしゃべり
+            - term: きつい
+              match: hard, tight
+              item: ja:word:きつい:きつい
+            - term: 賢い
+              match: wise, clever
+              item: ja:word:賢い:かしこい
+            - term: 利口
+              match: clever, well-behaved
+              item: ja:word:利口:りこう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 妙
+              match: strange
+              item: ja:word:妙:みょう
+            - term: 機嫌
+              match: mood
+              item: ja:word:機嫌:きげん
+            - term: 父親
+              match: father
+              item: ja:word:父親:ちちおや
+            - term: 母親
+              match: mother
+              item: ja:word:母親:ははおや
+            - term: パパ
+              match: dad
+              item: ja:word:パパ:パパ
+  - key: ja-en:n3:chores:to-shitara
+    type: grammar
+    title: 'If we suppose: としたら'
+    status: published
+    items:
+      - ja:grammar:to-shitara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you were to travel, where would you go?”?
+          options:
+            - text: 旅行するのしたら、どこへ行きますか。
+            - text: 旅行するとしたら、どこへ行きますか。
+            - text: 旅行してとしたら、どこへ行きますか。
+            - text: 旅行しようしたら、どこへ行きますか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If it is true, it is a big problem.”?
+          options:
+            - text: 本当なとしたら、大きい問題です。
+            - text: 本当にとしたら、大きい問題です。
+            - text: 本当だとしたら、大きい問題です。
+            - text: 本当のとしたら、大きい問題です。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If you were to buy a car, which one is good?”?
+          options:
+            - text: 車を買うとしたら、どれがいいですか。
+            - text: 車を買いとしたら、どれがいいですか。
+            - text: 車を買ってとしたら、どれがいいですか。
+            - text: 車を買えばとしたら、どれがいいですか。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一日だけ休めるとしたら、何をしますか。」mean?
+          options:
+            - text: If you could have just one day off, what would you do?
+            - text: What did you do on your one day off?
+            - text: Do you have only one day off?
+            - text: When will you take a day off?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼が来ないとしたら、どうしましょうか。」mean?
+          options:
+            - text: Why does he not come?
+            - text: Supposing he does not come, what shall we do?
+            - text: He does not come, so I will go home.
+            - text: What did he do when he did not come?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「住むとしたら、海の近くがいいです。」mean?
+          options:
+            - text: I live near the sea.
+            - text: If I were to live somewhere, I would like it near the sea.
+            - text: I used to live near the sea.
+            - text: I must live near the sea.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does としたら do?
+          options:
+            - text: It gives the reason.
+            - text: It gives an order.
+            - text: It makes us imagine a case.
+            - text: It tells what someone said.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between a noun and としたら?
+          options:
+            - text: な
+            - text: の
+            - text: に
+            - text: だ
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You are talking about winning a lot of money. How do you begin?
+          options:
+            - text: お金持ちになるせいで
+            - text: お金持ちになるたびに
+            - text: お金持ちになるとしたら
+            - text: お金持ちになるまでに
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「行く＿、いつがいいですか。」
+          options:
+            - text: ところに
+            - text: ところで
+            - text: ついでに
+            - text: としたら
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If you were to meet a famous person, who would it be? (use 会う)
+          before: 有名な人に
+          after: としたら、だれに会いたいですか。
+          accept:
+            - text: 会う
+            - text: 会える
+            - text: あう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If that is a lie, I will be angry.
+          before: それがうそ
+          after: としたら、怒りますよ。
+          accept:
+            - text: だ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If we go by train, how long does it take?
+          before: 電車で行く
+          after: 、どのくらいかかりますか。
+          accept:
+            - text: としたら
+            - text: とすると
+            - text: とすれば
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you were to give a present, what would you choose? (use あげる)
+          before: プレゼントを
+          after: としたら、何にしますか。
+          accept:
+            - text: あげる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If he is right, we are wrong. (use 正しい)
+          before: 彼が
+          after: としたら、私たちは間違っています。
+          accept:
+            - text: 正しい
+            - text: ただしい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If you were to turn into an animal, which would you like? (use なる)
+          before: 動物に
+          after: としたら、何がいいですか。
+          accept:
+            - text: なる
+            - text: なれる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If I were to stop work, I would live in the country. (use やめる)
+          before: 仕事を
+          after: としたら、田舎に住みます。
+          accept:
+            - text: やめる
+            - text: 辞める
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If it rains tomorrow, what shall we do?
+          before: 明日雨が降る
+          after: 、どうしますか。
+          accept:
+            - text: としたら
+            - text: とすると
+            - text: とすれば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you were to live abroad, which country is good?
+          answer:
+            text: 外国に住むとしたらどの国がいいですか。
+            tiles:
+              - surface: 外国
+                base: 外国
+                reading: がいこく
+                item: ja:word:外国:がいこく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住む
+                base: 住む
+                reading: すむ
+                item: ja:word:住む:すむ
+              - surface: としたら
+                base: としたら
+                reading: としたら
+              - surface: どの
+                base: どの
+                reading: どの
+                item: ja:word:どの:どの
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: ながら
+              base: ながら
+              reading: ながら
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If it is true, I am glad.
+          answer:
+            text: 本当だとしたら嬉しいです。
+            tiles:
+              - surface: 本当
+                base: 本当
+                reading: ほんとう
+                item: ja:word:ほんとう:ほんとう
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: としたら
+                base: としたら
+                reading: としたら
+              - surface: 嬉しい
+                base: 嬉しい
+                reading: うれしい
+                item: ja:word:嬉しい:うれしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If you were to eat only one, which would you choose?
+          answer:
+            text: 一つだけ食べるとしたらどれにしますか。
+            tiles:
+              - surface: 一つ
+                base: 一つ
+                reading: ひとつ
+                item: ja:word:一つ:ひとつ
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: 食べる
+                base: 食べる
+                reading: たべる
+                item: ja:word:食べる:たべる
+              - surface: としたら
+                base: としたら
+                reading: としたら
+              - surface: どれ
+                base: どれ
+                reading: どれ
+                item: ja:word:どれ:どれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: たび
+              base: たび
+              reading: たび
+              item: ja:word:旅:たび
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If I were to buy a house, I would like a small one.
+          answer:
+            text: 家を買うとしたら小さい家がいいです。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+              - surface: としたら
+                base: としたら
+                reading: としたら
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If he does not come, who will do it?
+          answer:
+            text: 彼が来ないとしたら誰がしますか。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来ない
+                base: 来る
+                reading: こない
+                item: ja:word:来る:くる
+              - surface: としたら
+                base: としたら
+                reading: としたら
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n3:chores:to-suru
+    type: grammar
+    title: 'Suppose that: とする'
+    status: published
+    items:
+      - ja:grammar:to-suru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Suppose there are ten people here.”?
+          options:
+            - text: ここに十人いてとします。
+            - text: ここに十人いるにします。
+            - text: ここに十人いるをします。
+            - text: ここに十人いるとします。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Suppose you are a doctor.”?
+          options:
+            - text: あなたが医者とだします。
+            - text: あなたが医者なとします。
+            - text: あなたが医者だとします。
+            - text: あなたが医者のとします。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Suppose it rained tomorrow.”?
+          options:
+            - text: 明日雨が降ってとします。
+            - text: 明日雨が降ったとします。
+            - text: 明日雨が降りとします。
+            - text: 明日雨が降ろうとします。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今、百万円あるとします。何を買いますか。」mean?
+          options:
+            - text: I have a million yen now. What shall I buy?
+            - text: Suppose you have a million yen now. What do you buy?
+            - text: I bought something for a million yen.
+            - text: You must pay a million yen now. What will you do?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「電車が来ないとします。どうやって帰りますか。」mean?
+          options:
+            - text: The train did not come, so how did you get home?
+            - text: Suppose the train does not come. How do you get home?
+            - text: The train does not come because you went home.
+            - text: Does the train come when you go home?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ここが駅だとします。」mean?
+          options:
+            - text: This is the station, isn't it?
+            - text: This was the station.
+            - text: Let us say this is the station.
+            - text: I want this to be the station.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: When do you use 〜とします?
+          options:
+            - text: to set up a case for a question
+            - text: to say what you did
+            - text: to give an excuse
+            - text: to thank someone
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form is right after a noun? 「今日が誕生日＿とします。」
+          options:
+            - text: だ
+            - text: な
+            - text: の
+            - text: で
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which question fits after 「道で財布を拾ったとします。」?
+          options:
+            - text: あなたは何歳ですか。
+            - text: あなたはどこで生まれましたか。
+            - text: あなたは昨日何をしましたか。
+            - text: あなたはどうしますか。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「三時に着くとして、何時に出ればいいですか。」mean?
+          options:
+            - text: We arrived at three, so what time did we leave?
+            - text: We leave at three. What time do we arrive?
+            - text: Do you arrive at three or leave at three?
+            - text: Assuming we arrive at three, what time should we leave?
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Suppose you have no money.
+          before: お金がない
+          after: します。
+          accept:
+            - text: と
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Suppose he is the teacher.
+          before: 彼が先生
+          after: とします。
+          accept:
+            - text: だ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Suppose a friend does not call. (use する)
+          before: 友達が電話を
+          after: とします。
+          accept:
+            - text: しない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Suppose you lost your key. (use なくす)
+          before: かぎを
+          after: とします。
+          accept:
+            - text: なくした
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Suppose there is a cat in this box.
+          before: この箱の中に猫がいる
+          after: 。
+          accept:
+            - text: とします
+            - text: とする
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Suppose you are in Tokyo now. (use いる)
+          before: 今、東京に
+          after: とします。
+          accept:
+            - text: いる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Suppose one apple is one hundred yen.
+          before: りんごが一つ百円
+          after: とします。
+          accept:
+            - text: だ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Suppose you met an old friend in town. (use 会う)
+          before: 町で古い友達に
+          after: とします。
+          accept:
+            - text: 会った
+            - text: あった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Suppose this is your house.
+          answer:
+            text: ここがあなたの家だとします。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Suppose you woke up at noon.
+          answer:
+            text: 昼に起きたとします。
+            tiles:
+              - surface: 昼
+                base: 昼
+                reading: ひる
+                item: ja:word:昼:ひる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 起きた
+                base: 起きる
+                reading: おきた
+                item: ja:word:起きる:おきる
+              - surface: と
+                base: と
+                reading: と
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Suppose there is no water.
+          answer:
+            text: 水がないとします。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: と
+                base: と
+                reading: と
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Suppose the bus is late.
+          answer:
+            text: バスが遅れるとします。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: が
+                base: が
+                reading: が
+              - surface: 遅れる
+                base: 遅れる
+                reading: おくれる
+                item: ja:word:遅れる:おくれる
+              - surface: と
+                base: と
+                reading: と
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Suppose tomorrow is a holiday.
+          answer:
+            text: 明日が休みだとします。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: が
+                base: が
+                reading: が
+              - surface: 休み
+                base: 休み
+                reading: やすみ
+                item: ja:word:休み:やすみ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:chores:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:しまう:しまう
+      - ja:word:詰める:つめる
+      - ja:word:外す:はずす
+      - ja:word:分ける:わける
+      - ja:word:手間:てま
+      - ja:word:面倒:めんどう
+      - ja:word:棒:ぼう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 器用
+              match: good with one's hands
+              item: ja:word:器用:きよう
+            - term: 幼い
+              match: very young
+              item: ja:word:幼い:おさない
+            - term: 親しい
+              match: close, familiar
+              item: ja:word:親しい:したしい
+            - term: かわいらしい
+              match: sweet, pretty
+              item: ja:word:かわいらしい:かわいらしい
+            - term: かわいそう
+              match: poor, pitiful
+              item: ja:word:かわいそう:かわいそう
+  - key: ja-en:n3:chores:kanji-1
+    type: kanji
+    title: Kanji 打 伝 倒 面
+    status: published
+    items:
+      - ja:kanji:打
+      - ja:kanji:伝
+      - ja:kanji:倒
+      - ja:kanji:面
+  - key: ja-en:n3:chores:ppanashi
+    type: grammar
+    title: 'Leaving it as it is: っぱなし'
+    status: published
+    items:
+      - ja:grammar:ppanashi
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I left the window open.”?
+          options:
+            - text: 窓を開けるっぱなしにしました。
+            - text: 窓を開けてっぱなしにしました。
+            - text: 窓を開けたっぱなしにしました。
+            - text: 窓を開けっぱなしにしました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The light has been left on.”?
+          options:
+            - text: 電気がつけるっぱなしです。
+            - text: 電気がつけてっぱなしです。
+            - text: 電気がつけっぱなしです。
+            - text: 電気がつけのっぱなしです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I stood all day.”?
+          options:
+            - text: 一日中立つっぱなしでした。
+            - text: 一日中立ちっぱなしでした。
+            - text: 一日中立ってっぱなしでした。
+            - text: 一日中立ったっぱなしでした。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「水を出しっぱなしにしないでください。」mean?
+          options:
+            - text: Do not drink the water.
+            - text: Please leave the water running.
+            - text: Do not leave the water running.
+            - text: Please take the water outside.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「弟は服を脱ぎっぱなしにします。」mean?
+          options:
+            - text: My brother washes his clothes at once.
+            - text: My brother never takes off his clothes.
+            - text: My brother gives me his clothes.
+            - text: My brother takes off his clothes and leaves them there.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「電話が鳴りっぱなしです。」mean?
+          options:
+            - text: The phone rang once.
+            - text: The phone keeps ringing.
+            - text: The phone does not ring.
+            - text: The phone is broken.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before っぱなし? 「＿っぱなし」
+          options:
+            - text: 置く
+            - text: 置いて
+            - text: 置いた
+            - text: 置き
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What feeling does 「開けっぱなし」 often have?
+          options:
+            - text: It was opened with care.
+            - text: It should have been closed.
+            - text: It cannot be opened.
+            - text: It will be opened soon.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You sat on a train for five hours. What do you say?
+          options:
+            - text: 五時間座りっぱなしでした。
+            - text: 五時間座ったばかりでした。
+            - text: 五時間座るところでした。
+            - text: 五時間座りがちでした。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your brother went out, and the door is open. What do you say to him?
+          options:
+            - text: ドアが閉めっぱなしだったよ。
+            - text: ドアが立ちっぱなしだったよ。
+            - text: ドアが開けっぱなしだったよ。
+            - text: ドアが降りっぱなしだったよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do not leave the TV on. (use つける)
+          before: テレビを
+          after: っぱなしにしないで。
+          accept:
+            - text: つけ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He left the tools out. (use 出す)
+          before: 彼は道具を
+          after: っぱなしにしました。
+          accept:
+            - text: 出し
+            - text: だし
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I stood for three hours.
+          before: 三時間立ち
+          after: でした。
+          accept:
+            - text: っぱなし
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It has been raining the whole time since yesterday. (use 降る)
+          before: 昨日から雨が
+          after: っぱなしです。
+          accept:
+            - text: 降り
+            - text: ふり
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The refrigerator was left open.
+          before: 冷蔵庫が開け
+          after: でした。
+          accept:
+            - text: っぱなし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I left my umbrella at school. (use 置く)
+          before: 学校に傘を
+          after: っぱなしにしてしまいました。
+          accept:
+            - text: 置き
+            - text: おき
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Our team keeps losing. (use 負ける)
+          before: 私たちは
+          after: っぱなしです。
+          accept:
+            - text: 負け
+            - text: まけ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I left my book lying on the desk.
+          before: 本を机の上に置き
+          after: にしました。
+          accept:
+            - text: っぱなし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The window is left open.
+          answer:
+            text: 窓が開けっぱなしです。
+            tiles:
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: が
+                base: が
+                reading: が
+              - surface: 開けっぱなし
+                base: 開けっぱなし
+                reading: あけっぱなし
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 開ける
+              base: 開ける
+              reading: あける
+              item: ja:word:開ける:あける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I slept with the light on.
+          answer:
+            text: 電気をつけっぱなしで寝てしまいました。
+            tiles:
+              - surface: 電気
+                base: 電気
+                reading: でんき
+                item: ja:word:電気:でんき
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけっぱなし
+                base: つけっぱなし
+                reading: つけっぱなし
+              - surface: で
+                base: で
+                reading: で
+              - surface: 寝てしまいました
+                base: 寝る
+                reading: ねてしまいました
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I was standing on the train all the time.
+          answer:
+            text: 電車ではずっと立ちっぱなしでした。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: ずっと
+                base: ずっと
+                reading: ずっと
+                item: ja:word:ずっと:ずっと
+              - surface: 立ちっぱなし
+                base: 立ちっぱなし
+                reading: たちっぱなし
+              - surface: でした
+                base: です
+                reading: でした
+          distractors:
+            - surface: 立つ
+              base: 立つ
+              reading: たつ
+              item: ja:word:立つ:たつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Don't leave the water running.
+          answer:
+            text: 水を出しっぱなしにしないでください。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 出し
+                base: 出す
+                reading: だし
+                item: ja:word:出す:だす
+              - surface: っぱなし
+                base: っぱなし
+                reading: っぱなし
+              - surface: に
+                base: に
+                reading: に
+              - surface: しないで
+                base: する
+                reading: しないで
+                item: ja:word:する:する
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She talked the whole time.
+          answer:
+            text: 彼女はずっと話しっぱなしでした。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ずっと
+                base: ずっと
+                reading: ずっと
+                item: ja:word:ずっと:ずっと
+              - surface: 話し
+                base: 話す
+                reading: はなし
+                item: ja:word:話す:はなす
+              - surface: っぱなし
+                base: っぱなし
+                reading: っぱなし
+              - surface: でした
+                base: です
+                reading: でした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:chores:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:chores:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 居間
+              match: living room
+              item: ja:word:居間:いま
+            - term: 書斎
+              match: study (room)
+              item: ja:word:書斎:しょさい
+            - term: 屋根
+              match: roof
+              item: ja:word:屋根:やね
+            - term: 塀
+              match: wall, fence
+              item: ja:word:塀:へい
+            - term: 家具
+              match: furniture
+              item: ja:word:家具:かぐ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you cut paper with?
+          options:
+            - text: はさみ
+            - text: ほこり
+            - text: 針
+            - text: 棒
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この部屋は清潔ですね。」mean?
+          options:
+            - text: This room is bright, isn't it?
+            - text: This room is dusty, isn't it?
+            - text: This room is clean, isn't it?
+            - text: This room is large, isn't it?
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 食卓
+              match: dining table
+              item: ja:word:食卓:しょくたく
+            - term: ソファー
+              match: sofa
+              item: ja:word:ソファー:ソファー
+            - term: 明かり
+              match: light, lamp
+              item: ja:word:明かり:あかり
+            - term: 軒
+              match: (counter for houses)
+              item: ja:word:軒:けん
+            - term: 住まい
+              match: home, residence
+              item: ja:word:住まい:すまい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If I were to move, I would like it near the station. (use 引っ越す)
+          before: ''
+          after: としたら、駅の近くがいいです。
+          accept:
+            - text: 引っ越す
+            - text: ひっこす
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He left the garbage bag out. (use 出す)
+          before: 彼はごみの袋を
+          after: っぱなしにしました。
+          accept:
+            - text: 出し
+            - text: だし
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 住宅
+              match: housing
+              item: ja:word:住宅:じゅうたく
+            - term: 住民
+              match: resident
+              item: ja:word:住民:じゅうみん
+            - term: 大家
+              match: landlord
+              item: ja:word:大家:おおや
+            - term: 家賃
+              match: rent
+              item: ja:word:家賃:やちん
+            - term: 小屋
+              match: hut, shed
+              item: ja:word:小屋:こや
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Suppose there are three of us.
+          before: 三人いる
+          after: します。
+          accept:
+            - text: と
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「この料理は手間がかかります。」mean?
+          options:
+            - text: This dish is expensive.
+            - text: This dish takes a lot of work.
+            - text: This dish is made by hand.
+            - text: This dish is too hot.
+          correct: 1
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 宿
+              match: inn, lodging
+              item: ja:word:宿:やど
+            - term: 空き
+              match: vacancy, empty space
+              item: ja:word:空き:あき
+            - term: スイッチ
+              match: switch
+              item: ja:word:スイッチ:スイッチ
+            - term: アイロン
+              match: iron (for clothes)
+              item: ja:word:アイロン:アイロン
+            - term: 毛布
+              match: blanket
+              item: ja:word:毛布:もうふ
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which verb fits? 「服をかばんに＿。」 (pack)
+          options:
+            - text: 外します
+            - text: 分けます
+            - text: 吐きます
+            - text: 詰めます
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Let's divide the housework.
+          answer:
+            text: 家事を分けましょう。
+            tiles:
+              - surface: 家事
+                base: 家事
+                reading: かじ
+                item: ja:word:家事:かじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 分けましょう
+                base: 分ける
+                reading: わけましょう
+                item: ja:word:分ける:わける
+          distractors:
+            - surface: 詰める
+              base: 詰める
+              reading: つめる
+              item: ja:word:詰める:つめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: タオル
+              match: towel
+              item: ja:word:タオル:タオル
+            - term: 鍋
+              match: pot
+              item: ja:word:鍋:なべ
+            - term: 皿
+              match: plate
+              item: ja:word:皿:さら
+            - term: グラス
+              match: glass (for drinks)
+              item: ja:word:グラス:グラス
+            - term: 台
+              match: stand, platform
+              item: ja:word:台:だい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please put the scissors away in the box.
+          answer:
+            text: はさみを箱にしまってください。
+            tiles:
+              - surface: はさみ
+                base: はさみ
+                reading: はさみ
+                item: ja:word:はさみ:はさみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 箱
+                base: 箱
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: しまって
+                base: しまう
+                reading: しまって
+                item: ja:word:しまう:しまう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “garbage”?
+          answerLanguage: target
+          accept:
+            - text: ごみ
+            - text: ゴミ

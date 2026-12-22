@@ -599,7 +599,7 @@ order). The author decides whether to keep it.
 ## Lessons from N5 batch 1 (units 3 to 16)
 
 - Unit file numbers: N5 plan unit `n` is `units/<n+10>-<slug>.yaml`, since the kana units are 01 to 10. N4
-  plan unit `n` is `units/<n+52>-<slug>.yaml`.
+  plan unit `n` is `units/<n+52>-<slug>.yaml`, and N3 plan unit `n` is `units/<n+92>-<slug>.yaml`.
 - A grammar lesson without `particles` gets no generated exercises, but a session needs 10, and
   three rounds need 23 (see Rounds). Do not use `typed_answer` there: a grammar
   lesson plays only `choice`, `fill_blank`, `conjugate`, `reorder`, `word_bank` and one
@@ -626,3 +626,13 @@ order). The author decides whether to keep it.
   each item. Otherwise the import corrects those rows, and the comparison shows a difference.
 - A unit that teaches a word outside the level lists (東京) needs it in `lists/supplementary-words.yaml`, and lint
   reports the word as missing until the JMdict import has run again.
+
+## Lessons from N3 Part 1 (units 1 to 16)
+
+- A `match_pairs` board always has 5 pairs. To meet the repetition targets, put the words of the unit before in
+  the review's boards and the words of 5 units before in the boards of the vocabulary lessons.
+- In `word_bank` and `reorder`, a verb with its endings is one tile (食べました, not 食べ, まし, た), as import
+  segments it. Keep phrases taught as one piece in one tile (にもかかわらず, としたら).
+- Generate the units as `published` while you work on the branch: lint counts only words of published lessons as
+  taught, so drafts report every word.
+- A grammar point's wrong options must be wrong in Japanese, not only different: 夏でいえば is possible, 夏がいえば is not.

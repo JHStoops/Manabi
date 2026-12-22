@@ -1,0 +1,1102 @@
+# N3 unit 2 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:my-family-tree
+section: ja-en:n3-1
+title: Parents and children
+status: published
+lessons:
+  - key: ja-en:n3:my-family-tree:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:父親:ちちおや
+      - ja:word:母親:ははおや
+      - ja:word:パパ:パパ
+      - ja:word:ママ:ママ
+      - ja:word:夫婦:ふうふ
+      - ja:word:主婦:しゅふ
+      - ja:word:姉妹:しまい
+      - ja:word:誰か:だれか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 楽しみ
+              match: something to look forward to
+              item: ja:word:楽しみ:たのしみ
+            - term: 役に立つ
+              match: to be useful
+              item: ja:word:役に立つ:やくにたつ
+            - term: 素敵
+              match: lovely, wonderful
+              item: ja:word:素敵:すてき
+            - term: 暮らす
+              match: to live (one's life)
+              item: ja:word:暮らす:くらす
+            - term: 幸せ
+              match: happiness, happy
+              item: ja:word:幸せ:しあわせ
+  - key: ja-en:n3:my-family-tree:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:いとこ:いとこ
+      - ja:word:孫:まご
+      - ja:word:双子:ふたご
+      - ja:word:親戚:しんせき
+      - ja:word:嫁:よめ
+      - ja:word:夫人:ふじん
+      - ja:word:婦人:ふじん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 祈る
+              match: to pray
+              item: ja:word:祈る:いのる
+            - term: 星
+              match: star
+              item: ja:word:星:ほし
+            - term: 光
+              match: light
+              item: ja:word:光:ひかり
+            - term: 光る
+              match: to shine
+              item: ja:word:光る:ひかる
+            - term: 火
+              match: fire
+              item: ja:word:火:ひ
+  - key: ja-en:n3:my-family-tree:to-shite
+    type: grammar
+    title: 'As a ...: として'
+    status: published
+    items:
+      - ja:grammar:to-shite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I work as a doctor.”?
+          options:
+            - text: 医者として働いています。
+            - text: 医者とすると働いています。
+            - text: 医者が働いています。
+            - text: 医者にして働いています。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He is famous as a doctor.”?
+          options:
+            - text: 彼は医者にとって有名です。
+            - text: 彼は医者として有名をします。
+            - text: 彼は医者のように有名です。
+            - text: 彼は医者として有名です。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I came to this town as a student.”?
+          options:
+            - text: 学生からこの町に来ました。
+            - text: 学生といってこの町に来ました。
+            - text: 学生としてこの町に来ました。
+            - text: 学生のためにこの町に来ました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「母親として、とても心配です。」mean?
+          options:
+            - text: As a mother, I am very worried.
+            - text: My mother is very worried.
+            - text: I am worried about my mother.
+            - text: I am worried like my mother.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この部屋は会議室として使われています。」mean?
+          options:
+            - text: This room is bigger than the meeting room.
+            - text: This room is next to the meeting room.
+            - text: This room cannot be used for meetings.
+            - text: This room is used as a meeting room.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「友達としては好きですが、結婚はしたくないです。」mean?
+          options:
+            - text: I like my friend, so I want to marry him.
+            - text: I like him as a friend, but I do not want to marry him.
+            - text: My friend does not want to get married.
+            - text: I want to be friends after we marry.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes before として?
+          options:
+            - text: 'an adjective: 高いとして'
+            - text: 'a noun: 先生として'
+            - text: 'a verb: 行ったとして'
+            - text: 'a particle: 先生にとして'
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「父は＿この会社に入りました。」 Dad joined as an engineer.
+          options:
+            - text: 技術者として
+            - text: 技術者にとって
+            - text: 技術者みたいに
+            - text: 技術者のほうが
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: The group gives one present together. What do they say?
+          options:
+            - text: みんなからのお礼として、これをどうぞ。
+            - text: みんなからのお礼にとって、これをどうぞ。
+            - text: みんなからのお礼なのに、これをどうぞ。
+            - text: みんなからのお礼までに、これをどうぞ。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one says your role, not a comparison?
+          options:
+            - text: 先生のように話す
+            - text: 先生より話す
+            - text: 先生と話す
+            - text: 先生として話す
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am speaking as a father.
+          before: 父親
+          after: 話しています。
+          accept:
+            - text: として
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She works here as a teacher.
+          before: 彼女は先生
+          after: ここで働いています。
+          accept:
+            - text: として
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I bought this box to use as a chair.
+          before: いす
+          after: 使うために、この箱を買いました。
+          accept:
+            - text: として
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As a parent, I am against that.
+          before: 親
+          after: 、それには反対です。
+          accept:
+            - text: として
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please take this as a thank-you gift.
+          before: お礼
+          after: 、これをもらってください。
+          accept:
+            - text: として
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He is good as a teacher, too.
+          before: 彼は先生
+          after: もいいです。
+          accept:
+            - text: として
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I went to that country as a foreign student.
+          before: 留学生
+          after: その国へ行きました。
+          accept:
+            - text: として
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As a hobby, I draw pictures.
+          before: 趣味
+          after: 絵をかいています。
+          accept:
+            - text: として
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She is famous as a teacher.
+          answer:
+            text: 彼女は先生として有名です。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: として
+                base: として
+                reading: として
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: にとって
+              base: にとって
+              reading: にとって
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As a friend, I want to help you.
+          answer:
+            text: 友人としてあなたを手伝いたいです。
+            tiles:
+              - surface: 友人
+                base: 友人
+                reading: ゆうじん
+                item: ja:word:友人:ゆうじん
+              - surface: として
+                base: として
+                reading: として
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 手伝いたい
+                base: 手伝う
+                reading: てつだいたい
+                item: ja:word:手伝う:てつだう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: にとって
+              base: にとって
+              reading: にとって
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This box is used as a table.
+          answer:
+            text: この箱はテーブルとして使われています。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 箱
+                base: 箱
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: テーブル
+                base: テーブル
+                reading: てーぶる
+                item: ja:word:テーブル:テーブル
+              - surface: として
+                base: として
+                reading: として
+              - surface: 使われています
+                base: 使う
+                reading: つかわれています
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I work in Tokyo as a doctor.
+          answer:
+            text: 医者として東京で働いています。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: として
+                base: として
+                reading: として
+              - surface: 東京
+                base: 東京
+                reading: とうきょう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 働いています
+                base: 働く
+                reading: はたらいています
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He is good as a father.
+          answer:
+            text: 彼は父親としていい人です。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 父親
+                base: 父親
+                reading: ちちおや
+                item: ja:word:父親:ちちおや
+              - surface: として
+                base: として
+                reading: として
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:my-family-tree:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:少女:しょうじょ
+      - ja:word:女子:じょし
+      - ja:word:男子:だんし
+      - ja:word:男の人:おとこのひと
+      - ja:word:成人:せいじん
+      - ja:word:青年:せいねん
+      - ja:word:老人:ろうじん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 舟
+              match: small boat
+              item: ja:word:舟:ふね
+            - term: 会議
+              match: meeting
+              item: ja:word:会議:かいぎ
+            - term: 会議室
+              match: meeting room
+              item: ja:word:会議室:かいぎしつ
+            - term: 会場
+              match: venue, meeting place
+              item: ja:word:会場:かいじょう
+            - term: 緊張
+              match: being nervous
+              item: ja:word:緊張:きんちょう
+  - key: ja-en:n3:my-family-tree:kanji-1
+    type: kanji
+    title: Kanji 治 夫 婦 成 老
+    status: published
+    items:
+      - ja:kanji:治
+      - ja:kanji:夫
+      - ja:kanji:婦
+      - ja:kanji:成
+      - ja:kanji:老
+  - key: ja-en:n3:my-family-tree:ni-totte
+    type: grammar
+    title: 'For, to: にとって'
+    status: published
+    items:
+      - ja:grammar:ni-totte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “For me, family is important.”?
+          options:
+            - text: 私として、家族は大切です。
+            - text: 私にとって、家族は大切です。
+            - text: 私にとって、家族を大切です。
+            - text: 私までに、家族は大切です。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “For children, this book is difficult.”?
+          options:
+            - text: 子供にとる、この本は難しいです。
+            - text: 子供をとって、この本は難しいです。
+            - text: 子供でとって、この本は難しいです。
+            - text: 子供にとって、この本は難しいです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It was a good day for us.”?
+          options:
+            - text: 僕らとして、いい日でした。
+            - text: 僕らがとって、いい日でした。
+            - text: 僕らととって、いい日でした。
+            - text: 僕らにとって、いい日でした。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「祖母にとって、孫は光です。」mean?
+          options:
+            - text: My grandmother gives a light to her grandchildren.
+            - text: The grandchildren took grandmother's lamp.
+            - text: To my grandmother, her grandchildren are a light.
+            - text: My grandmother wants light, not grandchildren.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「私にとって、日本語の発音は簡単です。」mean?
+          options:
+            - text: For me, Japanese pronunciation is easy.
+            - text: Take my Japanese pronunciation.
+            - text: My Japanese pronunciation is bad.
+            - text: He says Japanese pronunciation is easy.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「留学生にとって、難しいことは何ですか。」mean?
+          options:
+            - text: What is difficult for foreign students?
+            - text: Who is the busiest foreign student?
+            - text: What did the foreign student take?
+            - text: Why did the foreign students have a hard time?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「＿にとって」 What goes in the blank?
+          options:
+            - text: a person or group
+            - text: an action
+            - text: an adjective
+            - text: a time of day
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one fits? 「これは私＿大切な写真です。」
+          options:
+            - text: として
+            - text: について
+            - text: によると
+            - text: にとって
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which ending fits after 「私にとって、」?
+          options:
+            - text: 駅へ行きます。
+            - text: 写真を撮ってください。
+            - text: 会議に出ます。
+            - text: この仕事は大切です。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the difference? 「親として」 speaks as a parent. 「親にとって」 ...
+          options:
+            - text: says how it is for a parent
+            - text: says it is for a present
+            - text: says who took it
+            - text: says it happened to a parent before
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: For me, water is more important than alcohol.
+          before: 私に
+          after: 、水はアルコールより大切です。
+          accept:
+            - text: とって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For a cat, this box is a house.
+          before: 猫
+          after: 、この箱は家です。
+          accept:
+            - text: にとって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: For my mother, I am still a child.
+          before: 母
+          after: 、私はまだ子供です。
+          accept:
+            - text: にとって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a difficult problem for students.
+          before: 学生
+          after: 難しい問題です。
+          accept:
+            - text: にとって
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: For this town, the river is very important.
+          before: この町
+          after: 、川はとても大切です。
+          accept:
+            - text: にとって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is happiness for you?
+          before: あなた
+          after: 、幸せとは何ですか。
+          accept:
+            - text: にとって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: That was a sad day for him.
+          before: 彼
+          after: 悲しい日でした。
+          accept:
+            - text: にとって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: For my grandfather, walking is not easy.
+          before: 祖父
+          after: 、歩くことは簡単ではありません。
+          accept:
+            - text: にとって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: For children, sleep time is important.
+          answer:
+            text: 子供にとって寝る時間は大切です。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: にとって
+                base: にとって
+                reading: にとって
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: として
+              base: として
+              reading: として
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: For me, he is a good friend.
+          answer:
+            text: 私にとって彼はいい友達です。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: にとって
+                base: にとって
+                reading: にとって
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: として
+              base: として
+              reading: として
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: For my father, Sunday is a day for baseball.
+          answer:
+            text: 父にとって日曜日は野球の日です。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: にとって
+                base: にとって
+                reading: にとって
+              - surface: 日曜日
+                base: 日曜日
+                reading: にちようび
+                item: ja:word:日曜日:にちようび
+              - surface: は
+                base: は
+                reading: は
+              - surface: 野球
+                base: 野球
+                reading: やきゅう
+                item: ja:word:野球:やきゅう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: For her, dance is everything.
+          answer:
+            text: 彼女にとって踊りが全てです。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: にとって
+                base: にとって
+                reading: にとって
+              - surface: 踊り
+                base: 踊り
+                reading: おどり
+                item: ja:word:踊り:おどり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 全て
+                base: 全て
+                reading: すべて
+                item: ja:word:全て:すべて
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That is a big problem for us.
+          answer:
+            text: それは僕らにとって大きい問題です。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 僕ら
+                base: 僕ら
+                reading: ぼくら
+                item: ja:word:僕ら:ぼくら
+              - surface: にとって
+                base: にとって
+                reading: にとって
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:my-family-tree:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:my-family-tree:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こんにちは
+              match: hello, good day
+              item: ja:word:こんにちは:こんにちは
+            - term: 相変わらず
+              match: as always
+              item: ja:word:相変わらず:あいかわらず
+            - term: 体調
+              match: physical condition
+              item: ja:word:体調:たいちょう
+            - term: ごめんなさい
+              match: I'm sorry
+              item: ja:word:ごめんなさい:ごめんなさい
+            - term: まあ
+              match: oh my!, well
+              item: ja:word:まあ:まあ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who is your uncle's child?
+          options:
+            - text: 孫
+            - text: 双子
+            - text: いとこ
+            - text: 嫁
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who is your son's child?
+          options:
+            - text: 孫
+            - text: いとこ
+            - text: 夫人
+            - text: 姉妹
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はあ
+              match: yes, I see
+              item: ja:word:はあ:はあ
+            - term: ほら
+              match: look!
+              item: ja:word:ほら:ほら
+            - term: 相手
+              match: partner, the other person
+              item: ja:word:相手:あいて
+            - term: 友人
+              match: friend (formal)
+              item: ja:word:友人:ゆうじん
+            - term: 親友
+              match: close friend
+              item: ja:word:親友:しんゆう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「誰か来ましたよ。」mean?
+          options:
+            - text: Who has come?
+            - text: Nobody came.
+            - text: Someone has come.
+            - text: Who will come?
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: For parents, children are important.
+          before: 親
+          after: 、子供は大切です。
+          accept:
+            - text: にとって
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 仲
+              match: relationship
+              item: ja:word:仲:なか
+            - term: 仲間
+              match: companion, group
+              item: ja:word:仲間:なかま
+            - term: 仲良し
+              match: good friends
+              item: ja:word:仲良し:なかよし
+            - term: 付き合う
+              match: to go out with, keep company
+              item: ja:word:付き合う:つきあう
+            - term: 付き合い
+              match: socializing
+              item: ja:word:付き合い:つきあい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My cousin works as a teacher.
+          before: いとこは先生
+          after: 働いています。
+          accept:
+            - text: として
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二人は双子ですが、趣味が違います。」mean?
+          options:
+            - text: The two are twins, but their hobbies are different.
+            - text: The two are not twins, but look alike.
+            - text: There are two pairs of twins.
+            - text: The twins have the same hobbies.
+          correct: 0
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 友
+              match: friend (literary)
+              item: ja:word:友:とも
+            - term: 出会う
+              match: to meet by chance
+              item: ja:word:出会う:であう
+            - term: 出会い
+              match: an encounter
+              item: ja:word:出会い:であい
+            - term: 握手
+              match: handshake
+              item: ja:word:握手:あくしゅ
+            - term: 笑顔
+              match: smiling face
+              item: ja:word:笑顔:えがお
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My older sister and her husband are a good couple.
+          answer:
+            text: 姉たちはいい夫婦です。
+            tiles:
+              - surface: 姉たち
+                base: 姉たち
+                reading: あねたち
+                item: ja:word:姉:あね
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 夫婦
+                base: 夫婦
+                reading: ふうふ
+                item: ja:word:夫婦:ふうふ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 主婦
+              base: 主婦
+              reading: しゅふ
+              item: ja:word:主婦:しゅふ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That old man is my relative.
+          answer:
+            text: あの老人は私の親戚です。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 老人
+                base: 老人
+                reading: ろうじん
+                item: ja:word:老人:ろうじん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 親戚
+                base: 親戚
+                reading: しんせき
+                item: ja:word:親戚:しんせき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 話しかける
+              match: to speak to
+              item: ja:word:話しかける:はなしかける
+            - term: 見かける
+              match: to catch sight of
+              item: ja:word:見かける:みかける
+            - term: やってくる
+              match: to come along
+              item: ja:word:やってくる:やってくる
+            - term: 僕ら
+              match: we (used by men)
+              item: ja:word:僕ら:ぼくら
+            - term: 致す
+              match: to do (humble)
+              item: ja:word:致す:いたす
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “dad” the way small children do?
+          answerLanguage: target
+          accept:
+            - text: パパ

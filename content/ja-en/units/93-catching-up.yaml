@@ -1,0 +1,1025 @@
+# N3 unit 1 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:catching-up
+section: ja-en:n3-1
+title: Good to see you again
+status: published
+lessons:
+  - key: ja-en:n3:catching-up:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:こんにちは:こんにちは
+      - ja:word:相変わらず:あいかわらず
+      - ja:word:体調:たいちょう
+      - ja:word:ごめんなさい:ごめんなさい
+      - ja:word:まあ:まあ
+      - ja:word:はあ:はあ
+      - ja:word:ほら:ほら
+      - ja:word:相手:あいて
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 会議
+              match: meeting
+              item: ja:word:会議:かいぎ
+            - term: 会議室
+              match: meeting room
+              item: ja:word:会議室:かいぎしつ
+            - term: 会場
+              match: venue, meeting place
+              item: ja:word:会場:かいじょう
+            - term: 緊張
+              match: being nervous
+              item: ja:word:緊張:きんちょう
+            - term: 出身
+              match: where one is from
+              item: ja:word:出身:しゅっしん
+  - key: ja-en:n3:catching-up:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:友人:ゆうじん
+      - ja:word:親友:しんゆう
+      - ja:word:仲:なか
+      - ja:word:仲間:なかま
+      - ja:word:仲良し:なかよし
+      - ja:word:付き合う:つきあう
+      - ja:word:付き合い:つきあい
+      - ja:word:友:とも
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 講義
+              match: lecture
+              item: ja:word:講義:こうぎ
+            - term: 講堂
+              match: lecture hall
+              item: ja:word:講堂:こうどう
+            - term: 意見
+              match: opinion
+              item: ja:word:意見:いけん
+            - term: リポート
+              match: report (リ)
+              item: ja:word:リポート:リポート
+            - term: レポート
+              match: report (レ)
+              item: ja:word:レポート:レポート
+  - key: ja-en:n3:catching-up:to-ieba
+    type: grammar
+    title: 'Speaking of: といえば'
+    status: published
+    items:
+      - ja:grammar:to-ieba
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Speaking of Tokyo, it is people (there are so many).”?
+          options:
+            - text: 東京といえば、人が多いです。
+            - text: 東京といって、人が多いです。
+            - text: 東京をいえば、人が多いです。
+            - text: 東京といえ、人が多いです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Speaking of summer, it is the sea.”?
+          options:
+            - text: 夏がいえば、海です。
+            - text: 夏といいます、海です。
+            - text: 夏といったり、海です。
+            - text: 夏といえば、海です。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Speaking of Tanaka, he got married.”?
+          options:
+            - text: たなかさんがいえば、結婚しましたよ。
+            - text: たなかさんというと思って、結婚しましたよ。
+            - text: たなかさんといえば、結婚しましたよ。
+            - text: たなかさんといわなければ、結婚しましたよ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「夏の果物といえば、ぶどうでしょう。」mean?
+          options:
+            - text: Grapes are cheaper than other fruit in summer.
+            - text: When you talk about summer fruit, it must be grapes.
+            - text: They say there are no grapes in summer.
+            - text: I want to eat grapes in summer.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「旅行といえば、去年の旅行は楽しかったですね。」mean?
+          options:
+            - text: I hear you took a trip last year.
+            - text: Speaking of trips, last year's trip was fun, wasn't it?
+            - text: If I had gone on a trip last year, it would have been fun.
+            - text: Let's go on a trip like last year's.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「仲間といえば、彼は元気ですか。」mean?
+          options:
+            - text: Does he say he is one of the group?
+            - text: If he is a friend, he is well.
+            - text: He said his friends are well.
+            - text: Speaking of our group, is he well?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Your friend mentions a movie. You remember another one. How do you start?
+          options:
+            - text: 映画といえば
+            - text: 映画になれば
+            - text: 映画のために
+            - text: 映画までに
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word goes before といえば?
+          options:
+            - text: 春の
+            - text: 春
+            - text: 春だった
+            - text: 春に
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「好きな食べ物といえば、＿。」 Which ending fits best?
+          options:
+            - text: 食べませんか
+            - text: おなかが痛いです
+            - text: おすしです
+            - text: 早く食べてください
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「たなかさんといえば」 is used to ...
+          options:
+            - text: say what Tanaka told you
+            - text: compare Tanaka with someone
+            - text: bring up Tanaka as the topic
+            - text: ask Tanaka to speak
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Speaking of winter, it is snow.
+          before: 冬と
+          after: 、雪です。
+          accept:
+            - text: いえば
+            - text: 言えば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Speaking of cold drinks, it is juice.
+          before: 冷たい飲み物
+          after: いえば、ジュースです。
+          accept:
+            - text: と
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Speaking of close friends, I met Yamada yesterday.
+          before: 親友
+          after: 、昨日やまださんに会いました。
+          accept:
+            - text: といえば
+            - text: と言えば
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Speaking of homework, have you finished it?
+          before: 宿題
+          after: 、もう終わりましたか。
+          accept:
+            - text: といえば
+            - text: と言えば
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Speaking of birthdays, mine is tomorrow.
+          before: 誕生日
+          after: 、私の誕生日は明日です。
+          accept:
+            - text: といえば
+            - text: と言えば
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Speaking of drinks for hot days, it is beer.
+          before: 暑い日の飲み物
+          after: 、ビールです。
+          accept:
+            - text: といえば
+            - text: と言えば
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Speaking of that shop, the coffee is delicious.
+          before: あの店
+          after: 、コーヒーがおいしいです。
+          accept:
+            - text: といえば
+            - text: と言えば
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Speaking of sports, what do you like?
+          before: スポーツ
+          after: 、何が好きですか。
+          accept:
+            - text: といえば
+            - text: と言えば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Speaking of autumn, it is the moon.
+          answer:
+            text: 秋といえば月です。
+            tiles:
+              - surface: 秋
+                base: 秋
+                reading: あき
+                item: ja:word:秋:あき
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえば
+                base: いう
+                reading: いえば
+                item: ja:word:言う:いう
+              - surface: 月
+                base: 月
+                reading: つき
+                item: ja:word:月:つき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: いって
+              base: いう
+              reading: いって
+              item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Speaking of friends, how is Suzuki?
+          answer:
+            text: 友人といえばすずきさんは元気ですか。
+            tiles:
+              - surface: 友人
+                base: 友人
+                reading: ゆうじん
+                item: ja:word:友人:ゆうじん
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえば
+                base: いう
+                reading: いえば
+                item: ja:word:言う:いう
+              - surface: すずきさん
+                base: すずきさん
+                reading: すずきさん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 元気
+                base: 元気
+                reading: げんき
+                item: ja:word:元気:げんき
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Speaking of cats, my cat is ill.
+          answer:
+            text: 猫といえば私の猫が病気です。
+            tiles:
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえば
+                base: いう
+                reading: いえば
+                item: ja:word:言う:いう
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Speaking of this town, it is this park.
+          answer:
+            text: この町といえばこの公園です。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえば
+                base: いう
+                reading: いえば
+                item: ja:word:言う:いう
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Speaking of music, I like the piano.
+          answer:
+            text: 音楽といえばピアノが好きです。
+            tiles:
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: と
+                base: と
+                reading: と
+              - surface: いえば
+                base: いう
+                reading: いえば
+                item: ja:word:言う:いう
+              - surface: ピアノ
+                base: ピアノ
+                reading: ぴあの
+                item: ja:word:ピアノ:ピアノ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:catching-up:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:出会う:であう
+      - ja:word:出会い:であい
+      - ja:word:握手:あくしゅ
+      - ja:word:笑顔:えがお
+      - ja:word:話しかける:はなしかける
+      - ja:word:見かける:みかける
+      - ja:word:やってくる:やってくる
+      - ja:word:僕ら:ぼくら
+  - key: ja-en:n3:catching-up:kanji-1
+    type: kanji
+    title: Kanji 米 良 顔 合 相
+    status: published
+    items:
+      - ja:kanji:米
+      - ja:kanji:良
+      - ja:kanji:顔
+      - ja:kanji:合
+      - ja:kanji:相
+  - key: ja-en:n3:catching-up:kke
+    type: grammar
+    title: What was it again? っけ
+    status: published
+    items:
+      - ja:grammar:kke
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What was your name again?”?
+          options:
+            - text: お名前は何でっけ。
+            - text: お名前は何ですでしたか。
+            - text: お名前は何だけ。
+            - text: お名前は何でしたっけ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When was the party again?”?
+          options:
+            - text: パーティーはいつっけ。
+            - text: パーティーはいつだっけ。
+            - text: パーティーはいつなっけ。
+            - text: パーティーはいつのっけ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Where did we meet again?”?
+          options:
+            - text: どこで会うたっけ。
+            - text: どこで会ったっけ。
+            - text: どこで会ってっけ。
+            - text: どこで会いっけ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今日は何日だっけ。」mean?
+          options:
+            - text: It is not that date.
+            - text: How many days are left?
+            - text: What is the date today again?
+            - text: I wonder if today is a holiday.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「かぎ、どこに置いたっけ。」mean?
+          options:
+            - text: Put the key somewhere.
+            - text: I did not put the key here.
+            - text: Where should I put the key?
+            - text: Where did I put the key again?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は学生でしたっけ。」mean?
+          options:
+            - text: He used to be a good student.
+            - text: He is a student, was it? (I am not sure.)
+            - text: He is no longer a student.
+            - text: He must be a student.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form is right before っけ? 「あの人は先生＿っけ。」
+          options:
+            - text: だ
+            - text: な
+            - text: の
+            - text: に
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You are talking politely to an older person. Which one fits?
+          options:
+            - text: 会議は何時だっけ。
+            - text: 会議は何時っけです。
+            - text: 会議は何時だけ。
+            - text: 会議は何時でしたっけ。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: When do you use っけ?
+          options:
+            - text: You are giving an order.
+            - text: You knew it once and want to check.
+            - text: You heard it from someone.
+            - text: You have decided to do it.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend tells you a phone number again and again, but you forgot it. What do you say?
+          options:
+            - text: 電話番号、何番だろうと思う。
+            - text: 電話番号、何番でもいい。
+            - text: 電話番号、何番だっけ。
+            - text: 電話番号、何番にしよう。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What was that shop called again? (casual)
+          before: あの店の名前、何
+          after: 。
+          accept:
+            - text: だっけ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Was the test tomorrow? (casual)
+          before: テストは明日だ
+          after: 。
+          accept:
+            - text: っけ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Did I lend you the book? (use 貸す, casual)
+          before: 君に本を
+          after: っけ。
+          accept:
+            - text: 貸した
+            - text: かした
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What time was the train again? (polite)
+          before: 電車は何時
+          after: 。
+          accept:
+            - text: でしたっけ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What did we eat yesterday? (use 食べる, casual)
+          before: 昨日、何を
+          after: っけ。
+          accept:
+            - text: 食べた
+            - text: たべた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whose umbrella was this again? (casual)
+          before: これはだれの傘
+          after: 。
+          accept:
+            - text: だっけ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Did he say such a thing? (use 言う, casual)
+          before: 彼はそんなことを
+          after: っけ。
+          accept:
+            - text: 言った
+            - text: いった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Was this restaurant so expensive? (use 高い, casual)
+          before: このレストラン、こんなに
+          after: っけ。
+          accept:
+            - text: 高かった
+            - text: たかかった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What was our homework again?
+          answer:
+            text: 宿題は何だっけ。
+            tiles:
+              - surface: 宿題
+                base: 宿題
+                reading: しゅくだい
+                item: ja:word:宿題:しゅくだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: っけ
+                base: っけ
+                reading: っけ
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Who was your partner again?
+          answer:
+            text: 相手はだれでしたっけ。
+            tiles:
+              - surface: 相手
+                base: 相手
+                reading: あいて
+                item: ja:word:相手:あいて
+              - surface: は
+                base: は
+                reading: は
+              - surface: だれ
+                base: だれ
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: でした
+                base: です
+                reading: でした
+              - surface: っけ
+                base: っけ
+                reading: っけ
+          distractors:
+            - surface: です
+              base: です
+              reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Did we meet last year?
+          answer:
+            text: 去年会ったっけ。
+            tiles:
+              - surface: 去年
+                base: 去年
+                reading: きょねん
+                item: ja:word:去年:きょねん
+              - surface: 会った
+                base: 会う
+                reading: あった
+                item: ja:word:会う:あう
+              - surface: っけ
+                base: っけ
+                reading: っけ
+          distractors:
+            - surface: 会う
+              base: 会う
+              reading: あう
+              item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When was the exam again?
+          answer:
+            text: 試験はいつだっけ。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: は
+                base: は
+                reading: は
+              - surface: いつ
+                base: いつ
+                reading: いつ
+                item: ja:word:いつ:いつ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: っけ
+                base: っけ
+                reading: っけ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Where was the station again?
+          answer:
+            text: 駅はどこでしたっけ。
+            tiles:
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: は
+                base: は
+                reading: は
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: でした
+                base: です
+                reading: でした
+              - surface: っけ
+                base: っけ
+                reading: っけ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:catching-up:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:catching-up:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 致す
+              match: to do (humble)
+              item: ja:word:致す:いたす
+            - term: 申す
+              match: to say, be called (humble)
+              item: ja:word:申す:もうす
+            - term: 申し上げる
+              match: to say to someone (humble)
+              item: ja:word:申し上げる:もうしあげる
+            - term: 参る
+              match: to go, come (humble)
+              item: ja:word:参る:まいる
+            - term: 拝見
+              match: looking at (humble)
+              item: ja:word:拝見:はいけん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you do with your hand when you meet someone?
+          options:
+            - text: 握手
+            - text: 笑顔
+            - text: 体調
+            - text: 拝見
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You catch sight of your teacher in town. Which verb fits?「町で先生を＿。」
+          options:
+            - text: 話しかけました
+            - text: 付き合いました
+            - text: やってきました
+            - text: 見かけました
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「彼は相変わらず元気です。」mean?
+          options:
+            - text: He is not well anymore.
+            - text: He became well again.
+            - text: He is as well as ever.
+            - text: He is well sometimes.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 利用
+              match: use
+              item: ja:word:利用:りよう
+            - term: お見舞い
+              match: visit to a sick person
+              item: ja:word:お見舞い:おみまい
+            - term: お祝い
+              match: celebration, gift
+              item: ja:word:お祝い:おいわい
+            - term: お礼
+              match: thanks, a thank-you gift
+              item: ja:word:お礼:おれい
+            - term: 紹介
+              match: introduction
+              item: ja:word:紹介:しょうかい
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What was your hobby again? (casual)
+          before: 趣味は何
+          after: 。
+          accept:
+            - text: だっけ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Speaking of that inn, the food is good.
+          before: あの旅館
+          after: 、食べ物がおいしいです。
+          accept:
+            - text: といえば
+            - text: と言えば
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「体調はどうですか。」ask about?
+          options:
+            - text: your family
+            - text: your job
+            - text: your trip
+            - text: your health
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: よろしく
+              match: please treat me well
+              item: ja:word:よろしく:よろしく
+            - term: いらっしゃる
+              match: to be, come, go (honorific)
+              item: ja:word:いらっしゃる:いらっしゃる
+            - term: おっしゃる
+              match: to say (honorific)
+              item: ja:word:おっしゃる:おっしゃる
+            - term: なさる
+              match: to do (honorific)
+              item: ja:word:なさる:なさる
+            - term: 召し上がる
+              match: to eat, drink (honorific)
+              item: ja:word:召し上がる:めしあがる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She spoke to me with a smile.
+          answer:
+            text: 彼女は笑顔で話しかけました。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 笑顔
+                base: 笑顔
+                reading: えがお
+                item: ja:word:笑顔:えがお
+              - surface: で
+                base: で
+                reading: で
+              - surface: 話しかけました
+                base: 話しかける
+                reading: はなしかけました
+                item: ja:word:話しかける:はなしかける
+          distractors:
+            - surface: 握手
+              base: 握手
+              reading: あくしゅ
+              item: ja:word:握手:あくしゅ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Those two are on good terms.
+          answer:
+            text: あの二人は仲がいいです。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 二人
+                base: 二人
+                reading: ににん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 仲
+                base: 仲
+                reading: なか
+                item: ja:word:仲:なか
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “I'm sorry” to a friend?
+          answerLanguage: target
+          accept:
+            - text: ごめんなさい

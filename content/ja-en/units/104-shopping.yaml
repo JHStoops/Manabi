@@ -1,0 +1,1108 @@
+# N3 unit 12 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:shopping
+section: ja-en:n3-1
+title: A good price
+status: published
+lessons:
+  - key: ja-en:n3:shopping:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:マーケット:マーケット
+      - ja:word:スーパー:スーパー
+      - ja:word:商品:しょうひん
+      - ja:word:販売:はんばい
+      - ja:word:価格:かかく
+      - ja:word:料金:りょうきん
+      - ja:word:代金:だいきん
+      - ja:word:札:さつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 居間
+              match: living room
+              item: ja:word:居間:いま
+            - term: 書斎
+              match: study (room)
+              item: ja:word:書斎:しょさい
+            - term: 屋根
+              match: roof
+              item: ja:word:屋根:やね
+            - term: 塀
+              match: wall, fence
+              item: ja:word:塀:へい
+            - term: 家具
+              match: furniture
+              item: ja:word:家具:かぐ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 宿
+              match: inn, lodging
+              item: ja:word:宿:やど
+            - term: 空き
+              match: vacancy, empty space
+              item: ja:word:空き:あき
+            - term: スイッチ
+              match: switch
+              item: ja:word:スイッチ:スイッチ
+            - term: アイロン
+              match: iron (for clothes)
+              item: ja:word:アイロン:アイロン
+            - term: 毛布
+              match: blanket
+              item: ja:word:毛布:もうふ
+  - key: ja-en:n3:shopping:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:合計:ごうけい
+      - ja:word:金額:きんがく
+      - ja:word:現金:げんきん
+      - ja:word:サイン:サイン
+      - ja:word:支払い:しはらい
+      - ja:word:支払う:しはらう
+      - ja:word:無料:むりょう
+      - ja:word:豊富:ほうふ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 食卓
+              match: dining table
+              item: ja:word:食卓:しょくたく
+            - term: ソファー
+              match: sofa
+              item: ja:word:ソファー:ソファー
+            - term: 明かり
+              match: light, lamp
+              item: ja:word:明かり:あかり
+            - term: 軒
+              match: (counter for houses)
+              item: ja:word:軒:けん
+            - term: 住まい
+              match: home, residence
+              item: ja:word:住まい:すまい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: タオル
+              match: towel
+              item: ja:word:タオル:タオル
+            - term: 鍋
+              match: pot
+              item: ja:word:鍋:なべ
+            - term: 皿
+              match: plate
+              item: ja:word:皿:さら
+            - term: グラス
+              match: glass (for drinks)
+              item: ja:word:グラス:グラス
+            - term: 台
+              match: stand, platform
+              item: ja:word:台:だい
+  - key: ja-en:n3:shopping:ba-hodo
+    type: grammar
+    title: 'The more ..., the more: ば～ほど'
+    status: published
+    items:
+      - ja:grammar:ba-hodo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The more I read, the more interesting it gets.”?
+          options:
+            - text: 読むば読むほどおもしろくなります。
+            - text: 読めば読んでほどおもしろくなります。
+            - text: 読んだら読みほどおもしろくなります。
+            - text: 読めば読むほどおもしろくなります。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The cheaper, the better.”?
+          options:
+            - text: 安いば安いほどいいです。
+            - text: 安ければ安くほどいいです。
+            - text: 安ければ安いほどいいです。
+            - text: 安くば安いほどいいです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The earlier, the better.”?
+          options:
+            - text: 早いければ早いほどいいです。
+            - text: 早ければ早くてほどいいです。
+            - text: 早ければ早いほどいいです。
+            - text: 早ければ早いだけにいいです。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「練習すればするほど上手になります。」mean?
+          options:
+            - text: If you are good, you need not practice.
+            - text: The more you practice, the better you get.
+            - text: You are good, but practice more.
+            - text: You practice only when you get better.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「考えれば考えるほど分からなくなります。」mean?
+          options:
+            - text: If I think, I will understand.
+            - text: The more I think about it, the less I understand.
+            - text: I do not think because I do not understand.
+            - text: I understood after thinking a lot.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「駅に近ければ近いほど、家賃は高いです。」mean?
+          options:
+            - text: The closer to the station, the higher the rent.
+            - text: The rent is high because the station is far.
+            - text: If the rent is high, move near the station.
+            - text: The station is close, but the rent is low.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form fits? 「食べれば＿ほど太ります。」
+          options:
+            - text: 食べて
+            - text: 食べた
+            - text: 食べる
+            - text: 食べれ
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the pattern with な-adjectives? 「静かなら静か＿ほどいいです。」
+          options:
+            - text: の
+            - text: だ
+            - text: な
+            - text: に
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How big should the house be? “The bigger, the better.”
+          options:
+            - text: 大きくなるまでがいいです。
+            - text: 大きいより小さいほうがいいです。
+            - text: 大きければ大きいほどいいです。
+            - text: 大きすぎるといいです。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「外国語は使えば＿上手になります。」
+          options:
+            - text: 使ったまま
+            - text: 使うために
+            - text: 使うほど
+            - text: 使わずに
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The more I meet him, the more I like him. (use 会う)
+          before: 彼に
+          after: 会うほど好きになります。
+          accept:
+            - text: 会えば
+            - text: あえば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The hotter it is, the more I want water.
+          before: 暑ければ
+          after: ほど、水がほしくなります。
+          accept:
+            - text: 暑い
+            - text: あつい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The more you walk, the healthier you get. (use 歩く)
+          before: 歩けば
+          after: ほど元気になります。
+          accept:
+            - text: 歩く
+            - text: あるく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The newer, the more expensive. (use 新しい)
+          before: ''
+          after: 新しいほど高いです。
+          accept:
+            - text: 新しければ
+            - text: あたらしければ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The more you sleep, the sleepier you get.
+          before: 寝れば寝る
+          after: 眠くなります。
+          accept:
+            - text: ほど
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The more money there is, the better. (use 多い)
+          before: お金は
+          after: 多いほどいいです。
+          accept:
+            - text: 多ければ
+            - text: おおければ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The more I hear, the stranger the story is. (use 聞く)
+          before: 聞けば
+          after: ほど妙な話です。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The more you hurry, the more mistakes you make. (use 急ぐ)
+          before: ''
+          after: 急ぐほど間違えます。
+          accept:
+            - text: 急げば
+            - text: いそげば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The more I look at it, the more beautiful it is.
+          answer:
+            text: 見れば見るほど美しいです。
+            tiles:
+              - surface: 見れば
+                base: 見る
+                reading: みれば
+                item: ja:word:見る:みる
+              - surface: 見る
+                base: 見る
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 見て
+              base: 見る
+              reading: みて
+              item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The smaller, the cuter.
+          answer:
+            text: 小さければ小さいほどかわいいです。
+            tiles:
+              - surface: 小さければ
+                base: 小さい
+                reading: ちいさければ
+                item: ja:word:小さい:ちいさい
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: かわいい
+                base: かわいい
+                reading: かわいい
+                item: ja:word:かわいい:かわいい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 小さく
+              base: 小さい
+              reading: ちいさく
+              item: ja:word:小さい:ちいさい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The more you buy, the cheaper it gets.
+          answer:
+            text: 買えば買うほど安くなります。
+            tiles:
+              - surface: 買えば
+                base: 買う
+                reading: かえば
+                item: ja:word:買う:かう
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 安く
+                base: 安い
+                reading: やすく
+                item: ja:word:安い:やすい
+              - surface: なります
+                base: なる
+                reading: なります
+                item: ja:word:なる:なる
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The more you drink, the more you want.
+          answer:
+            text: 飲めば飲むほどほしくなります。
+            tiles:
+              - surface: 飲めば
+                base: 飲む
+                reading: のめば
+                item: ja:word:飲む:のむ
+              - surface: 飲む
+                base: 飲む
+                reading: のむ
+                item: ja:word:飲む:のむ
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: ほしく
+                base: ほしい
+                reading: ほしく
+                item: ja:word:欲しい:ほしい
+              - surface: なります
+                base: なる
+                reading: なります
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The stronger the coffee, the better.
+          answer:
+            text: コーヒーは濃ければ濃いほどいいです。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: こーひー
+                item: ja:word:コーヒー:コーヒー
+              - surface: は
+                base: は
+                reading: は
+              - surface: 濃ければ
+                base: 濃い
+                reading: こければ
+                item: ja:word:濃い:こい
+              - surface: 濃い
+                base: 濃い
+                reading: こい
+                item: ja:word:濃い:こい
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:shopping:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:広告:こうこく
+      - ja:word:売れる:うれる
+      - ja:word:高価:こうか
+      - ja:word:豪華:ごうか
+      - ja:word:ぜいたく:ぜいたく
+      - ja:word:節約:せつやく
+      - ja:word:種類:しゅるい
+      - ja:word:かご:かご
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 住宅
+              match: housing
+              item: ja:word:住宅:じゅうたく
+            - term: 住民
+              match: resident
+              item: ja:word:住民:じゅうみん
+            - term: 大家
+              match: landlord
+              item: ja:word:大家:おおや
+            - term: 家賃
+              match: rent
+              item: ja:word:家賃:やちん
+            - term: 小屋
+              match: hut, shed
+              item: ja:word:小屋:こや
+  - key: ja-en:n3:shopping:kanji-1
+    type: kanji
+    title: Kanji 葉 払 現 約 告
+    status: published
+    items:
+      - ja:kanji:葉
+      - ja:kanji:払
+      - ja:kanji:現
+      - ja:kanji:約
+      - ja:kanji:告
+  - key: ja-en:n3:shopping:ta-tokoro
+    type: grammar
+    title: 'When I did, I found: たところ'
+    status: published
+    items:
+      - ja:grammar:ta-tokoro
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “When I asked the teacher, he told me kindly.”?
+          options:
+            - text: 先生に聞いたところ、親切に教えてくれました。
+            - text: 先生に聞くところ、親切に教えてくれました。
+            - text: 先生に聞いてところ、親切に教えてくれました。
+            - text: 先生に聞きところ、親切に教えてくれました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When I called, no one answered.”?
+          options:
+            - text: 電話するところ、誰も出ませんでした。
+            - text: 電話しところ、誰も出ませんでした。
+            - text: 電話したところ、誰も出ませんでした。
+            - text: 電話してところ、誰も出ませんでした。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “When I tried it, it was easy.”?
+          options:
+            - text: やってみるところ、簡単でした。
+            - text: やってみたところ、簡単でした。
+            - text: やってみてところ、簡単でした。
+            - text: やってみところ、簡単でした。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「調べたところ、その店はもうありませんでした。」mean?
+          options:
+            - text: I am looking for the place of the shop.
+            - text: The shop was just about to open.
+            - text: I looked into it and found that the shop was gone.
+            - text: I looked at the shop because it was new.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「医者に見てもらったところ、骨折でした。」mean?
+          options:
+            - text: I am just going to the doctor with a broken bone.
+            - text: The doctor broke a bone.
+            - text: The place I broke my bone was at the doctor's.
+            - text: When the doctor looked at me, it turned out to be a broken bone.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「見てみたところ、三枚足りませんでした。」mean?
+          options:
+            - text: I looked at only three of them.
+            - text: I was about to look at three.
+            - text: When I had a look, three were missing.
+            - text: I looked three times.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What follows たところ?
+          options:
+            - text: what you want to do
+            - text: an order
+            - text: the reason
+            - text: what you found out
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before ところ in this pattern?
+          options:
+            - text: 食べた
+            - text: 食べる
+            - text: 食べている
+            - text: 食べ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You asked about something, and it was free. What do you say?
+          options:
+            - text: お金のことを聞いたところ、無料でした。
+            - text: お金のことを聞くところ、無料です。
+            - text: お金のことを聞いているところ、無料でしょう。
+            - text: お金のことを聞くついでに、無料でした。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「今、食べたところです」 means “I have just eaten”. What does 「食べたところ、おいしかったです」 mean?
+          options:
+            - text: I have just eaten something delicious.
+            - text: The place where I ate was good.
+            - text: I will eat something delicious.
+            - text: When I ate it, I found it delicious.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When I opened the box, there was a letter inside. (use 開ける)
+          before: 箱を
+          after: ところ、手紙が入っていました。
+          accept:
+            - text: 開けた
+            - text: あけた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When I went there, the shop was closed.
+          before: 店に行った
+          after: 、休みでした。
+          accept:
+            - text: ところ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When I asked him, he said it was fine. (use 聞く)
+          before: 彼に
+          after: ところ、大丈夫だと言いました。
+          accept:
+            - text: 聞いた
+            - text: きいた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When I took the medicine, I got better at once. (use 飲む)
+          before: 薬を
+          after: ところ、すぐに治りました。
+          accept:
+            - text: 飲んだ
+            - text: のんだ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When I looked it up, it was true. (use 調べる)
+          before: ''
+          after: ところ、本当でした。
+          accept:
+            - text: 調べた
+            - text: しらべた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When I read it, it was not interesting. (use 読む)
+          before: ''
+          after: ところ、おもしろくなかったです。
+          accept:
+            - text: 読んだ
+            - text: よんだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When I invited her by phone, she was glad.
+          before: 電話で話した
+          after: 、彼女は喜びました。
+          accept:
+            - text: ところ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: When I looked at my weight, it had gone up. (use 見る)
+          before: 体重を
+          after: ところ、増えていました。
+          accept:
+            - text: 見た
+            - text: みた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When I called him, he was at home.
+          answer:
+            text: 彼に電話したところ家にいました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話した
+                base: 電話する
+                reading: でんわした
+                item: ja:word:電話:でんわ
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: いました
+                base: いる
+                reading: いました
+                item: ja:word:居る:いる
+          distractors:
+            - surface: する
+              base: する
+              reading: する
+              item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When I tried it on, it fit perfectly.
+          answer:
+            text: 着てみたところぴったりでした。
+            tiles:
+              - surface: 着てみた
+                base: 着る
+                reading: きてみた
+                item: ja:word:着る:きる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: ぴったり
+                base: ぴったり
+                reading: ぴったり
+                item: ja:word:ぴったり:ぴったり
+              - surface: でした
+                base: です
+                reading: でした
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When I asked, it was free.
+          answer:
+            text: 聞いたところ無料でした。
+            tiles:
+              - surface: 聞いた
+                base: 聞く
+                reading: きいた
+                item: ja:word:聞く:きく
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: 無料
+                base: 無料
+                reading: むりょう
+                item: ja:word:無料:むりょう
+              - surface: でした
+                base: です
+                reading: でした
+          distractors:
+            - surface: 聞く
+              base: 聞く
+              reading: きく
+              item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When I ate it, it was very spicy.
+          answer:
+            text: 食べたところとても辛かったです。
+            tiles:
+              - surface: 食べた
+                base: 食べる
+                reading: たべた
+                item: ja:word:食べる:たべる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 辛かった
+                base: 辛い
+                reading: つらかった
+                item: ja:word:辛い:からい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: When I went to the shop, it was already closed.
+          answer:
+            text: 店へ行ったところもう閉まっていました。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 閉まっていました
+                base: 閉まる
+                reading: しまっていました
+                item: ja:word:閉まる:しまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:shopping:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:shopping:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 衣服
+              match: clothing (formal)
+              item: ja:word:衣服:いふく
+            - term: 服装
+              match: way of dressing
+              item: ja:word:服装:ふくそう
+            - term: ドレス
+              match: dress
+              item: ja:word:ドレス:ドレス
+            - term: ジーンズ
+              match: jeans
+              item: ja:word:ジーンズ:ジーンズ
+            - term: ベルト
+              match: belt
+              item: ja:word:ベルト:ベルト
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do you buy food and many other things?
+          options:
+            - text: 日光
+            - text: 居間
+            - text: スーパー
+            - text: 小屋
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「現金で払います。」mean?
+          options:
+            - text: I pay by card.
+            - text: I pay in cash.
+            - text: I do not pay.
+            - text: I pay later.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: バッグ
+              match: bag, handbag
+              item: ja:word:バッグ:バッグ
+            - term: 袖
+              match: sleeve
+              item: ja:word:袖:そで
+            - term: 帯
+              match: kimono sash
+              item: ja:word:帯:おび
+            - term: 革
+              match: leather
+              item: ja:word:革:かわ
+            - term: 生地
+              match: fabric
+              item: ja:word:生地:きじ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「入るのは無料です。」mean?
+          options:
+            - text: You cannot go in.
+            - text: It costs a lot to go in.
+            - text: It is free to go in.
+            - text: You go in alone.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The cheaper, the better it sells. (use 安い)
+          before: 安ければ
+          after: ほど売れます。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 模様
+              match: pattern, design
+              item: ja:word:模様:もよう
+            - term: 柄
+              match: pattern (on cloth)
+              item: ja:word:柄:がら
+            - term: サイズ
+              match: size
+              item: ja:word:サイズ:サイズ
+            - term: スタイル
+              match: style, figure
+              item: ja:word:スタイル:スタイル
+            - term: 腕時計
+              match: wristwatch
+              item: ja:word:腕時計:うでどけい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When I looked at the bag, it was very expensive. (use 見る)
+          before: かばんを
+          after: ところ、とても高かったです。
+          accept:
+            - text: 見た
+            - text: みた
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「合計で三千円です。」mean?
+          options:
+            - text: It is about three thousand yen each.
+            - text: It is three thousand yen cheaper.
+            - text: It is three thousand yen in total.
+            - text: You have three thousand yen left.
+          correct: 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 宝石
+              match: jewel
+              item: ja:word:宝石:ほうせき
+            - term: 化粧
+              match: makeup
+              item: ja:word:化粧:けしょう
+            - term: 格好
+              match: appearance
+              item: ja:word:格好:かっこう
+            - term: 似合う
+              match: to suit, look good on
+              item: ja:word:似合う:にあう
+            - term: かぶる
+              match: to put on (one's head)
+              item: ja:word:かぶる:かぶる
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この店は商品の種類が豊富です。」mean?
+          options:
+            - text: This shop has many kinds of goods.
+            - text: This shop has few goods.
+            - text: This shop has expensive goods.
+            - text: This shop has old goods.
+          correct: 0
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please sign here.
+          answer:
+            text: ここにサインをしてください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: サイン
+                base: サイン
+                reading: さいん
+                item: ja:word:サイン:サイン
+              - surface: を
+                base: を
+                reading: を
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 現金
+              base: 現金
+              reading: げんきん
+              item: ja:word:現金:げんきん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぴったり
+              match: fitting perfectly
+              item: ja:word:ぴったり:ぴったり
+            - term: 酒
+              match: alcohol, sake
+              item: ja:word:酒:さけ
+            - term: ウイスキー
+              match: whisky
+              item: ja:word:ウイスキー:ウイスキー
+            - term: 酔う
+              match: to get drunk
+              item: ja:word:酔う:よう
+            - term: 酔っ払う
+              match: to get very drunk
+              item: ja:word:酔っ払う:よっぱらう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's save money.
+          answer:
+            text: お金を節約しましょう。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 節約しましょう
+                base: 節約する
+                reading: せつやくしましょう
+                item: ja:word:節約:せつやく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “supermarket”?
+          answerLanguage: target
+          accept:
+            - text: スーパー

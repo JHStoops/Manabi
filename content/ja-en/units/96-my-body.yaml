@@ -1,0 +1,1133 @@
+# N3 unit 4 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:my-body
+section: ja-en:n3-1
+title: From head to toe
+status: published
+lessons:
+  - key: ja-en:n3:my-body:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:身体:しんたい
+      - ja:word:頬:ほお
+      - ja:word:額:ひたい
+      - ja:word:舌:した
+      - ja:word:喉:のど
+      - ja:word:肩:かた
+      - ja:word:胸:むね
+      - ja:word:ほど:ほど
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いらっしゃる
+              match: to be, come, go (honorific)
+              item: ja:word:いらっしゃる:いらっしゃる
+            - term: おっしゃる
+              match: to say (honorific)
+              item: ja:word:おっしゃる:おっしゃる
+            - term: なさる
+              match: to do (honorific)
+              item: ja:word:なさる:なさる
+            - term: 召し上がる
+              match: to eat, drink (honorific)
+              item: ja:word:召し上がる:めしあがる
+            - term: ごらんになる
+              match: to look at (honorific)
+              item: ja:word:ごらんになる:ごらんになる
+  - key: ja-en:n3:my-body:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:腰:こし
+      - ja:word:膝:ひざ
+      - ja:word:尻:しり
+      - ja:word:腹:はら
+      - ja:word:背:せい
+      - ja:word:肌:はだ
+      - ja:word:骨:ほね
+      - ja:word:皮:かわ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おいでになる
+              match: to come, be (honorific)
+              item: ja:word:おいでになる:おいでになる
+            - term: ご存じ
+              match: knowing (honorific)
+              item: ja:word:ご存じ:ごぞんじ
+            - term: よろしい
+              match: good, all right (polite)
+              item: ja:word:よろしい:よろしい
+            - term: おかげ
+              match: thanks to
+              item: ja:word:おかげ:おかげ
+            - term: 遠慮
+              match: holding back, reserve
+              item: ja:word:遠慮:えんりょ
+  - key: ja-en:n3:my-body:hodo-extent
+    type: grammar
+    title: 'So much that: ほど'
+    status: published
+    items:
+      - ja:grammar:hodo-extent
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am so tired that I cannot walk.”?
+          options:
+            - text: 歩けないほうが疲れました。
+            - text: 歩けないほど疲れました。
+            - text: 歩けなくほど疲れました。
+            - text: 歩けないので疲れました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It was so sad that I wanted to cry.”?
+          options:
+            - text: 泣きたいほど悲しかったです。
+            - text: 泣きたくほど悲しかったです。
+            - text: 泣きたいまで悲しかったです。
+            - text: 泣きたいより悲しかったです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The box is so heavy that one person cannot carry it.”?
+          options:
+            - text: 一人で運べないより重い箱です。
+            - text: 一人で運べないだけ重い箱です。
+            - text: 一人で運べないほど重い箱です。
+            - text: 一人で運べないために重い箱です。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「喉が痛くて、声が出ないほどです。」mean?
+          options:
+            - text: My throat hurts, but I can speak.
+            - text: I spoke too much, so my throat hurts.
+            - text: My voice is good, but my throat hurts.
+            - text: My throat hurts so much that I have no voice.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「信じられないほど安いです。」mean?
+          options:
+            - text: I do not believe it is cheap.
+            - text: It is not as cheap as I believed.
+            - text: It is cheap, so I do not trust it.
+            - text: It is unbelievably cheap.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「足が痛くなるほど歩きました。」mean?
+          options:
+            - text: I could not walk because my legs hurt.
+            - text: My legs stopped hurting when I walked.
+            - text: I walked before my legs hurt.
+            - text: I walked so much that my legs hurt.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form fits? 「死ぬ＿忙しいです。」
+          options:
+            - text: ほう
+            - text: のに
+            - text: ほど
+            - text: まえ
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does ほど show in 「夜眠れないほど心配です」?
+          options:
+            - text: how great the worry is
+            - text: when the worry began
+            - text: who is worried
+            - text: why one is not worried
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You laughed a lot. Which one fits?
+          options:
+            - text: おなかが痛くなる前に笑いました。
+            - text: おなかが痛くなるほど笑いました。
+            - text: おなかが痛くなるなら笑いました。
+            - text: おなかが痛くなるかどうか笑いました。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one goes before ほど? 「声が＿ほど泣きました。」
+          options:
+            - text: 出なくなって
+            - text: 出なくなり
+            - text: 出なくなる
+            - text: 出なく
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am so busy that I have no time to eat.
+          before: 食べる時間がない
+          after: 忙しいです。
+          accept:
+            - text: ほど
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It was so cold that my hands hurt. (use 痛くなる)
+          before: 手が
+          after: ほど寒かったです。
+          accept:
+            - text: 痛くなる
+            - text: いたくなる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: His Japanese is so good that people are surprised. (use 驚く)
+          before: みんなが
+          after: ほど日本語が上手です。
+          accept:
+            - text: 驚く
+            - text: おどろく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I like this song so much that I listen to it every day. (use 聞く)
+          before: 毎日
+          after: ほどこの歌が好きです。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My shoulders hurt so much that I cannot sleep. (use 眠る)
+          before: 夜
+          after: ほど肩が痛いです。
+          accept:
+            - text: 眠れない
+            - text: ねむれない
+            - text: 寝られない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There are so many books that they do not fit on the shelf.
+          before: 本だなに入らない
+          after: 本があります。
+          accept:
+            - text: ほど
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It was so delicious that I wanted to eat it again.
+          before: もう一度食べたい
+          after: おいしかったです。
+          accept:
+            - text: ほど
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The wind was so strong that I could not stand. (use 立つ)
+          before: ''
+          after: ほど風が強かったです。
+          accept:
+            - text: 立てない
+            - text: 立っていられない
+            - text: たてない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am so tired that I cannot move.
+          answer:
+            text: 動けないほど疲れました。
+            tiles:
+              - surface: 動けない
+                base: 動ける
+                reading: うごけない
+                item: ja:word:動く:うごく
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 疲れました
+                base: 疲れる
+                reading: つかれました
+                item: ja:word:疲れる:つかれる
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is so hot that I cannot sleep.
+          answer:
+            text: 眠れないほど暑いです。
+            tiles:
+              - surface: 眠れない
+                base: 眠れる
+                reading: ねむれない
+                item: ja:word:眠る:ねむる
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: ので
+              base: ので
+              reading: ので
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I was so happy that I wanted to dance.
+          answer:
+            text: 踊りたいほど嬉しかったです。
+            tiles:
+              - surface: 踊りたい
+                base: 踊る
+                reading: おどりたい
+                item: ja:word:踊る:おどる
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 嬉しかった
+                base: 嬉しい
+                reading: うれしかった
+                item: ja:word:嬉しい:うれしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The question is so easy that a child can understand it.
+          answer:
+            text: 子供でも分かるほど簡単な問題です。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: 分かる
+                base: 分かる
+                reading: わかる
+                item: ja:word:分かる:わかる
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 簡単
+                base: 簡単
+                reading: かんたん
+                item: ja:word:簡単:かんたん
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My knees hurt so much that I cannot walk.
+          answer:
+            text: 歩けないほど膝が痛いです。
+            tiles:
+              - surface: 歩けない
+                base: 歩ける
+                reading: あるけない
+                item: ja:word:歩く:あるく
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 膝
+                base: 膝
+                reading: ひざ
+                item: ja:word:膝:ひざ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 痛い
+                base: 痛い
+                reading: いたい
+                item: ja:word:痛い:いたい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ja-en:n3:my-body:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:筋肉:きんにく
+      - ja:word:心臓:しんぞう
+      - ja:word:身長:しんちょう
+      - ja:word:体重:たいじゅう
+      - ja:word:体温:たいおん
+      - ja:word:髪の毛:かみのけ
+      - ja:word:裸:はだか
+      - ja:word:身:み
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 旅館
+              match: Japanese inn
+              item: ja:word:旅館:りょかん
+            - term: 滞在
+              match: a stay
+              item: ja:word:滞在:たいざい
+            - term: ごちそう
+              match: a feast, a treat
+              item: ja:word:ごちそう:ごちそう
+            - term: 食料品
+              match: groceries
+              item: ja:word:食料品:しょくりょうひん
+            - term: 湯
+              match: hot water
+              item: ja:word:湯:ゆ
+  - key: ja-en:n3:my-body:kanji-1
+    type: kanji
+    title: Kanji 原 背 腹 髪 政
+    status: published
+    items:
+      - ja:kanji:原
+      - ja:kanji:背
+      - ja:kanji:腹
+      - ja:kanji:髪
+      - ja:kanji:政
+  - key: ja-en:n3:my-body:kurai-extent
+    type: grammar
+    title: 'So ... that, about as: くらい'
+    status: published
+    items:
+      - ja:grammar:kurai-extent
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is so small that it fits in a pocket.”?
+          options:
+            - text: ポケットに入ってくらい小さいです。
+            - text: ポケットに入りくらい小さいです。
+            - text: ポケットに入るのくらい小さいです。
+            - text: ポケットに入るくらい小さいです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She is about as tall as my father.”?
+          options:
+            - text: 彼女は父と同じくらい背が高いです。
+            - text: 彼女は父が同じくらい背が高いです。
+            - text: 彼女は父の同じくらい背が高いです。
+            - text: 彼女は父と同じくらく背が高いです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am so sleepy I could sleep here.”?
+          options:
+            - text: ここで寝られるくらい眠いです。
+            - text: ここで寝られるしか眠いです。
+            - text: ここで寝られるつもり眠いです。
+            - text: ここで寝られるか眠いです。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「泣きたいくらい痛かったです。」mean?
+          options:
+            - text: It hurt, but I did not want to cry.
+            - text: It hurt so much that I wanted to cry.
+            - text: I cried because someone hit me.
+            - text: I want to cry a little.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「弟は私と同じくらい食べます。」mean?
+          options:
+            - text: My brother eats the same food as I do.
+            - text: My brother eats more than I do.
+            - text: My brother eats about as much as I do.
+            - text: My brother eats together with me.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「掃除くらいしてください。」mean?
+          options:
+            - text: Please clean many times.
+            - text: At least do the cleaning.
+            - text: Please do not clean.
+            - text: Clean for about an hour.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which particle fits? 「この部屋は私の部屋＿同じくらい広いです。」
+          options:
+            - text: と
+            - text: を
+            - text: へ
+            - text: が
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is another way to say くらい?
+          options:
+            - text: しか
+            - text: より
+            - text: ぐらい
+            - text: まで
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your friend never calls. What do you say?
+          options:
+            - text: 電話ほうがしてよ。
+            - text: 電話からしてよ。
+            - text: 電話くらいしてよ。
+            - text: 電話しかしてよ。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「驚く＿大きい魚でした。」
+          options:
+            - text: くらい
+            - text: ながら
+            - text: までに
+            - text: ように
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am so hungry that I could eat ten.
+          before: 十個食べられる
+          after: おなかがすきました。
+          accept:
+            - text: くらい
+            - text: ぐらい
+            - text: ほど
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He is about as old as my grandfather.
+          before: 彼は祖父と
+          after: くらいの年です。
+          accept:
+            - text: 同じ
+            - text: おなじ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is about as heavy as a cat.
+          before: これは猫
+          after: 同じくらい重いです。
+          accept:
+            - text: と
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please at least wash your own plates.
+          before: 自分のお皿
+          after: 洗ってください。
+          accept:
+            - text: くらい
+            - text: ぐらい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is so quiet that I can hear my heart. (use 聞こえる)
+          before: 心の音が
+          after: くらい静かです。
+          accept:
+            - text: 聞こえる
+            - text: きこえる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: His hair is so long that it looks like a woman's.
+          before: 女の人に見える
+          after: 髪が長いです。
+          accept:
+            - text: くらい
+            - text: ぐらい
+            - text: ほど
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: This car is about as expensive as a house.
+          before: この車は家と同じ
+          after: 高いです。
+          accept:
+            - text: くらい
+            - text: ぐらい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I was so surprised that I could not speak. (use 話せる)
+          before: 何も
+          after: くらい驚きました。
+          accept:
+            - text: 話せない
+            - text: はなせない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My sister is about as tall as my mother.
+          answer:
+            text: 姉は母と同じくらい背が高いです。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: は
+                base: は
+                reading: は
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: と
+                base: と
+                reading: と
+              - surface: 同じ
+                base: 同じ
+                reading: おなじ
+                item: ja:word:同じ:おなじ
+              - surface: くらい
+                base: くらい
+                reading: くらい
+              - surface: 背
+                base: 背
+                reading: せ
+                item: ja:word:背:せ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: より
+              base: より
+              reading: より
+              item: ja:word:より:より
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is so bright I can read a book.
+          answer:
+            text: 本が読めるくらい明るいです。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 読める
+                base: 読める
+                reading: よめる
+                item: ja:word:読む:よむ
+              - surface: くらい
+                base: くらい
+                reading: くらい
+              - surface: 明るい
+                base: 明るい
+                reading: あかるい
+                item: ja:word:明るい:あかるい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My hands are so cold that they hurt.
+          answer:
+            text: 痛いくらい手が冷たいです。
+            tiles:
+              - surface: 痛い
+                base: 痛い
+                reading: いたい
+                item: ja:word:痛い:いたい
+              - surface: くらい
+                base: くらい
+                reading: くらい
+              - surface: 手
+                base: 手
+                reading: て
+                item: ja:word:手:て
+              - surface: が
+                base: が
+                reading: が
+              - surface: 冷たい
+                base: 冷たい
+                reading: つめたい
+                item: ja:word:冷たい:つめたい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: しか
+              base: しか
+              reading: しか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This town is about as big as my town.
+          answer:
+            text: この町は私の町と同じくらい大きいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: と
+                base: と
+                reading: と
+              - surface: 同じ
+                base: 同じ
+                reading: おなじ
+                item: ja:word:同じ:おなじ
+              - surface: くらい
+                base: くらい
+                reading: くらい
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is so cold that I want two coats.
+          answer:
+            text: コートが二枚ほしいくらい寒いです。
+            tiles:
+              - surface: コート
+                base: コート
+                reading: こーと
+                item: ja:word:コート:コート
+              - surface: が
+                base: が
+                reading: が
+              - surface: 二枚
+                base: 二枚
+                reading: にまい
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: くらい
+                base: くらい
+                reading: くらい
+              - surface: 寒い
+                base: 寒い
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:my-body:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:my-body:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 性格
+              match: character, personality
+              item: ja:word:性格:せいかく
+            - term: 正直
+              match: honest
+              item: ja:word:正直:しょうじき
+            - term: 真面目
+              match: serious, earnest
+              item: ja:word:真面目:まじめ
+            - term: 陽気
+              match: cheerful
+              item: ja:word:陽気:ようき
+            - term: わがまま
+              match: selfish
+              item: ja:word:わがまま:わがまま
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which part of the body do you taste food with?
+          options:
+            - text: 膝
+            - text: 肩
+            - text: 額
+            - text: 舌
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which part of you bends when you sit down?
+          options:
+            - text: 頬
+            - text: 膝
+            - text: 胸
+            - text: 額
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: けち
+              match: stingy
+              item: ja:word:けち:けち
+            - term: おしゃべり
+              match: talkative, a chat
+              item: ja:word:おしゃべり:おしゃべり
+            - term: きつい
+              match: hard, tight
+              item: ja:word:きつい:きつい
+            - term: 賢い
+              match: wise, clever
+              item: ja:word:賢い:かしこい
+            - term: 利口
+              match: clever, well-behaved
+              item: ja:word:利口:りこう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「身長は父と同じくらいです。」mean?
+          options:
+            - text: I am as heavy as my father.
+            - text: I am as old as my father.
+            - text: I am much taller than my father.
+            - text: I am about as tall as my father.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am so tired that I want to sleep right now.
+          before: 今すぐ寝たい
+          after: 疲れています。
+          accept:
+            - text: ほど
+            - text: くらい
+            - text: ぐらい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 器用
+              match: good with one's hands
+              item: ja:word:器用:きよう
+            - term: 幼い
+              match: very young
+              item: ja:word:幼い:おさない
+            - term: 親しい
+              match: close, familiar
+              item: ja:word:親しい:したしい
+            - term: かわいらしい
+              match: sweet, pretty
+              item: ja:word:かわいらしい:かわいらしい
+            - term: かわいそう
+              match: poor, pitiful
+              item: ja:word:かわいそう:かわいそう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She is about as clever as my older brother.
+          before: 彼女は兄と
+          after: くらい賢いです。
+          accept:
+            - text: 同じ
+            - text: おなじ
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「体重が三キロ増えました。」mean?
+          options:
+            - text: I lost three kilos.
+            - text: I bought three kilos.
+            - text: I grew three centimeters.
+            - text: I gained three kilos.
+          correct: 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冷静
+              match: calm, cool-headed
+              item: ja:word:冷静:れいせい
+            - term: 慎重
+              match: careful, cautious
+              item: ja:word:慎重:しんちょう
+            - term: 熱心
+              match: enthusiastic
+              item: ja:word:熱心:ねっしん
+            - term: 積極的
+              match: active, outgoing
+              item: ja:word:積極的:せっきょくてき
+            - term: 気味
+              match: feeling, sensation
+              item: ja:word:気味:きみ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He has strong bones.
+          answer:
+            text: 彼は骨が強いです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 骨
+                base: 骨
+                reading: ほね
+                item: ja:word:骨:ほね
+              - surface: が
+                base: が
+                reading: が
+              - surface: 強い
+                base: 強い
+                reading: つよい
+                item: ja:word:強い:つよい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 皮
+              base: 皮
+              reading: かわ
+              item: ja:word:皮:かわ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My lower back hurts so much that I cannot stand.
+          answer:
+            text: 立てないほど腰が痛いです。
+            tiles:
+              - surface: 立てない
+                base: 立てる
+                reading: たてない
+                item: ja:word:立てる:たてる
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 腰
+                base: 腰
+                reading: こし
+                item: ja:word:腰:こし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 痛い
+                base: 痛い
+                reading: いたい
+                item: ja:word:痛い:いたい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 妙
+              match: strange
+              item: ja:word:妙:みょう
+            - term: 機嫌
+              match: mood
+              item: ja:word:機嫌:きげん
+            - term: 父親
+              match: father
+              item: ja:word:父親:ちちおや
+            - term: 母親
+              match: mother
+              item: ja:word:母親:ははおや
+            - term: パパ
+              match: dad
+              item: ja:word:パパ:パパ
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “muscle”?
+          answerLanguage: target
+          accept:
+            - text: 筋肉
+            - text: きんにく
