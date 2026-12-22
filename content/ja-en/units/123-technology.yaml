@@ -1,0 +1,1123 @@
+# N3 unit 31 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:technology
+section: ja-en:n3-2
+title: It runs by itself
+status: published
+lessons:
+  - key: ja-en:n3:technology:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:機械:きかい
+      - ja:word:装置:そうち
+      - ja:word:設備:せつび
+      - ja:word:電子:でんし
+      - ja:word:自動:じどう
+      - ja:word:コード:コード
+      - ja:word:ロケット:ロケット
+      - ja:word:筋:すじ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 鉄道
+              match: railway
+              item: ja:word:鉄道:てつどう
+            - term: ホーム
+              match: platform
+              item: ja:word:ホーム:ホーム
+            - term: 乗客
+              match: passenger
+              item: ja:word:乗客:じょうきゃく
+            - term: 座席
+              match: seat
+              item: ja:word:座席:ざせき
+            - term: 発車
+              match: departure (of a train)
+              item: ja:word:発車:はっしゃ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 横断
+              match: crossing
+              item: ja:word:横断:おうだん
+            - term: 経由
+              match: via
+              item: ja:word:経由:けいゆ
+            - term: 番
+              match: turn, number
+              item: ja:word:番:ばん
+            - term: 下り
+              match: trains away from Tokyo
+              item: ja:word:下り:くだり
+            - term: 行き
+              match: the way there
+              item: ja:word:行き:ゆき
+  - key: ja-en:n3:technology:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:操作:そうさ
+      - ja:word:機能:きのう
+      - ja:word:エネルギー:エネルギー
+      - ja:word:石油:せきゆ
+      - ja:word:石炭:せきたん
+      - ja:word:衛星:えいせい
+      - ja:word:宇宙:うちゅう
+      - ja:word:管:くだ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 高速
+              match: high speed
+              item: ja:word:高速:こうそく
+            - term: 通過
+              match: passing through
+              item: ja:word:通過:つうか
+            - term: 空く
+              match: to become empty
+              item: ja:word:空く:すく
+            - term: 抜ける
+              match: to come out
+              item: ja:word:抜ける:ぬける
+            - term: 券
+              match: ticket
+              item: ja:word:券:けん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 回り
+              match: going around, by way of
+              item: ja:word:回り:まわり
+            - term: 時刻
+              match: time (of day)
+              item: ja:word:時刻:じこく
+            - term: 降ろす
+              match: to take down, let off
+              item: ja:word:降ろす:おろす
+            - term: 飛ばす
+              match: to make fly, skip
+              item: ja:word:飛ばす:とばす
+            - term: 時間通り
+              match: on time
+              item: ja:word:時間通り:じかんどおり
+  - key: ja-en:n3:technology:ni-kawatte
+    type: grammar
+    title: 'In place of: に代わって'
+    status: published
+    items:
+      - ja:grammar:ni-kawatte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I went in place of my father.”?
+          options:
+            - text: 父を代わって、私が行きました。
+            - text: 父に代わって、私が行きました。
+            - text: 父が代わって、私が行きました。
+            - text: 父の代わって、私が行きました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “In place of the teacher, I will speak.”?
+          options:
+            - text: 先生に代わって、私が話します。
+            - text: 先生に代わる、私が話します。
+            - text: 先生で代わって、私が話します。
+            - text: 先生へ代わって、私が話します。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Machines work in place of people.”?
+          options:
+            - text: 人を代わって、機械が働きます。
+            - text: 機械に代わって、機械が働きます。
+            - text: 人に代わって、機械が働きます。
+            - text: 人の代わって、機械が働きます。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「社長に代わって、部長が会議に出ました。」mean?
+          options:
+            - text: The president went to the meeting for the department head.
+            - text: The department head went to the meeting in place of the president.
+            - text: The department head became president.
+            - text: The president and the department head met.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「石炭に代わって、石油が使われるようになりました。」mean?
+          options:
+            - text: Coal came to be used in place of oil.
+            - text: Coal and oil came to be used together.
+            - text: Neither coal nor oil is used now.
+            - text: Oil came to be used in place of coal.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「みんなに代わって、お礼を言います。」mean?
+          options:
+            - text: I thank you on behalf of everyone.
+            - text: Everyone thanks me.
+            - text: I thank everyone.
+            - text: Someone thanks us all.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means nearly the same as 父に代わって?
+          options:
+            - text: 父のおかげで
+            - text: 父の代わりに
+            - text: 父のせいで
+            - text: 父によると
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before a noun? 「石油に＿エネルギー」
+          options:
+            - text: 代わって
+            - text: 代わり
+            - text: 代わる
+            - text: 代わった後
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle goes before 代わって?
+          options:
+            - text: を
+            - text: の
+            - text: で
+            - text: に
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You speak at a party for your whole class. How do you begin?
+          options:
+            - text: クラスのみんなに比べて、一つ話をします。
+            - text: クラスのみんなに応じて、一つ話をします。
+            - text: クラスのみんなに代わって、一つ話をします。
+            - text: クラスのみんなに沿って、一つ話をします。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My sister cooked in place of our mother.
+          before: 母に
+          after: 、姉が料理をしました。
+          accept:
+            - text: 代わって
+            - text: かわって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I answered in place of my friend.
+          before: 友達
+          after: 代わって、私が答えました。
+          accept:
+            - text: に
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Email came to be used in place of letters.
+          before: 手紙に
+          after: 、メールが使われるようになりました。
+          accept:
+            - text: 代わって
+            - text: かわって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We need energy to replace oil.
+          before: 石油に
+          after: エネルギーが必要です。
+          accept:
+            - text: 代わる
+            - text: かわる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The son runs the shop in place of his father.
+          before: 父親
+          after: 、息子が店を経営しています。
+          accept:
+            - text: に代わって
+            - text: にかわって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will do it in your place.
+          before: あなたに
+          after: 、私がやります。
+          accept:
+            - text: 代わって
+            - text: かわって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Robots work in place of people.
+          before: 人
+          after: 、機械が作業をします。
+          accept:
+            - text: に代わって
+            - text: にかわって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I apologize on behalf of the company.
+          before: 会社に
+          after: 、謝ります。
+          accept:
+            - text: 代わって
+            - text: かわって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will go in place of my brother.
+          answer:
+            text: 兄に代わって私が行きます。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: に代わって
+                base: に代わって
+                reading: にかわって
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He spoke in place of the teacher.
+          answer:
+            text: 先生に代わって彼が話しました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に代わって
+                base: に代わって
+                reading: にかわって
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 話しました
+                base: 話す
+                reading: はなしました
+                item: ja:word:話す:はなす
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I paid in her place.
+          answer:
+            text: 彼女に代わって私が払いました。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: に代わって
+                base: に代わって
+                reading: にかわって
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 払いました
+                base: 払う
+                reading: はらいました
+                item: ja:word:払う:はらう
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A computer calculates in place of people.
+          answer:
+            text: 人に代わってコンピューターが計算します。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に代わって
+                base: に代わって
+                reading: にかわって
+              - surface: コンピューター
+                base: コンピューター
+                reading: こんぴゅーたー
+                item: ja:word:コンピューター:コンピューター
+              - surface: が
+                base: が
+                reading: が
+              - surface: 計算します
+                base: 計算する
+                reading: けいさんします
+                item: ja:word:計算:けいさん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My mother wrote it in my place.
+          answer:
+            text: 私に代わって母が書きました。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: に代わって
+                base: に代わって
+                reading: にかわって
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: が
+                base: が
+                reading: が
+              - surface: 書きました
+                base: 書く
+                reading: かきました
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:technology:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:発明:はつめい
+      - ja:word:実験:じっけん
+      - ja:word:技師:ぎし
+      - ja:word:設計:せっけい
+      - ja:word:動かす:うごかす
+      - ja:word:切れる:きれる
+      - ja:word:組む:くむ
+      - ja:word:加減:かげん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: バス停
+              match: bus stop
+              item: ja:word:バス停:バスてい
+            - term: 乗り遅れる
+              match: to miss (a train)
+              item: ja:word:乗り遅れる:のりおくれる
+            - term: 乗せる
+              match: to give a ride to
+              item: ja:word:乗せる:のせる
+            - term: 途端
+              match: the moment that
+              item: ja:word:途端:とたん
+            - term: 通行
+              match: passage, traffic
+              item: ja:word:通行:つうこう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 抜く
+              match: to pull out
+              item: ja:word:抜く:ぬく
+            - term: 道路
+              match: road
+              item: ja:word:道路:どうろ
+            - term: 歩道
+              match: sidewalk
+              item: ja:word:歩道:ほどう
+            - term: 信号
+              match: traffic light
+              item: ja:word:信号:しんごう
+            - term: 渋滞
+              match: traffic jam
+              item: ja:word:渋滞:じゅうたい
+  - key: ja-en:n3:technology:kanji-1
+    type: kanji
+    title: Kanji 逃 師 組 置 備
+    status: published
+    items:
+      - ja:kanji:逃
+      - ja:kanji:師
+      - ja:kanji:組
+      - ja:kanji:置
+      - ja:kanji:備
+  - key: ja-en:n3:technology:koto-naku
+    type: grammar
+    title: 'Without doing: ことなく'
+    status: published
+    items:
+      - ja:grammar:koto-naku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He worked without resting.”?
+          options:
+            - text: 彼は休んでことなく働きました。
+            - text: 彼は休みことなく働きました。
+            - text: 彼は休まないことなく働きました。
+            - text: 彼は休むことなく働きました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She left without saying anything.”?
+          options:
+            - text: 彼女は何も言うことなく出ていきました。
+            - text: 彼女は何も言ってことなく出ていきました。
+            - text: 彼女は何も言いことなく出ていきました。
+            - text: 彼女は何も言ったことなく出ていきました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The machine runs day and night without stopping.”?
+          options:
+            - text: 機械は止まってことなく動いています。
+            - text: 機械は止まることなく動いています。
+            - text: 機械は止まりことなく動いています。
+            - text: 機械は止まらないことなく動いています。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「雪は一日中やむことなく降りました。」mean?
+          options:
+            - text: It snowed all day without stopping.
+            - text: It stopped snowing after a day.
+            - text: It did not snow all day.
+            - text: It snowed once that day.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「止めることなく、実験を続けました。」mean?
+          options:
+            - text: They stopped the experiment.
+            - text: They stopped and then went on.
+            - text: They did not want to do an experiment.
+            - text: They went on with the experiment without stopping.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「私たちは会うことなく別れました。」mean?
+          options:
+            - text: We met and then parted.
+            - text: We parted because we met.
+            - text: We will meet after we part.
+            - text: We parted without meeting.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is closest to 休むことなく?
+          options:
+            - text: 休んだまま
+            - text: 休むとたん
+            - text: 休まないで
+            - text: 休んでから
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does ことなく sound?
+          options:
+            - text: casual, like a child
+            - text: formal, like writing
+            - text: rude
+            - text: like an order
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before ことなく?
+          options:
+            - text: た-form
+            - text: て-form
+            - text: dictionary form
+            - text: ない-form
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「彼は誰にも頼る＿、一人で会社を作りました。」
+          options:
+            - text: ものなく
+            - text: ことなく
+            - text: ことだなく
+            - text: ところなく
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Time goes by without ever stopping. (use 止まる)
+          before: 時間は
+          after: ことなく過ぎていきます。
+          accept:
+            - text: 止まる
+            - text: とまる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He studied without sleeping. (use 寝る)
+          before: 彼は
+          after: ことなく勉強しました。
+          accept:
+            - text: 寝る
+            - text: ねる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She went on without looking back at anyone. (use 見る)
+          before: 彼女は誰も
+          after: ことなく歩いていきました。
+          accept:
+            - text: 見る
+            - text: みる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I finished the work without making a mistake. (use 間違える)
+          before: ''
+          after: ことなく、作業を終わらせました。
+          accept:
+            - text: 間違える
+            - text: まちがえる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They kept the promise without forgetting it. (use 忘れる)
+          before: 約束を
+          after: ことなく守りました。
+          accept:
+            - text: 忘れる
+            - text: わすれる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He helped me without asking the reason. (use 聞く)
+          before: 彼は理由を
+          after: ことなく、手伝ってくれました。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The meeting ended without anything being decided.
+          before: 何も決まる
+          after: 、会議は終わりました。
+          accept:
+            - text: ことなく
+            - text: 事なく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The rocket flew without a problem. (use 壊れる)
+          before: ロケットは
+          after: ことなく飛びました。
+          accept:
+            - text: 壊れる
+            - text: こわれる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He walked without resting.
+          answer:
+            text: 彼は休むことなく歩きました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 休む
+                base: 休む
+                reading: やすむ
+                item: ja:word:休む:やすむ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 歩きました
+                base: 歩く
+                reading: あるきました
+                item: ja:word:歩く:あるく
+          distractors:
+            - surface: 休んで
+              base: 休む
+              reading: やすんで
+              item: ja:word:休む:やすむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She waited without getting angry.
+          answer:
+            text: 彼女は怒ることなく待ちました。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 怒る
+                base: 怒る
+                reading: おこる
+                item: ja:word:怒る:おこる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 待ちました
+                base: 待つ
+                reading: まちました
+                item: ja:word:待つ:まつ
+          distractors:
+            - surface: 怒り
+              base: 怒り
+              reading: いかり
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The machine works without breaking down.
+          answer:
+            text: 機械は壊れることなく動いています。
+            tiles:
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 壊れる
+                base: 壊れる
+                reading: こわれる
+                item: ja:word:壊れる:こわれる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 動いています
+                base: 動く
+                reading: うごいています
+                item: ja:word:動く:うごく
+          distractors:
+            - surface: 壊れて
+              base: 壊れる
+              reading: こわれて
+              item: ja:word:壊れる:こわれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The rain fell without stopping.
+          answer:
+            text: 雨はやむことなく降りました。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: は
+                base: は
+                reading: は
+              - surface: やむ
+                base: やむ
+                reading: やむ
+                item: ja:word:止む:やむ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 降りました
+                base: 降りる
+                reading: おりました
+                item: ja:word:降りる:おりる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He died without coming home.
+          answer:
+            text: 彼は家に帰ることなく死にました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰る
+                base: 帰る
+                reading: かえる
+                item: ja:word:帰る:かえる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 死にました
+                base: 死ぬ
+                reading: しにました
+                item: ja:word:死ぬ:しぬ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n3:technology:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:technology:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 風景
+              match: scenery
+              item: ja:word:風景:ふうけい
+            - term: 光景
+              match: sight, scene
+              item: ja:word:光景:こうけい
+            - term: 眺め
+              match: view
+              item: ja:word:眺め:ながめ
+            - term: 眺める
+              match: to gaze at
+              item: ja:word:眺める:ながめる
+            - term: 富士山
+              match: Mount Fuji
+              item: ja:word:富士山:ふじさん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What goes up into space?
+          options:
+            - text: 石炭
+            - text: 管
+            - text: コード
+            - text: ロケット
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「このドアは自動です。」mean?
+          options:
+            - text: This door is broken.
+            - text: This door is automatic.
+            - text: This door is new.
+            - text: This door is heavy.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「この機械の操作は簡単です。」mean?
+          options:
+            - text: It is easy to make this machine.
+            - text: It is easy to operate this machine.
+            - text: It is easy to break this machine.
+            - text: It is easy to carry this machine.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 姿
+              match: figure, appearance
+              item: ja:word:姿:すがた
+            - term: 印象
+              match: impression
+              item: ja:word:印象:いんしょう
+            - term: 地平線
+              match: horizon
+              item: ja:word:地平線:ちへいせん
+            - term: 太陽
+              match: the sun
+              item: ja:word:太陽:たいよう
+            - term: 影
+              match: shadow
+              item: ja:word:影:かげ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A machine did it in place of the engineer.
+          before: 技師
+          after: 、機械がしました。
+          accept:
+            - text: に代わって
+            - text: にかわって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The device runs without stopping. (use 止まる)
+          before: 装置は
+          after: ことなく動きます。
+          accept:
+            - text: 止まる
+            - text: とまる
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word means making something for the first time in the world?
+          options:
+            - text: 衛星
+            - text: 発明
+            - text: 筋
+            - text: 設備
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 陰
+              match: shade
+              item: ja:word:陰:かげ
+            - term: 輝く
+              match: to shine
+              item: ja:word:輝く:かがやく
+            - term: 真っ赤
+              match: bright red
+              item: ja:word:真っ赤:まっか
+            - term: 仏
+              match: Buddha
+              item: ja:word:仏:ほとけ
+            - term: 墓
+              match: grave
+              item: ja:word:墓:はか
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one is burned to make energy?
+          options:
+            - text: 宇宙
+            - text: 設計
+            - text: 電子
+            - text: 石油
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I moved the desk.
+          answer:
+            text: 机を動かしました。
+            tiles:
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 動かしました
+                base: 動かす
+                reading: うごかしました
+                item: ja:word:動かす:うごかす
+          distractors:
+            - surface: 組む
+              base: 組む
+              reading: くむ
+              item: ja:word:組む:くむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 素晴らしい
+              match: wonderful
+              item: ja:word:素晴らしい:すばらしい
+            - term: 見事
+              match: splendid
+              item: ja:word:見事:みごと
+            - term: 豊か
+              match: rich, plentiful
+              item: ja:word:豊か:ゆたか
+            - term: 様々
+              match: various
+              item: ja:word:様々:さまざま
+            - term: 雰囲気
+              match: atmosphere
+              item: ja:word:雰囲気:ふんいき
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He is doing an experiment.
+          answer:
+            text: 彼は実験をしています。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 実験
+                base: 実験
+                reading: じっけん
+                item: ja:word:実験:じっけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: しています
+                base: する
+                reading: しています
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “machine”?
+          answerLanguage: target
+          accept:
+            - text: 機械
+            - text: きかい

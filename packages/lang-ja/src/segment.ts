@@ -85,6 +85,14 @@ const isCopulaStart = (t: AnalyzerToken | undefined, before: AnalyzerToken): boo
 const isNaiOrAru = (t: AnalyzerToken | undefined): boolean =>
   t?.baseForm === 'ない' || t?.baseForm === 'ある';
 
+// #101: kuromoji reads 金 alone as きん (gold), but it is nearly always かね (money). It is gold when the
+// sentence has one of these words. From reading the 57 sentences with it in the Tatoeba import.
+// shortcut: common cues only, authors fix the rest in the sentence editor.
+const GOLD_CUES = new Set([
+  ...['銀', '鉄', '銅', 'ダイヤ', '本物', '光る', '輝く', '重い', '硬い', '高い', '高価', '価値'],
+  ...['指輪', 'メダル'],
+]);
+
 const KIND_BY_POS: Record<string, Kind> = { 名詞: 'noun', 動詞: 'verb', 形容詞: 'adj' };
 
 /**
@@ -231,10 +239,11 @@ export function segment(input: readonly AnalyzerToken[]): SegmentedTile[] {
     return push(t, 'other');
   });
 
+  const isGold = tiles.some((t) => GOLD_CUES.has(t.base));
   return tiles.map(({ surface, base, reading, counted }) => ({
     surface,
     base,
-    reading: toHiragana(reading),
+    reading: surface === '金' && !isGold ? 'かね' : toHiragana(reading),
     counted,
   }));
 }

@@ -1,0 +1,1559 @@
+# N3 unit 30 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:sightseeing
+section: ja-en:n3-2
+title: What a view!
+status: published
+lessons:
+  - key: ja-en:n3:sightseeing:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:風景:ふうけい
+      - ja:word:光景:こうけい
+      - ja:word:眺め:ながめ
+      - ja:word:眺める:ながめる
+      - ja:word:富士山:ふじさん
+      - ja:word:姿:すがた
+      - ja:word:印象:いんしょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 道路
+              match: road
+              item: ja:word:道路:どうろ
+            - term: 歩道
+              match: sidewalk
+              item: ja:word:歩道:ほどう
+            - term: 信号
+              match: traffic light
+              item: ja:word:信号:しんごう
+            - term: 渋滞
+              match: traffic jam
+              item: ja:word:渋滞:じゅうたい
+            - term: 混雑
+              match: crowding
+              item: ja:word:混雑:こんざつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 追い付く
+              match: to catch up
+              item: ja:word:追い付く:おいつく
+            - term: 回す
+              match: to turn (something)
+              item: ja:word:回す:まわす
+            - term: 通す
+              match: to let through
+              item: ja:word:通す:とおす
+            - term: 左右
+              match: left and right
+              item: ja:word:左右:さゆう
+            - term: 向ける
+              match: to point toward
+              item: ja:word:向ける:むける
+  - key: ja-en:n3:sightseeing:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:地平線:ちへいせん
+      - ja:word:太陽:たいよう
+      - ja:word:影:かげ
+      - ja:word:陰:かげ
+      - ja:word:輝く:かがやく
+      - ja:word:真っ赤:まっか
+      - ja:word:仏:ほとけ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 最中
+              match: the middle of
+              item: ja:word:最中:さいちゅう
+            - term: 駐車
+              match: parking
+              item: ja:word:駐車:ちゅうしゃ
+            - term: 越す
+              match: to go over
+              item: ja:word:越す:こす
+            - term: 免許
+              match: license
+              item: ja:word:免許:めんきょ
+            - term: ブレーキ
+              match: brake
+              item: ja:word:ブレーキ:ブレーキ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 向く
+              match: to face
+              item: ja:word:向く:むく
+            - term: 引っ張る
+              match: to pull
+              item: ja:word:引っ張る:ひっぱる
+            - term: 急激
+              match: sudden, sharp
+              item: ja:word:急激:きゅうげき
+            - term: カー
+              match: car (in compounds)
+              item: ja:word:カー:カー
+            - term: 税
+              match: tax
+              item: ja:word:税:ぜい
+  - key: ja-en:n3:sightseeing:wa-mochiron
+    type: grammar
+    title: 'Not to mention: はもちろん'
+    status: published
+    items:
+      - ja:grammar:wa-mochiron
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Children, of course, and adults too like it.”?
+          options:
+            - text: 子供をもちろん、大人も好きです。
+            - text: 子供はもちろん、大人も好きです。
+            - text: 子供がもちろん、大人も好きです。
+            - text: 子供もちろんは、大人も好きです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He speaks English, not to mention Japanese.”?
+          options:
+            - text: 彼は日本語はもちろん、英語も話せます。
+            - text: 彼は英語はもちろん、日本語を話せません。
+            - text: 彼は日本語のもちろん、英語も話せます。
+            - text: 彼は日本語にもちろん、英語も話せます。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is open at night, not to mention in the daytime.”?
+          options:
+            - text: 昼はもちろん、夜も開いています。
+            - text: 昼をもちろん、夜も開いています。
+            - text: 昼がもちろん、夜も開いています。
+            - text: 昼でもちろん、夜も開いています。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この店は味はもちろん、サービスもいいです。」mean?
+          options:
+            - text: The food here is good, but the service is not.
+            - text: The food here is good, of course, and so is the service.
+            - text: The service here is better than the food.
+            - text: Neither the food nor the service is good.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「漢字はもちろん、ひらがなも読めません。」mean?
+          options:
+            - text: They cannot read hiragana, let alone kanji.
+            - text: They can read hiragana but not kanji.
+            - text: They can read kanji, of course.
+            - text: They read kanji before hiragana.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「夏はもちろん、冬も人が多いです。」mean?
+          options:
+            - text: There are many people only in summer.
+            - text: There are many people in winter as well as in summer.
+            - text: There are fewer people in winter.
+            - text: There are few people all year.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What goes before はもちろん?
+          options:
+            - text: what nobody would expect
+            - text: what everyone would expect
+            - text: the reason
+            - text: the time
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word often comes in the second part?
+          options:
+            - text: を
+            - text: も
+            - text: へ
+            - text: しか
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does もちろん mean alone? 「行きますか。」「もちろん。」
+          options:
+            - text: maybe
+            - text: not at all
+            - text: of course
+            - text: by the way
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is closest to 「A はもちろん B も」?
+          options:
+            - text: A だけでなく B も
+            - text: A より B のほうが
+            - text: A というより B
+            - text: A の代わりに B
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: She can ski, not to mention swim.
+          before: 彼女は水泳は
+          after: 、スキーもできます。
+          accept:
+            - text: もちろん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I like fish, not to mention meat.
+          before: 肉
+          after: もちろん、魚も好きです。
+          accept:
+            - text: は
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My mother was glad, of course, and so was my father.
+          before: 母はもちろん、父
+          after: 喜びました。
+          accept:
+            - text: も
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In the mountains it is cold at night, of course, and in the day too.
+          before: 夜
+          after: 、昼も寒いです。
+          accept:
+            - text: はもちろん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He forgot my name, not to mention my birthday.
+          before: 彼は誕生日は
+          after: 、名前も忘れました。
+          accept:
+            - text: もちろん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Teachers, of course, and students take part too. (use 参加する)
+          before: 先生はもちろん、学生も
+          after: 。
+          accept:
+            - text: 参加します
+            - text: 参加する
+            - text: さんかします
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I have no car, of course, and no bicycle either.
+          before: 車はもちろん、自転車
+          after: ありません。
+          accept:
+            - text: も
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You can see the lake, not to mention the mountains.
+          before: 山
+          after: 、湖も見えます。
+          accept:
+            - text: はもちろん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The view is good, and the food too, of course.
+          answer:
+            text: 眺めはもちろん料理もいいです。
+            tiles:
+              - surface: 眺め
+                base: 眺め
+                reading: ながめ
+                item: ja:word:眺め:ながめ
+              - surface: は
+                base: は
+                reading: は
+              - surface: もちろん
+                base: もちろん
+                reading: もちろん
+                item: ja:word:もちろん:もちろん
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He works on Saturdays and Sundays too.
+          answer:
+            text: 土曜日はもちろん日曜日も働きます。
+            tiles:
+              - surface: 土曜日
+                base: 土曜日
+                reading: どようび
+                item: ja:word:土曜日:どようび
+              - surface: は
+                base: は
+                reading: は
+              - surface: もちろん
+                base: もちろん
+                reading: もちろん
+                item: ja:word:もちろん:もちろん
+              - surface: 日曜日
+                base: 日曜日
+                reading: にちようび
+                item: ja:word:日曜日:にちようび
+              - surface: も
+                base: も
+                reading: も
+              - surface: 働きます
+                base: 働く
+                reading: はたらきます
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: しか
+              base: しか
+              reading: しか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They cannot walk, let alone run.
+          answer:
+            text: 走ることはもちろん歩くこともできません。
+            tiles:
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: もちろん
+                base: もちろん
+                reading: もちろん
+                item: ja:word:もちろん:もちろん
+              - surface: 歩く
+                base: 歩く
+                reading: あるく
+                item: ja:word:歩く:あるく
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: も
+                base: も
+                reading: も
+              - surface: できません
+                base: できる
+                reading: できません
+                item: ja:word:できる:できる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tokyo, of course, but this town has many people too.
+          answer:
+            text: 東京はもちろんこの町も人が多いです。
+            tiles:
+              - surface: 東京
+                base: 東京
+                reading: とうきょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: もちろん
+                base: もちろん
+                reading: もちろん
+                item: ja:word:もちろん:もちろん
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: も
+                base: も
+                reading: も
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 多い
+                base: 多い
+                reading: おおい
+                item: ja:word:多い:おおい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The children, of course, and the dog are happy too.
+          answer:
+            text: 子供はもちろん犬も喜んでいます。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: もちろん
+                base: もちろん
+                reading: もちろん
+                item: ja:word:もちろん:もちろん
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 喜んでいます
+                base: 喜ぶ
+                reading: よろこんでいます
+                item: ja:word:喜ぶ:よろこぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:sightseeing:mono-da-nostalgia
+    type: grammar
+    title: 'Used to: たものだ'
+    status: published
+    items:
+      - ja:grammar:mono-da-nostalgia
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I used to play in this river when I was a child.”?
+          options:
+            - text: 子供の時、この川で遊ぶものです。
+            - text: 子供の時、この川で遊んだものです。
+            - text: 子供の時、この川で遊んでものです。
+            - text: 子供の時、この川で遊びものです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We often used to talk until late.”?
+          options:
+            - text: よく遅くまで話すものだ。
+            - text: よく遅くまで話してものだ。
+            - text: よく遅くまで話したものだ。
+            - text: よく遅くまで話しものだ。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My father used to get angry with me a lot.”?
+          options:
+            - text: よく父に怒られるものです。
+            - text: よく父に怒られたものです。
+            - text: よく父に怒られてものです。
+            - text: よく父に怒ったものです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「昔はこの道をよく歩いたものだ。」mean?
+          options:
+            - text: I used to walk along this road a lot.
+            - text: I will walk along this road one day.
+            - text: This road is an old one.
+            - text: I walked along this road only once.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「学生の時は、毎日ここでコーヒーを飲んだものです。」mean?
+          options:
+            - text: Students drink coffee here every day.
+            - text: When I was a student, I used to drink coffee here every day.
+            - text: I drank a student's coffee.
+            - text: I want to drink coffee here every day.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「祖母がよく作ってくれたものです。」mean?
+          options:
+            - text: This thing was made for my grandmother.
+            - text: My grandmother used to make it for me.
+            - text: I used to make it for my grandmother.
+            - text: My grandmother will make it for me.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What feeling does たものだ show?
+          options:
+            - text: wanting something
+            - text: being angry now
+            - text: looking back fondly on the past
+            - text: not being sure
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word often goes with たものだ?
+          options:
+            - text: よく
+            - text: もうすぐ
+            - text: 明日
+            - text: たった今
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one can you NOT say with たものだ?
+          options:
+            - text: 昨日一度だけ食べたものだ。
+            - text: 昔よく食べたものだ。
+            - text: 子供の時、よく食べたものだ。
+            - text: 学生の時、毎日食べたものだ。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「若い時は、よく山に＿ものです。」
+          options:
+            - text: 登る
+            - text: 登って
+            - text: 登った
+            - text: 登ろう
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: When I was small, I used to cry a lot. (use 泣く)
+          before: 小さい時は、よく
+          after: ものです。
+          accept:
+            - text: 泣いた
+            - text: ないた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We used to swim in that pond. (use 泳ぐ)
+          before: 昔はあの池で
+          after: ものだ。
+          accept:
+            - text: 泳いだ
+            - text: およいだ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My brother and I used to fight a lot.
+          before: 兄とよくけんかした
+          after: です。
+          accept:
+            - text: もの
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My grandfather used to tell me old stories. (use 話してくれる)
+          before: 祖父は昔の話をよく
+          after: ものです。
+          accept:
+            - text: 話してくれた
+            - text: はなしてくれた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I used to read books until morning. (use 読む)
+          before: 朝まで本を
+          after: ものだ。
+          accept:
+            - text: 読んだ
+            - text: よんだ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We used to watch the stars from here. (use 見る)
+          before: よくここから星を
+          after: ものです。
+          accept:
+            - text: 見た
+            - text: みた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I used to write letters every week. (use 書く)
+          before: 毎週手紙を
+          after: ものです。
+          accept:
+            - text: 書いた
+            - text: かいた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: In summer we used to go to the sea. (use 行く)
+          before: 夏はよく海へ
+          after: ものです。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I used to run in this park.
+          answer:
+            text: この公園でよく走ったものです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: で
+                base: だ
+                reading: で
+              - surface: よく
+                base: よい
+                reading: よく
+                item: ja:word:よい:よい
+              - surface: 走った
+                base: 走る
+                reading: はしった
+                item: ja:word:走る:はしる
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 走る
+              base: 走る
+              reading: はしる
+              item: ja:word:走る:はしる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I used to go to the river with my father.
+          answer:
+            text: 父とよく川へ行ったものです。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: と
+                base: と
+                reading: と
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 行く
+              base: 行く
+              reading: いく
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I used to listen to this song.
+          answer:
+            text: この歌をよく聞いたものです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: を
+                base: を
+                reading: を
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 聞いた
+                base: 聞く
+                reading: きいた
+                item: ja:word:聞く:きく
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 聞いて
+              base: 聞く
+              reading: きいて
+              item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I used to play with my sister a lot.
+          answer:
+            text: 姉とよく遊んだものです。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: と
+                base: と
+                reading: と
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 遊んだ
+                base: 遊ぶ
+                reading: あそんだ
+                item: ja:word:遊ぶ:あそぶ
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In the old days we used to walk to school.
+          answer:
+            text: 昔は学校まで歩いたものです。
+            tiles:
+              - surface: 昔
+                base: 昔
+                reading: むかし
+                item: ja:word:昔:むかし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 歩いた
+                base: 歩く
+                reading: あるいた
+                item: ja:word:歩く:あるく
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:sightseeing:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:墓:はか
+      - ja:word:素晴らしい:すばらしい
+      - ja:word:見事:みごと
+      - ja:word:豊か:ゆたか
+      - ja:word:様々:さまざま
+      - ja:word:雰囲気:ふんいき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: バイク
+              match: motorcycle
+              item: ja:word:バイク:バイク
+            - term: トラック
+              match: truck
+              item: ja:word:トラック:トラック
+            - term: エンジン
+              match: engine
+              item: ja:word:エンジン:エンジン
+            - term: 衝突
+              match: collision
+              item: ja:word:衝突:しょうとつ
+            - term: バン
+              match: van
+              item: ja:word:バン:バン
+  - key: ja-en:n3:sightseeing:kanji-1
+    type: kanji
+    title: Kanji 探 景 光 太
+    status: published
+    items:
+      - ja:kanji:探
+      - ja:kanji:景
+      - ja:kanji:光
+      - ja:kanji:太
+  - key: ja-en:n3:sightseeing:de-yuumei
+    type: grammar
+    title: 'Famous for: で有名'
+    status: published
+    items:
+      - ja:grammar:de-yuumei
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This town is famous for its castle.”?
+          options:
+            - text: この町は城を有名です。
+            - text: この町は城で有名です。
+            - text: この町は城へ有名です。
+            - text: この町は城も有名です。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Kyoto is famous for its old temples.”?
+          options:
+            - text: 京都は古いお寺を有名です。
+            - text: 京都で古いお寺は有名です。
+            - text: 京都に古いお寺が有名です。
+            - text: 京都は古いお寺で有名です。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He is famous for being tall.”?
+          options:
+            - text: 彼は背が高いことで有名です。
+            - text: 彼は背が高いで有名です。
+            - text: 彼は背が高くで有名です。
+            - text: 彼は背が高いを有名です。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この山は美しい眺めで有名です。」mean?
+          options:
+            - text: You can see a famous mountain from here.
+            - text: This view is of a beautiful mountain.
+            - text: A famous person likes this mountain.
+            - text: This mountain is famous for its beautiful view.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼女は医者として有名です。」mean?
+          options:
+            - text: She is famous for her illness.
+            - text: She wants to be a doctor.
+            - text: She is famous as a doctor.
+            - text: She knows a famous doctor.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「りんごで有名な町」mean?
+          options:
+            - text: a famous apple in a town
+            - text: a town without apples
+            - text: an apple from a famous town
+            - text: a town famous for apples
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does で mark in 「城で有名」?
+          options:
+            - text: the place it is in
+            - text: the time
+            - text: the reason it is famous
+            - text: the tool
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What do you put between a verb and で有名?
+          options:
+            - text: から
+            - text: もの
+            - text: こと
+            - text: ほう
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which particle do you use for “famous AS a pilot”?
+          options:
+            - text: で
+            - text: として
+            - text: に
+            - text: を
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before a noun? 「お茶で＿所」
+          options:
+            - text: 有名な
+            - text: 有名の
+            - text: 有名だ
+            - text: 有名に
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This district is famous for its fish.
+          before: この地区は魚
+          after: 有名です。
+          accept:
+            - text: で
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This street is famous for its cherry trees.
+          before: この道は桜で
+          after: 。
+          accept:
+            - text: 有名です
+            - text: 有名だ
+            - text: ゆうめいです
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This shop is famous for being cheap. (use 安い)
+          before: この店は
+          after: ことで有名です。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a tower famous for its height.
+          before: 高さで
+          after: 塔です。
+          accept:
+            - text: 有名な
+            - text: ゆうめいな
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She is famous for her paintings.
+          before: 彼女は絵
+          after: 有名です。
+          accept:
+            - text: で
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This lake is famous for its clear water.
+          before: この湖は水がきれいな
+          after: で有名です。
+          accept:
+            - text: こと
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: He is famous as a pilot.
+          before: 彼はパイロット
+          after: 有名です。
+          accept:
+            - text: として
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: That park is famous for having many birds. (use 多い)
+          before: あの公園は鳥が
+          after: ことで有名です。
+          accept:
+            - text: 多い
+            - text: おおい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This town is famous for its festival.
+          answer:
+            text: この町は祭りで有名です。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 祭り
+                base: 祭り
+                reading: まつり
+                item: ja:word:祭り:まつり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This restaurant is famous for its bread.
+          answer:
+            text: このレストランはパンで有名です。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: レストラン
+                base: レストラン
+                reading: れすとらん
+                item: ja:word:レストラン:レストラン
+              - surface: は
+                base: は
+                reading: は
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: で
+                base: で
+                reading: で
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He is famous for his bright red car.
+          answer:
+            text: 彼は真っ赤な車で有名です。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 真っ赤
+                base: 真っ赤
+                reading: まっか
+                item: ja:word:真っ赤:まっか
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: で
+                base: で
+                reading: で
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This park is famous for its flowers.
+          answer:
+            text: この公園は花で有名です。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: で
+                base: で
+                reading: で
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I live in a town famous for sake.
+          answer:
+            text: お酒で有名な町に住んでいます。
+            tiles:
+              - surface: お酒
+                base: お酒
+                reading: おさけ
+                item: ja:word:お酒:おさけ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 有名
+                base: 有名
+                reading: ゆうめい
+                item: ja:word:有名:ゆうめい
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住んでいます
+                base: 住む
+                reading: すんでいます
+                item: ja:word:住む:すむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:sightseeing:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:sightseeing:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 観光
+              match: sightseeing
+              item: ja:word:観光:かんこう
+            - term: パスポート
+              match: passport
+              item: ja:word:パスポート:パスポート
+            - term: 宿泊
+              match: lodging
+              item: ja:word:宿泊:しゅくはく
+            - term: 日付
+              match: date
+              item: ja:word:日付:ひづけ
+            - term: 期間
+              match: period
+              item: ja:word:期間:きかん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What shines in the sky during the day?
+          options:
+            - text: 影
+            - text: 墓
+            - text: 仏
+            - text: 太陽
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「素晴らしい眺めですね。」mean?
+          options:
+            - text: What a wonderful view!
+            - text: What a dark picture!
+            - text: What a strange person!
+            - text: What a loud place!
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「その店は雰囲気がいいです。」mean?
+          options:
+            - text: That shop has nice clothes.
+            - text: That shop has a nice name.
+            - text: That shop has a nice atmosphere.
+            - text: That shop has a nice sign.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 航空
+              match: aviation
+              item: ja:word:航空:こうくう
+            - term: 飛行
+              match: flight, flying
+              item: ja:word:飛行:ひこう
+            - term: ジェット機
+              match: jet plane
+              item: ja:word:ジェット機:ジェットき
+            - term: パイロット
+              match: pilot
+              item: ja:word:パイロット:パイロット
+            - term: 大使
+              match: ambassador
+              item: ja:word:大使:たいし
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This place is famous for its scenery.
+          before: ここは風景
+          after: 有名です。
+          accept:
+            - text: で
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I used to gaze at Mount Fuji. (use 眺める)
+          before: よく富士山を
+          after: ものです。
+          accept:
+            - text: 眺めた
+            - text: ながめた
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What color is 真っ赤?
+          options:
+            - text: black
+            - text: white
+            - text: blue
+            - text: red
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国境
+              match: national border
+              item: ja:word:国境:こっきょう
+            - term: ヨーロッパ
+              match: Europe
+              item: ja:word:ヨーロッパ:ヨーロッパ
+            - term: 登山
+              match: mountain climbing
+              item: ja:word:登山:とざん
+            - term: ハイキング
+              match: hiking
+              item: ja:word:ハイキング:ハイキング
+            - term: ピクニック
+              match: picnic
+              item: ja:word:ピクニック:ピクニック
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The sunrise, of course, and the stars are splendid too.
+          before: 朝の光
+          after: 、星も見事です。
+          accept:
+            - text: はもちろん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The stars are shining.
+          answer:
+            text: 星が輝いています。
+            tiles:
+              - surface: 星
+                base: 星
+                reading: ほし
+                item: ja:word:星:ほし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 輝いています
+                base: 輝く
+                reading: かがやいています
+                item: ja:word:輝く:かがやく
+          distractors:
+            - surface: 姿
+              base: 姿
+              reading: すがた
+              item: ja:word:姿:すがた
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: キャンプ
+              match: camping
+              item: ja:word:キャンプ:キャンプ
+            - term: テント
+              match: tent
+              item: ja:word:テント:テント
+            - term: 頂上
+              match: top (of a mountain)
+              item: ja:word:頂上:ちょうじょう
+            - term: 郵便
+              match: mail
+              item: ja:word:郵便:ゆうびん
+            - term: 小包
+              match: parcel
+              item: ja:word:小包:こづつみ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The shadow of the tree is long.
+          answer:
+            text: 木の影が長いです。
+            tiles:
+              - surface: 木
+                base: 木
+                reading: き
+                item: ja:word:木:き
+              - surface: の
+                base: の
+                reading: の
+              - surface: 影
+                base: 影
+                reading: かげ
+                item: ja:word:影:かげ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “Mount Fuji”?
+          answerLanguage: target
+          accept:
+            - text: 富士山
+            - text: ふじさん
