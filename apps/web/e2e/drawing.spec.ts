@@ -11,6 +11,7 @@ import {
   openLesson,
   startedBy,
   playLesson,
+  showSection,
   strokePath,
   uniqueUsername,
 } from './helpers';
@@ -147,5 +148,6 @@ test('draw kanji by tracing and from memory', async ({ page, isMobile }, testInf
   // FR-165: the fixture's only N5 lesson completes the learner's second section (#272).
   await dismissAchievements(page, ['2 sections complete']);
   await page.getByRole('link', { name: 'Done' }).click();
+  await showSection(page, 'N5');
   await expect(page.getByRole('button', { name: /Kanji lesson, completed/ })).toBeVisible();
 });

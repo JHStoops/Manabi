@@ -121,6 +121,13 @@ export async function openLesson(page: Page, buttonName: RegExp): Promise<Lesson
   return startedBy(page, () => page.getByRole('button', { name: buttonName }).click());
 }
 
+/** FR-258: shows a section of the path, whether or not it is the one that opens by default. */
+export async function showSection(page: Page, title: string) {
+  const band = page.getByRole('button', { name: title, exact: true });
+  await expect(band).toBeVisible();
+  if ((await band.getAttribute('aria-expanded')) !== 'true') await band.click();
+}
+
 /** The lesson session that `act` starts. */
 export async function startedBy(page: Page, act: () => Promise<void>): Promise<LessonSession> {
   const sessionResponse = page.waitForResponse(

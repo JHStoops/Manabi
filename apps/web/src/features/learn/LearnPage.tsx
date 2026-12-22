@@ -1,10 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTheme } from '@emotion/react';
 import type { Theme } from '@emotion/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { CoursePath, LessonState, LessonType, ReviewSummary } from '@manabi/core';
+import {
+  currentSectionId,
+  shownSectionId,
+  usePathSection,
+  usePathSectionDispatch,
+} from '../../state/pathSection';
 import { useApi, useSession, useSessionDispatch } from '../../state/session';
 import { readableOn, tapTarget } from '../../theme';
 import { Button } from '../../ui';
@@ -12,7 +18,8 @@ import { apiErrorMessage } from '../auth/ui';
 import { BoosterChip } from './BoosterChip';
 import { CoursePathProvider, useCoursePath, useCoursePathDispatch } from './coursePath';
 
-type PathUnit = CoursePath['sections'][number]['units'][number];
+type PathSection = CoursePath['sections'][number];
+type PathUnit = PathSection['units'][number];
 type PathLesson = PathUnit['lessons'][number];
 
 // NFR-31: state is carried by an icon and the accessible label, never by color alone.
@@ -107,14 +114,30 @@ const Path = styled.div`
 `;
 
 const Band = styled.section<{ bandColor: string }>`
-  margin-bottom: ${({ theme }) => theme.spacing(6)};
+  margin-bottom: ${({ theme }) => theme.spacing(4)};
   > h2 {
-    margin: 0 0 ${({ theme }) => theme.spacing(4)};
+    margin: 0;
+    font-size: ${({ theme }) => theme.fontSizes.body};
+  }
+  // FR-258: the band is the button that opens and closes its section.
+  > h2 > button {
+    ${({ theme }) => tapTarget(theme)};
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: ${({ theme }) => theme.spacing(3)};
+    width: 100%;
     padding: ${({ theme }) => theme.spacing(3)} ${({ theme }) => theme.spacing(4)};
+    border: 0;
     border-radius: ${({ theme }) => theme.radii.medium};
     background: ${({ bandColor }) => bandColor};
     color: ${({ bandColor }) => readableOn(bandColor, '#ffffff', '#000000')};
-    font-size: ${({ theme }) => theme.fontSizes.body};
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  > div {
+    padding-top: ${({ theme }) => theme.spacing(4)};
   }
   h3 {
     text-align: center;
@@ -423,50 +446,102 @@ function DailyNotices() {
   );
 }
 
+/** FR-020, FR-258: one section, its band and, while it is the shown one, its units. */
+function SectionBand(props: {
+  section: PathSection;
+  color: string;
+  shown: boolean;
+  onToggle: () => void;
+}) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const { section, color, shown } = props;
+  const band = useRef<HTMLElement>(null);
+  const opened = useRef(false);
+  // Opening a section closes the one above it, which can move this one off the screen.
+  useEffect(() => {
+    if (shown && opened.current) band.current?.scrollIntoView?.({ block: 'nearest' });
+    opened.current = false;
+  }, [shown]);
+  let n = 0; // node count along the section, so the winding continues across units
+  return (
+    <Band ref={band} bandColor={color} aria-labelledby={`section-${section.id}`}>
+      <h2>
+        <button
+          type="button"
+          id={`section-${section.id}`}
+          aria-expanded={shown}
+          aria-controls={`section-${section.id}-units`}
+          onClick={() => {
+            opened.current = !shown;
+            props.onToggle();
+          }}
+        >
+          {section.title}
+          <span aria-hidden="true">{shown ? '▾' : '▸'}</span>
+        </button>
+      </h2>
+      <div id={`section-${section.id}-units`} hidden={!shown}>
+        {shown &&
+          section.units.map((unit) => (
+            <section key={unit.id} aria-labelledby={`unit-${unit.id}`}>
+              <h3 id={`unit-${unit.id}`}>{unit.title}</h3>
+              {unit.testOutAvailable && (
+                <TestOut variant="secondary" to={`/unit/${unit.id}/test-out`}>
+                  {t('learn.testOut', { title: unit.title })}
+                </TestOut>
+              )}
+              <ol>
+                {unit.lessons.map((lesson) => (
+                  <LessonNode
+                    key={lesson.id}
+                    lesson={lesson}
+                    color={lessonColor(theme, lesson.type, color)}
+                    offset={winding[n++ % winding.length]!}
+                  />
+                ))}
+                {unit.challengeAvailable && (
+                  <ChallengeNode unit={unit} offset={winding[n++ % winding.length]!} />
+                )}
+              </ol>
+            </section>
+          ))}
+      </div>
+    </Band>
+  );
+}
+
 function PathScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const { courses, activeId, path, error } = useCoursePath();
+  const choices = usePathSection();
+  const choose = usePathSectionDispatch();
 
   let body;
   if (error) body = <p role="alert">{apiErrorMessage(t, error)}</p>;
   else if (courses && activeId === null) body = <p>{t('learn.noCourse')}</p>;
   else if (!path) body = <p>{t('app.loading')}</p>;
   else {
-    let n = 0; // node count along the whole path, so the winding continues across units
+    const shown = shownSectionId(path, choices);
     body = (
       <div>
-        {path.sections.map((section, s) => {
-          const color = theme.sectionColors[s % theme.sectionColors.length]!;
-          return (
-            <Band key={section.id} bandColor={color} aria-labelledby={`section-${section.id}`}>
-              <h2 id={`section-${section.id}`}>{section.title}</h2>
-              {section.units.map((unit) => (
-                <section key={unit.id} aria-labelledby={`unit-${unit.id}`}>
-                  <h3 id={`unit-${unit.id}`}>{unit.title}</h3>
-                  {unit.testOutAvailable && (
-                    <TestOut variant="secondary" to={`/unit/${unit.id}/test-out`}>
-                      {t('learn.testOut', { title: unit.title })}
-                    </TestOut>
-                  )}
-                  <ol>
-                    {unit.lessons.map((lesson) => (
-                      <LessonNode
-                        key={lesson.id}
-                        lesson={lesson}
-                        color={lessonColor(theme, lesson.type, color)}
-                        offset={winding[n++ % winding.length]!}
-                      />
-                    ))}
-                    {unit.challengeAvailable && (
-                      <ChallengeNode unit={unit} offset={winding[n++ % winding.length]!} />
-                    )}
-                  </ol>
-                </section>
-              ))}
-            </Band>
-          );
-        })}
+        {path.sections.map((section, s) => (
+          <SectionBand
+            key={section.id}
+            section={section}
+            color={theme.sectionColors[s % theme.sectionColors.length]!}
+            shown={section.id === shown}
+            onToggle={() =>
+              choose({
+                type: 'chosen',
+                courseId: path.course.id,
+                shown: section.id === shown ? null : section.id,
+                current: currentSectionId(path),
+              })
+            }
+          />
+        ))}
       </div>
     );
   }

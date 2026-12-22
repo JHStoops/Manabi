@@ -239,6 +239,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-244 | Treat levels and sections as data, so that N2 and N1 sections can be added to the Japanese course by importing content alone | PR-80 | v1.0 |
 | FR-256 | Let a level span several sections, each with its own title and size: a level counts as completed when all its sections are, and a unit number that a practice mode recommends is counted across them. Plan repetition in the pack: each word taught in a level comes back in the exercises of the next 3 units and again 5 or more units later, and each unit ends with a unit review | PR-80 | v1.0 |
 | FR-257 | Play a vocabulary, kanji or grammar lesson in 3 to 6 rounds, a number held in the content pack (3 by default); kana, listening and unit review lessons have one. The first round introduces the items with recognition exercises, the rounds between mix recognition and production, and the last asks for production; every round after the first brings back items from earlier lessons, and no two rounds of a lesson hold the same set of exercises when its material allows. The server counts the rounds: a lesson is completed, and opens the next one, only when all of its rounds are done. The path shows the rounds done of an open lesson. Rounds before the last earn a new lesson's base XP | PR-1, PR-3, PR-60 | v1.0 |
+| FR-258 | Show one section of the path at a time: the one the learner is working on (the first not completed, or the last of a completed course) opens by default and the others show only their title. The learner can open any section, also a locked or finished one; the choice lasts while they stay signed in and the page is open, until they move on to another section | PR-1 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -343,7 +344,7 @@ Every PRD requirement maps to at least one requirement here.
 
 | PRD | Topic | SRS requirements |
 | --- | --- | --- |
-| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257 |
+| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257, FR-258 |
 | PR-2 | Lesson types | FR-040 |
 | PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056, FR-257 |
 | PR-4 | Immediate feedback, retry | FR-046, FR-047, FR-053, FR-054 |

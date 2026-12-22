@@ -7,6 +7,7 @@ import {
   FIRST_LESSON_ACHIEVEMENTS,
   openLesson,
   playLesson,
+  showSection,
   uniqueUsername,
   withDb,
 } from './helpers';
@@ -103,6 +104,8 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   await playLesson(page, await openLesson(page, /Kana lesson, available/));
   await dismissAchievements(page, FIRST_LESSON_ACHIEVEMENTS);
   await page.getByRole('link', { name: 'Done' }).click();
+  // FR-258: the finished Kana section is closed until the learner opens it.
+  await showSection(page, 'Kana');
   await expect(page.getByRole('button', { name: /Kana lesson, completed/ })).toBeVisible();
   const lessonNode = page.getByRole('button', { name: new RegExp(`^${lesson}, `) });
   await expect(lessonNode).toHaveCount(0);
@@ -129,6 +132,7 @@ test('author, preview and publish a lesson', async ({ page }, testInfo) => {
   await page.context().clearCookies();
   await page.context().addCookies(learnerCookies);
   await page.goto('/learn');
+  await showSection(page, section);
   await expect(page.getByRole('button', { name: `${lesson}, Kana lesson, locked` })).toBeVisible();
   expect(await progressOf(username)).toEqual(progressBefore);
 });

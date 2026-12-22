@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import './i18n';
 import { CelebrationHost } from './features/achievements/CelebrationHost';
 import { CelebrationProvider, CelebrationScope } from './state/celebrations';
+import { PathSectionProvider } from './state/pathSection';
 import { ActivePluginProvider } from './state/plugins';
 import { useSession, useSessionDispatch } from './state/session';
 import { tapTarget, useMediaQuery } from './theme';
@@ -232,7 +233,9 @@ function RequireSignedIn() {
   return (
     <CelebrationProvider>
       <CelebrationScope>
-        <Outlet />
+        <PathSectionProvider>
+          <Outlet />
+        </PathSectionProvider>
       </CelebrationScope>
       <CelebrationHost />
     </CelebrationProvider>

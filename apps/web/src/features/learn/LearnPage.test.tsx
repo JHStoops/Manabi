@@ -1,9 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { ApiClient } from '@manabi/api-client';
 import { learnerSettingsSchema } from '@manabi/core';
 import type { CourseListEntry, CoursePath, ReviewSummary, User, UserStats } from '@manabi/core';
 import '../../i18n';
+import { PathSectionProvider } from '../../state/pathSection';
 import { ApiContext, SessionProvider, useSettings } from '../../state/session';
 import { AppThemeProvider } from '../../theme';
 import LearnPage, { stateIcons } from './LearnPage';
@@ -125,12 +126,21 @@ function show(api: ReturnType<typeof fakeApi>) {
         <ActiveCourse />
         <AppThemeProvider>
           <MemoryRouter initialEntries={['/learn']}>
-            <Routes>
-              <Route path="/learn" element={<LearnPage />} />
-              <Route path="/lesson/:lessonId" element={<p>lesson intro</p>} />
-              <Route path="/unit/:unitId/test-out" element={<p>test-out</p>} />
-              <Route path="/unit/:unitId/challenge" element={<p>challenge</p>} />
-            </Routes>
+            <PathSectionProvider>
+              <Routes>
+                <Route path="/learn" element={<LearnPage />} />
+                <Route
+                  path="/lesson/:lessonId"
+                  element={
+                    <p>
+                      lesson intro <Link to="/learn">back</Link>
+                    </p>
+                  }
+                />
+                <Route path="/unit/:unitId/test-out" element={<p>test-out</p>} />
+                <Route path="/unit/:unitId/challenge" element={<p>challenge</p>} />
+              </Routes>
+            </PathSectionProvider>
           </MemoryRouter>
         </AppThemeProvider>
       </SessionProvider>
@@ -229,7 +239,75 @@ describe('LearnPage', () => {
   it('opens the lesson intro when an available node is tapped', async () => {
     show(fakeApi([japanese]));
     fireEvent.click(await screen.findByRole('button', { name: /^Numbers/ }));
-    expect(await screen.findByText('lesson intro')).toBeTruthy();
+    expect(await screen.findByText(/lesson intro/)).toBeTruthy();
+  });
+
+  describe('sections (FR-258)', () => {
+    // Kana completed, N5 part 1 in progress, N5 part 2 locked.
+    const inOrder = (states: ('locked' | 'available' | 'completed')[]): CoursePath => ({
+      course: japanese,
+      sections: ['Kana', 'N5 part 1', 'N5 part 2'].map((title, i) => {
+        const [section] = pathOf(japanese, [
+          lesson(50 + i, `${title} lesson`, states[i]!),
+        ]).sections;
+        return { ...section!, id: 70 + i, title, units: [{ ...section!.units[0]!, id: 80 + i }] };
+      }),
+    });
+    const open = () =>
+      screen
+        .getAllByRole('button', { expanded: true })
+        .map((el) => el.textContent!.replace(/[^\w ]/g, ''));
+    const band = (name: string) => screen.getByRole('button', { name });
+    const original = paths['1']!;
+    afterEach(() => {
+      paths['1'] = original;
+    });
+
+    it('opens the section the learner is working on and closes the others', async () => {
+      paths['1'] = inOrder(['completed', 'available', 'locked']);
+      show(fakeApi([japanese]));
+      expect(await screen.findByRole('button', { name: /^N5 part 1 lesson/ })).toBeTruthy();
+      expect(open()).toEqual(['N5 part 1']);
+      expect(screen.queryByRole('button', { name: /^Kana lesson/ })).toBeNull();
+      expect(screen.queryByRole('button', { name: /^N5 part 2 lesson/ })).toBeNull();
+    });
+
+    it('opens the last section once the course is completed', async () => {
+      paths['1'] = inOrder(['completed', 'completed', 'completed']);
+      show(fakeApi([japanese]));
+      expect(await screen.findByRole('button', { name: /^N5 part 2 lesson/ })).toBeTruthy();
+      expect(open()).toEqual(['N5 part 2']);
+    });
+
+    it('shows any other section, also one ahead, and can close the open one', async () => {
+      paths['1'] = inOrder(['completed', 'available', 'locked']);
+      show(fakeApi([japanese]));
+      await screen.findByRole('button', { name: /^N5 part 1 lesson/ });
+
+      fireEvent.click(band('N5 part 2'));
+      expect(open()).toEqual(['N5 part 2']);
+      expect(screen.getByRole('button', { name: /^N5 part 2 lesson.*locked/ })).toBeTruthy();
+
+      fireEvent.click(band('N5 part 2'));
+      expect(screen.queryByRole('button', { expanded: true })).toBeNull();
+    });
+
+    it('keeps the choice on return, until the learner moves on to another section', async () => {
+      paths['1'] = inOrder(['completed', 'available', 'locked']);
+      show(fakeApi([japanese]));
+      await screen.findByRole('button', { name: /^N5 part 1 lesson/ });
+      fireEvent.click(band('Kana'));
+      fireEvent.click(screen.getByRole('button', { name: /^Kana lesson/ }));
+
+      fireEvent.click(await screen.findByRole('link', { name: 'back' }));
+      fireEvent.click(await screen.findByRole('button', { name: /^Kana lesson/ }));
+      expect(await screen.findByText(/lesson intro/)).toBeTruthy();
+
+      paths['1'] = inOrder(['completed', 'completed', 'available']);
+      fireEvent.click(screen.getByRole('link', { name: 'back' }));
+      expect(await screen.findByRole('button', { name: /^N5 part 2 lesson/ })).toBeTruthy();
+      expect(open()).toEqual(['N5 part 2']);
+    });
   });
 
   // FR-024
@@ -315,7 +393,7 @@ describe('LearnPage', () => {
     );
     expect(screen.getByText(/today's limit of new items/)).toBeTruthy();
     fireEvent.click(await screen.findByRole('button', { name: /^Numbers/ }));
-    expect(await screen.findByText('lesson intro')).toBeTruthy();
+    expect(await screen.findByText(/lesson intro/)).toBeTruthy();
   });
 
   it('shows no notices on a quiet day', async () => {
