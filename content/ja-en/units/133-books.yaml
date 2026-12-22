@@ -1,0 +1,1142 @@
+# N3 unit 41 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:books
+section: ja-en:n3-3
+title: A good book
+status: published
+lessons:
+  - key: ja-en:n3:books:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:物語:ものがたり
+      - ja:word:作家:さっか
+      - ja:word:著者:ちょしゃ
+      - ja:word:出版:しゅっぱん
+      - ja:word:発行:はっこう
+      - ja:word:論文:ろんぶん
+      - ja:word:書物:しょもつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 諦める
+              match: to give up
+              item: ja:word:諦める:あきらめる
+            - term: 我慢
+              match: putting up with
+              item: ja:word:我慢:がまん
+            - term: 苦労
+              match: hardship
+              item: ja:word:苦労:くろう
+            - term: 疲れ
+              match: tiredness
+              item: ja:word:疲れ:つかれ
+            - term: 怠ける
+              match: to be lazy
+              item: ja:word:怠ける:なまける
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 試す
+              match: to try out
+              item: ja:word:試す:ためす
+            - term: 試し
+              match: trial
+              item: ja:word:試し:ためし
+            - term: 繰り返す
+              match: to repeat
+              item: ja:word:繰り返す:くりかえす
+            - term: 続き
+              match: the rest, continuation
+              item: ja:word:続き:つづき
+            - term: 冒険
+              match: adventure
+              item: ja:word:冒険:ぼうけん
+  - key: ja-en:n3:books:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:記事:きじ
+      - ja:word:記者:きしゃ
+      - ja:word:読書:どくしょ
+      - ja:word:引用:いんよう
+      - ja:word:ライター:ライター
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 逆らう
+              match: to go against
+              item: ja:word:逆らう:さからう
+            - term: 運
+              match: luck
+              item: ja:word:運:うん
+            - term: 勇気
+              match: courage
+              item: ja:word:勇気:ゆうき
+            - term: 自慢
+              match: boasting
+              item: ja:word:自慢:じまん
+            - term: 誇り
+              match: pride
+              item: ja:word:誇り:ほこり
+  - key: ja-en:n3:books:wo-moto-ni
+    type: grammar
+    title: 'Based on: をもとに'
+    status: published
+    items:
+      - ja:grammar:wo-moto-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She wrote a tale based on her own experience.”?
+          options:
+            - text: 自分の経験がもとに物語を書いた。
+            - text: 自分の経験でもとに物語を書いた。
+            - text: 自分の経験をもとに物語を書いた。
+            - text: 自分の経験へもとに物語を書いた。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This movie was made based on a book.”?
+          options:
+            - text: この映画は本のもとを作られました。
+            - text: この映画は本にもとを作られました。
+            - text: この映画は本をもとに作られました。
+            - text: この映画は本はもとに作りました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “a play based on an old tale”?
+          options:
+            - text: 古い物語をもとにした劇
+            - text: 古い物語をもとにの劇
+            - text: 古い物語がもとにした劇
+            - text: 古い物語をもとな劇
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この記事をもとに話し合いましょう。」mean?
+          options:
+            - text: Let's discuss, using this article as our material.
+            - text: Let's discuss who wrote this article.
+            - text: Let's write an article after we discuss.
+            - text: Let's put the article back.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ひらがなは漢字をもとに作られた。」mean?
+          options:
+            - text: Kanji was made from hiragana.
+            - text: Hiragana is older than kanji.
+            - text: Kanji and hiragana are the same.
+            - text: Hiragana was made from kanji.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生の話をもとにリポートを書いた。」mean?
+          options:
+            - text: I told the teacher about my report.
+            - text: The teacher wrote a report on my talk.
+            - text: I wrote a report for the teacher to talk about.
+            - text: I wrote a report based on what the teacher said.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does をもとに name?
+          options:
+            - text: the person who made it
+            - text: the place it was made
+            - text: the time it was made
+            - text: the material that something new is made from
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What usually comes after をもとに?
+          options:
+            - text: a verb such as 降る or 晴れる
+            - text: a color
+            - text: a number
+            - text: a verb such as 作る or 書く
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same?
+          options:
+            - text: をもとから
+            - text: をもとにして
+            - text: をもとまで
+            - text: をもともと
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You draw a picture from a photo. What do you say?
+          options:
+            - text: 写真をもとに絵をかきました。
+            - text: 写真のくせに絵をかきました。
+            - text: 写真に比べて絵をかきました。
+            - text: 写真の最中に絵をかきました。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I made a plan based on the article. (use 記事)
+          before: ''
+          after: をもとに計画を立てた。
+          accept:
+            - text: 記事
+            - text: きじ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He wrote a song based on a poem.
+          before: 彼は詩
+          after: もとに曲を書いた。
+          accept:
+            - text: を
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a book based on real things that happened.
+          before: これは本当のことをもとに
+          after: 本です。
+          accept:
+            - text: した
+            - text: 書いた
+            - text: 書かれた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wrote an essay based on my notes. (use ノート)
+          before: ''
+          after: をもとに作文を書いた。
+          accept:
+            - text: ノート
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Let's decide based on everyone's opinions.
+          before: みんなの意見を
+          after: 決めましょう。
+          accept:
+            - text: もとに
+            - text: もとにして
+            - text: 基に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The drama was made based on this tale. (use 作る)
+          before: ドラマはこの物語をもとに
+          after: 。
+          accept:
+            - text: 作られた
+            - text: 作られました
+            - text: つくられた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They made a map based on photos. (use 写真)
+          before: ''
+          after: をもとに地図を作った。
+          accept:
+            - text: 写真
+            - text: しゃしん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The reporter wrote it based on an old letter.
+          before: 記者は古い手紙を
+          after: 書いた。
+          accept:
+            - text: もとに
+            - text: もとにして
+            - text: 基に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cooked based on this book.
+          answer:
+            text: この本をもとに料理を作った。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: もと
+                base: もと
+                reading: もと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作った
+                base: 作る
+                reading: つくった
+                item: ja:word:作る:つくる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I wrote a report based on the experiment.
+          answer:
+            text: 実験をもとにリポートを書いた。
+            tiles:
+              - surface: 実験
+                base: 実験
+                reading: じっけん
+                item: ja:word:実験:じっけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: もと
+                base: もと
+                reading: もと
+              - surface: に
+                base: に
+                reading: に
+              - surface: リポート
+                base: リポート
+                reading: りぽーと
+                item: ja:word:リポート:リポート
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 1
+              - 0
+              - 5
+              - 2
+              - 3
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This is a picture based on a dream.
+          answer:
+            text: これは夢をもとにした絵です。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: を
+                base: を
+                reading: を
+              - surface: もと
+                base: もと
+                reading: もと
+              - surface: に
+                base: に
+                reading: に
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She made a play based on an old tale.
+          answer:
+            text: 彼女は古い物語をもとに劇を作った。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 物語
+                base: 物語
+                reading: ものがたり
+                item: ja:word:物語:ものがたり
+              - surface: を
+                base: を
+                reading: を
+              - surface: もと
+                base: もと
+                reading: もと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 劇
+                base: 劇
+                reading: げき
+                item: ja:word:劇:げき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作った
+                base: 作る
+                reading: つくった
+                item: ja:word:作る:つくる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I decided based on his opinion.
+          answer:
+            text: 彼の意見をもとに決めました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 意見
+                base: 意見
+                reading: いけん
+                item: ja:word:意見:いけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: もと
+                base: もと
+                reading: もと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 決めました
+                base: 決める
+                reading: きめました
+                item: ja:word:決める:きめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:books:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:アルバム:アルバム
+      - ja:word:ビデオ:ビデオ
+      - ja:word:表:ひょう
+      - ja:word:図:ず
+      - ja:word:順:じゅん
+      - ja:word:順番:じゅんばん
+      - ja:word:謎:なぞ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 希望
+              match: hope
+              item: ja:word:希望:きぼう
+            - term: 望み
+              match: wish
+              item: ja:word:望み:のぞみ
+            - term: 望む
+              match: to wish for
+              item: ja:word:望む:のぞむ
+            - term: 願い
+              match: request, wish
+              item: ja:word:願い:ねがい
+            - term: 願う
+              match: to ask, to hope
+              item: ja:word:願う:ねがう
+  - key: ja-en:n3:books:kanji-1
+    type: kanji
+    title: Kanji 雪 番 引 論 関
+    status: published
+    items:
+      - ja:kanji:雪
+      - ja:kanji:番
+      - ja:kanji:引
+      - ja:kanji:論
+      - ja:kanji:関
+  - key: ja-en:n3:books:ni-motozuite
+    type: grammar
+    title: 'On the basis of: にもとづいて'
+    status: published
+    items:
+      - ja:grammar:ni-motozuite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We decide on the basis of the rules.”?
+          options:
+            - text: 規則をもとづいて決めます。
+            - text: 規則がもとづいて決めます。
+            - text: 規則にもとづいて決めます。
+            - text: 規則へもとづいて決めます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He spoke on the basis of his experience.”?
+          options:
+            - text: 彼は経験にもとづく話した。
+            - text: 彼は経験にもとづいて話した。
+            - text: 彼は経験もとづいて話した。
+            - text: 彼は経験でもとづいて話した。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “an idea based on experience”?
+          options:
+            - text: 経験にもとづいて考え
+            - text: 経験にもとづいた考え
+            - text: 経験をもとづいた考え
+            - text: 経験のもとづいた考え
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「法律にもとづいて料金を決める。」mean?
+          options:
+            - text: to decide the law on the basis of the fee
+            - text: to decide the fee without a law
+            - text: to decide the fee on the basis of the law
+            - text: to change the law after the fee
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「計画にもとづいて作業をします。」mean?
+          options:
+            - text: We make a plan while we work.
+            - text: We work without a plan.
+            - text: We work on the basis of the plan.
+            - text: We plan to stop work.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この映画は本当の話にもとづいています。」mean?
+          options:
+            - text: This movie is not true.
+            - text: This movie shows a law.
+            - text: This movie is based on a true story.
+            - text: This movie is better than the story.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is にもとづいて different from をもとに?
+          options:
+            - text: It follows a rule or facts closely.
+            - text: It changes the material freely.
+            - text: It is only for tales.
+            - text: It is more casual.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which particle goes before もとづいて?
+          options:
+            - text: を
+            - text: が
+            - text: に
+            - text: で
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What often comes before にもとづいて?
+          options:
+            - text: colors and sizes
+            - text: laws, rules, facts, plans
+            - text: feelings of the moment
+            - text: names of pets
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「実験＿作られた表」
+          options:
+            - text: に代わって
+            - text: にかけて
+            - text: のくせに
+            - text: にもとづいて
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The police act on the basis of the law. (use 法律)
+          before: 警察は
+          after: にもとづいて働きます。
+          accept:
+            - text: 法律
+            - text: ほうりつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The paper is based on experiments.
+          before: 論文は実験に
+          after: います。
+          accept:
+            - text: もとづいて
+            - text: 基づいて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please answer on the basis of the text.
+          before: 文の内容
+          after: もとづいて答えてください。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wrote the article on the basis of his words. (use 言葉)
+          before: 彼の
+          after: にもとづいて記事を書いた。
+          accept:
+            - text: 言葉
+            - text: ことば
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They made a table on the basis of the experiment.
+          before: 実験
+          after: 、表を作った。
+          accept:
+            - text: にもとづいて
+            - text: に基づいて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is an opinion based on experience. (use 意見)
+          before: 経験にもとづいた
+          after: です。
+          accept:
+            - text: 意見
+            - text: いけん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: We chose on the basis of price. (use 価格)
+          before: ''
+          after: にもとづいて選びました。
+          accept:
+            - text: 価格
+            - text: かかく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: On the basis of the contract, please pay. (use 契約)
+          before: ''
+          after: にもとづいて払ってください。
+          accept:
+            - text: 契約
+            - text: けいやく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The rule was made on the basis of the law.
+          answer:
+            text: この規則は法律にもとづいて作られた。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 規則
+                base: 規則
+                reading: きそく
+                item: ja:word:規則:きそく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 法律
+                base: 法律
+                reading: ほうりつ
+                item: ja:word:法律:ほうりつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: もとづいて
+                base: もとづく
+                reading: もとづいて
+              - surface: 作られた
+                base: 作る
+                reading: つくられた
+                item: ja:word:作る:つくる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We decide on the basis of everyone's opinions.
+          answer:
+            text: みんなの意見にもとづいて決めます。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: の
+                base: の
+                reading: の
+              - surface: 意見
+                base: 意見
+                reading: いけん
+                item: ja:word:意見:いけん
+              - surface: に
+                base: に
+                reading: に
+              - surface: もとづいて
+                base: もとづく
+                reading: もとづいて
+              - surface: 決めます
+                base: 決める
+                reading: きめます
+                item: ja:word:決める:きめる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This drama is based on a book.
+          answer:
+            text: このドラマは本にもとづいています。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ドラマ
+                base: ドラマ
+                reading: どらま
+                item: ja:word:ドラマ:ドラマ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: に
+                base: に
+                reading: に
+              - surface: もとづいています
+                base: もとづく
+                reading: もとづいています
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He explained on the basis of the diagram.
+          answer:
+            text: 彼は図にもとづいて説明した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 図
+                base: 図
+                reading: ず
+                item: ja:word:図:ず
+              - surface: に
+                base: に
+                reading: に
+              - surface: もとづいて
+                base: もとづく
+                reading: もとづいて
+              - surface: 説明した
+                base: 説明する
+                reading: せつめいした
+                item: ja:word:説明:せつめい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please begin on the basis of the plan.
+          answer:
+            text: 計画にもとづいて始めてください。
+            tiles:
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: に
+                base: に
+                reading: に
+              - surface: もとづいて始めて
+                base: もとづく
+                reading: もとづいてはじめて
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n3:books:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:books:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 曲
+              match: piece of music
+              item: ja:word:曲:きょく
+            - term: 作曲
+              match: composing
+              item: ja:word:作曲:さっきょく
+            - term: 演奏
+              match: musical performance
+              item: ja:word:演奏:えんそう
+            - term: 歌手
+              match: singer
+              item: ja:word:歌手:かしゅ
+            - term: 音
+              match: sound (おん)
+              item: ja:word:音:おん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who writes articles for a newspaper?
+          options:
+            - text: 俳優
+            - text: 画家
+            - text: 審判
+            - text: 記者
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「順番を待ってください。」mean?
+          options:
+            - text: Please change the order.
+            - text: Please wait for the number.
+            - text: Please wait for your turn.
+            - text: Please go first.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「趣味は読書です。」mean?
+          options:
+            - text: My hobby is writing.
+            - text: My hobby is reading.
+            - text: I like bookshops.
+            - text: I work at a bookshop.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: マイク
+              match: microphone
+              item: ja:word:マイク:マイク
+            - term: 活動
+              match: activity
+              item: ja:word:活動:かつどう
+            - term: 詩
+              match: poem
+              item: ja:word:詩:し
+            - term: 詩人
+              match: poet
+              item: ja:word:詩人:しじん
+            - term: 芸術
+              match: art
+              item: ja:word:芸術:げいじゅつ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The writer wrote it based on a dream.
+          before: 作家は夢を
+          after: 書いた。
+          accept:
+            - text: もとに
+            - text: もとにして
+            - text: 基に
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please write the paper on the basis of experiments.
+          before: 実験に
+          after: 論文を書いてください。
+          accept:
+            - text: もとづいて
+            - text: 基づいて
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Where do you keep photographs?
+          options:
+            - text: ライター
+            - text: 引用
+            - text: アルバム
+            - text: 順
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 作品
+              match: work (of art)
+              item: ja:word:作品:さくひん
+            - term: 絵画
+              match: painting
+              item: ja:word:絵画:かいが
+            - term: 画家
+              match: painter
+              item: ja:word:画家:がか
+            - term: 筆
+              match: brush
+              item: ja:word:筆:ふで
+            - term: 真似
+              match: imitation
+              item: ja:word:真似:まね
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I quoted from his book. (use 引用する)
+          before: 彼の本から
+          after: 。
+          accept:
+            - text: 引用した
+            - text: 引用しました
+            - text: いんようした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please look at this diagram.
+          answer:
+            text: この図を見てください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 図
+                base: 図
+                reading: ず
+                item: ja:word:図:ず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 独特
+              match: unique
+              item: ja:word:独特:どくとく
+            - term: 奇妙
+              match: strange
+              item: ja:word:奇妙:きみょう
+            - term: 好み
+              match: taste, liking
+              item: ja:word:好み:このみ
+            - term: 好む
+              match: to like, to prefer
+              item: ja:word:好む:このむ
+            - term: 評判
+              match: reputation
+              item: ja:word:評判:ひょうばん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Nobody could solve the mystery.
+          answer:
+            text: 誰も謎を解けなかった。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 謎
+                base: 謎
+                reading: なぞ
+                item: ja:word:謎:なぞ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 解けなかった
+                base: 解ける
+                reading: とけなかった
+                item: ja:word:解ける:とける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “tale”?
+          answerLanguage: target
+          accept:
+            - text: 物語
+            - text: ものがたり
