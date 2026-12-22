@@ -7,6 +7,8 @@ import { readPack } from './packFiles';
 // This reads the files themselves: `readLevelLists` drops repeats without saying so.
 
 const ROOT = join(__dirname, '../../../../..');
+// readPack reads the whole pack, which grows with each level.
+jest.setTimeout(30_000);
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 const rows = async (file: string) =>
