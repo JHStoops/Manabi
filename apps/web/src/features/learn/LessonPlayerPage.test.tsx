@@ -146,6 +146,43 @@ async function startExercises() {
 }
 
 describe('LessonPlayerPage', () => {
+  it('names the round, and goes on to the next one until the lesson is done (FR-257)', async () => {
+    const roundDone = { ...completion, achievements: [], roundsDone: 2, rounds: 3 };
+    let starts = 0;
+    const post = jest.fn((path: string) => {
+      if (path !== '/api/v1/lessons/{id}/sessions') {
+        return Promise.resolve(starts === 1 ? roundDone : { ...roundDone, roundsDone: 3 });
+      }
+      starts += 1;
+      return Promise.resolve({
+        ...session,
+        id: 6 + starts,
+        teachingCards: [],
+        exercises: session.exercises.slice(0, 1),
+        round: 1 + starts,
+        rounds: 3,
+      });
+    });
+    show(post as unknown as jest.Mock);
+    expect(await screen.findByText('Round 2 of 3')).toBeTruthy();
+    expect(screen.getByText('1 exercise to practise what this lesson teaches.')).toBeTruthy();
+    fireEvent.click(button('Start'));
+    await answer('a0');
+    fireEvent.click(button('Continue'));
+
+    expect(await screen.findByRole('heading', { name: 'Round 2 of 3 done' })).toBeTruthy();
+    expect(screen.getByText('1 more round to finish this lesson.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Done' })).toBeTruthy();
+    fireEvent.click(button('Next round'));
+
+    expect(await screen.findByText('Round 3 of 3')).toBeTruthy();
+    fireEvent.click(button('Start'));
+    await answer('a0');
+    fireEvent.click(button('Continue'));
+    expect(await screen.findByRole('heading', { name: 'Lesson' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Next round' })).toBeNull();
+  });
+
   it('introduces the lesson by title, type and items, then teaches a kana with romaji (FR-141)', async () => {
     const twoKana = {
       ...session,

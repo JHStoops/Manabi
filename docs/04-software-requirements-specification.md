@@ -62,7 +62,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | ID | The system shall | Traces | Milestone |
 | --- | --- | --- | --- |
 | FR-020 | Represent a course as ordered sections, units and lessons, and show them as a path with each lesson's state (locked, available, completed) | PR-1 | M1 |
-| FR-021 | Unlock lessons in order within a unit, and a unit when all lessons of the previous unit are completed or tested out | PR-1 | M1 |
+| FR-021 | Unlock lessons in order within a unit, and a unit when all lessons of the previous unit are completed (all their rounds, FR-257) or tested out | PR-1 | M1 |
 | FR-022 | Show only published units and lessons to learners | PR-74 | M1 |
 | FR-023 | Let a learner enroll in several courses and switch the active course | PR-80 | M1 |
 | FR-024 | Offer a unit test-out of 20 exercises that completes the unit at 85% or better | PR-5 | v1.x |
@@ -82,11 +82,11 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-048 | Use in an exercise only items taught in the same or an earlier lesson | PR-3 | M1 |
 | FR-049 | Generate exercises from item data for kana, vocabulary, kanji and listening lessons, and use authored exercises where present | PR-74 | M1 |
 | FR-050 | Preserve an unfinished lesson session for 24 hours and resume it on return | PR-1 | M1 |
-| FR-051 | On completion, record lesson progress, create review entries for new items, award XP and update streak in one atomic operation | PR-40, PR-60 | M1 |
+| FR-051 | On completion of a lesson or of one of its rounds (FR-257), record lesson progress, create review entries for new items, award XP and update streak in one atomic operation | PR-40, PR-60 | M1 |
 | FR-052 | Ignore a repeated completion request carrying the same idempotency key | PR-84 | M1 |
 | FR-053 | Re-grade submitted responses on the server using the same rules as the client | PR-4 | M1 |
 | FR-054 | Let a learner report an answer they believe should be accepted | PR-4 | M2 |
-| FR-055 | Let a learner replay a completed lesson for reduced XP | PR-60 | M1 |
+| FR-055 | Let a learner replay a completed lesson, as one session, for reduced XP | PR-60 | M1 |
 | FR-056 | Draw the sentences of a lesson in a section of level L only from sentences whose stored vocabulary level and grammar level are both at or below L and that an author has not marked challenging (FR-236) | PR-3 | M1 |
 | FR-057 | Offer an optional unit challenge once a unit is completed: a session of 10 to 15 exercises built from the unit's challenging sentences, meaning sentences whose words are all taught by the end of the unit, at least one of them in the unit, and whose stored grammar level is exactly one level above the unit's section level and stored vocabulary level at or below it (or that an author marked challenging); do not offer it when the unit has fewer than 5 such sentences; it is never required to complete or unlock anything | PR-8 | M2 |
 | FR-058 | Run a unit challenge with the same exercise types, grading, feedback, second attempt and retry round as a lesson; award 1.5 times the base XP a lesson would earn, rounded (new-lesson XP and accuracy bonus on first completion, replay XP after), with any active booster applied on top as usual, and count answers on learned items that are due as review answers under FR-112, logged per FR-117 | PR-8 | M2 |
@@ -137,7 +137,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 
 | ID | The system shall | Traces | Milestone |
 | --- | --- | --- | --- |
-| FR-110 | Create a review entry per facet for every item when its lesson is completed | PR-40 | M2 |
+| FR-110 | Create a review entry per facet for every item when its lesson is completed, or its first round when it has several (FR-257) | PR-40 | M2 |
 | FR-111 | Schedule each facet on the 8-stage ladder with the intervals in the Product Spec, read from configuration | PR-41 | M2 |
 | FR-112 | Advance an item one stage only when all its facets are answered correctly in a session; on a wrong answer drop it 1 stage (stages 1 to 4) or 2 stages (stage 5 and above) | PR-41 | M2 |
 | FR-113 | Show the count of items due now and a 7-day forecast | PR-42 | M2 |
@@ -238,6 +238,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-243 | Keep all interface text in a translation catalog | PR-82 | M1 |
 | FR-244 | Treat levels and sections as data, so that N2 and N1 sections can be added to the Japanese course by importing content alone | PR-80 | v1.0 |
 | FR-256 | Let a level span several sections, each with its own title and size: a level counts as completed when all its sections are, and a unit number that a practice mode recommends is counted across them. Plan repetition in the pack: each word taught in a level comes back in the exercises of the next 3 units and again 5 or more units later, and each unit ends with a unit review | PR-80 | v1.0 |
+| FR-257 | Play a vocabulary, kanji or grammar lesson in 3 to 6 rounds, a number held in the content pack (3 by default); kana, listening and unit review lessons have one. The first round introduces the items with recognition exercises, the rounds between mix recognition and production, and the last asks for production; every round after the first brings back items from earlier lessons, and no two rounds of a lesson hold the same set of exercises when its material allows. The server counts the rounds: a lesson is completed, and opens the next one, only when all of its rounds are done. The path shows the rounds done of an open lesson. Rounds before the last earn a new lesson's base XP | PR-1, PR-3, PR-60 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -342,9 +343,9 @@ Every PRD requirement maps to at least one requirement here.
 
 | PRD | Topic | SRS requirements |
 | --- | --- | --- |
-| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050 |
+| PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257 |
 | PR-2 | Lesson types | FR-040 |
-| PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056 |
+| PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056, FR-257 |
 | PR-4 | Immediate feedback, retry | FR-046, FR-047, FR-053, FR-054 |
 | PR-5 | Unit test-out | FR-024 |
 | PR-6 | Furigana and romaji display | FR-140, FR-141 |
@@ -373,7 +374,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-51 | Listening exercises | FR-045, FR-134, FR-254 |
 | PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, IF-09, NFR-08 |
 | PR-53 | Slow playback | FR-133 |
-| PR-60 | XP, goal, levels | FR-055, FR-160, FR-161, FR-162 |
+| PR-60 | XP, goal, levels | FR-055, FR-160, FR-161, FR-162, FR-257 |
 | PR-61 | Streak and freeze | FR-163, FR-164 |
 | PR-62 | Weekly leaderboard | FR-180, FR-181 |
 | PR-63 | Friends | FR-182, FR-183, FR-184 |

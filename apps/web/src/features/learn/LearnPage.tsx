@@ -168,10 +168,28 @@ const Node = styled.button<{ nodeColor: string; windOffset: number; lessonState:
   }
 `;
 
+// FR-257: the rounds done, under the lesson's node; the node's label says the same.
+const Rounds = styled.span<{ windOffset: number }>`
+  display: block;
+  margin-top: ${({ theme }) => theme.spacing(1)};
+  transform: translateX(${({ windOffset }) => windOffset * 64}px);
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.fontSizes.small};
+  text-align: center;
+`;
+
 function LessonNode(props: { lesson: PathLesson; color: string; offset: number }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { lesson } = props;
+  // FR-257: an open lesson of several rounds says how many are done.
+  const showRounds = lesson.state === 'available' && lesson.rounds > 1;
+  const rounds = { done: lesson.roundsDone, total: lesson.rounds };
+  const label = t('learn.lessonLabel', {
+    title: lesson.title,
+    type: t(`learn.lessonType.${lesson.type}`),
+    state: t(`learn.state.${lesson.state}`),
+  });
   return (
     <li>
       <Node
@@ -181,16 +199,17 @@ function LessonNode(props: { lesson: PathLesson; color: string; offset: number }
         lessonState={lesson.state}
         disabled={lesson.state === 'locked'}
         data-state={lesson.state}
-        aria-label={t('learn.lessonLabel', {
-          title: lesson.title,
-          type: t(`learn.lessonType.${lesson.type}`),
-          state: t(`learn.state.${lesson.state}`),
-        })}
+        aria-label={showRounds ? `${label}, ${t('learn.rounds', rounds)}` : label}
         // Product Spec section 3: an open lesson starts at its intro in the lesson player.
         onClick={() => navigate(`/lesson/${lesson.id}`)}
       >
         <span aria-hidden="true">{stateIcons[lesson.state]}</span>
       </Node>
+      {showRounds && (
+        <Rounds aria-hidden="true" windOffset={props.offset}>
+          {t('learn.roundsShort', rounds)}
+        </Rounds>
+      )}
     </li>
   );
 }

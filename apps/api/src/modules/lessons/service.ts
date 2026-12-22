@@ -9,6 +9,11 @@ import {
   componentSessionSchema,
   componentStateSchema,
   DRILL_EXERCISES,
+  EARLIER_EXERCISES,
+  RECOGNITION_EXERCISE_TYPES,
+  roundFlows,
+  roundKind,
+  roundRecipes,
   DRAWING_EXERCISE_TYPES,
   DRAW_MEMORY_TYPE,
   drawMemoryPayloadSchema,
@@ -219,12 +224,12 @@ export async function startSession(
   const lesson = await q.findLesson(db, lessonId);
   if (!lesson) throw new AppError('not_found', 'Lesson not found');
   const path = await getPath(db, userId, lesson.course_id, false, challengeMinSentences);
-  const state = path.sections
+  const place = path.sections
     .flatMap((s) => s.units)
     .flatMap((u) => u.lessons)
-    .find((l) => l.id === lessonId)?.state;
-  if (!state) throw new AppError('not_found', 'Lesson not found');
-  if (state === 'locked') throw new AppError('forbidden', 'This lesson is still locked');
+    .find((l) => l.id === lessonId);
+  if (!place) throw new AppError('not_found', 'Lesson not found');
+  if (place.state === 'locked') throw new AppError('forbidden', 'This lesson is still locked');
   // Same error as an XP award without enrollment (courses awardXp), checked before any work.
   if (!(await q.isEnrolled(db, userId, lesson.course_id))) {
     throw new AppError('conflict', 'Not enrolled in this course');
@@ -238,10 +243,16 @@ export async function startSession(
         client,
         userId,
         lessonId,
-        await buildState(client, lesson, await drawingOn(client, userId), {
-          ...refreshers,
-          userId,
-        }),
+        await buildState(
+          client,
+          lesson,
+          await drawingOn(client, userId),
+          { ...refreshers, userId },
+          // FR-257, FR-055: a completed lesson is replayed as its last round, with its cards.
+          place.state === 'completed'
+            ? { round: place.rounds, rounds: place.rounds, replay: true }
+            : { round: place.roundsDone + 1, rounds: place.rounds, replay: false },
+        ),
       )
     );
   });
@@ -328,22 +339,36 @@ async function recentFirst(db: Queryable, lessonId: number, items: Item[]): Prom
  * the plugin's generators per the lesson type's recipe. Exercises use taught items only (FR-048).
  * The author's refresher items get refresher cards (#270); with a learner (`refreshers.userId`),
  * so do items from earlier lessons that the exercises use and the learner is at a low stage on,
- * up to the density cap (FR-041, #256).
+ * up to the density cap (FR-041, #256). FR-257: `play` is the round to build. Without it, or for a
+ * lesson of one round, the session holds the whole lesson.
  */
 async function buildState(
   db: Queryable,
   lesson: q.LessonContextRow,
   drawing: boolean,
   refreshers?: RefresherOptions & { userId?: number },
+  play: LessonPlay = { round: 1, rounds: 1, replay: false },
 ): Promise<LessonSessionState> {
-  const { plugin, newItems, earlierItems, context, sentences, strokeKeys, containing } =
-    await lessonInputs(db, lesson);
+  const inputs = await lessonInputs(db, lesson);
+  const { plugin, newItems, earlierItems, context, sentences, strokeKeys, containing } = inputs;
   const stored = await q.listStoredExercises(db, lesson.id);
   const flow = lessonFlows[lesson.type];
-  const flowSession = flow
-    ? fillFlow(plugin, context, newItems, stored, flow, containing, drawing, strokeKeys)
-    : undefined;
+  const kind = roundKind(play.round, play.rounds);
+  const round =
+    kind !== 'whole' && roundRecipes[lesson.type]
+      ? await buildRound(db, lesson, inputs, stored, drawing, play)
+      : undefined;
+  const flowSession =
+    round || !flow
+      ? undefined
+      : fillFlow(plugin, context, newItems, stored, flow, containing, drawing, strokeKeys);
+  // FR-257: the first round introduces the items; the later ones ask for them without the cards.
+  const showCards = !round || kind === 'intro' || play.replay;
+  const flowCards = flowSession?.cards ?? round?.cards;
+  // A replay is one session, not a round of several.
+  const place = play.replay ? {} : { round: play.round, rounds: play.rounds };
   const exercises =
+    round?.exercises ??
     flowSession?.exercises ??
     fillExercises(
       plugin,
@@ -364,7 +389,7 @@ async function buildState(
   }
   // FR-040 (#68): a listening lesson is audio only: no teaching cards, which would show the text.
   if (lesson.type === 'listening') {
-    return lessonSessionStateSchema.parse({ teachingCards: [], exercises });
+    return lessonSessionStateSchema.parse({ ...place, teachingCards: [], exercises });
   }
   // FR-041: the first fitting sentence is a new item's example, the first two a grammar point's
   // (Product Spec section 6, sentences where it was detected); none when none fits.
@@ -385,23 +410,25 @@ async function buildState(
     lesson.type === 'kanji' && plugin.features.strokeDrawing && strokeKeys.has(item.key);
   // A flow places its cards among the exercises (#237): the kanji, meaning and strokes before
   // the exercises; the reading, words and example after the meaning exercises.
-  const lessonCards = flowSession
-    ? flowSession.cards.flatMap(({ facet, before }) =>
-        newItems.map((item) => ({
+  const lessonCards = !showCards
+    ? []
+    : flowCards
+      ? flowCards.flatMap(({ facet, before }) =>
+          newItems.map((item) => ({
+            item,
+            facet,
+            before,
+            examples: facet === 'meaning' ? [] : examples(item),
+            words: facet === 'meaning' ? [] : words(item),
+            strokeAnimation: facet !== 'reading' && strokeAnimation(item),
+          })),
+        )
+      : newItems.map((item) => ({
           item,
-          facet,
-          before,
-          examples: facet === 'meaning' ? [] : examples(item),
-          words: facet === 'meaning' ? [] : words(item),
-          strokeAnimation: facet !== 'reading' && strokeAnimation(item),
-        })),
-      )
-    : newItems.map((item) => ({
-        item,
-        examples: examples(item),
-        words: words(item),
-        strokeAnimation: strokeAnimation(item),
-      }));
+          examples: examples(item),
+          words: words(item),
+          strokeAnimation: strokeAnimation(item),
+        }));
   // FR-041 (#256): a refresher card per chosen earlier item, before the first exercise that uses
   // it, after the lesson's own cards at the same place. The plain one-card form (no facet).
   const byId = new Map(earlierItems.map((i) => [i.id, i]));
@@ -412,7 +439,7 @@ async function buildState(
         ).map((r) => byId.get(r.item_id)!)
       : [];
   // #270: the author's refreshers come first; FR-048, only those an earlier lesson teaches.
-  const authored = (await q.listLessonRefreshers(db, lesson.id))
+  const authored = (showCards ? await q.listLessonRefreshers(db, lesson.id) : [])
     .map((r) => byId.get(r.id))
     .filter((i) => i !== undefined);
   const refresherCards = chooseRefreshers(
@@ -427,7 +454,202 @@ async function buildState(
     .map((card, order) => ({ card, order }))
     .sort((a, b) => placeOf(a.card) - placeOf(b.card) || a.order - b.order)
     .map(({ card }) => card);
-  return lessonSessionStateSchema.parse({ teachingCards, exercises });
+  return lessonSessionStateSchema.parse({ ...place, teachingCards, exercises });
+}
+
+/** FR-257: the round of a lesson a session plays; a replay (FR-055) plays the last one again. */
+interface LessonPlay {
+  round: number;
+  rounds: number;
+  replay: boolean;
+}
+
+function shuffled<T>(items: readonly T[]): T[] {
+  return items
+    .map((item) => ({ item, at: Math.random() }))
+    .sort((a, b) => a.at - b.at)
+    .map(({ item }) => item);
+}
+
+/**
+ * FR-257 (#457): the exercises of one round. The lesson's stored exercises are dealt over its
+ * rounds, recognition first, so each round has its own; the round's generators fill it up; and all
+ * rounds but the first mix in exercises on items from earlier lessons. A round still under the
+ * minimum takes more of the lesson's other exercises, so every lesson that can be played in one
+ * session can be played in rounds. `cards` are the places of a flow's cards (first round, replay).
+ */
+async function buildRound(
+  db: Queryable,
+  lesson: q.LessonContextRow,
+  inputs: Awaited<ReturnType<typeof lessonInputs>>,
+  allStored: ExerciseRow[],
+  drawing: boolean,
+  { round, rounds, replay }: LessonPlay,
+): Promise<{
+  exercises: SessionExercise[];
+  cards?: { facet: TeachingCardFacet; before: number }[];
+}> {
+  const { plugin, newItems, context, strokeKeys, containing } = inputs;
+  const kind = roundKind(round, rounds) as 'intro' | 'mix' | 'final';
+  const recipe = roundRecipes[lesson.type]![kind];
+  const grammar = lesson.type === 'grammar';
+  const recognitionFirst = <T extends { type: string }>(list: readonly T[]) => [
+    ...list.filter((e) => RECOGNITION_EXERCISE_TYPES.includes(e.type)),
+    ...list.filter((e) => !RECOGNITION_EXERCISE_TYPES.includes(e.type)),
+  ];
+  const stored = recognitionFirst(
+    grammar ? grammarExercises(allStored, context, Infinity) : allStored,
+  );
+  const dealt = stored.filter(
+    (_, i) => 1 + Math.floor(((i + 0.5) * rounds) / stored.length) === round,
+  );
+
+  const earlier = await earlierExercises(
+    db,
+    lesson,
+    inputs,
+    recipe,
+    EARLIER_EXERCISES[kind],
+    drawing,
+  );
+  const min = LESSON_MIN_EXERCISES - earlier.length;
+  const max = LESSON_MAX_EXERCISES - earlier.length;
+  const flow = roundFlows[lesson.type]?.[kind];
+  const limits = { min, max, pinnedFrom: allStored };
+  const flowRound = flow
+    ? fillFlow(plugin, context, newItems, dealt, flow, containing, drawing, strokeKeys, limits)
+    : undefined;
+  let own =
+    flowRound?.exercises ??
+    fillExercises(
+      plugin,
+      context,
+      newItems,
+      dealt,
+      recipe,
+      min,
+      max,
+      drawing,
+      strokeKeys,
+      allStored,
+    );
+
+  if (own.length < min) {
+    const wholeFlow = lessonFlows[lesson.type];
+    const whole = recognitionFirst(
+      wholeFlow
+        ? fillFlow(plugin, context, newItems, stored, wholeFlow, containing, drawing, strokeKeys)
+            .exercises
+        : fillExercises(
+            plugin,
+            context,
+            newItems,
+            stored,
+            lessonRecipes[lesson.type],
+            2 * LESSON_MAX_EXERCISES,
+            Math.max(stored.length, 2 * LESSON_MAX_EXERCISES),
+            drawing,
+            strokeKeys,
+            allStored,
+          ),
+    );
+    // Recognition first in the first round, production first in the last, from further along the
+    // list in each round between, so the rounds do not all take the same ones.
+    const from = Math.floor((whole.length * (round - 1)) / rounds);
+    const more =
+      kind === 'final' ? whole.reverse() : [...whole.slice(from), ...whole.slice(0, from)];
+    const seen = new Set(own.map(stableJson));
+    own = [...own, ...more.filter((e) => !seen.has(stableJson(e))).slice(0, min - own.length)];
+  }
+  if (grammar) {
+    const rank = (e: SessionExercise) => GRAMMAR_EXERCISE_ORDER.indexOf(e.type);
+    own = own.sort((a, b) => rank(a) - rank(b));
+  }
+
+  // The earlier items' exercises go between the lesson's own, evenly.
+  const exercises = [...own];
+  earlier.forEach((e, i) =>
+    exercises.splice(Math.round(((i + 1) * own.length) / (earlier.length + 1)) + i, 0, e),
+  );
+  // A replay of a flow's last round has no card places of its own: its cards come first. In the
+  // first round, cards with no exercise of their own to follow them (the reading of kanji no
+  // taught word uses) go halfway, not after the last exercise.
+  const half = Math.floor(own.length / 2);
+  const cards =
+    flowRound && replay
+      ? (['meaning', 'reading'] as const).map((facet) => ({ facet, before: 0 }))
+      : flowRound?.cards.map((c) => (c.before < own.length ? c : { ...c, before: half }));
+  return { exercises, ...(cards && { cards }) };
+}
+
+/** How many of the most recently taught items count as recent for `earlierExercises`. */
+const RECENT_ITEMS = 40;
+const EARLIER_FALLBACK = ['typed_answer', CHOICE_TYPE];
+
+/**
+ * FR-257: up to `count` exercises on items from earlier lessons, one per item, made by the round's
+ * generators. The items are picked at random, recently taught and older ones in turn, so words come
+ * back both soon and much later; items of the lesson's own item types go first (a grammar lesson
+ * takes any). Taught-only (FR-048), drawing (FR-074) and stroke data (FR-072) as in
+ * `fillExercises`.
+ */
+async function earlierExercises(
+  db: Queryable,
+  lesson: q.LessonContextRow,
+  { plugin, newItems, earlierItems, context, strokeKeys }: Awaited<ReturnType<typeof lessonInputs>>,
+  recipe: readonly string[],
+  count: number,
+  drawing: boolean,
+): Promise<SessionExercise[]> {
+  if (count === 0 || earlierItems.length === 0) return [];
+  const recentIds = await q.listTaughtItemIdsRecentFirst(db, lesson.id);
+  const byId = new Map(earlierItems.map((i) => [i.id, i]));
+  const ordered = recentIds.flatMap((id) => byId.get(id) ?? []);
+  const inTurn = (items: Item[]) => {
+    const recent = shuffled(items.slice(0, RECENT_ITEMS));
+    const older = shuffled(items.slice(RECENT_ITEMS));
+    return items.flatMap((_, i) => [recent[i], older[i]].filter((item) => item !== undefined));
+  };
+  const types = new Set(newItems.map((i) => i.type));
+  const sameType = (i: Item) => lesson.type === 'grammar' || types.has(i.type);
+  // Some items make no exercise (a word without a sentence for EX-02), so more than needed.
+  const picked = [
+    ...inTurn(ordered.filter(sameType)),
+    ...inTurn(ordered.filter((i) => !sameType(i))),
+  ].slice(0, 6 * count);
+  const ids = context.taughtItems.map((i) => i.id);
+  const sentences = await q.listSentences(
+    db,
+    lesson.course_id,
+    lesson.level_code,
+    picked.map((i) => i.id),
+    ids,
+  );
+  const taught = new Set(ids);
+  const usable = (type: string) =>
+    Object.hasOwn(plugin.generators, type) && (drawing || !DRAWING_EXERCISE_TYPES.includes(type));
+  const inRound = recipe.filter(usable);
+  // Without sentences the round's own types may make nothing: any word can still be typed or chosen.
+  const fallback = EARLIER_FALLBACK.filter(usable);
+  const made: SessionExercise[] = [];
+  for (const item of picked) {
+    if (made.length >= count) break;
+    const turn = made.length % Math.max(1, inRound.length);
+    for (const type of [...inRound.slice(turn), ...inRound.slice(0, turn), ...fallback]) {
+      const exercise = (
+        plugin.generators[type]!(item, { ...context, sentences }) as SessionExercise[]
+      ).find(
+        (e) =>
+          payloadItemIds(e.payload).every((id) => taught.has(id)) &&
+          (!DRAWING_EXERCISE_TYPES.includes(e.type) || strokeKeys.has(String(e.payload.itemKey))),
+      );
+      if (exercise) {
+        made.push(exercise);
+        break;
+      }
+    }
+  }
+  return withAnswerClips(plugin, context, made);
 }
 
 /**
@@ -435,7 +657,11 @@ async function buildState(
  * the grammar types only, with at most one listening exercise (last). A type not registered is
  * left out, so the lesson still plays.
  */
-function grammarExercises(stored: ExerciseRow[], context: GeneratorContext): ExerciseRow[] {
+function grammarExercises(
+  stored: ExerciseRow[],
+  context: GeneratorContext,
+  max = LESSON_MAX_EXERCISES,
+): ExerciseRow[] {
   const registered = new Set(exerciseTypeIds());
   const rank = (e: ExerciseRow) => GRAMMAR_EXERCISE_ORDER.indexOf(e.type);
   // Taught-only first (FR-048), so the cap below keeps only exercises the session can use.
@@ -445,9 +671,7 @@ function grammarExercises(stored: ExerciseRow[], context: GeneratorContext): Exe
     .sort((a, b) => rank(a) - rank(b));
   const listening = ordered.filter((e) => e.type === 'listen_choose').slice(0, 1);
   return [
-    ...ordered
-      .filter((e) => e.type !== 'listen_choose')
-      .slice(0, LESSON_MAX_EXERCISES - listening.length),
+    ...ordered.filter((e) => e.type !== 'listen_choose').slice(0, max - listening.length),
     ...listening,
   ];
 }
@@ -646,7 +870,8 @@ async function buildChallengeState(
  * (`originalKey`). With `drawing` off, a stored drawing exercise
  * becomes the plugin's EX-01 for the same item, and the recipe's drawing types are skipped (FR-074).
  * A drawing exercise for a character without stroke data (not in `strokeKeys`) is treated the
- * same way, since it could not be drawn (FR-072).
+ * same way, since it could not be drawn (FR-072). `pinnedFrom` are all the lesson's stored
+ * exercises when `stored` is only a round's part of them (FR-257).
  */
 function fillExercises(
   plugin: LanguagePlugin,
@@ -658,6 +883,7 @@ function fillExercises(
   max: number,
   drawing: boolean,
   strokeKeys: ReadonlySet<string>,
+  pinnedFrom: readonly ExerciseRow[] = stored,
 ): SessionExercise[] {
   const offDrawing = (type: string) => !drawing && DRAWING_EXERCISE_TYPES.includes(type);
   const drawable = (e: SessionExercise) =>
@@ -668,7 +894,7 @@ function fillExercises(
 
   const exercises: SessionExercise[] = [];
   const seen = new Set<string>();
-  const pinned = pinnedQuestions(stored);
+  const pinned = pinnedQuestions(pinnedFrom);
   const add = (e: SessionExercise, generated = true) => {
     const key = stableJson(e);
     if (seen.has(key) || exercises.length >= max) return false;
@@ -750,8 +976,10 @@ function fillFlow(
   containing: ReadonlyMap<number, readonly Item[]>,
   drawing: boolean,
   strokeKeys: ReadonlySet<string>,
+  // FR-257: a round leaves room for the items it brings back, and holds part of the stored ones.
+  limits: { min?: number; max?: number; pinnedFrom?: readonly ExerciseRow[] } = {},
 ): { exercises: SessionExercise[]; cards: { facet: TeachingCardFacet; before: number }[] } {
-  const max = LESSON_MAX_EXERCISES;
+  const { min = LESSON_MIN_EXERCISES, max = LESSON_MAX_EXERCISES, pinnedFrom = stored } = limits;
   const taught = new Set(context.taughtItems.map((i) => i.id));
   const usable = (e: SessionExercise) =>
     payloadItemIds(e.payload).every((id) => taught.has(id)) &&
@@ -759,7 +987,7 @@ function fillFlow(
       (drawing && strokeKeys.has(String(e.payload.itemKey))));
   const placed: { step: number; exercise: SessionExercise }[] = [];
   const seen = new Set<string>();
-  const pinned = pinnedQuestions(stored);
+  const pinned = pinnedQuestions(pinnedFrom);
   const add = (exercise: SessionExercise, step: number, generated = true) => {
     const key = stableJson(exercise);
     if (placed.length >= max || seen.has(key) || !usable(exercise)) return false;
@@ -819,10 +1047,10 @@ function fillFlow(
     ...forNew.flatMap((s) => newItems.map((item) => () => addOne([s], item))),
     ...forContaining.flatMap((s) => containers.map((item) => () => addOne([s], item))),
   ];
-  for (let added = true; added && placed.length < LESSON_MIN_EXERCISES;) {
+  for (let added = true; added && placed.length < min;) {
     added = false;
     for (const next of rounds) {
-      if (placed.length >= LESSON_MIN_EXERCISES) break;
+      if (placed.length >= min) break;
       if (next()) added = true;
     }
   }
@@ -1056,9 +1284,25 @@ export async function completeSession(
         gradeAll(exercises, body.responses, languagePlugins.get(lesson.plugin)),
       );
 
-      await q.upsertLessonProgress(client, userId, lesson.id, accuracy);
-      const xp = await awardLessonXp(client, userId, lesson.id, accuracy, lesson.type);
-      const unitDone = await q.insertUnitCompletionIfDone(client, userId, lesson.id);
+      // FR-257: the server counts the rounds. The last one completes the lesson; the ones before
+      // it earn round XP and add the items to reviews, but record no lesson progress.
+      const counted = await q.recordLessonRound(client, userId, lesson.id);
+      const completed = counted === null || counted >= lesson.rounds;
+      let xp: XpAward;
+      let unitDone = false;
+      if (completed) {
+        await q.upsertLessonProgress(client, userId, lesson.id, accuracy);
+        await q.deleteLessonRounds(client, userId, lesson.id);
+        xp = await awardLessonXp(client, userId, lesson.id, accuracy, lesson.type);
+        unitDone = await q.insertUnitCompletionIfDone(client, userId, lesson.id);
+      } else {
+        xp = await awardXp(client, {
+          userId,
+          courseId: lesson.course_id,
+          reason: 'lesson_round',
+          refId: lesson.id,
+        });
+      }
       await createReviewEntries(
         client,
         userId,
@@ -1086,6 +1330,8 @@ export async function completeSession(
       return {
         lessonId: lesson.id,
         accuracy,
+        roundsDone: completed ? lesson.rounds : counted,
+        rounds: lesson.rounds,
         ...xp,
         path: await getPath(client, userId, lesson.course_id, false, challengeMinSentences),
         achievements,

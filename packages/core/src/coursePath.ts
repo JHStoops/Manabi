@@ -73,6 +73,9 @@ export const pathLessonSchema = z.object({
   title: nonEmptyTextSchema,
   status: publishStatusSchema,
   state: lessonStateSchema,
+  /** FR-257: how many rounds the lesson has, and how many of them the caller has done. */
+  rounds: z.number().int().min(1),
+  roundsDone: z.number().int().min(0),
 });
 
 export const pathUnitSchema = z.object({

@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { lessonTypeSchema } from './content';
+import {
+  LESSON_MAX_ROUNDS,
+  LESSON_MIN_ROUNDS,
+  ROUND_LESSON_TYPES,
+  lessonTypeSchema,
+} from './content';
 import {
   jsonObjectSchema,
   langCodeSchema,
@@ -74,9 +79,15 @@ export const packLessonSchema = z
       .array(stableKeySchema)
       .refine((keys) => new Set(keys).size === keys.length, 'Each item once')
       .optional(),
+    /** FR-257: only for vocabulary, kanji and grammar lessons; `defaultLessonRounds` without it. */
+    rounds: z.number().int().min(LESSON_MIN_ROUNDS).max(LESSON_MAX_ROUNDS).optional(),
     exercises: z.array(packExerciseSchema).default([]),
   })
-  .strict();
+  .strict()
+  .refine((l) => l.rounds === undefined || ROUND_LESSON_TYPES.includes(l.type), {
+    message: 'Only vocabulary, kanji and grammar lessons have rounds',
+    path: ['rounds'],
+  });
 export type PackLesson = z.infer<typeof packLessonSchema>;
 
 /** `units/<nn>-<slug>.yaml`. Files sort into path order; `section` is a section key. */

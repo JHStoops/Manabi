@@ -159,6 +159,8 @@ export interface PlayerState {
 }
 
 export type PlayerAction =
+  /** FR-257: back to loading, for the lesson's next round. */
+  | { type: 'restarted' }
   | { type: 'loaded'; session: PlayerSession }
   /** The primary action: start, next card, continue after feedback, retry a failed completion. */
   | { type: 'next' }
@@ -197,6 +199,13 @@ const freshExercise = { answer: undefined, attempts: [], grade: null };
 
 export function lessonPlayerReducer(state: PlayerState, action: PlayerAction): PlayerState {
   switch (action.type) {
+    case 'restarted':
+      return {
+        ...initialPlayerState,
+        canSpeak: state.canSpeak,
+        listeningOff: state.listeningOff,
+      };
+
     case 'loaded': {
       // The server sends cards in showing order; a stable sort by position makes sure of it.
       // A practice mode's cards (FR-246) all come first, so they need none.

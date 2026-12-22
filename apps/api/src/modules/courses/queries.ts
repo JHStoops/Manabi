@@ -86,6 +86,8 @@ export interface PathRow {
   lesson_type: LessonType;
   lesson_title: string;
   lesson_status: PublishStatus;
+  rounds: number;
+  rounds_done: number;
   completed: boolean;
   unit_completed: boolean;
   unit_tested_out: boolean;
@@ -108,12 +110,14 @@ export function listPathRows(
             u.id AS unit_id, u.key AS unit_key, u.title AS unit_title, u.status AS unit_status,
             l.id AS lesson_id, l.key AS lesson_key, l.type AS lesson_type,
             l.title AS lesson_title, l.status AS lesson_status,
+            l.rounds, COALESCE(r.rounds_done, 0) AS rounds_done,
             p.user_id IS NOT NULL AS completed, uc.user_id IS NOT NULL AS unit_completed,
             COALESCE(uc.tested_out, false) AS unit_tested_out
        FROM sections s
        JOIN units u ON u.section_id = s.id AND u.archived_at IS NULL
        JOIN lessons l ON l.unit_id = u.id AND l.archived_at IS NULL
        LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = $2
+       LEFT JOIN lesson_rounds r ON r.lesson_id = l.id AND r.user_id = $2
        LEFT JOIN unit_completions uc ON uc.unit_id = u.id AND uc.user_id = $2
       WHERE s.course_id = $1 AND s.archived_at IS NULL
         AND ($3 OR (u.status = 'published' AND l.status = 'published'))

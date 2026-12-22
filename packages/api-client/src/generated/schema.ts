@@ -1873,7 +1873,7 @@ export interface paths {
               /** @enum {string} */
               format: 'manabi-export';
               /** @enum {number} */
-              version: 3;
+              version: 4;
               /** Format: date-time */
               exportedAt: string;
               profile: {
@@ -1947,6 +1947,12 @@ export interface paths {
                 completedAt: string;
                 bestAccuracy: number;
                 timesCompleted: number;
+              }[];
+              lessonRounds: {
+                lesson: string;
+                roundsDone: number;
+                /** Format: date-time */
+                updatedAt: string;
               }[];
               itemStages: {
                 item: string;
@@ -2674,6 +2680,8 @@ export interface paths {
                     status: 'draft' | 'published';
                     /** @enum {string} */
                     state: 'locked' | 'available' | 'completed';
+                    rounds: number;
+                    roundsDone: number;
                   }[];
                 }[];
               }[];
@@ -3008,6 +3016,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 term: string;
                 reading: string | null;
@@ -3210,6 +3220,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -3508,6 +3520,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -3817,6 +3831,8 @@ export interface paths {
               | {
                   lessonId: number;
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -3861,6 +3877,8 @@ export interface paths {
                           status: 'draft' | 'published';
                           /** @enum {string} */
                           state: 'locked' | 'available' | 'completed';
+                          rounds: number;
+                          roundsDone: number;
                         }[];
                       }[];
                     }[];
@@ -3883,6 +3901,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -3927,6 +3947,8 @@ export interface paths {
                           status: 'draft' | 'published';
                           /** @enum {string} */
                           state: 'locked' | 'available' | 'completed';
+                          rounds: number;
+                          roundsDone: number;
                         }[];
                       }[];
                     }[];
@@ -3950,6 +3972,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -3972,6 +3996,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -3994,6 +4020,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -4016,6 +4044,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -4038,6 +4068,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -4060,6 +4092,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -4082,6 +4116,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -4105,6 +4141,8 @@ export interface paths {
                 }
               | {
                   accuracy: number;
+                  roundsDone?: number;
+                  rounds?: number;
                   xpEarned: number;
                   totalXp: number;
                   level: number;
@@ -4527,6 +4565,8 @@ export interface paths {
           content: {
             'application/json': {
               accuracy: number;
+              roundsDone?: number;
+              rounds?: number;
               xpEarned: number;
               totalXp: number;
               level: number;
@@ -4566,6 +4606,8 @@ export interface paths {
                       status: 'draft' | 'published';
                       /** @enum {string} */
                       state: 'locked' | 'available' | 'completed';
+                      rounds: number;
+                      roundsDone: number;
                     }[];
                   }[];
                 }[];
@@ -4973,6 +5015,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -7401,6 +7445,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -8095,6 +8141,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -9611,6 +9659,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -10192,6 +10242,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -10593,6 +10645,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;
@@ -18785,6 +18839,8 @@ export interface paths {
           };
           content: {
             'application/json': {
+              round?: number;
+              rounds?: number;
               teachingCards: {
                 item: {
                   id: number;

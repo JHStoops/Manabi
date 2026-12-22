@@ -164,21 +164,22 @@ export async function upsertLesson(
     type: LessonType;
     title: string;
     status: PublishStatus;
+    rounds: number;
   },
 ): Promise<number | null> {
   const row = await queryOne<{ id: number }>(
     db,
-    `INSERT INTO lessons (unit_id, key, position, type, title, status)
-     VALUES ($1, $2, $3, $4, $5, $6)
+    `INSERT INTO lessons (unit_id, key, position, type, title, status, rounds)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
      ON CONFLICT (key) DO UPDATE SET unit_id = EXCLUDED.unit_id, position = EXCLUDED.position,
        type = EXCLUDED.type, title = EXCLUDED.title, status = EXCLUDED.status,
-       archived_at = NULL, updated_at = now()
+       rounds = EXCLUDED.rounds, archived_at = NULL, updated_at = now()
      WHERE (SELECT s.course_id FROM units u JOIN sections s ON s.id = u.section_id
             WHERE u.id = lessons.unit_id)
          = (SELECT s.course_id FROM units u JOIN sections s ON s.id = u.section_id
             WHERE u.id = EXCLUDED.unit_id)
      RETURNING id`,
-    [l.unitId, l.key, l.position, l.type, l.title, l.status],
+    [l.unitId, l.key, l.position, l.type, l.title, l.status, l.rounds],
   );
   return row?.id ?? null;
 }

@@ -6,6 +6,8 @@
 /** Base XP per award reason. The keys are the `reason` codes stored in xp_events. */
 export const XP_RULES = {
   lesson_new: 10,
+  /** FR-257: each round of a lesson before its last one, which earns `lesson_new`. */
+  lesson_round: 10,
   /** 90% or better before the retry round, on a lesson's first completion. */
   lesson_accuracy_bonus: 5,
   lesson_replay: 5,

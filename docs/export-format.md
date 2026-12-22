@@ -9,12 +9,13 @@ Rows name courses, lessons and items by their stable keys (`ja-en`, `ja-en:n5:u1
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `format` | `"manabi-export"` | Marks the file |
-| `version` | `3` | Format version (2 added `studyLists`, 3 added `storyProgress`) |
+| `version` | `4` | Format version (2 added `studyLists`, 3 added `storyProgress`, 4 added `lessonRounds`) |
 | `exportedAt` | timestamp | When the export was made |
 | `profile` | object | The account |
 | `settings` | object | Learner settings |
 | `courses` | array | Enrolled courses |
 | `lessonProgress` | array | Completed lessons |
+| `lessonRounds` | array | Lessons with some of their rounds done, not completed yet |
 | `itemStages` | array | Review stage of each item facet |
 | `xpHistory` | array | Every XP award |
 | `notes` | array | Private notes on items |
@@ -53,6 +54,14 @@ The learner settings exactly as `GET /api/v1/me` returns them (`learnerSettingsS
 | `completedAt` | timestamp | First completion |
 | `bestAccuracy` | integer 0 to 100 | Best accuracy, in percent |
 | `timesCompleted` | integer | How often it was completed |
+
+## `lessonRounds[]`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `lesson` | key | The lesson |
+| `roundsDone` | integer | Rounds done so far |
+| `updatedAt` | timestamp | When the last of them was done |
 
 ## `itemStages[]`
 
@@ -108,7 +117,7 @@ The learner settings exactly as `GET /api/v1/me` returns them (`learnerSettingsS
 ```json
 {
   "format": "manabi-export",
-  "version": 3,
+  "version": 4,
   "exportedAt": "2026-12-04T09:30:00.000Z",
   "profile": {
     "username": "ann",
@@ -123,6 +132,7 @@ The learner settings exactly as `GET /api/v1/me` returns them (`learnerSettingsS
   "lessonProgress": [
     { "lesson": "ja-en:n5:u1:l1", "completedAt": "2026-11-20T08:20:00.000Z", "bestAccuracy": 90, "timesCompleted": 1 }
   ],
+  "lessonRounds": [{ "lesson": "ja-en:n5:u1:l2", "roundsDone": 1, "updatedAt": "2026-11-20T08:30:00.000Z" }],
   "itemStages": [
     {
       "item": "ja:kanji:水",

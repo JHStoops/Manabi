@@ -11,6 +11,7 @@ describe('XP_RULES (Product Spec section 9)', () => {
   it('matches the XP table', () => {
     expect(XP_RULES).toEqual({
       lesson_new: 10,
+      lesson_round: 10,
       lesson_accuracy_bonus: 5,
       lesson_replay: 5,
       review_correct: 1,

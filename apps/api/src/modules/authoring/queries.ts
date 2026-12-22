@@ -83,16 +83,16 @@ export async function insertUnit(
 
 export async function insertLesson(
   db: Queryable,
-  l: { unitId: number; key: string; type: LessonType; title: string },
+  l: { unitId: number; key: string; type: LessonType; title: string; rounds: number },
 ): Promise<void> {
   await db.query('SELECT 1 FROM units WHERE id = $1 FOR UPDATE', [l.unitId]);
   await insertReturning(
     db,
-    `INSERT INTO lessons (unit_id, key, position, type, title)
+    `INSERT INTO lessons (unit_id, key, position, type, title, rounds)
      VALUES ($1, $2, (SELECT coalesce(max(position) + 1, 0) FROM lessons WHERE unit_id = $1),
-             $3, $4)
+             $3, $4, $5)
      RETURNING id`,
-    [l.unitId, l.key, l.type, l.title],
+    [l.unitId, l.key, l.type, l.title, l.rounds],
   );
 }
 
@@ -129,14 +129,17 @@ export async function updateUnit(
 export async function updateLesson(
   db: Queryable,
   id: number,
-  l: { title?: string; type?: LessonType; status?: PublishStatus },
+  l: { title?: string; type?: LessonType; status?: PublishStatus; rounds?: number },
 ): Promise<void> {
   await query(
     db,
     `UPDATE lessons SET title = coalesce($2, title), type = coalesce($3, type),
-            status = coalesce($4, status), updated_at = now()
+            status = coalesce($4, status),
+            -- FR-257: a new type brings its own number of rounds; the same type keeps the pack's.
+            rounds = CASE WHEN $3 <> type THEN coalesce($5, rounds) ELSE rounds END,
+            updated_at = now()
       WHERE id = $1`,
-    [id, l.title ?? null, l.type ?? null, l.status ?? null],
+    [id, l.title ?? null, l.type ?? null, l.status ?? null, l.rounds ?? null],
   );
 }
 

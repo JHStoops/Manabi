@@ -533,6 +533,8 @@ export default function LessonPlayerPage({
     };
   }, [api, atResults]);
 
+  // FR-257: "Next round" on the results loads the lesson's next session in place.
+  const [playing, setPlaying] = useState(0);
   // FR-050: starting again within 24 hours resumes the same server session; leaving keeps it.
   useEffect(() => {
     let current = true;
@@ -600,6 +602,7 @@ export default function LessonPlayerPage({
     };
   }, [
     api,
+    playing,
     lessonId,
     unitId,
     itemKey,
@@ -854,6 +857,13 @@ export default function LessonPlayerPage({
     if (inResults) play('complete');
   }, [inResults]);
 
+  // FR-257: the rounds still to play after this one; 0 for a completed lesson and other sessions.
+  const done = state.completion;
+  const roundsLeft =
+    done && 'roundsDone' in done && 'rounds' in done
+      ? (done.rounds ?? 0) - (done.roundsDone ?? 0)
+      : 0;
+
   let content;
   let actionLabel = t('player.next');
   if (error && phase !== 'completing' && phase !== 'answering') {
@@ -1044,6 +1054,15 @@ export default function LessonPlayerPage({
       <>
         <h1>{session.lessonTitle}</h1>
         <p>{t(`learn.lessonType.${session.lessonType}`)}</p>
+        {/* FR-257: which of the lesson's rounds this is; the later ones only practise. */}
+        {'rounds' in session && (session.rounds ?? 1) > 1 && (
+          <>
+            <p>{t('player.round', { round: session.round, total: session.rounds })}</p>
+            {items.length === 0 && (
+              <p>{t('player.introPractice', { count: session.exercises.length })}</p>
+            )}
+          </>
+        )}
         {/* A listening or unit review lesson teaches no new items. */}
         {items.length > 0 && (
           <>
@@ -1210,8 +1229,15 @@ export default function LessonPlayerPage({
                   'listening' in completion ||
                   'script' in completion
                 ? t('drill.done')
-                : t('area.lesson')}
+                : roundsLeft && 'roundsDone' in completion
+                  ? t('player.roundDone', {
+                      round: completion.roundsDone,
+                      total: completion.rounds,
+                    })
+                  : t('area.lesson')}
         </h1>
+        {/* FR-257: the lesson is complete, and the next one open, only after its last round. */}
+        {roundsLeft > 0 && <p>{t('player.roundsLeft', { count: roundsLeft })}</p>}
         <p>{t('player.accuracy', { accuracy: completion.accuracy })}</p>
         {'xpEarned' in completion ? (
           <LessonResults
@@ -1385,6 +1411,17 @@ export default function LessonPlayerPage({
               onClick={() => !actionDisabled && act()}
             >
               {actionLabel}
+            </Action>
+          )}
+          {phase === 'results' && roundsLeft > 0 && (
+            <Action
+              type="button"
+              onClick={() => {
+                dispatch({ type: 'restarted' });
+                setPlaying((n) => n + 1);
+              }}
+            >
+              {t('player.nextRound')}
             </Action>
           )}
           {(phase === 'results' || (review && phase === 'completing' && !error)) && (

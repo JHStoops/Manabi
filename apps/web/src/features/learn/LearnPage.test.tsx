@@ -37,6 +37,8 @@ const lesson = (id: number, title: string, state: 'locked' | 'available' | 'comp
   title,
   status: 'published' as const,
   state,
+  rounds: 3,
+  roundsDone: state === 'completed' ? 3 : state === 'available' ? 1 : 0,
 });
 
 const pathOf = (c: CourseListEntry, lessons: ReturnType<typeof lesson>[]): CoursePath => ({
@@ -143,7 +145,11 @@ describe('LearnPage', () => {
     const completed = await screen.findByRole('button', {
       name: 'Greetings, Vocabulary lesson, completed',
     });
-    const available = screen.getByRole('button', { name: 'Numbers, Vocabulary lesson, available' });
+    const available = screen.getByRole('button', {
+      // FR-257: an open lesson says how many of its rounds are done.
+      name: 'Numbers, Vocabulary lesson, available, 1 of 3 rounds done',
+    });
+    expect(screen.getAllByText(/^\d\/\d$/).map((el) => el.textContent)).toEqual(['1/3']);
     const locked = screen.getByRole('button', { name: 'Family, Vocabulary lesson, locked' });
 
     expect(completed.textContent).toContain(stateIcons.completed);

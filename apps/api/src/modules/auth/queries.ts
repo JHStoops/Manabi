@@ -383,6 +383,17 @@ export function exportLessonProgress(db: Queryable, userId: number) {
   );
 }
 
+/** FR-257: the rounds done of lessons not completed yet. */
+export function exportLessonRounds(db: Queryable, userId: number) {
+  return query<{ lesson: string; roundsDone: number; updatedAt: Date }>(
+    db,
+    `SELECT l.key AS lesson, r.rounds_done AS "roundsDone", r.updated_at AS "updatedAt"
+       FROM lesson_rounds r JOIN lessons l ON l.id = r.lesson_id
+      WHERE r.user_id = $1 ORDER BY r.updated_at, l.key`,
+    [userId],
+  );
+}
+
 export function exportItemStages(db: Queryable, userId: number) {
   return query<{
     item: string;

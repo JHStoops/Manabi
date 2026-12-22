@@ -145,6 +145,10 @@ export async function getPath(
         title: l.lesson_title,
         status: l.lesson_status,
         state: states[k]![i]!,
+        // FR-257: a completed lesson has done them all, also when the pack added rounds since; an
+        // open one still has a round to play, also when the pack took some away.
+        rounds: l.rounds,
+        roundsDone: l.completed ? l.rounds : Math.min(l.rounds_done, l.rounds - 1),
       })),
     });
   });

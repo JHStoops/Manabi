@@ -118,10 +118,15 @@ export function makeAllDue(username: string): Promise<number> {
 
 /** Opens a lesson from the Learn tab and returns its session (the response to starting it). */
 export async function openLesson(page: Page, buttonName: RegExp): Promise<LessonSession> {
+  return startedBy(page, () => page.getByRole('button', { name: buttonName }).click());
+}
+
+/** The lesson session that `act` starts. */
+export async function startedBy(page: Page, act: () => Promise<void>): Promise<LessonSession> {
   const sessionResponse = page.waitForResponse(
     (r) => /\/lessons\/\d+\/sessions$/.test(r.url()) && r.request().method() === 'POST',
   );
-  await page.getByRole('button', { name: buttonName }).click();
+  await act();
   return (await (await sessionResponse).json()) as LessonSession;
 }
 

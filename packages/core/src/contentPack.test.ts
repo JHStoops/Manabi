@@ -83,6 +83,24 @@ describeSchema(
       },
     ],
     [
+      'too few rounds (FR-257)',
+      {
+        key: 'u',
+        section: 's',
+        title: 'U',
+        lessons: [{ key: 'l', type: 'vocabulary', title: 'L', rounds: 2 }],
+      },
+    ],
+    [
+      'rounds in a unit review (FR-257)',
+      {
+        key: 'u',
+        section: 's',
+        title: 'U',
+        lessons: [{ key: 'l', type: 'unit_review', title: 'L', rounds: 3 }],
+      },
+    ],
+    [
       'an unknown lesson type',
       { key: 'u', section: 's', title: 'U', lessons: [{ key: 'l', type: 'boss', title: 'L' }] },
     ],

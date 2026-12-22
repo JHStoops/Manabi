@@ -64,6 +64,16 @@ export const lessonTypeSchema = z.enum([
 ]);
 export type LessonType = z.infer<typeof lessonTypeSchema>;
 
+/**
+ * FR-257 (#457): the rounds a vocabulary, kanji or grammar lesson is played in: 3 unless the pack
+ * says otherwise, 3 to 6. Lessons of the other types have one round.
+ */
+export const LESSON_MIN_ROUNDS = 3;
+export const LESSON_MAX_ROUNDS = 6;
+export const ROUND_LESSON_TYPES: readonly LessonType[] = ['vocabulary', 'kanji', 'grammar'];
+export const defaultLessonRounds = (type: LessonType): number =>
+  ROUND_LESSON_TYPES.includes(type) ? LESSON_MIN_ROUNDS : 1;
+
 export const lessonSchema = z.object({
   id: idSchema,
   unitId: idSchema,

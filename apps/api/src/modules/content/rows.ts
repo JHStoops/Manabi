@@ -65,6 +65,8 @@ export interface LessonRow {
   type: LessonType;
   title: string;
   status: PublishStatus;
+  /** FR-257: how many rounds the lesson is played in (migration 0027). */
+  rounds: number;
   archived_at: Date | null;
   created_at: Date;
   updated_at: Date;

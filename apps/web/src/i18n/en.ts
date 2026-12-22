@@ -836,6 +836,9 @@ export const en = {
     freezes_one: '{{count}} streak freeze',
     freezes_other: '{{count}} streak freezes',
     lessonLabel: '{{title}}, {{type}} lesson, {{state}}',
+    // FR-257: an unfinished lesson of several rounds, shown under its node and in its label.
+    rounds: '{{done}} of {{total}} rounds done',
+    roundsShort: '{{done}}/{{total}}',
     lessonType: {
       kana: 'Kana',
       vocabulary: 'Vocabulary',
@@ -898,6 +901,14 @@ export const en = {
     intro: 'This lesson teaches {{count}} new items.',
     introRefreshers_one: 'It also brings back {{count}} item from an earlier lesson.',
     introRefreshers_other: 'It also brings back {{count}} items from earlier lessons.',
+    // FR-257: a lesson played in rounds.
+    round: 'Round {{round}} of {{total}}',
+    introPractice_one: '{{count}} exercise to practise what this lesson teaches.',
+    introPractice_other: '{{count}} exercises to practise what this lesson teaches.',
+    roundDone: 'Round {{round}} of {{total}} done',
+    roundsLeft_one: '{{count}} more round to finish this lesson.',
+    roundsLeft_other: '{{count}} more rounds to finish this lesson.',
+    nextRound: 'Next round',
     start: 'Start',
     newItem: 'New item {{n}} of {{total}}',
     // Product Spec section 5: a kanji's reading card, after its meaning exercises.
