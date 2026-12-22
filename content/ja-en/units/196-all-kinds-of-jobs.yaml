@@ -1,0 +1,1461 @@
+# N2 unit 24 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:all-kinds-of-jobs
+section: ja-en:n2-2
+title: All kinds of jobs
+status: published
+lessons:
+  - key: ja-en:n2:all-kinds-of-jobs:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:職人:しょくにん
+      - ja:word:大工:だいく
+      - ja:word:漁師:りょうし
+      - ja:word:巡査:じゅんさ
+      - ja:word:役人:やくにん
+      - ja:word:工員:こういん
+      - ja:word:判事:はんじ
+      - ja:word:役所:やくしょ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ハンドル
+              match: steering wheel, handle
+              item: ja:word:ハンドル:ハンドル
+            - term: タイヤ
+              match: tire
+              item: ja:word:タイヤ:タイヤ
+            - term: モーター
+              match: motor
+              item: ja:word:モーター:モーター
+            - term: カーブ
+              match: curve
+              item: ja:word:カーブ:カーブ
+            - term: 時速
+              match: speed per hour
+              item: ja:word:時速:じそく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 停止
+              match: stop, halt
+              item: ja:word:停止:ていし
+            - term: 跳ねる
+              match: to jump, to bounce
+              item: ja:word:跳ねる:はねる
+            - term: 回転
+              match: rotation
+              item: ja:word:回転:かいてん
+            - term: 開通
+              match: opening (of a road)
+              item: ja:word:開通:かいつう
+            - term: 免税
+              match: tax-free
+              item: ja:word:免税:めんぜい
+  - key: ja-en:n2:all-kinds-of-jobs:toshite-wa
+    type: grammar
+    title: 'As, for: としては'
+    status: published
+    items:
+      - ja:grammar:toshite-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As a parent, I am worried.”?
+          options:
+            - text: 親をしては心配だ。
+            - text: 親がしては心配だ。
+            - text: 親としては心配だ。
+            - text: 親でしては心配だ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “For me, any day will do.”?
+          options:
+            - text: 私をしては、いつでもいいです。
+            - text: 私としては、いつでもいいです。
+            - text: 私にしたら、いつもいいのにです。
+            - text: 私へとしては、いつでもいいです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As a company, we cannot accept it.”?
+          options:
+            - text: 会社としては、認められない。
+            - text: 会社をとしては、認められない。
+            - text: 会社にとしては、認められない。
+            - text: 会社がとしては、認められない。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私としては、賛成できません。」mean?
+          options:
+            - text: I agree with you.
+            - text: For my part, I cannot agree.
+            - text: They do not agree with me.
+            - text: I am not the person who decides.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「教師としては優秀だが、父親としてはだめだ。」mean?
+          options:
+            - text: They are a better father than a teacher.
+            - text: They are a teacher because their father was one.
+            - text: They are excellent as a teacher, but no good as a father.
+            - text: They are no good as a teacher or as a father.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼としては、早く帰りたかったのだろう。」mean?
+          options:
+            - text: For their part, they probably wanted to go home early.
+            - text: They went home early for us.
+            - text: They told us to go home early.
+            - text: They did not want to go home.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does は add to として?
+          options:
+            - text: It makes a question.
+            - text: It makes it past.
+            - text: It sets this view apart from others.
+            - text: It makes it negative.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before としては?
+          options:
+            - text: a verb in the て-form
+            - text: an い-adjective
+            - text: a noun
+            - text: a noun with の
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “for the time of year, it is warm”?
+          options:
+            - text: 二月とともに暖かい。
+            - text: 二月のせいで暖かい。
+            - text: 二月としては暖かい。
+            - text: 二月のように暖かい。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The boss asks for your view, and others think differently. How do you begin?
+          options:
+            - text: 私のくせに、
+            - text: 私のせいで、
+            - text: 私としては、
+            - text: 私どころか、
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As a doctor, I cannot say yes. (use 医者)
+          before: ''
+          after: としては、いいと言えません。
+          accept:
+            - text: 医者
+            - text: いしゃ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: For my mother, it was a surprise. (use 母)
+          before: ''
+          after: としては、驚いたでしょう。
+          accept:
+            - text: 母
+            - text: はは
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: For the city, it is a big problem.
+          before: 市
+          after: 、大きな問題だ。
+          accept:
+            - text: としては
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As a teacher, I want them to read more. (use 先生)
+          before: ''
+          after: としては、もっと本を読んでほしい。
+          accept:
+            - text: 先生
+            - text: せんせい
+            - text: 教師
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: For a first novel, it is very good. (use 小説)
+          before: 最初の
+          after: としては、とてもいい。
+          accept:
+            - text: 小説
+            - text: しょうせつ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: For my part, I want to start right away.
+          before: 私と
+          after: 、すぐに始めたい。
+          accept:
+            - text: しては
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As a house, it is too small. (use 家)
+          before: ''
+          after: としては小さすぎる。
+          accept:
+            - text: 家
+            - text: いえ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As a friend, I like them. (use 友達)
+          before: ''
+          after: としては好きです。
+          accept:
+            - text: 友達
+            - text: ともだち
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: For my part, I do not mind.
+          answer:
+            text: 私としてはかまいません。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: として
+                base: として
+                reading: として
+              - surface: は
+                base: は
+                reading: は
+              - surface: かまいません
+                base: かまう
+                reading: かまいません
+                item: ja:word:構う:かまう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As a daughter, I am happy.
+          answer:
+            text: 娘としてはうれしいです。
+            tiles:
+              - surface: 娘
+                base: 娘
+                reading: むすめ
+                item: ja:word:娘:むすめ
+              - surface: として
+                base: として
+                reading: として
+              - surface: は
+                base: は
+                reading: は
+              - surface: うれしい
+                base: うれしい
+                reading: うれしい
+                item: ja:word:嬉しい:うれしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As a player, they are still young.
+          answer:
+            text: 選手としてはまだ若い。
+            tiles:
+              - surface: 選手
+                base: 選手
+                reading: せんしゅ
+                item: ja:word:選手:せんしゅ
+              - surface: として
+                base: として
+                reading: として
+              - surface: は
+                base: は
+                reading: は
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: 若い
+                base: 若い
+                reading: わかい
+                item: ja:word:若い:わかい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As parents, we want to believe our child.
+          answer:
+            text: 親としては子供を信じたい。
+            tiles:
+              - surface: 親
+                base: 親
+                reading: おや
+                item: ja:word:親:おや
+              - surface: として
+                base: として
+                reading: として
+              - surface: は
+                base: は
+                reading: は
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: を
+                base: を
+                reading: を
+              - surface: 信じたい
+                base: 信じる
+                reading: しんじたい
+                item: ja:word:信じる:しんじる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: For a restaurant, it is quiet.
+          answer:
+            text: レストランとしては静かだ。
+            tiles:
+              - surface: レストラン
+                base: レストラン
+                reading: れすとらん
+                item: ja:word:レストラン:レストラン
+              - surface: として
+                base: として
+                reading: として
+              - surface: は
+                base: は
+                reading: は
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:all-kinds-of-jobs:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:コック:コック
+      - ja:word:ウエートレス:ウエートレス
+      - ja:word:ジャーナリスト:ジャーナリスト
+      - ja:word:役者:やくしゃ
+      - ja:word:講師:こうし
+      - ja:word:素人:しろうと
+      - ja:word:ベテラン:ベテラン
+      - ja:word:応接:おうせつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 速力
+              match: speed
+              item: ja:word:速力:そくりょく
+            - term: 加速
+              match: acceleration
+              item: ja:word:加速:かそく
+            - term: 煙い
+              match: smoky
+              item: ja:word:煙い:けむい
+            - term: 追い越す
+              match: to overtake
+              item: ja:word:追い越す:おいこす
+            - term: 交差
+              match: crossing
+              item: ja:word:交差:こうさ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: すれちがう
+              match: to pass each other
+              item: ja:word:すれちがう:すれちがう
+            - term: またぐ
+              match: to step over
+              item: ja:word:またぐ:またぐ
+            - term: 新幹線
+              match: bullet train
+              item: ja:word:新幹線:しんかんせん
+            - term: 私鉄
+              match: private railway
+              item: ja:word:私鉄:してつ
+            - term: 線路
+              match: railroad track
+              item: ja:word:線路:せんろ
+  - key: ja-en:n2:all-kinds-of-jobs:ni-shite
+    type: grammar
+    title: 'Only, even for: にして'
+    status: published
+    items:
+      - ja:grammar:ni-shite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I passed at last, on my third try.”?
+          options:
+            - text: 三回目をして、やっと合格した。
+            - text: 三回目にして、やっと合格した。
+            - text: 三回目がして、やっと合格した。
+            - text: 三回目としたら、やっと合格した。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even a professional makes such a mistake.”?
+          options:
+            - text: プロにして、こんな間違いをする。
+            - text: プロをして、こんな間違いをする。
+            - text: プロがして、こんな間違いをする。
+            - text: プロへして、こんな間違いをする。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They became president at only thirty.”?
+          options:
+            - text: 彼は三十歳をして社長になった。
+            - text: 彼は三十歳にして社長になった。
+            - text: 彼は三十歳がして社長になった。
+            - text: 彼は三十歳へして社長になった。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「四十歳にして、初めて海を見た。」mean?
+          options:
+            - text: They saw the sea for the first time at the age of forty.
+            - text: They saw the sea forty times.
+            - text: They have not seen the sea for forty years.
+            - text: They saw the sea before they were forty.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一日にして、町は変わった。」mean?
+          options:
+            - text: The town changed in just one day.
+            - text: The town did not change for a day.
+            - text: The town changes every day.
+            - text: One day, the town will change.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「これは彼にして初めてできることだ。」mean?
+          options:
+            - text: They did this for the first time.
+            - text: Only they can do this.
+            - text: They cannot do this yet.
+            - text: I did this for them first.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does にして stress?
+          options:
+            - text: that the time, age or person is special
+            - text: that nothing is special
+            - text: that it was cheap
+            - text: that it is a rule
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word often follows, for something that comes late?
+          options:
+            - text: まだ or もう
+            - text: あまり or 全然
+            - text: 初めて or やっと
+            - text: ぜひ or どうぞ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is a request, and not this pattern?
+          options:
+            - text: 二十歳にして結婚した。
+            - text: 五回目にして勝った。
+            - text: 一夜にして有名になった。
+            - text: コーヒーにしてください。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A song made a singer famous in one night. How do you say it?
+          options:
+            - text: 一晩をして有名になった。
+            - text: 一晩しか有名になった。
+            - text: 一晩どころか有名になった。
+            - text: 一晩にして有名になった。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I won for the first time on my fifth try. (use 五回目)
+          before: ''
+          after: にして、初めて勝った。
+          accept:
+            - text: 五回目
+            - text: ごかいめ
+            - text: ５回目
+            - text: 5回目
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They began to learn the piano at sixty.
+          before: 六十歳
+          after: ピアノを始めた。
+          accept:
+            - text: にして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They lost everything in one day. (use 一日)
+          before: ''
+          after: にして、すべてを失った。
+          accept:
+            - text: 一日
+            - text: いちにち
+            - text: １日
+            - text: 1日
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: At this age, I understood it for the first time. (use 年)
+          before: この
+          after: にして、初めて分かった。
+          accept:
+            - text: 年
+            - text: とし
+            - text: 歳
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They wrote a novel at only ten years old. (use 十歳)
+          before: ''
+          after: にして小説を書いた。
+          accept:
+            - text: 十歳
+            - text: じゅっさい
+            - text: じっさい
+            - text: １０歳
+            - text: 10歳
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The house burned down in one night. (use 一晩)
+          before: 家は
+          after: にして燃えてしまった。
+          accept:
+            - text: 一晩
+            - text: ひとばん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: On the second day, I was already tired. (use 二日目)
+          before: ''
+          after: にして、もう疲れた。
+          accept:
+            - text: 二日目
+            - text: ふつかめ
+            - text: ２日目
+            - text: 2日目
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even a teacher like them does not know it.
+          before: あの先生に
+          after: 、知らないことがある。
+          accept:
+            - text: して
+            - text: しても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They got married at only eighteen.
+          answer:
+            text: 彼女は十八歳にして結婚した。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 十八歳
+                base: 十八歳
+                reading: じゅうはちさい
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 結婚した
+                base: 結婚する
+                reading: けっこんした
+                item: ja:word:結婚:けっこん
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I understood it at last on my third try.
+          answer:
+            text: 三回目にしてやっと分かった。
+            tiles:
+              - surface: 三回目
+                base: 三回目
+                reading: さんかいめ
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: やっと
+                base: やっと
+                reading: やっと
+                item: ja:word:やっと:やっと
+              - surface: 分かった
+                base: 分かる
+                reading: わかった
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The snow was gone in one night.
+          answer:
+            text: 雪は一晩にして消えた。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一晩
+                base: 一晩
+                reading: いちばん
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 消えた
+                base: 消える
+                reading: きえた
+                item: ja:word:消える:きえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They became a doctor at fifty.
+          answer:
+            text: 彼は五十歳にして医者になった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 五十歳
+                base: 五十歳
+                reading: ごじゅうさい
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They became rich in one day.
+          answer:
+            text: 一日にして金持ちになった。
+            tiles:
+              - surface: 一日
+                base: 一日
+                reading: いちにち
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: 金持ち
+                base: 金持ち
+                reading: かねもち
+                item: ja:word:金持ち:かねもち
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:all-kinds-of-jobs:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:領事:りょうじ
+      - ja:word:武士:ぶし
+      - ja:word:兵隊:へいたい
+      - ja:word:ギャング:ギャング
+      - ja:word:坊さん:ぼうさん
+      - ja:word:捜査官:そうさかん
+      - ja:word:お手伝いさん:おてつだいさん
+      - ja:word:応対:おうたい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 標識
+              match: sign (on a road)
+              item: ja:word:標識:ひょうしき
+            - term: 矢印
+              match: arrow (sign)
+              item: ja:word:矢印:やじるし
+            - term: 交通機関
+              match: means of transport
+              item: ja:word:交通機関:こうつうきかん
+            - term: 通用
+              match: being accepted, being valid
+              item: ja:word:通用:つうよう
+            - term: 新車
+              match: new car
+              item: ja:word:新車:しんしゃ
+  - key: ja-en:n2:all-kinds-of-jobs:kanji-1
+    type: kanji
+    title: Kanji 兵 漁 査 武 捜
+    status: published
+    items:
+      - ja:kanji:兵
+      - ja:kanji:漁
+      - ja:kanji:査
+      - ja:kanji:武
+      - ja:kanji:捜
+  - key: ja-en:n2:all-kinds-of-jobs:sasuga-ni
+    type: grammar
+    title: 'As expected, even so: さすがに'
+    status: published
+    items:
+      - ja:grammar:sasuga-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As you would expect, I got tired after ten hours of work.”?
+          options:
+            - text: 十時間も働いたら、さすがを疲れた。
+            - text: 十時間も働いたら、さすがの疲れた。
+            - text: 十時間も働いたら、さすがに疲れた。
+            - text: 十時間も働いたら、さすがで疲れた。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even I could not say that.”?
+          options:
+            - text: さすがにそれは言えなかった。
+            - text: さすがのそれに言えなかった。
+            - text: さすががそれは言えなかった。
+            - text: さすがよりそれは言えなかった。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even a veteran gets nervous at that, naturally.”?
+          options:
+            - text: ベテランでも、さすがに緊張する。
+            - text: ベテランでも、さすがを緊張する。
+            - text: ベテランでも、さすがな緊張する。
+            - text: ベテランでも、さすがと緊張する。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「三日も寝ていないので、さすがに眠い。」mean?
+          options:
+            - text: I slept for three days, but I am sleepy.
+            - text: I have not slept for three days, but I am not sleepy.
+            - text: I want to sleep for three days.
+            - text: I have not slept for three days, so naturally I am sleepy.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「いつも優しい彼も、さすがに怒った。」mean?
+          options:
+            - text: They are always kind, so they did not get angry.
+            - text: They are always angry.
+            - text: They got angry because no one was kind.
+            - text: They are always kind, but this time even they got angry.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「さすがに十個は食べられない。」mean?
+          options:
+            - text: I can easily eat ten.
+            - text: Ten is too many, even for me.
+            - text: I have eaten only ten.
+            - text: I want to eat ten more.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does さすがに say?
+          options:
+            - text: It is a complete surprise.
+            - text: There is a limit, and this goes past it.
+            - text: It is only a rumor.
+            - text: It happens every day.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「さすが先生！」say, without に?
+          options:
+            - text: 'praise: just what you expect of a teacher'
+            - text: anger at a teacher
+            - text: a question to a teacher
+            - text: thanks to a teacher
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where does さすがに usually come?
+          options:
+            - text: only at the end of the sentence
+            - text: before the part that says what happened
+            - text: after を
+            - text: between の and a noun
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You like cold weather, but today it is minus twenty degrees. What do you say?
+          options:
+            - text: せめて今日は寒いね。
+            - text: なるべく今日は寒いね。
+            - text: さすがに今日は寒いね。
+            - text: たしか今日は寒いね。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I ate three bowls, so of course I am full.
+          before: 三杯も食べたら、
+          after: おなかがいっぱいだ。
+          accept:
+            - text: さすがに
+            - text: 流石に
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even they could not solve this problem. (use 解く)
+          before: 彼もさすがにこの問題は
+          after: なかった。
+          accept:
+            - text: 解け
+            - text: とけ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even in the south, it is cold in February, naturally. (use 寒い)
+          before: 南でも、二月はさすがに
+          after: 。
+          accept:
+            - text: 寒い
+            - text: さむい
+            - text: 寒いです
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I cannot do it all by myself, of course.
+          before: 一人では、
+          after: 無理だ。
+          accept:
+            - text: さすがに
+            - text: 流石に
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I was late five times, so naturally the boss got angry. (use 怒る)
+          before: 五回も遅れたら、社長もさすがに
+          after: 。
+          accept:
+            - text: 怒った
+            - text: おこった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I walked all day, so of course my legs hurt. (use 痛い)
+          before: 一日中歩いて、さすがに足が
+          after: 。
+          accept:
+            - text: 痛い
+            - text: いたい
+            - text: 痛くなった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I like sweets, but this is too sweet, even for me. (use 甘い)
+          before: これはさすがに
+          after: すぎる。
+          accept:
+            - text: 甘
+            - text: あま
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even I could not laugh at that. (use 笑う)
+          before: それはさすがに
+          after: なかった。
+          accept:
+            - text: 笑え
+            - text: わらえ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even I was surprised.
+          answer:
+            text: 私もさすがに驚いた。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: も
+                base: も
+                reading: も
+              - surface: さすが
+                base: さすが
+                reading: さすが
+              - surface: に
+                base: に
+                reading: に
+              - surface: 驚いた
+                base: 驚く
+                reading: おどろいた
+                item: ja:word:驚く:おどろく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is too expensive, of course.
+          answer:
+            text: さすがにそれは高すぎる。
+            tiles:
+              - surface: さすが
+                base: さすが
+                reading: さすが
+              - surface: に
+                base: に
+                reading: に
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 高すぎる
+                base: 高い
+                reading: たかすぎる
+                item: ja:word:高い:たかい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am tired today, naturally.
+          answer:
+            text: 今日はさすがに疲れた。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: さすが
+                base: さすが
+                reading: さすが
+              - surface: に
+                base: に
+                reading: に
+              - surface: 疲れた
+                base: 疲れる
+                reading: つかれた
+                item: ja:word:疲れる:つかれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even the child stopped crying.
+          answer:
+            text: 子供もさすがに泣きやんだ。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: も
+                base: も
+                reading: も
+              - surface: さすが
+                base: さすが
+                reading: さすが
+              - surface: に
+                base: に
+                reading: に
+              - surface: 泣きやん
+                base: 泣く
+                reading: なきやん
+                item: ja:word:泣く:なく
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I cannot wait for five hours, of course.
+          answer:
+            text: さすがに五時間は待てない。
+            tiles:
+              - surface: さすが
+                base: さすが
+                reading: さすが
+              - surface: に
+                base: に
+                reading: に
+              - surface: 五時間
+                base: 五時間
+                reading: ごじかん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 待てない
+                base: 待てる
+                reading: まてない
+                item: ja:word:待つ:まつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:all-kinds-of-jobs:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:all-kinds-of-jobs:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出勤
+              match: going to work
+              item: ja:word:出勤:しゅっきん
+            - term: 通勤
+              match: commuting
+              item: ja:word:通勤:つうきん
+            - term: 出張
+              match: business trip
+              item: ja:word:出張:しゅっちょう
+            - term: 夜行
+              match: night train
+              item: ja:word:夜行:やこう
+            - term: サラリーマン
+              match: office worker
+              item: ja:word:サラリーマン:サラリーマン
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who builds houses?
+          options:
+            - text: 大工
+            - text: 漁師
+            - text: 判事
+            - text: 役者
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「素人」mean?
+          options:
+            - text: someone who is not a professional
+            - text: someone with much experience
+            - text: someone who sells things
+            - text: someone who plays a part
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who looks for a criminal?
+          options:
+            - text: 講師
+            - text: 捜査官
+            - text: 坊さん
+            - text: コック
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 面接
+              match: interview (for a job)
+              item: ja:word:面接:めんせつ
+            - term: 起床
+              match: getting up
+              item: ja:word:起床:きしょう
+            - term: 重役
+              match: executive
+              item: ja:word:重役:じゅうやく
+            - term: 就任
+              match: taking up a post
+              item: ja:word:就任:しゅうにん
+            - term: 入社
+              match: joining a company
+              item: ja:word:入社:にゅうしゃ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They are a veteran of thirty years. (use ベテラン)
+          before: 彼は三十年の
+          after: だ。
+          accept:
+            - text: ベテラン
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I got the papers at the city office.
+          before: ''
+          after: で書類をもらった。
+          accept:
+            - text: 役所
+            - text: やくしょ
+            - text: 市役所
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As a parent, I am worried.
+          before: 親
+          after: 心配だ。
+          accept:
+            - text: としては
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 目上
+              match: one's superiors
+              item: ja:word:目上:めうえ
+            - term: 目下
+              match: one's juniors
+              item: ja:word:目下:めした
+            - term: 後輩
+              match: junior (at work, school)
+              item: ja:word:後輩:こうはい
+            - term: 引っ越し
+              match: moving house
+              item: ja:word:引っ越し:ひっこし
+            - term: 打ち合わせ
+              match: planning meeting
+              item: ja:word:打ち合わせ:うちあわせ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They became president at only thirty.
+          before: 三十歳
+          after: 社長になった。
+          accept:
+            - text: にして
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Of course I am tired.
+          before: ''
+          after: 疲れた。
+          accept:
+            - text: さすがに
+            - text: 流石に
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名刺
+              match: business card
+              item: ja:word:名刺:めいし
+            - term: 能率
+              match: efficiency
+              item: ja:word:能率:のうりつ
+            - term: 役目
+              match: duty, role
+              item: ja:word:役目:やくめ
+            - term: 務める
+              match: to serve as
+              item: ja:word:務める:つとめる
+            - term: 本部
+              match: headquarters
+              item: ja:word:本部:ほんぶ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My uncle is a fisherman.
+          answer:
+            text: おじは漁師をしている。
+            tiles:
+              - surface: おじ
+                base: おじ
+                reading: おじ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 漁師
+                base: 漁師
+                reading: りょうし
+                item: ja:word:漁師:りょうし
+              - surface: を
+                base: を
+                reading: を
+              - surface: している
+                base: する
+                reading: している
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “cook” (at a restaurant)?
+          answerLanguage: target
+          accept:
+            - text: コック

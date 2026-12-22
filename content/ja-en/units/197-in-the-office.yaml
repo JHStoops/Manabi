@@ -1,0 +1,1144 @@
+# N2 unit 25 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:in-the-office
+section: ja-en:n2-2
+title: In the office
+status: published
+lessons:
+  - key: ja-en:n2:in-the-office:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:手帳:てちょう
+      - ja:word:便箋:びんせん
+      - ja:word:文房具:ぶんぼうぐ
+      - ja:word:物差し:ものさし
+      - ja:word:定規:じょうぎ
+      - ja:word:資料:しりょう
+      - ja:word:はがす:はがす
+      - ja:word:糊:のり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名所
+              match: famous place
+              item: ja:word:名所:めいしょ
+            - term: 名物
+              match: local specialty
+              item: ja:word:名物:めいぶつ
+            - term: 温泉
+              match: hot spring
+              item: ja:word:温泉:おんせん
+            - term: スケジュール
+              match: schedule
+              item: ja:word:スケジュール:スケジュール
+            - term: 日程
+              match: program, dates
+              item: ja:word:日程:にってい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 入れ物
+              match: container, case
+              item: ja:word:入れ物:いれもの
+            - term: 国籍
+              match: nationality
+              item: ja:word:国籍:こくせき
+            - term: 税関
+              match: customs
+              item: ja:word:税関:ぜいかん
+            - term: 為替
+              match: money order, exchange
+              item: ja:word:為替:かわせ
+            - term: 通貨
+              match: currency
+              item: ja:word:通貨:つうか
+  - key: ja-en:n2:in-the-office:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:複写:ふくしゃ
+      - ja:word:プリント:プリント
+      - ja:word:録音:ろくおん
+      - ja:word:書き取り:かきとり
+      - ja:word:下書き:したがき
+      - ja:word:清書:せいしょ
+      - ja:word:原稿:げんこう
+      - ja:word:内線:ないせん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 遠足
+              match: school trip
+              item: ja:word:遠足:えんそく
+            - term: 泊める
+              match: to give a bed for the night
+              item: ja:word:泊める:とめる
+            - term: ロビー
+              match: lobby
+              item: ja:word:ロビー:ロビー
+            - term: 貸し出し
+              match: lending
+              item: ja:word:貸し出し:かしだし
+            - term: 発つ
+              match: to depart
+              item: ja:word:発つ:たつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 通訳
+              match: interpreter
+              item: ja:word:通訳:つうやく
+            - term: 来日
+              match: coming to Japan
+              item: ja:word:来日:らいにち
+            - term: 西暦
+              match: Western calendar
+              item: ja:word:西暦:せいれき
+            - term: ハンドル
+              match: steering wheel, handle
+              item: ja:word:ハンドル:ハンドル
+            - term: タイヤ
+              match: tire
+              item: ja:word:タイヤ:タイヤ
+  - key: ja-en:n2:in-the-office:ta-ue-de
+    type: grammar
+    title: 'After doing: た上で'
+    status: published
+    items:
+      - ja:grammar:ta-ue-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will answer after I have talked with my family.”?
+          options:
+            - text: 家族と相談する上に、返事をします。
+            - text: 家族と相談した上で、返事をします。
+            - text: 家族と相談して上で、返事をします。
+            - text: 家族と相談の上が、返事をします。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please sign after you have read it carefully.”?
+          options:
+            - text: よく読む上は、サインしてください。
+            - text: よく読んで上で、サインしてください。
+            - text: よく読んだ上で、サインしてください。
+            - text: よく読み上で、サインしてください。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We will decide after we have looked at the papers.”?
+          options:
+            - text: 資料を見る上に、決めます。
+            - text: 資料を見て上で、決めます。
+            - text: 資料が見た上は、決めます。
+            - text: 資料を見た上で、決めます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「確かめた上で、お知らせします。」mean?
+          options:
+            - text: I will check after I let you know.
+            - text: I let you know without checking.
+            - text: I will let you know after I have checked.
+            - text: I will check it on the top floor.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「実際に会った上で決めたい。」mean?
+          options:
+            - text: I decided to meet them.
+            - text: I want to meet them after I decide.
+            - text: I met them, but I could not decide.
+            - text: I want to decide after I have actually met them.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「全部分かった上で、賛成した。」mean?
+          options:
+            - text: They agreed because they knew nothing.
+            - text: They understood it after they agreed.
+            - text: They did not agree, although they knew everything.
+            - text: They agreed, knowing everything.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does た上で say about the first action?
+          options:
+            - text: It happens by chance.
+            - text: It never happens.
+            - text: It is a needed step before the second.
+            - text: It is the result of the second.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is the simpler everyday way?
+          options:
+            - text: ながら
+            - text: てから
+            - text: たり
+            - text: ても
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes before 上で with a noun, as in 相談?
+          options:
+            - text: な
+            - text: の
+            - text: を
+            - text: だ
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A customer wants to buy a house at once. You want them to see it first. What do you say?
+          options:
+            - text: 家をご覧になる前に、決めてください。
+            - text: 家をご覧になった上で、決めてください。
+            - text: 家をご覧にならないで、決めてください。
+            - text: 家をご覧になったのに、決めてください。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will buy it after I have compared the prices. (use 比べる)
+          before: ねだんを
+          after: 上で、買います。
+          accept:
+            - text: 比べた
+            - text: くらべた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will decide after I have asked the doctor. (use 聞く)
+          before: 医者に
+          after: 上で決めます。
+          accept:
+            - text: 聞いた
+            - text: きいた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please come after you have called. (use 電話する)
+          before: ''
+          after: 上で、来てください。
+          accept:
+            - text: 電話した
+            - text: でんわした
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I chose this after thinking it over well.
+          before: よく考えた
+          after: 、これを選んだ。
+          accept:
+            - text: 上で
+            - text: うえで
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They got married after talking with their parents. (use 相談)
+          before: 両親と相談
+          after: で、結婚した。
+          accept:
+            - text: の上
+            - text: した上
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please write your name after you have checked the contents. (use 確認する)
+          before: 内容を
+          after: 上で、名前を書いてください。
+          accept:
+            - text: 確認した
+            - text: かくにんした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I will say yes after I have seen the room. (use 見る)
+          before: 部屋を
+          after: 上で、返事をします。
+          accept:
+            - text: 見た
+            - text: みた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We will meet after we have fixed the day. (use 決める)
+          before: 日を
+          after: 上で会いましょう。
+          accept:
+            - text: 決めた
+            - text: きめた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will buy it after I have tried it.
+          answer:
+            text: 試した上で買います。
+            tiles:
+              - surface: 試した
+                base: 試す
+                reading: ためした
+                item: ja:word:試す:ためす
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 買います
+                base: 買う
+                reading: かいます
+                item: ja:word:買う:かう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will answer after I have read the letter.
+          answer:
+            text: 手紙を読んだ上で返事をします。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んだ
+                base: 読む
+                reading: よんだ
+                item: ja:word:読む:よむ
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 返事
+                base: 返事
+                reading: へんじ
+                item: ja:word:返事:へんじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We will start after we have made a plan.
+          answer:
+            text: 計画を立てた上で始めます。
+            tiles:
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 立てた
+                base: 立てる
+                reading: たてた
+                item: ja:word:立てる:たてる
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 始めます
+                base: 始める
+                reading: はじめます
+                item: ja:word:始める:はじめる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will decide after I have talked with my wife.
+          answer:
+            text: 妻と相談した上で決めます。
+            tiles:
+              - surface: 妻
+                base: 妻
+                reading: つま
+                item: ja:word:妻:つま
+              - surface: と
+                base: と
+                reading: と
+              - surface: 相談した
+                base: 相談する
+                reading: そうだんした
+                item: ja:word:相談:そうだん
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 決めます
+                base: 決める
+                reading: きめます
+                item: ja:word:決める:きめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please come after you have asked your boss.
+          answer:
+            text: 社長に聞いた上で来てください。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 聞いた
+                base: 聞く
+                reading: きいた
+                item: ja:word:聞く:きく
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:in-the-office:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:締め切り:しめきり
+      - ja:word:締め切る:しめきる
+      - ja:word:問い合わせ:といあわせ
+      - ja:word:通知:つうち
+      - ja:word:至急:しきゅう
+      - ja:word:仕上がる:しあがる
+      - ja:word:書留:かきとめ
+      - ja:word:記号:きごう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出迎え
+              match: meeting (an arrival)
+              item: ja:word:出迎え:でむかえ
+            - term: 出迎える
+              match: to go to meet
+              item: ja:word:出迎える:でむかえる
+            - term: 見送る
+              match: to see off
+              item: ja:word:見送る:みおくる
+            - term: お出かけ
+              match: going out
+              item: ja:word:お出かけ:おでかけ
+            - term: ロッカー
+              match: locker
+              item: ja:word:ロッカー:ロッカー
+  - key: ja-en:n2:in-the-office:kanji-1
+    type: kanji
+    title: Kanji 州 録 複 炭 帽
+    status: published
+    items:
+      - ja:kanji:州
+      - ja:kanji:録
+      - ja:kanji:複
+      - ja:kanji:炭
+      - ja:kanji:帽
+  - key: ja-en:n2:in-the-office:ue-wa
+    type: grammar
+    title: 'Now that: 上は'
+    status: published
+    items:
+      - ja:grammar:ue-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Now that I have decided, I will do it to the end.”?
+          options:
+            - text: 決めて上は、最後までやる。
+            - text: 決め上は、最後までやる。
+            - text: 決めた上は、最後までやる。
+            - text: 決めた上を、最後までやる。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Now that we have promised, we must keep it.”?
+          options:
+            - text: 約束した上は、守らなければならない。
+            - text: 約束して上は、守らなければならない。
+            - text: 約束な上は、守らなければならない。
+            - text: 約束した上に、守らなくてもいい。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As long as we take part, we want to win.”?
+          options:
+            - text: 試合に出る上は、勝ちたい。
+            - text: 試合に出て上は、勝ちたい。
+            - text: 試合に出上は、勝ちたい。
+            - text: 試合だ上に、勝ちたい。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「こうなった上は、仕方がない。」mean?
+          options:
+            - text: It became like this because of me.
+            - text: It is better than this.
+            - text: It will never come to this.
+            - text: Now that it has come to this, it cannot be helped.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「約束した上は、責任がある。」mean?
+          options:
+            - text: You have no responsibility, although you promised.
+            - text: You promise because someone else is responsible.
+            - text: You can give up if you like.
+            - text: Now that you have promised, you have a responsibility.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「親に知られた上は、話すしかない。」mean?
+          options:
+            - text: My parents do not know, so I will not talk.
+            - text: My parents told me before I knew.
+            - text: I want my parents to know it.
+            - text: Now that my parents know, I can only tell them.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What often follows 上は?
+          options:
+            - text: something that happens by chance
+            - text: thanks
+            - text: a decision or a duty
+            - text: a question about the time
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is 上は different from た上で?
+          options:
+            - text: '上は: after doing it. た上で: because it is so, I must.'
+            - text: '上は: because it is so, I must. た上で: after doing it.'
+            - text: 上は is for things on a table.
+            - text: They mean the same.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means nearly the same and is less formal?
+          options:
+            - text: 決めたとしても
+            - text: 決めたとたん
+            - text: 決めたからには
+            - text: 決めたばかりに
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You have said that you will go. Now you must. What do you say?
+          options:
+            - text: 行くと言ったのに、行きません。
+            - text: 行くと言うなら、行きません。
+            - text: 行くと言ったせいで、行きません。
+            - text: 行くと言った上は、行きます。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Now that I am a student, I must study. (use なる)
+          before: 学生に
+          after: 上は、勉強しなければならない。
+          accept:
+            - text: なった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Now that you have started, do not give up. (use 始める)
+          before: ''
+          after: 上は、あきらめるな。
+          accept:
+            - text: 始めた
+            - text: はじめた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Now that we have lost, we can only go home.
+          before: 負けた
+          after: 、帰るしかない。
+          accept:
+            - text: 上は
+            - text: うえは
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As long as we fight, we must win. (use 戦う)
+          before: ''
+          after: 上は、勝たなければならない。
+          accept:
+            - text: 戦う
+            - text: たたかう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Now that I have said it, I will do it. (use 言う)
+          before: やると
+          after: 上は、やる。
+          accept:
+            - text: 言った
+            - text: いった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Now that you have signed, you must pay. (use サインする)
+          before: ''
+          after: 上は、払わなければならない。
+          accept:
+            - text: サインした
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Now that the deadline is decided, I will hurry. (use 決まる)
+          before: 締め切りが
+          after: 上は、急ぎます。
+          accept:
+            - text: 決まった
+            - text: きまった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Now that you know the truth, please help me. (use 知る)
+          before: 事実を
+          after: 上は、手伝ってください。
+          accept:
+            - text: 知った
+            - text: しった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Now that I have decided, I will not change it.
+          answer:
+            text: 決めた上はもう変えない。
+            tiles:
+              - surface: 決めた
+                base: 決める
+                reading: きめた
+                item: ja:word:決める:きめる
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 変えない
+                base: 変える
+                reading: かえない
+                item: ja:word:変える:かえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Now that I have bought it, I will use it well.
+          answer:
+            text: 買った上は大切に使う。
+            tiles:
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 使う
+                base: 使う
+                reading: つかう
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Now that I have become a parent, I will work.
+          answer:
+            text: 親になった上は働きます。
+            tiles:
+              - surface: 親
+                base: 親
+                reading: おや
+                item: ja:word:親:おや
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 働きます
+                base: 働く
+                reading: はたらきます
+                item: ja:word:働く:はたらく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Now that we have come here, we will go to the top.
+          answer:
+            text: ここまで来た上は頂上まで行く。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 頂上
+                base: 頂上
+                reading: ちょうじょう
+                item: ja:word:頂上:ちょうじょう
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Now that it is broken, I can only buy one.
+          answer:
+            text: 壊れた上は買うしかない。
+            tiles:
+              - surface: 壊れた
+                base: 壊れる
+                reading: こわれた
+                item: ja:word:壊れる:こわれる
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:in-the-office:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:in-the-office:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 職人
+              match: craftsman
+              item: ja:word:職人:しょくにん
+            - term: 大工
+              match: carpenter
+              item: ja:word:大工:だいく
+            - term: 漁師
+              match: fisherman
+              item: ja:word:漁師:りょうし
+            - term: 巡査
+              match: police officer
+              item: ja:word:巡査:じゅんさ
+            - term: 役人
+              match: government official
+              item: ja:word:役人:やくにん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you use to draw a straight line?
+          options:
+            - text: 糊
+            - text: 定規
+            - text: 便箋
+            - text: 手帳
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「締め切りは明日です。」mean?
+          options:
+            - text: The shop is closed tomorrow.
+            - text: It starts tomorrow.
+            - text: It will rain tomorrow.
+            - text: It must be done by tomorrow.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 工員
+              match: factory worker
+              item: ja:word:工員:こういん
+            - term: 判事
+              match: judge
+              item: ja:word:判事:はんじ
+            - term: 役所
+              match: government office
+              item: ja:word:役所:やくしょ
+            - term: コック
+              match: cook
+              item: ja:word:コック:コック
+            - term: ウエートレス
+              match: waitress
+              item: ja:word:ウエートレス:ウエートレス
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one do you write first?
+          options:
+            - text: 清書
+            - text: 下書き
+            - text: 書留
+            - text: 複写
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I wrote it down in my notebook.
+          before: ''
+          after: に書いておいた。
+          accept:
+            - text: 手帳
+            - text: てちょう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ジャーナリスト
+              match: journalist
+              item: ja:word:ジャーナリスト:ジャーナリスト
+            - term: 役者
+              match: actor
+              item: ja:word:役者:やくしゃ
+            - term: 講師
+              match: lecturer
+              item: ja:word:講師:こうし
+            - term: 素人
+              match: amateur
+              item: ja:word:素人:しろうと
+            - term: ベテラン
+              match: veteran, expert
+              item: ja:word:ベテラン:ベテラン
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please copy these documents.
+          before: この
+          after: をコピーしてください。
+          accept:
+            - text: 資料
+            - text: しりょう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will decide after I have seen it. (use 見る)
+          before: ''
+          after: 上で決めます。
+          accept:
+            - text: 見た
+            - text: みた
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 応接
+              match: receiving visitors
+              item: ja:word:応接:おうせつ
+            - term: 領事
+              match: consul
+              item: ja:word:領事:りょうじ
+            - term: 武士
+              match: samurai
+              item: ja:word:武士:ぶし
+            - term: 兵隊
+              match: soldier
+              item: ja:word:兵隊:へいたい
+            - term: ギャング
+              match: gang
+              item: ja:word:ギャング:ギャング
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Now that I have decided, I will do it.
+          before: 決めた
+          after: 、やる。
+          accept:
+            - text: 上は
+            - text: うえは
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I put the photo on with glue.
+          answer:
+            text: 糊で写真をはった。
+            tiles:
+              - surface: 糊
+                base: 糊
+                reading: のり
+                item: ja:word:糊:のり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: はった
+                base: はる
+                reading: はった
+                item: ja:word:はる:はる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 坊さん
+              match: Buddhist priest
+              item: ja:word:坊さん:ぼうさん
+            - term: 捜査官
+              match: investigator
+              item: ja:word:捜査官:そうさかん
+            - term: お手伝いさん
+              match: housekeeper
+              item: ja:word:お手伝いさん:おてつだいさん
+            - term: 応対
+              match: dealing with people
+              item: ja:word:応対:おうたい
+            - term: 出勤
+              match: going to work
+              item: ja:word:出勤:しゅっきん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please contact me urgently.
+          answer:
+            text: 至急連絡してください。
+            tiles:
+              - surface: 至急
+                base: 至急
+                reading: しきゅう
+                item: ja:word:至急:しきゅう
+              - surface: 連絡して
+                base: 連絡する
+                reading: れんらくして
+                item: ja:word:連絡:れんらく
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “stationery”?
+          answerLanguage: target
+          accept:
+            - text: 文房具
+            - text: ぶんぼうぐ

@@ -1,0 +1,1214 @@
+# N2 unit 32 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:read-all-about-it
+section: ja-en:n2-2
+title: Read all about it
+status: published
+lessons:
+  - key: ja-en:n2:read-all-about-it:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:夕刊:ゆうかん
+      - ja:word:社説:しゃせつ
+      - ja:word:インタビュー:インタビュー
+      - ja:word:投書:とうしょ
+      - ja:word:評論:ひょうろん
+      - ja:word:要旨:ようし
+      - ja:word:解説:かいせつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 農村
+              match: farming village
+              item: ja:word:農村:のうそん
+            - term: 農産物
+              match: farm products
+              item: ja:word:農産物:のうさんぶつ
+            - term: 農薬
+              match: farm chemicals
+              item: ja:word:農薬:のうやく
+            - term: 牧場
+              match: ranch
+              item: ja:word:牧場:ぼくじょう
+            - term: 牧畜
+              match: raising cattle
+              item: ja:word:牧畜:ぼくちく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 実る
+              match: to bear fruit
+              item: ja:word:実る:みのる
+            - term: 果実
+              match: fruit (formal)
+              item: ja:word:果実:かじつ
+            - term: 枯れる
+              match: to wither
+              item: ja:word:枯れる:かれる
+            - term: 蓄える
+              match: to store up
+              item: ja:word:蓄える:たくわえる
+            - term: 貯蔵
+              match: storage
+              item: ja:word:貯蔵:ちょぞう
+  - key: ja-en:n2:read-all-about-it:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:募集:ぼしゅう
+      - ja:word:宣伝:せんでん
+      - ja:word:ポスター:ポスター
+      - ja:word:看板:かんばん
+      - ja:word:アンテナ:アンテナ
+      - ja:word:電波:でんぱ
+      - ja:word:写る:うつる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 漁業
+              match: fishing industry
+              item: ja:word:漁業:ぎょぎょう
+            - term: 水産
+              match: marine products
+              item: ja:word:水産:すいさん
+            - term: 放る
+              match: to throw
+              item: ja:word:放る:ほうる
+            - term: 耕す
+              match: to plow
+              item: ja:word:耕す:たがやす
+            - term: 耕地
+              match: farmland
+              item: ja:word:耕地:こうち
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飢える
+              match: to starve
+              item: ja:word:飢える:うえる
+            - term: 増やす
+              match: to increase (something)
+              item: ja:word:増やす:ふやす
+            - term: 製作
+              match: making, manufacture
+              item: ja:word:製作:せいさく
+            - term: 部品
+              match: parts
+              item: ja:word:部品:ぶひん
+            - term: 原料
+              match: raw materials
+              item: ja:word:原料:げんりょう
+  - key: ja-en:n2:read-all-about-it:to-sareru
+    type: grammar
+    title: 'Is considered to be: とされている'
+    status: published
+    items:
+      - ja:grammar:to-sareru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This food is considered to be good for the body.”?
+          options:
+            - text: この食べ物は体にいいをされている。
+            - text: この食べ物は体にいいとされている。
+            - text: この食べ物は体にいいにされている。
+            - text: この食べ物は体によくてされている。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This temple is said to be the oldest in Japan.”?
+          options:
+            - text: この寺は日本で一番古いとされる。
+            - text: この寺は日本で一番古くとされる。
+            - text: この寺は日本で一番古いがされる。
+            - text: この寺は日本で一番古さをされる。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Four is considered to be a bad number.”?
+          options:
+            - text: 四は悪い数をされている。
+            - text: 四は悪い数だとされている。
+            - text: 四は悪い数でされている。
+            - text: 四は悪い数にさせている。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼が犯人だとされている。」mean?
+          options:
+            - text: They caught the criminal.
+            - text: They are considered to be the criminal.
+            - text: They are looking for the criminal.
+            - text: They want to be a criminal.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この絵は十六世紀のものとされる。」mean?
+          options:
+            - text: This picture took sixteen years.
+            - text: This picture is held to be from the sixteenth century.
+            - text: This picture was made by sixteen people.
+            - text: This picture will be sold in the sixteenth shop.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「安全だとされていた薬」mean?
+          options:
+            - text: a drug that is safe for everyone
+            - text: a drug that must be kept in a safe place
+            - text: a drug that was thought to be safe
+            - text: a drug that no one thought was safe
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Whose view is it?
+          options:
+            - text: that of society, experts or tradition
+            - text: only that of the speaker
+            - text: that of one child
+            - text: that of the listener
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before とされている?
+          options:
+            - text: the て-form
+            - text: the plain form
+            - text: the ます-stem
+            - text: a noun with を
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where do you often see it?
+          options:
+            - text: in talk between small children
+            - text: on a menu
+            - text: in the news and in textbooks
+            - text: in a love song
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one has a similar meaning?
+          options:
+            - text: としている間に
+            - text: と考えられている
+            - text: とは限らない
+            - text: とみえて
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Water is considered to be important for health. (use 大切)
+          before: 水は健康に
+          after: とされている。
+          accept:
+            - text: 大切だ
+            - text: たいせつだ
+            - text: 大切
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is considered to be their finest work. (use 名作)
+          before: これは彼の一番の
+          after: とされている。
+          accept:
+            - text: 名作だ
+            - text: めいさくだ
+            - text: 名作
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is held that they were born in this village. (use 生まれる)
+          before: 彼はこの村で
+          after: とされている。
+          accept:
+            - text: 生まれた
+            - text: うまれた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Smoking is considered to be bad for the body.
+          before: たばこは体に悪い
+          after: いる。
+          accept:
+            - text: とされて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A cat of this color is considered to bring luck. (use 運ぶ)
+          before: この色の猫は幸せを
+          after: とされている。
+          accept:
+            - text: 運ぶ
+            - text: はこぶ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was believed to be impossible. (use 無理)
+          before: それは
+          after: とされていた。
+          accept:
+            - text: 無理だ
+            - text: むりだ
+            - text: 無理
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The cause is considered to be a cigarette. (use たばこ)
+          before: 原因は
+          after: とされている。
+          accept:
+            - text: たばこ
+            - text: たばこだ
+            - text: タバコ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Red is considered to be the color of joy.
+          before: 赤は喜びの色だと
+          after: 。
+          accept:
+            - text: されている
+            - text: される
+            - text: されています
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This plant is considered to be a medicine.
+          answer:
+            text: この植物は薬だとされている。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 植物
+                base: 植物
+                reading: しょくぶつ
+                item: ja:word:植物:しょくぶつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: されている
+                base: する
+                reading: されている
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They are considered to be a great scientist.
+          answer:
+            text: 彼は偉い学者だとされている。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 偉い
+                base: 偉い
+                reading: えらい
+                item: ja:word:偉い:えらい
+              - surface: 学者
+                base: 学者
+                reading: がくしゃ
+                item: ja:word:学者:がくしゃ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: されている
+                base: する
+                reading: されている
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The number seven is considered to be good.
+          answer:
+            text: 七はいい数だとされている。
+            tiles:
+              - surface: 七
+                base: 七
+                reading: なな
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 数
+                base: 数
+                reading: かず
+                item: ja:word:数:かず
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: されている
+                base: する
+                reading: されている
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is considered to be difficult to win.
+          answer:
+            text: 勝つのは難しいとされている。
+            tiles:
+              - surface: 勝つ
+                base: 勝つ
+                reading: かつ
+                item: ja:word:勝つ:かつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: と
+                base: と
+                reading: と
+              - surface: されている
+                base: する
+                reading: されている
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The story is held to be true.
+          answer:
+            text: その話は本当だとされている。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本当
+                base: 本当
+                reading: ほんとう
+                item: ja:word:ほんとう:ほんとう
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: されている
+                base: する
+                reading: されている
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:read-all-about-it:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:公表:こうひょう
+      - ja:word:反映:はんえい
+      - ja:word:欄:らん
+      - ja:word:テーマ:テーマ
+      - ja:word:載る:のる
+      - ja:word:載せる:のせる
+      - ja:word:学会:がっかい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 田植え
+              match: rice planting
+              item: ja:word:田植え:たうえ
+            - term: 田んぼ
+              match: rice field
+              item: ja:word:田んぼ:たんぼ
+            - term: 植木
+              match: garden plant
+              item: ja:word:植木:うえき
+            - term: 養分
+              match: nourishment
+              item: ja:word:養分:ようぶん
+            - term: 粒
+              match: grain, drop
+              item: ja:word:粒:つぶ
+  - key: ja-en:n2:read-all-about-it:kanji-1
+    type: kanji
+    title: Kanji 募 刊 波 板 皿
+    status: published
+    items:
+      - ja:kanji:募
+      - ja:kanji:刊
+      - ja:kanji:波
+      - ja:kanji:板
+      - ja:kanji:皿
+  - key: ja-en:n2:read-all-about-it:to-iu-koto-wa
+    type: grammar
+    title: 'The fact that ... means: ということは'
+    status: published
+    items:
+      - ja:grammar:to-iu-koto-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The light is on. That means that someone is there.”?
+          options:
+            - text: 電気がついているということは、誰かいるのだ。
+            - text: 電気がついているというのに、誰かいるのだ。
+            - text: 電気がついているというより、誰かいるのだ。
+            - text: 電気がついてということは、誰かいるのだ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If they do not call, it means that all is well.”?
+          options:
+            - text: 電話がなくということは、無事だということだ。
+            - text: 電話がないということは、無事だということだ。
+            - text: 電話がないというものか、無事だということだ。
+            - text: 電話がないとはいえ、無事だということだ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “To be free means to have responsibility.”?
+          options:
+            - text: 自由をということは、責任があるということだ。
+            - text: 自由だということは、責任があるということだ。
+            - text: 自由でということは、責任があるということだ。
+            - text: 自由のくせに、責任があるということだ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一人で住むということは、自由だが寂しい。」mean?
+          options:
+            - text: I live alone because I am free.
+            - text: It is lonely not to live alone.
+            - text: Living alone is free, but lonely.
+            - text: People say that I live alone.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ということは、明日は休みですね。」mean at the start of a sentence?
+          options:
+            - text: So that means that tomorrow is a day off, right?
+            - text: But tomorrow is a day off, right?
+            - text: By the way, is tomorrow a day off?
+            - text: Who said that tomorrow is a day off?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「返事がないということは、だめなのだろう。」mean?
+          options:
+            - text: No answer probably means no.
+            - text: There is no answer, because it is no use to ask.
+            - text: They answered no.
+            - text: It is bad not to answer.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the speaker do with ということは?
+          options:
+            - text: tells what someone said
+            - text: asks for help
+            - text: takes a fact and says what it means
+            - text: makes an excuse
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before ということは?
+          options:
+            - text: the て-form
+            - text: the plain form
+            - text: the ます-stem
+            - text: a noun with の
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which phrase often comes at the end?
+          options:
+            - text: てください
+            - text: ましょう
+            - text: つもりだ
+            - text: ということだ or のだろう
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend's car is gone. You think that they are out. What do you say?
+          options:
+            - text: 車がないということは、出かけたのだろう。
+            - text: 車がないくせに、出かけたのだろう。
+            - text: 車がないまま、出かけるだろう。
+            - text: 車がないように、出かけたのだろう。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: To live means to change. (use 変わる)
+          before: 生きるということは、
+          after: ということだ。
+          accept:
+            - text: 変わる
+            - text: かわる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are laughing, which means that it went well.
+          before: 笑っている
+          after: 、うまくいったのだ。
+          accept:
+            - text: ということは
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: To be a parent is hard. (use 親になる)
+          before: ''
+          after: ということは、大変なことだ。
+          accept:
+            - text: 親になる
+            - text: おやになる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is cheap, which means that there is some reason. (use 安い)
+          before: ''
+          after: ということは、何か理由があるのだろう。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You know it, which means that you were there. (use 知っている)
+          before: それを
+          after: ということは、そこにいたのだ。
+          accept:
+            - text: 知っている
+            - text: しっている
+            - text: 知ってる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: So that means that you will not come, right?
+          before: という
+          after: 、来ないんですね。
+          accept:
+            - text: ことは
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The shop is closed, which means that today is Monday. (use 閉まる)
+          before: 店が
+          after: ということは、今日は月曜日だ。
+          accept:
+            - text: 閉まっている
+            - text: しまっている
+            - text: 閉まってる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: To learn a language means to learn a culture. (use 学ぶ)
+          before: 言葉を
+          after: ということは、文化を学ぶということだ。
+          accept:
+            - text: 学ぶ
+            - text: まなぶ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is smoke, which means that there is a fire.
+          answer:
+            text: 煙が出ているということは火事だ。
+            tiles:
+              - surface: 煙
+                base: 煙
+                reading: けむり
+                item: ja:word:煙:けむり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 出ている
+                base: 出る
+                reading: でている
+                item: ja:word:出る:でる
+              - surface: という
+                base: という
+                reading: という
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 火事
+                base: 火事
+                reading: かじ
+                item: ja:word:火事:かじ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They are not here, which means that they went home.
+          answer:
+            text: いないということは帰ったのだ。
+            tiles:
+              - surface: いない
+                base: いる
+                reading: いない
+                item: ja:word:居る:いる
+              - surface: という
+                base: という
+                reading: という
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 帰った
+                base: 帰る
+                reading: かえった
+                item: ja:word:帰る:かえる
+              - surface: のだ
+                base: の
+                reading: のだ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: To work means to help people.
+          answer:
+            text: 働くということは人を助けることだ。
+            tiles:
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: という
+                base: という
+                reading: という
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 助ける
+                base: 助ける
+                reading: たすける
+                item: ja:word:助ける:たすける
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There are no shoes, which means that no one is home.
+          answer:
+            text: 靴がないということは留守だ。
+            tiles:
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+              - surface: という
+                base: という
+                reading: という
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 留守
+                base: 留守
+                reading: るす
+                item: ja:word:留守:るす
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: To love is to believe.
+          answer:
+            text: 愛するということは信じるということだ。
+            tiles:
+              - surface: 愛する
+                base: 愛する
+                reading: あいする
+                item: ja:word:愛する:あいする
+              - surface: という
+                base: という
+                reading: という
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 信じる
+                base: 信じる
+                reading: しんじる
+                item: ja:word:信じる:しんじる
+              - surface: という
+                base: という
+                reading: という
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:read-all-about-it:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:read-all-about-it:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 書籍
+              match: books
+              item: ja:word:書籍:しょせき
+            - term: 全集
+              match: complete works
+              item: ja:word:全集:ぜんしゅう
+            - term: 図鑑
+              match: illustrated guide
+              item: ja:word:図鑑:ずかん
+            - term: 百科事典
+              match: encyclopedia
+              item: ja:word:百科事典:ひゃっかじてん
+            - term: 文献
+              match: literature, written sources
+              item: ja:word:文献:ぶんけん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What comes in the evening, with the news?
+          options:
+            - text: 看板
+            - text: 投書
+            - text: 要旨
+            - text: 夕刊
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「アルバイトを募集しています。」mean?
+          options:
+            - text: We have no part-time work.
+            - text: Part-time workers are on a trip.
+            - text: We are looking for part-time workers.
+            - text: We pay part-time workers well.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 随筆
+              match: essay
+              item: ja:word:随筆:ずいひつ
+            - term: 短編
+              match: short story
+              item: ja:word:短編:たんぺん
+            - term: 著す
+              match: to write (a book)
+              item: ja:word:著す:あらわす
+            - term: 文芸
+              match: literary arts
+              item: ja:word:文芸:ぶんげい
+            - term: 作者
+              match: author
+              item: ja:word:作者:さくしゃ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is a 社説?
+          options:
+            - text: a letter from a reader
+            - text: a poster
+            - text: a photo
+            - text: what a newspaper itself thinks
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a poster on the wall.
+          before: 壁に
+          after: がはってある。
+          accept:
+            - text: ポスター
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 筆者
+              match: writer (of this text)
+              item: ja:word:筆者:ひっしゃ
+            - term: 執筆
+              match: writing (as work)
+              item: ja:word:執筆:しっぴつ
+            - term: 編集
+              match: editing
+              item: ja:word:編集:へんしゅう
+            - term: 表紙
+              match: cover (of a book)
+              item: ja:word:表紙:ひょうし
+            - term: 目次
+              match: table of contents
+              item: ja:word:目次:もくじ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My photo appeared in the paper. (use 載る)
+          before: 私の写真が新聞に
+          after: 。
+          accept:
+            - text: 載った
+            - text: のった
+            - text: 載りました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is considered to be true.
+          before: これは本当だと
+          after: 。
+          accept:
+            - text: されている
+            - text: される
+            - text: されています
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冊子
+              match: booklet
+              item: ja:word:冊子:さっし
+            - term: 瓶詰
+              match: bottled goods
+              item: ja:word:瓶詰:びんづめ
+            - term: 索引
+              match: index
+              item: ja:word:索引:さくいん
+            - term: 見出し
+              match: headline
+              item: ja:word:見出し:みだし
+            - term: 活字
+              match: printed type
+              item: ja:word:活字:かつじ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is no answer, which means no.
+          before: 返事がない
+          after: 、だめなのだ。
+          accept:
+            - text: ということは
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They answered an interview on television.
+          answer:
+            text: 彼はテレビのインタビューに答えた。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: テレビ
+                base: テレビ
+                reading: てれび
+                item: ja:word:テレビ:テレビ
+              - surface: の
+                base: の
+                reading: の
+              - surface: インタビュー
+                base: インタビュー
+                reading: いんたびゅー
+                item: ja:word:インタビュー:インタビュー
+              - surface: に
+                base: に
+                reading: に
+              - surface: 答えた
+                base: 答える
+                reading: こたえた
+                item: ja:word:答える:こたえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 題名
+              match: title
+              item: ja:word:題名:だいめい
+            - term: 名作
+              match: fine work, classic
+              item: ja:word:名作:めいさく
+            - term: 傑作
+              match: masterpiece
+              item: ja:word:傑作:けっさく
+            - term: 古典
+              match: the classics
+              item: ja:word:古典:こてん
+            - term: シリーズ
+              match: series
+              item: ja:word:シリーズ:シリーズ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: What is the theme of your talk?
+          answer:
+            text: 話のテーマは何ですか。
+            tiles:
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: の
+                base: の
+                reading: の
+              - surface: テーマ
+                base: テーマ
+                reading: てーま
+                item: ja:word:テーマ:テーマ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “signboard”?
+          answerLanguage: target
+          accept:
+            - text: 看板
+            - text: かんばん

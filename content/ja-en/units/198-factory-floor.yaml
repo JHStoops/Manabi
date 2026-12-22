@@ -1,0 +1,1160 @@
+# N2 unit 26 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:factory-floor
+section: ja-en:n2-2
+title: On the factory floor
+status: published
+lessons:
+  - key: ja-en:n2:factory-floor:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:製作:せいさく
+      - ja:word:部品:ぶひん
+      - ja:word:原料:げんりょう
+      - ja:word:工芸:こうげい
+      - ja:word:組み立てる:くみたてる
+      - ja:word:歯車:はぐるま
+      - ja:word:ばね:ばね
+      - ja:word:木材:もくざい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 商店
+              match: shop, store
+              item: ja:word:商店:しょうてん
+            - term: 書店
+              match: bookstore
+              item: ja:word:書店:しょてん
+            - term: 売店
+              match: stand, kiosk
+              item: ja:word:売店:ばいてん
+            - term: ショップ
+              match: shop (borrowed word)
+              item: ja:word:ショップ:ショップ
+            - term: 商社
+              match: trading company
+              item: ja:word:商社:しょうしゃ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 定価
+              match: fixed price
+              item: ja:word:定価:ていか
+            - term: 割引
+              match: discount
+              item: ja:word:割引:わりびき
+            - term: 送料
+              match: postage
+              item: ja:word:送料:そうりょう
+            - term: 有料
+              match: not free, charged
+              item: ja:word:有料:ゆうりょう
+            - term: フリー
+              match: free
+              item: ja:word:フリー:フリー
+  - key: ja-en:n2:factory-floor:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:針金:はりがね
+      - ja:word:ねじ:ねじ
+      - ja:word:くぎ:くぎ
+      - ja:word:ペンチ:ペンチ
+      - ja:word:のこぎり:のこぎり
+      - ja:word:梯子:はしご
+      - ja:word:綱:つな
+      - ja:word:腰かけ:こしかけ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 酒場
+              match: bar, pub
+              item: ja:word:酒場:さかば
+            - term: パターン
+              match: pattern
+              item: ja:word:パターン:パターン
+            - term: 定員
+              match: capacity, fixed number of people
+              item: ja:word:定員:ていいん
+            - term: 売買
+              match: buying and selling
+              item: ja:word:売買:ばいばい
+            - term: 売り切れ
+              match: sold out
+              item: ja:word:売り切れ:うりきれ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 第一
+              match: first, most important
+              item: ja:word:第一:だいいち
+            - term: 賞品
+              match: prize (thing)
+              item: ja:word:賞品:しょうひん
+            - term: 名所
+              match: famous place
+              item: ja:word:名所:めいしょ
+            - term: 名物
+              match: local specialty
+              item: ja:word:名物:めいぶつ
+            - term: 温泉
+              match: hot spring
+              item: ja:word:温泉:おんせん
+  - key: ja-en:n2:factory-floor:kara-naru
+    type: grammar
+    title: 'Consist of: から成る'
+    status: published
+    items:
+      - ja:grammar:kara-naru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Water is made up of oxygen and hydrogen.”?
+          options:
+            - text: 水は酸素と水素から成る。
+            - text: 水は酸素と水素を成る。
+            - text: 水は酸素と水素が成る。
+            - text: 水は酸素と水素まで成る。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This book consists of ten chapters.”?
+          options:
+            - text: この本は十章を成っている。
+            - text: この本は十章が成っている。
+            - text: この本は十章から成っている。
+            - text: この本は十章に成っていく。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The team is made up of five people.”?
+          options:
+            - text: チームは五人から成る。
+            - text: チームは五人へ成る。
+            - text: チームは五人で成るを。
+            - text: チームは五人の成る。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「日本は四つの大きな島から成る。」mean?
+          options:
+            - text: Japan is far from four large islands.
+            - text: Japan has four small islands.
+            - text: Japan is made up of four large islands.
+            - text: Japan became an island four times.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「三つの部分から成る試験」mean?
+          options:
+            - text: a test that takes three hours
+            - text: a test that has three parts
+            - text: three tests in one day
+            - text: a part of the third test
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「委員会は女性五人から成っている。」mean?
+          options:
+            - text: Five women left the committee.
+            - text: The committee chose five women.
+            - text: The committee is for five women.
+            - text: The committee is made up of five women.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes before から成る?
+          options:
+            - text: the parts
+            - text: the whole
+            - text: the maker
+            - text: the place
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: formal, as in textbooks
+            - text: very casual
+            - text: childish
+            - text: rude
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is an everyday way to say it?
+          options:
+            - text: 三つの部分へ行っている
+            - text: 三つの部分でできている
+            - text: 三つの部分を持ってきた
+            - text: 三つの部分になりたい
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is「学生から社長になった」different?
+          options:
+            - text: It says that a president has students.
+            - text: It says that a student became a president.
+            - text: It says that students are parts of a president.
+            - text: It is the same pattern.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This word is made up of two kanji. (use 漢字)
+          before: この言葉は二つの
+          after: から成る。
+          accept:
+            - text: 漢字
+            - text: かんじ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The class consists of thirty students.
+          before: クラスは三十人の学生
+          after: 成る。
+          accept:
+            - text: から
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The machine is made up of many parts. (use 部品)
+          before: 機械は多くの
+          after: から成っている。
+          accept:
+            - text: 部品
+            - text: ぶひん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The family is made up of four people. (use 四人)
+          before: 家族は
+          after: から成る。
+          accept:
+            - text: 四人
+            - text: よにん
+            - text: ４人
+            - text: 4人
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This sentence consists of five words. (use 言葉)
+          before: この文は五つの
+          after: から成る。
+          accept:
+            - text: 言葉
+            - text: ことば
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The course is made up of three classes.
+          before: コースは三つの授業から
+          after: いる。
+          accept:
+            - text: 成って
+            - text: なって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is a group that consists of only young people. (use 若い人)
+          before: ''
+          after: だけから成るグループです。
+          accept:
+            - text: 若い人
+            - text: わかいひと
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The house consists of two buildings. (use 建物)
+          before: 家は二つの
+          after: から成っている。
+          accept:
+            - text: 建物
+            - text: たてもの
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This town is made up of three areas.
+          answer:
+            text: この町は三つの地区から成る。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三つ
+                base: 三つ
+                reading: みっつ
+                item: ja:word:三つ:みっつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 地区
+                base: 地区
+                reading: ちく
+                item: ja:word:地区:ちく
+              - surface: から
+                base: から
+                reading: から
+              - surface: 成る
+                base: 成る
+                reading: なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The group consists of eight people.
+          answer:
+            text: グループは八人から成る。
+            tiles:
+              - surface: グループ
+                base: グループ
+                reading: ぐるーぷ
+                item: ja:word:グループ:グループ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 八人
+                base: 八人
+                reading: はちにん
+              - surface: から
+                base: から
+                reading: から
+              - surface: 成る
+                base: 成る
+                reading: なる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The test is made up of two parts.
+          answer:
+            text: 試験は二つの部分から成る。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 部分
+                base: 部分
+                reading: ぶぶん
+                item: ja:word:部分:ぶぶん
+              - surface: から
+                base: から
+                reading: から
+              - surface: 成る
+                base: 成る
+                reading: なる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This story consists of three books.
+          answer:
+            text: この物語は三冊の本から成る。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 物語
+                base: 物語
+                reading: ものがたり
+                item: ja:word:物語:ものがたり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三冊
+                base: 三冊
+                reading: さんさつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: から
+                base: から
+                reading: から
+              - surface: 成る
+                base: 成る
+                reading: なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The country is made up of many islands.
+          answer:
+            text: その国は多くの島から成っている。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: は
+                base: は
+                reading: は
+              - surface: 多く
+                base: 多く
+                reading: おおく
+                item: ja:word:多く:おおく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: から
+                base: から
+                reading: から
+              - surface: 成っている
+                base: 成る
+                reading: なっている
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:factory-floor:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:鉄砲:てっぽう
+      - ja:word:ゴム:ゴム
+      - ja:word:ビニール:ビニール
+      - ja:word:プラスチック:プラスチック
+      - ja:word:セメント:セメント
+      - ja:word:コンクリート:コンクリート
+      - ja:word:材木:ざいもく
+      - ja:word:刷る:する
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 売り切れる
+              match: to be sold out
+              item: ja:word:売り切れる:うりきれる
+            - term: 売れ行き
+              match: sales, demand
+              item: ja:word:売れ行き:うれゆき
+            - term: 売り上げ
+              match: sales (money)
+              item: ja:word:売り上げ:うりあげ
+            - term: 特売
+              match: special sale
+              item: ja:word:特売:とくばい
+            - term: 発売
+              match: going on sale
+              item: ja:word:発売:はつばい
+  - key: ja-en:n2:factory-floor:kanji-1
+    type: kanji
+    title: Kanji 額 針 材 芸 腰
+    status: published
+    items:
+      - ja:kanji:額
+      - ja:kanji:針
+      - ja:kanji:材
+      - ja:kanji:芸
+      - ja:kanji:腰
+  - key: ja-en:n2:factory-floor:te-wa
+    type: grammar
+    title: 'Again and again: ては'
+    status: published
+    items:
+      - ja:grammar:te-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They wrote and erased, over and over.”?
+          options:
+            - text: 書くては消し、書くては消した。
+            - text: 書いては消し、書いては消した。
+            - text: 書いたは消し、書いたは消した。
+            - text: 書いても消し、書いても消さない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “All day I ate and slept, ate and slept.”?
+          options:
+            - text: 一日中、食べるは寝、食べるは寝ていた。
+            - text: 一日中、食べながら寝、食べながら寝ていた。
+            - text: 一日中、食べては寝、食べては寝ていた。
+            - text: 一日中、食べても寝ず、食べても寝ない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Every time I make some money, I spend it.”?
+          options:
+            - text: お金をもうけては使ってしまう。
+            - text: お金をもうけるは使ってしまう。
+            - text: お金をもうけたは使ってしまう。
+            - text: お金をもうけずに使ってしまう。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「降ってはやみ、降ってはやむ雨」mean?
+          options:
+            - text: rain that never stops
+            - text: rain that stopped long ago
+            - text: rain that comes once a year
+            - text: rain that keeps starting and stopping
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「転んでは起き、転んでは起きた。」mean?
+          options:
+            - text: They fell and did not get up.
+            - text: They got up before they fell.
+            - text: They fell and got up, again and again.
+            - text: They fell only once.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は休みになっては旅行に出かける。」mean?
+          options:
+            - text: They must not go on a trip on a holiday.
+            - text: They went on a trip without a holiday.
+            - text: Whenever there is a holiday, they go on a trip.
+            - text: They rest after a trip.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ては say here?
+          options:
+            - text: The action is not allowed.
+            - text: The action happened once.
+            - text: The two actions come again and again.
+            - text: The action is a wish.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “must not”?
+          options:
+            - text: 入ってはいけない
+            - text: 書いては消した
+            - text: 食べては寝ていた
+            - text: 降ってはやんだ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is ては in speech?
+          options:
+            - text: ちゃ
+            - text: なきゃ
+            - text: とく
+            - text: てる
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A child makes a paper plane, throws it and makes another. What do you say?
+          options:
+            - text: 作ってから投げなかった。
+            - text: 作ったまま投げない。
+            - text: 作るまで投げている。
+            - text: 作っては投げ、作っては投げている。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I read and forget, again and again. (use 読む)
+          before: ''
+          after: は忘れ、読んでは忘れる。
+          accept:
+            - text: 読んで
+            - text: よんで
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I bought and sold, over and over. (use 買う)
+          before: 買っては売り、
+          after: は売った。
+          accept:
+            - text: 買って
+            - text: かって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They look at the clock and sigh, again and again. (use 見る)
+          before: 時計を
+          after: はため息をついている。
+          accept:
+            - text: 見て
+            - text: みて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I stopped and walked, over and over.
+          before: 止まって
+          after: 歩き、止まっては歩いた。
+          accept:
+            - text: は
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They made it and broke it, over and over. (use 壊す)
+          before: 作っては
+          after: 、作っては壊した。
+          accept:
+            - text: 壊し
+            - text: こわし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They fight and make up, again and again. (use けんかする)
+          before: 二人は
+          after: は仲直りする。
+          accept:
+            - text: けんかして
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I think and write, over and over. (use 考える)
+          before: ''
+          after: は書き、考えては書く。
+          accept:
+            - text: 考えて
+            - text: かんがえて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They go out and come back, over and over. (use 出る)
+          before: ''
+          after: は戻り、出ては戻る。
+          accept:
+            - text: 出て
+            - text: でて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They drink and sing, over and over.
+          answer:
+            text: 飲んでは歌い飲んでは歌う。
+            tiles:
+              - surface: 飲んで
+                base: 飲む
+                reading: のんで
+                item: ja:word:飲む:のむ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 歌い
+                base: 歌う
+                reading: うたい
+                item: ja:word:歌う:うたう
+              - surface: 飲んで
+                base: 飲む
+                reading: のんで
+                item: ja:word:飲む:のむ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 歌う
+                base: 歌う
+                reading: うたう
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The cat sleeps and eats, over and over.
+          answer:
+            text: 猫は寝ては食べ寝ては食べる。
+            tiles:
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 寝て
+                base: 寝る
+                reading: ねて
+                item: ja:word:寝る:ねる
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べ
+                base: 食べる
+                reading: たべ
+                item: ja:word:食べる:たべる
+              - surface: 寝て
+                base: 寝る
+                reading: ねて
+                item: ja:word:寝る:ねる
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べる
+                base: 食べる
+                reading: たべる
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I write letters and throw them away, again and again.
+          answer:
+            text: 手紙を書いては捨てている。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 捨てている
+                base: 捨てる
+                reading: すてている
+                item: ja:word:捨てる:すてる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I drew it and erased it, over and over.
+          answer:
+            text: かいては消しかいては消した。
+            tiles:
+              - surface: かいて
+                base: かく
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 消し
+                base: 消し
+                reading: けし
+              - surface: かいて
+                base: かく
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 消した
+                base: 消す
+                reading: けした
+                item: ja:word:消す:けす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They call and hang up, again and again.
+          answer:
+            text: 電話をかけては切っている。
+            tiles:
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: かけて
+                base: かける
+                reading: かけて
+                item: ja:word:かける:かける
+              - surface: は
+                base: は
+                reading: は
+              - surface: 切っている
+                base: 切る
+                reading: きっている
+                item: ja:word:切る:きる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:factory-floor:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:factory-floor:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手帳
+              match: pocket notebook
+              item: ja:word:手帳:てちょう
+            - term: 便箋
+              match: letter paper
+              item: ja:word:便箋:びんせん
+            - term: 文房具
+              match: stationery
+              item: ja:word:文房具:ぶんぼうぐ
+            - term: 物差し
+              match: ruler
+              item: ja:word:物差し:ものさし
+            - term: 定規
+              match: ruler (for drawing lines)
+              item: ja:word:定規:じょうぎ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you use to cut wood?
+          options:
+            - text: ペンチ
+            - text: 針金
+            - text: 綱
+            - text: のこぎり
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you use to climb up to a roof?
+          options:
+            - text: 歯車
+            - text: ばね
+            - text: 鉄砲
+            - text: 梯子
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 資料
+              match: documents, data
+              item: ja:word:資料:しりょう
+            - term: はがす
+              match: to peel off
+              item: ja:word:はがす:はがす
+            - term: 糊
+              match: glue, paste
+              item: ja:word:糊:のり
+            - term: 複写
+              match: copying
+              item: ja:word:複写:ふくしゃ
+            - term: プリント
+              match: handout
+              item: ja:word:プリント:プリント
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「組み立てる」mean?
+          options:
+            - text: to take something apart
+            - text: to paint something
+            - text: to throw something away
+            - text: to put parts together
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This factory makes car parts.
+          before: この工場は車の
+          after: を作っている。
+          accept:
+            - text: 部品
+            - text: ぶひん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 録音
+              match: sound recording
+              item: ja:word:録音:ろくおん
+            - term: 書き取り
+              match: dictation
+              item: ja:word:書き取り:かきとり
+            - term: 下書き
+              match: rough draft
+              item: ja:word:下書き:したがき
+            - term: 清書
+              match: clean copy
+              item: ja:word:清書:せいしょ
+            - term: 原稿
+              match: manuscript
+              item: ja:word:原稿:げんこう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This toy is made of plastic. (use プラスチック)
+          before: このおもちゃは
+          after: でできている。
+          accept:
+            - text: プラスチック
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The team is made up of nine people.
+          before: チームは九人
+          after: 成る。
+          accept:
+            - text: から
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 内線
+              match: extension (phone)
+              item: ja:word:内線:ないせん
+            - term: 締め切り
+              match: deadline
+              item: ja:word:締め切り:しめきり
+            - term: 締め切る
+              match: to close (applications)
+              item: ja:word:締め切る:しめきる
+            - term: 問い合わせ
+              match: inquiry
+              item: ja:word:問い合わせ:といあわせ
+            - term: 通知
+              match: notice
+              item: ja:word:通知:つうち
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They write and erase, again and again.
+          before: 書いて
+          after: 消している。
+          accept:
+            - text: は
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I hung the picture on a nail.
+          answer:
+            text: くぎに絵をかけた。
+            tiles:
+              - surface: くぎ
+                base: くぎ
+                reading: くぎ
+                item: ja:word:くぎ:くぎ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: を
+                base: を
+                reading: を
+              - surface: かけた
+                base: かける
+                reading: かけた
+                item: ja:word:かける:かける
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 至急
+              match: urgently
+              item: ja:word:至急:しきゅう
+            - term: 仕上がる
+              match: to be finished
+              item: ja:word:仕上がる:しあがる
+            - term: 書留
+              match: registered mail
+              item: ja:word:書留:かきとめ
+            - term: 記号
+              match: symbol
+              item: ja:word:記号:きごう
+            - term: 職人
+              match: craftsman
+              item: ja:word:職人:しょくにん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The walls of the building are concrete.
+          answer:
+            text: 建物の壁はコンクリートだ。
+            tiles:
+              - surface: 建物
+                base: 建物
+                reading: たてもの
+                item: ja:word:建物:たてもの
+              - surface: の
+                base: の
+                reading: の
+              - surface: 壁
+                base: 壁
+                reading: かべ
+                item: ja:word:壁:かべ
+              - surface: は
+                base: は
+                reading: は
+              - surface: コンクリート
+                base: コンクリート
+                reading: こんくりーと
+                item: ja:word:コンクリート:コンクリート
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “rubber”?
+          answerLanguage: target
+          accept:
+            - text: ゴム

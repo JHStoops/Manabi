@@ -1,0 +1,1184 @@
+# N2 unit 20 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:away-from-home
+section: ja-en:n2-2
+title: Away from home
+status: published
+lessons:
+  - key: ja-en:n2:away-from-home:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:名所:めいしょ
+      - ja:word:名物:めいぶつ
+      - ja:word:温泉:おんせん
+      - ja:word:スケジュール:スケジュール
+      - ja:word:日程:にってい
+      - ja:word:遠足:えんそく
+      - ja:word:泊める:とめる
+      - ja:word:ロビー:ロビー
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 昼寝
+              match: nap
+              item: ja:word:昼寝:ひるね
+            - term: 一休み
+              match: short break
+              item: ja:word:一休み:ひとやすみ
+            - term: 休息
+              match: rest
+              item: ja:word:休息:きゅうそく
+            - term: 休養
+              match: rest to get well
+              item: ja:word:休養:きゅうよう
+            - term: 休業
+              match: closing for business
+              item: ja:word:休業:きゅうぎょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さきおととい
+              match: three days ago
+              item: ja:word:さきおととい:さきおととい
+            - term: 祝日
+              match: national holiday
+              item: ja:word:祝日:しゅくじつ
+            - term: 祭日
+              match: holiday, festival day
+              item: ja:word:祭日:さいじつ
+            - term: 前後
+              match: before and after
+              item: ja:word:前後:ぜんご
+            - term: 先程
+              match: a little while ago
+              item: ja:word:先程:さきほど
+  - key: ja-en:n2:away-from-home:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:貸し出し:かしだし
+      - ja:word:発つ:たつ
+      - ja:word:出迎え:でむかえ
+      - ja:word:出迎える:でむかえる
+      - ja:word:見送る:みおくる
+      - ja:word:お出かけ:おでかけ
+      - ja:word:ロッカー:ロッカー
+      - ja:word:入れ物:いれもの
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 定休日
+              match: regular closing day
+              item: ja:word:定休日:ていきゅうび
+            - term: 平日
+              match: weekday
+              item: ja:word:平日:へいじつ
+            - term: しあさって
+              match: in three days
+              item: ja:word:しあさって:しあさって
+            - term: 日帰り
+              match: day trip
+              item: ja:word:日帰り:ひがえり
+            - term: レジャー
+              match: leisure
+              item: ja:word:レジャー:レジャー
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 先々週
+              match: the week before last
+              item: ja:word:先々週:せんせんしゅう
+            - term: 先々月
+              match: the month before last
+              item: ja:word:先々月:せんせんげつ
+            - term: 日にち
+              match: date, number of days
+              item: ja:word:日にち:ひにち
+            - term: 翌日
+              match: the next day
+              item: ja:word:翌日:よくじつ
+            - term: ブラウス
+              match: blouse
+              item: ja:word:ブラウス:ブラウス
+  - key: ja-en:n2:away-from-home:gatera
+    type: grammar
+    title: 'While also, on the way: がてら'
+    status: published
+    items:
+      - ja:grammar:gatera
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I went to the store, and took a walk at the same time.”?
+          options:
+            - text: 散歩がてら、店へ行った。
+            - text: 散歩をがてら、店へ行った。
+            - text: 散歩がてらに店を行った。
+            - text: 散歩するがてら、店へ行った。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will come and see you when I am out shopping.”?
+          options:
+            - text: 買い物のがてら、お宅に寄ります。
+            - text: 買い物してがてら、お宅に寄ります。
+            - text: 買い物にがてら、お宅に寄ります。
+            - text: 買い物がてら、お宅に寄ります。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「花見がてら、公園を歩いた。」mean?
+          options:
+            - text: I walked in the park because there were no flowers.
+            - text: I looked at the flowers without walking.
+            - text: I went to the park after the flowers were gone.
+            - text: I walked in the park and looked at the cherry blossoms too.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「遊びがてら、祖母の様子を見てきた。」mean?
+          options:
+            - text: I played a game with my grandmother.
+            - text: My grandmother came to play.
+            - text: I went for fun, and also to see how my grandmother was.
+            - text: I had no time to see my grandmother.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「運動がてら、駅まで歩いている。」mean?
+          options:
+            - text: I walk to the station, which is also exercise.
+            - text: I run to the station because I am late.
+            - text: I do exercises at the station.
+            - text: I walk to the station before exercise.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does A がてら B say?
+          options:
+            - text: You do A, and then you stop B.
+            - text: You do B, and it serves A too.
+            - text: You do B because A is impossible.
+            - text: You do neither A nor B.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes before がてら?
+          options:
+            - text: a て-form
+            - text: a noun of action or a ます-stem
+            - text: a た-form
+            - text: an い-adjective
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What kind of action often follows?
+          options:
+            - text: going somewhere, such as 行く or 寄る
+            - text: knowing, such as 知る
+            - text: being able to, such as できる
+            - text: feeling, such as 悲しい
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: せいで
+            - text: ついでに
+            - text: おかげで
+            - text: くせに
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You take the dog out, and you post a letter on the way. What do you say?
+          options:
+            - text: 犬の散歩どころか、手紙を出してくる。
+            - text: 犬の散歩がてら、手紙を出してくる。
+            - text: 犬の散歩抜きで、手紙を出してくる。
+            - text: 犬の散歩のくせに、手紙を出してくる。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I went to see the sea, and took a drive too. (use ドライブ)
+          before: ''
+          after: がてら、海を見に行った。
+          accept:
+            - text: ドライブ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I dropped in at the library on my walk.
+          before: 散歩
+          after: 、図書館に寄った。
+          accept:
+            - text: がてら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I went to the new building to have a look, and had lunch there. (use 見物)
+          before: ''
+          after: がてら、新しいビルで昼ご飯を食べた。
+          accept:
+            - text: 見物
+            - text: けんぶつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Why not visit us for a rest? (use 休み)
+          before: ''
+          after: がてら、うちに来ませんか。
+          accept:
+            - text: 休み
+            - text: やすみ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I walked around the town on my way to go shopping. (use 買い物)
+          before: ''
+          after: がてら、町を歩いた。
+          accept:
+            - text: 買い物
+            - text: かいもの
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will go and say hello, and see the new house too. (use 見る)
+          before: 新しい家を
+          after: がてら、会いに行きます。
+          accept:
+            - text: 見
+            - text: み
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I cleaned the garden, and got some exercise too.
+          before: 運動がてら、庭を
+          after: した。
+          accept:
+            - text: 掃除
+            - text: そうじ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I see my friend off, and take a walk too. (use 送る)
+          before: 友達を
+          after: がてら、少し歩いてくる。
+          accept:
+            - text: 送り
+            - text: おくり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I bought bread on my walk.
+          answer:
+            text: 散歩がてらパンを買ってきた。
+            tiles:
+              - surface: 散歩
+                base: 散歩
+                reading: さんぽ
+                item: ja:word:散歩:さんぽ
+              - surface: が
+                base: が
+                reading: が
+              - surface: てら
+                base: てる
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買ってきた
+                base: 買う
+                reading: かってきた
+                item: ja:word:買う:かう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I went to my grandfather's house on my trip.
+          answer:
+            text: 旅行がてら祖父の家に寄った。
+            tiles:
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: が
+                base: が
+                reading: が
+              - surface: てら
+                base: てる
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 寄った
+                base: 寄る
+                reading: よった
+                item: ja:word:寄る:よる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I go to work by bicycle for exercise too.
+          answer:
+            text: 運動がてら自転車で会社に通っている。
+            tiles:
+              - surface: 運動
+                base: 運動
+                reading: うんどう
+                item: ja:word:運動:うんどう
+              - surface: が
+                base: が
+                reading: が
+              - surface: てら
+                base: てる
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: 自転車
+                base: 自転車
+                reading: じてんしゃ
+                item: ja:word:自転車:じてんしゃ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 通っている
+                base: 通う
+                reading: かよっている
+                item: ja:word:通う:かよう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I went to the lake for a drive.
+          answer:
+            text: ドライブがてら湖まで行った。
+            tiles:
+              - surface: ドライブ
+                base: ドライブ
+                reading: どらいぶ
+                item: ja:word:ドライブ:ドライブ
+              - surface: が
+                base: が
+                reading: が
+              - surface: てら
+                base: てる
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: 湖
+                base: 湖
+                reading: みずうみ
+                item: ja:word:湖:みずうみ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I visited the temple when I went to see the flowers.
+          answer:
+            text: 花見がてら寺を訪ねた。
+            tiles:
+              - surface: 花見
+                base: 花見
+                reading: はなみ
+                item: ja:word:花見:はなみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: てら
+                base: てる
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: 寺
+                base: 寺
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: を
+                base: を
+                reading: を
+              - surface: 訪ねた
+                base: 訪ねる
+                reading: たずねた
+                item: ja:word:訪ねる:たずねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:away-from-home:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:国籍:こくせき
+      - ja:word:税関:ぜいかん
+      - ja:word:為替:かわせ
+      - ja:word:通貨:つうか
+      - ja:word:通訳:つうやく
+      - ja:word:来日:らいにち
+      - ja:word:西暦:せいれき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 娯楽
+              match: entertainment
+              item: ja:word:娯楽:ごらく
+            - term: 遊園地
+              match: amusement park
+              item: ja:word:遊園地:ゆうえんち
+            - term: サークル
+              match: club, circle
+              item: ja:word:サークル:サークル
+            - term: 待ち合わせる
+              match: to meet up
+              item: ja:word:待ち合わせる:まちあわせる
+            - term: 早め
+              match: a little early
+              item: ja:word:早め:はやめ
+  - key: ja-en:n2:away-from-home:kanji-1
+    type: kanji
+    title: Kanji 籍 爆 貨 温 泉
+    status: published
+    items:
+      - ja:kanji:籍
+      - ja:kanji:爆
+      - ja:kanji:貨
+      - ja:kanji:温
+      - ja:kanji:泉
+  - key: ja-en:n2:away-from-home:wo-kanete
+    type: grammar
+    title: 'Doubling as: を兼ねて'
+    status: published
+    items:
+      - ja:grammar:wo-kanete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I went to Osaka on business, and for fun too.”?
+          options:
+            - text: 仕事と遊びが兼ねて、大阪へ行った。
+            - text: 仕事と遊びを兼ねて、大阪へ行った。
+            - text: 仕事と遊びに兼ねて、大阪へ行った。
+            - text: 仕事と遊びで兼ねた、大阪へ行った。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I walk to work, which is also exercise.”?
+          options:
+            - text: 運動が兼ねて、会社まで歩く。
+            - text: 運動に兼ねると、会社まで歩く。
+            - text: 運動を兼ねて、会社まで歩く。
+            - text: 運動も兼ねない、会社まで歩く。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We held a party, also to welcome the new members.”?
+          options:
+            - text: 歓迎会が兼ねて、パーティーを開いた。
+            - text: 歓迎会へ兼ねて、パーティーを開いた。
+            - text: 歓迎会を兼ねて、パーティーを開いた。
+            - text: 歓迎会は兼ねず、パーティーを開いた。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「趣味と勉強を兼ねて、野菜を作っている。」mean?
+          options:
+            - text: I grow vegetables only to sell them.
+            - text: I grow vegetables for fun, and to learn from it.
+            - text: I want to grow vegetables, but I have no time.
+            - text: My hobby is to eat vegetables.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お礼を兼ねて、先生を訪ねた。」mean?
+          options:
+            - text: I visited my teacher, also to say thank you.
+            - text: My teacher visited me to say thank you.
+            - text: I forgot to thank my teacher.
+            - text: I thanked my teacher and did not visit.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この部屋は、台所と食堂を兼ねている。」mean?
+          options:
+            - text: This room is between the kitchen and the dining room.
+            - text: This room is neither a kitchen nor a dining room.
+            - text: This room is both a kitchen and a dining room.
+            - text: This room is bigger than the kitchen.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does を兼ねて say?
+          options:
+            - text: One thing comes after another.
+            - text: One thing is better than another.
+            - text: Two things are the same size.
+            - text: One thing serves two purposes.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before を兼ねて?
+          options:
+            - text: a verb in the て-form
+            - text: an adjective
+            - text: a whole sentence with から
+            - text: a noun
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is less formal, with nearly the same meaning?
+          options:
+            - text: において
+            - text: につき
+            - text: による
+            - text: がてら
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is 決めかねる different from this 兼ねる?
+          options:
+            - text: 決めかねる means “decide two things”.
+            - text: 決めかねる means “decide at once”.
+            - text: 決めかねる means “cannot decide”.
+            - text: It is the same.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I read English newspapers, which is also study. (use 勉強)
+          before: ''
+          after: を兼ねて、英語の新聞を読んでいる。
+          accept:
+            - text: 勉強
+            - text: べんきょう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I went abroad for work, and for a trip too. (use 旅行)
+          before: 仕事と
+          after: を兼ねて、外国へ行った。
+          accept:
+            - text: 旅行
+            - text: りょこう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We had lunch, and a meeting at the same time. (use 会議)
+          before: ''
+          after: を兼ねて、昼ご飯を食べた。
+          accept:
+            - text: 会議
+            - text: かいぎ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This sofa is also a bed.
+          before: このソファーはベッド
+          after: 兼ねている。
+          accept:
+            - text: を
+            - text: も
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I go for a walk, also for my health. (use 健康)
+          before: ''
+          after: を兼ねて、散歩をしている。
+          accept:
+            - text: 健康
+            - text: けんこう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will call, also to say hello.
+          before: あいさつを
+          after: 、電話をします。
+          accept:
+            - text: 兼ねて
+            - text: かねて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: We took a trip, also as practice for driving. (use 練習)
+          before: 運転の
+          after: を兼ねて、旅行をした。
+          accept:
+            - text: 練習
+            - text: れんしゅう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I cook for my family, and it is my hobby too. (use 趣味)
+          before: ''
+          after: を兼ねて、家族の料理を作っている。
+          accept:
+            - text: 趣味
+            - text: しゅみ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I go by bicycle, which is also exercise.
+          answer:
+            text: 運動を兼ねて自転車で行く。
+            tiles:
+              - surface: 運動
+                base: 運動
+                reading: うんどう
+                item: ja:word:運動:うんどう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 兼ねて
+                base: 兼ねる
+                reading: かねて
+              - surface: 自転車
+                base: 自転車
+                reading: じてんしゃ
+                item: ja:word:自転車:じてんしゃ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This table is also a desk.
+          answer:
+            text: このテーブルは机を兼ねている。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: テーブル
+                base: テーブル
+                reading: てーぶる
+                item: ja:word:テーブル:テーブル
+              - surface: は
+                base: は
+                reading: は
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 兼ねている
+                base: 兼ねる
+                reading: かねている
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I went to Kyoto to see friends and to travel.
+          answer:
+            text: 旅行を兼ねて京都の友達に会いに行った。
+            tiles:
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 兼ねて
+                base: 兼ねる
+                reading: かねて
+              - surface: 京都
+                base: 京都
+                reading: きょうと
+              - surface: の
+                base: の
+                reading: の
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会い
+                base: 会う
+                reading: あい
+                item: ja:word:会う:あう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I visited them, also to say thank you.
+          answer:
+            text: お礼を兼ねて彼を訪ねた。
+            tiles:
+              - surface: お礼
+                base: お礼
+                reading: おれい
+                item: ja:word:お礼:おれい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 兼ねて
+                base: 兼ねる
+                reading: かねて
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 訪ねた
+                base: 訪ねる
+                reading: たずねた
+                item: ja:word:訪ねる:たずねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I teach, and I study at the same time.
+          answer:
+            text: 勉強を兼ねて人に教えている。
+            tiles:
+              - surface: 勉強
+                base: 勉強
+                reading: べんきょう
+                item: ja:word:勉強:べんきょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 兼ねて
+                base: 兼ねる
+                reading: かねて
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 教えている
+                base: 教える
+                reading: おしえている
+                item: ja:word:教える:おしえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:away-from-home:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:away-from-home:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ハンドル
+              match: steering wheel, handle
+              item: ja:word:ハンドル:ハンドル
+            - term: タイヤ
+              match: tire
+              item: ja:word:タイヤ:タイヤ
+            - term: モーター
+              match: motor
+              item: ja:word:モーター:モーター
+            - term: カーブ
+              match: curve
+              item: ja:word:カーブ:カーブ
+            - term: 時速
+              match: speed per hour
+              item: ja:word:時速:じそく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who turns one language into another?
+          options:
+            - text: 通訳
+            - text: 国籍
+            - text: 税関
+            - text: 通貨
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you do when a friend leaves on a trip?
+          options:
+            - text: 出迎える
+            - text: 見送る
+            - text: 泊める
+            - text: 貸し出す
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 速力
+              match: speed
+              item: ja:word:速力:そくりょく
+            - term: 加速
+              match: acceleration
+              item: ja:word:加速:かそく
+            - term: 煙い
+              match: smoky
+              item: ja:word:煙い:けむい
+            - term: 追い越す
+              match: to overtake
+              item: ja:word:追い越す:おいこす
+            - term: 交差
+              match: crossing
+              item: ja:word:交差:こうさ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「この町の名物」mean?
+          options:
+            - text: the name of this town
+            - text: the oldest house in this town
+            - text: what this town is known for
+            - text: the people of this town
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want to go to a hot spring.
+          before: ''
+          after: に行きたい。
+          accept:
+            - text: 温泉
+            - text: おんせん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 標識
+              match: sign (on a road)
+              item: ja:word:標識:ひょうしき
+            - term: 矢印
+              match: arrow (sign)
+              item: ja:word:矢印:やじるし
+            - term: 交通機関
+              match: means of transport
+              item: ja:word:交通機関:こうつうきかん
+            - term: 通用
+              match: being accepted, being valid
+              item: ja:word:通用:つうよう
+            - term: 新車
+              match: new car
+              item: ja:word:新車:しんしゃ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I put my bag in a locker.
+          before: かばんを
+          after: に入れた。
+          accept:
+            - text: ロッカー
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I bought milk on my walk.
+          before: 散歩
+          after: 、牛乳を買った。
+          accept:
+            - text: がてら
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 停止
+              match: stop, halt
+              item: ja:word:停止:ていし
+            - term: 跳ねる
+              match: to jump, to bounce
+              item: ja:word:跳ねる:はねる
+            - term: 回転
+              match: rotation
+              item: ja:word:回転:かいてん
+            - term: 開通
+              match: opening (of a road)
+              item: ja:word:開通:かいつう
+            - term: 免税
+              match: tax-free
+              item: ja:word:免税:めんぜい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I walk, which is also exercise.
+          before: 運動を
+          after: 、歩いている。
+          accept:
+            - text: 兼ねて
+            - text: かねて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I went to the airport to meet my father.
+          answer:
+            text: 空港まで父を出迎えに行った。
+            tiles:
+              - surface: 空港
+                base: 空港
+                reading: くうこう
+                item: ja:word:空港:くうこう
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 出迎え
+                base: 出迎え
+                reading: でむかえ
+                item: ja:word:出迎え:でむかえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: すれちがう
+              match: to pass each other
+              item: ja:word:すれちがう:すれちがう
+            - term: またぐ
+              match: to step over
+              item: ja:word:またぐ:またぐ
+            - term: 新幹線
+              match: bullet train
+              item: ja:word:新幹線:しんかんせん
+            - term: 私鉄
+              match: private railway
+              item: ja:word:私鉄:してつ
+            - term: 線路
+              match: railroad track
+              item: ja:word:線路:せんろ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please tell me your schedule.
+          answer:
+            text: スケジュールを教えてください。
+            tiles:
+              - surface: スケジュール
+                base: スケジュール
+                reading: すけじゅーる
+                item: ja:word:スケジュール:スケジュール
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “nationality”?
+          answerLanguage: target
+          accept:
+            - text: 国籍
+            - text: こくせき

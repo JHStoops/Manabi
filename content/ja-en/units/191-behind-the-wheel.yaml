@@ -1,0 +1,1156 @@
+# N2 unit 19 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:behind-the-wheel
+section: ja-en:n2-2
+title: Behind the wheel
+status: published
+lessons:
+  - key: ja-en:n2:behind-the-wheel:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:ハンドル:ハンドル
+      - ja:word:タイヤ:タイヤ
+      - ja:word:モーター:モーター
+      - ja:word:カーブ:カーブ
+      - ja:word:時速:じそく
+      - ja:word:速力:そくりょく
+      - ja:word:加速:かそく
+      - ja:word:煙い:けむい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ブラウス
+              match: blouse
+              item: ja:word:ブラウス:ブラウス
+            - term: ワンピース
+              match: dress
+              item: ja:word:ワンピース:ワンピース
+            - term: エプロン
+              match: apron
+              item: ja:word:エプロン:エプロン
+            - term: スカーフ
+              match: light scarf
+              item: ja:word:スカーフ:スカーフ
+            - term: マフラー
+              match: warm scarf
+              item: ja:word:マフラー:マフラー
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かぶせる
+              match: to cover with
+              item: ja:word:かぶせる:かぶせる
+            - term: 和服
+              match: Japanese clothes
+              item: ja:word:和服:わふく
+            - term: 浴衣
+              match: summer kimono
+              item: ja:word:浴衣:ゆかた
+            - term: 足袋
+              match: split-toe socks
+              item: ja:word:足袋:たび
+            - term: 草履
+              match: flat Japanese sandals
+              item: ja:word:草履:ぞうり
+  - key: ja-en:n2:behind-the-wheel:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:追い越す:おいこす
+      - ja:word:交差:こうさ
+      - ja:word:標識:ひょうしき
+      - ja:word:矢印:やじるし
+      - ja:word:交通機関:こうつうきかん
+      - ja:word:通用:つうよう
+      - ja:word:新車:しんしゃ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: レインコート
+              match: raincoat
+              item: ja:word:レインコート:レインコート
+            - term: パンツ
+              match: underpants
+              item: ja:word:パンツ:パンツ
+            - term: クリーニング
+              match: dry cleaning
+              item: ja:word:クリーニング:クリーニング
+            - term: ストッキング
+              match: stockings
+              item: ja:word:ストッキング:ストッキング
+            - term: ネックレス
+              match: necklace
+              item: ja:word:ネックレス:ネックレス
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下駄
+              match: wooden sandals
+              item: ja:word:下駄:げた
+            - term: 着せる
+              match: to dress (someone)
+              item: ja:word:着せる:きせる
+            - term: 着替え
+              match: change of clothes
+              item: ja:word:着替え:きがえ
+            - term: 風呂敷
+              match: wrapping cloth
+              item: ja:word:風呂敷:ふろしき
+            - term: 縫う
+              match: to sew
+              item: ja:word:縫う:ぬう
+  - key: ja-en:n2:behind-the-wheel:ka-to-omou-to
+    type: grammar
+    title: 'No sooner than: かと思うと'
+    status: published
+    items:
+      - ja:grammar:ka-to-omou-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “No sooner had they come home than they went out again.”?
+          options:
+            - text: 帰ってくるかと思って、また出かけた。
+            - text: 帰ってきてかと思うと、また出かけた。
+            - text: 帰ってきたかと思うと、また出かけた。
+            - text: 帰ってこようかと思うと、また出かけた。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The rain started, and the next moment it stopped.”?
+          options:
+            - text: 雨が降り出したかと思うと、すぐやんだ。
+            - text: 雨が降り出すかと思って、すぐやんだ。
+            - text: 雨が降り出してかと思うと、すぐやんだ。
+            - text: 雨が降り出しかと思うと、すぐやんだ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「笑ったかと思うと、泣き出した。」mean?
+          options:
+            - text: They laughed, and the next moment they burst into tears.
+            - text: I thought that they would laugh, but they did not.
+            - text: They laughed until they cried.
+            - text: They cried before they laughed.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「空が光ったかと思うと、大きな音がした。」mean?
+          options:
+            - text: I heard a noise and thought of the sky.
+            - text: I thought that the sky was bright, but it was dark.
+            - text: The sky flashed, and right away there was a loud noise.
+            - text: The noise was so loud that I looked at the sky.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「座ったかと思うと、もう寝ている。」mean?
+          options:
+            - text: They have only just sat down, and they are already asleep.
+            - text: I thought that they were sitting, but they were lying.
+            - text: They want to sit down and sleep.
+            - text: They slept, and then they sat down.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: Which form comes before かと思うと, for two quick events?
+          options:
+            - text: the て-form
+            - text: the ます-stem
+            - text: the た-form
+            - text: the ない-form
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does the speaker feel?
+          options:
+            - text: sure of a plan
+            - text: surprised at how quick the change is
+            - text: bored
+            - text: sorry
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one can NOT come after it?
+          options:
+            - text: your own plan, such as 帰ろう
+            - text: a sudden change in the weather
+            - text: what a child did
+            - text: what a cat did
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: たままで
+            - text: たところで
+            - text: たとたん
+            - text: たことがある
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The baby stops crying and sleeps right away. What do you say?
+          options:
+            - text: 泣きやむまで、もう寝ている。
+            - text: 泣きやんだせいで、もう寝ている。
+            - text: 泣きやまないで、もう寝ている。
+            - text: 泣きやんだかと思うと、もう寝ている。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: No sooner had they eaten than they ran outside. (use 食べる)
+          before: ''
+          after: かと思うと、外へ走っていった。
+          accept:
+            - text: 食べた
+            - text: たべた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The door opened, and at once a cat came in. (use 開く)
+          before: ドアが
+          after: かと思うと、猫が入ってきた。
+          accept:
+            - text: 開いた
+            - text: あいた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They came, and the next moment they were gone.
+          before: 来たかと
+          after: 、もういなかった。
+          accept:
+            - text: 思うと
+            - text: 思ったら
+            - text: おもうと
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Spring came, and all at once it was hot. (use 来る)
+          before: 春が
+          after: かと思うと、もう暑くなった。
+          accept:
+            - text: 来た
+            - text: きた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They stood up, and right away they fell. (use 立つ)
+          before: 彼は
+          after: かと思うと、倒れた。
+          accept:
+            - text: 立った
+            - text: たった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The car stopped, and at once it started again. (use 止まる)
+          before: 車が
+          after: かと思うと、また走り出した。
+          accept:
+            - text: 止まった
+            - text: とまった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They learned it, and at once they forgot it. (use 覚える)
+          before: ''
+          after: かと思うと、すぐ忘れる。
+          accept:
+            - text: 覚えた
+            - text: おぼえた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The phone rang, and at once it stopped.
+          before: 電話が鳴った
+          after: 、すぐ切れた。
+          accept:
+            - text: かと思うと
+            - text: かと思ったら
+            - text: と思うと
+            - text: と思ったら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They got up, and the next moment they were asleep again.
+          answer:
+            text: 起きたかと思うとまた寝てしまった。
+            tiles:
+              - surface: 起きた
+                base: 起きる
+                reading: おきた
+                item: ja:word:起きる:おきる
+              - surface: か
+                base: か
+                reading: か
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: と
+                base: と
+                reading: と
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 寝てしまった
+                base: 寝る
+                reading: ねてしまった
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The sun came out, and right away it got cloudy.
+          answer:
+            text: 晴れたかと思うとすぐ曇った。
+            tiles:
+              - surface: 晴れた
+                base: 晴れる
+                reading: はれた
+                item: ja:word:晴れる:はれる
+              - surface: か
+                base: か
+                reading: か
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: と
+                base: と
+                reading: と
+              - surface: すぐ
+                base: すぐ
+                reading: すぐ
+                item: ja:word:すぐに:すぐに
+              - surface: 曇った
+                base: 曇る
+                reading: くもった
+                item: ja:word:曇る:くもる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They sat down, and at once they stood up.
+          answer:
+            text: 座ったかと思うとすぐ立ち上がった。
+            tiles:
+              - surface: 座った
+                base: 座る
+                reading: すわった
+                item: ja:word:座る:すわる
+              - surface: か
+                base: か
+                reading: か
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: と
+                base: と
+                reading: と
+              - surface: すぐ
+                base: すぐ
+                reading: すぐ
+                item: ja:word:すぐに:すぐに
+              - surface: 立ち上がった
+                base: 立ち上がる
+                reading: たちあがった
+                item: ja:word:立ち上がる:たちあがる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They got angry, and the next moment they were laughing.
+          answer:
+            text: 怒ったかと思うともう笑っている。
+            tiles:
+              - surface: 怒った
+                base: 怒る
+                reading: おこった
+                item: ja:word:怒る:おこる
+              - surface: か
+                base: か
+                reading: か
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: と
+                base: と
+                reading: と
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 笑っている
+                base: 笑う
+                reading: わらっている
+                item: ja:word:笑う:わらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The bus came, and at once it was full.
+          answer:
+            text: バスが来たかと思うとすぐいっぱいになった。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: か
+                base: か
+                reading: か
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思う
+                base: 思う
+                reading: おもう
+                item: ja:word:思う:おもう
+              - surface: と
+                base: と
+                reading: と
+              - surface: すぐ
+                base: すぐ
+                reading: すぐ
+                item: ja:word:すぐに:すぐに
+              - surface: いっぱい
+                base: いっぱい
+                reading: いっぱい
+              - surface: に
+                base: に
+                reading: に
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+  - key: ja-en:n2:behind-the-wheel:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:停止:ていし
+      - ja:word:跳ねる:はねる
+      - ja:word:回転:かいてん
+      - ja:word:開通:かいつう
+      - ja:word:免税:めんぜい
+      - ja:word:すれちがう:すれちがう
+      - ja:word:またぐ:またぐ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ブローチ
+              match: brooch
+              item: ja:word:ブローチ:ブローチ
+            - term: リボン
+              match: ribbon
+              item: ja:word:リボン:リボン
+            - term: ファスナー
+              match: zipper
+              item: ja:word:ファスナー:ファスナー
+            - term: バンド
+              match: band, strap
+              item: ja:word:バンド:バンド
+            - term: 肌着
+              match: underwear
+              item: ja:word:肌着:はだぎ
+  - key: ja-en:n2:behind-the-wheel:kanji-1
+    type: kanji
+    title: Kanji 税 停 傾 沈 塔
+    status: published
+    items:
+      - ja:kanji:税
+      - ja:kanji:停
+      - ja:kanji:傾
+      - ja:kanji:沈
+      - ja:kanji:塔
+  - key: ja-en:n2:behind-the-wheel:tokoro-datta
+    type: grammar
+    title: 'Nearly did: ところだった'
+    status: published
+    items:
+      - ja:grammar:tokoro-datta
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I almost missed the train.”?
+          options:
+            - text: もう少しで電車に遅れたところだった。
+            - text: もう少しで電車に遅れてところだった。
+            - text: もう少しで電車に遅れるところだった。
+            - text: もう少しで電車に遅れているところだ。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I nearly forgot!”?
+          options:
+            - text: 忘れたところだ。
+            - text: 忘れるところだった。
+            - text: 忘れているところだ。
+            - text: 忘れることだった。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I was nearly hit by a car.”?
+          options:
+            - text: 車にひかれるところだった。
+            - text: 車にひかれたところだ。
+            - text: 車をひくところだ。
+            - text: 車にひかれることにした。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「危なく転ぶところだった。」mean?
+          options:
+            - text: I fell, and it was dangerous.
+            - text: It is dangerous to fall.
+            - text: I am about to fall.
+            - text: I nearly fell.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「あと少しで勝つところだったのに。」mean?
+          options:
+            - text: I won by a little.
+            - text: I am about to win.
+            - text: I knew that I would not win.
+            - text: I was so close to winning.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「君が起こしてくれなかったら、寝坊するところだった。」mean?
+          options:
+            - text: You did not wake me, so I overslept.
+            - text: You overslept because of me.
+            - text: I would like you to wake me.
+            - text: If you had not woken me, I would have overslept.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Did it happen? 「けがをするところだった。」
+          options:
+            - text: Yes, it did.
+            - text: No, but it was close.
+            - text: Yes, and it was bad.
+            - text: It is happening now.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which phrase often comes at the start?
+          options:
+            - text: これから
+            - text: いつも
+            - text: もう少しで
+            - text: たった今
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form comes before ところだった, when it nearly happened?
+          options:
+            - text: the dictionary form
+            - text: the た-form
+            - text: the て-form
+            - text: the ます-stem
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is「食べるところだ」different from「食べるところだった」, when you nearly did it?
+          options:
+            - text: '食べるところだ: about to eat now.'
+            - text: '食べるところだ: already ate.'
+            - text: '食べるところだ: cannot eat.'
+            - text: '食べるところだ: does not want to eat.'
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I nearly died. (use 死ぬ)
+          before: もう少しで
+          after: ところだった。
+          accept:
+            - text: 死ぬ
+            - text: しぬ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was nearly late for the meeting.
+          before: もう少しで会議に遅れる
+          after: 。
+          accept:
+            - text: ところだった
+            - text: ところでした
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I almost got off at the wrong station. (use 降りる)
+          before: 違う駅で
+          after: ところだった。
+          accept:
+            - text: 降りる
+            - text: おりる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I nearly dropped the plate. (use 落とす)
+          before: 皿を
+          after: ところだった。
+          accept:
+            - text: 落とす
+            - text: おとす
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I almost believed that lie. (use 信じる)
+          before: そのうそを
+          after: ところだった。
+          accept:
+            - text: 信じる
+            - text: しんじる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: A little more, and there would have been an accident. (use なる)
+          before: もう少しで事故に
+          after: ところだった。
+          accept:
+            - text: なる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I nearly left my wallet behind. (use 忘れる)
+          before: 財布を
+          after: ところだった。
+          accept:
+            - text: 忘れる
+            - text: わすれる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I nearly bought the same book.
+          before: もう少し
+          after: 同じ本を買うところだった。
+          accept:
+            - text: で
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I nearly fell asleep.
+          answer:
+            text: もう少しで寝てしまうところだった。
+            tiles:
+              - surface: もう少し
+                base: もう少し
+                reading: もうすこし
+                item: ja:word:もう少し:もうすこし
+              - surface: で
+                base: で
+                reading: で
+              - surface: 寝てしまう
+                base: 寝る
+                reading: ねてしまう
+                item: ja:word:寝る:ねる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I almost said it.
+          answer:
+            text: もう少しで言うところだった。
+            tiles:
+              - surface: もう少し
+                base: もう少し
+                reading: もうすこし
+                item: ja:word:もう少し:もうすこし
+              - surface: で
+                base: で
+                reading: で
+              - surface: 言う
+                base: 言う
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I nearly broke the glass.
+          answer:
+            text: コップを割るところだった。
+            tiles:
+              - surface: コップ
+                base: コップ
+                reading: こっぷ
+                item: ja:word:コップ:コップ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 割る
+                base: 割る
+                reading: われる
+                item: ja:word:割る:わる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I nearly passed the station.
+          answer:
+            text: 駅を通り過ぎるところだった。
+            tiles:
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 通り過ぎる
+                base: 通り過ぎる
+                reading: とおりすぎる
+                item: ja:word:通り過ぎる:とおりすぎる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I was nearly tricked.
+          answer:
+            text: もう少しでだまされるところだった。
+            tiles:
+              - surface: もう少し
+                base: もう少し
+                reading: もうすこし
+                item: ja:word:もう少し:もうすこし
+              - surface: で
+                base: で
+                reading: で
+              - surface: だまされる
+                base: だます
+                reading: だまされる
+                item: ja:word:だます:だます
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:behind-the-wheel:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:behind-the-wheel:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 新幹線
+              match: bullet train
+              item: ja:word:新幹線:しんかんせん
+            - term: 私鉄
+              match: private railway
+              item: ja:word:私鉄:してつ
+            - term: 線路
+              match: railroad track
+              item: ja:word:線路:せんろ
+            - term: 鉄橋
+              match: iron bridge
+              item: ja:word:鉄橋:てっきょう
+            - term: 機関車
+              match: locomotive
+              item: ja:word:機関車:きかんしゃ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you hold when you drive?
+          options:
+            - text: タイヤ
+            - text: モーター
+            - text: 標識
+            - text: ハンドル
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「前の車を追い越す」mean?
+          options:
+            - text: to overtake the car in front
+            - text: to follow the car in front
+            - text: to hit the car in front
+            - text: to stop behind the car in front
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 車掌
+              match: conductor (of a train)
+              item: ja:word:車掌:しゃしょう
+            - term: 車輪
+              match: wheel
+              item: ja:word:車輪:しゃりん
+            - term: 上り
+              match: going up, train to the capital
+              item: ja:word:上り:のぼり
+            - term: 改札
+              match: ticket gate
+              item: ja:word:改札:かいさつ
+            - term: 終点
+              match: last stop
+              item: ja:word:終点:しゅうてん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「免税」mean?
+          options:
+            - text: high tax
+            - text: no tax
+            - text: no entry
+            - text: no parking
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The arrow points to the right.
+          before: ''
+          after: は右を指している。
+          accept:
+            - text: 矢印
+            - text: やじるし
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 直通
+              match: direct (train, line)
+              item: ja:word:直通:ちょくつう
+            - term: 不通
+              match: out of service
+              item: ja:word:不通:ふつう
+            - term: 停車
+              match: stopping (of a train)
+              item: ja:word:停車:ていしゃ
+            - term: 下車
+              match: getting off
+              item: ja:word:下車:げしゃ
+            - term: 乗車
+              match: getting on
+              item: ja:word:乗車:じょうしゃ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They bought a new car. (use 新車)
+          before: 彼は
+          after: を買った。
+          accept:
+            - text: 新車
+            - text: しんしゃ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: No sooner had they come than they left.
+          before: 来た
+          after: 、帰った。
+          accept:
+            - text: かと思うと
+            - text: かと思ったら
+            - text: と思うと
+            - text: と思ったら
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: コース
+              match: course
+              item: ja:word:コース:コース
+            - term: 脱線
+              match: derailment
+              item: ja:word:脱線:だっせん
+            - term: 回数券
+              match: book of tickets
+              item: ja:word:回数券:かいすうけん
+            - term: 定期券
+              match: commuter pass
+              item: ja:word:定期券:ていきけん
+            - term: 片道
+              match: one way
+              item: ja:word:片道:かたみち
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I nearly forgot.
+          before: もう少しで忘れる
+          after: 。
+          accept:
+            - text: ところだった
+            - text: ところでした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This room is smoky.
+          answer:
+            text: この部屋は煙いです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: は
+                base: は
+                reading: は
+              - surface: 煙い
+                base: 煙い
+                reading: けむい
+                item: ja:word:煙い:けむい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 往復
+              match: round trip
+              item: ja:word:往復:おうふく
+            - term: 乗り換え
+              match: change of trains
+              item: ja:word:乗り換え:のりかえ
+            - term: ラッシュアワー
+              match: rush hour
+              item: ja:word:ラッシュアワー:ラッシュアワー
+            - term: 大通り
+              match: main street
+              item: ja:word:大通り:おおどおり
+            - term: 四つ角
+              match: crossroads
+              item: ja:word:四つ角:よつかど
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I passed my teacher on the stairs.
+          answer:
+            text: 階段で先生とすれちがった。
+            tiles:
+              - surface: 階段
+                base: 階段
+                reading: かいだん
+                item: ja:word:階段:かいだん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: と
+                base: と
+                reading: と
+              - surface: すれちがった
+                base: すれちがう
+                reading: すれちがった
+                item: ja:word:すれちがう:すれちがう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “tire” (of a car)?
+          answerLanguage: target
+          accept:
+            - text: タイヤ

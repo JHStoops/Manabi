@@ -1,0 +1,1198 @@
+# N2 unit 18 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:on-the-rails
+section: ja-en:n2-2
+title: On the rails
+status: published
+lessons:
+  - key: ja-en:n2:on-the-rails:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:新幹線:しんかんせん
+      - ja:word:私鉄:してつ
+      - ja:word:線路:せんろ
+      - ja:word:鉄橋:てっきょう
+      - ja:word:機関車:きかんしゃ
+      - ja:word:車掌:しゃしょう
+      - ja:word:車輪:しゃりん
+      - ja:word:上り:のぼり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 縫う
+              match: to sew
+              item: ja:word:縫う:ぬう
+            - term: 編む
+              match: to knit
+              item: ja:word:編む:あむ
+            - term: 編み物
+              match: knitting
+              item: ja:word:編み物:あみもの
+            - term: 裁縫
+              match: sewing, needlework
+              item: ja:word:裁縫:さいほう
+            - term: ミシン
+              match: sewing machine
+              item: ja:word:ミシン:ミシン
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ダブル
+              match: double
+              item: ja:word:ダブル:ダブル
+            - term: ほどく
+              match: to untie
+              item: ja:word:ほどく:ほどく
+            - term: くるむ
+              match: to wrap up
+              item: ja:word:くるむ:くるむ
+            - term: 寸法
+              match: measurements
+              item: ja:word:寸法:すんぽう
+            - term: そろばん
+              match: abacus
+              item: ja:word:そろばん:そろばん
+  - key: ja-en:n2:on-the-rails:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:改札:かいさつ
+      - ja:word:終点:しゅうてん
+      - ja:word:直通:ちょくつう
+      - ja:word:不通:ふつう
+      - ja:word:停車:ていしゃ
+      - ja:word:下車:げしゃ
+      - ja:word:乗車:じょうしゃ
+      - ja:word:コース:コース
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毛糸
+              match: knitting wool
+              item: ja:word:毛糸:けいと
+            - term: 羊毛
+              match: sheep's wool
+              item: ja:word:羊毛:ようもう
+            - term: カバー
+              match: cover
+              item: ja:word:カバー:カバー
+            - term: ウール
+              match: wool (cloth)
+              item: ja:word:ウール:ウール
+            - term: ナイロン
+              match: nylon
+              item: ja:word:ナイロン:ナイロン
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はめる
+              match: to put on (a ring), to fit in
+              item: ja:word:はめる:はめる
+            - term: 巻く
+              match: to wind, to roll
+              item: ja:word:巻く:まく
+            - term: つるす
+              match: to hang
+              item: ja:word:つるす:つるす
+            - term: 味わう
+              match: to taste, to enjoy
+              item: ja:word:味わう:あじわう
+            - term: 刺身
+              match: sliced raw fish
+              item: ja:word:刺身:さしみ
+  - key: ja-en:n2:on-the-rails:ori-ni
+    type: grammar
+    title: 'On the occasion of: 折に'
+    status: published
+    items:
+      - ja:grammar:ori-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will give it to you when we meet next.”?
+          options:
+            - text: 今度お会いして折に、お渡しします。
+            - text: 今度お会いし折に、お渡しします。
+            - text: 今度お会いしたの折を、お渡しします。
+            - text: 今度お会いした折に、お渡しします。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I visited the temple when I was on a trip.”?
+          options:
+            - text: 旅行の折に、寺を訪ねた。
+            - text: 旅行が折に、寺を訪ねた。
+            - text: 旅行を折に、寺を訪ねた。
+            - text: 旅行な折に、寺を訪ねた。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please come and see us when you are in Tokyo.”?
+          options:
+            - text: 東京へ来て折には、お寄りください。
+            - text: 東京へ来い折には、お寄りください。
+            - text: 東京へ来の折には、お寄りください。
+            - text: 東京へ来る折には、お寄りください。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「帰国の折に、友人に会った。」mean?
+          options:
+            - text: I went back to my country to say goodbye to a friend.
+            - text: My friend went back to his country without me.
+            - text: I met a friend when I went back to my country.
+            - text: I could not meet my friend, because I went back.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「先日お会いした折に、伺いました。」mean?
+          options:
+            - text: I heard it when we met the other day.
+            - text: I want to meet you the other day.
+            - text: I asked if we could meet.
+            - text: I went to your house the other day by chance.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「折があれば、話してみます。」mean?
+          options:
+            - text: If they break it, I will talk to them.
+            - text: I talk to them every time.
+            - text: I will not talk to them, even if I can.
+            - text: If there is a chance, I will talk to them.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does 折に sound?
+          options:
+            - text: rough
+            - text: polite, as in letters
+            - text: childish
+            - text: angry
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one has nearly the same meaning in everyday talk?
+          options:
+            - text: のに
+            - text: ときに
+            - text: ために
+            - text: ように
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does 折に not go with well?
+          options:
+            - text: something bad, such as an accident
+            - text: a visit
+            - text: a trip
+            - text: a meeting
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You write to your teacher. You want to show them a picture the next time that you visit. What do you write?
+          options:
+            - text: 次に伺った折に、写真をお見せします。
+            - text: 次に伺ったら、写真を見ろ。
+            - text: 次に伺うくせに、写真をお見せします。
+            - text: 次に伺ううちに、写真が見えます。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I bought this when I went to Kyoto. (use 行く)
+          before: 京都へ
+          after: 折に、これを買いました。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will explain it at the meeting. (use 会議)
+          before: ''
+          after: の折に、説明します。
+          accept:
+            - text: 会議
+            - text: かいぎ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I met them when I stayed at my grandmother's.
+          before: 祖母の家に泊まった
+          after: 、彼に会った。
+          accept:
+            - text: 折に
+            - text: おりに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please ask when you see the teacher. (use 会う)
+          before: 先生に
+          after: 折に、聞いてください。
+          accept:
+            - text: 会った
+            - text: あった
+            - text: 会う
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will write to you at New Year. (use 正月)
+          before: ''
+          after: の折に、手紙を書きます。
+          accept:
+            - text: 正月
+            - text: しょうがつ
+            - text: お正月
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please drop in when you come this way.
+          before: 近くへ来る
+          after: には、寄ってください。
+          accept:
+            - text: 折
+            - text: おり
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I heard it when I called. (use 電話する)
+          before: ''
+          after: 折に聞きました。
+          accept:
+            - text: 電話した
+            - text: でんわした
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They told me about it at the party. (use パーティー)
+          before: ''
+          after: の折に、彼が話してくれた。
+          accept:
+            - text: パーティー
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I took this picture on my trip.
+          answer:
+            text: 旅行の折にこの写真を撮りました。
+            tiles:
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 折
+                base: 折
+                reading: おり
+              - surface: に
+                base: に
+                reading: に
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 撮りました
+                base: 撮る
+                reading: とりました
+                item: ja:word:撮る:とる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please tell them when you meet.
+          answer:
+            text: 会った折に伝えてください。
+            tiles:
+              - surface: 会った
+                base: 会う
+                reading: あった
+                item: ja:word:会う:あう
+              - surface: 折
+                base: 折
+                reading: おり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 伝えて
+                base: 伝える
+                reading: つたえて
+                item: ja:word:伝える:つたえる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I will return it when I visit you next.
+          answer:
+            text: 次に伺う折に返します。
+            tiles:
+              - surface: 次に
+                base: 次に
+                reading: つぎに
+                item: ja:word:次:つぎ
+              - surface: 伺う
+                base: 伺う
+                reading: うかがう
+                item: ja:word:伺う:うかがう
+              - surface: 折
+                base: 折
+                reading: おり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 返します
+                base: 返す
+                reading: かえします
+                item: ja:word:返す:かえす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I saw it when I went to the museum.
+          answer:
+            text: 美術館へ行った折に見ました。
+            tiles:
+              - surface: 美術館
+                base: 美術館
+                reading: びじゅつかん
+                item: ja:word:美術館:びじゅつかん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+              - surface: 折
+                base: 折
+                reading: おり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 見ました
+                base: 見る
+                reading: みました
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I talked with them at the farewell party.
+          answer:
+            text: 送別会の折に彼と話した。
+            tiles:
+              - surface: 送別会
+                base: 送別会
+                reading: そうべつかい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 折
+                base: 折
+                reading: おり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 話した
+                base: 話す
+                reading: はなした
+                item: ja:word:話す:はなす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+  - key: ja-en:n2:on-the-rails:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:脱線:だっせん
+      - ja:word:回数券:かいすうけん
+      - ja:word:定期券:ていきけん
+      - ja:word:片道:かたみち
+      - ja:word:往復:おうふく
+      - ja:word:乗り換え:のりかえ
+      - ja:word:ラッシュアワー:ラッシュアワー
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 毛皮
+              match: fur
+              item: ja:word:毛皮:けがわ
+            - term: 無地
+              match: plain, without a pattern
+              item: ja:word:無地:むじ
+            - term: 縞
+              match: stripe
+              item: ja:word:縞:しま
+            - term: 紺
+              match: navy blue
+              item: ja:word:紺:こん
+            - term: 紫
+              match: purple
+              item: ja:word:紫:むらさき
+  - key: ja-en:n2:on-the-rails:kanji-1
+    type: kanji
+    title: Kanji 改 線 復 橋 券
+    status: published
+    items:
+      - ja:kanji:改
+      - ja:kanji:線
+      - ja:kanji:復
+      - ja:kanji:橋
+      - ja:kanji:券
+  - key: ja-en:n2:on-the-rails:wo-kagiri-ni
+    type: grammar
+    title: 'As of, for the last time: を限りに'
+    status: published
+    items:
+      - ja:grammar:wo-kagiri-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The shop closes as of today.”?
+          options:
+            - text: 今日が限りに店を閉めます。
+            - text: 今日で限るに店を閉めます。
+            - text: 今日へ限りに店を閉めます。
+            - text: 今日を限りに店を閉めます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They quit at the end of this month.”?
+          options:
+            - text: 彼は今月に限りを辞める。
+            - text: 彼は今月を限りに辞める。
+            - text: 彼は今月が限りを辞める。
+            - text: 彼は今月も限って辞める。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I shouted at the top of my voice.”?
+          options:
+            - text: 声が限りに叫んだ。
+            - text: 声に限りを叫んだ。
+            - text: 声で限るに叫んだ。
+            - text: 声を限りに叫んだ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この電車は三月を限りになくなる。」mean?
+          options:
+            - text: This train runs only in March.
+            - text: This train starts in March.
+            - text: This train will be late until March.
+            - text: This train will be gone after March.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今日を限りにたばこをやめる。」mean?
+          options:
+            - text: I will not smoke only today.
+            - text: I smoke only today and tomorrow.
+            - text: From today on, I will not smoke any more.
+            - text: I stopped smoking for one day.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「あの日を限りに、彼から連絡がない。」mean?
+          options:
+            - text: Since that day, I have heard nothing from them.
+            - text: On that day, they did not call.
+            - text: They called me only before that day was over.
+            - text: They promised to call on that day.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does を限りに mark?
+          options:
+            - text: the last time that something happens
+            - text: the first time that something happens
+            - text: the best time to do something
+            - text: the time that something takes
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What kind of word comes before it, as a rule?
+          options:
+            - text: a time, such as 今日 or 今月
+            - text: a verb
+            - text: an adjective
+            - text: a question word
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “only this time”?
+          options:
+            - text: 今回を限りに
+            - text: 今回どころか
+            - text: 今回にしては
+            - text: 今回に限り
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A singer gives the last concert today. What does the singer say?
+          options:
+            - text: 今日に限らず歌手をやめます。
+            - text: 今日をはじめ歌手をやめます。
+            - text: 今日を中心に歌手をやめます。
+            - text: 今日を限りに歌手をやめます。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The school closes after this year. (use 今年)
+          before: ''
+          after: を限りに、学校はなくなる。
+          accept:
+            - text: 今年
+            - text: ことし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As of today, I will not drink.
+          before: 今日を
+          after: 、お酒をやめる。
+          accept:
+            - text: 限りに
+            - text: かぎりに
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They left the team after that game. (use 試合)
+          before: あの
+          after: を限りに、彼はチームを離れた。
+          accept:
+            - text: 試合
+            - text: しあい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They cried at the top of their voice. (use 声)
+          before: 彼は
+          after: を限りに泣いた。
+          accept:
+            - text: 声
+            - text: こえ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This road will be closed after this week. (use 今週)
+          before: ''
+          after: を限りに、この道は通れなくなる。
+          accept:
+            - text: 今週
+            - text: こんしゅう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I decided to stop it after this time.
+          before: 今回
+          after: 限りにやめることにした。
+          accept:
+            - text: を
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They will retire after this month. (use 今月)
+          before: 部長は
+          after: を限りにやめる。
+          accept:
+            - text: 今月
+            - text: こんげつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: After tonight, we will not meet. (use 今夜)
+          before: ''
+          after: を限りに、もう会わない。
+          accept:
+            - text: 今夜
+            - text: こんや
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As of today, I will stop working.
+          answer:
+            text: 今日を限りに仕事をやめる。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: やめる
+                base: やめる
+                reading: やめる
+                item: ja:word:止める:やめる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The shop will close after this month.
+          answer:
+            text: 店は今月を限りに閉まる。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 今月
+                base: 今月
+                reading: こんげつ
+                item: ja:word:今月:こんげつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 閉まる
+                base: 閉まる
+                reading: しまる
+                item: ja:word:閉まる:しまる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I called my friend at the top of my voice.
+          answer:
+            text: 声を限りに友達を呼んだ。
+            tiles:
+              - surface: 声
+                base: 声
+                reading: こえ
+                item: ja:word:声:こえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 呼んだ
+                base: 呼ぶ
+                reading: よんだ
+                item: ja:word:呼ぶ:よぶ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 1
+              - 0
+              - 5
+              - 2
+              - 3
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: After this year, there will be no festival.
+          answer:
+            text: 今年を限りに祭りはなくなる。
+            tiles:
+              - surface: 今年
+                base: 今年
+                reading: ことし
+                item: ja:word:今年:ことし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 祭り
+                base: 祭り
+                reading: まつり
+                item: ja:word:祭り:まつり
+              - surface: は
+                base: は
+                reading: は
+              - surface: なく
+                base: ない
+                reading: なく
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As of today, I will not eat sweets.
+          answer:
+            text: 今日を限りに甘い物は食べない。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 甘い
+                base: 甘い
+                reading: あまい
+                item: ja:word:甘い:あまい
+              - surface: 物
+                base: 物
+                reading: もの
+                item: ja:word:物:もの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 食べない
+                base: 食べる
+                reading: たべない
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:on-the-rails:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:on-the-rails:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大通り
+              match: main street
+              item: ja:word:大通り:おおどおり
+            - term: 四つ角
+              match: crossroads
+              item: ja:word:四つ角:よつかど
+            - term: 街角
+              match: street corner
+              item: ja:word:街角:まちかど
+            - term: 突き当たり
+              match: end of the street
+              item: ja:word:突き当たり:つきあたり
+            - term: 突き当たる
+              match: to run into, to reach the end
+              item: ja:word:突き当たる:つきあたる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you go through to get on a train?
+          options:
+            - text: 改札
+            - text: 終点
+            - text: 車輪
+            - text: 鉄橋
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「次の駅で下車する」mean?
+          options:
+            - text: to get on at the next station
+            - text: to change trains at the next station
+            - text: to get off at the next station
+            - text: to walk to the next station
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 踏切
+              match: railroad crossing
+              item: ja:word:踏切:ふみきり
+            - term: 人通り
+              match: people passing by
+              item: ja:word:人通り:ひとどおり
+            - term: 方面
+              match: direction, area
+              item: ja:word:方面:ほうめん
+            - term: 回り道
+              match: detour
+              item: ja:word:回り道:まわりみち
+            - term: 通路
+              match: aisle, passage
+              item: ja:word:通路:つうろ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which ticket takes you there and back?
+          options:
+            - text: 往復
+            - text: 片道
+            - text: 不通
+            - text: 終点
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I take the bullet train to Tokyo.
+          before: ''
+          after: で東京へ行く。
+          accept:
+            - text: 新幹線
+            - text: しんかんせん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 並木
+              match: row of trees
+              item: ja:word:並木:なみき
+            - term: 広場
+              match: square, open space
+              item: ja:word:広場:ひろば
+            - term: 噴水
+              match: fountain
+              item: ja:word:噴水:ふんすい
+            - term: 方角
+              match: direction (of the compass)
+              item: ja:word:方角:ほうがく
+            - term: 道順
+              match: route, way
+              item: ja:word:道順:みちじゅん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I slept until the last stop.
+          before: ''
+          after: まで寝てしまった。
+          accept:
+            - text: 終点
+            - text: しゅうてん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will ask when we meet.
+          before: 会った
+          after: 、聞いてみます。
+          accept:
+            - text: 折に
+            - text: おりに
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: よそ
+              match: somewhere else
+              item: ja:word:よそ:よそ
+            - term: 都心
+              match: city center
+              item: ja:word:都心:としん
+            - term: 下町
+              match: old downtown
+              item: ja:word:下町:したまち
+            - term: 番地
+              match: house number
+              item: ja:word:番地:ばんち
+            - term: 付近
+              match: neighborhood, nearby
+              item: ja:word:付近:ふきん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As of this month, I will quit.
+          before: 今月を
+          after: 、辞めます。
+          accept:
+            - text: 限りに
+            - text: かぎりに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I lost my commuter pass.
+          answer:
+            text: 定期券をなくしてしまった。
+            tiles:
+              - surface: 定期券
+                base: 定期券
+                reading: ていきけん
+                item: ja:word:定期券:ていきけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: なくしてしまった
+                base: なくす
+                reading: なくしてしまった
+                item: ja:word:無くす:なくす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 周辺
+              match: surrounding area
+              item: ja:word:周辺:しゅうへん
+            - term: 地名
+              match: place name
+              item: ja:word:地名:ちめい
+            - term: 目印
+              match: landmark, mark
+              item: ja:word:目印:めじるし
+            - term: 消防署
+              match: fire station
+              item: ja:word:消防署:しょうぼうしょ
+            - term: 仲直り
+              match: making up
+              item: ja:word:仲直り:なかなおり
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The rush hour trains are always full.
+          answer:
+            text: ラッシュアワーの電車はいつもいっぱいだ。
+            tiles:
+              - surface: ラッシュアワー
+                base: ラッシュアワー
+                reading: らっしゅあわー
+                item: ja:word:ラッシュアワー:ラッシュアワー
+              - surface: の
+                base: の
+                reading: の
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いつも
+                base: いつも
+                reading: いつも
+                item: ja:word:いつも:いつも
+              - surface: いっぱい
+                base: いっぱい
+                reading: いっぱい
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “change of trains”?
+          answerLanguage: target
+          accept:
+            - text: 乗り換え
+            - text: のりかえ
+            - text: 乗換

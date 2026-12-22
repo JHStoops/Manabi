@@ -32,6 +32,7 @@ describe('wantedForms (FR-235, #147)', () => {
     expect(wantedForms({ written: '救う', reading: 'すくう' })).toEqual(['救う']);
     expect(wantedForms({ written: '最も', reading: 'もっとも' })).toEqual(['最も']);
     expect(wantedForms({ written: '憎い', reading: 'にくい' })).toEqual(['憎い']);
+    expect(wantedForms({ written: '欄', reading: 'らん' })).toEqual(['欄']);
     expect(wantedForms({ written: '瓶', reading: 'びん' })).toEqual(['瓶', 'びん']);
   });
 });

@@ -1,0 +1,1213 @@
+# N2 unit 23 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:nine-to-five
+section: ja-en:n2-2
+title: Nine to five
+status: published
+lessons:
+  - key: ja-en:n2:nine-to-five:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:出勤:しゅっきん
+      - ja:word:通勤:つうきん
+      - ja:word:出張:しゅっちょう
+      - ja:word:夜行:やこう
+      - ja:word:サラリーマン:サラリーマン
+      - ja:word:面接:めんせつ
+      - ja:word:起床:きしょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 新幹線
+              match: bullet train
+              item: ja:word:新幹線:しんかんせん
+            - term: 私鉄
+              match: private railway
+              item: ja:word:私鉄:してつ
+            - term: 線路
+              match: railroad track
+              item: ja:word:線路:せんろ
+            - term: 鉄橋
+              match: iron bridge
+              item: ja:word:鉄橋:てっきょう
+            - term: 機関車
+              match: locomotive
+              item: ja:word:機関車:きかんしゃ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: コース
+              match: course
+              item: ja:word:コース:コース
+            - term: 脱線
+              match: derailment
+              item: ja:word:脱線:だっせん
+            - term: 回数券
+              match: book of tickets
+              item: ja:word:回数券:かいすうけん
+            - term: 定期券
+              match: commuter pass
+              item: ja:word:定期券:ていきけん
+            - term: 片道
+              match: one way
+              item: ja:word:片道:かたみち
+  - key: ja-en:n2:nine-to-five:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:重役:じゅうやく
+      - ja:word:就任:しゅうにん
+      - ja:word:入社:にゅうしゃ
+      - ja:word:目上:めうえ
+      - ja:word:目下:めした
+      - ja:word:後輩:こうはい
+      - ja:word:引っ越し:ひっこし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 車掌
+              match: conductor (of a train)
+              item: ja:word:車掌:しゃしょう
+            - term: 車輪
+              match: wheel
+              item: ja:word:車輪:しゃりん
+            - term: 上り
+              match: going up, train to the capital
+              item: ja:word:上り:のぼり
+            - term: 改札
+              match: ticket gate
+              item: ja:word:改札:かいさつ
+            - term: 終点
+              match: last stop
+              item: ja:word:終点:しゅうてん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 往復
+              match: round trip
+              item: ja:word:往復:おうふく
+            - term: 乗り換え
+              match: change of trains
+              item: ja:word:乗り換え:のりかえ
+            - term: ラッシュアワー
+              match: rush hour
+              item: ja:word:ラッシュアワー:ラッシュアワー
+            - term: 大通り
+              match: main street
+              item: ja:word:大通り:おおどおり
+            - term: 四つ角
+              match: crossroads
+              item: ja:word:四つ角:よつかど
+  - key: ja-en:n2:nine-to-five:nai-wake-ni-wa-ikanai
+    type: grammar
+    title: 'Cannot avoid doing: ないわけにはいかない'
+    status: published
+    items:
+      - ja:grammar:nai-wake-ni-wa-ikanai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot avoid going.”?
+          options:
+            - text: 行くわけにはいかない。
+            - text: 行かなくわけにはいかない。
+            - text: 行かないわけがいかない。
+            - text: 行かないわけにはいかない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is work, so I have to do it.”?
+          options:
+            - text: 仕事だから、しないわけにはいかない。
+            - text: 仕事だから、するわけにはいかない。
+            - text: 仕事だから、しないわけがない。
+            - text: 仕事だから、しないわけだ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I promised, so I must help.”?
+          options:
+            - text: 約束したから、手伝うわけにはいかない。
+            - text: 約束したから、手伝わないわけにはいかない。
+            - text: 約束したから、手伝わないわけだ。
+            - text: 約束したから、手伝わなくてもいい。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生に呼ばれたので、行かないわけにはいかない。」mean?
+          options:
+            - text: My teacher called me, but I cannot go.
+            - text: My teacher called me, so I have to go.
+            - text: I do not have to go, because my teacher called.
+            - text: My teacher does not want me to go.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「事実を言わないわけにはいかなかった。」mean?
+          options:
+            - text: I had to tell the truth.
+            - text: I could not tell the truth.
+            - text: I did not have to tell the truth.
+            - text: I told a lie.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「行くわけにはいかない。」mean, without ない before わけ?
+          options:
+            - text: I have to go.
+            - text: I cannot go.
+            - text: I want to go.
+            - text: I may go.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Why must you do it, as a rule?
+          options:
+            - text: because of duty or what people expect
+            - text: because you like it
+            - text: because it is easy
+            - text: because you have no body strength
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form comes before わけにはいかない, for “have to”?
+          options:
+            - text: the dictionary form
+            - text: the ない-form
+            - text: the た-form
+            - text: the て-form
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is closest in meaning?
+          options:
+            - text: してはいけない
+            - text: しなくてもいい
+            - text: したくない
+            - text: しなければならない
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your boss invites you to a party, and you cannot say no. What do you say?
+          options:
+            - text: 出席しないわけにはいかない。
+            - text: 出席するわけにはいかない。
+            - text: 出席しなくてもかまわない。
+            - text: 出席するはずがない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a test tomorrow, so I have to study. (use 勉強する)
+          before: 明日試験だから、
+          after: わけにはいかない。
+          accept:
+            - text: 勉強しない
+            - text: べんきょうしない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I borrowed it, so I have to give it back. (use 返す)
+          before: 借りた物だから、
+          after: わけにはいかない。
+          accept:
+            - text: 返さない
+            - text: かえさない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They are ill, so I have to go and see them. (use 行く)
+          before: 病気だから、見舞いに
+          after: わけにはいかない。
+          accept:
+            - text: 行かない
+            - text: いかない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a rule, so I have to follow it.
+          before: 規則だから、守らない
+          after: いかない。
+          accept:
+            - text: わけには
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My child is crying, so I have to go home. (use 帰る)
+          before: 子供が泣いているので、
+          after: わけにはいかない。
+          accept:
+            - text: 帰らない
+            - text: かえらない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have to eat it, as my mother made it. (use 食べる)
+          before: 母が作ったから、
+          after: わけにはいかない。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Everyone pays, so I have to pay too. (use 払う)
+          before: みんな払うから、私も
+          after: わけにはいかない。
+          accept:
+            - text: 払わない
+            - text: はらわない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I had to answer.
+          before: 答えないわけには
+          after: 。
+          accept:
+            - text: いかなかった
+            - text: いきませんでした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have to go to work tomorrow.
+          answer:
+            text: 明日会社に行かないわけにはいかない。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行かない
+                base: 行く
+                reading: いかない
+                item: ja:word:行く:いく
+              - surface: わけ
+                base: わけ
+                reading: わけ
+                item: ja:word:訳:わけ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: いかない
+                base: いく
+                reading: いかない
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have to apologize to them.
+          answer:
+            text: 彼に謝らないわけにはいかない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 謝らない
+                base: 謝る
+                reading: あやまらない
+                item: ja:word:謝る:あやまる
+              - surface: わけ
+                base: わけ
+                reading: わけ
+                item: ja:word:訳:わけ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: いかない
+                base: いく
+                reading: いかない
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I had to read the letter.
+          answer:
+            text: 手紙を読まないわけにはいかなかった。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読まない
+                base: 読む
+                reading: よまない
+                item: ja:word:読む:よむ
+              - surface: わけ
+                base: わけ
+                reading: わけ
+                item: ja:word:訳:わけ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: いかなかった
+                base: いく
+                reading: いかなかった
+                item: ja:word:行く:いく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have to call my parents.
+          answer:
+            text: 両親に電話しないわけにはいかない。
+            tiles:
+              - surface: 両親
+                base: 両親
+                reading: りょうしん
+                item: ja:word:両親:りょうしん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話しない
+                base: 電話する
+                reading: でんわしない
+                item: ja:word:電話:でんわ
+              - surface: わけ
+                base: わけ
+                reading: わけ
+                item: ja:word:訳:わけ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: いかない
+                base: いく
+                reading: いかない
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I have to clean my room before they come.
+          answer:
+            text: 部屋を掃除しないわけにはいかない。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掃除しない
+                base: 掃除する
+                reading: そうじしない
+                item: ja:word:掃除:そうじ
+              - surface: わけ
+                base: わけ
+                reading: わけ
+                item: ja:word:訳:わけ
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: いかない
+                base: いく
+                reading: いかない
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:nine-to-five:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:打ち合わせ:うちあわせ
+      - ja:word:名刺:めいし
+      - ja:word:能率:のうりつ
+      - ja:word:役目:やくめ
+      - ja:word:務める:つとめる
+      - ja:word:本部:ほんぶ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 直通
+              match: direct (train, line)
+              item: ja:word:直通:ちょくつう
+            - term: 不通
+              match: out of service
+              item: ja:word:不通:ふつう
+            - term: 停車
+              match: stopping (of a train)
+              item: ja:word:停車:ていしゃ
+            - term: 下車
+              match: getting off
+              item: ja:word:下車:げしゃ
+            - term: 乗車
+              match: getting on
+              item: ja:word:乗車:じょうしゃ
+  - key: ja-en:n2:nine-to-five:kanji-1
+    type: kanji
+    title: Kanji 農 接 駐 郊 菓
+    status: published
+    items:
+      - ja:kanji:農
+      - ja:kanji:接
+      - ja:kanji:駐
+      - ja:kanji:郊
+      - ja:kanji:菓
+  - key: ja-en:n2:nine-to-five:zu-ni-wa-sumanai
+    type: grammar
+    title: 'Will have to: ずにはすまない'
+    status: published
+    items:
+      - ja:grammar:zu-ni-wa-sumanai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I broke it, so I will have to pay for it.”?
+          options:
+            - text: 壊したのだから、払うずにはすまない。
+            - text: 壊したのだから、払ってにはすまない。
+            - text: 壊したのだから、払いずにはすまない。
+            - text: 壊したのだから、払わずにはすまない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will have to apologize.”?
+          options:
+            - text: 謝りずにはすまない。
+            - text: 謝ってすませる。
+            - text: 謝るにはすまない。
+            - text: 謝らずにはすまない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They will have to explain it.”?
+          options:
+            - text: 説明しずにはすまないだろう。
+            - text: 説明せずにはすまないだろう。
+            - text: 説明さずにはすまないだろう。
+            - text: 説明するにはすまないだろう。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼に話さずにはすまない。」mean?
+          options:
+            - text: I do not have to tell them.
+            - text: I cannot tell them.
+            - text: I will have to tell them.
+            - text: I am sorry that I told them.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「社長は責任を取らずにはすまないだろう。」mean?
+          options:
+            - text: The president probably has no responsibility.
+            - text: The president will probably have to take responsibility.
+            - text: The president probably said sorry.
+            - text: The president will not take responsibility.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「借りたお金は返さずにはすまない。」mean?
+          options:
+            - text: You need not return the money.
+            - text: You must not borrow money.
+            - text: You are sorry about the money.
+            - text: You cannot get away without returning the money.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the phrase say?
+          options:
+            - text: Things cannot end unless you do it.
+            - text: You cannot help it, because of a feeling.
+            - text: It is over already.
+            - text: You may do it if you like.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is する before ずにはすまない?
+          options:
+            - text: し
+            - text: せ
+            - text: さ
+            - text: す
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is 笑わずにはいられない different?
+          options:
+            - text: It is about a duty.
+            - text: It is about a feeling that you cannot hold back.
+            - text: It is about a rule.
+            - text: It is about the past only.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You forgot a friend's wedding. What do you say?
+          options:
+            - text: おわびせずにはすまない。
+            - text: おわびせずにすんだ。
+            - text: おわびしなくてもいい。
+            - text: おわびするわけにはいかない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will have to buy a new one. (use 買う)
+          before: 新しいのを
+          after: ずにはすまない。
+          accept:
+            - text: 買わ
+            - text: かわ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You did something bad, so you will have to say sorry. (use 謝る)
+          before: 悪いことをしたのだから、
+          after: ずにはすまない。
+          accept:
+            - text: 謝ら
+            - text: あやまら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The police will have to look into it. (use 調べる)
+          before: 警察は
+          after: ずにはすまないだろう。
+          accept:
+            - text: 調べ
+            - text: しらべ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will have to tell my parents.
+          before: 親に話さ
+          after: すまない。
+          accept:
+            - text: ずには
+            - text: ないでは
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will have to go to the hospital. (use 行く)
+          before: 病院へ
+          after: ずにはすまない。
+          accept:
+            - text: 行か
+            - text: いか
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They will have to quit the company.
+          before: 彼は会社を辞めずには
+          after: だろう。
+          accept:
+            - text: すまない
+            - text: 済まない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I was helped, so I must thank them. (use お礼を言う)
+          before: 助けてもらったのだから、お礼を
+          after: ずにはすまない。
+          accept:
+            - text: 言わ
+            - text: いわ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I will have to change the plan. (use 変更する)
+          before: 計画を
+          after: ずにはすまない。
+          accept:
+            - text: 変更せ
+            - text: へんこうせ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will have to pay the money.
+          answer:
+            text: お金を払わずにはすまない。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 払わず
+                base: 払う
+                reading: はらわず
+                item: ja:word:払う:はらう
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: すまない
+                base: すむ
+                reading: すまない
+                item: ja:word:住む:すむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You will have to answer that question.
+          answer:
+            text: その質問に答えずにはすまない。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 質問
+                base: 質問
+                reading: しつもん
+                item: ja:word:質問:しつもん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 答えず
+                base: 答える
+                reading: こたえず
+                item: ja:word:答える:こたえる
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: すまない
+                base: すむ
+                reading: すまない
+                item: ja:word:住む:すむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They will have to tell the truth.
+          answer:
+            text: 彼は事実を言わずにはすまない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 事実
+                base: 事実
+                reading: じじつ
+                item: ja:word:事実:じじつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言わず
+                base: 言う
+                reading: いわず
+                item: ja:word:言う:いう
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: すまない
+                base: すむ
+                reading: すまない
+                item: ja:word:住む:すむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will have to fix the window.
+          answer:
+            text: 窓を直さずにはすまない。
+            tiles:
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: を
+                base: を
+                reading: を
+              - surface: 直さず
+                base: 直す
+                reading: なおさず
+                item: ja:word:直す:なおす
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: すまない
+                base: すむ
+                reading: すまない
+                item: ja:word:住む:すむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I will have to meet them.
+          answer:
+            text: 彼に会わずにはすまない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会わず
+                base: 会う
+                reading: あわず
+                item: ja:word:会う:あう
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: すまない
+                base: すむ
+                reading: すまない
+                item: ja:word:住む:すむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:nine-to-five:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:nine-to-five:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 紙幣
+              match: paper money
+              item: ja:word:紙幣:しへい
+            - term: 小遣い
+              match: pocket money
+              item: ja:word:小遣い:こづかい
+            - term: 通帳
+              match: bankbook
+              item: ja:word:通帳:つうちょう
+            - term: 月給
+              match: monthly pay
+              item: ja:word:月給:げっきゅう
+            - term: ボーナス
+              match: bonus
+              item: ja:word:ボーナス:ボーナス
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you give when you meet someone for work?
+          options:
+            - text: 夜行
+            - text: 役目
+            - text: 能率
+            - text: 名刺
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who is your 後輩?
+          options:
+            - text: someone who joined after you
+            - text: someone who joined before you
+            - text: your boss
+            - text: your teacher
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 給与
+              match: salary, allowance
+              item: ja:word:給与:きゅうよ
+            - term: 賞金
+              match: prize money
+              item: ja:word:賞金:しょうきん
+            - term: チップ
+              match: tip
+              item: ja:word:チップ:チップ
+            - term: 儲かる
+              match: to be profitable
+              item: ja:word:儲かる:もうかる
+            - term: 儲ける
+              match: to make a profit
+              item: ja:word:儲ける:もうける
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「出張する」mean?
+          options:
+            - text: to go away on business
+            - text: to quit a job
+            - text: to go to work every day
+            - text: to look for a job
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My father's commute takes two hours.
+          before: 父の
+          after: は二時間かかる。
+          accept:
+            - text: 通勤
+            - text: つうきん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 損得
+              match: loss and gain
+              item: ja:word:損得:そんとく
+            - term: 払い込む
+              match: to pay in
+              item: ja:word:払い込む:はらいこむ
+            - term: 払い戻す
+              match: to pay back
+              item: ja:word:払い戻す:はらいもどす
+            - term: 領収
+              match: receiving (money)
+              item: ja:word:領収:りょうしゅう
+            - term: 集金
+              match: collecting money
+              item: ja:word:集金:しゅうきん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have an interview tomorrow.
+          before: 明日、
+          after: がある。
+          accept:
+            - text: 面接
+            - text: めんせつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have to go. (use 行く)
+          before: ''
+          after: わけにはいかない。
+          accept:
+            - text: 行かない
+            - text: いかない
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 卸す
+              match: to sell wholesale
+              item: ja:word:卸す:おろす
+            - term: ためる
+              match: to save up
+              item: ja:word:ためる:ためる
+            - term: たまる
+              match: to pile up
+              item: ja:word:たまる:たまる
+            - term: 手続き
+              match: procedure, paperwork
+              item: ja:word:手続き:てつづき
+            - term: はんこ
+              match: name stamp, seal
+              item: ja:word:はんこ:はんこ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I will have to pay.
+          before: 払わ
+          after: すまない。
+          accept:
+            - text: ずには
+            - text: ないでは
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I helped my friend move.
+          answer:
+            text: 友達の引っ越しを手伝った。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: の
+                base: の
+                reading: の
+              - surface: 引っ越し
+                base: 引っ越し
+                reading: ひっこし
+                item: ja:word:引っ越し:ひっこし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 手伝った
+                base: 手伝う
+                reading: てつだった
+                item: ja:word:手伝う:てつだう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 受け取り
+              match: receiving, receipt
+              item: ja:word:受け取り:うけとり
+            - term: 差し引き
+              match: balance, deduction
+              item: ja:word:差し引き:さしひき
+            - term: 利害
+              match: interests
+              item: ja:word:利害:りがい
+            - term: 商店
+              match: shop, store
+              item: ja:word:商店:しょうてん
+            - term: 書店
+              match: bookstore
+              item: ja:word:書店:しょてん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please use polite words to people above you.
+          answer:
+            text: 目上の人には丁寧な言葉を使ってください。
+            tiles:
+              - surface: 目上
+                base: 目上
+                reading: めうえ
+                item: ja:word:目上:めうえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 丁寧
+                base: 丁寧
+                reading: ていねい
+                item: ja:word:丁寧:ていねい
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使って
+                base: 使う
+                reading: つかって
+                item: ja:word:使う:つかう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+            - - 5
+              - 6
+              - 7
+              - 8
+              - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 9
+              - 10
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “office worker” (borrowed word)?
+          answerLanguage: target
+          accept:
+            - text: サラリーマン
