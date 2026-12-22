@@ -1,0 +1,779 @@
+# N1 unit 23 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:willpower
+section: ja-en:n1-2
+title: Strength of will
+status: published
+lessons:
+  - key: ja-en:n1:willpower:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:意欲:いよく
+      - ja:word:意地:いじ
+      - ja:word:熱意:ねつい
+      - ja:word:意気込む:いきごむ
+      - ja:word:根気:こんき
+      - ja:word:辛抱:しんぼう
+      - ja:word:全力:ぜんりょく
+      - ja:word:粘り:ねばり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 間柄
+              match: relationship
+              item: ja:word:間柄:あいだがら
+            - term: 相対
+              match: between the two parties only
+              item: ja:word:相対:あいたい
+            - term: 食い違う
+              match: to differ, to clash
+              item: ja:word:食い違う:くいちがう
+            - term: 行き違い
+              match: misunderstanding, missing each other
+              item: ja:word:行き違い:いきちがい
+            - term: もめる
+              match: to have trouble, to quarrel
+              item: ja:word:もめる:もめる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 後悔
+              match: regret
+              item: ja:word:後悔:こうかい
+            - term: 抗議
+              match: protest
+              item: ja:word:抗議:こうぎ
+            - term: あいつ
+              match: that guy
+              item: ja:word:あいつ:あいつ
+            - term: お姉ちゃん
+              match: (big) sister
+              item: ja:word:お姉ちゃん:おねえちゃん
+            - term: あざ笑う
+              match: to sneer at
+              item: ja:word:あざ笑う:あざわらう
+  - key: ja-en:n1:willpower:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:粘る:ねばる
+      - ja:word:励む:はげむ
+      - ja:word:励ます:はげます
+      - ja:word:奮闘:ふんとう
+      - ja:word:志す:こころざす
+      - ja:word:志:こころざし
+      - ja:word:挑む:いどむ
+      - ja:word:挑戦:ちょうせん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こじれる
+              match: to get complicated
+              item: ja:word:こじれる:こじれる
+            - term: 短気
+              match: short temper
+              item: ja:word:短気:たんき
+            - term: ぺこぺこ
+              match: bowing and scraping, very hungry
+              item: ja:word:ぺこぺこ:ぺこぺこ
+            - term: お兄ちゃん
+              match: (big) brother
+              item: ja:word:お兄ちゃん:おにいちゃん
+            - term: 内緒
+              match: secret
+              item: ja:word:内緒:ないしょ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 罵る
+              match: to curse at
+              item: ja:word:罵る:ののしる
+            - term: けなす
+              match: to speak ill of
+              item: ja:word:けなす:けなす
+            - term: 侮辱
+              match: insult
+              item: ja:word:侮辱:ぶじょく
+            - term: 軽蔑
+              match: contempt
+              item: ja:word:軽蔑:けいべつ
+            - term: 無礼
+              match: rude, impolite
+              item: ja:word:無礼:ぶれい
+  - key: ja-en:n1:willpower:kanji-1
+    type: kanji
+    title: Kanji 闘 挑 貫 励 耐 粘
+    status: published
+    items:
+      - ja:kanji:闘
+      - ja:kanji:挑
+      - ja:kanji:貫
+      - ja:kanji:励
+      - ja:kanji:耐
+      - ja:kanji:粘
+  - key: ja-en:n1:willpower:konasu
+    type: grammar
+    title: 'Like an expert: こなす'
+    status: published
+    items:
+      - ja:grammar:konasu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They have a good command of three languages.”?
+          options:
+            - text: 彼は三つの言葉を使ってこなす。
+            - text: 彼は三つの言葉を使うこなす。
+            - text: 彼は三つの言葉を使いこなす。
+            - text: 彼は三つの言葉を使ったこなす。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She wears a kimono with style.”?
+          options:
+            - text: 彼女は着物を上手に着こなす。
+            - text: 彼女は着物を上手に着そびれる。
+            - text: 彼女は着物を上手に着かける。
+            - text: 彼女は着物を上手に着あぐねる。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot make full use of this machine yet.”?
+          options:
+            - text: この機械は、まだ使いこなさない。
+            - text: この機械は、まだ使いこなれない。
+            - text: この機械は、まだ使いこなしない。
+            - text: この機械は、まだ使いこなせない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「馬を乗りこなす」mean?
+          options:
+            - text: to fall off a horse
+            - text: to ride a horse with skill
+            - text: to buy a horse
+            - text: to ride a horse for the first time
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は難しい歌を歌いこなした。」say?
+          options:
+            - text: They did not want to sing.
+            - text: They sang a hard song with full skill.
+            - text: They forgot a hard song.
+            - text: They sang an easy song.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「仕事をこなす」mean?
+          options:
+            - text: to deal with one's work
+            - text: to lose one's work
+            - text: to look for work
+            - text: to avoid work
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does こなす add to a verb?
+          options:
+            - text: full skill
+            - text: regret
+            - text: the beginning of an action
+            - text: a wish
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What form goes before こなす?
+          options:
+            - text: the て-form
+            - text: the dictionary form
+            - text: the ない-form
+            - text: the verb stem
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verb is most common with it?
+          options:
+            - text: 死ぬ
+            - text: 使う
+            - text: 降る
+            - text: 飽きる
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend can use every function of a new computer. What do you say?
+          options:
+            - text: もう使いそびれているね。
+            - text: もう使いずくめだね。
+            - text: もう使いまみれだね。
+            - text: もう使いこなしているね。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want to have a good command of English. (use 使う)
+          before: 英語を
+          after: こなしたい。
+          accept:
+            - text: 使い
+            - text: つかい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They wear a black suit with style. (use 着る)
+          before: 彼は黒いスーツを
+          after: こなしている。
+          accept:
+            - text: 着
+            - text: き
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They ride a big motorbike with ease. (use 乗る)
+          before: 彼は大きなオートバイを
+          after: こなす。
+          accept:
+            - text: 乗り
+            - text: のり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They can make full use of any tool.
+          before: どんな道具でも使い
+          after: 。
+          accept:
+            - text: こなす
+            - text: こなせる
+            - text: こなします
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This phone is too hard for me to make full use of.
+          before: この電話は難しくて、使い
+          after: 。
+          accept:
+            - text: こなせない
+            - text: こなせません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They get through a lot of work in one day. (use こなす)
+          before: 一日にたくさんの仕事を
+          after: 。
+          accept:
+            - text: こなす
+            - text: こなします
+            - text: こなしている
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It took a year before I could make full use of it. (use 使いこなせる)
+          before: ''
+          after: ようになるまで一年かかった。
+          accept:
+            - text: 使いこなせる
+            - text: つかいこなせる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: She can wear any clothes with style.
+          before: 彼女はどんな服でも着
+          after: 。
+          accept:
+            - text: こなす
+            - text: こなせる
+            - text: こなします
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They have a good command of difficult words.
+          answer:
+            text: 彼は難しい言葉を使いこなす。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使いこなす
+                base: 使いこなす
+                reading: つかいこなす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My grandmother makes full use of her computer.
+          answer:
+            text: 祖母はパソコンを使いこなしている。
+            tiles:
+              - surface: 祖母
+                base: 祖母
+                reading: そぼ
+                item: ja:word:祖母:そぼ
+              - surface: は
+                base: は
+                reading: は
+              - surface: パソコン
+                base: パソコン
+                reading: ぱそこん
+                item: ja:word:パソコン:パソコン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使いこなしている
+                base: 使いこなす
+                reading: つかいこなしている
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My sister wears red with style.
+          answer:
+            text: 姉は赤い服を着こなす。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: は
+                base: は
+                reading: は
+              - surface: 赤い
+                base: 赤い
+                reading: あかい
+                item: ja:word:赤い:あかい
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 着こなす
+                base: 着こなす
+                reading: きこなす
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They rode the horse well.
+          answer:
+            text: 彼は馬を乗りこなした。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 馬
+                base: 馬
+                reading: うま
+                item: ja:word:馬:うま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 乗りこなした
+                base: 乗りこなす
+                reading: のりこなした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Can you make full use of this machine?
+          answer:
+            text: この機械を使いこなせますか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使いこなせます
+                base: 使いこなせる
+                reading: つかいこなせます
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:willpower:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:打ち込む:うちこむ
+      - ja:word:やり遂げる:やりとげる
+      - ja:word:やりとおす:やりとおす
+      - ja:word:遂げる:とげる
+      - ja:word:貫く:つらぬく
+      - ja:word:耐える:たえる
+      - ja:word:ファイト:ファイト
+      - ja:word:果たす:はたす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 敵
+              match: enemy, rival
+              item: ja:word:敵:かたき
+            - term: 冷やかす
+              match: to tease
+              item: ja:word:冷やかす:ひやかす
+            - term: いじる
+              match: to fiddle with
+              item: ja:word:いじる:いじる
+            - term: 誤る
+              match: to make a mistake
+              item: ja:word:誤る:あやまる
+            - term: 過ち
+              match: fault, error
+              item: ja:word:過ち:あやまち
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中傷
+              match: slander
+              item: ja:word:中傷:ちゅうしょう
+            - term: 悪者
+              match: villain
+              item: ja:word:悪者:わるもの
+            - term: いたわる
+              match: to be kind to, to care for
+              item: ja:word:いたわる:いたわる
+            - term: 恋する
+              match: to be in love
+              item: ja:word:恋する:こいする
+            - term: 片思い
+              match: unrequited love
+              item: ja:word:片思い:かたおもい
+  - key: ja-en:n1:willpower:kanji-2
+    type: kanji
+    title: Kanji 遂 志 曹 渚 晨
+    status: published
+    items:
+      - ja:kanji:遂
+      - ja:kanji:志
+      - ja:kanji:曹
+      - ja:kanji:渚
+      - ja:kanji:晨
+  - key: ja-en:n1:willpower:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:willpower:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 快い
+              match: pleasant
+              item: ja:word:快い:こころよい
+            - term: 清々しい
+              match: fresh, refreshing
+              item: ja:word:清々しい:すがすがしい
+            - term: 楽観
+              match: optimism
+              item: ja:word:楽観:らっかん
+            - term: 心強い
+              match: reassuring
+              item: ja:word:心強い:こころづよい
+            - term: 歓声
+              match: shout of joy
+              item: ja:word:歓声:かんせい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「志を遂げる」mean?
+          options:
+            - text: to give up one's hopes
+            - text: to tell one's dream
+            - text: to lose one's way
+            - text: to achieve one's ambition
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「責任を果たす」mean?
+          options:
+            - text: to run away from one's duty
+            - text: to give one's duty to another
+            - text: to fulfill one's duty
+            - text: to forget one's duty
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 待望
+              match: long-awaited
+              item: ja:word:待望:たいぼう
+            - term: 活発
+              match: lively, active
+              item: ja:word:活発:かっぱつ
+            - term: 福
+              match: good fortune
+              item: ja:word:福:ふく
+            - term: リラックス
+              match: relaxing
+              item: ja:word:リラックス:リラックス
+            - term: ほっと
+              match: with relief
+              item: ja:word:ほっと:ほっと
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「痛みに耐える」mean?
+          options:
+            - text: to bear the pain
+            - text: to feel no pain
+            - text: to cause pain
+            - text: to fear pain
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I encouraged my friend. (use 励ます)
+          before: 友達を
+          after: 。
+          accept:
+            - text: 励ました
+            - text: はげました
+            - text: 励ましました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 和やか
+              match: friendly, peaceful
+              item: ja:word:和やか:なごやか
+            - term: 円満
+              match: harmonious
+              item: ja:word:円満:えんまん
+            - term: のどか
+              match: calm, peaceful (scene)
+              item: ja:word:のどか:のどか
+            - term: 安静
+              match: rest (in bed)
+              item: ja:word:安静:あんせい
+            - term: 円滑
+              match: smooth
+              item: ja:word:円滑:えんかつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They have a good command of English.
+          before: 彼は英語を使い
+          after: 。
+          accept:
+            - text: こなす
+            - text: こなせる
+            - text: こなしている
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I want to challenge myself with something new. (use 挑戦)
+          before: 新しいことに
+          after: したい。
+          accept:
+            - text: 挑戦
+            - text: ちょうせん
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 享受
+              match: enjoying (a right, a benefit)
+              item: ja:word:享受:きょうじゅ
+            - term: お気に入り
+              match: favorite
+              item: ja:word:お気に入り:おきにいり
+            - term: 好ましい
+              match: likable, desirable
+              item: ja:word:好ましい:このましい
+            - term: 望ましい
+              match: desirable, advisable
+              item: ja:word:望ましい:のぞましい
+            - term: 好意
+              match: goodwill, kindness
+              item: ja:word:好意:こうい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I ran with all my strength. (use 全力)
+          before: ''
+          after: で走った。
+          accept:
+            - text: 全力
+            - text: ぜんりょく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They devote themselves to research.
+          answer:
+            text: 彼は研究に打ち込んでいる。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 研究
+                base: 研究
+                reading: けんきゅう
+                item: ja:word:研究:けんきゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 打ち込んでいる
+                base: 打ち込む
+                reading: うちこんでいる
+                item: ja:word:打ち込む:うちこむ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 好評
+              match: good reviews
+              item: ja:word:好評:こうひょう
+            - term: 好調
+              match: being in good shape
+              item: ja:word:好調:こうちょう
+            - term: ゆとり
+              match: room to spare
+              item: ja:word:ゆとり:ゆとり
+            - term: 興奮
+              match: excitement
+              item: ja:word:興奮:こうふん
+            - term: 祝賀
+              match: celebration
+              item: ja:word:祝賀:しゅくが
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I accomplished a difficult job.
+          answer:
+            text: 難しい仕事をやり遂げた。
+            tiles:
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: やり遂げた
+                base: やり遂げる
+                reading: やりとげた
+                item: ja:word:やり遂げる:やりとげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “enthusiasm”?
+          answerLanguage: target
+          accept:
+            - text: 熱意
+            - text: ねつい

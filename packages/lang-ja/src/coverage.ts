@@ -49,6 +49,9 @@ const KANJI_ONLY = new Set([
   // #494: おい！ (hey) not 甥, うみ (pus) not 産む, 空想にふける not 老ける, モモ (peach) not 腿, カビ (mold) not 華美, くらだない
   // not 蔵, ハグ (hug) not 剥ぐ, ひび (crack) not 日々, 攻撃をかわす (dodge) not 交わす, and ようし！ (all right) not 用紙.
   ...['甥', '産む', '老ける', '腿', '華美', '蔵', '剥ぐ', '日々', '交わす', '用紙'],
+  // #494: チョウ (butterfly) not 腸, シカ (deer) not 歯科, ごく (very) not 語句, マサル (a name) not 勝る, 見といで not 研ぐ,
+  // もたれる (lean) not 垂れる, まっていた (waited) not 舞う, タンパ (Tampa) not 短波, and あせも (heat rash) not 焦る.
+  ...['腸', '歯科', '語句', '勝る', '研ぐ', '垂れる', '舞う', '短波', '焦る'],
 ]);
 
 /**

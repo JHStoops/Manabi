@@ -1,0 +1,1164 @@
+# N1 unit 35 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:read-and-write
+section: ja-en:n1-2
+title: On paper
+status: published
+lessons:
+  - key: ja-en:n1:read-and-write:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:朗読:ろうどく
+      - ja:word:読み上げる:よみあげる
+      - ja:word:書き取る:かきとる
+      - ja:word:文書:ぶんしょ
+      - ja:word:本文:ほんぶん
+      - ja:word:原文:げんぶん
+      - ja:word:箇条書き:かじょうがき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 決勝
+              match: final (match)
+              item: ja:word:決勝:けっしょう
+            - term: 逆転
+              match: reversal
+              item: ja:word:逆転:ぎゃくてん
+            - term: 当たり
+              match: hit
+              item: ja:word:当たり:あたり
+            - term: 守備
+              match: defense (in sports)
+              item: ja:word:守備:しゅび
+            - term: ルール
+              match: rule
+              item: ja:word:ルール:ルール
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ポジション
+              match: position
+              item: ja:word:ポジション:ポジション
+            - term: ポイント
+              match: point
+              item: ja:word:ポイント:ポイント
+            - term: コンテスト
+              match: contest
+              item: ja:word:コンテスト:コンテスト
+            - term: レース
+              match: race
+              item: ja:word:レース:レース
+            - term: チームワーク
+              match: teamwork
+              item: ja:word:チームワーク:チームワーク
+  - key: ja-en:n1:read-and-write:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:前置き:まえおき
+      - ja:word:冒頭:ぼうとう
+      - ja:word:付録:ふろく
+      - ja:word:脚本:きゃくほん
+      - ja:word:記述:きじゅつ
+      - ja:word:写し:うつし
+      - ja:word:字体:じたい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 命中
+              match: hitting the target
+              item: ja:word:命中:めいちゅう
+            - term: あっさり
+              match: easily, lightly
+              item: ja:word:あっさり:あっさり
+            - term: 得点
+              match: score, points won
+              item: ja:word:得点:とくてん
+            - term: 減点
+              match: points taken off
+              item: ja:word:減点:げんてん
+            - term: 敗戦
+              match: defeat
+              item: ja:word:敗戦:はいせん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スポーツカー
+              match: sports car
+              item: ja:word:スポーツカー:スポーツカー
+            - term: 横綱
+              match: grand champion (sumo)
+              item: ja:word:横綱:よこづな
+            - term: 行進
+              match: march
+              item: ja:word:行進:こうしん
+            - term: 団結
+              match: unity
+              item: ja:word:団結:だんけつ
+            - term: むしる
+              match: to pluck, to tear off
+              item: ja:word:むしる:むしる
+  - key: ja-en:n1:read-and-write:kanji-1
+    type: kanji
+    title: Kanji 脚 閲 条 冒 箇 駒
+    status: published
+    items:
+      - ja:kanji:脚
+      - ja:kanji:閲
+      - ja:kanji:条
+      - ja:kanji:冒
+      - ja:kanji:箇
+      - ja:kanji:駒
+  - key: ja-en:n1:read-and-write:ni-mo-mashite
+    type: grammar
+    title: 'Even more than that: にもまして'
+    status: published
+    items:
+      - ja:grammar:ni-mo-mashite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This year is even hotter than last year.”?
+          options:
+            - text: 今年は去年をもまして暑い。
+            - text: 今年は去年がもまして暑い。
+            - text: 今年は去年ともまして暑い。
+            - text: 今年は去年にもまして暑い。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Health is more important than anything.”?
+          options:
+            - text: 何でもまして健康が大切だ。
+            - text: 何かもまして健康が大切だ。
+            - text: 何がもまして健康が大切だ。
+            - text: 何にもまして健康が大切だ。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 彼はいつにもまして同じだ。
+            - text: 彼はいつにもまして元気だ。
+            - text: 彼はいつにもまして生まれた。
+            - text: 彼はいつにもまして五人だ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「前にもまして努力する」mean?
+          options:
+            - text: to try before anyone else
+            - text: to try even harder than before
+            - text: to try less than before
+            - text: to stop trying
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今日の海はいつにもまして青い。」mean?
+          options:
+            - text: The sea today is bluer than ever.
+            - text: The sea is always blue.
+            - text: The sea today is not as blue as usual.
+            - text: When will the sea be blue?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「誰にもまして彼を信じている。」mean?
+          options:
+            - text: I trust nobody.
+            - text: I trust them more than anyone.
+            - text: Nobody trusts them.
+            - text: They trust everyone.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is it different from より?
+          options:
+            - text: It is more casual.
+            - text: It is used only for numbers.
+            - text: It says that the other thing is already great.
+            - text: It means “less than”.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does 何にもまして mean?
+          options:
+            - text: more than anything
+            - text: nothing at all
+            - text: whatever happens
+            - text: what is more
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “more than ever”?
+          options:
+            - text: いつにもまして
+            - text: いつまでも
+            - text: いつのまにか
+            - text: いつか
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The town is even livelier than it was last year. What do you say?
+          options:
+            - text: 去年にとどまらずにぎやかですね。
+            - text: 去年にもましてにぎやかですね。
+            - text: 去年とあってにぎやかですね。
+            - text: 去年ならではにぎやかですね。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The rain is even heavier than yesterday. (use 昨日)
+          before: ''
+          after: にもまして雨が激しい。
+          accept:
+            - text: 昨日
+            - text: きのう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I want to see my family more than anything. (use 何)
+          before: ''
+          after: にもまして家族に会いたい。
+          accept:
+            - text: 何
+            - text: なに
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Mother was kinder than ever today.
+          before: 今日の母は
+          after: もまして優しかった。
+          accept:
+            - text: いつに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This book is even more interesting than the last one.
+          before: この本は前の本に
+          after: おもしろい。
+          accept:
+            - text: もまして
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They are working even harder than before. (use 前)
+          before: 彼は
+          after: にもまして働いている。
+          accept:
+            - text: 前
+            - text: まえ
+            - text: 以前
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I respect my father more than anyone. (use 誰)
+          before: ''
+          after: にもまして父を尊敬している。
+          accept:
+            - text: 誰
+            - text: だれ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The winter is even colder than last year. (use 寒い)
+          before: 今年の冬は去年にもまして
+          after: 。
+          accept:
+            - text: 寒い
+            - text: さむい
+            - text: 寒いです
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This is a more difficult question than the last.
+          before: これは前の問題
+          after: 難しい。
+          accept:
+            - text: にもまして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Time is more important than anything.
+          answer:
+            text: 何にもまして時間が大切だ。
+            tiles:
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: まして
+                base: まして
+                reading: まして
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The town is even quieter than usual.
+          answer:
+            text: 町はいつにもまして静かだ。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: いつ
+                base: いつ
+                reading: いつ
+                item: ja:word:いつ:いつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: まして
+                base: まして
+                reading: まして
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They have become even stronger than before.
+          answer:
+            text: 彼は前にもまして強くなった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: まして
+                base: まして
+                reading: まして
+              - surface: 強く
+                base: 強い
+                reading: つよく
+                item: ja:word:強い:つよい
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She is even more beautiful than before.
+          answer:
+            text: 彼女は前にもまして美しい。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: まして
+                base: まして
+                reading: まして
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want freedom more than anything.
+          answer:
+            text: 何にもまして自由がほしい。
+            tiles:
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: まして
+                base: まして
+                reading: まして
+              - surface: 自由
+                base: 自由
+                reading: じゆう
+                item: ja:word:自由:じゆう
+              - surface: が
+                base: が
+                reading: が
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n1:read-and-write:no-itari
+    type: grammar
+    title: 'The very height: の至り'
+    status: published
+    items:
+      - ja:grammar:no-itari
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is the greatest honor to be invited.”?
+          options:
+            - text: お招きいただき、光栄な至りです。
+            - text: お招きいただき、光栄の至りです。
+            - text: お招きいただき、光栄が至りです。
+            - text: お招きいただき、光栄を至りです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “That was the folly of my youth.”?
+          options:
+            - text: あれは若気の限りでした。
+            - text: あれは若気の始末でした。
+            - text: あれは若気の至りでした。
+            - text: あれは若気のきらいでした。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: りんごが赤くて、赤の至りです。
+            - text: 朝早く起きて、朝の至りです。
+            - text: 駅が近くて、駅の至りです。
+            - text: 皆さんに会えて、感激の至りです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「光栄の至り」mean?
+          options:
+            - text: the end of an honor
+            - text: a small honor
+            - text: the greatest honor
+            - text: a lost honor
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「感激の至りです。」mean?
+          options:
+            - text: I am not moved at all.
+            - text: I will be moved some day.
+            - text: I have moved to a new house.
+            - text: I am moved as deeply as can be.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「若気の至り」speak of?
+          options:
+            - text: the best day of one's youth
+            - text: a young person's health
+            - text: a present for a young person
+            - text: a mistake that one made when young
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does の至り sound?
+          options:
+            - text: casual
+            - text: like slang
+            - text: very formal
+            - text: rude
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where do you hear it?
+          options:
+            - text: among children
+            - text: in speeches and letters
+            - text: in recipes
+            - text: in the timetable
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which noun goes with it?
+          options:
+            - text: 電車
+            - text: 光栄
+            - text: 机
+            - text: 雨
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You receive a prize and thank everyone in a speech. What do you say?
+          options:
+            - text: 光栄まみれでございます。
+            - text: 光栄の至りでございます。
+            - text: 光栄だらけでございます。
+            - text: 光栄ずじまいでございます。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: To receive this prize is the greatest honor. (use 光栄)
+          before: この賞をいただき、
+          after: の至りです。
+          accept:
+            - text: 光栄
+            - text: こうえい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am deeply moved to hear your kind words. (use 感激)
+          before: 優しい言葉をいただき、
+          after: の至りです。
+          accept:
+            - text: 感激
+            - text: かんげき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It was a mistake of my youth. Please forgive me.
+          before: 若気の
+          after: です。許してください。
+          accept:
+            - text: 至り
+            - text: いたり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is the greatest honor to work with you.
+          before: 一緒に仕事ができて、光栄
+          after: です。
+          accept:
+            - text: の至り
+            - text: のいたり
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: To be praised by the teacher is the greatest honor.
+          before: 先生にほめられ、光栄の
+          after: です。
+          accept:
+            - text: 至り
+            - text: いたり
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I quarreled with my boss. It was youthful folly. (use 若気)
+          before: 課長とけんかをしたのは、
+          after: の至りだった。
+          accept:
+            - text: 若気
+            - text: わかげ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I am deeply moved that so many people came.
+          before: 大勢の方に来ていただき、感激
+          after: です。
+          accept:
+            - text: の至り
+            - text: のいたり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is the greatest honor to meet the president. (use 会う)
+          before: 大統領に
+          after: て、光栄の至りです。
+          accept:
+            - text: お会いでき
+            - text: 会え
+            - text: あえ
+            - text: おあいでき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is the greatest honor to be chosen.
+          answer:
+            text: 選んでいただき光栄の至りです。
+            tiles:
+              - surface: 選んでいただき
+                base: 選ぶ
+                reading: えらんでいただき
+                item: ja:word:選ぶ:えらぶ
+              - surface: 光栄
+                base: 光栄
+                reading: こうえい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 至り
+                base: 至り
+                reading: いたり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am deeply moved to receive your letter.
+          answer:
+            text: お手紙をいただき感激の至りです。
+            tiles:
+              - surface: お手紙
+                base: お手紙
+                reading: おてがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: いただき
+                base: いただく
+                reading: いただき
+                item: ja:word:いただく:いただく
+              - surface: 感激
+                base: 感激
+                reading: かんげき
+                item: ja:word:感激:かんげき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 至り
+                base: 至り
+                reading: いたり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It was all youthful folly.
+          answer:
+            text: すべて若気の至りでした。
+            tiles:
+              - surface: すべて
+                base: すべて
+                reading: すべて
+                item: ja:word:全て:すべて
+              - surface: 若気
+                base: 若気
+                reading: わかげ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 至り
+                base: 至り
+                reading: いたり
+              - surface: でした
+                base: です
+                reading: でした
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is the greatest honor to speak here.
+          answer:
+            text: ここで話せて光栄の至りです。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 話せて
+                base: 話せる
+                reading: はなせて
+                item: ja:word:話す:はなす
+              - surface: 光栄
+                base: 光栄
+                reading: こうえい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 至り
+                base: 至り
+                reading: いたり
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am deeply moved by your kindness.
+          answer:
+            text: ご親切に感激の至りです。
+            tiles:
+              - surface: ご親切
+                base: ご親切
+                reading: ごしんせつ
+                item: ja:word:親切:しんせつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 感激
+                base: 感激
+                reading: かんげき
+                item: ja:word:感激:かんげき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 至り
+                base: 至り
+                reading: いたり
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:read-and-write:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:点線:てんせん
+      - ja:word:書評:しょひょう
+      - ja:word:読者:どくしゃ
+      - ja:word:著書:ちょしょ
+      - ja:word:著名:ちょめい
+      - ja:word:閲覧:えつらん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勝利
+              match: victory
+              item: ja:word:勝利:しょうり
+            - term: 勝る
+              match: to be better than
+              item: ja:word:勝る:まさる
+            - term: 匹敵
+              match: being a match for
+              item: ja:word:匹敵:ひってき
+            - term: アマチュア
+              match: amateur
+              item: ja:word:アマチュア:アマチュア
+            - term: ナイター
+              match: night game
+              item: ja:word:ナイター:ナイター
+  - key: ja-en:n1:read-and-write:kanji-2
+    type: kanji
+    title: Kanji 郭 尼 蛍 渥 衿
+    status: published
+    items:
+      - ja:kanji:郭
+      - ja:kanji:尼
+      - ja:kanji:蛍
+      - ja:kanji:渥
+      - ja:kanji:衿
+  - key: ja-en:n1:read-and-write:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:read-and-write:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 語彙
+              match: vocabulary
+              item: ja:word:語彙:ごい
+            - term: 語句
+              match: words and phrases
+              item: ja:word:語句:ごく
+            - term: 語源
+              match: word origin
+              item: ja:word:語源:ごげん
+            - term: 漢語
+              match: word of Chinese origin
+              item: ja:word:漢語:かんご
+            - term: 略語
+              match: abbreviation
+              item: ja:word:略語:りゃくご
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「朗読する」mean?
+          options:
+            - text: to read in silence
+            - text: to write a letter
+            - text: to read aloud
+            - text: to sing a song
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「前置きが長い」say?
+          options:
+            - text: The introduction goes on too long.
+            - text: The table is too long.
+            - text: The line is too long.
+            - text: The book is too heavy.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 当て字
+              match: kanji used for their sound
+              item: ja:word:当て字:あてじ
+            - term: 文語
+              match: literary language
+              item: ja:word:文語:ぶんご
+            - term: ロシア語
+              match: Russian (language)
+              item: ja:word:ロシア語:ロシアご
+            - term: 助詞
+              match: particle
+              item: ja:word:助詞:じょし
+            - term: 助動詞
+              match: auxiliary verb
+              item: ja:word:助動詞:じょどうし
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who is the「読者」?
+          options:
+            - text: the person who reads the book
+            - text: the person who wrote the book
+            - text: the person who sells the book
+            - text: the person in the book
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please cut along the dotted line. (use 点線)
+          before: ''
+          after: の所を切ってください。
+          accept:
+            - text: 点線
+            - text: てんせん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 自動詞
+              match: intransitive verb
+              item: ja:word:自動詞:じどうし
+            - term: 他動詞
+              match: transitive verb
+              item: ja:word:他動詞:たどうし
+            - term: 接続詞
+              match: conjunction
+              item: ja:word:接続詞:せつぞくし
+            - term: 複合
+              match: compound
+              item: ja:word:複合:ふくごう
+            - term: 言い方
+              match: way of saying
+              item: ja:word:言い方:いいかた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This year is even hotter than last year.
+          before: 今年は去年に
+          after: 暑い。
+          accept:
+            - text: もまして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is the greatest honor.
+          before: 光栄の
+          after: です。
+          accept:
+            - text: 至り
+            - text: いたり
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スペイン語
+              match: Spanish (language)
+              item: ja:word:スペイン語:スペインご
+            - term: 修飾
+              match: modification (grammar)
+              item: ja:word:修飾:しゅうしょく
+            - term: 用法
+              match: usage
+              item: ja:word:用法:ようほう
+            - term: 慣用
+              match: common usage
+              item: ja:word:慣用:かんよう
+            - term: 英字
+              match: English letters
+              item: ja:word:英字:えいじ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wrote down what the teacher said. (use 書き取る)
+          before: 先生の話を
+          after: 。
+          accept:
+            - text: 書き取った
+            - text: かきとった
+            - text: 書き取りました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They read out the names.
+          answer:
+            text: 名前を読み上げた。
+            tiles:
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読み上げた
+                base: 読み上げる
+                reading: よみあげた
+                item: ja:word:読み上げる:よみあげる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: えい
+              match: there!, hah!
+              item: ja:word:えい:えい
+            - term: ニュアンス
+              match: nuance
+              item: ja:word:ニュアンス:ニュアンス
+            - term: 云々
+              match: and so on
+              item: ja:word:云々:うんぬん
+            - term: 例え
+              match: example, comparison
+              item: ja:word:例え:たとえ
+            - term: 称する
+              match: to call oneself
+              item: ja:word:称する:しょうする
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This magazine has a supplement.
+          answer:
+            text: この雑誌には付録がある。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 雑誌
+                base: 雑誌
+                reading: ざっし
+                item: ja:word:雑誌:ざっし
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 付録
+                base: 付録
+                reading: ふろく
+                item: ja:word:付録:ふろく
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “book review”?
+          answerLanguage: target
+          accept:
+            - text: 書評
+            - text: しょひょう

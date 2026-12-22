@@ -1,0 +1,746 @@
+# N1 unit 26 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:symptoms
+section: ja-en:n1-2
+title: Under the weather
+status: published
+lessons:
+  - key: ja-en:n1:symptoms:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:寒気:かんき
+      - ja:word:下痢:げり
+      - ja:word:だるい:だるい
+      - ja:word:痛感:つうかん
+      - ja:word:麻痺:まひ
+      - ja:word:腫れる:はれる
+      - ja:word:かぶれる:かぶれる
+      - ja:word:青ざめる:あおざめる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 憂鬱
+              match: gloom, feeling down
+              item: ja:word:憂鬱:ゆううつ
+            - term: 感慨
+              match: deep feeling
+              item: ja:word:感慨:かんがい
+            - term: 心情
+              match: one's feelings
+              item: ja:word:心情:しんじょう
+            - term: 情緒
+              match: emotion, atmosphere
+              item: ja:word:情緒:じょうちょ
+            - term: 感無量
+              match: being filled with emotion
+              item: ja:word:感無量:かんむりょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 驚き
+              match: surprise
+              item: ja:word:驚き:おどろき
+            - term: 恐れ
+              match: fear
+              item: ja:word:恐れ:おそれ
+            - term: 怯える
+              match: to be frightened
+              item: ja:word:怯える:おびえる
+            - term: 悩み
+              match: worry, trouble
+              item: ja:word:悩み:なやみ
+            - term: 悩ます
+              match: to trouble (someone)
+              item: ja:word:悩ます:なやます
+  - key: ja-en:n1:symptoms:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:発病:はつびょう
+      - ja:word:中毒:ちゅうどく
+      - ja:word:過労:かろう
+      - ja:word:疲労:ひろう
+      - ja:word:失調:しっちょう
+      - ja:word:不順:ふじゅん
+      - ja:word:顔色:かおいろ
+      - ja:word:くたくた:くたくた
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 孤独
+              match: loneliness, solitude
+              item: ja:word:孤独:こどく
+            - term: 心細い
+              match: uneasy, helpless
+              item: ja:word:心細い:こころぼそい
+            - term: 悲観
+              match: pessimism
+              item: ja:word:悲観:ひかん
+            - term: 絶望
+              match: despair
+              item: ja:word:絶望:ぜつぼう
+            - term: 嘆く
+              match: to grieve, to lament
+              item: ja:word:嘆く:なげく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 悩ましい
+              match: troubling
+              item: ja:word:悩ましい:なやましい
+            - term: 焦る
+              match: to be in a hurry, to panic
+              item: ja:word:焦る:あせる
+            - term: おどおど
+              match: nervously, timidly
+              item: ja:word:おどおど:おどおど
+            - term: 姓名
+              match: full name
+              item: ja:word:姓名:せいめい
+            - term: 名簿
+              match: list of names
+              item: ja:word:名簿:めいぼ
+  - key: ja-en:n1:symptoms:kanji-1
+    type: kanji
+    title: Kanji 麻 痢 江 透 僕 艇
+    status: published
+    items:
+      - ja:kanji:麻
+      - ja:kanji:痢
+      - ja:kanji:江
+      - ja:kanji:透
+      - ja:kanji:僕
+      - ja:kanji:艇
+  - key: ja-en:n1:symptoms:beku
+    type: grammar
+    title: 'With an aim: べく'
+    status: published
+    items:
+      - ja:grammar:beku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They study every day in order to become a doctor.”?
+          options:
+            - text: 彼は医者になりべく、毎日勉強している。
+            - text: 彼は医者になってべく、毎日勉強している。
+            - text: 彼は医者になったべく、毎日勉強している。
+            - text: 彼は医者になるべく、毎日勉強している。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We held a meeting in order to solve the problem.”?
+          options:
+            - text: 問題を解決すべく、会議を開いた。
+            - text: 問題を解決しべく、会議を開いた。
+            - text: 問題を解決してべく、会議を開いた。
+            - text: 問題を解決したべく、会議を開いた。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 彼を助けるべく、走ってください。
+            - text: 彼を助けるべく、走り出した。
+            - text: 彼を助けるべく、走りなさい。
+            - text: 彼を助けるべく、走ろうよ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「友達に会うべく、町へ向かった。」mean?
+          options:
+            - text: I set out for the town to meet a friend.
+            - text: I should have met a friend in the town.
+            - text: I met a friend and went to the town.
+            - text: I must not meet a friend in the town.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「夢をかなえるべく、日本に来た。」mean?
+          options:
+            - text: I dreamed that I came to Japan.
+            - text: My dream came true in Japan.
+            - text: I should not have come to Japan.
+            - text: I came to Japan to make my dream come true.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「一日も早く帰るべく、仕事を急いだ。」mean?
+          options:
+            - text: I went home early and did my work.
+            - text: I had to work, so I could not go home.
+            - text: I should go home one day early.
+            - text: I hurried with my work in order to go home as soon as possible.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: のに
+            - text: くせに
+            - text: ために
+            - text: せいで
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does べく sound?
+          options:
+            - text: formal, like a speech or the news
+            - text: like a child
+            - text: like a joke
+            - text: rude
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is する + べく?
+          options:
+            - text: しべく
+            - text: すべく or するべく
+            - text: せべく
+            - text: したべく
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A newspaper writes that the city built a bridge to help people. What does it say?
+          options:
+            - text: 市民を助けるなり、橋をかけた。
+            - text: 市民を助けるべく、橋をかけた。
+            - text: 市民を助けるものを、橋をかけた。
+            - text: 市民を助けるそばから、橋をかけた。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I began to save money in order to buy a house. (use 買う)
+          before: 家を
+          after: べく、お金をためている。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They practice hard in order to win. (use 勝つ)
+          before: 試合に
+          after: べく、練習している。
+          accept:
+            - text: 勝つ
+            - text: かつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They went abroad in order to study music. (use 学ぶ)
+          before: 音楽を
+          after: べく、外国へ行った。
+          accept:
+            - text: 学ぶ
+            - text: まなぶ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I got up early in order to catch the morning train.
+          before: 朝の電車に乗る
+          after: 、早く起きた。
+          accept:
+            - text: べく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The police went out in order to catch the thief. (use 捕まえる)
+          before: 警察は泥棒を
+          after: べく、急いで出た。
+          accept:
+            - text: 捕まえる
+            - text: つかまえる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The country makes efforts to keep the peace. (use 守る)
+          before: 平和を
+          after: べく、努力している。
+          accept:
+            - text: 守る
+            - text: まもる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They stood up to tell the truth. (use 話す)
+          before: 真実を
+          after: べく、立ち上がった。
+          accept:
+            - text: 話す
+            - text: はなす
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We work together in order to help the children. (use 助ける)
+          before: 子供たちを
+          after: べく、協力している。
+          accept:
+            - text: 助ける
+            - text: たすける
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I study in order to pass the exam.
+          answer:
+            text: 試験に合格すべく勉強している。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 合格す
+                base: 合格する
+                reading: ごうかくす
+                item: ja:word:合格:ごうかく
+              - surface: べく
+                base: べし
+                reading: べく
+              - surface: 勉強している
+                base: 勉強する
+                reading: べんきょうしている
+                item: ja:word:勉強:べんきょう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They ran in order to be in time.
+          answer:
+            text: 間に合うべく走った。
+            tiles:
+              - surface: 間に合う
+                base: 間に合う
+                reading: まにあう
+                item: ja:word:間に合う:まにあう
+              - surface: べく
+                base: べし
+                reading: べく
+              - surface: 走った
+                base: 走る
+                reading: はしった
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I left home in order to become independent.
+          answer:
+            text: 自立すべく家を出た。
+            tiles:
+              - surface: 自立す
+                base: 自立する
+                reading: じりつす
+                item: ja:word:自立:じりつ
+              - surface: べく
+                base: べし
+                reading: べく
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I went to the library in order to look into it.
+          answer:
+            text: それを調べるべく図書館へ行った。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 調べる
+                base: 調べる
+                reading: しらべる
+                item: ja:word:調べる:しらべる
+              - surface: べく
+                base: べし
+                reading: べく
+              - surface: 図書館
+                base: 図書館
+                reading: としょかん
+                item: ja:word:図書館:としょかん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They came back in order to help their parents.
+          answer:
+            text: 両親を助けるべく帰ってきた。
+            tiles:
+              - surface: 両親
+                base: 両親
+                reading: りょうしん
+                item: ja:word:両親:りょうしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 助ける
+                base: 助ける
+                reading: たすける
+                item: ja:word:助ける:たすける
+              - surface: べく
+                base: べし
+                reading: べく
+              - surface: 帰ってきた
+                base: 帰る
+                reading: かえってきた
+                item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:symptoms:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:発作:ほっさ
+      - ja:word:ノイローゼ:ノイローゼ
+      - ja:word:ストレス:ストレス
+      - ja:word:病む:やむ
+      - ja:word:弱る:よわる
+      - ja:word:衰える:おとろえる
+      - ja:word:不振:ふしん
+      - ja:word:花粉:かふん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 空しい
+              match: empty, in vain
+              item: ja:word:空しい:むなしい
+            - term: うつろ
+              match: hollow, blank
+              item: ja:word:うつろ:うつろ
+            - term: あっけない
+              match: over too soon
+              item: ja:word:あっけない:あっけない
+            - term: 怒り
+              match: anger
+              item: ja:word:怒り:いかり
+            - term: 憤慨
+              match: indignation
+              item: ja:word:憤慨:ふんがい
+  - key: ja-en:n1:symptoms:kanji-2
+    type: kanji
+    title: Kanji 盆 俸 抹 稀 麿
+    status: published
+    items:
+      - ja:kanji:盆
+      - ja:kanji:俸
+      - ja:kanji:抹
+      - ja:kanji:稀
+      - ja:kanji:麿
+  - key: ja-en:n1:symptoms:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:symptoms:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 健在
+              match: being alive and well
+              item: ja:word:健在:けんざい
+            - term: 健全
+              match: healthy, sound
+              item: ja:word:健全:けんぜん
+            - term: 健やか
+              match: healthy (growth)
+              item: ja:word:健やか:すこやか
+            - term: 体力
+              match: physical strength
+              item: ja:word:体力:たいりょく
+            - term: 肉体
+              match: the body, flesh
+              item: ja:word:肉体:にくたい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「顔色が悪い」mean?
+          options:
+            - text: to look pale and unwell
+            - text: to look angry
+            - text: to have a dirty face
+            - text: to have an ugly face
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「くたくただ」say?
+          options:
+            - text: One is very hungry.
+            - text: One is worn out.
+            - text: One is very happy.
+            - text: One is wet.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 体付き
+              match: figure, build
+              item: ja:word:体付き:からだつき
+            - term: 体格
+              match: physique
+              item: ja:word:体格:たいかく
+            - term: 小柄
+              match: small build
+              item: ja:word:小柄:こがら
+            - term: 大柄
+              match: large build
+              item: ja:word:大柄:おおがら
+            - term: 近視
+              match: nearsightedness
+              item: ja:word:近視:きんし
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What is in the air in spring and makes some people sneeze?
+          options:
+            - text: 発作
+            - text: 花粉
+            - text: 疲労
+            - text: 下痢
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My legs feel heavy and tired. (use だるい)
+          before: 足が
+          after: 。
+          accept:
+            - text: だるい
+            - text: だるいです
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 近眼
+              match: nearsighted eyes
+              item: ja:word:近眼:きんがん
+            - term: 聴覚
+              match: sense of hearing
+              item: ja:word:聴覚:ちょうかく
+            - term: 感度
+              match: sensitivity
+              item: ja:word:感度:かんど
+            - term: 保養
+              match: recuperation
+              item: ja:word:保養:ほよう
+            - term: レントゲン
+              match: X-ray
+              item: ja:word:レントゲン:レントゲン
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They study every day in order to become a doctor.
+          before: 医者になる
+          after: 、毎日勉強している。
+          accept:
+            - text: べく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My foot is swollen. (use 腫れる)
+          before: 足が
+          after: いる。
+          accept:
+            - text: 腫れて
+            - text: はれて
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カルテ
+              match: medical chart
+              item: ja:word:カルテ:カルテ
+            - term: 聴診器
+              match: stethoscope
+              item: ja:word:聴診器:ちょうしんき
+            - term: 血管
+              match: blood vessel
+              item: ja:word:血管:けっかん
+            - term: 肺
+              match: lung
+              item: ja:word:肺:はい
+            - term: 腸
+              match: intestines
+              item: ja:word:腸:ちょう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They fell ill from overwork. (use 過労)
+          before: ''
+          after: で病気になった。
+          accept:
+            - text: 過労
+            - text: かろう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They turned pale at the news.
+          answer:
+            text: 知らせを聞いて青ざめた。
+            tiles:
+              - surface: 知らせ
+                base: 知らせ
+                reading: しらせ
+                item: ja:word:知らせ:しらせ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞いて
+                base: 聞く
+                reading: きいて
+                item: ja:word:聞く:きく
+              - surface: 青ざめた
+                base: 青ざめる
+                reading: あおざめた
+                item: ja:word:青ざめる:あおざめる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 内臓
+              match: internal organs
+              item: ja:word:内臓:ないぞう
+            - term: 脈
+              match: pulse
+              item: ja:word:脈:みゃく
+            - term: 思考
+              match: thinking, thought
+              item: ja:word:思考:しこう
+            - term: 思い付き
+              match: passing idea
+              item: ja:word:思い付き:おもいつき
+            - term: 構想
+              match: plan, conception
+              item: ja:word:構想:こうそう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My grandfather's memory is declining.
+          answer:
+            text: 祖父は記憶力が衰えている。
+            tiles:
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 記憶力
+                base: 記憶力
+                reading: きおくりょく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 衰えている
+                base: 衰える
+                reading: おとろえている
+                item: ja:word:衰える:おとろえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “stress”?
+          answerLanguage: target
+          accept:
+            - text: ストレス

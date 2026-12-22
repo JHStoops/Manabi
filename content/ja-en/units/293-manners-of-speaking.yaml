@@ -1,0 +1,761 @@
+# N1 unit 41 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:manners-of-speaking
+section: ja-en:n1-2
+title: How you say it
+status: published
+lessons:
+  - key: ja-en:n1:manners-of-speaking:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:愚痴:ぐち
+      - ja:word:ぼやく:ぼやく
+      - ja:word:雑談:ざつだん
+      - ja:word:対談:たいだん
+      - ja:word:座談会:ざだんかい
+      - ja:word:あべこべ:あべこべ
+      - ja:word:吟味:ぎんみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 伝説
+              match: legend
+              item: ja:word:伝説:でんせつ
+            - term: 怪獣
+              match: monster
+              item: ja:word:怪獣:かいじゅう
+            - term: 化ける
+              match: to turn into, to take the shape of
+              item: ja:word:化ける:ばける
+            - term: 殿様
+              match: feudal lord
+              item: ja:word:殿様:とのさま
+            - term: 演習
+              match: seminar, exercise
+              item: ja:word:演習:えんしゅう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: シナリオ
+              match: scenario
+              item: ja:word:シナリオ:シナリオ
+            - term: ジャンル
+              match: genre
+              item: ja:word:ジャンル:ジャンル
+            - term: タイトル
+              match: title
+              item: ja:word:タイトル:タイトル
+            - term: 朗読
+              match: reading aloud
+              item: ja:word:朗読:ろうどく
+            - term: 読み上げる
+              match: to read out
+              item: ja:word:読み上げる:よみあげる
+  - key: ja-en:n1:manners-of-speaking:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ねえ:ねえ
+      - ja:word:打ち消し:うちけし
+      - ja:word:ごまかす:ごまかす
+      - ja:word:白状:はくじょう
+      - ja:word:告白:こくはく
+      - ja:word:弁解:べんかい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 侍
+              match: samurai
+              item: ja:word:侍:さむらい
+            - term: 英雄
+              match: hero
+              item: ja:word:英雄:えいゆう
+            - term: 富豪
+              match: very rich person
+              item: ja:word:富豪:ふごう
+            - term: 貴族
+              match: noble, aristocrat
+              item: ja:word:貴族:きぞく
+            - term: 家来
+              match: retainer
+              item: ja:word:家来:けらい
+  - key: ja-en:n1:manners-of-speaking:kanji-1
+    type: kanji
+    title: Kanji 愚 痴 吟 弁 誇 諭
+    status: published
+    items:
+      - ja:kanji:愚
+      - ja:kanji:痴
+      - ja:kanji:吟
+      - ja:kanji:弁
+      - ja:kanji:誇
+      - ja:kanji:諭
+  - key: ja-en:n1:manners-of-speaking:kara-aru
+    type: grammar
+    title: 'No less than that: からある'
+    status: published
+    items:
+      - ja:grammar:kara-aru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They carried luggage of no less than twenty kilos.”?
+          options:
+            - text: 彼は二十キロまである荷物を運んだ。
+            - text: 彼は二十キロからある荷物を運んだ。
+            - text: 彼は二十キロでもある荷物を運んだ。
+            - text: 彼は二十キロしかある荷物を運んだ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I bought a watch that costs no less than a million yen.”?
+          options:
+            - text: 百万円からなる時計を買った。
+            - text: 百万円からいる時計を買った。
+            - text: 百万円からくる時計を買った。
+            - text: 百万円からする時計を買った。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As many as a thousand people gathered.”?
+          options:
+            - text: 千人からの人が集まった。
+            - text: 千人までの人が集まった。
+            - text: 千人しかの人が集まった。
+            - text: 千人ほかの人が集まった。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二メートルからある魚」mean?
+          options:
+            - text: a fish two meters away
+            - text: a fish shorter than two meters
+            - text: a fish as long as two meters or more
+            - text: two fish of a meter each
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「五百ページからある本」mean?
+          options:
+            - text: a book that begins on page five hundred
+            - text: a book of fewer than five hundred pages
+            - text: five hundred books
+            - text: a book of no less than five hundred pages
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「その絵は一億円からする。」mean?
+          options:
+            - text: The picture costs less than a hundred million yen.
+            - text: Someone paid with the picture.
+            - text: The picture costs a hundred million yen or more.
+            - text: The picture was sold for nothing.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form is for prices?
+          options:
+            - text: からある
+            - text: からの
+            - text: からいる
+            - text: からする
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does the speaker think of the amount?
+          options:
+            - text: It is small.
+            - text: It is large.
+            - text: It is just right.
+            - text: It is unknown.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What kind of number is used?
+          options:
+            - text: an exact one like 1,234
+            - text: only one to ten
+            - text: a negative one
+            - text: a round one
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A dog weighs as much as fifty kilos. What do you say?
+          options:
+            - text: 五十キロからある犬だ。
+            - text: 五十キロはおろか犬だ。
+            - text: 五十キロべく犬だ。
+            - text: 五十キロたる犬だ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They walked no less than thirty kilometers. (use ある)
+          before: 三十キロから
+          after: 道を歩いた。
+          accept:
+            - text: ある
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a wine that costs no less than fifty thousand yen. (use する)
+          before: 五万円から
+          after: ワインだ。
+          accept:
+            - text: する
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: A fish as long as three meters was found.
+          before: 三メートル
+          after: ある魚が見つかった。
+          accept:
+            - text: から
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They have debts of no less than ten million yen.
+          before: 一千万円
+          after: の借金がある。
+          accept:
+            - text: から
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is a rock as heavy as a ton. (use ある)
+          before: 一トンから
+          after: 岩だ。
+          accept:
+            - text: ある
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As many as two hundred people work here.
+          before: 二百人から
+          after: 人がここで働いている。
+          accept:
+            - text: の
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She wears a ring that costs no less than a million yen.
+          before: 彼女は百万円
+          after: する指輪をしている。
+          accept:
+            - text: から
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They climbed a mountain as high as five thousand meters.
+          before: 五千メートル
+          after: 山に登った。
+          accept:
+            - text: からある
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They carried a stone of no less than a hundred kilos.
+          answer:
+            text: 百キロからある石を運んだ。
+            tiles:
+              - surface: 百キロ
+                base: 百キロ
+                reading: ひゃくきろ
+              - surface: から
+                base: から
+                reading: から
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: 石
+                base: 石
+                reading: いし
+                item: ja:word:石:いし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 運んだ
+                base: 運ぶ
+                reading: はこんだ
+                item: ja:word:運ぶ:はこぶ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They live in a house that costs no less than a hundred million yen.
+          answer:
+            text: 一億円からする家に住んでいる。
+            tiles:
+              - surface: 一億円
+                base: 一億円
+                reading: いちおくえん
+              - surface: から
+                base: から
+                reading: から
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住んでいる
+                base: 住む
+                reading: すんでいる
+                item: ja:word:住む:すむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As many as five hundred people came.
+          answer:
+            text: 五百人からの人が来た。
+            tiles:
+              - surface: 五百人
+                base: 五百人
+                reading: ごひゃくにん
+              - surface: から
+                base: から
+                reading: から
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They caught a fish as heavy as ten kilos.
+          answer:
+            text: 十キロからある魚を釣った。
+            tiles:
+              - surface: 十キロ
+                base: 十キロ
+                reading: じゅうきろ
+              - surface: から
+                base: から
+                reading: から
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: を
+                base: を
+                reading: を
+              - surface: 釣った
+                base: 釣る
+                reading: つった
+                item: ja:word:釣る:つる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is a bag that costs no less than fifty thousand yen.
+          answer:
+            text: 五万円からするかばんだ。
+            tiles:
+              - surface: 五万円
+                base: 五万円
+                reading: ごまんえん
+              - surface: から
+                base: から
+                reading: から
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:manners-of-speaking:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:忠告:ちゅうこく
+      - ja:word:アドバイス:アドバイス
+      - ja:word:ううん:ううん
+      - ja:word:助言:じょげん
+      - ja:word:大げさ:おおげさ
+      - ja:word:誇張:こちょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 玄人
+              match: expert, professional
+              item: ja:word:玄人:くろうと
+            - term: 名高い
+              match: famous
+              item: ja:word:名高い:なだかい
+            - term: 長編
+              match: long (novel, film)
+              item: ja:word:長編:ちょうへん
+            - term: 短歌
+              match: tanka (31-syllable poem)
+              item: ja:word:短歌:たんか
+            - term: 主題
+              match: subject, theme
+              item: ja:word:主題:しゅだい
+  - key: ja-en:n1:manners-of-speaking:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:婉曲:えんきょく
+      - ja:word:咎める:とがめる
+      - ja:word:ナンセンス:ナンセンス
+      - ja:word:ばかばかしい:ばかばかしい
+      - ja:word:滑稽:こっけい
+      - ja:word:代弁:だいべん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 趣旨
+              match: aim, point
+              item: ja:word:趣旨:しゅし
+            - term: 原作
+              match: original work
+              item: ja:word:原作:げんさく
+            - term: 初版
+              match: first edition
+              item: ja:word:初版:しょはん
+            - term: 絶版
+              match: out of print
+              item: ja:word:絶版:ぜっぱん
+            - term: 刊行
+              match: publication
+              item: ja:word:刊行:かんこう
+  - key: ja-en:n1:manners-of-speaking:kanji-2
+    type: kanji
+    title: Kanji 鷹 羊 庸 甫 勺
+    status: published
+    items:
+      - ja:kanji:鷹
+      - ja:kanji:羊
+      - ja:kanji:庸
+      - ja:kanji:甫
+      - ja:kanji:勺
+  - key: ja-en:n1:manners-of-speaking:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:manners-of-speaking:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 教え
+              match: teaching
+              item: ja:word:教え:おしえ
+            - term: 崇拝
+              match: worship
+              item: ja:word:崇拝:すうはい
+            - term: 祈り
+              match: prayer
+              item: ja:word:祈り:いのり
+            - term: 禅
+              match: Zen
+              item: ja:word:禅:ぜん
+            - term: 僧
+              match: monk
+              item: ja:word:僧:そう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「愚痴をこぼす」mean?
+          options:
+            - text: to grumble
+            - text: to tell a joke
+            - text: to spill water
+            - text: to tell a secret
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「順番があべこべだ」mean?
+          options:
+            - text: The order is the wrong way round.
+            - text: The order is right.
+            - text: There is no order.
+            - text: The order is a secret.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 死
+              match: death
+              item: ja:word:死:し
+            - term: 鳥居
+              match: shrine gate
+              item: ja:word:鳥居:とりい
+            - term: 神殿
+              match: shrine, temple (of a god)
+              item: ja:word:神殿:しんでん
+            - term: 神聖
+              match: holy
+              item: ja:word:神聖:しんせい
+            - term: 神秘
+              match: mystery
+              item: ja:word:神秘:しんぴ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「大げさに言う」mean?
+          options:
+            - text: to make it sound bigger than it is
+            - text: to say it in a low voice
+            - text: to say it exactly
+            - text: to say it politely
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They gave me good advice. (use アドバイス)
+          before: 彼は私にいい
+          after: をくれた。
+          accept:
+            - text: アドバイス
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 牧師
+              match: pastor
+              item: ja:word:牧師:ぼくし
+            - term: 宣教
+              match: missionary work
+              item: ja:word:宣教:せんきょう
+            - term: 地獄
+              match: hell
+              item: ja:word:地獄:じごく
+            - term: 天国
+              match: heaven
+              item: ja:word:天国:てんごく
+            - term: 極楽
+              match: paradise (Buddhist)
+              item: ja:word:極楽:ごくらく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They cheated on their age. (use ごまかす)
+          before: 年齢を
+          after: 。
+          accept:
+            - text: ごまかした
+            - text: ごまかしました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They carried luggage of no less than twenty kilos.
+          before: 二十キロ
+          after: 荷物を運んだ。
+          accept:
+            - text: からある
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 信者
+              match: believer
+              item: ja:word:信者:しんじゃ
+            - term: 聖書
+              match: the Bible
+              item: ja:word:聖書:せいしょ
+            - term: 奉仕
+              match: service
+              item: ja:word:奉仕:ほうし
+            - term: 救い
+              match: help, salvation
+              item: ja:word:救い:すくい
+            - term: 捧げる
+              match: to offer, to dedicate
+              item: ja:word:捧げる:ささげる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They confessed their love to her. (use 告白)
+          before: 彼は彼女に愛を
+          after: した。
+          accept:
+            - text: 告白
+            - text: こくはく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They told a funny story.
+          answer:
+            text: 滑稽な話をした。
+            tiles:
+              - surface: 滑稽
+                base: 滑稽
+                reading: こっけい
+                item: ja:word:滑稽:こっけい
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 厳か
+              match: solemn
+              item: ja:word:厳か:おごそか
+            - term: 美術
+              match: fine arts
+              item: ja:word:美術:びじゅつ
+            - term: 版画
+              match: woodblock print
+              item: ja:word:版画:はんが
+            - term: 油絵
+              match: oil painting
+              item: ja:word:油絵:あぶらえ
+            - term: 仏像
+              match: statue of Buddha
+              item: ja:word:仏像:ぶつぞう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Such an idea is absurd.
+          answer:
+            text: そんな考えはばかばかしい。
+            tiles:
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: 考え
+                base: 考え
+                reading: かんがえ
+                item: ja:word:考え:かんがえ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ばかばかしい
+                base: ばかばかしい
+                reading: ばかばかしい
+                item: ja:word:ばかばかしい:ばかばかしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “small talk”?
+          answerLanguage: target
+          accept:
+            - text: 雑談
+            - text: ざつだん

@@ -1,0 +1,752 @@
+# N1 unit 25 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:health-check
+section: ja-en:n1-2
+title: A clean bill of health
+status: published
+lessons:
+  - key: ja-en:n1:health-check:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:健在:けんざい
+      - ja:word:健全:けんぜん
+      - ja:word:健やか:すこやか
+      - ja:word:体力:たいりょく
+      - ja:word:肉体:にくたい
+      - ja:word:体付き:からだつき
+      - ja:word:体格:たいかく
+      - ja:word:小柄:こがら
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 姓名
+              match: full name
+              item: ja:word:姓名:せいめい
+            - term: 名簿
+              match: list of names
+              item: ja:word:名簿:めいぼ
+            - term: 記名
+              match: signing one's name
+              item: ja:word:記名:きめい
+            - term: 本名
+              match: real name
+              item: ja:word:本名:ほんみょう
+            - term: 名付ける
+              match: to name
+              item: ja:word:名付ける:なづける
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主人公
+              match: main character
+              item: ja:word:主人公:しゅじんこう
+            - term: 一同
+              match: all present
+              item: ja:word:一同:いちどう
+            - term: 諸君
+              match: you all, gentlemen
+              item: ja:word:諸君:しょくん
+            - term: 連中
+              match: bunch, those people
+              item: ja:word:連中:れんちゅう
+            - term: 俺
+              match: I, me (male, casual)
+              item: ja:word:俺:おれ
+  - key: ja-en:n1:health-check:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:大柄:おおがら
+      - ja:word:近視:きんし
+      - ja:word:近眼:きんがん
+      - ja:word:聴覚:ちょうかく
+      - ja:word:感度:かんど
+      - ja:word:保養:ほよう
+      - ja:word:レントゲン:レントゲン
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 印鑑
+              match: name seal
+              item: ja:word:印鑑:いんかん
+            - term: 用紙
+              match: form, sheet of paper
+              item: ja:word:用紙:ようし
+            - term: 当人
+              match: the person in question
+              item: ja:word:当人:とうにん
+            - term: 用件
+              match: business, matter
+              item: ja:word:用件:ようけん
+            - term: 返答
+              match: reply
+              item: ja:word:返答:へんとう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 同士
+              match: fellow, among
+              item: ja:word:同士:どうし
+            - term: 何より
+              match: above all
+              item: ja:word:何より:なにより
+            - term: 記す
+              match: to write down
+              item: ja:word:記す:しるす
+            - term: 控える
+              match: to refrain, to be near, to note down
+              item: ja:word:控える:ひかえる
+            - term: お世辞
+              match: flattery
+              item: ja:word:お世辞:おせじ
+  - key: ja-en:n1:health-check:kanji-1
+    type: kanji
+    title: Kanji 聴 肺 腸 健 診 脈
+    status: published
+    items:
+      - ja:kanji:聴
+      - ja:kanji:肺
+      - ja:kanji:腸
+      - ja:kanji:健
+      - ja:kanji:診
+      - ja:kanji:脈
+  - key: ja-en:n1:health-check:ga-saigo
+    type: grammar
+    title: 'No way back: たが最後'
+    status: published
+    items:
+      - ja:grammar:ga-saigo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Once you lend them a book, it never comes back.”?
+          options:
+            - text: 彼に本を貸したが最後、返ってこない。
+            - text: 彼に本を貸すが最後、返ってこない。
+            - text: 彼に本を貸してが最後、返ってこない。
+            - text: 彼に本を貸しが最後、返ってこない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Once she starts to talk, she does not stop.”?
+          options:
+            - text: 彼女は話し出したものを、止まらない。
+            - text: 彼女は話し出したきらい、止まらない。
+            - text: 彼女は話し出したが最後、止まらない。
+            - text: 彼女は話し出しつつ、止まらない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: この箱を開けたが最後、とてもうれしい。
+            - text: この箱を開けたが最後、開けてください。
+            - text: この箱を開けたが最後、開けましょう。
+            - text: この箱を開けたが最後、元に戻せない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「信用をなくしたら最後、誰も助けてくれない。」mean?
+          options:
+            - text: You lose people's trust last of all.
+            - text: If nobody helps you, trust them.
+            - text: Once you lose people's trust, nobody will help you.
+            - text: In the end, somebody will help you.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は寝たが最後、朝まで起きない。」mean?
+          options:
+            - text: They sleep last of all.
+            - text: Once they fall asleep, they do not wake until morning.
+            - text: They slept for the last time.
+            - text: They did not sleep until morning.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「あの先生を怒らせたが最後だ。」mean?
+          options:
+            - text: Once you make that teacher angry, it is all over.
+            - text: That teacher got angry for the last time.
+            - text: That teacher is the last to get angry.
+            - text: That teacher never gets angry.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of thing follows?
+          options:
+            - text: something good
+            - text: a request
+            - text: an invitation
+            - text: something bad that cannot be undone
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What form goes before が最後?
+          options:
+            - text: the て-form
+            - text: the dictionary form
+            - text: the verb stem
+            - text: the た-form
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is a little more casual?
+          options:
+            - text: べく
+            - text: たる
+            - text: ならでは
+            - text: たら最後
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You warn a friend about gambling. What do you say?
+          options:
+            - text: 始めたいが最後、やめられないよ。
+            - text: 始めたが最後、やめられないよ。
+            - text: 始めが最後、やめられないよ。
+            - text: 始めようが最後、やめられないよ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Once they start to drink, they drink until morning. (use 飲み始める)
+          before: 彼は
+          after: が最後、朝まで飲む。
+          accept:
+            - text: 飲み始めた
+            - text: のみはじめた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Once you say it, you cannot take it back. (use 言う)
+          before: ''
+          after: が最後、取り消せない。
+          accept:
+            - text: 言った
+            - text: いった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Once you go in, you cannot get out. (use 入る)
+          before: ''
+          after: が最後、出られない。
+          accept:
+            - text: 入った
+            - text: はいった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Once they get angry, nobody can stop them.
+          before: 彼が怒ったが
+          after: 、誰も止められない。
+          accept:
+            - text: 最後
+            - text: さいご
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Once you lose this chance, there will be no other. (use なくす)
+          before: この機会を
+          after: が最後、次はない。
+          accept:
+            - text: なくした
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Once they start to sing, they sing for an hour.
+          before: 歌い出したら
+          after: 、一時間歌う。
+          accept:
+            - text: 最後
+            - text: さいご
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Once my father decides, he does not change his mind. (use 決める)
+          before: 父は
+          after: が最後、考えを変えない。
+          accept:
+            - text: 決めた
+            - text: きめた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Once they find out, it is all over. (use 知られる)
+          before: 彼に
+          after: が最後だ。
+          accept:
+            - text: 知られた
+            - text: しられた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Once you begin to eat, you cannot stop.
+          answer:
+            text: 食べ始めたが最後やめられない。
+            tiles:
+              - surface: 食べ始めた
+                base: 食べる
+                reading: たべはじめた
+                item: ja:word:食べる:たべる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: やめられない
+                base: やめる
+                reading: やめられない
+                item: ja:word:止める:やめる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Once they borrow money, they do not return it.
+          answer:
+            text: お金を借りたが最後返さない。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 借りた
+                base: 借りる
+                reading: かりた
+                item: ja:word:借りる:かりる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: 返さない
+                base: 返す
+                reading: かえさない
+                item: ja:word:返す:かえす
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Once the child begins to cry, nothing helps.
+          answer:
+            text: 泣き出したが最後どうにもならない。
+            tiles:
+              - surface: 泣き出した
+                base: 泣く
+                reading: なきだした
+                item: ja:word:泣く:なく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: どう
+                base: どう
+                reading: どう
+                item: ja:word:どう:どう
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: ならない
+                base: なる
+                reading: ならない
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Once you lose it, you cannot find it.
+          answer:
+            text: なくしたが最後見つからない。
+            tiles:
+              - surface: なくした
+                base: なくす
+                reading: なくした
+                item: ja:word:無くす:なくす
+              - surface: が
+                base: が
+                reading: が
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: 見つからない
+                base: 見つかる
+                reading: みつからない
+                item: ja:word:見つかる:みつかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Once they fall asleep, they do not wake up.
+          answer:
+            text: 寝たが最後起きない。
+            tiles:
+              - surface: 寝た
+                base: 寝る
+                reading: ねた
+                item: ja:word:寝る:ねる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: 起きない
+                base: 起きる
+                reading: おきない
+                item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:health-check:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:カルテ:カルテ
+      - ja:word:聴診器:ちょうしんき
+      - ja:word:血管:けっかん
+      - ja:word:肺:はい
+      - ja:word:腸:ちょう
+      - ja:word:内臓:ないぞう
+      - ja:word:脈:みゃく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 言い訳
+              match: excuse
+              item: ja:word:言い訳:いいわけ
+            - term: 告げる
+              match: to tell, to announce
+              item: ja:word:告げる:つげる
+            - term: 口頭
+              match: oral
+              item: ja:word:口頭:こうとう
+            - term: 片言
+              match: broken (language)
+              item: ja:word:片言:かたこと
+            - term: 口述
+              match: dictation
+              item: ja:word:口述:こうじゅつ
+  - key: ja-en:n1:health-check:kanji-2
+    type: kanji
+    title: Kanji 虎 羅 鋳 斥 燦
+    status: published
+    items:
+      - ja:kanji:虎
+      - ja:kanji:羅
+      - ja:kanji:鋳
+      - ja:kanji:斥
+      - ja:kanji:燦
+  - key: ja-en:n1:health-check:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:health-check:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 思考
+              match: thinking, thought
+              item: ja:word:思考:しこう
+            - term: 思い付き
+              match: passing idea
+              item: ja:word:思い付き:おもいつき
+            - term: 構想
+              match: plan, conception
+              item: ja:word:構想:こうそう
+            - term: 着目
+              match: paying attention to
+              item: ja:word:着目:ちゃくもく
+            - term: 直感
+              match: intuition
+              item: ja:word:直感:ちょっかん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does the doctor listen with?
+          options:
+            - text: 血管
+            - text: カルテ
+            - text: 聴診器
+            - text: 近視
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「両親は健在です」mean?
+          options:
+            - text: My parents are alive and well.
+            - text: My parents are ill.
+            - text: My parents are at home.
+            - text: My parents are tall.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 推測
+              match: guess
+              item: ja:word:推測:すいそく
+            - term: 推理
+              match: reasoning
+              item: ja:word:推理:すいり
+            - term: 創造
+              match: creation
+              item: ja:word:創造:そうぞう
+            - term: 独創
+              match: originality
+              item: ja:word:独創:どくそう
+            - term: 概念
+              match: concept
+              item: ja:word:概念:がいねん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is inside your body?
+          options:
+            - text: 肺
+            - text: カルテ
+            - text: 小柄
+            - text: 感度
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They have a small build. (use 小柄)
+          before: 彼女は
+          after: だ。
+          accept:
+            - text: 小柄
+            - text: こがら
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 観点
+              match: point of view
+              item: ja:word:観点:かんてん
+            - term: 視点
+              match: viewpoint
+              item: ja:word:視点:してん
+            - term: 悟る
+              match: to realize
+              item: ja:word:悟る:さとる
+            - term: 覚え
+              match: memory
+              item: ja:word:覚え:おぼえ
+            - term: 錯覚
+              match: illusion
+              item: ja:word:錯覚:さっかく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They took an X-ray of my chest. (use レントゲン)
+          before: 胸の
+          after: を撮った。
+          accept:
+            - text: レントゲン
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Once you lend it to them, it never comes back.
+          before: 彼に貸したが
+          after: 、返ってこない。
+          accept:
+            - text: 最後
+            - text: さいご
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 度忘れ
+              match: sudden slip of memory
+              item: ja:word:度忘れ:どわすれ
+            - term: 錯誤
+              match: mistake, error
+              item: ja:word:錯誤:さくご
+            - term: 見落とす
+              match: to overlook
+              item: ja:word:見落とす:みおとす
+            - term: 理性
+              match: reason
+              item: ja:word:理性:りせい
+            - term: 知性
+              match: intelligence
+              item: ja:word:知性:ちせい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I run every morning to build up strength. (use 体力)
+          before: ''
+          after: をつけるために毎朝走る。
+          accept:
+            - text: 体力
+            - text: たいりょく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The doctor took my pulse.
+          answer:
+            text: お医者さんが脈を取った。
+            tiles:
+              - surface: お医者さん
+                base: お医者さん
+                reading: おいしゃさん
+                item: ja:word:お医者さん:おいしゃさん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 脈
+                base: 脈
+                reading: みゃく
+                item: ja:word:脈:みゃく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 取った
+                base: 取る
+                reading: とった
+                item: ja:word:取る:とる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 類推
+              match: analogy
+              item: ja:word:類推:るいすい
+            - term: ヒント
+              match: hint
+              item: ja:word:ヒント:ヒント
+            - term: 見方
+              match: way of looking at things
+              item: ja:word:見方:みかた
+            - term: 意欲
+              match: will, motivation
+              item: ja:word:意欲:いよく
+            - term: 意地
+              match: stubbornness, pride
+              item: ja:word:意地:いじ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The child is growing up healthy.
+          answer:
+            text: 子供は健やかに育っている。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: 健やか
+                base: 健やか
+                reading: すこやか
+                item: ja:word:健やか:すこやか
+              - surface: に
+                base: に
+                reading: に
+              - surface: 育っている
+                base: 育つ
+                reading: そだっている
+                item: ja:word:育つ:そだつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “internal organs”?
+          answerLanguage: target
+          accept:
+            - text: 内臓
+            - text: ないぞう

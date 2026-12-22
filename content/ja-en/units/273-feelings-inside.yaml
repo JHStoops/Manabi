@@ -1,0 +1,800 @@
+# N1 unit 21 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:feelings-inside
+section: ja-en:n1-2
+title: Mixed feelings
+status: published
+lessons:
+  - key: ja-en:n1:feelings-inside:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:憂鬱:ゆううつ
+      - ja:word:感慨:かんがい
+      - ja:word:心情:しんじょう
+      - ja:word:情緒:じょうちょ
+      - ja:word:感無量:かんむりょう
+      - ja:word:孤独:こどく
+      - ja:word:心細い:こころぼそい
+      - ja:word:悲観:ひかん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 寝かせる
+              match: to put to bed
+              item: ja:word:寝かせる:ねかせる
+            - term: 眠たい
+              match: sleepy
+              item: ja:word:眠たい:ねむたい
+            - term: いびき
+              match: snoring
+              item: ja:word:いびき:いびき
+            - term: 目覚める
+              match: to wake up
+              item: ja:word:目覚める:めざめる
+            - term: 日夜
+              match: day and night
+              item: ja:word:日夜:にちや
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 連日
+              match: day after day
+              item: ja:word:連日:れんじつ
+            - term: 日曜
+              match: Sunday
+              item: ja:word:日曜:にちよう
+            - term: 連休
+              match: consecutive holidays
+              item: ja:word:連休:れんきゅう
+            - term: 隔週
+              match: every other week
+              item: ja:word:隔週:かくしゅう
+            - term: 時折
+              match: from time to time
+              item: ja:word:時折:ときおり
+  - key: ja-en:n1:feelings-inside:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:絶望:ぜつぼう
+      - ja:word:嘆く:なげく
+      - ja:word:空しい:むなしい
+      - ja:word:うつろ:うつろ
+      - ja:word:あっけない:あっけない
+      - ja:word:怒り:いかり
+      - ja:word:憤慨:ふんがい
+      - ja:word:驚き:おどろき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夜更かし
+              match: staying up late
+              item: ja:word:夜更かし:よふかし
+            - term: 夜更け
+              match: late at night
+              item: ja:word:夜更け:よふけ
+            - term: 月曜
+              match: Monday
+              item: ja:word:月曜:げつよう
+            - term: 今週末
+              match: this weekend
+              item: ja:word:今週末:こんしゅうまつ
+            - term: 夕焼け
+              match: sunset glow
+              item: ja:word:夕焼け:ゆうやけ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しょっちゅう
+              match: constantly
+              item: ja:word:しょっちゅう:しょっちゅう
+            - term: ちょくちょく
+              match: every now and then
+              item: ja:word:ちょくちょく:ちょくちょく
+            - term: 時差
+              match: time difference
+              item: ja:word:時差:じさ
+            - term: 一息
+              match: one breath, a short rest
+              item: ja:word:一息:ひといき
+            - term: 休める
+              match: to rest (something)
+              item: ja:word:休める:やすめる
+  - key: ja-en:n1:feelings-inside:kanji-1
+    type: kanji
+    title: Kanji 嘆 憂 憤 慨 独 驚
+    status: published
+    items:
+      - ja:kanji:嘆
+      - ja:kanji:憂
+      - ja:kanji:憤
+      - ja:kanji:慨
+      - ja:kanji:独
+      - ja:kanji:驚
+  - key: ja-en:n1:feelings-inside:shimatsu-da
+    type: grammar
+    title: 'It ended in a sorry state: 始末だ'
+    status: published
+    items:
+      - ja:grammar:shimatsu-da
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They were often late, and now they even stay away from work.”?
+          options:
+            - text: 彼は遅刻が多く、ついには会社を休む始末だ。
+            - text: 彼は遅刻が多く、ついには会社を休み始末だ。
+            - text: 彼は遅刻が多く、ついには会社を休んで始末だ。
+            - text: 彼は遅刻が多く、ついには会社を休もう始末だ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I warned them a little, and they went as far as to burst into tears.”?
+          options:
+            - text: 少し注意したら、泣き出す限りだった。
+            - text: 少し注意したら、泣き出すまでもなかった。
+            - text: 少し注意したら、泣き出すそばからだった。
+            - text: 少し注意したら、泣き出す始末だった。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: よく勉強して、合格する始末だ。
+            - text: 雨がやんで、空が晴れる始末だ。
+            - text: 借金をして、家まで売る始末だ。
+            - text: 友達ができて、毎日楽しい始末だ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「弟は毎晩飲みすぎて、体を壊す始末だ。」mean?
+          options:
+            - text: My brother has stopped drinking because he was ill.
+            - text: My brother drinks too much, and has ended up ruining his health.
+            - text: My brother drinks to get well.
+            - text: My brother is about to stop drinking.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は約束を忘れ、ついには私の名前まで忘れる始末だ。」mean?
+          options:
+            - text: They forgot the promise, but not my name.
+            - text: They forget promises, and it has come to where they even forget my name.
+            - text: They remembered my name in the end.
+            - text: They promised to remember my name.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この始末だ」mean?
+          options:
+            - text: this is the beginning
+            - text: this is how to clean up
+            - text: this is the first time
+            - text: and look how it ended
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of result is it?
+          options:
+            - text: a bad one
+            - text: a good one
+            - text: one that nobody knows
+            - text: one that is still far away
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does the speaker often feel?
+          options:
+            - text: proud
+            - text: disgusted
+            - text: grateful
+            - text: sleepy
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What form goes before 始末だ?
+          options:
+            - text: the て-form
+            - text: the verb stem
+            - text: the dictionary form
+            - text: the ない-stem
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend lost their key, then their wallet, and now their phone. What do you say?
+          options:
+            - text: 電話までなくしてみせる。
+            - text: 電話までなくしやまない。
+            - text: 電話までなくす始末だ。
+            - text: 電話までなくしつつだ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They quarrel every day, and now they even hit each other. (use 殴り合う)
+          before: 毎日けんかをして、ついには
+          after: 始末だ。
+          accept:
+            - text: 殴り合う
+            - text: なぐりあう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They borrowed money and ended up running away. (use 逃げる)
+          before: お金を借りて、最後には
+          after: 始末だ。
+          accept:
+            - text: 逃げる
+            - text: にげる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The machine is so old that it has come to stopping every day.
+          before: 機械が古くて、毎日止まる
+          after: 。
+          accept:
+            - text: 始末だ
+            - text: 始末です
+            - text: しまつだ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They did not listen to anyone, and in the end they failed. (use 失敗する)
+          before: 誰の話も聞かず、最後には
+          after: 始末だ。
+          accept:
+            - text: 失敗する
+            - text: しっぱいする
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They got angry and went as far as to throw things. (use 投げる)
+          before: 怒って、物を
+          after: 始末だった。
+          accept:
+            - text: 投げる
+            - text: なげる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I could not sleep, and I even had to take medicine. (use 飲む)
+          before: 眠れなくて、薬まで
+          after: 始末だ。
+          accept:
+            - text: 飲む
+            - text: のむ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They did not study at all, and look how it ended.
+          before: 全然勉強しなかったから、
+          after: だ。
+          accept:
+            - text: この始末
+            - text: このしまつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They spend all their money and even borrow from me. (use 借りる)
+          before: お金を全部使って、私にまで
+          after: 始末だ。
+          accept:
+            - text: 借りる
+            - text: かりる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They drank too much and even fell on the stairs.
+          answer:
+            text: 飲みすぎて階段で転ぶ始末だ。
+            tiles:
+              - surface: 飲みすぎて
+                base: 飲む
+                reading: のみすぎて
+                item: ja:word:飲む:のむ
+              - surface: 階段
+                base: 階段
+                reading: かいだん
+                item: ja:word:階段:かいだん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 転ぶ
+                base: 転ぶ
+                reading: ころぶ
+                item: ja:word:転ぶ:ころぶ
+              - surface: 始末
+                base: 始末
+                reading: しまつ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They ended up quitting school.
+          answer:
+            text: 最後には学校をやめる始末だった。
+            tiles:
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: を
+                base: を
+                reading: を
+              - surface: やめる
+                base: やめる
+                reading: やめる
+                item: ja:word:止める:やめる
+              - surface: 始末
+                base: 始末
+                reading: しまつ
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They even sleep during class.
+          answer:
+            text: 授業中に寝る始末だ。
+            tiles:
+              - surface: 授業中
+                base: 授業中
+                reading: じゅぎょうちゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: 始末
+                base: 始末
+                reading: しまつ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They went as far as to tell a lie.
+          answer:
+            text: 嘘までつく始末だ。
+            tiles:
+              - surface: 嘘
+                base: 嘘
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: つく
+                base: つく
+                reading: つく
+                item: ja:word:着く:つく
+              - surface: 始末
+                base: 始末
+                reading: しまつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In the end, they even began to cry.
+          answer:
+            text: 最後には泣き出す始末だった。
+            tiles:
+              - surface: 最後
+                base: 最後
+                reading: さいご
+                item: ja:word:最後:さいご
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 泣き出す
+                base: 泣く
+                reading: なきだす
+                item: ja:word:泣く:なく
+              - surface: 始末
+                base: 始末
+                reading: しまつ
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:feelings-inside:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:恐れ:おそれ
+      - ja:word:怯える:おびえる
+      - ja:word:悩み:なやみ
+      - ja:word:悩ます:なやます
+      - ja:word:悩ましい:なやましい
+      - ja:word:焦る:あせる
+      - ja:word:おどおど:おどおど
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夕暮れ
+              match: dusk
+              item: ja:word:夕暮れ:ゆうぐれ
+            - term: 西日
+              match: afternoon sun
+              item: ja:word:西日:にしび
+            - term: 終日
+              match: all day
+              item: ja:word:終日:しゅうじつ
+            - term: 日々
+              match: every day, days
+              item: ja:word:日々:ひび
+            - term: 日頃
+              match: usually
+              item: ja:word:日頃:ひごろ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ヶ月
+              match: (number of) months
+              item: ja:word:ヶ月:かげつ
+            - term: すすぐ
+              match: to rinse
+              item: ja:word:すすぐ:すすぐ
+            - term: 水洗
+              match: washing with water
+              item: ja:word:水洗:すいせん
+            - term: ドライクリーニング
+              match: dry cleaning
+              item: ja:word:ドライクリーニング:ドライクリーニング
+            - term: 衛生
+              match: hygiene
+              item: ja:word:衛生:えいせい
+  - key: ja-en:n1:feelings-inside:kanji-2
+    type: kanji
+    title: Kanji 桂 娯 幽 錬 且
+    status: published
+    items:
+      - ja:kanji:桂
+      - ja:kanji:娯
+      - ja:kanji:幽
+      - ja:kanji:錬
+      - ja:kanji:且
+  - key: ja-en:n1:feelings-inside:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:feelings-inside:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 姓名
+              match: full name
+              item: ja:word:姓名:せいめい
+            - term: 名簿
+              match: list of names
+              item: ja:word:名簿:めいぼ
+            - term: 記名
+              match: signing one's name
+              item: ja:word:記名:きめい
+            - term: 本名
+              match: real name
+              item: ja:word:本名:ほんみょう
+            - term: 名付ける
+              match: to name
+              item: ja:word:名付ける:なづける
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「感無量だ」say?
+          options:
+            - text: One has no money.
+            - text: One feels nothing.
+            - text: One has no time.
+            - text: One is filled with emotion.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word is the opposite of 希望?
+          options:
+            - text: 感慨
+            - text: 絶望
+            - text: 心情
+            - text: 驚き
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 印鑑
+              match: name seal
+              item: ja:word:印鑑:いんかん
+            - term: 用紙
+              match: form, sheet of paper
+              item: ja:word:用紙:ようし
+            - term: 当人
+              match: the person in question
+              item: ja:word:当人:とうにん
+            - term: 用件
+              match: business, matter
+              item: ja:word:用件:ようけん
+            - term: 返答
+              match: reply
+              item: ja:word:返答:へんとう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「試合はあっけなく終わった」mean?
+          options:
+            - text: The match was very exciting.
+            - text: The match was over too soon.
+            - text: The match went on for a long time.
+            - text: The match was put off.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I feel uneasy all alone. (use 心細い)
+          before: 一人では
+          after: 。
+          accept:
+            - text: 心細い
+            - text: こころぼそい
+            - text: 心細いです
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 言い訳
+              match: excuse
+              item: ja:word:言い訳:いいわけ
+            - term: 告げる
+              match: to tell, to announce
+              item: ja:word:告げる:つげる
+            - term: 口頭
+              match: oral
+              item: ja:word:口頭:こうとう
+            - term: 片言
+              match: broken (language)
+              item: ja:word:片言:かたこと
+            - term: 口述
+              match: dictation
+              item: ja:word:口述:こうじゅつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The dog was frightened by the loud noise. (use 怯える)
+          before: 犬は大きな音に
+          after: いた。
+          accept:
+            - text: 怯えて
+            - text: おびえて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They often come late, and now they even stay away from work.
+          before: 遅刻が多く、ついには会社を休む
+          after: 。
+          accept:
+            - text: 始末だ
+            - text: 始末です
+            - text: しまつだ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主人公
+              match: main character
+              item: ja:word:主人公:しゅじんこう
+            - term: 一同
+              match: all present
+              item: ja:word:一同:いちどう
+            - term: 諸君
+              match: you all, gentlemen
+              item: ja:word:諸君:しょくん
+            - term: 連中
+              match: bunch, those people
+              item: ja:word:連中:れんちゅう
+            - term: 俺
+              match: I, me (male, casual)
+              item: ja:word:俺:おれ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do not panic. There is still time. (use 焦る)
+          before: ''
+          after: な。まだ時間がある。
+          accept:
+            - text: 焦る
+            - text: あせる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The long rain makes me gloomy.
+          answer:
+            text: 長い雨で憂鬱になる。
+            tiles:
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 憂鬱
+                base: 憂鬱
+                reading: ゆううつ
+                item: ja:word:憂鬱:ゆううつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 同士
+              match: fellow, among
+              item: ja:word:同士:どうし
+            - term: 何より
+              match: above all
+              item: ja:word:何より:なにより
+            - term: 記す
+              match: to write down
+              item: ja:word:記す:しるす
+            - term: 控える
+              match: to refrain, to be near, to note down
+              item: ja:word:控える:ひかえる
+            - term: お世辞
+              match: flattery
+              item: ja:word:お世辞:おせじ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everyone has worries.
+          answer:
+            text: 誰にでも悩みがある。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: でも
+                base: でも
+                reading: でも
+              - surface: 悩み
+                base: 悩み
+                reading: なやみ
+                item: ja:word:悩み:なやみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “surprise”?
+          answerLanguage: target
+          accept:
+            - text: 驚き
+            - text: おどろき

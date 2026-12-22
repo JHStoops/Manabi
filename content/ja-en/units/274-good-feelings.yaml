@@ -1,0 +1,782 @@
+# N1 unit 22 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:good-feelings
+section: ja-en:n1-2
+title: High spirits
+status: published
+lessons:
+  - key: ja-en:n1:good-feelings:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:快い:こころよい
+      - ja:word:清々しい:すがすがしい
+      - ja:word:楽観:らっかん
+      - ja:word:心強い:こころづよい
+      - ja:word:歓声:かんせい
+      - ja:word:待望:たいぼう
+      - ja:word:活発:かっぱつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恋する
+              match: to be in love
+              item: ja:word:恋する:こいする
+            - term: 片思い
+              match: unrequited love
+              item: ja:word:片思い:かたおもい
+            - term: 慕う
+              match: to adore
+              item: ja:word:慕う:したう
+            - term: 誘惑
+              match: temptation
+              item: ja:word:誘惑:ゆうわく
+            - term: 憧れ
+              match: longing, admiration
+              item: ja:word:憧れ:あこがれ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 情熱
+              match: passion
+              item: ja:word:情熱:じょうねつ
+            - term: ロマンチック
+              match: romantic
+              item: ja:word:ロマンチック:ロマンチック
+            - term: ムード
+              match: mood, atmosphere
+              item: ja:word:ムード:ムード
+            - term: 寝かせる
+              match: to put to bed
+              item: ja:word:寝かせる:ねかせる
+            - term: 眠たい
+              match: sleepy
+              item: ja:word:眠たい:ねむたい
+  - key: ja-en:n1:good-feelings:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:福:ふく
+      - ja:word:リラックス:リラックス
+      - ja:word:ほっと:ほっと
+      - ja:word:和やか:なごやか
+      - ja:word:円満:えんまん
+      - ja:word:のどか:のどか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 切ない
+              match: painful, heartrending
+              item: ja:word:切ない:せつない
+            - term: 心中
+              match: lovers' suicide
+              item: ja:word:心中:しんじゅう
+            - term: 恥じらう
+              match: to be shy
+              item: ja:word:恥じらう:はじらう
+            - term: 恥じる
+              match: to feel ashamed
+              item: ja:word:恥じる:はじる
+            - term: 恥
+              match: shame
+              item: ja:word:恥:はじ
+  - key: ja-en:n1:good-feelings:kanji-1
+    type: kanji
+    title: Kanji 賀 奮 享 評 興 歓
+    status: published
+    items:
+      - ja:kanji:賀
+      - ja:kanji:奮
+      - ja:kanji:享
+      - ja:kanji:評
+      - ja:kanji:興
+      - ja:kanji:歓
+  - key: ja-en:n1:good-feelings:tsu-tsu-pair
+    type: grammar
+    title: 'To and fro: 〜つ〜つ'
+    status: published
+    items:
+      - ja:grammar:tsu-tsu-pair
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They were walking to and fro in front of the house.”?
+          options:
+            - text: 彼は家の前を行くつ戻るつしていた。
+            - text: 彼は家の前を行ってつ戻ってつしていた。
+            - text: 彼は家の前を行きつ戻りつしていた。
+            - text: 彼は家の前を行ったつ戻ったつしていた。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The two ran, now one ahead, now the other.”?
+          options:
+            - text: 二人は抜くつ抜かれるつ走った。
+            - text: 二人は抜かずつ抜かれずつ走った。
+            - text: 二人は抜いてつ抜かれてつ走った。
+            - text: 二人は抜きつ抜かれつ走った。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My neighbors and I help each other.”?
+          options:
+            - text: 近所の人とは持ちつ持ちつの関係だ。
+            - text: 近所の人とは持ちつ持たれつの関係だ。
+            - text: 近所の人とは持たれつ持たれつの関係だ。
+            - text: 近所の人とは持って持たれての関係だ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「行きつ戻りつ」mean?
+          options:
+            - text: going to and fro
+            - text: going and never coming back
+            - text: going in one direction
+            - text: going home early
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「抜きつ抜かれつの試合」mean?
+          options:
+            - text: a game that nobody watches
+            - text: a game that ends at once
+            - text: a game with only one team
+            - text: a game where the lead keeps changing
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「持ちつ持たれつ」mean?
+          options:
+            - text: to carry heavy things
+            - text: give and take
+            - text: to have too much
+            - text: to wait for each other
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of verbs does it join?
+          options:
+            - text: two that mean the same
+            - text: two about food
+            - text: two that are opposites
+            - text: two about time
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What form goes before つ?
+          options:
+            - text: the verb stem
+            - text: the て-form
+            - text: the た-form
+            - text: the dictionary form
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: 〜なり〜なり
+            - text: 〜といい〜といい
+            - text: 〜にしろ〜にしろ
+            - text: 〜たり〜たり
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone is walking up and down in the hallway, thinking. How do you tell it?
+          options:
+            - text: 廊下を行きなり戻りなりしている。
+            - text: 廊下を行きまくり戻りまくりしている。
+            - text: 廊下を行きつ戻りつしている。
+            - text: 廊下を行きがてら戻りがてらしている。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I walked to and fro in front of the shop.
+          before: 店の前を行きつ
+          after: した。
+          accept:
+            - text: 戻りつ
+            - text: もどりつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The two cars ran on, passing each other by turns.
+          before: 二台の車は抜きつ
+          after: 走り続けた。
+          accept:
+            - text: 抜かれつ
+            - text: ぬかれつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We should help each other when in trouble.
+          before: 困った時は持ちつ
+          after: だ。
+          accept:
+            - text: 持たれつ
+            - text: もたれつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They walked up and down in the room.
+          before: 部屋の中を
+          after: 戻りつしていた。
+          accept:
+            - text: 行きつ
+            - text: ゆきつ
+            - text: いきつ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It was a good game, with the lead changing hands.
+          before: ''
+          after: 抜かれつのいい試合だった。
+          accept:
+            - text: 抜きつ
+            - text: ぬきつ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The two companies help each other.
+          before: 二つの会社は
+          after: 持たれつの関係にある。
+          accept:
+            - text: 持ちつ
+            - text: もちつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Thinking about it, I walked to and fro in the garden.
+          before: 考えながら、庭を行きつ戻り
+          after: した。
+          accept:
+            - text: つ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My brother and I help each other.
+          before: 兄とは持ちつ持たれつの
+          after: だ。
+          accept:
+            - text: 関係
+            - text: かんけい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They walked to and fro in front of the gate.
+          answer:
+            text: 門の前を行きつ戻りつした。
+            tiles:
+              - surface: 門
+                base: 門
+                reading: もん
+                item: ja:word:門:もん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 行きつ
+                base: 行く
+                reading: いきつ
+                item: ja:word:行く:いく
+              - surface: 戻りつ
+                base: 戻る
+                reading: もどりつ
+                item: ja:word:戻る:もどる
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The two ships went on, now one ahead, now the other.
+          answer:
+            text: 二つの船は抜きつ抜かれつ進んだ。
+            tiles:
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 船
+                base: 船
+                reading: ふね
+                item: ja:word:船:ふね
+              - surface: は
+                base: は
+                reading: は
+              - surface: 抜きつ
+                base: 抜く
+                reading: ぬきつ
+                item: ja:word:抜く:ぬく
+              - surface: 抜かれつ
+                base: 抜く
+                reading: ぬかれつ
+                item: ja:word:抜く:ぬく
+              - surface: 進んだ
+                base: 進む
+                reading: すすんだ
+                item: ja:word:進む:すすむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Friends help each other.
+          answer:
+            text: 友達とは持ちつ持たれつだ。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 持ちつ
+                base: 持つ
+                reading: もちつ
+                item: ja:word:持つ:もつ
+              - surface: 持たれつ
+                base: 持つ
+                reading: もたれつ
+                item: ja:word:持つ:もつ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I walked to and fro in the hallway.
+          answer:
+            text: 廊下を行きつ戻りつした。
+            tiles:
+              - surface: 廊下
+                base: 廊下
+                reading: ろうか
+                item: ja:word:廊下:ろうか
+              - surface: を
+                base: を
+                reading: を
+              - surface: 行きつ
+                base: 行く
+                reading: いきつ
+                item: ja:word:行く:いく
+              - surface: 戻りつ
+                base: 戻る
+                reading: もどりつ
+                item: ja:word:戻る:もどる
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It was a race where the lead kept changing.
+          answer:
+            text: 抜きつ抜かれつの競争だった。
+            tiles:
+              - surface: 抜きつ
+                base: 抜く
+                reading: ぬきつ
+                item: ja:word:抜く:ぬく
+              - surface: 抜かれつ
+                base: 抜く
+                reading: ぬかれつ
+                item: ja:word:抜く:ぬく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 競争
+                base: 競争
+                reading: きょうそう
+                item: ja:word:競争:きょうそう
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:good-feelings:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:安静:あんせい
+      - ja:word:円滑:えんかつ
+      - ja:word:享受:きょうじゅ
+      - ja:word:お気に入り:おきにいり
+      - ja:word:好ましい:このましい
+      - ja:word:望ましい:のぞましい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 交わす
+              match: to exchange
+              item: ja:word:交わす:かわす
+            - term: 束の間
+              match: brief moment
+              item: ja:word:束の間:つかのま
+            - term: 未練
+              match: lingering attachment
+              item: ja:word:未練:みれん
+            - term: 恋愛
+              match: love, romance
+              item: ja:word:恋愛:れんあい
+            - term: 親しむ
+              match: to be familiar with
+              item: ja:word:親しむ:したしむ
+  - key: ja-en:n1:good-feelings:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:好意:こうい
+      - ja:word:好評:こうひょう
+      - ja:word:好調:こうちょう
+      - ja:word:ゆとり:ゆとり
+      - ja:word:興奮:こうふん
+      - ja:word:祝賀:しゅくが
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 馴れ馴れしい
+              match: overly familiar
+              item: ja:word:馴れ馴れしい:なれなれしい
+            - term: ちやほや
+              match: making a fuss of
+              item: ja:word:ちやほや:ちやほや
+            - term: 妬む
+              match: to envy
+              item: ja:word:妬む:ねたむ
+            - term: 嫉妬
+              match: jealousy
+              item: ja:word:嫉妬:しっと
+            - term: 憎しみ
+              match: hatred
+              item: ja:word:憎しみ:にくしみ
+  - key: ja-en:n1:good-feelings:kanji-2
+    type: kanji
+    title: Kanji 滑 椿 峻 隼 竣
+    status: published
+    items:
+      - ja:kanji:滑
+      - ja:kanji:椿
+      - ja:kanji:峻
+      - ja:kanji:隼
+      - ja:kanji:竣
+  - key: ja-en:n1:good-feelings:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:good-feelings:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 憂鬱
+              match: gloom, feeling down
+              item: ja:word:憂鬱:ゆううつ
+            - term: 感慨
+              match: deep feeling
+              item: ja:word:感慨:かんがい
+            - term: 心情
+              match: one's feelings
+              item: ja:word:心情:しんじょう
+            - term: 情緒
+              match: emotion, atmosphere
+              item: ja:word:情緒:じょうちょ
+            - term: 感無量
+              match: being filled with emotion
+              item: ja:word:感無量:かんむりょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「安静にする」mean?
+          options:
+            - text: to tidy up
+            - text: to buy cheaply
+            - text: to speak softly
+            - text: to rest quietly
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「心にゆとりがある」mean?
+          options:
+            - text: to have peace of mind and room to spare
+            - text: to be busy and tired
+            - text: to have bad feelings
+            - text: to be in love
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 孤独
+              match: loneliness, solitude
+              item: ja:word:孤独:こどく
+            - term: 心細い
+              match: uneasy, helpless
+              item: ja:word:心細い:こころぼそい
+            - term: 悲観
+              match: pessimism
+              item: ja:word:悲観:ひかん
+            - term: 絶望
+              match: despair
+              item: ja:word:絶望:ぜつぼう
+            - term: 嘆く
+              match: to grieve, to lament
+              item: ja:word:嘆く:なげく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「夫婦円満」mean?
+          options:
+            - text: The couple is rich.
+            - text: The couple has parted.
+            - text: The couple is newly married.
+            - text: The couple is happy together.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is my favorite hat. (use お気に入り)
+          before: これは私の
+          after: の帽子だ。
+          accept:
+            - text: お気に入り
+            - text: おきにいり
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 空しい
+              match: empty, in vain
+              item: ja:word:空しい:むなしい
+            - term: うつろ
+              match: hollow, blank
+              item: ja:word:うつろ:うつろ
+            - term: あっけない
+              match: over too soon
+              item: ja:word:あっけない:あっけない
+            - term: 怒り
+              match: anger
+              item: ja:word:怒り:いかり
+            - term: 憤慨
+              match: indignation
+              item: ja:word:憤慨:ふんがい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was relieved to hear the news. (use ほっと)
+          before: 知らせを聞いて
+          after: した。
+          accept:
+            - text: ほっと
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They walked to and fro in front of the house.
+          before: 家の前を行きつ
+          after: していた。
+          accept:
+            - text: 戻りつ
+            - text: もどりつ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 驚き
+              match: surprise
+              item: ja:word:驚き:おどろき
+            - term: 恐れ
+              match: fear
+              item: ja:word:恐れ:おそれ
+            - term: 怯える
+              match: to be frightened
+              item: ja:word:怯える:おびえる
+            - term: 悩み
+              match: worry, trouble
+              item: ja:word:悩み:なやみ
+            - term: 悩ます
+              match: to trouble (someone)
+              item: ja:word:悩ます:なやます
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is reassuring to have you with me. (use 心強い)
+          before: あなたがいると
+          after: 。
+          accept:
+            - text: 心強い
+            - text: こころづよい
+            - text: 心強いです
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The new film was well received.
+          answer:
+            text: 新しい映画は好評だった。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: は
+                base: は
+                reading: は
+              - surface: 好評
+                base: 好評
+                reading: こうひょう
+                item: ja:word:好評:こうひょう
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 悩ましい
+              match: troubling
+              item: ja:word:悩ましい:なやましい
+            - term: 焦る
+              match: to be in a hurry, to panic
+              item: ja:word:焦る:あせる
+            - term: おどおど
+              match: nervously, timidly
+              item: ja:word:おどおど:おどおど
+            - term: 姓名
+              match: full name
+              item: ja:word:姓名:せいめい
+            - term: 名簿
+              match: list of names
+              item: ja:word:名簿:めいぼ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The children are too excited to sleep.
+          answer:
+            text: 子供たちは興奮して眠れない。
+            tiles:
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: 興奮して
+                base: 興奮する
+                reading: こうふんして
+                item: ja:word:興奮:こうふん
+              - surface: 眠れない
+                base: 眠れる
+                reading: ねむれない
+                item: ja:word:眠る:ねむる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “shout of joy”?
+          answerLanguage: target
+          accept:
+            - text: 歓声
+            - text: かんせい

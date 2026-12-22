@@ -1,0 +1,821 @@
+# N1 unit 34 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:parts-of-speech
+section: ja-en:n1-2
+title: Parts of speech
+status: published
+lessons:
+  - key: ja-en:n1:parts-of-speech:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:語彙:ごい
+      - ja:word:語句:ごく
+      - ja:word:語源:ごげん
+      - ja:word:漢語:かんご
+      - ja:word:略語:りゃくご
+      - ja:word:当て字:あてじ
+      - ja:word:文語:ぶんご
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: むしる
+              match: to pluck, to tear off
+              item: ja:word:むしる:むしる
+            - term: ねじれる
+              match: to be twisted
+              item: ja:word:ねじれる:ねじれる
+            - term: 緩める
+              match: to loosen
+              item: ja:word:緩める:ゆるめる
+            - term: 緩む
+              match: to become loose
+              item: ja:word:緩む:ゆるむ
+            - term: 丸める
+              match: to roll into a ball
+              item: ja:word:丸める:まるめる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 垂れる
+              match: to hang down, to drip
+              item: ja:word:垂れる:たれる
+            - term: まくる
+              match: to roll up (sleeves)
+              item: ja:word:まくる:まくる
+            - term: 蹴飛ばす
+              match: to kick away
+              item: ja:word:蹴飛ばす:けとばす
+            - term: つねる
+              match: to pinch (skin)
+              item: ja:word:つねる:つねる
+            - term: 突く
+              match: to poke
+              item: ja:word:突く:つつく
+  - key: ja-en:n1:parts-of-speech:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ロシア語:ロシアご
+      - ja:word:助詞:じょし
+      - ja:word:助動詞:じょどうし
+      - ja:word:自動詞:じどうし
+      - ja:word:他動詞:たどうし
+      - ja:word:接続詞:せつぞくし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 動き
+              match: movement
+              item: ja:word:動き:うごき
+            - term: チェンジ
+              match: change
+              item: ja:word:チェンジ:チェンジ
+            - term: ばらまく
+              match: to scatter
+              item: ja:word:ばらまく:ばらまく
+            - term: 揺さぶる
+              match: to shake
+              item: ja:word:揺さぶる:ゆさぶる
+            - term: 破損
+              match: damage
+              item: ja:word:破損:はそん
+  - key: ja-en:n1:parts-of-speech:kanji-1
+    type: kanji
+    title: Kanji 称 源 句 弘 砲 剰
+    status: published
+    items:
+      - ja:kanji:称
+      - ja:kanji:源
+      - ja:kanji:句
+      - ja:kanji:弘
+      - ja:kanji:砲
+      - ja:kanji:剰
+  - key: ja-en:n1:parts-of-speech:to-aimatte
+    type: grammar
+    title: 'Two things add up: と相まって'
+    status: published
+    items:
+      - ja:grammar:to-aimatte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Together with the good weather, the festival drew many people.”?
+          options:
+            - text: いい天気を相まって、祭りには大勢の人が来た。
+            - text: いい天気と相まって、祭りには大勢の人が来た。
+            - text: いい天気が相まって、祭りには大勢の人が来た。
+            - text: いい天気の相まって、祭りには大勢の人が来た。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Effort and talent together brought them success.”?
+          options:
+            - text: 努力と才能が相まって、彼は成功した。
+            - text: 努力も才能も相まって、彼は成功した。
+            - text: 努力や才能に相まって、彼は成功した。
+            - text: 努力か才能か相まって、彼は成功した。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 父と相まって、駅へ行った。
+            - text: 寒さが風と相まって、とても厳しかった。
+            - text: 友達と相まって、ご飯を食べた。
+            - text: 弟と相まって、遊んだ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「美しい音楽が景色と相まって、忘れられない夜になった。」mean?
+          options:
+            - text: The music together with the view made it a night to remember.
+            - text: The music was so bad that I forgot the view.
+            - text: I forgot the music because of the view.
+            - text: There was music, but no view.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「雨と風が相まって、桜は一日で散った。」mean?
+          options:
+            - text: Rain and wind together made the cherry blossoms fall in a day.
+            - text: The cherry blossoms fell before the rain.
+            - text: It rained, but the cherry blossoms did not fall.
+            - text: There was wind, but no rain.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does と相まって say?
+          options:
+            - text: Two things have nothing to do with each other.
+            - text: Two things together make the effect stronger.
+            - text: One thing is the opposite of the other.
+            - text: One thing comes after the other.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is it used for?
+          options:
+            - text: causes that work together
+            - text: friends who go somewhere together
+            - text: choosing one of two
+            - text: counting things
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: rude
+            - text: formal
+            - text: like a child
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form names both things?
+          options:
+            - text: AかBか相まって
+            - text: AよりBが相まって
+            - text: AからBが相まって
+            - text: AとBが相まって
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 'You explain why a shop does so well: low prices and a good place. What do you say?'
+          options:
+            - text: 安さと場所のよさがさぞ、よく売れている。
+            - text: 安さと場所のよさがたるもの、よく売れている。
+            - text: 安さと場所のよさが始末で、よく売れている。
+            - text: 安さと場所のよさが相まって、よく売れている。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Together with their effort, luck brought them success. (use 努力)
+          before: 運が
+          after: と相まって、彼は成功した。
+          accept:
+            - text: 努力
+            - text: どりょく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The red leaves together with the blue sky were beautiful.
+          before: 赤い葉が青い空と
+          after: 、美しかった。
+          accept:
+            - text: 相まって
+            - text: あいまって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Tiredness and the heat together made me dizzy. (use 暑さ)
+          before: 疲れと
+          after: が相まって、目が回った。
+          accept:
+            - text: 暑さ
+            - text: あつさ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The heat together with the noise kept me awake.
+          before: 暑さが騒音
+          after: 相まって、眠れなかった。
+          accept:
+            - text: と
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A good song and a good story together made it popular.
+          before: いい歌といい物語が
+          after: 、人気が出た。
+          accept:
+            - text: 相まって
+            - text: あいまって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The snow together with the wind stopped the trains. (use 風)
+          before: 雪が
+          after: と相まって、電車が止まった。
+          accept:
+            - text: 風
+            - text: かぜ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Together with it being Sunday, the park was full. (use 日曜日)
+          before: 天気のよさが
+          after: と相まって、公園は人でいっぱいだった。
+          accept:
+            - text: 日曜日
+            - text: にちようび
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Talent and good luck together made them famous. (use 才能)
+          before: ''
+          after: と運が相まって、彼は有名になった。
+          accept:
+            - text: 才能
+            - text: さいのう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The cold and the rain together were hard on us.
+          answer:
+            text: 寒さが雨と相まってつらかった。
+            tiles:
+              - surface: 寒
+                base: 寒い
+                reading: さむ
+                item: ja:word:寒い:さむい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 相まって
+                base: 相まって
+                reading: あいまって
+              - surface: つらかった
+                base: つらい
+                reading: つらかった
+                item: ja:word:つらい:つらい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Effort and luck together brought us victory.
+          answer:
+            text: 努力と運が相まって勝つことができた。
+            tiles:
+              - surface: 努力
+                base: 努力
+                reading: どりょく
+                item: ja:word:努力:どりょく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 運
+                base: 運
+                reading: うん
+                item: ja:word:運:うん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 相まって
+                base: 相まって
+                reading: あいまって
+              - surface: 勝つ
+                base: 勝つ
+                reading: かつ
+                item: ja:word:勝つ:かつ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できた
+                base: できる
+                reading: できた
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Together with the music, the dance was wonderful.
+          answer:
+            text: 音楽と相まって踊りは素晴らしかった。
+            tiles:
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 相まって
+                base: 相まって
+                reading: あいまって
+              - surface: 踊り
+                base: 踊り
+                reading: おどり
+                item: ja:word:踊り:おどり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 素晴らしかった
+                base: 素晴らしい
+                reading: すばらしかった
+                item: ja:word:素晴らしい:すばらしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Together with the wind, the fire spread.
+          answer:
+            text: 風と相まって火が広がった。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 相まって
+                base: 相まって
+                reading: あいまって
+              - surface: 火
+                base: 火
+                reading: ひ
+                item: ja:word:火:ひ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 広がった
+                base: 広がる
+                reading: ひろがった
+                item: ja:word:広がる:ひろがる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Taste and price together make it popular.
+          answer:
+            text: 味とねだんが相まって人気がある。
+            tiles:
+              - surface: 味
+                base: 味
+                reading: あじ
+                item: ja:word:味:あじ
+              - surface: と
+                base: と
+                reading: と
+              - surface: ねだん
+                base: ねだる
+                reading: ねだん
+                item: ja:word:ねだる:ねだる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 相まって
+                base: 相まって
+                reading: あいまって
+              - surface: 人気
+                base: 人気
+                reading: にんき
+                item: ja:word:人気:にんき
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:parts-of-speech:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:複合:ふくごう
+      - ja:word:言い方:いいかた
+      - ja:word:スペイン語:スペインご
+      - ja:word:修飾:しゅうしょく
+      - ja:word:用法:ようほう
+      - ja:word:慣用:かんよう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 割り込む
+              match: to cut in
+              item: ja:word:割り込む:わりこむ
+            - term: 差し出す
+              match: to hold out
+              item: ja:word:差し出す:さしだす
+            - term: 傾ける
+              match: to tilt
+              item: ja:word:傾ける:かたむける
+            - term: 研ぐ
+              match: to sharpen
+              item: ja:word:研ぐ:とぐ
+            - term: 切り替える
+              match: to switch
+              item: ja:word:切り替える:きりかえる
+  - key: ja-en:n1:parts-of-speech:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:英字:えいじ
+      - ja:word:えい:えい
+      - ja:word:ニュアンス:ニュアンス
+      - ja:word:云々:うんぬん
+      - ja:word:例え:たとえ
+      - ja:word:称する:しょうする
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 組み合わせる
+              match: to combine
+              item: ja:word:組み合わせる:くみあわせる
+            - term: 組み込む
+              match: to build in
+              item: ja:word:組み込む:くみこむ
+            - term: 突っ張る
+              match: to become stiff, to brace
+              item: ja:word:突っ張る:つっぱる
+            - term: 引きずる
+              match: to drag
+              item: ja:word:引きずる:ひきずる
+            - term: 引っ掛ける
+              match: to hang, to catch on
+              item: ja:word:引っ掛ける:ひっかける
+  - key: ja-en:n1:parts-of-speech:kanji-2
+    type: kanji
+    title: Kanji 寸 汁 匿 黛 晟
+    status: published
+    items:
+      - ja:kanji:寸
+      - ja:kanji:汁
+      - ja:kanji:匿
+      - ja:kanji:黛
+      - ja:kanji:晟
+  - key: ja-en:n1:parts-of-speech:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:parts-of-speech:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 受かる
+              match: to pass (an exam)
+              item: ja:word:受かる:うかる
+            - term: カンニング
+              match: cheating (in an exam)
+              item: ja:word:カンニング:カンニング
+            - term: 暗算
+              match: mental arithmetic
+              item: ja:word:暗算:あんざん
+            - term: 正解
+              match: correct answer
+              item: ja:word:正解:せいかい
+            - term: 修了
+              match: completion (of a course)
+              item: ja:word:修了:しゅうりょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「語源を調べる」mean?
+          options:
+            - text: to look for a lost word
+            - text: to count the words
+            - text: to look up where a word comes from
+            - text: to learn to write a word
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is a「助詞」?
+          options:
+            - text: は
+            - text: 食べる
+            - text: 大きい
+            - text: 山
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 短大
+              match: junior college
+              item: ja:word:短大:たんだい
+            - term: 修士
+              match: master's degree
+              item: ja:word:修士:しゅうし
+            - term: 腕前
+              match: skill
+              item: ja:word:腕前:うでまえ
+            - term: 進路
+              match: path ahead, course
+              item: ja:word:進路:しんろ
+            - term: 願書
+              match: application form
+              item: ja:word:願書:がんしょ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a「他動詞」?
+          options:
+            - text: 開ける
+            - text: 開く
+            - text: 閉まる
+            - text: 始まる
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There are nuances that cannot be translated. (use ニュアンス)
+          before: 訳せない
+          after: がある。
+          accept:
+            - text: ニュアンス
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出題
+              match: setting questions
+              item: ja:word:出題:しゅつだい
+            - term: 出直し
+              match: fresh start
+              item: ja:word:出直し:でなおし
+            - term: 教訓
+              match: lesson, moral
+              item: ja:word:教訓:きょうくん
+            - term: 同級
+              match: same class
+              item: ja:word:同級:どうきゅう
+            - term: 年生
+              match: -year student
+              item: ja:word:年生:ねんせい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Together with the good weather, many people came.
+          before: いい天気と
+          after: 、大勢の人が来た。
+          accept:
+            - text: 相まって
+            - text: あいまって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: That is a rude way of saying it. (use 言い方)
+          before: それは失礼な
+          after: だ。
+          accept:
+            - text: 言い方
+            - text: いいかた
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 技能
+              match: technical skill
+              item: ja:word:技能:ぎのう
+            - term: アップ
+              match: raising, increase
+              item: ja:word:アップ:アップ
+            - term: 授業中
+              match: during class
+              item: ja:word:授業中:じゅぎょうちゅう
+            - term: 模範
+              match: model, example
+              item: ja:word:模範:もはん
+            - term: 手本
+              match: example to copy
+              item: ja:word:手本:てほん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I study Spanish every day.
+          answer:
+            text: 毎日スペイン語を勉強している。
+            tiles:
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: スペイン語
+                base: スペイン語
+                reading: すぺいんご
+                item: ja:word:スペイン語:スペインご
+              - surface: を
+                base: を
+                reading: を
+              - surface: 勉強している
+                base: 勉強する
+                reading: べんきょうしている
+                item: ja:word:勉強:べんきょう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ドリル
+              match: drill
+              item: ja:word:ドリル:ドリル
+            - term: レッスン
+              match: lesson
+              item: ja:word:レッスン:レッスン
+            - term: 期末
+              match: end of term
+              item: ja:word:期末:きまつ
+            - term: 下調べ
+              match: research beforehand
+              item: ja:word:下調べ:したしらべ
+            - term: 足し算
+              match: addition
+              item: ja:word:足し算:たしざん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Reading books increases your vocabulary.
+          answer:
+            text: 本を読むと語彙が増える。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 語彙
+                base: 語彙
+                reading: ごい
+                item: ja:word:語彙:ごい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 増える
+                base: 増える
+                reading: ふえる
+                item: ja:word:増える:ふえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 修行
+              match: training, practice
+              item: ja:word:修行:しゅぎょう
+            - term: 生物学
+              match: biology
+              item: ja:word:生物学:せいぶつがく
+            - term: 学歴
+              match: academic background
+              item: ja:word:学歴:がくれき
+            - term: 学士
+              match: bachelor's degree holder
+              item: ja:word:学士:がくし
+            - term: 学説
+              match: theory
+              item: ja:word:学説:がくせつ
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “Russian”, the language?
+          answerLanguage: target
+          accept:
+            - text: ロシア語
+            - text: ロシアご
