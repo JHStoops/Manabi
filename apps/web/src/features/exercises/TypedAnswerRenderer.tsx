@@ -1,7 +1,8 @@
 import { useId } from 'react';
 import type { TypedAnswerPayload } from '@manabi/core';
 import type { ExerciseRendererProps } from './registry';
-import { Field, KanaField, Prompt } from './ui';
+import { PromptText } from './PromptText';
+import { Field, KanaField } from './ui';
 
 // EX-04 typed answer (FR-042): a target-language answer gets romaji-to-kana input (FR-142), a
 // base-language (English) one a plain field. The player grades it through the plugin (FR-143).
@@ -14,7 +15,12 @@ export default function TypedAnswerRenderer({
   const promptId = useId();
   return (
     <div>
-      <Prompt id={promptId}>{payload.prompt}</Prompt>
+      <PromptText
+        id={promptId}
+        text={payload.prompt}
+        word={payload.promptWord}
+        lang={plugin.code}
+      />
       {payload.answerLanguage === 'target' ? (
         <KanaField aria-labelledby={promptId} plugin={plugin} onChange={onAnswer} />
       ) : (

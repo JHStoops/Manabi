@@ -2,7 +2,8 @@ import { useEffect, useId, useState } from 'react';
 import styled from '@emotion/styled';
 import type { ChoicePayload } from '@manabi/core';
 import type { ExerciseRendererProps } from './registry';
-import { ChoiceButton, Prompt } from './ui';
+import { PromptText } from './PromptText';
+import { ChoiceButton } from './ui';
 
 // EX-01 multiple choice (FR-042). SDD section 9: keys 1 to 4 choose an option.
 
@@ -18,6 +19,7 @@ const Shortcut = styled.span`
 
 export default function ChoiceRenderer({
   payload,
+  plugin,
   onAnswer,
 }: ExerciseRendererProps<ChoicePayload, number>) {
   const promptId = useId();
@@ -41,7 +43,12 @@ export default function ChoiceRenderer({
 
   return (
     <div>
-      <Prompt id={promptId}>{payload.prompt}</Prompt>
+      <PromptText
+        id={promptId}
+        text={payload.prompt}
+        word={payload.promptWord}
+        lang={plugin.code}
+      />
       <Options role="group" aria-labelledby={promptId}>
         {payload.options.map((option, index) => (
           <ChoiceButton

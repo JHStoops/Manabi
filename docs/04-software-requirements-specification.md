@@ -158,6 +158,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-135 | Fall back to a device speech voice for the course language when no clip can be served (none stored and none can be generated), and hide speaker buttons and skip listening exercises when the device has none | PR-52 | M1 |
 | FR-136 | Send the TTS engine the kana reading of a word or sentence, never its written form; a sentence's reading comes from its stored tiles | PR-52 | M3 |
 | FR-137 | Speak the course-language term of a match pairs exercise (EX-02) when the learner taps it, as its speaker button would; tapping a meaning is silent | PR-50 | v1.0 |
+| FR-138 | Never print the reading of a word in an exercise prompt; when a generated prompt asks what a word or kanji means, mark that word with a dashed underline and open, on click or by keyboard, a popover with its reading (romaji in the kana section, FR-141), normal and slow playback, and its meaning hidden until the learner asks for it; Escape or a click outside closes it | PR-3, PR-50 | v1.0 |
 
 ### 3.9 Text display and input
 
@@ -348,7 +349,7 @@ Every PRD requirement maps to at least one requirement here.
 | --- | --- | --- |
 | PR-1 | Path of units and lessons | FR-020, FR-021, FR-050, FR-257, FR-258 |
 | PR-2 | Lesson types | FR-040 |
-| PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056, FR-257 |
+| PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056, FR-138, FR-257 |
 | PR-4 | Immediate feedback, retry | FR-046, FR-047, FR-053, FR-054 |
 | PR-5 | Unit and section test-out | FR-024, FR-259 |
 | PR-6 | Furigana and romaji display | FR-140, FR-141 |
@@ -373,7 +374,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-41 | Review queue and scheduling | FR-111, FR-112, FR-114, FR-117 |
 | PR-42 | Strength and forecast | FR-102, FR-113, FR-116 |
 | PR-43 | Daily caps | FR-115 |
-| PR-50 | Audio everywhere | FR-130, FR-137 |
+| PR-50 | Audio everywhere | FR-130, FR-137, FR-138 |
 | PR-51 | Listening exercises | FR-045, FR-134, FR-254 |
 | PR-52 | Self-hosted audio | FR-131, FR-132, FR-135, FR-136, IF-09, NFR-08 |
 | PR-53 | Slow playback | FR-133 |

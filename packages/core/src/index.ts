@@ -26,6 +26,7 @@ export * from './exercises/draw_memory';
 export * from './exercises/fill_blank';
 export * from './exercises/listen_choose';
 export * from './exercises/match_pairs';
+export * from './exercises/promptWord';
 export * from './exercises/reading_in_context';
 export * from './exercises/reorder';
 export * from './exercises/stroke_trace';

@@ -77,6 +77,78 @@ describe('EX-01 choice renderer', () => {
   });
 });
 
+describe('a word in a prompt (FR-138, #453)', () => {
+  const promptWord = {
+    text: 'なつ',
+    reading: 'natsu',
+    meaning: 'summer, summertime',
+    spoken: 'なつ',
+    itemId: 7,
+  };
+  const asked: Exercise = {
+    type: CHOICE_TYPE,
+    payload: { ...(choice.payload as object), prompt: 'What does なつ mean?', promptWord },
+  };
+  const open = async () => {
+    const word = await screen.findByRole('button', { name: 'なつ' });
+    fireEvent.click(word);
+    return { word, popover: within(screen.getByRole('dialog', { name: 'About なつ' })) };
+  };
+
+  it('opens a popover with the reading and both playback buttons, the meaning hidden', async () => {
+    renderExercise(asked);
+    const { word, popover } = await open();
+    expect(word.getAttribute('aria-expanded')).toBe('true');
+    expect(getComputedStyle(word).textDecoration).toBe('underline dashed');
+    expect(popover.getByText('natsu')).toBeTruthy();
+    expect(popover.getByRole('button', { name: 'Play word' })).toBeTruthy();
+    expect(popover.getByRole('button', { name: 'Play word slowly' })).toBeTruthy();
+    expect(screen.queryByText('summer, summertime')).toBeNull();
+    fireEvent.click(popover.getByRole('button', { name: 'Show meaning' }));
+    expect(popover.getByText('summer, summertime')).toBeTruthy();
+    fireEvent.click(popover.getByRole('button', { name: 'Hide meaning' }));
+    expect(screen.queryByText('summer, summertime')).toBeNull();
+  });
+
+  it('closes on Escape, giving focus back to the word, and hides the meaning again', async () => {
+    renderExercise(asked);
+    const { word, popover } = await open();
+    fireEvent.click(popover.getByRole('button', { name: 'Show meaning' }));
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(word);
+    await open();
+    expect(screen.queryByText('summer, summertime')).toBeNull();
+  });
+
+  it('closes on a click outside it, not on one inside', async () => {
+    renderExercise(asked);
+    const { popover } = await open();
+    fireEvent.pointerDown(popover.getByText('natsu'));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'water' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('works in a typed answer, and a prompt without a word stays plain text', async () => {
+    renderExercise({
+      type: TYPED_ANSWER_TYPE,
+      payload: {
+        prompt: 'What does なつ mean?',
+        promptWord: { ...promptWord, reading: null },
+        answerLanguage: 'base',
+        accept: [{ text: 'summer', tiles: [] }],
+      },
+    });
+    await open();
+    expect(screen.queryByText('natsu')).toBeNull();
+    cleanup();
+    renderExercise(choice);
+    await screen.findByRole('button', { name: 'water' });
+    expect(screen.queryByRole('button', { name: '水' })).toBeNull();
+  });
+});
+
 const kana = ['あ', 'い', 'う', 'え', 'お'];
 const romaji = ['a', 'i', 'u', 'e', 'o'];
 const matchPairs: Exercise = {
