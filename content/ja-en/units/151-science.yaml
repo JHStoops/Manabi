@@ -1,0 +1,1124 @@
+# N3 unit 59 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:science
+section: ja-en:n3-4
+title: How things work
+status: published
+lessons:
+  - key: ja-en:n3:science:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:化学:かがく
+      - ja:word:物理:ぶつり
+      - ja:word:物質:ぶっしつ
+      - ja:word:金属:きんぞく
+      - ja:word:鉄:てつ
+      - ja:word:性:せい
+      - ja:word:活気:かっき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 平和
+              match: peace
+              item: ja:word:平和:へいわ
+            - term: 軍
+              match: army
+              item: ja:word:軍:ぐん
+            - term: 軍隊
+              match: troops
+              item: ja:word:軍隊:ぐんたい
+            - term: 戦い
+              match: battle
+              item: ja:word:戦い:たたかい
+            - term: 戦う
+              match: to fight
+              item: ja:word:戦う:たたかう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 混乱
+              match: confusion
+              item: ja:word:混乱:こんらん
+            - term: 憲法
+              match: constitution
+              item: ja:word:憲法:けんぽう
+            - term: 法
+              match: law (ほう)
+              item: ja:word:法:ほう
+            - term: 権利
+              match: right
+              item: ja:word:権利:けんり
+            - term: 義務
+              match: duty
+              item: ja:word:義務:ぎむ
+  - key: ja-en:n3:science:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:分析:ぶんせき
+      - ja:word:観察:かんさつ
+      - ja:word:比較:ひかく
+      - ja:word:調査:ちょうさ
+      - ja:word:計る:はかる
+      - ja:word:知能:ちのう
+      - ja:word:人工:じんこう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大戦
+              match: world war
+              item: ja:word:大戦:たいせん
+            - term: 攻撃
+              match: attack
+              item: ja:word:攻撃:こうげき
+            - term: 旗
+              match: flag
+              item: ja:word:旗:はた
+            - term: 失う
+              match: to lose
+              item: ja:word:失う:うしなう
+            - term: 及ぼす
+              match: to exert, to cause
+              item: ja:word:及ぼす:およぼす
+  - key: ja-en:n3:science:ni-yoru
+    type: grammar
+    title: 'Due to, by: による'
+    status: published
+    items:
+      - ja:grammar:ni-yoru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one means “an accident due to snow”?
+          options:
+            - text: 雪によって事故
+            - text: 雪による事故
+            - text: 雪をよる事故
+            - text: 雪のよる事故
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This is damage from the typhoon.”?
+          options:
+            - text: これは台風からによる被害です。
+            - text: これは台風がよる被害です。
+            - text: これは台風をよる被害です。
+            - text: これは台風による被害です。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “an explanation by the teacher”?
+          options:
+            - text: 先生によると説明
+            - text: 先生へよる説明
+            - text: 先生がよる説明
+            - text: 先生による説明
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「地震による火災が多かった。」mean?
+          options:
+            - text: The fires caused an earthquake.
+            - text: There were more fires than earthquakes.
+            - text: There were many fires caused by the earthquake.
+            - text: There were no fires after the earthquake.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「学生による演奏」mean?
+          options:
+            - text: a performance for students
+            - text: a performance by students
+            - text: a performance about students
+            - text: a performance without students
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「それは人による。」mean?
+          options:
+            - text: It is because of a person.
+            - text: Someone made it.
+            - text: It depends on the person.
+            - text: I heard it from someone.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes right after による when it means “due to”?
+          options:
+            - text: a verb
+            - text: an い-adjective
+            - text: です only
+            - text: a noun
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one joins to a verb instead of a noun?
+          options:
+            - text: によって
+            - text: による
+            - text: によるの
+            - text: によるな
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one tells the source of news?
+          options:
+            - text: による
+            - text: によって
+            - text: によると
+            - text: により
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You explain why the train stopped. What do you say?
+          options:
+            - text: 事故においての遅れです。
+            - text: 事故による遅れです。
+            - text: 事故をめぐる遅れです。
+            - text: 事故に加える遅れです。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He died from an illness caused by smoking. (use たばこ)
+          before: ''
+          after: による病気で亡くなった。
+          accept:
+            - text: たばこ
+            - text: タバコ
+            - text: 煙草
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is a picture by a famous painter. (use 画家)
+          before: これは有名な
+          after: による絵です。
+          accept:
+            - text: 画家
+            - text: がか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The influence of the war was big.
+          before: 戦争に
+          after: 影響は大きかった。
+          accept:
+            - text: よる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Death from traffic accidents decreased. (use 事故)
+          before: 交通
+          after: による死亡が減った。
+          accept:
+            - text: 事故
+            - text: じこ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There will be a speech by the prime minister.
+          before: 首相
+          after: 演説があります。
+          accept:
+            - text: による
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The result depends on the town. (use 町)
+          before: 結果は
+          after: による。
+          accept:
+            - text: 町
+            - text: まち
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is damage caused by water. (use 水)
+          before: これは
+          after: による被害だ。
+          accept:
+            - text: 水
+            - text: みず
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The change of plan is due to rain.
+          before: 雨に
+          after: 計画の変更です。
+          accept:
+            - text: よる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It was a mistake caused by tiredness.
+          answer:
+            text: 疲れによる誤りでした。
+            tiles:
+              - surface: 疲れ
+                base: 疲れ
+                reading: つかれ
+                item: ja:word:疲れ:つかれ
+              - surface: による
+                base: による
+                reading: による
+              - surface: 誤り
+                base: 誤り
+                reading: あやまり
+                item: ja:word:誤り:あやまり
+              - surface: でした
+                base: です
+                reading: でした
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There was a report by the police.
+          answer:
+            text: 警察による報告があった。
+            tiles:
+              - surface: 警察
+                base: 警察
+                reading: けいさつ
+                item: ja:word:警察:けいさつ
+              - surface: による
+                base: による
+                reading: による
+              - surface: 報告
+                base: 報告
+                reading: ほうこく
+                item: ja:word:報告:ほうこく
+              - surface: が
+                base: が
+                reading: が
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The noise from the cars is terrible.
+          answer:
+            text: 車による騒音がひどい。
+            tiles:
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: による
+                base: による
+                reading: による
+              - surface: 騒音
+                base: 騒音
+                reading: そうおん
+                item: ja:word:騒音:そうおん
+              - surface: が
+                base: が
+                reading: が
+              - surface: ひどい
+                base: ひどい
+                reading: ひどい
+                item: ja:word:ひどい:ひどい
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Pollution by the factory increased.
+          answer:
+            text: 工場による汚染が増えた。
+            tiles:
+              - surface: 工場
+                base: 工場
+                reading: こうじょう
+                item: ja:word:工場:こうじょう
+              - surface: による
+                base: による
+                reading: による
+              - surface: 汚染
+                base: 汚染
+                reading: おせん
+                item: ja:word:汚染:おせん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 増えた
+                base: 増える
+                reading: ふえた
+                item: ja:word:増える:ふえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I watched a play by children.
+          answer:
+            text: 子供たちによる劇を見た。
+            tiles:
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: による
+                base: による
+                reading: による
+              - surface: 劇
+                base: 劇
+                reading: げき
+                item: ja:word:劇:げき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:science:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:理解:りかい
+      - ja:word:正確:せいかく
+      - ja:word:具体:ぐたい
+      - ja:word:可能:かのう
+      - ja:word:不可:ふか
+      - ja:word:特徴:とくちょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 害
+              match: harm
+              item: ja:word:害:がい
+            - term: 占める
+              match: to make up, to occupy
+              item: ja:word:占める:しめる
+            - term: 独立
+              match: independence
+              item: ja:word:独立:どくりつ
+            - term: 抵抗
+              match: resistance
+              item: ja:word:抵抗:ていこう
+            - term: 前進
+              match: moving forward
+              item: ja:word:前進:ぜんしん
+  - key: ja-en:n3:science:kanji-1
+    type: kanji
+    title: Kanji 恥 察 活 確
+    status: published
+    items:
+      - ja:kanji:恥
+      - ja:kanji:察
+      - ja:kanji:活
+      - ja:kanji:確
+  - key: ja-en:n3:science:koto-kara
+    type: grammar
+    title: 'From the fact that: ことから'
+    status: published
+    items:
+      - ja:grammar:koto-kara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Judging from the lights, someone is home.”?
+          options:
+            - text: 電気がついてことから、誰か家にいると分かる。
+            - text: 電気がついているのことから、誰か家にいると分かる。
+            - text: 電気がついていることから、誰か家にいると分かる。
+            - text: 電気がついているをことから、誰か家にいると分かる。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As it is shaped like a star, it is called Star Island.”?
+          options:
+            - text: 星に似てことから、「星の島」と呼ばれる。
+            - text: 星に似ているなことから、「星の島」と呼ばれる。
+            - text: 星に似ていることから、「星の島」と呼ばれる。
+            - text: 星に似ていることがから、「星の島」と呼ばれる。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is right with a な-adjective?
+          options:
+            - text: 静かことから
+            - text: 静かなことから
+            - text: 静かだことから
+            - text: 静かにことから
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「道が濡れていることから、雨が降ったと分かる。」mean?
+          options:
+            - text: The road is wet, but it did not rain.
+            - text: It rained because the road was wet.
+            - text: We do not know why the road is wet.
+            - text: We can tell that it rained, because the road is wet.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「富士山が見えることから、この町は富士見と呼ばれる。」mean?
+          options:
+            - text: You can see Mount Fuji if you go to the town.
+            - text: Mount Fuji got its name from the town.
+            - text: The town is called Fujimi because you can see Mount Fuji.
+            - text: Nobody can see Mount Fuji from the town.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「二人の話が違うことから、うそだと分かった。」mean?
+          options:
+            - text: We knew it was a lie, because the two stories were different.
+            - text: The two lied, but told the same story.
+            - text: The two stories were different, but both were true.
+            - text: We did not know who lied.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ことから give?
+          options:
+            - text: the fact that you judge or name something from
+            - text: the place that you come from
+            - text: the time that it began
+            - text: the person who told you
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verbs often follow ことから?
+          options:
+            - text: 食べる or 飲む
+            - text: 分かる or 呼ばれる
+            - text: 起きる or 寝る
+            - text: 座る or 立つ
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does ことから sound?
+          options:
+            - text: very casual
+            - text: a little formal
+            - text: rude
+            - text: childish
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is NOT natural?
+          options:
+            - text: 眠いことから、もう寝よう。
+            - text: 声が似ていることから、兄弟だと分かった。
+            - text: 花が多いことから、「花の町」と呼ばれる。
+            - text: 指の跡があることから、犯人が分かった。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As there are many hot days, people call it a tropical town. (use 多い)
+          before: 暑い日が
+          after: ことから、「熱帯の町」と呼ばれる。
+          accept:
+            - text: 多い
+            - text: おおい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: From the fact that his shoes are here, he is at home. (use ある)
+          before: 彼の靴が
+          after: ことから、家にいると分かる。
+          accept:
+            - text: ある
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As their faces are alike, I knew they were sisters. (use 似ている)
+          before: 顔が
+          after: ことから、姉妹だと分かった。
+          accept:
+            - text: 似ている
+            - text: にている
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We know that he is ill, because he is not eating.
+          before: 食べない
+          after: 、病気だと分かる。
+          accept:
+            - text: ことから
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Since the numbers were wrong, the mistake was found. (use 違う)
+          before: 数字が
+          after: ことから、誤りが見つかった。
+          accept:
+            - text: 違う
+            - text: ちがう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As it is as white as snow, it is called “snow stone”. (use 白い)
+          before: 雪のように
+          after: ことから、「雪の石」と呼ばれる。
+          accept:
+            - text: 白い
+            - text: しろい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: From the fact that there was no letter, she knew it. (use ない)
+          before: 手紙が
+          after: ことから、彼女は分かった。
+          accept:
+            - text: ない
+            - text: なかった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As the door was open, we knew that someone had come.
+          before: ドアが開いていた
+          after: 、誰か来たと分かった。
+          accept:
+            - text: ことから
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I knew from his loud voice that he was angry.
+          answer:
+            text: 声が大きいことから怒っていると分かった。
+            tiles:
+              - surface: 声
+                base: 声
+                reading: こえ
+                item: ja:word:声:こえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: から
+                base: から
+                reading: から
+              - surface: 怒っている
+                base: 怒る
+                reading: おこっている
+                item: ja:word:怒る:おこる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 分かった
+                base: 分かる
+                reading: わかった
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We knew that it was old, because the color was different.
+          answer:
+            text: 色が違うことから古いと分かった。
+            tiles:
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 違う
+                base: 違う
+                reading: ちがう
+                item: ja:word:違う:ちがう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: から
+                base: から
+                reading: から
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: と
+                base: と
+                reading: と
+              - surface: 分かった
+                base: 分かる
+                reading: わかった
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As there are many birds, it is called Bird Island.
+          answer:
+            text: 鳥が多いことから鳥の島と呼ばれる。
+            tiles:
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 多い
+                base: 多い
+                reading: おおい
+                item: ja:word:多い:おおい
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: から
+                base: から
+                reading: から
+              - surface: 鳥
+                base: 鳥
+                reading: とり
+                item: ja:word:鳥:とり
+              - surface: の
+                base: の
+                reading: の
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: と
+                base: と
+                reading: と
+              - surface: 呼ばれる
+                base: 呼ぶ
+                reading: よばれる
+                item: ja:word:呼ぶ:よぶ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We knew from his bag that he had come.
+          answer:
+            text: かばんがあることから彼が来たと分かった。
+            tiles:
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: から
+                base: から
+                reading: から
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 分かった
+                base: 分かる
+                reading: わかった
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I know that she is well, because letters come.
+          answer:
+            text: 手紙が来ることから元気だと分かる。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来る
+                base: 来る
+                reading: くる
+                item: ja:word:来る:くる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: から
+                base: から
+                reading: から
+              - surface: 元気
+                base: 元気
+                reading: げんき
+                item: ja:word:元気:げんき
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 分かる
+                base: 分かる
+                reading: わかる
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n3:science:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:science:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 環境
+              match: environment
+              item: ja:word:環境:かんきょう
+            - term: 汚染
+              match: pollution
+              item: ja:word:汚染:おせん
+            - term: 自然
+              match: nature
+              item: ja:word:自然:しぜん
+            - term: 植物
+              match: plant
+              item: ja:word:植物:しょくぶつ
+            - term: 生物
+              match: living thing
+              item: ja:word:生物:せいぶつ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you call something that people made, not nature?
+          options:
+            - text: 天然
+            - text: 人工
+            - text: 植物
+            - text: 大気
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この時計は正確です。」mean?
+          options:
+            - text: This clock is late.
+            - text: This clock is new.
+            - text: This clock is expensive.
+            - text: This clock is accurate.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「結果を分析しました。」mean?
+          options:
+            - text: I forgot the results.
+            - text: I analyzed the results.
+            - text: I wrote down the results.
+            - text: I waited for the results.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大気
+              match: atmosphere
+              item: ja:word:大気:たいき
+            - term: 酸素
+              match: oxygen
+              item: ja:word:酸素:さんそ
+            - term: 砂漠
+              match: desert
+              item: ja:word:砂漠:さばく
+            - term: 熱帯
+              match: tropics
+              item: ja:word:熱帯:ねったい
+            - term: 絶滅
+              match: extinction
+              item: ja:word:絶滅:ぜつめつ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It was an accident due to snow. (use 雪)
+          before: ''
+          after: による事故だった。
+          accept:
+            - text: 雪
+            - text: ゆき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: From the wet road, I knew that it had rained.
+          before: 道が濡れている
+          after: 、雨が降ったと分かった。
+          accept:
+            - text: ことから
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is a metal?
+          options:
+            - text: 酸素
+            - text: 紙
+            - text: 植物
+            - text: 鉄
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 天然
+              match: natural
+              item: ja:word:天然:てんねん
+            - term: 保存
+              match: preservation
+              item: ja:word:保存:ほぞん
+            - term: 改善
+              match: improvement
+              item: ja:word:改善:かいぜん
+            - term: 満ちる
+              match: to be full of
+              item: ja:word:満ちる:みちる
+            - term: 吸収
+              match: absorption
+              item: ja:word:吸収:きゅうしゅう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I understand your feelings. (use 理解する)
+          before: あなたの気持ちを
+          after: います。
+          accept:
+            - text: 理解して
+            - text: りかいして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please explain its features.
+          answer:
+            text: 特徴を説明してください。
+            tiles:
+              - surface: 特徴
+                base: 特徴
+                reading: とくちょう
+                item: ja:word:特徴:とくちょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 説明して
+                base: 説明する
+                reading: せつめいして
+                item: ja:word:説明:せつめい
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 含む
+              match: to contain
+              item: ja:word:含む:ふくむ
+            - term: 流す
+              match: to pour, let flow
+              item: ja:word:流す:ながす
+            - term: 流れ
+              match: flow
+              item: ja:word:流れ:ながれ
+            - term: 流れる
+              match: to flow
+              item: ja:word:流れる:ながれる
+            - term: 騒音
+              match: noise
+              item: ja:word:騒音:そうおん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I watched the stars every night.
+          answer:
+            text: 毎晩星を観察した。
+            tiles:
+              - surface: 毎晩
+                base: 毎晩
+                reading: まいばん
+                item: ja:word:毎晩:まいばん
+              - surface: 星
+                base: 星
+                reading: ほし
+                item: ja:word:星:ほし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 観察した
+                base: 観察する
+                reading: かんさつした
+                item: ja:word:観察:かんさつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “metal”?
+          answerLanguage: target
+          accept:
+            - text: 金属
+            - text: きんぞく

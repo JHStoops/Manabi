@@ -1,0 +1,1046 @@
+# N3 unit 58 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:environment
+section: ja-en:n3-4
+title: Our planet
+status: published
+lessons:
+  - key: ja-en:n3:environment:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:環境:かんきょう
+      - ja:word:汚染:おせん
+      - ja:word:自然:しぜん
+      - ja:word:植物:しょくぶつ
+      - ja:word:生物:せいぶつ
+      - ja:word:大気:たいき
+      - ja:word:酸素:さんそ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 憲法
+              match: constitution
+              item: ja:word:憲法:けんぽう
+            - term: 法
+              match: law (ほう)
+              item: ja:word:法:ほう
+            - term: 権利
+              match: right
+              item: ja:word:権利:けんり
+            - term: 義務
+              match: duty
+              item: ja:word:義務:ぎむ
+            - term: 責任
+              match: responsibility
+              item: ja:word:責任:せきにん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 平等
+              match: equality
+              item: ja:word:平等:びょうどう
+            - term: 公平
+              match: fair
+              item: ja:word:公平:こうへい
+            - term: 不正
+              match: injustice
+              item: ja:word:不正:ふせい
+            - term: 差別
+              match: discrimination
+              item: ja:word:差別:さべつ
+            - term: 条件
+              match: condition, term
+              item: ja:word:条件:じょうけん
+  - key: ja-en:n3:environment:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:砂漠:さばく
+      - ja:word:熱帯:ねったい
+      - ja:word:絶滅:ぜつめつ
+      - ja:word:天然:てんねん
+      - ja:word:保存:ほぞん
+      - ja:word:改善:かいぜん
+      - ja:word:満ちる:みちる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 制度
+              match: system
+              item: ja:word:制度:せいど
+            - term: 制限
+              match: limit
+              item: ja:word:制限:せいげん
+            - term: 譲る
+              match: to give up, hand over
+              item: ja:word:譲る:ゆずる
+            - term: 禁止
+              match: ban
+              item: ja:word:禁止:きんし
+            - term: 許可
+              match: permission
+              item: ja:word:許可:きょか
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 有効
+              match: valid
+              item: ja:word:有効:ゆうこう
+            - term: 従う
+              match: to obey, to follow
+              item: ja:word:従う:したがう
+            - term: 政府
+              match: government
+              item: ja:word:政府:せいふ
+            - term: 国会
+              match: Diet, parliament
+              item: ja:word:国会:こっかい
+            - term: 議会
+              match: assembly
+              item: ja:word:議会:ぎかい
+  - key: ja-en:n3:environment:kagiri
+    type: grammar
+    title: 'As long as, as far as: かぎり'
+    status: published
+    items:
+      - ja:grammar:kagiri
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As long as I live, I will not forget you.”?
+          options:
+            - text: 生きてかぎり、あなたを忘れない。
+            - text: 生きているかぎり、あなたを忘れない。
+            - text: 生きかぎり、あなたを忘れない。
+            - text: 生きているがかぎり、あなたを忘れない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As far as I know, he is single.”?
+          options:
+            - text: 私が知ってかぎり、彼は独身です。
+            - text: 私が知っているかぎり、彼は独身です。
+            - text: 私が知りかぎり、彼は独身です。
+            - text: 私が知っているのがかぎり、彼は独身です。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I will help you as much as I can.”?
+          options:
+            - text: できてかぎり手伝います。
+            - text: できかぎり手伝います。
+            - text: できるかぎり手伝います。
+            - text: できるのかぎりを手伝います。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「学生であるかぎり、勉強するべきだ。」mean?
+          options:
+            - text: As long as you are a student, you should study.
+            - text: You should study to become a student.
+            - text: Only students study.
+            - text: You are a student, so you need not study.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「私が見たかぎり、問題はありません。」mean?
+          options:
+            - text: I have never seen a problem.
+            - text: I will see if there is a problem.
+            - text: There is a problem that I have not seen.
+            - text: As far as I have seen, there is no problem.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「力のかぎり戦った。」mean?
+          options:
+            - text: They had no strength to fight.
+            - text: They fought for power.
+            - text: They fought with all their strength.
+            - text: They stopped when they got tired.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What two uses does かぎり have?
+          options:
+            - text: “before” and “after”
+            - text: “more” and “less”
+            - text: “as long as” and “as far as”
+            - text: “who” and “where”
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between a noun such as 力 and かぎり?
+          options:
+            - text: な
+            - text: だ
+            - text: の
+            - text: を
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verbs go with the “as far as” use?
+          options:
+            - text: 知る or 聞く
+            - text: 降る or 晴れる
+            - text: 起きる or 寝る
+            - text: 買う or 売る
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks if the shop is open on Sunday. You think so. What do you say?
+          options:
+            - text: 私が知っているかぎり、開いています。
+            - text: 私が知っているどころか、開いています。
+            - text: 私が知っているくせに、開いています。
+            - text: 私が知っているとたん、開いています。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As long as we are here, we are safe. (use いる)
+          before: ここに
+          after: かぎり、安全です。
+          accept:
+            - text: いる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As far as I have heard, nobody was hurt. (use 聞く)
+          before: 私が
+          after: かぎり、けがをした人はいない。
+          accept:
+            - text: 聞いた
+            - text: きいた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will wait as long as time allows. (use 時間)
+          before: ''
+          after: のかぎり、待ちます。
+          accept:
+            - text: 時間
+            - text: じかん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As long as there is life, there is hope. (use ある)
+          before: 命が
+          after: かぎり、希望がある。
+          accept:
+            - text: ある
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please come as early as you can.
+          before: できる
+          after: 早く来てください。
+          accept:
+            - text: かぎり
+            - text: 限り
+            - text: だけ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As far as I remember, it was a red car. (use 覚えている)
+          before: 私が
+          after: かぎり、赤い車だった。
+          accept:
+            - text: 覚えている
+            - text: おぼえている
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As long as the rain goes on, we cannot leave. (use 続く)
+          before: 雨が
+          after: かぎり、出られない。
+          accept:
+            - text: 続く
+            - text: つづく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As long as you work here, please follow the rules. (use 働く)
+          before: ここで
+          after: かぎり、規則を守ってください。
+          accept:
+            - text: 働く
+            - text: はたらく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will go on as long as I can.
+          answer:
+            text: できるかぎり続けます。
+            tiles:
+              - surface: できる
+                base: できる
+                reading: できる
+                item: ja:word:できる:できる
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 続けます
+                base: 続ける
+                reading: つづけます
+                item: ja:word:続ける:つづける
+          distractors:
+            - surface: できて
+              base: できる
+              reading: できて
+              item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As far as I know, he is kind.
+          answer:
+            text: 私が知っているかぎり彼は親切だ。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 知っている
+                base: 知る
+                reading: しっている
+                item: ja:word:知る:しる
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 親切
+                base: 親切
+                reading: しんせつ
+                item: ja:word:親切:しんせつ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As long as he is here, I will not come.
+          answer:
+            text: 彼がいるかぎり私は来ない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いる
+                base: いる
+                reading: いる
+                item: ja:word:居る:いる
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 来ない
+                base: 来る
+                reading: こない
+                item: ja:word:来る:くる
+          distractors:
+            - surface: いて
+              base: いる
+              reading: いて
+              item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As long as I live, I will work.
+          answer:
+            text: 生きているかぎり働きます。
+            tiles:
+              - surface: 生きている
+                base: 生きる
+                reading: いきている
+                item: ja:word:生きる:いきる
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 働きます
+                base: 働く
+                reading: はたらきます
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I shouted with all my voice.
+          answer:
+            text: 声のかぎり叫んだ。
+            tiles:
+              - surface: 声
+                base: 声
+                reading: こえ
+                item: ja:word:声:こえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 叫んだ
+                base: 叫ぶ
+                reading: さけんだ
+                item: ja:word:叫ぶ:さけぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n3:environment:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:吸収:きゅうしゅう
+      - ja:word:含む:ふくむ
+      - ja:word:流す:ながす
+      - ja:word:流れ:ながれ
+      - ja:word:流れる:ながれる
+      - ja:word:騒音:そうおん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 違反
+              match: violation
+              item: ja:word:違反:いはん
+            - term: 承認
+              match: approval
+              item: ja:word:承認:しょうにん
+            - term: 認める
+              match: to admit, to recognize
+              item: ja:word:認める:みとめる
+            - term: 命令
+              match: order, command
+              item: ja:word:命令:めいれい
+            - term: 命じる
+              match: to order
+              item: ja:word:命じる:めいじる
+  - key: ja-en:n3:environment:kanji-1
+    type: kanji
+    title: Kanji 靴 然 熱 絶 吸
+    status: published
+    items:
+      - ja:kanji:靴
+      - ja:kanji:然
+      - ja:kanji:熱
+      - ja:kanji:絶
+      - ja:kanji:吸
+  - key: ja-en:n3:environment:nai-kagiri
+    type: grammar
+    title: 'Unless: ないかぎり'
+    status: published
+    items:
+      - ja:grammar:nai-kagiri
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Unless you apologize, I will not forgive you.”?
+          options:
+            - text: 謝らなくかぎり、許さない。
+            - text: 謝らずかぎり、許さない。
+            - text: 謝るないかぎり、許さない。
+            - text: 謝らないかぎり、許さない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Unless it rains, we will do it.”?
+          options:
+            - text: 雨が降らなくてかぎり、やります。
+            - text: 雨が降りないかぎり、やります。
+            - text: 雨が降らないのをかぎり、やります。
+            - text: 雨が降らないかぎり、やります。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Unless you try, you will not know.”?
+          options:
+            - text: やってみるかぎり、分からない。
+            - text: やってみなくかぎり、分からない。
+            - text: やってみてかぎり、分からない。
+            - text: やってみないかぎり、分からない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「練習しないかぎり、上手にならない。」mean?
+          options:
+            - text: If you practice, you will not get better.
+            - text: You got better without practice.
+            - text: You need not practice.
+            - text: Unless you practice, you will not get better.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「病気でないかぎり、休みません。」mean?
+          options:
+            - text: I am ill, so I take a day off.
+            - text: I do not take days off unless I am ill.
+            - text: I never take a day off, even if I am ill.
+            - text: I get ill when I do not rest.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「許可がないかぎり、入れません。」mean?
+          options:
+            - text: You cannot go in without permission.
+            - text: You can go in without permission.
+            - text: You have permission, so please go in.
+            - text: Nobody gives permission.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ないかぎり say?
+          options:
+            - text: The condition does not matter.
+            - text: It has already happened.
+            - text: This one condition must change first.
+            - text: It is a wish.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often comes in the second part?
+          options:
+            - text: a question word
+            - text: a negative, such as ない or できない
+            - text: an order such as しなさい
+            - text: thanks
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What do you say after a noun such as 病気?
+          options:
+            - text: ないかぎりの
+            - text: でないかぎり
+            - text: なかぎり
+            - text: をないかぎり
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is close to 謝らないかぎり?
+          options:
+            - text: 謝っても
+            - text: 謝ったら
+            - text: 謝らなければ
+            - text: 謝るために
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Unless we act, nature will be lost. (use 行動する)
+          before: 私たちが
+          after: かぎり、自然は失われる。
+          accept:
+            - text: 行動しない
+            - text: こうどうしない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Unless you stop smoking, you will not get well. (use やめる)
+          before: たばこを
+          after: かぎり、治らない。
+          accept:
+            - text: やめない
+            - text: 止めない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will not go unless he comes. (use 来る)
+          before: 彼が
+          after: かぎり、私も行かない。
+          accept:
+            - text: 来ない
+            - text: こない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Unless you say it, nobody will understand. (use 言う)
+          before: ''
+          after: かぎり、誰も分からない。
+          accept:
+            - text: 言わない
+            - text: いわない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Unless there is water, plants cannot live.
+          before: 水がない
+          after: 、植物は生きられない。
+          accept:
+            - text: かぎり
+            - text: 限り
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Unless the price goes down, I will not buy it. (use 下がる)
+          before: 価格が
+          after: かぎり、買わない。
+          accept:
+            - text: 下がらない
+            - text: さがらない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Unless you are a member, you cannot go in. (use メンバー)
+          before: ''
+          after: かぎり、入れません。
+          accept:
+            - text: メンバーでない
+            - text: メンバーじゃない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Unless we save it, this bird will die out. (use 守る)
+          before: 私たちが
+          after: かぎり、この鳥は絶滅する。
+          accept:
+            - text: 守らない
+            - text: まもらない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will not stop unless you say so.
+          answer:
+            text: あなたが言わないかぎりやめない。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 言わない
+                base: 言う
+                reading: いわない
+                item: ja:word:言う:いう
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: やめない
+                base: やめる
+                reading: やめない
+                item: ja:word:止める:やめる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Unless you hurry, you will be late.
+          answer:
+            text: 急がないかぎり遅れますよ。
+            tiles:
+              - surface: 急がない
+                base: 急ぐ
+                reading: いそがない
+                item: ja:word:急ぐ:いそぐ
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 遅れます
+                base: 遅れる
+                reading: おくれます
+                item: ja:word:遅れる:おくれる
+              - surface: よ
+                base: よ
+                reading: よ
+          distractors:
+            - surface: 急ぐ
+              base: 急ぐ
+              reading: いそぐ
+              item: ja:word:急ぐ:いそぐ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Unless you study, you will not pass.
+          answer:
+            text: 勉強しないかぎり合格できない。
+            tiles:
+              - surface: 勉強しない
+                base: 勉強する
+                reading: べんきょうしない
+                item: ja:word:勉強:べんきょう
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 合格
+                base: 合格
+                reading: ごうかく
+                item: ja:word:合格:ごうかく
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          distractors:
+            - surface: して
+              base: する
+              reading: して
+              item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Unless it is Sunday, I am not at home.
+          answer:
+            text: 日曜日でないかぎり家にいない。
+            tiles:
+              - surface: 日曜日
+                base: 日曜日
+                reading: にちようび
+                item: ja:word:日曜日:にちようび
+              - surface: でない
+                base: だ
+                reading: でない
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: いない
+                base: いる
+                reading: いない
+                item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Unless he helps, I cannot do it.
+          answer:
+            text: 彼が手伝わないかぎりできない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 手伝わない
+                base: 手伝う
+                reading: てつだわない
+                item: ja:word:手伝う:てつだう
+              - surface: かぎり
+                base: かぎり
+                reading: かぎり
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:environment:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:environment:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 資本
+              match: capital (money)
+              item: ja:word:資本:しほん
+            - term: 資源
+              match: resources
+              item: ja:word:資源:しげん
+            - term: 組織
+              match: organization
+              item: ja:word:組織:そしき
+            - term: 貧しい
+              match: poor
+              item: ja:word:貧しい:まずしい
+            - term: 食糧
+              match: food supply
+              item: ja:word:食糧:しょくりょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do plants and trees make that we need?
+          options:
+            - text: 砂漠
+            - text: 騒音
+            - text: 酸素
+            - text: 汚染
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この動物は絶滅した。」mean?
+          options:
+            - text: This animal was found.
+            - text: This animal is strong.
+            - text: This animal died out.
+            - text: This animal increased.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「川の流れが速い。」mean?
+          options:
+            - text: The river flows fast.
+            - text: The river is wide.
+            - text: The river is clean.
+            - text: The river is cold.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 劣る
+              match: to be inferior
+              item: ja:word:劣る:おとる
+            - term: 安定
+              match: stability
+              item: ja:word:安定:あんてい
+            - term: 増加
+              match: increase
+              item: ja:word:増加:ぞうか
+            - term: 拡大
+              match: expansion
+              item: ja:word:拡大:かくだい
+            - term: 平均
+              match: average
+              item: ja:word:平均:へいきん
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As long as I live, I will protect nature. (use 生きている)
+          before: 私が
+          after: かぎり、自然を守る。
+          accept:
+            - text: 生きている
+            - text: いきている
+            - text: 生きる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Unless we act, nothing will change. (use やる)
+          before: 私たちが
+          after: かぎり、何も変わらない。
+          accept:
+            - text: やらない
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What is a place with much sand and little water?
+          options:
+            - text: 熱帯
+            - text: 大気
+            - text: 砂漠
+            - text: 植物
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 率
+              match: rate
+              item: ja:word:率:りつ
+            - term: 量
+              match: quantity
+              item: ja:word:量:りょう
+            - term: 数
+              match: number
+              item: ja:word:数:かず
+            - term: 程度
+              match: degree, extent
+              item: ja:word:程度:ていど
+            - term: 水準
+              match: level, standard
+              item: ja:word:水準:すいじゅん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This drink contains sugar. (use 含む)
+          before: この飲み物は砂糖を
+          after: いる。
+          accept:
+            - text: 含んで
+            - text: ふくんで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Tears are flowing.
+          answer:
+            text: 涙が流れている。
+            tiles:
+              - surface: 涙
+                base: 涙
+                reading: なみだ
+                item: ja:word:涙:なみだ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 流れている
+                base: 流れる
+                reading: ながれている
+                item: ja:word:流れる:ながれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 不足
+              match: shortage
+              item: ja:word:不足:ふそく
+            - term: 不利
+              match: disadvantage
+              item: ja:word:不利:ふり
+            - term: 有利
+              match: advantageous
+              item: ja:word:有利:ゆうり
+            - term: 維持
+              match: upkeep
+              item: ja:word:維持:いじ
+            - term: 世紀
+              match: century
+              item: ja:word:世紀:せいき
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's protect the environment.
+          answer:
+            text: 環境を守りましょう。
+            tiles:
+              - surface: 環境
+                base: 環境
+                reading: かんきょう
+                item: ja:word:環境:かんきょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 守りましょう
+                base: 守る
+                reading: まもりましょう
+                item: ja:word:守る:まもる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “plant”?
+          answerLanguage: target
+          accept:
+            - text: 植物
+            - text: しょくぶつ
