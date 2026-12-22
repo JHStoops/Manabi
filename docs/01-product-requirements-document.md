@@ -173,7 +173,7 @@ Each requirement has an ID that the Product Spec, SDD and SRS trace back to. Pri
 
 ## 5. Release scope
 
-v1.0 ships the full platform with Japanese content through N5, as the proof of concept. N4 and N3 are part of the planned course and follow as content releases once the app is proven on N5; N2 and N1 are later additions. None of these content releases need new code.
+v1.0 ships the full platform with Japanese content through N3 (owner decision, 2026-12-22; it was N5 before). N2 and N1 are later additions and need no new code.
 
 | Release | What it adds |
 | --- | --- |
@@ -181,8 +181,8 @@ v1.0 ships the full platform with Japanese content through N5, as the proof of c
 | M1 Core loop | Learning path, lesson player with the core exercise types, kana course, XP and streaks |
 | M2 Depth | Kanji pages and lessons, stroke animation and drawing, grammar lessons and reference, spaced-repetition reviews |
 | M3 Sound and social | Audio and listening exercises, leaderboard, friends, achievements, themes |
-| v1.0 | M0 to M3 complete, Japanese kana plus N5 content published, content authoring guide written, family invited |
-| v1.x content | N4, then N3 units; unit test-outs; dictionary polish |
+| v1.0 | M0 to M3 complete, Japanese kana plus N5, N4 and N3 content published, content authoring guide written, family invited |
+| v1.x content | Unit test-outs; dictionary polish |
 | v2 candidates | N2 and N1 content, second language, mobile app, items from the ideas backlog |
 
 **Japanese course size (approximate, for planning)**
@@ -276,7 +276,7 @@ None of these are in v1; they are parked here to draw from later. Add to the lis
 - Audio comes from free text-to-speech: clips generated on the home server and cached, falling back to the voice built into the learner's device. Nothing is recorded by hand.
 - Speech recognition is out of v1.
 - The leaderboard is one weekly board for the whole invited group, not tiered leagues.
-- v1 launches with kana plus N5 content; N4 and N3 arrive as content updates.
+- v1 launches with kana plus N5, N4 and N3 content.
 
 **Open questions**
 
