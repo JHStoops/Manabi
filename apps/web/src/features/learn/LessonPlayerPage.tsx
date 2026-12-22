@@ -68,6 +68,9 @@ const StrokeCanvas = lazy(() =>
 // NFR-31: every feedback color comes with an icon (and text).
 const icons = { close: '✕', correct: '✓', tryAgain: '!', wrong: '✗' };
 
+/** IF-12 (#451): from here up the action sits under the content, not at the bottom of the screen. */
+const WIDE = '@media (min-width: 768px)';
+
 // Product Spec section 2: full screen at all sizes, outside the tab layout.
 const Screen = styled.div`
   display: flex;
@@ -76,6 +79,9 @@ const Screen = styled.div`
   max-width: 640px;
   margin: 0 auto;
   padding: ${({ theme }) => theme.spacing(4)};
+  ${WIDE} {
+    padding-top: ${({ theme }) => theme.spacing(8)};
+  }
 `;
 
 const Top = styled.header`
@@ -102,6 +108,9 @@ const Close = styled(Link)`
 
 const Body = styled.main`
   flex: 1;
+  ${WIDE} {
+    flex: none;
+  }
   &:focus {
     outline: none;
   }
@@ -133,6 +142,10 @@ const Card = styled.div`
   border: 2px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.medium};
   background: ${({ theme }) => theme.colors.surface};
+  ${WIDE} {
+    max-height: 60dvh;
+    overflow-y: auto;
+  }
   dl {
     margin: 0;
   }
