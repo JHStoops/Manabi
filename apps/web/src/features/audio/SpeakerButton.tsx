@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../ui';
@@ -10,6 +12,22 @@ const Pair = styled.span`
   vertical-align: middle;
 `;
 
+const spin = keyframes`to { transform: rotate(1turn); }`;
+const appear = keyframes`from { visibility: hidden; }`;
+
+/** Laid over the icon, so the button keeps its size; after 150 ms, so a stored clip shows none. */
+const Spinner = styled.span`
+  position: absolute;
+  width: 1.5em;
+  height: 1.5em;
+  border: 3px solid ${({ theme }) => theme.colors.border};
+  border-top-color: ${({ theme }) => theme.colors.primary};
+  border-radius: 50%;
+  animation:
+    ${spin} 0.8s linear infinite,
+    ${appear} 150ms step-end;
+`;
+
 type SpeakerProps = Utterance & {
   slow?: boolean;
   what: 'word' | 'example' | 'answer';
@@ -19,11 +37,13 @@ type SpeakerProps = Utterance & {
 
 /**
  * FR-135, IF-03: a native button; renders nothing when there is no server clip and the device
- * has no voice.
+ * has no voice. FR-139 (#454): busy from the press until the sound starts, as a clip played for
+ * the first time is generated then.
  */
 export function SpeakerButton({ slow = false, what, owner, ...utterance }: SpeakerProps) {
   const { t } = useTranslation();
   const { canSpeak, speak } = useSpeech();
+  const [loading, setLoading] = useState(false);
   const clip = utterance.clip ?? (owner ? () => Promise.resolve(clipUrl(owner)) : undefined);
   // FR-135: hidden only when neither a server clip nor a device voice can speak it.
   if (!canSpeak && !clip) return null;
@@ -31,10 +51,18 @@ export function SpeakerButton({ slow = false, what, owner, ...utterance }: Speak
     <Button
       variant="secondary"
       type="button"
+      style={{ position: 'relative' }}
       aria-label={t(slow ? 'audio.playSlow' : 'audio.play', { what: t(`audio.what.${what}`) })}
-      onClick={() => void speak({ ...utterance, clip, rate: slow ? 0.5 : 1 })}
+      aria-busy={loading}
+      aria-disabled={loading}
+      onClick={() => {
+        if (loading) return;
+        setLoading(true);
+        void speak({ ...utterance, clip, rate: slow ? 0.5 : 1 }).finally(() => setLoading(false));
+      }}
     >
       {slow ? '🐢' : '🔊'}
+      {loading && <Spinner aria-hidden="true" />}
     </Button>
   );
 }
