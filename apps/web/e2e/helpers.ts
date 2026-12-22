@@ -195,10 +195,20 @@ export async function drawStroke(
   await cdp.detach();
 }
 
-/** FR-165: achievements unlocked by a lesson are each celebrated once over its results, in order. */
+/**
+ * FR-165: achievements unlocked by a lesson are each celebrated once over its results, in order.
+ *
+ * A completed level's celebration (#449) comes before the section's, but only when
+ * authorAndPublish.spec.ts has not yet added its own kana section to the shared course, which
+ * leaves the kana level unfinished. So it is dismissed when it shows; the API tests check it.
+ */
 export async function dismissAchievements(page: Page, titles: string[]) {
+  const level = page.getByRole('dialog', { name: /levels? complete$/ });
   for (const title of titles) {
-    await expect(page.getByRole('dialog', { name: title })).toBeVisible();
+    const dialog = page.getByRole('dialog', { name: title });
+    await expect(dialog.or(level)).toBeVisible();
+    if (await level.isVisible()) await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(dialog).toBeVisible();
     await page.getByRole('button', { name: 'Continue' }).click();
   }
   await expect(page.getByRole('dialog')).toHaveCount(0);
