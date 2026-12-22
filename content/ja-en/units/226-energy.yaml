@@ -1,0 +1,1112 @@
+# N2 unit 54 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:energy
+section: ja-en:n2-4
+title: Power for everyone
+status: published
+lessons:
+  - key: ja-en:n2:energy:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:発電:はつでん
+      - ja:word:電力:でんりょく
+      - ja:word:電流:でんりゅう
+      - ja:word:電池:でんち
+      - ja:word:乾電池:かんでんち
+      - ja:word:電柱:でんちゅう
+      - ja:word:停電:ていでん
+      - ja:word:効力:こうりょく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 担ぐ
+              match: to carry on the shoulder
+              item: ja:word:担ぐ:かつぐ
+            - term: 背負う
+              match: to carry on one's back
+              item: ja:word:背負う:せおう
+            - term: 転がす
+              match: to roll (something)
+              item: ja:word:転がす:ころがす
+            - term: 転がる
+              match: to roll
+              item: ja:word:転がる:ころがる
+            - term: 引っ込む
+              match: to draw back
+              item: ja:word:引っ込む:ひっこむ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ずらす
+              match: to shift
+              item: ja:word:ずらす:ずらす
+            - term: くっつく
+              match: to stick to
+              item: ja:word:くっつく:くっつく
+            - term: くっつける
+              match: to stick (something) on
+              item: ja:word:くっつける:くっつける
+            - term: ちぎる
+              match: to tear off
+              item: ja:word:ちぎる:ちぎる
+            - term: 裂く
+              match: to tear
+              item: ja:word:裂く:さく
+  - key: ja-en:n2:energy:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:灯油:とうゆ
+      - ja:word:オイル:オイル
+      - ja:word:燃やす:もやす
+      - ja:word:加熱:かねつ
+      - ja:word:熱する:ねっする
+      - ja:word:蒸気:じょうき
+      - ja:word:液体:えきたい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き止める
+              match: to hold back, to detain
+              item: ja:word:引き止める:ひきとめる
+            - term: ひねる
+              match: to twist, to turn (a tap)
+              item: ja:word:ひねる:ひねる
+            - term: もたれる
+              match: to lean on
+              item: ja:word:もたれる:もたれる
+            - term: 挟む
+              match: to put between
+              item: ja:word:挟む:はさむ
+            - term: 挟まる
+              match: to get caught between
+              item: ja:word:挟まる:はさまる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 絞る
+              match: to wring, to squeeze
+              item: ja:word:絞る:しぼる
+            - term: 縛る
+              match: to tie up
+              item: ja:word:縛る:しばる
+            - term: ねじる
+              match: to twist
+              item: ja:word:ねじる:ねじる
+            - term: しゃがむ
+              match: to squat
+              item: ja:word:しゃがむ:しゃがむ
+            - term: サイレン
+              match: siren
+              item: ja:word:サイレン:サイレン
+  - key: ja-en:n2:energy:ni-yotte-wa
+    type: grammar
+    title: 'In some, depending on: によっては'
+    status: published
+    items:
+      - ja:grammar:ni-yotte-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In some countries, it is not allowed.”?
+          options:
+            - text: 国をよっては、許されていない。
+            - text: 国がよっては、許されていない。
+            - text: 国によるっては、許されていない。
+            - text: 国によっては、許されていない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Some people cannot eat this.”?
+          options:
+            - text: 人をよっては、これが食べられない。
+            - text: 人によっては、これが食べられない。
+            - text: 人とよっては、これが食べられない。
+            - text: 人のよっては、これが食べられない。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “On some days, there are no guests at all.”?
+          options:
+            - text: 日にとっては、客が全然来ない。
+            - text: 日にかけては、客が全然来ない。
+            - text: 日に対しては、客が全然来ない。
+            - text: 日によっては、客が全然来ない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「場合によっては、中止になる。」mean?
+          options:
+            - text: It is always called off.
+            - text: It is called off, because of the place.
+            - text: It is never called off.
+            - text: In some cases, it will be called off.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「薬によっては、眠くなる。」mean?
+          options:
+            - text: All medicines make you sleepy.
+            - text: Some medicines make you sleepy.
+            - text: You need medicine to sleep.
+            - text: Medicine stops you from sleeping.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「店によっては、カードが使えない。」mean?
+          options:
+            - text: You can use a card at every shop.
+            - text: The shop lost your card.
+            - text: You cannot shop without a card.
+            - text: At some shops, you cannot use a card.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is「人によって違う」different?
+          options:
+            - text: It says that it is so for some people only.
+            - text: It says that people are wrong.
+            - text: It says that it differs from person to person.
+            - text: It is about one person.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does によっては pick out?
+          options:
+            - text: all cases
+            - text: no cases
+            - text: the best case
+            - text: some cases among many
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: 国によっては = どの国でも
+            - text: 国によっては = この国だけ
+            - text: 国によっては = ある国では
+            - text: 国によっては = 国のために
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks if all buses stop here. What do you say?
+          options:
+            - text: バスによっては、止まりません。
+            - text: バスにおいては、止まりません。
+            - text: バスにつれては、止まりません。
+            - text: バスに反しては、止まりません。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In some years, it does not snow. (use 年)
+          before: ''
+          after: によっては、雪が降らない。
+          accept:
+            - text: 年
+            - text: とし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In some regions, people use another word. (use 地方)
+          before: ''
+          after: によっては、別の言葉を使う。
+          accept:
+            - text: 地方
+            - text: ちほう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Some students find it easy.
+          before: 学生
+          after: 、簡単だと思うだろう。
+          accept:
+            - text: によっては
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In some seasons, you cannot see it. (use 季節)
+          before: ''
+          after: によっては、見られない。
+          accept:
+            - text: 季節
+            - text: きせつ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In some companies, you may wear jeans. (use 会社)
+          before: ''
+          after: によっては、ジーンズをはいてもいい。
+          accept:
+            - text: 会社
+            - text: かいしゃ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: On some roads, bicycles cannot pass. (use 道)
+          before: ''
+          after: によっては、自転車は通れない。
+          accept:
+            - text: 道
+            - text: みち
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: In some cases, I will call the police. (use 場合)
+          before: ''
+          after: によっては、警察を呼びます。
+          accept:
+            - text: 場合
+            - text: ばあい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: At some times of the day, the train is crowded. (use 時間)
+          before: ''
+          after: によっては、電車が混む。
+          accept:
+            - text: 時間
+            - text: じかん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Some schools have no summer holidays.
+          answer:
+            text: 学校によっては夏休みがない。
+            tiles:
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夏休み
+                base: 夏休み
+                reading: なつやすみ
+                item: ja:word:夏休み:なつやすみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Some people do not like the smell.
+          answer:
+            text: 人によっては匂いを嫌う。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: は
+                base: は
+                reading: は
+              - surface: 匂い
+                base: 匂い
+                reading: におい
+                item: ja:word:匂い:におい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 嫌う
+                base: 嫌う
+                reading: きらう
+                item: ja:word:嫌う:きらう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In some places, it is under zero.
+          answer:
+            text: 所によっては零度以下だ。
+            tiles:
+              - surface: 所
+                base: 所
+                reading: しょ
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: は
+                base: は
+                reading: は
+              - surface: 零度
+                base: 零度
+                reading: れいど
+              - surface: 以下
+                base: 以下
+                reading: いか
+                item: ja:word:以下:いか
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In some rooms, you can see the sea.
+          answer:
+            text: 部屋によっては海が見える。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: は
+                base: は
+                reading: は
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: On some days, I work until midnight.
+          answer:
+            text: 日によっては夜中まで働く。
+            tiles:
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夜中
+                base: 夜中
+                reading: やちゅう
+                item: ja:word:夜中:よなか
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:energy:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:気体:きたい
+      - ja:word:酸性:さんせい
+      - ja:word:水素:すいそ
+      - ja:word:真空:しんくう
+      - ja:word:直流:ちょくりゅう
+      - ja:word:引力:いんりょく
+      - ja:word:下水:げすい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 突く
+              match: to poke
+              item: ja:word:突く:つく
+            - term: 突っ込む
+              match: to thrust into
+              item: ja:word:突っ込む:つっこむ
+            - term: 刺す
+              match: to stab, to sting
+              item: ja:word:刺す:さす
+            - term: 刺さる
+              match: to stick into
+              item: ja:word:刺さる:ささる
+            - term: 押さえる
+              match: to hold down
+              item: ja:word:押さえる:おさえる
+  - key: ja-en:n2:energy:kanji-1
+    type: kanji
+    title: Kanji 柱 効 油 池 燃
+    status: published
+    items:
+      - ja:kanji:柱
+      - ja:kanji:効
+      - ja:kanji:油
+      - ja:kanji:池
+      - ja:kanji:燃
+  - key: ja-en:n2:energy:kara-ni-wa
+    type: grammar
+    title: 'Now that, since: からには'
+    status: published
+    items:
+      - ja:grammar:kara-ni-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Now that I have promised, I will do it.”?
+          options:
+            - text: 約束してからには、やる。
+            - text: 約束したからには、やる。
+            - text: 約束しからには、やる。
+            - text: 約束したからでは、やる。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Since we play, we want to win.”?
+          options:
+            - text: やるからには、勝ちたい。
+            - text: やりからには、勝ちたい。
+            - text: やってからには、勝ちたい。
+            - text: やるからと、勝ちたい。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Now that you are a student, you must study.”?
+          options:
+            - text: 学生であるからには、勉強しなければならない。
+            - text: 学生のからには、勉強しなければならない。
+            - text: 学生なるからには、勉強しなければならない。
+            - text: 学生をからには、勉強しなければならない。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「日本に来たからには、富士山に登りたい。」mean?
+          options:
+            - text: I came to Japan from Mount Fuji.
+            - text: I want to come to Japan after climbing Mount Fuji.
+            - text: Now that I am in Japan, I want to climb Mount Fuji.
+            - text: I have climbed Mount Fuji since I came to Japan.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「買うからには、いい物が欲しい。」mean?
+          options:
+            - text: I bought it because it was good.
+            - text: If I am going to buy one, I want a good one.
+            - text: I do not want good things.
+            - text: I want to buy it from a good person.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「始めたからには、最後までやるべきだ。」mean?
+          options:
+            - text: You should not start it at the end.
+            - text: You started it after it was over.
+            - text: You can stop when you like.
+            - text: Now that you have started it, you should do it to the end.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What usually follows からには?
+          options:
+            - text: something that happens by chance
+            - text: the time
+            - text: a thank-you
+            - text: a will, a duty or a wish
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means the same but is more formal?
+          options:
+            - text: 約束したまま
+            - text: 約束したきり
+            - text: 約束したとたん
+            - text: 約束した上は
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「東京からには」wrong?
+          options:
+            - text: からには is too polite.
+            - text: からには needs を.
+            - text: It is not wrong.
+            - text: からには does not follow a place.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You start a new sport and want to be good. What do you say?
+          options:
+            - text: 始めたばかりに、うまくなりたい。
+            - text: 始めたくせに、うまくなりたい。
+            - text: 始めたところで、うまくなりたい。
+            - text: 始めたからには、うまくなりたい。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Now that I have decided, I will not stop. (use 決める)
+          before: ''
+          after: からには、やめない。
+          accept:
+            - text: 決めた
+            - text: きめた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Now that you live in Japan, learn Japanese. (use 住む)
+          before: 日本に
+          after: からには、日本語を覚えなさい。
+          accept:
+            - text: 住む
+            - text: すむ
+            - text: 住んだ
+            - text: 住んでいる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Since you say so, you must have a reason.
+          before: そう言う
+          after: 、理由があるのだろう。
+          accept:
+            - text: からには
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Now that we are here, let us enjoy it. (use 来る)
+          before: ここまで
+          after: からには、楽しもう。
+          accept:
+            - text: 来た
+            - text: きた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Since I take the exam, I want to pass. (use 受ける)
+          before: 試験を
+          after: からには、合格したい。
+          accept:
+            - text: 受ける
+            - text: うける
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As long as you are a parent, you have a duty. (use 親)
+          before: ''
+          after: であるからには、責任がある。
+          accept:
+            - text: 親
+            - text: おや
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Now that they know, we cannot hide it. (use 知られる)
+          before: 彼に
+          after: からには、隠せない。
+          accept:
+            - text: 知られた
+            - text: しられた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Now that we have lost, we must practice more. (use 負ける)
+          before: ''
+          after: からには、もっと練習しなければならない。
+          accept:
+            - text: 負けた
+            - text: まけた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Now that I have read it, I will say what I think.
+          answer:
+            text: 読んだからには意見を言う。
+            tiles:
+              - surface: 読んだ
+                base: 読む
+                reading: よんだ
+                item: ja:word:読む:よむ
+              - surface: からには
+                base: からには
+                reading: からには
+              - surface: 意見
+                base: 意見
+                reading: いけん
+                item: ja:word:意見:いけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言う
+                base: 言う
+                reading: いう
+                item: ja:word:言う:いう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Since we go, let us go early.
+          answer:
+            text: 行くからには早く行こう。
+            tiles:
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: からには
+                base: からには
+                reading: からには
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 行こう
+                base: 行く
+                reading: いこう
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Now that I live alone, I must cook.
+          answer:
+            text: 一人で住むからには料理しなければならない。
+            tiles:
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 住む
+                base: 住む
+                reading: すむ
+                item: ja:word:住む:すむ
+              - surface: からには
+                base: からには
+                reading: からには
+              - surface: 料理しなければならない
+                base: 料理する
+                reading: りょうりしなければならない
+                item: ja:word:料理:りょうり
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Now that I have borrowed it, I will return it.
+          answer:
+            text: 借りたからには必ず返す。
+            tiles:
+              - surface: 借りた
+                base: 借りる
+                reading: かりた
+                item: ja:word:借りる:かりる
+              - surface: からには
+                base: からには
+                reading: からには
+              - surface: 必ず
+                base: 必ず
+                reading: かならず
+                item: ja:word:必ず:かならず
+              - surface: 返す
+                base: 返す
+                reading: かえす
+                item: ja:word:返す:かえす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Since I do it, I want to be number one.
+          answer:
+            text: やるからには一番になりたい。
+            tiles:
+              - surface: やる
+                base: やる
+                reading: やる
+                item: ja:word:やる:やる
+              - surface: からには
+                base: からには
+                reading: からには
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりたい
+                base: なる
+                reading: なりたい
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:energy:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:energy:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 商業
+              match: commerce
+              item: ja:word:商業:しょうぎょう
+            - term: 貨物
+              match: freight, cargo
+              item: ja:word:貨物:かもつ
+            - term: 船便
+              match: sea mail
+              item: ja:word:船便:ふなびん
+            - term: 輸送
+              match: transport
+              item: ja:word:輸送:ゆそう
+            - term: 郵送
+              match: sending by mail
+              item: ja:word:郵送:ゆうそう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one do you put in a clock to make it go?
+          options:
+            - text: 電池
+            - text: 灯油
+            - text: 電柱
+            - text: 下水
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「停電になった。」mean?
+          options:
+            - text: The train stopped.
+            - text: The power went out.
+            - text: The light was too bright.
+            - text: The phone rang.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 速達
+              match: express mail
+              item: ja:word:速達:そくたつ
+            - term: 産地
+              match: place of production
+              item: ja:word:産地:さんち
+            - term: 包装
+              match: wrapping, packing
+              item: ja:word:包装:ほうそう
+            - term: 原産
+              match: place of origin
+              item: ja:word:原産:げんさん
+            - term: 交流
+              match: exchange (of people, culture)
+              item: ja:word:交流:こうりゅう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is a 液体?
+          options:
+            - text: ice
+            - text: milk
+            - text: air
+            - text: a stone
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We burned the old papers. (use 燃やす)
+          before: 古い紙を
+          after: 。
+          accept:
+            - text: 燃やした
+            - text: もやした
+            - text: 燃やしました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 課税
+              match: taxation
+              item: ja:word:課税:かぜい
+            - term: 過剰
+              match: surplus, too much
+              item: ja:word:過剰:かじょう
+            - term: 増大
+              match: enlargement, increase
+              item: ja:word:増大:ぞうだい
+            - term: 増減
+              match: rise and fall
+              item: ja:word:増減:ぞうげん
+            - term: 高等
+              match: high-grade
+              item: ja:word:高等:こうとう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This river generates electricity. (use 発電)
+          before: この川の水で
+          after: している。
+          accept:
+            - text: 発電
+            - text: はつでん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Some people do not like it.
+          before: 人
+          after: 、好きではない。
+          accept:
+            - text: によっては
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 激増
+              match: sharp increase
+              item: ja:word:激増:げきぞう
+            - term: 縮小
+              match: reduction in size
+              item: ja:word:縮小:しゅくしょう
+            - term: 拡張
+              match: extension
+              item: ja:word:拡張:かくちょう
+            - term: 拡充
+              match: expansion
+              item: ja:word:拡充:かくじゅう
+            - term: 高級
+              match: high-class
+              item: ja:word:高級:こうきゅう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Now that I have promised, I will go.
+          before: 約束した
+          after: 、行く。
+          accept:
+            - text: からには
+            - text: 上は
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Water turns into steam at a hundred degrees.
+          answer:
+            text: 水は百度で蒸気になる。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 百度
+                base: 百度
+                reading: ひゃくど
+              - surface: で
+                base: で
+                reading: で
+              - surface: 蒸気
+                base: 蒸気
+                reading: じょうき
+                item: ja:word:蒸気:じょうき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 特定
+              match: specific
+              item: ja:word:特定:とくてい
+            - term: 低下
+              match: decline, drop
+              item: ja:word:低下:ていか
+            - term: 自衛
+              match: self-defense
+              item: ja:word:自衛:じえい
+            - term: 基地
+              match: base (military)
+              item: ja:word:基地:きち
+            - term: 対立
+              match: opposition, conflict
+              item: ja:word:対立:たいりつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We use kerosene to warm the room.
+          answer:
+            text: 部屋を暖めるのに灯油を使う。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 暖める
+                base: 暖める
+                reading: あたためる
+                item: ja:word:暖める:あたためる
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 灯油
+                base: 灯油
+                reading: とうゆ
+                item: ja:word:灯油:とうゆ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使う
+                base: 使う
+                reading: つかう
+                item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “hydrogen”?
+          answerLanguage: target
+          accept:
+            - text: 水素
+            - text: すいそ

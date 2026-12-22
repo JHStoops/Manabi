@@ -40,6 +40,9 @@ const KANJI_ONLY = new Set([
   ...['散る', '照る', '照らす', '夜間', '更ける', '芯', '稽古', '彫る'],
   // 彼女にはやる仕事がある (she has work to do) has no はやる.
   'はやる',
+  // #492: 思ってたより (than I thought) not 頼り, そろばん (abacus) not 剃る, ほっておく not 掘る, つまんない not 積む, and
+  // つまらぬ (trivial) not 詰まる.
+  ...['頼り', '剃る', '掘る', '積む', '詰まる'],
 ]);
 
 /**

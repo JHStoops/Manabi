@@ -1,0 +1,1206 @@
+# N2 unit 55 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:science-class
+section: ja-en:n2-4
+title: Science class
+status: published
+lessons:
+  - key: ja-en:n2:science-class:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:理科:りか
+      - ja:word:顕微鏡:けんびきょう
+      - ja:word:観測:かんそく
+      - ja:word:蒸発:じょうはつ
+      - ja:word:水蒸気:すいじょうき
+      - ja:word:磁石:じしゃく
+      - ja:word:標本:ひょうほん
+      - ja:word:応用:おうよう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国王
+              match: king
+              item: ja:word:国王:こくおう
+            - term: 天皇
+              match: emperor of Japan
+              item: ja:word:天皇:てんのう
+            - term: 王女
+              match: princess
+              item: ja:word:王女:おうじょ
+            - term: 総理大臣
+              match: prime minister
+              item: ja:word:総理大臣:そうりだいじん
+            - term: 政党
+              match: political party
+              item: ja:word:政党:せいとう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 会館
+              match: hall
+              item: ja:word:会館:かいかん
+            - term: 公共
+              match: public
+              item: ja:word:公共:こうきょう
+            - term: 公正
+              match: fair, just
+              item: ja:word:公正:こうせい
+            - term: 専制
+              match: autocracy
+              item: ja:word:専制:せんせい
+            - term: 公衆
+              match: the public
+              item: ja:word:公衆:こうしゅう
+  - key: ja-en:n2:science-class:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:重力:じゅうりょく
+      - ja:word:圧縮:あっしゅく
+      - ja:word:摩擦:まさつ
+      - ja:word:分解:ぶんかい
+      - ja:word:成分:せいぶん
+      - ja:word:混合:こんごう
+      - ja:word:法則:ほうそく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国立
+              match: national (run by the state)
+              item: ja:word:国立:こくりつ
+            - term: 官庁
+              match: government office
+              item: ja:word:官庁:かんちょう
+            - term: 開放
+              match: opening (to the public)
+              item: ja:word:開放:かいほう
+            - term: 可決
+              match: passing (a bill)
+              item: ja:word:可決:かけつ
+            - term: 改正
+              match: revision (of a law)
+              item: ja:word:改正:かいせい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 治める
+              match: to govern
+              item: ja:word:治める:おさめる
+            - term: 体制
+              match: system, structure
+              item: ja:word:体制:たいせい
+            - term: 担ぐ
+              match: to carry on the shoulder
+              item: ja:word:担ぐ:かつぐ
+            - term: 背負う
+              match: to carry on one's back
+              item: ja:word:背負う:せおう
+            - term: 転がす
+              match: to roll (something)
+              item: ja:word:転がす:ころがす
+  - key: ja-en:n2:science-class:kara-mite
+    type: grammar
+    title: 'From the viewpoint of, judging by: から見て'
+    status: published
+    items:
+      - ja:grammar:kara-mite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “From a child's viewpoint, it is strange.”?
+          options:
+            - text: 子供から見て、おかしい。
+            - text: 子供を見て、おかしい。
+            - text: 子供から見える、おかしい。
+            - text: 子供からの見て、おかしい。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Judging by the results, the plan was good.”?
+          options:
+            - text: 結果から見て、計画はよかった。
+            - text: 結果に見て、計画はよかった。
+            - text: 結果から見る、計画はよかった。
+            - text: 結果が見て、計画はよかった。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The bank is on the right, seen from the station.”?
+          options:
+            - text: 銀行は駅を見て右にある。
+            - text: 銀行は駅に見て右にある。
+            - text: 銀行は駅から見て右にある。
+            - text: 銀行は駅が見て右にある。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「あの様子から見て、合格したようだ。」mean?
+          options:
+            - text: They passed, but they look sad.
+            - text: I saw them take the exam.
+            - text: From the look of them, they seem to have passed.
+            - text: They looked at the result.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「外国人から見れば、不思議な習慣だ。」mean?
+          options:
+            - text: I saw a strange foreigner.
+            - text: To a foreigner, it is a strange custom.
+            - text: Foreigners have strange customs.
+            - text: The custom came from abroad.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「世界から見て、小さい国だ。」mean?
+          options:
+            - text: The world is as small as a country.
+            - text: One can see the world from this country.
+            - text: It is far away from the world.
+            - text: It is a small country, in the eyes of the world.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does から見て name?
+          options:
+            - text: the point from which you look or judge
+            - text: the thing that you want
+            - text: the time when it starts
+            - text: the reason for a law
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which forms are used in the same way?
+          options:
+            - text: から見せて, から見えて
+            - text: を見て, を見ると
+            - text: から見ると, から見れば
+            - text: に見て, に見ると
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: "Which one can you use only for judging, not for a person's viewpoint: 〜からして or 〜から見て, with 駅 and “on the right”?"
+          options:
+            - text: 駅から見て右
+            - text: 駅からして右
+            - text: 駅にして右
+            - text: 駅として右
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The sky is getting dark. What do you say?
+          options:
+            - text: 空の様子を込めて、雨になりそうだ。
+            - text: 空の様子に応えて、雨になりそうだ。
+            - text: 空の様子から見て、雨になりそうだ。
+            - text: 空の様子を経て、雨になりそうだ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: From my viewpoint, you are still young. (use 私)
+          before: ''
+          after: から見て、君はまだ若い。
+          accept:
+            - text: 私
+            - text: わたし
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Judging by the footprints, it is a big animal. (use 足跡)
+          before: ''
+          after: から見て、大きい動物だ。
+          accept:
+            - text: 足跡
+            - text: あしあと
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Judging by the age of the tree, the temple is old.
+          before: 木の年
+          after: 、寺は古い。
+          accept:
+            - text: から見て
+            - text: からみて
+            - text: から見ると
+            - text: から見れば
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: From the teacher's viewpoint, everyone is good. (use 先生)
+          before: ''
+          after: から見て、みんないい学生だ。
+          accept:
+            - text: 先生
+            - text: せんせい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Judging by the data, sales are falling. (use 資料)
+          before: ''
+          after: から見て、売り上げは減っている。
+          accept:
+            - text: 資料
+            - text: しりょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Seen from the front, it looks like a face. (use 前)
+          before: ''
+          after: から見て、顔のようだ。
+          accept:
+            - text: 前
+            - text: まえ
+            - text: 正面
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Judging by their clothes, they are rich. (use 服)
+          before: ''
+          after: から見て、お金持ちだろう。
+          accept:
+            - text: 服
+            - text: ふく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: From a doctor's viewpoint, that is dangerous. (use 医者)
+          before: ''
+          after: から見て、それは危険だ。
+          accept:
+            - text: 医者
+            - text: いしゃ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: From a cat's viewpoint, people are big.
+          answer:
+            text: 猫から見て人は大きい。
+            tiles:
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Judging by the time, they are home by now.
+          answer:
+            text: 時間から見てもう家にいるだろう。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: から
+                base: から
+                reading: から
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: いる
+                base: いる
+                reading: いる
+                item: ja:word:居る:いる
+              - surface: だろう
+                base: だ
+                reading: だろう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: To us, it is a small problem.
+          answer:
+            text: 私たちから見て小さい問題だ。
+            tiles:
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: から
+                base: から
+                reading: から
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Judging by the letter, they are well.
+          answer:
+            text: 手紙から見て元気そうだ。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: 元気そう
+                base: 元気そう
+                reading: げんきそう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The school is on the left, seen from here.
+          answer:
+            text: 学校はここから見て左にある。
+            tiles:
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: 左
+                base: 左
+                reading: ひだり
+                item: ja:word:左:ひだり
+              - surface: に
+                base: に
+                reading: に
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:science-class:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:自然科学:しぜんかがく
+      - ja:word:社会科学:しゃかいかがく
+      - ja:word:人文科学:じんぶんかがく
+      - ja:word:学術:がくじゅつ
+      - ja:word:概論:がいろん
+      - ja:word:原理:げんり
+      - ja:word:個体:こたい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 公務
+              match: public duty
+              item: ja:word:公務:こうむ
+            - term: 自治
+              match: self-government
+              item: ja:word:自治:じち
+            - term: 県庁
+              match: prefectural office
+              item: ja:word:県庁:けんちょう
+            - term: 郡
+              match: district, county
+              item: ja:word:郡:ぐん
+            - term: 民間
+              match: private (not the state)
+              item: ja:word:民間:みんかん
+  - key: ja-en:n2:science-class:kanji-1
+    type: kanji
+    title: Kanji 個 則 硬 枝
+    status: published
+    items:
+      - ja:kanji:個
+      - ja:kanji:則
+      - ja:kanji:硬
+      - ja:kanji:枝
+  - key: ja-en:n2:science-class:kara-suru-to
+    type: grammar
+    title: 'Judging from: からすると'
+    status: published
+    items:
+      - ja:grammar:kara-suru-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Judging from the voice, it is a child.”?
+          options:
+            - text: 声からすると、子供だ。
+            - text: 声にすると、子供だ。
+            - text: 声からすれと、子供だ。
+            - text: 声がすると、子供だ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “From the parents' standpoint, it is a worry.”?
+          options:
+            - text: 親をすると、心配だ。
+            - text: 親とすると、心配だ。
+            - text: 親からすると、心配だ。
+            - text: 親からしると、心配だ。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Judging from this letter, they are angry.”?
+          options:
+            - text: この手紙からすると、怒っているようだ。
+            - text: この手紙にするのと、怒っているようだ。
+            - text: この手紙からすることと、怒っているようだ。
+            - text: この手紙をすると、怒っているようだ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「あの返事からすると、知らないらしい。」mean?
+          options:
+            - text: They said that they do not know how to answer.
+            - text: They do not know who answered.
+            - text: They know it, but they do not say it.
+            - text: From that answer, they do not seem to know.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「私からすると、高すぎる。」mean?
+          options:
+            - text: From my standpoint, it is too expensive.
+            - text: I made it too expensive.
+            - text: It is too tall for me to see.
+            - text: It is not expensive because of me.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼の性格からすると、来ないだろう。」mean?
+          options:
+            - text: Their character is not good, so they cannot come.
+            - text: Knowing their character, they will probably not come.
+            - text: They will come, and show their character.
+            - text: They came because of their character.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does からすると do?
+          options:
+            - text: gives the start of a trip
+            - text: takes something as the ground for a judgment
+            - text: says that two things happen together
+            - text: gives an order
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form is used in the same way?
+          options:
+            - text: からすれば
+            - text: からしろ
+            - text: からしたい
+            - text: からせず
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one shows only a time or place?
+          options:
+            - text: 声からすると
+            - text: 九時から
+            - text: 顔からすると
+            - text: 話からすると
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You hear loud music from next door and guess that there is a party. What do you say?
+          options:
+            - text: あの音からすると、パーティーだろう。
+            - text: あの音のくせに、パーティーだろう。
+            - text: あの音はともかく、パーティーだろう。
+            - text: あの音を通して、パーティーだろう。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Judging from the smell, it is curry. (use 匂い)
+          before: ''
+          after: からすると、カレーだ。
+          accept:
+            - text: 匂い
+            - text: におい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Judging from the shoes, there are three guests. (use 靴)
+          before: ''
+          after: からすると、客は三人だ。
+          accept:
+            - text: 靴
+            - text: くつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: From the customer's standpoint, it is not kind.
+          before: 客
+          after: 、親切ではない。
+          accept:
+            - text: からすると
+            - text: からすれば
+            - text: から見ると
+            - text: から見て
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Judging from the clouds, it will rain. (use 雲)
+          before: ''
+          after: からすると、雨になるだろう。
+          accept:
+            - text: 雲
+            - text: くも
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Judging from what they say, it is true. (use 話)
+          before: 彼の
+          after: からすると、本当だ。
+          accept:
+            - text: 話
+            - text: はなし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Judging from their age, they are students. (use 年)
+          before: ''
+          after: からすると、学生だろう。
+          accept:
+            - text: 年
+            - text: とし
+            - text: 年齢
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Judging from the photo, it was a big house. (use 写真)
+          before: ''
+          after: からすると、大きい家だった。
+          accept:
+            - text: 写真
+            - text: しゃしん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: From the company's standpoint, he is needed. (use 会社)
+          before: ''
+          after: からすると、彼は必要な人だ。
+          accept:
+            - text: 会社
+            - text: かいしゃ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Judging from the price, it is real gold.
+          answer:
+            text: ねだんからすると本物の金だ。
+            tiles:
+              - surface: ね
+                base: ね
+                reading: ね
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: から
+                base: から
+                reading: から
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: と
+                base: と
+                reading: と
+              - surface: 本物
+                base: 本物
+                reading: ほんもの
+                item: ja:word:本物:ほんもの
+              - surface: の
+                base: の
+                reading: の
+              - surface: 金
+                base: 金
+                reading: きん
+                item: ja:word:金:かね
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: To a mouse, a cat is scary.
+          answer:
+            text: ねずみからすると猫は怖い。
+            tiles:
+              - surface: ねずみ
+                base: ねずみ
+                reading: ねずみ
+                item: ja:word:ねずみ:ねずみ
+              - surface: から
+                base: から
+                reading: から
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: と
+                base: と
+                reading: と
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 怖い
+                base: 怖い
+                reading: こわい
+                item: ja:word:怖い:こわい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Judging from the sound, the engine is broken.
+          answer:
+            text: 音からするとエンジンが壊れている。
+            tiles:
+              - surface: 音
+                base: 音
+                reading: おと
+                item: ja:word:音:おと
+              - surface: から
+                base: から
+                reading: から
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: と
+                base: と
+                reading: と
+              - surface: エンジン
+                base: エンジン
+                reading: えんじん
+                item: ja:word:エンジン:エンジン
+              - surface: が
+                base: が
+                reading: が
+              - surface: 壊れている
+                base: 壊れる
+                reading: こわれている
+                item: ja:word:壊れる:こわれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Judging from their face, the test was hard.
+          answer:
+            text: 顔からすると試験は難しかったようだ。
+            tiles:
+              - surface: 顔
+                base: 顔
+                reading: かお
+                item: ja:word:顔:かお
+              - surface: から
+                base: から
+                reading: から
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: と
+                base: と
+                reading: と
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 難しかった
+                base: 難しい
+                reading: むずかしかった
+                item: ja:word:難しい:むずかしい
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: From my standpoint, this is the best way.
+          answer:
+            text: 私からするとこれが一番いい方法だ。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: から
+                base: から
+                reading: から
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: と
+                base: と
+                reading: と
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 方法
+                base: 方法
+                reading: ほうほう
+                item: ja:word:方法:ほうほう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+  - key: ja-en:n2:science-class:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:science-class:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 発電
+              match: generating electricity
+              item: ja:word:発電:はつでん
+            - term: 電力
+              match: electric power
+              item: ja:word:電力:でんりょく
+            - term: 電流
+              match: electric current
+              item: ja:word:電流:でんりゅう
+            - term: 電池
+              match: battery
+              item: ja:word:電池:でんち
+            - term: 乾電池
+              match: dry cell battery
+              item: ja:word:乾電池:かんでんち
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you use to look at very small things?
+          options:
+            - text: 望遠鏡
+            - text: 顕微鏡
+            - text: 磁石
+            - text: 標本
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What pulls things to the ground?
+          options:
+            - text: 摩擦
+            - text: 圧縮
+            - text: 成分
+            - text: 重力
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 電柱
+              match: utility pole
+              item: ja:word:電柱:でんちゅう
+            - term: 停電
+              match: power cut
+              item: ja:word:停電:ていでん
+            - term: 効力
+              match: effect, validity
+              item: ja:word:効力:こうりょく
+            - term: 灯油
+              match: kerosene
+              item: ja:word:灯油:とうゆ
+            - term: オイル
+              match: oil (borrowed word)
+              item: ja:word:オイル:オイル
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「時計を分解した」mean?
+          options:
+            - text: took a clock apart
+            - text: put a clock together
+            - text: bought a clock
+            - text: set a clock
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My favorite subject is science.
+          before: 好きな科目は
+          after: です。
+          accept:
+            - text: 理科
+            - text: りか
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 燃やす
+              match: to burn (something)
+              item: ja:word:燃やす:もやす
+            - term: 加熱
+              match: heating
+              item: ja:word:加熱:かねつ
+            - term: 熱する
+              match: to heat
+              item: ja:word:熱する:ねっする
+            - term: 蒸気
+              match: steam
+              item: ja:word:蒸気:じょうき
+            - term: 液体
+              match: liquid
+              item: ja:word:液体:えきたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Oil and water do not mix; this is a law. (use 法則)
+          before: これは自然の
+          after: だ。
+          accept:
+            - text: 法則
+            - text: ほうそく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: From a child's viewpoint, it is big.
+          before: 子供
+          after: 、大きい。
+          accept:
+            - text: から見て
+            - text: からすると
+            - text: から見ると
+            - text: から見れば
+            - text: からすれば
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気体
+              match: gas
+              item: ja:word:気体:きたい
+            - term: 酸性
+              match: acidity
+              item: ja:word:酸性:さんせい
+            - term: 水素
+              match: hydrogen
+              item: ja:word:水素:すいそ
+            - term: 真空
+              match: vacuum
+              item: ja:word:真空:しんくう
+            - term: 直流
+              match: direct current
+              item: ja:word:直流:ちょくりゅう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Judging from the voice, it is a man. (use 声)
+          before: ''
+          after: からすると、男の人だ。
+          accept:
+            - text: 声
+            - text: こえ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The water in the cup evaporated.
+          answer:
+            text: コップの水が蒸発した。
+            tiles:
+              - surface: コップ
+                base: コップ
+                reading: こっぷ
+                item: ja:word:コップ:コップ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: が
+                base: が
+                reading: が
+              - surface: 蒸発した
+                base: 蒸発する
+                reading: じょうはつした
+                item: ja:word:蒸発:じょうはつ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引力
+              match: gravity, attraction
+              item: ja:word:引力:いんりょく
+            - term: 下水
+              match: sewage
+              item: ja:word:下水:げすい
+            - term: 商業
+              match: commerce
+              item: ja:word:商業:しょうぎょう
+            - term: 貨物
+              match: freight, cargo
+              item: ja:word:貨物:かもつ
+            - term: 船便
+              match: sea mail
+              item: ja:word:船便:ふなびん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We observe the stars every night.
+          answer:
+            text: 毎晩星を観測している。
+            tiles:
+              - surface: 毎晩
+                base: 毎晩
+                reading: まいばん
+                item: ja:word:毎晩:まいばん
+              - surface: 星
+                base: 星
+                reading: ほし
+                item: ja:word:星:ほし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 観測している
+                base: 観測する
+                reading: かんそくしている
+                item: ja:word:観測:かんそく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “magnet”?
+          answerLanguage: target
+          accept:
+            - text: 磁石
+            - text: じしゃく
