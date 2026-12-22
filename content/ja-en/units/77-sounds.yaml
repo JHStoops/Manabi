@@ -1,0 +1,1070 @@
+# N4 unit 25 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:sounds
+section: ja-en:n4-2
+title: 'Sights and sounds'
+status: published
+lessons:
+  - key: ja-en:n4:sounds:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:音:おと
+      - ja:word:聞こえる:きこえる
+      - ja:word:見える:みえる
+      - ja:word:鳴る:なる
+      - ja:word:騒ぐ:さわぐ
+      - ja:word:触る:さわる
+  - key: ja-en:n4:sounds:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:はっきり:はっきり
+      - ja:word:すっと:すっと
+      - ja:word:突然:とつぜん
+      - ja:word:形:かたち
+      - ja:word:点:てん
+      - ja:word:線:せん
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 取り替える
+              match: to exchange
+              item: ja:word:取り替える:とりかえる
+            - term: 小さな
+              match: small
+              item: ja:word:小さな:ちいさな
+            - term: サンダル
+              match: sandals
+              item: ja:word:サンダル:サンダル
+            - term: チェック
+              match: check, inspection
+              item: ja:word:チェック:チェック
+            - term: 低い
+              match: low
+              item: ja:word:低い:ひくい
+  - key: ja-en:n4:sounds:mieru-kikoeru
+    type: grammar
+    title: 'What you see and hear'
+    status: published
+    items: [ja:grammar:mieru-kikoeru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You can see the sea from my room.”?
+          options:
+            - text: 私の部屋から海が見えます。
+            - text: 私の部屋から海を見えます。
+            - text: 私の部屋から海に見ます。
+            - text: 私の部屋から海が見ます。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I can hear music.”?
+          options:
+            - text: 音楽を聞こえます。
+            - text: 音楽が聞きます。
+            - text: 音楽に聞こえます。
+            - text: 音楽が聞こえます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot see well without glasses.”?
+          options:
+            - text: 眼鏡がないと、よく見ません。
+            - text: 眼鏡がないと、よく聞こえません。
+            - text: 眼鏡がないと、よく見えません。
+            - text: 眼鏡がないと、よく見えます。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「隣の部屋から声が聞こえました。」mean?
+          options:
+            - text: I spoke to the person in the next room.
+            - text: I heard voices from the next room.
+            - text: I listened to music in the next room.
+            - text: Nobody was in the next room.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「晴れた日には島が見えます。」mean?
+          options:
+            - text: I went to the island on a clear day.
+            - text: On clear days you can see the island.
+            - text: You cannot see the island even on clear days.
+            - text: I want to see the island.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「遠くて、字がよく見えません。」mean?
+          options:
+            - text: It is far away, so I cannot see the letters well.
+            - text: It is far away, but I can read the letters.
+            - text: I cannot write letters well.
+            - text: I do not look at letters from far away.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「ここから寺＿見えます。」 Which particle fits?
+          options:
+            - text: を
+            - text: に
+            - text: で
+            - text: が
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Someone talks very quietly on the phone. What do you say?
+          options:
+            - text: よく見えません。
+            - text: よく聞きません。
+            - text: よく聞こえません。
+            - text: よく話せません。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You choose to watch a film. Which one is right?
+          options:
+            - text: 映画が見えます。
+            - text: 映画を見えます。
+            - text: 映画を見ます。
+            - text: 映画が聞こえます。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “the sound reaches my ears by itself”?
+          options:
+            - text: ベルを聞きます。
+            - text: ベルが聞こえます。
+            - text: ベルを聞いてください。
+            - text: ベルを聞きたいです。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You can see a church from the window. (use 見える)
+          before: 窓から教会が
+          after: 。
+          accept:
+            - text: 見えます
+            - text: みえます
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I can hear the rain. (use 聞こえる)
+          before: 雨の音が
+          after: 。
+          accept:
+            - text: 聞こえます
+            - text: きこえます
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I can hear a dog.
+          before: 犬の声
+          after: 聞こえます。
+          accept:
+            - text: が
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is dark, so I cannot see anything. (use 見える)
+          before: 暗くて、何も
+          after: 。
+          accept:
+            - text: 見えません
+            - text: みえません
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I heard a strange voice last night. (use 聞こえる)
+          before: 昨夜、おかしい声が
+          after: 。
+          accept:
+            - text: 聞こえました
+            - text: きこえました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Can you see that boat? (use 見える)
+          before: あの船が
+          after: か。
+          accept:
+            - text: 見えます
+            - text: みえます
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I could not hear the teacher well. (use 聞こえる)
+          before: 先生の声がよく
+          after: 。
+          accept:
+            - text: 聞こえませんでした
+            - text: きこえませんでした
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: From the roof you can see the whole town.
+          before: 屋上
+          after: 町が全部見えます。
+          accept:
+            - text: から
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You can see stars from the garden.
+          answer:
+            text: 庭から星が見えます。
+            tiles:
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: から
+                base: から
+                reading: から
+              - surface: 星
+                base: 星
+                reading: ほし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 見えます
+                base: 見える
+                reading: みえます
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I can hear a song from the park.
+          answer:
+            text: 公園から歌が聞こえます。
+            tiles:
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: から
+                base: から
+                reading: から
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 聞こえます
+                base: 聞こえる
+                reading: きこえます
+                item: ja:word:聞こえる:きこえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I cannot see the letters because they are small.
+          answer:
+            text: 小さくて字が見えません。
+            tiles:
+              - surface: 小さくて
+                base: 小さい
+                reading: ちいさくて
+                item: ja:word:小さい:ちいさい
+              - surface: 字
+                base: 字
+                reading: じ
+                item: ja:word:字:じ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 見えません
+                base: 見える
+                reading: みえません
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: 聞こえません
+              base: 聞こえる
+              reading: きこえません
+              item: ja:word:聞こえる:きこえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You can see the airport from this building.
+          answer:
+            text: このビルから空港が見えます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ビル
+                base: ビル
+                reading: ビル
+                item: ja:word:ビル:ビル
+              - surface: から
+                base: から
+                reading: から
+              - surface: 空港
+                base: 空港
+                reading: くうこう
+                item: ja:word:空港:くうこう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 見えます
+                base: 見える
+                reading: みえます
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I could hear the sound of the train.
+          answer:
+            text: 電車の音が聞こえました。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 音
+                base: 音
+                reading: おと
+                item: ja:word:音:おと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 聞こえました
+                base: 聞こえる
+                reading: きこえました
+                item: ja:word:聞こえる:きこえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:sounds:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:硬い:かたい
+      - ja:word:堅い:かたい
+      - ja:word:固い:かたい
+      - ja:word:柔らかい:やわらかい
+      - ja:word:細かい:こまかい
+      - ja:word:深い:ふかい
+      - ja:word:浅い:あさい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下着
+              match: underwear
+              item: ja:word:下着:したぎ
+            - term: 着物
+              match: kimono
+              item: ja:word:着物:きもの
+            - term: 木綿
+              match: cotton
+              item: ja:word:木綿:もめん
+            - term: 手袋
+              match: gloves
+              item: ja:word:手袋:てぶくろ
+            - term: 絹
+              match: silk
+              item: ja:word:絹:きぬ
+  - key: ja-en:n4:sounds:kanji-1
+    type: kanji
+    title: 'Kanji 多 夏 音'
+    status: published
+    items:
+      - ja:kanji:多
+      - ja:kanji:夏
+      - ja:kanji:音
+  - key: ja-en:n4:sounds:ga-suru
+    type: grammar
+    title: 'Sounds, smells and tastes'
+    status: published
+    items: [ja:grammar:ga-suru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a sound outside.”?
+          options:
+            - text: 外で音をします。
+            - text: 外で音に聞きます。
+            - text: 外で音があげます。
+            - text: 外で音がします。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This candy tastes of apple.”?
+          options:
+            - text: この飴はりんごの味をします。
+            - text: この飴はりんごが味します。
+            - text: この飴はりんごの味がします。
+            - text: この飴はりんごの味になります。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is a nice smell.”?
+          options:
+            - text: いいにおいをします。
+            - text: いいにおいがします。
+            - text: いいにおいで聞こえます。
+            - text: いいにおいが見えます。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「突然、隣の部屋で大きい音がしました。」mean?
+          options:
+            - text: Suddenly there was a loud sound in the next room.
+            - text: I suddenly went into the next room.
+            - text: The next room suddenly became quiet.
+            - text: The sound in the next room stopped.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この水はおかしい味がします。」mean?
+          options:
+            - text: This water tastes strange.
+            - text: This water has no taste.
+            - text: I like the taste of this water.
+            - text: This water smells nice.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「玄関で人の声がしますよ。」mean?
+          options:
+            - text: Nobody is at the entrance.
+            - text: Please talk at the entrance.
+            - text: Someone left through the entrance.
+            - text: I hear someone's voice at the entrance.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「コーヒーのにおい＿します。」 Which particle fits?
+          options:
+            - text: を
+            - text: に
+            - text: が
+            - text: で
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verb goes with 味が and 音が?
+          options:
+            - text: なります
+            - text: します
+            - text: やります
+            - text: おきます
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You smell gas in the kitchen. What do you say?
+          options:
+            - text: ガスの音がします。
+            - text: ガスのにおいがします。
+            - text: ガスの味がします。
+            - text: ガスの声がします。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「行ったことがある気がします」mean?
+          options:
+            - text: I have a feeling that I have been there.
+            - text: I want to go there.
+            - text: I am careful when I go there.
+            - text: I have never been there.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a sound in the kitchen. (use する)
+          before: 台所で音が
+          after: 。
+          accept:
+            - text: します
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This tea tastes of flowers. (one word)
+          before: このお茶は花の
+          after: がします。
+          accept:
+            - text: 味
+            - text: あじ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There was the sound of a bell. (one kana)
+          before: ベルの音
+          after: しました。
+          accept:
+            - text: が
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is a smell of curry. (use する)
+          before: カレーのにおいが
+          after: 。
+          accept:
+            - text: します
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This cake has a taste of coffee. (use する)
+          before: このケーキはコーヒーの味が
+          after: 。
+          accept:
+            - text: します
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I heard a child's voice in the garden. (past; use する)
+          before: 庭で子供の声が
+          after: 。
+          accept:
+            - text: しました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is no sound from the TV. (negative; use する)
+          before: テレビの音が
+          after: 。
+          accept:
+            - text: しません
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: 'I have a feeling that it will rain tomorrow. (one word: feeling)'
+          before: 明日雨が降る
+          after: がします。
+          accept:
+            - text: 気
+            - text: き
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The room smells of cigarettes.
+          answer:
+            text: 部屋でたばこのにおいがします。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: で
+                base: で
+                reading: で
+              - surface: たばこ
+                base: たばこ
+                reading: たばこ
+                item: ja:word:たばこ:たばこ
+              - surface: の
+                base: の
+                reading: の
+              - surface: におい
+                base: におい
+                reading: におい
+              - surface: が
+                base: が
+                reading: が
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This bread has a taste of milk.
+          answer:
+            text: このパンは牛乳の味がします。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: パン
+                base: パン
+                reading: パン
+                item: ja:word:パン:パン
+              - surface: は
+                base: は
+                reading: は
+              - surface: 牛乳
+                base: 牛乳
+                reading: ぎゅうにゅう
+                item: ja:word:牛乳:ぎゅうにゅう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 味
+                base: 味
+                reading: あじ
+                item: ja:word:味:あじ
+              - surface: が
+                base: が
+                reading: が
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There was a loud sound on the second floor.
+          answer:
+            text: 二階で大きい音がしました。
+            tiles:
+              - surface: 二階
+                base: 二階
+                reading: にかい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 音
+                base: 音
+                reading: おと
+                item: ja:word:音:おと
+              - surface: が
+                base: が
+                reading: が
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is a strange sound.
+          answer:
+            text: おかしい音がします。
+            tiles:
+              - surface: おかしい
+                base: おかしい
+                reading: おかしい
+                item: ja:word:おかしい:おかしい
+              - surface: 音
+                base: 音
+                reading: おと
+                item: ja:word:音:おと
+              - surface: が
+                base: が
+                reading: が
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This soup tastes of miso.
+          answer:
+            text: このスープは味噌の味がします。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: スープ
+                base: スープ
+                reading: スープ
+                item: ja:word:スープ:スープ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 味噌
+                base: 味噌
+                reading: みそ
+                item: ja:word:味噌:みそ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 味
+                base: 味
+                reading: あじ
+                item: ja:word:味:あじ
+              - surface: が
+                base: が
+                reading: が
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:sounds:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:sounds:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 医学
+              match: medical science
+              item: ja:word:医学:いがく
+            - term: 技術
+              match: technology
+              item: ja:word:技術:ぎじゅつ
+            - term: 研究室
+              match: laboratory, professor's office
+              item: ja:word:研究室:けんきゅうしつ
+            - term: 科学
+              match: science
+              item: ja:word:科学:かがく
+            - term: 研究
+              match: research
+              item: ja:word:研究:けんきゅう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is NOT hard?
+          options:
+            - text: 硬い石
+            - text: 柔らかいもの
+            - text: 固いパン
+            - text: 堅い木
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one can you draw with a pencil?
+          options:
+            - text: 線
+            - text: 音
+            - text: 力
+            - text: 声
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「子供たちが騒いで、先生の声が聞こえません。」mean?
+          options:
+            - text: The teacher is loud, and the children are quiet.
+            - text: The children listen to the teacher.
+            - text: The teacher cannot see the children.
+            - text: The children are noisy, and I cannot hear the teacher.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 地理
+              match: geography
+              item: ja:word:地理:ちり
+            - term: 政治
+              match: politics
+              item: ja:word:政治:せいじ
+            - term: 歴史
+              match: history
+              item: ja:word:歴史:れきし
+            - term: 文学
+              match: literature
+              item: ja:word:文学:ぶんがく
+            - term: 法律
+              match: law
+              item: ja:word:法律:ほうりつ
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この湖は深いですから、泳がないでください。」mean?
+          options:
+            - text: This lake is shallow, so you may swim.
+            - text: This lake is deep, but people swim in it.
+            - text: This lake is deep, so please do not swim.
+            - text: I swam in the deep lake.
+          correct: 2
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please do not touch the pictures. (use 触る)
+          before: 絵に
+          after: ください。
+          accept:
+            - text: 触らないで
+            - text: さわらないで
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: You can clearly see the mountain. (one word)
+          before: 山が
+          after: 見えます。
+          accept:
+            - text: はっきり
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 売り場
+              match: sales counter
+              item: ja:word:売り場:うりば
+            - term: レジ
+              match: cash register
+              item: ja:word:レジ:レジ
+            - term: 教育
+              match: education
+              item: ja:word:教育:きょういく
+            - term: 店員
+              match: shop clerk
+              item: ja:word:店員:てんいん
+            - term: 経済
+              match: economy
+              item: ja:word:経済:けいざい
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: There was a sound. (use する)
+          before: 音が
+          after: 。
+          accept:
+            - text: しました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You can see the shape of the island well.
+          answer:
+            text: 島の形がよく見えます。
+            tiles:
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: の
+                base: の
+                reading: の
+              - surface: 形
+                base: 形
+                reading: かたち
+                item: ja:word:形:かたち
+              - surface: が
+                base: が
+                reading: が
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 見えます
+                base: 見える
+                reading: みえます
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: 聞こえます
+              base: 聞こえる
+              reading: きこえます
+              item: ja:word:聞こえる:きこえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The telephone suddenly rang.
+          answer:
+            text: 突然電話が鳴りました。
+            tiles:
+              - surface: 突然
+                base: 突然
+                reading: とつぜん
+                item: ja:word:突然:とつぜん
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 鳴りました
+                base: 鳴る
+                reading: なりました
+                item: ja:word:鳴る:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 客
+              match: customer, guest
+              item: ja:word:客:きゃく
+            - term: おつり
+              match: change (money back)
+              item: ja:word:おつり:おつり
+            - term: 品物
+              match: goods, article
+              item: ja:word:品物:しなもの
+            - term: スーツ
+              match: suit
+              item: ja:word:スーツ:スーツ
+            - term: ねだん
+              match: price
+              item: ja:word:ねだん:ねだん
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “sound”?
+          answerLanguage: target
+          accept:
+            - text: 音
+            - text: おと

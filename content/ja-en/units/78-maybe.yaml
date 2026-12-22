@@ -1,0 +1,1482 @@
+# N4 unit 26 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:maybe
+section: ja-en:n4-2
+title: 'Maybe so'
+status: published
+lessons:
+  - key: ja-en:n4:maybe:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:きっと:きっと
+      - ja:word:もし:もし
+      - ja:word:確か:たしか
+      - ja:word:絶対:ぜったい
+      - ja:word:例えば:たとえば
+      - ja:word:もちろん:もちろん
+  - key: ja-en:n4:maybe:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:必要:ひつよう
+      - ja:word:無理:むり
+      - ja:word:十分:じゅうぶん
+      - ja:word:特に:とくに
+      - ja:word:特別:とくべつ
+      - ja:word:普通:ふつう
+      - ja:word:適当:てきとう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 周り
+              match: surroundings
+              item: ja:word:周り:まわり
+            - term: 裏
+              match: back, reverse side
+              item: ja:word:裏:うら
+            - term: 真ん中
+              match: middle, center
+              item: ja:word:真ん中:まんなか
+            - term: 表
+              match: front, surface
+              item: ja:word:表:おもて
+            - term: 場所
+              match: place
+              item: ja:word:場所:ばしょ
+  - key: ja-en:n4:maybe:kamoshirenai
+    type: grammar
+    title: 'It might be so'
+    status: published
+    items: [ja:grammar:kamoshirenai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It might snow tomorrow.”?
+          options:
+            - text: 明日雪が降るかもしれません。
+            - text: 明日雪が降りかもしれません。
+            - text: 明日雪が降ってかもしれません。
+            - text: 明日雪が降らなければなりません。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He might be a teacher.”?
+          options:
+            - text: 彼は先生だかもしれません。
+            - text: 彼は先生のかもしれません。
+            - text: 彼は先生になるつもりです。
+            - text: 彼は先生かもしれません。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I might have lost my wallet.”?
+          options:
+            - text: 財布を無くしてかもしれません。
+            - text: 財布を無くすかもしれませんでした。
+            - text: 財布を無くしたかもしれません。
+            - text: 財布を無くしたことがありません。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この本は難しいかもしれません。」mean?
+          options:
+            - text: This book is certainly difficult.
+            - text: This book might be difficult.
+            - text: This book was difficult.
+            - text: This book must not be difficult.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「電車に間に合わないかもしれません。」mean?
+          options:
+            - text: We are in time for the train.
+            - text: We might not be in time for the train.
+            - text: We must catch the train.
+            - text: We were not in time for the train.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼女は今日暇かもしれません。」mean?
+          options:
+            - text: She might be free today.
+            - text: She is free every day.
+            - text: She is not free today.
+            - text: She wants to be free today.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is the least sure?
+          options:
+            - text: 来ます。
+            - text: 必ず来ます。
+            - text: 来るでしょう。
+            - text: 来るかもしれません。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What do friends say for かもしれません?
+          options:
+            - text: から
+            - text: けど
+            - text: かも
+            - text: だけ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「静か＿かもしれません。」 What goes in the gap?
+          options:
+            - text: だ
+            - text: な
+            - text: nothing
+            - text: の
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You see dark clouds. What do you say?
+          options:
+            - text: 雨が降ったことがあります。
+            - text: 雨が降るかもしれません。
+            - text: 雨が降ってください。
+            - text: 雨が降りましょう。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He might know. (use 知る)
+          before: 彼は
+          after: かもしれません。
+          accept:
+            - text: 知っている
+            - text: しっている
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It might be expensive. (use 高い)
+          before: それは
+          after: かもしれません。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She might not come to the party. (use 来る)
+          before: 彼女はパーティーに
+          after: かもしれません。
+          accept:
+            - text: 来ない
+            - text: こない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He might be ill. (one word)
+          before: 彼は
+          after: かもしれません。
+          accept:
+            - text: 病気
+            - text: びょうき
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My father might have forgotten the appointment. (use 忘れる)
+          before: 父は約束を
+          after: かもしれません。
+          accept:
+            - text: 忘れた
+            - text: わすれた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It might be cold tomorrow. (use 寒い)
+          before: 明日は
+          after: かもしれません。
+          accept:
+            - text: 寒い
+            - text: さむい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The shop might be closed. (casual; two kana)
+          before: 店は閉まっている
+          after: 。
+          accept:
+            - text: かも
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If I hurry, I might be in time. (use 間に合う)
+          before: 急げば
+          after: かもしれません。
+          accept:
+            - text: 間に合う
+            - text: まにあう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I might go abroad next year.
+          answer:
+            text: 来年海外へ行くかもしれません。
+            tiles:
+              - surface: 来年
+                base: 来年
+                reading: らいねん
+                item: ja:word:来年:らいねん
+              - surface: 海外
+                base: 海外
+                reading: かいがい
+                item: ja:word:海外:かいがい
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: かもしれません
+                base: かもしれません
+                reading: かもしれません
+          distractors:
+            - surface: 行き
+              base: 行く
+              reading: いき
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This might be the answer.
+          answer:
+            text: これは答えかもしれません。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: かもしれません
+                base: かもしれません
+                reading: かもしれません
+          distractors:
+            - surface: だ
+              base: だ
+              reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The train might have already left.
+          answer:
+            text: 電車はもう出たかもしれません。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 出た
+                base: 出る
+                reading: でた
+                item: ja:word:出る:でる
+              - surface: かもしれません
+                base: かもしれません
+                reading: かもしれません
+          distractors:
+            - surface: 出て
+              base: 出る
+              reading: でて
+              item: ja:word:出る:でる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My son might become a doctor.
+          answer:
+            text: 息子は医者になるかもしれません。
+            tiles:
+              - surface: 息子
+                base: 息子
+                reading: むすこ
+                item: ja:word:息子:むすこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: かもしれません
+                base: かもしれません
+                reading: かもしれません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: That shop might be cheaper.
+          answer:
+            text: あの店のほうが安いかもしれません。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: かもしれません
+                base: かもしれません
+                reading: かもしれません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:maybe:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:心配:しんぱい
+      - ja:word:安心:あんしん
+      - ja:word:信じる:しんじる
+      - ja:word:思う:おもう
+      - ja:word:秘密:ひみつ
+      - ja:word:嘘:うそ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 展覧会
+              match: exhibition
+              item: ja:word:展覧会:てんらんかい
+            - term: エスカレーター
+              match: escalator
+              item: ja:word:エスカレーター:エスカレーター
+            - term: チケット
+              match: ticket (for an event)
+              item: ja:word:チケット:チケット
+            - term: 受付
+              match: reception desk
+              item: ja:word:受付:うけつけ
+            - term: スーツケース
+              match: suitcase
+              item: ja:word:スーツケース:スーツケース
+  - key: ja-en:n4:maybe:kanji-1
+    type: kanji
+    title: 'Kanji 思 別 安 理'
+    status: published
+    items:
+      - ja:kanji:思
+      - ja:kanji:別
+      - ja:kanji:安
+      - ja:kanji:理
+  - key: ja-en:n4:maybe:ka-douka
+    type: grammar
+    title: 'A question inside a sentence'
+    status: published
+    items: [ja:grammar:ka-douka]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not know whether he will come.”?
+          options:
+            - text: 彼が来るどうか分かりません。
+            - text: 彼が来ますどうか分かりません。
+            - text: 彼がどうして来るか分かりません。
+            - text: 彼が来るかどうか分かりません。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know what time it starts?”?
+          options:
+            - text: 何時に始まるかどうか知っていますか。
+            - text: 何時に始まるを知っていますか。
+            - text: 何時に始まるか知っていますか。
+            - text: 何時に始まりか知っていますか。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please tell me where the bank is.”?
+          options:
+            - text: 銀行がどこだか教えます。
+            - text: 銀行がどこか教えてください。
+            - text: 銀行がどうか教えてください。
+            - text: 銀行がどこを教えてください。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「誰がこの手紙を書いたか分かりますか。」mean?
+          options:
+            - text: Do you know who wrote this letter?
+            - text: Did you write this letter?
+            - text: Who understands this letter?
+            - text: Do you know why this letter was written?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「必要かどうか先生に聞いてみます。」mean?
+          options:
+            - text: I will ask the teacher whether it is necessary.
+            - text: I will ask the teacher why it is necessary.
+            - text: The teacher asked me if it was necessary.
+            - text: I must ask the teacher.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「何を食べるかまだ決めていません。」mean?
+          options:
+            - text: I have decided not to eat.
+            - text: I do not know what I ate.
+            - text: I have not eaten yet.
+            - text: I have not decided what to eat yet.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one needs どうか?
+          options:
+            - text: どこへ行くか分かりません。
+            - text: 誰が行くか分かりません。
+            - text: 行くか＿分かりません。
+            - text: いつ行くか分かりません。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before かどうか?
+          options:
+            - text: おいしく
+            - text: おいしい
+            - text: おいしくて
+            - text: おいしさ
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「どうして怒っている＿分かりません。」 Which one fits?
+          options:
+            - text: と
+            - text: か
+            - text: に
+            - text: を
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “I forgot whether I closed the door”?
+          options:
+            - text: ドアを閉めたかどうか忘れました。
+            - text: ドアを閉めるのを忘れました。
+            - text: 誰がドアを閉めたか忘れました。
+            - text: ドアをいつ閉めたか忘れました。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not know whether it is true. (three kana)
+          before: ほんとうか
+          after: 分かりません。
+          accept:
+            - text: どうか
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you know who that person is? (one word)
+          before: あの人が
+          after: か知っていますか。
+          accept:
+            - text: 誰
+            - text: だれ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I forgot when I bought it. (one word)
+          before: これを
+          after: 買ったか忘れました。
+          accept:
+            - text: いつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please look whether this is broken. (use 壊れる)
+          before: これが
+          after: かどうか見てください。
+          accept:
+            - text: 壊れている
+            - text: こわれている
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not know what to do. (question word)
+          before: どうすれば
+          after: か分かりません。
+          accept:
+            - text: いい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Tell me how much it is. (one word)
+          before: これが
+          after: か教えてください。
+          accept:
+            - text: いくら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I do not know whether it will rain. (use 降る)
+          before: 雨が
+          after: かどうか分かりません。
+          accept:
+            - text: 降る
+            - text: ふる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Ask him why he is late. (one word)
+          before: 彼に
+          after: 遅れたか聞いてください。
+          accept:
+            - text: どうして
+            - text: なぜ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not know where he lives.
+          answer:
+            text: 彼がどこに住んでいるか知りません。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住んで
+                base: 住む
+                reading: すんで
+                item: ja:word:住む:すむ
+              - surface: いる
+                base: いる
+                reading: いる
+              - surface: か
+                base: か
+                reading: か
+              - surface: 知りません
+                base: 知る
+                reading: しりません
+                item: ja:word:知る:しる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will ask whether there is a seat.
+          answer:
+            text: 席があるかどうか聞きます。
+            tiles:
+              - surface: 席
+                base: 席
+                reading: せき
+                item: ja:word:席:せき
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: か
+                base: か
+                reading: か
+              - surface: どうか
+                base: どうか
+                reading: どうか
+              - surface: 聞きます
+                base: 聞く
+                reading: ききます
+                item: ja:word:聞く:きく
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Do you remember what you said?
+          answer:
+            text: 何を言ったか覚えていますか。
+            tiles:
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言った
+                base: 言う
+                reading: いった
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 覚えて
+                base: 覚える
+                reading: おぼえて
+                item: ja:word:覚える:おぼえる
+              - surface: います
+                base: いる
+                reading: います
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: どうか
+              base: どうか
+              reading: どうか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not know which one is the best.
+          answer:
+            text: どれがいちばんいいか分かりません。
+            tiles:
+              - surface: どれ
+                base: どれ
+                reading: どれ
+                item: ja:word:どれ:どれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いちばん
+                base: いちばん
+                reading: いちばん
+                item: ja:word:いちばん:いちばん
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 分かりません
+                base: 分かる
+                reading: わかりません
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please ask whether we can park here.
+          answer:
+            text: ここに止めてもいいかどうか聞いてください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 止めて
+                base: 止める
+                reading: とめて
+                item: ja:word:止める:とめる
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: か
+                base: か
+                reading: か
+              - surface: どうか
+                base: どうか
+                reading: どうか
+              - surface: 聞いて
+                base: 聞く
+                reading: きいて
+                item: ja:word:聞く:きく
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n4:maybe:hazu
+    type: grammar
+    title: 'It should be true'
+    status: published
+    items: [ja:grammar:hazu]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She should be at home now.”?
+          options:
+            - text: 彼女は今家にいるはずです。
+            - text: 彼女は今家にいてはずです。
+            - text: 彼女は今家にいますはずです。
+            - text: 彼女は今家にいなければなりません。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The shop should be closed today.”?
+          options:
+            - text: 店は今日休みはずです。
+            - text: 店は今日休みなはずです。
+            - text: 店は今日休みだはずです。
+            - text: 店は今日休みのはずです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no way that he would lie.”?
+          options:
+            - text: 彼が嘘を言うはずがあります。
+            - text: 彼が嘘を言うことがあります。
+            - text: 彼が嘘を言うはずがありません。
+            - text: 彼が嘘を言ったはずです。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「バスはもうすぐ来るはずです。」mean?
+          options:
+            - text: The bus has just come.
+            - text: The bus should come soon.
+            - text: The bus must not come yet.
+            - text: I hope the bus will not come.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「部屋には誰もいないはずです。」mean?
+          options:
+            - text: Somebody should be in the room.
+            - text: There should be nobody in the room.
+            - text: Nobody may go into the room.
+            - text: I do not know who is in the room.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼は昨日電話したはずです。」mean?
+          options:
+            - text: He should have called yesterday (I am fairly sure he did).
+            - text: He must call today.
+            - text: He forgot to call yesterday.
+            - text: He should call tomorrow.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「この店は安い＿です。」 You read about it, so you expect it. Which one fits?
+          options:
+            - text: べき
+            - text: から
+            - text: ほど
+            - text: はず
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「有名＿はずです。」 Which one fits?
+          options:
+            - text: だ
+            - text: の
+            - text: な
+            - text: に
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is about duty, not about what you expect?
+          options:
+            - text: 分かるはずです。
+            - text: 来るはずです。
+            - text: 勉強しなければなりません。
+            - text: 簡単なはずです。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: He never drinks. Someone says he was drunk. What do you say?
+          options:
+            - text: 彼は飲むかもしれません。
+            - text: 彼が飲むはずがありません。
+            - text: 彼は飲むはずです。
+            - text: 彼は飲んだはずです。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The train should arrive at ten. (use 着く)
+          before: 電車は十時に
+          after: はずです。
+          accept:
+            - text: 着く
+            - text: つく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He should be Japanese. (one kana)
+          before: 彼は日本人
+          after: はずです。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The key should be on the desk. (use ある)
+          before: かぎは机の上に
+          after: はずです。
+          accept:
+            - text: ある
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This water should be safe. (one kana)
+          before: この水は安全
+          after: はずです。
+          accept:
+            - text: な
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I should have put it in my bag. (I am sure I did; use 入れる)
+          before: かばんに
+          after: はずです。
+          accept:
+            - text: 入れた
+            - text: いれた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The test should not be difficult. (use 難しい)
+          before: テストは
+          after: はずです。
+          accept:
+            - text: 難しくない
+            - text: むずかしくない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She should know my address. (use 知る)
+          before: 彼女は私の住所を
+          after: はずです。
+          accept:
+            - text: 知っている
+            - text: しっている
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is no way he would do that. (one word)
+          before: 彼がそれをする
+          after: がありません。
+          accept:
+            - text: はず
+            - text: 筈
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The letter should arrive tomorrow.
+          answer:
+            text: 手紙は明日着くはずです。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 着く
+                base: 着く
+                reading: つく
+                item: ja:word:着く:つく
+              - surface: はず
+                base: はず
+                reading: はず
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 着き
+              base: 着く
+              reading: つき
+              item: ja:word:着く:つく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This bag should be cheap.
+          answer:
+            text: このかばんは安いはずです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: はず
+                base: はず
+                reading: はず
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 安く
+              base: 安い
+              reading: やすく
+              item: ja:word:安い:やすい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My older sister should have come home already.
+          answer:
+            text: 姉はもう帰ったはずです。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 帰った
+                base: 帰る
+                reading: かえった
+                item: ja:word:帰る:かえる
+              - surface: はず
+                base: はず
+                reading: はず
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 帰って
+              base: 帰る
+              reading: かえって
+              item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The exam should end at three o'clock.
+          answer:
+            text: 試験は三時に終わるはずです。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三時
+                base: 三時
+                reading: さんじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 終わる
+                base: 終わる
+                reading: おわる
+                item: ja:word:終わる:おわる
+              - surface: はず
+                base: はず
+                reading: はず
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He should be good at English.
+          answer:
+            text: 彼は英語が得意なはずです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: が
+                base: が
+                reading: が
+              - surface: 得意
+                base: 得意
+                reading: とくい
+                item: ja:word:得意:とくい
+              - surface: な
+                base: な
+                reading: な
+              - surface: はず
+                base: はず
+                reading: はず
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:maybe:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:maybe:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 音
+              match: sound
+              item: ja:word:音:おと
+            - term: 見える
+              match: to be visible
+              item: ja:word:見える:みえる
+            - term: 騒ぐ
+              match: to make noise
+              item: ja:word:騒ぐ:さわぐ
+            - term: 聞こえる
+              match: to be heard
+              item: ja:word:聞こえる:きこえる
+            - term: 鳴る
+              match: to ring, make a sound
+              item: ja:word:鳴る:なる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which word means “certainly not a lie”?
+          options:
+            - text: 嘘
+            - text: 秘密
+            - text: ほんとう
+            - text: 無理
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Someone asks「行きますか」. Which answer means “of course”?
+          options:
+            - text: 無理です。
+            - text: もちろんです。
+            - text: 例えばです。
+            - text: 嘘です。
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はっきり
+              match: clearly
+              item: ja:word:はっきり:はっきり
+            - term: 突然
+              match: suddenly
+              item: ja:word:突然:とつぜん
+            - term: 触る
+              match: to touch
+              item: ja:word:触る:さわる
+            - term: すっと
+              match: straight, quickly
+              item: ja:word:すっと:すっと
+            - term: 形
+              match: shape
+              item: ja:word:形:かたち
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「心配しないでください。必要なものは全部あります。」mean?
+          options:
+            - text: Please do not worry. We have everything we need.
+            - text: I am worried. We do not have what we need.
+            - text: Please be careful. You need everything.
+            - text: Do not worry. You do not need anything.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「もし明日雨だったら、行きません。」mean?
+          options:
+            - text: I will go even if it rains tomorrow.
+            - text: It will surely rain tomorrow.
+            - text: It rained, so I did not go.
+            - text: If it rains tomorrow, I will not go.
+          correct: 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 硬い
+              match: hard
+              item: ja:word:硬い:かたい
+            - term: 細かい
+              match: small, fine, detailed
+              item: ja:word:細かい:こまかい
+            - term: 線
+              match: line
+              item: ja:word:線:せん
+            - term: 柔らかい
+              match: soft
+              item: ja:word:柔らかい:やわらかい
+            - term: 点
+              match: dot, point
+              item: ja:word:点:てん
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I believe him. (use 信じる)
+          before: 彼を
+          after: 。
+          accept:
+            - text: 信じています
+            - text: しんじています
+            - text: 信じます
+            - text: しんじます
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: He might not come. (use 来る)
+          before: 彼は
+          after: かもしれません。
+          accept:
+            - text: 来ない
+            - text: こない
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 市民
+              match: citizen
+              item: ja:word:市民:しみん
+            - term: 堅い
+              match: solid, firm
+              item: ja:word:堅い:かたい
+            - term: 市
+              match: city
+              item: ja:word:市:し
+            - term: 人口
+              match: population
+              item: ja:word:人口:じんこう
+            - term: 浅い
+              match: shallow
+              item: ja:word:浅い:あさい
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I do not know whether it is a lie.
+          before: 嘘か
+          after: 分かりません。
+          accept:
+            - text: どうか
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is a special day for me.
+          answer:
+            text: 今日は特別な日です。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 特別
+                base: 特別
+                reading: とくべつ
+                item: ja:word:特別:とくべつ
+              - surface: な
+                base: な
+                reading: な
+              - surface: 日
+                base: 日
+                reading: ひ
+                item: ja:word:日:ひ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 美術館
+              match: art museum
+              item: ja:word:美術館:びじゅつかん
+            - term: 空港
+              match: airport
+              item: ja:word:空港:くうこう
+            - term: 教会
+              match: church
+              item: ja:word:教会:きょうかい
+            - term: 固い
+              match: stiff, tight
+              item: ja:word:固い:かたい
+            - term: 飛行場
+              match: airfield
+              item: ja:word:飛行場:ひこうじょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I think that he will surely come.
+          answer:
+            text: 彼はきっと来ると思います。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: きっと
+                base: きっと
+                reading: きっと
+                item: ja:word:きっと:きっと
+              - surface: 来る
+                base: 来る
+                reading: くる
+                item: ja:word:来る:くる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思います
+                base: 思う
+                reading: おもいます
+                item: ja:word:思う:おもう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “secret”?
+          answerLanguage: target
+          accept:
+            - text: 秘密
+            - text: ひみつ

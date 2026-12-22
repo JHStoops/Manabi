@@ -1,0 +1,1509 @@
+# N4 unit 20 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:choosing
+section: ja-en:n4-2
+title: 'Which one?'
+status: published
+lessons:
+  - key: ja-en:n4:choosing:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:売り場:うりば
+      - ja:word:店員:てんいん
+      - ja:word:レジ:レジ
+      - ja:word:おつり:おつり
+      - ja:word:ねだん:ねだん
+      - ja:word:品物:しなもの
+      - ja:word:客:きゃく
+  - key: ja-en:n4:choosing:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:スーツ:スーツ
+      - ja:word:下着:したぎ
+      - ja:word:手袋:てぶくろ
+      - ja:word:着物:きもの
+      - ja:word:絹:きぬ
+      - ja:word:木綿:もめん
+      - ja:word:サンダル:サンダル
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 立てる
+              match: to stand (something) up
+              item: ja:word:立てる:たてる
+            - term: 引き出し
+              match: drawer
+              item: ja:word:引き出し:ひきだし
+            - term: 掛ける
+              match: to hang
+              item: ja:word:掛ける:かける
+            - term: 捨てる
+              match: to throw away
+              item: ja:word:捨てる:すてる
+            - term: 左
+              match: left
+              item: ja:word:左:ひだり
+  - key: ja-en:n4:choosing:ni-suru
+    type: grammar
+    title: 'I will have this one'
+    status: published
+    items: [ja:grammar:ni-suru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will have black tea.”?
+          options:
+            - text: 紅茶をします。
+            - text: 紅茶がします。
+            - text: 紅茶にします。
+            - text: 紅茶でします。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Which one will you take?”?
+          options:
+            - text: どれをしますか。
+            - text: どれにしますか。
+            - text: どれがなりますか。
+            - text: どれとしますか。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's meet at three.”?
+          options:
+            - text: 会うのは三時にしましょう。
+            - text: 会うのは三時をしましょう。
+            - text: 会うのは三時がなりました。
+            - text: 会うのは三時とします。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「プレゼントは手袋にしました。」mean?
+          options:
+            - text: I got gloves as a present.
+            - text: I made gloves for a present.
+            - text: I wanted gloves, not a present.
+            - text: I decided on gloves as the present.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「昼食は何にしますか。」mean?
+          options:
+            - text: When is lunch?
+            - text: What did you have for lunch?
+            - text: Who makes lunch?
+            - text: What will you have for lunch?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「旅行は来月にします。」mean?
+          options:
+            - text: The trip was last month.
+            - text: I will come back from the trip next month.
+            - text: I will make the trip next month.
+            - text: I have a trip every month.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: A waiter asks「お飲み物は？」. What do you say?
+          options:
+            - text: ビールになります。
+            - text: ビールにします。
+            - text: ビールがあります。
+            - text: ビールをしています。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「この青いの＿します。」 Which particle fits?
+          options:
+            - text: に
+            - text: を
+            - text: が
+            - text: で
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the difference between 〜にします and 〜になります?
+          options:
+            - text: The first is a choice; the second just happens.
+            - text: The first is polite; the second is rude.
+            - text: The first is past; the second is future.
+            - text: There is no difference.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which question asks a friend to choose a day?
+          options:
+            - text: 何曜日がする？
+            - text: 何曜日をなる？
+            - text: 何曜日はした？
+            - text: 何曜日にする？
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will have the fish. (one kana)
+          before: 私は魚
+          after: します。
+          accept:
+            - text: に
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let's make it the red kimono. (use する)
+          before: 赤い着物に
+          after: 。
+          accept:
+            - text: しましょう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I decided on this suit. (past)
+          before: このスーツに
+          after: 。
+          accept:
+            - text: しました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What will you have to drink? (one word)
+          before: 飲み物は
+          after: にしますか。
+          accept:
+            - text: 何
+            - text: なに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will take the cheaper one. (use する)
+          before: 安いのに
+          after: 。
+          accept:
+            - text: します
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We made our house a two-story one. (past)
+          before: うちは二階建てに
+          after: 。
+          accept:
+            - text: しました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When shall we make it? (one word)
+          before: 食事は
+          after: にしましょうか。
+          accept:
+            - text: いつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I will not have coffee today. (use する, negative)
+          before: 今日はコーヒーに
+          after: 。
+          accept:
+            - text: しません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will have this silk tie.
+          answer:
+            text: この絹のネクタイにします。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 絹
+                base: 絹
+                reading: きぬ
+                item: ja:word:絹:きぬ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ネクタイ
+                base: ネクタイ
+                reading: ネクタイ
+                item: ja:word:ネクタイ:ネクタイ
+              - surface: に
+                base: に
+                reading: に
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Let's make the room blue.
+          answer:
+            text: 部屋の色は青にしましょう。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 青
+                base: 青
+                reading: あお
+                item: ja:word:青:あお
+              - surface: に
+                base: に
+                reading: に
+              - surface: しましょう
+                base: する
+                reading: しましょう
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Which sandals will you take?
+          answer:
+            text: どのサンダルにしますか。
+            tiles:
+              - surface: どの
+                base: どの
+                reading: どの
+                item: ja:word:どの:どの
+              - surface: サンダル
+                base: サンダル
+                reading: サンダル
+                item: ja:word:サンダル:サンダル
+              - surface: に
+                base: に
+                reading: に
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will have the vegetable salad.
+          answer:
+            text: 私は野菜のサラダにします。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 野菜
+                base: 野菜
+                reading: やさい
+                item: ja:word:野菜:やさい
+              - surface: の
+                base: の
+                reading: の
+              - surface: サラダ
+                base: サラダ
+                reading: サラダ
+                item: ja:word:サラダ:サラダ
+              - surface: に
+                base: に
+                reading: に
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I made it a cotton shirt.
+          answer:
+            text: 木綿のシャツにしました。
+            tiles:
+              - surface: 木綿
+                base: 木綿
+                reading: もめん
+                item: ja:word:木綿:もめん
+              - surface: の
+                base: の
+                reading: の
+              - surface: シャツ
+                base: シャツ
+                reading: シャツ
+                item: ja:word:シャツ:シャツ
+              - surface: に
+                base: に
+                reading: に
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:choosing:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:選ぶ:えらぶ
+      - ja:word:比べる:くらべる
+      - ja:word:払う:はらう
+      - ja:word:取り替える:とりかえる
+      - ja:word:チェック:チェック
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 棚
+              match: shelf
+              item: ja:word:棚:たな
+            - term: 隅
+              match: corner (of a room)
+              item: ja:word:隅:すみ
+            - term: カーテン
+              match: curtain
+              item: ja:word:カーテン:カーテン
+            - term: 床
+              match: floor
+              item: ja:word:床:ゆか
+            - term: 押し入れ
+              match: closet (for futon)
+              item: ja:word:押し入れ:おしいれ
+  - key: ja-en:n4:choosing:kanji-1
+    type: kanji
+    title: 'Kanji 員 品 売 店'
+    status: published
+    items:
+      - ja:kanji:員
+      - ja:kanji:品
+      - ja:kanji:売
+      - ja:kanji:店
+  - key: ja-en:n4:choosing:to-dochira
+    type: grammar
+    title: 'This one or that one?'
+    status: published
+    items: [ja:grammar:to-dochira]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Which is cheaper, silk or cotton?”?
+          options:
+            - text: 絹と木綿とどれが安いですか。
+            - text: 絹と木綿とどちらが安いですか。
+            - text: 絹か木綿がどちら安いですか。
+            - text: 絹より木綿がどちらですか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I like the sea better.”?
+          options:
+            - text: 海のほうが好きです。
+            - text: 海がほう好きです。
+            - text: 海よりほうが好きです。
+            - text: 海はどちらが好きです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I like both.”?
+          options:
+            - text: どちらが好きです。
+            - text: どちらか好きですか。
+            - text: どちらは好きですか。
+            - text: どちらも好きです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「夏と冬とどちらが好きですか。」mean?
+          options:
+            - text: Do you like summer and winter?
+            - text: Why do you like winter?
+            - text: Which do you like better, summer or winter?
+            - text: Which season do you like best?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この店とあの店とどちらが安いですか。」mean?
+          options:
+            - text: Is this shop cheap?
+            - text: Both shops are cheap.
+            - text: Which is cheaper, this shop or that shop?
+            - text: Which shop is the cheapest in town?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「弟のほうが背が高いです。」mean?
+          options:
+            - text: I am taller than my little brother.
+            - text: My little brother is taller.
+            - text: My little brother is tall for his age.
+            - text: My little brothers are both tall.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which question word do you use for two things?
+          options:
+            - text: どちら
+            - text: どれ
+            - text: どんな
+            - text: いくら
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You compare three fruits. Which question is right?
+          options:
+            - text: どちらが好きですか。
+            - text: どっちのほうが好きですか。
+            - text: どちらも好きですか。
+            - text: どれがいちばん好きですか。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「新しいスーツ＿ほうが高いです。」 Which particle fits?
+          options:
+            - text: が
+            - text: に
+            - text: と
+            - text: の
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the casual word for どちら?
+          options:
+            - text: こっち
+            - text: そっち
+            - text: どっち
+            - text: どこ
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Which do you like better, fish or meat?
+          before: 魚と肉と
+          after: が好きですか。
+          accept:
+            - text: どちら
+            - text: どっち
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The bus is cheaper.
+          before: バスの
+          after: が安いです。
+          accept:
+            - text: ほう
+            - text: 方
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Which is bigger, this one or that one? (one kana)
+          before: これ
+          after: それとどちらが大きいですか。
+          accept:
+            - text: と
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Both are expensive. (one kana)
+          before: どちら
+          after: 高いです。
+          accept:
+            - text: も
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Tennis is more interesting. (use ほう and a particle)
+          before: テニスの
+          after: おもしろいです。
+          accept:
+            - text: ほうが
+            - text: 方が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Which is nearer, the bank or the post office?
+          before: 銀行と郵便局とどちら
+          after: 近いですか。
+          accept:
+            - text: が
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Which is warmer, gloves or this coat? (use 暖かい)
+          before: 手袋とコートとどちらが
+          after: ですか。
+          accept:
+            - text: 暖かい
+            - text: あたたかい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The black one is prettier. (one kana)
+          before: 黒い
+          after: がきれいです。
+          accept:
+            - text: ほう
+            - text: 方
+            - text: の
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Which is easier, English or French?
+          answer:
+            text: 英語とフランス語とどちらが簡単ですか。
+            tiles:
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: と
+                base: と
+                reading: と
+              - surface: フランス語
+                base: フランス語
+                reading: フランスご
+                item: ja:word:フランス語:フランスご
+              - surface: と
+                base: と
+                reading: と
+              - surface: どちら
+                base: どちら
+                reading: どちら
+                item: ja:word:どちら:どちら
+              - surface: が
+                base: が
+                reading: が
+              - surface: 簡単
+                base: 簡単
+                reading: かんたん
+                item: ja:word:簡単:かんたん
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: どれ
+              base: どれ
+              reading: どれ
+              item: ja:word:どれ:どれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Which is quieter, the town or the countryside?
+          answer:
+            text: 町と田舎とどちらが静かですか。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: と
+                base: と
+                reading: と
+              - surface: 田舎
+                base: 田舎
+                reading: いなか
+                item: ja:word:田舎:いなか
+              - surface: と
+                base: と
+                reading: と
+              - surface: どちら
+                base: どちら
+                reading: どちら
+                item: ja:word:どちら:どちら
+              - surface: が
+                base: が
+                reading: が
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: どれ
+              base: どれ
+              reading: どれ
+              item: ja:word:どれ:どれ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I like the old one better.
+          answer:
+            text: 古いほうが好きです。
+            tiles:
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: より
+              base: より
+              reading: より
+              item: ja:word:より:より
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Which is better, today or tomorrow?
+          answer:
+            text: 今日と明日とどちらがいいですか。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: と
+                base: と
+                reading: と
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: と
+                base: と
+                reading: と
+              - surface: どちら
+                base: どちら
+                reading: どちら
+                item: ja:word:どちら:どちら
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The train is more convenient.
+          answer:
+            text: 電車のほうが便利です。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 便利
+                base: 便利
+                reading: べんり
+                item: ja:word:便利:べんり
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:choosing:hodo-nai
+    type: grammar
+    title: 'Not as much as that'
+    status: published
+    items: [ja:grammar:hodo-nai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Today is not as hot as yesterday.”?
+          options:
+            - text: 今日は昨日ほど暑いです。
+            - text: 昨日は今日ほど暑くないです。
+            - text: 今日は昨日ほど暑くないです。
+            - text: 今日は昨日より暑いです。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Cats are not as big as dogs.”?
+          options:
+            - text: 犬は猫ほど大きくないです。
+            - text: 猫は犬ほど大きくないです。
+            - text: 猫は犬ほど大きいです。
+            - text: 猫は犬より大きいです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot swim as well as my older sister.”?
+          options:
+            - text: 私は姉ほど上手に泳げません。
+            - text: 姉は私ほど上手に泳げません。
+            - text: 私は姉ほど上手に泳げます。
+            - text: 私は姉より上手に泳げます。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この町は東の町ほど賑やかではありません。」mean?
+          options:
+            - text: This town is livelier than the town in the east.
+            - text: Neither town is lively.
+            - text: The town in the east is not lively.
+            - text: This town is not as lively as the town in the east.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「日本語は英語ほど分かりません。」mean?
+          options:
+            - text: I understand Japanese better than English.
+            - text: I understand neither Japanese nor English.
+            - text: I understand both Japanese and English.
+            - text: I do not understand Japanese as well as English.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「店員は医者ほど忙しくないです。」mean?
+          options:
+            - text: A shop clerk is busier than a doctor.
+            - text: Both are very busy.
+            - text: A shop clerk is not as busy as a doctor.
+            - text: A doctor is not busy.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「バスは電車ほど速くない」 Which one is faster?
+          options:
+            - text: the bus
+            - text: the train
+            - text: both are the same
+            - text: the sentence does not say
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which ending goes with ほど in this lesson?
+          options:
+            - text: a negative one
+            - text: a past one
+            - text: a question
+            - text: a request
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one says the same as「私は兄より若いです」?
+          options:
+            - text: 兄は私ほど若くないです。
+            - text: 私は兄ほど若くないです。
+            - text: 兄は私より若いです。
+            - text: 私は兄ほど若いです。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「このレジはあのレジ＿新しくないです。」 Which one fits?
+          options:
+            - text: までに
+            - text: だけ
+            - text: でも
+            - text: ほど
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This suit is not as expensive as that one.
+          before: このスーツはあれ
+          after: 高くないです。
+          accept:
+            - text: ほど
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Winter here is not as cold as in my country. (use 寒い)
+          before: ここの冬は私の国ほど
+          after: ないです。
+          accept:
+            - text: 寒く
+            - text: さむく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He is not as strong as his older brother. (use 強い)
+          before: 彼は兄ほど
+          after: ありません。
+          accept:
+            - text: 強く
+            - text: つよく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My room is not as big as yours. (use 広い)
+          before: 私の部屋はあなたの部屋ほど
+          after: ないです。
+          accept:
+            - text: 広く
+            - text: ひろく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am not as good at it as my teacher.
+          before: 私は先生
+          after: 上手ではありません。
+          accept:
+            - text: ほど
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Kanji is not as difficult as grammar. (use 難しい)
+          before: 漢字は文法ほど
+          after: ないです。
+          accept:
+            - text: 難しく
+            - text: むずかしく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There are not as many customers as last month. (use 多い)
+          before: 客は先月ほど
+          after: ないです。
+          accept:
+            - text: 多く
+            - text: おおく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The bag is not as heavy as the box.
+          before: かばんは箱
+          after: 重くないです。
+          accept:
+            - text: ほど
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The mountain is not as beautiful as the sea.
+          answer:
+            text: 山は海ほどきれいではありません。
+            tiles:
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: きれい
+                base: きれい
+                reading: きれい
+                item: ja:word:きれい:きれい
+              - surface: では
+                base: では
+                reading: では
+                item: ja:word:では:では
+              - surface: ありません
+                base: ある
+                reading: ありません
+                item: ja:word:ある:ある
+          distractors:
+            - surface: より
+              base: より
+              reading: より
+              item: ja:word:より:より
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Cotton is not as light as silk.
+          answer:
+            text: 木綿は絹ほど軽くないです。
+            tiles:
+              - surface: 木綿
+                base: 木綿
+                reading: もめん
+                item: ja:word:木綿:もめん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 絹
+                base: 絹
+                reading: きぬ
+                item: ja:word:絹:きぬ
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 軽く
+                base: 軽い
+                reading: かるく
+                item: ja:word:軽い:かるい
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 軽い
+              base: 軽い
+              reading: かるい
+              item: ja:word:軽い:かるい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I do not eat as much as my father.
+          answer:
+            text: 私は父ほど食べません。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 食べません
+                base: 食べる
+                reading: たべません
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: 食べます
+              base: 食べる
+              reading: たべます
+              item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This movie is not as interesting as the book.
+          answer:
+            text: この映画は本ほどおもしろくないです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: おもしろく
+                base: おもしろい
+                reading: おもしろく
+                item: ja:word:おもしろい:おもしろい
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Autumn is not as warm as spring.
+          answer:
+            text: 秋は春ほど暖かくないです。
+            tiles:
+              - surface: 秋
+                base: 秋
+                reading: あき
+                item: ja:word:秋:あき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 暖かく
+                base: 暖かい
+                reading: あたたかく
+                item: ja:word:暖かい:あたたかい
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:choosing:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:choosing:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 運転手
+              match: driver
+              item: ja:word:運転手:うんてんしゅ
+            - term: ガソリン
+              match: gasoline
+              item: ja:word:ガソリン:ガソリン
+            - term: 駐車場
+              match: parking lot
+              item: ja:word:駐車場:ちゅうしゃじょう
+            - term: オートバイ
+              match: motorcycle
+              item: ja:word:オートバイ:オートバイ
+            - term: ガソリンスタンド
+              match: gas station
+              item: ja:word:ガソリンスタンド:ガソリンスタンド
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do you pay in a shop?
+          options:
+            - text: レジ
+            - text: 売り場
+            - text: 近所
+            - text: 屋上
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one do you wear on your hands?
+          options:
+            - text: サンダル
+            - text: 下着
+            - text: スーツ
+            - text: 手袋
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ねだんを比べてから、選びます。」mean?
+          options:
+            - text: I choose before I look at the prices.
+            - text: The prices are all the same.
+            - text: I choose after I compare the prices.
+            - text: I cannot choose because of the price.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 事故
+              match: accident
+              item: ja:word:事故:じこ
+            - term: 安全
+              match: safe, safety
+              item: ja:word:安全:あんぜん
+            - term: 交通
+              match: traffic
+              item: ja:word:交通:こうつう
+            - term: 危険
+              match: danger, dangerous
+              item: ja:word:危険:きけん
+            - term: 注意
+              match: care, caution
+              item: ja:word:注意:ちゅうい
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「このスーツは大きすぎますから、取り替えてください。」mean?
+          options:
+            - text: This suit is just right, so I will take it.
+            - text: This suit is too big, so please exchange it.
+            - text: Please check this suit for me.
+            - text: This suit is too big, so I will not buy it.
+          correct: 1
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I will have this one. (use する)
+          before: これに
+          after: 。
+          accept:
+            - text: します
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Which is cheaper, this one or that one?
+          before: これとあれと
+          after: が安いですか。
+          accept:
+            - text: どちら
+            - text: どっち
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 踏む
+              match: to step on
+              item: ja:word:踏む:ふむ
+            - term: 回る
+              match: to turn, go around
+              item: ja:word:回る:まわる
+            - term: 急
+              match: sudden, steep
+              item: ja:word:急:きゅう
+            - term: 滑る
+              match: to slip, slide
+              item: ja:word:滑る:すべる
+            - term: 坂
+              match: slope, hill
+              item: ja:word:坂:さか
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I paid the money at the register. (use 払う)
+          before: レジでお金を
+          after: 。
+          accept:
+            - text: 払いました
+            - text: はらいました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The clerk gave me the change.
+          answer:
+            text: 店員がおつりをくれました。
+            tiles:
+              - surface: 店員
+                base: 店員
+                reading: てんいん
+                item: ja:word:店員:てんいん
+              - surface: が
+                base: が
+                reading: が
+              - surface: おつり
+                base: おつり
+                reading: おつり
+                item: ja:word:おつり:おつり
+              - surface: を
+                base: を
+                reading: を
+              - surface: くれました
+                base: くれる
+                reading: くれました
+                item: ja:word:くれる:くれる
+          distractors:
+            - surface: あげました
+              base: あげる
+              reading: あげました
+              item: ja:word:あげる:あげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The goods here are not as expensive as over there.
+          answer:
+            text: ここの品物はあそこほど高くないです。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 品物
+                base: 品物
+                reading: しなもの
+                item: ja:word:品物:しなもの
+              - surface: は
+                base: は
+                reading: は
+              - surface: あそこ
+                base: あそこ
+                reading: あそこ
+                item: ja:word:あそこ:あそこ
+              - surface: ほど
+                base: ほど
+                reading: ほど
+              - surface: 高く
+                base: 高い
+                reading: たかく
+                item: ja:word:高い:たかい
+              - surface: ない
+                base: ない
+                reading: ない
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 近所
+              match: neighborhood
+              item: ja:word:近所:きんじょ
+            - term: 通る
+              match: to pass through
+              item: ja:word:通る:とおる
+            - term: しっかり
+              match: firmly, tightly
+              item: ja:word:しっかり:しっかり
+            - term: 二階建て
+              match: two-story
+              item: ja:word:二階建て:にかいだて
+            - term: 止む
+              match: to stop (rain, wind)
+              item: ja:word:止む:やむ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “customer”?
+          answerLanguage: target
+          accept:
+            - text: 客
+            - text: きゃく
+            - text: お客
+            - text: おきゃく
+            - text: お客さん
+            - text: おきゃくさん

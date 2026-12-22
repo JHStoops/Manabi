@@ -1,0 +1,1464 @@
+# N4 unit 27 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:time-flies
+section: ja-en:n4-2
+title: 'It is already over'
+status: published
+lessons:
+  - key: ja-en:n4:time-flies:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:済む:すむ
+      - ja:word:終わり:おわり
+      - ja:word:最初:さいしょ
+      - ja:word:最後:さいご
+      - ja:word:過ぎる:すぎる
+      - ja:word:暮れる:くれる
+  - key: ja-en:n4:time-flies:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:このあいだ:このあいだ
+      - ja:word:昔:むかし
+      - ja:word:時代:じだい
+      - ja:word:時:とき
+      - ja:word:間:あいだ
+      - ja:word:誕生:たんじょう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 向かう
+              match: to head toward
+              item: ja:word:向かう:むかう
+            - term: 工業
+              match: manufacturing industry
+              item: ja:word:工業:こうぎょう
+            - term: 通う
+              match: to commute
+              item: ja:word:通う:かよう
+            - term: 工場
+              match: factory
+              item: ja:word:工場:こうじょう
+            - term: 産業
+              match: industry
+              item: ja:word:産業:さんぎょう
+  - key: ja-en:n4:time-flies:tokoro
+    type: grammar
+    title: 'Just at that moment'
+    status: published
+    items: [ja:grammar:tokoro]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am about to go out.”?
+          options:
+            - text: 出かけたところです。
+            - text: 出かけるところです。
+            - text: 出かけているところです。
+            - text: 出かけてところです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am in the middle of writing a letter.”?
+          options:
+            - text: 手紙を書いているところです。
+            - text: 手紙を書くところです。
+            - text: 手紙を書いたところです。
+            - text: 手紙を書きところです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I have just arrived at the station.”?
+          options:
+            - text: 駅に着くところです。
+            - text: 駅に着いてところです。
+            - text: 駅に着きますところです。
+            - text: 駅に着いたところです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今、調べているところです。」mean?
+          options:
+            - text: I am going to look into it.
+            - text: I have finished looking into it.
+            - text: I am looking into it right now.
+            - text: I looked into it a long time ago.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ちょうど電話するところでした。」mean?
+          options:
+            - text: I was in the middle of a call.
+            - text: I had just called.
+            - text: I was just about to call.
+            - text: I did not want to call.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「もう帰ります。仕事が終わったところです。」mean?
+          options:
+            - text: I am going home now. I will work at home.
+            - text: I am going home now. I have just finished work.
+            - text: I will go home when I finish work.
+            - text: I went home, because I had no work.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「今から食べる＿です。」 Which one fits?
+          options:
+            - text: ところ
+            - text: まで
+            - text: ほど
+            - text: だけ
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Your friend asks for the homework. You are doing it now. What do you say?
+          options:
+            - text: 今したところです。
+            - text: 明日するところでした。
+            - text: したことがあります。
+            - text: 今しているところです。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means that the bath is just finished?
+          options:
+            - text: おふろに入るところです。
+            - text: おふろに入っているところです。
+            - text: おふろに入りたいところです。
+            - text: おふろに入ったところです。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In「寝るところです」, is the person asleep?
+          options:
+            - text: yes, now
+            - text: no, they just woke up
+            - text: no, not yet
+            - text: the sentence does not say
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am about to eat. (use 食べる)
+          before: これから
+          after: ところです。
+          accept:
+            - text: 食べる
+            - text: たべる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am cooking right now. (use 作る)
+          before: 今、料理を
+          after: ところです。
+          accept:
+            - text: 作っている
+            - text: つくっている
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The movie has just ended. (use 終わる)
+          before: 映画が
+          after: ところです。
+          accept:
+            - text: 終わった
+            - text: おわった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am just about to leave the house. (use 出る)
+          before: 今、家を
+          after: ところです。
+          accept:
+            - text: 出る
+            - text: でる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am in the middle of thinking. (use 考える)
+          before: 今
+          after: ところです。
+          accept:
+            - text: 考えている
+            - text: かんがえている
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He has just gone home. (use 帰る)
+          before: 彼は今
+          after: ところです。
+          accept:
+            - text: 帰った
+            - text: かえった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The bus is about to leave.
+          before: バスが出る
+          after: です。
+          accept:
+            - text: ところ
+            - text: 所
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am in the middle of cleaning. (use 掃除する)
+          before: 部屋を
+          after: ところです。
+          accept:
+            - text: 掃除している
+            - text: そうじしている
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have just woken up.
+          answer:
+            text: 今起きたところです。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: 起きた
+                base: 起きる
+                reading: おきた
+                item: ja:word:起きる:おきる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 起きる
+              base: 起きる
+              reading: おきる
+              item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am in the middle of using the dictionary.
+          answer:
+            text: 辞書を使っているところです。
+            tiles:
+              - surface: 辞書
+                base: 辞書
+                reading: じしょ
+                item: ja:word:辞書:じしょ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使って
+                base: 使う
+                reading: つかって
+                item: ja:word:使う:つかう
+              - surface: いる
+                base: いる
+                reading: いる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 使う
+              base: 使う
+              reading: つかう
+              item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am about to take a bath.
+          answer:
+            text: これからおふろに入るところです。
+            tiles:
+              - surface: これから
+                base: これから
+                reading: これから
+                item: ja:word:これから:これから
+              - surface: おふろ
+                base: おふろ
+                reading: おふろ
+                item: ja:word:お風呂:おふろ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入る
+                base: 入る
+                reading: はいる
+                item: ja:word:入る:はいる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 入った
+              base: 入る
+              reading: はいった
+              item: ja:word:入る:はいる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The class is about to start.
+          answer:
+            text: 授業が始まるところです。
+            tiles:
+              - surface: 授業
+                base: 授業
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 始まる
+                base: 始まる
+                reading: はじまる
+                item: ja:word:始まる:はじまる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My mother is in the middle of doing the laundry.
+          answer:
+            text: 母は洗濯しているところです。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: は
+                base: は
+                reading: は
+              - surface: 洗濯して
+                base: 洗濯
+                reading: せんたくして
+                item: ja:word:洗濯:せんたく
+              - surface: いる
+                base: いる
+                reading: いる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:time-flies:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:準備:じゅんび
+      - ja:word:用意:ようい
+      - ja:word:帰り:かえり
+      - ja:word:帰宅:きたく
+      - ja:word:戻る:もどる
+      - ja:word:外出:がいしゅつ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 公務員
+              match: public employee
+              item: ja:word:公務員:こうむいん
+            - term: 続ける
+              match: to continue (something)
+              item: ja:word:続ける:つづける
+            - term: 慣れる
+              match: to get used to
+              item: ja:word:慣れる:なれる
+            - term: 始める
+              match: to start (something)
+              item: ja:word:始める:はじめる
+            - term: 続く
+              match: to go on, last
+              item: ja:word:続く:つづく
+  - key: ja-en:n4:time-flies:kanji-1
+    type: kanji
+    title: 'Kanji 代 駅 終 帰'
+    status: published
+    items:
+      - ja:kanji:代
+      - ja:kanji:駅
+      - ja:kanji:終
+      - ja:kanji:帰
+  - key: ja-en:n4:time-flies:ta-bakari
+    type: grammar
+    title: 'Only just happened'
+    status: published
+    items: [ja:grammar:ta-bakari]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have only just started this job.”?
+          options:
+            - text: この仕事を始めたばかりです。
+            - text: この仕事を始めるばかりです。
+            - text: この仕事を始めてばかりです。
+            - text: この仕事を始めないばかりです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My baby was only just born.”?
+          options:
+            - text: 赤ん坊が生まれるばかりです。
+            - text: 赤ん坊が生まればかりです。
+            - text: 赤ん坊が生まれますばかりです。
+            - text: 赤ん坊が生まれたばかりです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I dropped the cup I had just bought.”?
+          options:
+            - text: 買ったばかりカップを落としました。
+            - text: 買うばかりのカップを落としました。
+            - text: 買ったばかりのカップを落としました。
+            - text: 買ったばかりをカップが落としました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「三月に引っ越したばかりです。」mean?
+          options:
+            - text: I will move in March.
+            - text: I only just moved in March.
+            - text: I want to move before March.
+            - text: I move every March.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「弟は漫画ばかり読んでいます。」mean?
+          options:
+            - text: My little brother has just read a comic.
+            - text: My little brother reads nothing but comics.
+            - text: My little brother does not read comics.
+            - text: My little brother is about to read a comic.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「習ったばかりの漢字を忘れてしまいました。」mean?
+          options:
+            - text: I forgot the kanji I had only just learned.
+            - text: I have just learned all the kanji.
+            - text: I learned kanji so that I would not forget.
+            - text: I forgot to learn the kanji.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before ばかりです for “only just”?
+          options:
+            - text: 来る
+            - text: 来て
+            - text: 来ない
+            - text: 来た
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: It was two months ago, but it feels recent. Which one fits?
+          options:
+            - text: 二か月前に来るところです。
+            - text: 二か月前に来ているところです。
+            - text: 二か月前に来たばかりです。
+            - text: 二か月前に来るばかりです。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「習ったばかり＿言葉」 Which particle fits?
+          options:
+            - text: が
+            - text: を
+            - text: の
+            - text: に
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You are not hungry. Why?
+          options:
+            - text: 食べるところです。
+            - text: 食べたばかりです。
+            - text: 食べていません。
+            - text: 食べたいです。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have only just got up. (use 起きる)
+          before: 今
+          after: ばかりです。
+          accept:
+            - text: 起きた
+            - text: おきた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have only just got to know him. (use 会う)
+          before: 彼に
+          after: ばかりです。
+          accept:
+            - text: 会った
+            - text: あった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We only just got married. (use 結婚する)
+          before: 私たちは
+          after: ばかりです。
+          accept:
+            - text: 結婚した
+            - text: けっこんした
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The shop has only just opened. (use できる, "to be built")
+          before: あの店は
+          after: ばかりです。
+          accept:
+            - text: できた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I only just bought this coat.
+          before: このコートは買った
+          after: です。
+          accept:
+            - text: ばかり
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My son plays nothing but games. (three kana)
+          before: 息子はゲーム
+          after: しています。
+          accept:
+            - text: ばかり
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She has only just graduated from high school. (use 卒業する)
+          before: 彼女は高校を
+          after: ばかりです。
+          accept:
+            - text: 卒業した
+            - text: そつぎょうした
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The bread is freshly baked. (I only just baked it; use 焼く)
+          before: このパンは
+          after: ばかりです。
+          accept:
+            - text: 焼いた
+            - text: やいた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have only just returned from abroad.
+          answer:
+            text: 海外から帰ったばかりです。
+            tiles:
+              - surface: 海外
+                base: 海外
+                reading: かいがい
+                item: ja:word:海外:かいがい
+              - surface: から
+                base: から
+                reading: から
+              - surface: 帰った
+                base: 帰る
+                reading: かえった
+                item: ja:word:帰る:かえる
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 帰る
+              base: 帰る
+              reading: かえる
+              item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is the watch I only just got.
+          answer:
+            text: これはもらったばかりの時計です。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: もらった
+                base: もらう
+                reading: もらった
+                item: ja:word:もらう:もらう
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: の
+                base: の
+                reading: の
+              - surface: 時計
+                base: 時計
+                reading: とけい
+                item: ja:word:時計:とけい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: もらう
+              base: もらう
+              reading: もらう
+              item: ja:word:もらう:もらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I have only just started learning French.
+          answer:
+            text: フランス語を習い始めたばかりです。
+            tiles:
+              - surface: フランス語
+                base: フランス語
+                reading: フランスご
+                item: ja:word:フランス語:フランスご
+              - surface: を
+                base: を
+                reading: を
+              - surface: 習い始めた
+                base: 習う
+                reading: ならいはじめた
+                item: ja:word:習う:ならう
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 習い始める
+              base: 習う
+              reading: ならいはじめる
+              item: ja:word:習う:ならう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I only just called him.
+          answer:
+            text: 彼に電話したばかりです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話した
+                base: 電話
+                reading: でんわした
+                item: ja:word:電話:でんわ
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This building was only just built.
+          answer:
+            text: このビルは建てたばかりです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ビル
+                base: ビル
+                reading: ビル
+                item: ja:word:ビル:ビル
+              - surface: は
+                base: は
+                reading: は
+              - surface: 建てた
+                base: 建てる
+                reading: たてた
+                item: ja:word:建てる:たてる
+              - surface: ばかり
+                base: ばかり
+                reading: ばかり
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:time-flies:aida-ni
+    type: grammar
+    title: 'While something lasts'
+    status: published
+    items: [ja:grammar:aida-ni]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A friend came while I was out.”?
+          options:
+            - text: 私がいない間、友達が来ていませんか。
+            - text: 私がいない間に、友達が来ました。
+            - text: 私がいなくて間に、友達が来ました。
+            - text: 私がいません間に、友達が来ました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I stayed in Tokyo during the summer holidays.”?
+          options:
+            - text: 夏休みの間、東京にいました。
+            - text: 夏休み間、東京にいました。
+            - text: 夏休みな間、東京にいました。
+            - text: 夏休みが間、東京にいました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I cleaned while the baby was sleeping.”?
+          options:
+            - text: 赤ん坊が寝て間に、掃除しました。
+            - text: 赤ん坊が寝る前に、掃除しました。
+            - text: 赤ん坊が寝たばかりに、掃除しました。
+            - text: 赤ん坊が寝ている間に、掃除しました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「待っている間、本を読んでいました。」mean?
+          options:
+            - text: I read a book, and then I waited.
+            - text: I waited until I finished the book.
+            - text: I was reading a book while I waited.
+            - text: I waited for a book.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「日本にいる間に、京都へ行きたいです。」mean?
+          options:
+            - text: I went to Kyoto when I was in Japan.
+            - text: I want to stay in Kyoto all the time I am in Japan.
+            - text: I want to go to Kyoto while I am in Japan.
+            - text: I want to go to Japan from Kyoto.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「食事の間は、テレビを消してください。」mean?
+          options:
+            - text: Please watch TV during meals.
+            - text: Please turn off the TV during meals.
+            - text: Please turn off the TV after the meal.
+            - text: Please eat before you watch TV.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「電車に乗っている＿、財布を無くしました。」 It happened once. Which one fits?
+          options:
+            - text: 間に
+            - text: 間まで
+            - text: 間を
+            - text: 間が
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「冬＿間、店は休みです。」 Which particle fits?
+          options:
+            - text: に
+            - text: が
+            - text: を
+            - text: の
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one lasts the whole time?
+          options:
+            - text: 母が料理している間に、電話が来ました。
+            - text: 母が料理している間に、友達が帰りました。
+            - text: 母が料理している間に、窓が壊れました。
+            - text: 母が料理している間、テレビを見ていました。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before 間に?
+          options:
+            - text: 寝て
+            - text: 寝よう
+            - text: 寝ている
+            - text: 寝ます
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: While I was traveling, my dog got sick. (use 旅行する)
+          before: 私が
+          after: 間に、犬が病気になりました。
+          accept:
+            - text: 旅行している
+            - text: りょこうしている
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: During the holidays I worked part-time. (one kana)
+          before: 休み
+          after: 間、アルバイトをしていました。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Someone called while I was sleeping. (use 寝る)
+          before: 私が
+          after: 間に、電話がありました。
+          accept:
+            - text: 寝ている
+            - text: ねている
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I tidied up while the children were not home. (use いる)
+          before: 子供が
+          after: 間に、片付けました。
+          accept:
+            - text: いない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: While it is light, let's go home. (use 明るい)
+          before: 明るい
+          after: 、帰りましょう。
+          accept:
+            - text: 間に
+            - text: あいだに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It rained during the night.
+          before: 夜の
+          after: 雨が降りました。
+          accept:
+            - text: 間に
+            - text: あいだに
+            - text: 間
+            - text: あいだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: While I was reading, my little brother was playing. (use 読む)
+          before: 私が本を
+          after: 間、弟は遊んでいました。
+          accept:
+            - text: 読んでいる
+            - text: よんでいる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I was in the hospital during June.
+          before: 六月の
+          after: 、入院していました。
+          accept:
+            - text: 間
+            - text: あいだ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will go shopping while you are sleeping.
+          answer:
+            text: あなたが寝ている間に買い物に行きます。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 寝て
+                base: 寝る
+                reading: ねて
+                item: ja:word:寝る:ねる
+              - surface: いる
+                base: いる
+                reading: いる
+              - surface: 間
+                base: 間
+                reading: あいだ
+                item: ja:word:間:あいだ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 買い物
+                base: 買い物
+                reading: かいもの
+                item: ja:word:買い物:かいもの
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: 寝た
+              base: 寝る
+              reading: ねた
+              item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I waited outside during the exam.
+          answer:
+            text: 試験の間外で待っていました。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 間
+                base: 間
+                reading: あいだ
+                item: ja:word:間:あいだ
+              - surface: 外
+                base: 外
+                reading: そと
+                item: ja:word:外:そと
+              - surface: で
+                base: で
+                reading: で
+              - surface: 待って
+                base: 待つ
+                reading: まって
+                item: ja:word:待つ:まつ
+              - surface: いました
+                base: いる
+                reading: いました
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I want to see him while he is in Japan.
+          answer:
+            text: 彼が日本にいる間に会いたいです。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 日本
+                base: 日本
+                reading: にほん
+              - surface: に
+                base: に
+                reading: に
+              - surface: いる
+                base: いる
+                reading: いる
+              - surface: 間
+                base: 間
+                reading: あいだ
+                item: ja:word:間:あいだ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会いたい
+                base: 会う
+                reading: あいたい
+                item: ja:word:会う:あう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It rained while I was in the bath.
+          answer:
+            text: おふろに入っている間に雨が降りました。
+            tiles:
+              - surface: おふろ
+                base: おふろ
+                reading: おふろ
+                item: ja:word:お風呂:おふろ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入って
+                base: 入る
+                reading: はいって
+                item: ja:word:入る:はいる
+              - surface: いる
+                base: いる
+                reading: いる
+              - surface: 間
+                base: 間
+                reading: あいだ
+                item: ja:word:間:あいだ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降りました
+                base: 降りる
+                reading: おりました
+                item: ja:word:降りる:おりる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I studied during my lunch break.
+          answer:
+            text: 昼休みの間勉強していました。
+            tiles:
+              - surface: 昼休み
+                base: 昼休み
+                reading: ひるやすみ
+                item: ja:word:昼休み:ひるやすみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 間
+                base: 間
+                reading: あいだ
+                item: ja:word:間:あいだ
+              - surface: 勉強して
+                base: 勉強
+                reading: べんきょうして
+                item: ja:word:勉強:べんきょう
+              - surface: いました
+                base: いる
+                reading: いました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:time-flies:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:time-flies:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: きっと
+              match: surely, certainly
+              item: ja:word:きっと:きっと
+            - term: 確か
+              match: certain, sure (if I remember right)
+              item: ja:word:確か:たしか
+            - term: 例えば
+              match: for example
+              item: ja:word:例えば:たとえば
+            - term: もし
+              match: if (supposing)
+              item: ja:word:もし:もし
+            - term: 絶対
+              match: absolutely
+              item: ja:word:絶対:ぜったい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 最初?
+          options:
+            - text: 昔
+            - text: 時代
+            - text: 途中
+            - text: 最後
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word do you use for a time long ago?
+          options:
+            - text: 今度
+            - text: 将来
+            - text: 昔
+            - text: 最近
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 必要
+              match: necessary
+              item: ja:word:必要:ひつよう
+            - term: 特に
+              match: especially, in particular
+              item: ja:word:特に:とくに
+            - term: もちろん
+              match: of course
+              item: ja:word:もちろん:もちろん
+            - term: 無理
+              match: impossible, unreasonable
+              item: ja:word:無理:むり
+            - term: 特別
+              match: special
+              item: ja:word:特別:とくべつ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「このあいだ、駅で昔の友達に会いました。」mean?
+          options:
+            - text: I will meet an old friend at the station soon.
+            - text: The other day I met an old friend at the station.
+            - text: I met a friend at the old station.
+            - text: I have not met my old friends for a long time.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「旅行の準備はもう済みました。」mean?
+          options:
+            - text: The preparations for the trip are already done.
+            - text: The trip is already over.
+            - text: I have not prepared for the trip yet.
+            - text: Please prepare for the trip.
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 心配
+              match: worry
+              item: ja:word:心配:しんぱい
+            - term: 信じる
+              match: to believe
+              item: ja:word:信じる:しんじる
+            - term: 適当
+              match: suitable, appropriate
+              item: ja:word:適当:てきとう
+            - term: 安心
+              match: peace of mind
+              item: ja:word:安心:あんしん
+            - term: 普通
+              match: usual, ordinary
+              item: ja:word:普通:ふつう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I have just come back. (this very moment; use 戻る)
+          before: 今
+          after: ところです。
+          accept:
+            - text: 戻った
+            - text: もどった
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: It is already past ten o'clock. (use 過ぎる)
+          before: もう十時を
+          after: 。
+          accept:
+            - text: 過ぎました
+            - text: すぎました
+            - text: 過ぎています
+            - text: すぎています
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 迷う
+              match: to get lost
+              item: ja:word:迷う:まよう
+            - term: 思う
+              match: to think
+              item: ja:word:思う:おもう
+            - term: 嘘
+              match: lie
+              item: ja:word:嘘:うそ
+            - term: 寄る
+              match: to stop by
+              item: ja:word:寄る:よる
+            - term: 秘密
+              match: secret
+              item: ja:word:秘密:ひみつ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: While I was out, a letter arrived.
+          before: 外出の
+          after: 、手紙が来ました。
+          accept:
+            - text: 間に
+            - text: あいだに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The end of the movie was sad.
+          answer:
+            text: 映画の終わりは悲しかったです。
+            tiles:
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: の
+                base: の
+                reading: の
+              - surface: 終わり
+                base: 終わり
+                reading: おわり
+                item: ja:word:終わり:おわり
+              - surface: は
+                base: は
+                reading: は
+              - surface: 悲しかった
+                base: 悲しい
+                reading: かなしかった
+                item: ja:word:悲しい:かなしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 部長
+              match: department head
+              item: ja:word:部長:ぶちょう
+            - term: 事務所
+              match: office
+              item: ja:word:事務所:じむしょ
+            - term: 課長
+              match: section chief
+              item: ja:word:課長:かちょう
+            - term: パート
+              match: part-timer, part-time work
+              item: ja:word:パート:パート
+            - term: 社長
+              match: company president
+              item: ja:word:社長:しゃちょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I met him on the way home.
+          answer:
+            text: 帰りに彼に会いました。
+            tiles:
+              - surface: 帰り
+                base: 帰り
+                reading: かえり
+                item: ja:word:帰り:かえり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会いました
+                base: 会う
+                reading: あいました
+                item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “preparation”?
+          answerLanguage: target
+          accept:
+            - text: 準備
+            - text: じゅんび
+            - text: 用意
+            - text: ようい

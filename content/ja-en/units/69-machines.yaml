@@ -1,0 +1,999 @@
+# N4 unit 17 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:machines
+section: ja-en:n4-2
+title: 'Machines'
+status: published
+lessons:
+  - key: ja-en:n4:machines:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:パソコン:パソコン
+      - ja:word:コンピューター:コンピューター
+      - ja:word:冷房:れいぼう
+      - ja:word:暖房:だんぼう
+  - key: ja-en:n4:machines:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:電灯:でんとう
+      - ja:word:水道:すいどう
+      - ja:word:ガス:ガス
+      - ja:word:ベル:ベル
+      - ja:word:付く:つく
+      - ja:word:動く:うごく
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 都
+              match: capital, metropolis
+              item: ja:word:都:と
+            - term: やる
+              match: to do
+              item: ja:word:やる:やる
+            - term: 留守
+              match: being away from home
+              item: ja:word:留守:るす
+            - term: 丁寧
+              match: polite, careful
+              item: ja:word:丁寧:ていねい
+            - term: 朝御飯
+              match: breakfast
+              item: ja:word:朝御飯:あさごはん
+  - key: ja-en:n4:machines:to-conditional
+    type: grammar
+    title: 'If you do this, that happens'
+    status: published
+    items: [ja:grammar:to-conditional]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you press this button, the light comes on.”?
+          options:
+            - text: このボタンを押したと、電灯がつきます。
+            - text: このボタンを押すから、電灯がつきました。
+            - text: このボタンを押すと、電灯がつきます。
+            - text: このボタンを押してと、電灯がつきます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you go down this street, there is a bank.”?
+          options:
+            - text: この道を行きますか、銀行があります。
+            - text: この道を行くと、銀行があります。
+            - text: この道を行って、銀行がありませんか。
+            - text: この道を行きと、銀行があります。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “When it gets hot, everyone goes to the sea.”?
+          options:
+            - text: 暑くなると、みんな海へ行きます。
+            - text: 暑くなりと、みんな海へ行きます。
+            - text: 暑いから、みんな海へ行ってください。
+            - text: 暑くないと、みんな海へ行きます。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「冬になると、雪が降ります。」mean?
+          options:
+            - text: It snowed last winter.
+            - text: I hope it snows this winter.
+            - text: It does not snow in winter.
+            - text: When winter comes, it snows.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「眼鏡がないと、字が読めません。」mean?
+          options:
+            - text: I do not have glasses, but I can read.
+            - text: I cannot find my glasses anywhere.
+            - text: I do not need glasses.
+            - text: Without glasses, I cannot read letters.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「食べすぎると、おなかが痛くなります。」mean?
+          options:
+            - text: I ate too much, and my stomach hurt.
+            - text: My stomach hurts, so I will not eat.
+            - text: If you eat too much, your stomach hurts.
+            - text: You must eat because your stomach hurts.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one can follow「駅に着くと」?
+          options:
+            - text: 電話してください
+            - text: 海があります
+            - text: 食べましょう
+            - text: 行きたいです
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before と?
+          options:
+            - text: 押す
+            - text: 押し
+            - text: 押して
+            - text: 押そう
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is NOT right?
+          options:
+            - text: 安いと、買ってください。
+            - text: 安いと、みんな買います。
+            - text: 春になると、暖かくなります。
+            - text: 薬を飲むと、眠くなります。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say “if you do not study” before と?
+          options:
+            - text: 勉強しなくて
+            - text: 勉強しません
+            - text: 勉強しなかった
+            - text: 勉強しない
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If you use the air conditioner, the room gets cool. (use つける)
+          before: 冷房を
+          after: と、部屋が涼しくなります。
+          accept:
+            - text: つける
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you go straight, you will see a park. (use 行く)
+          before: まっすぐ
+          after: と、公園があります。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Without a computer, I cannot work. (use ない)
+          before: コンピューターが
+          after: と、仕事ができません。
+          accept:
+            - text: ない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When I hear this song, I get sad. (use 聞く)
+          before: この歌を
+          after: と、悲しくなります。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If you press here, the machine moves.
+          before: ここを押す
+          after: 、動きます。
+          accept:
+            - text: と
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If I do not drink coffee, I get sleepy. (use 飲む)
+          before: コーヒーを
+          after: と、眠くなります。
+          accept:
+            - text: 飲まない
+            - text: のまない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When spring comes, it gets warm. (use なる)
+          before: 春に
+          after: と、暖かくなります。
+          accept:
+            - text: なる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If the heating is on, the room is warm. (use つく)
+          before: 暖房が
+          after: と、部屋が暖かいです。
+          accept:
+            - text: ついている
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you pull this, the water comes out.
+          answer:
+            text: これを引くと水が出ます。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 引く
+                base: 引く
+                reading: ひく
+                item: ja:word:引く:ひく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: が
+                base: が
+                reading: が
+              - surface: 出ます
+                base: 出る
+                reading: でます
+                item: ja:word:出る:でる
+          distractors:
+            - surface: 引いて
+              base: 引く
+              reading: ひいて
+              item: ja:word:引く:ひく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you cross the bridge, there is a school.
+          answer:
+            text: 橋を渡ると学校があります。
+            tiles:
+              - surface: 橋
+                base: 橋
+                reading: はし
+                item: ja:word:橋:はし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 渡る
+                base: 渡る
+                reading: わたる
+                item: ja:word:渡る:わたる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 渡り
+              base: 渡る
+              reading: わたり
+              item: ja:word:渡る:わたる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is dangerous to sleep with the gas on.
+          answer:
+            text: ガスをつけて寝ると危ないです。
+            tiles:
+              - surface: ガス
+                base: ガス
+                reading: ガス
+                item: ja:word:ガス:ガス
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけて
+                base: つける
+                reading: つけて
+                item: ja:word:つける:つける
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 危ない
+                base: 危ない
+                reading: あぶない
+                item: ja:word:危ない:あぶない
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 寝て
+              base: 寝る
+              reading: ねて
+              item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When night comes, it gets quiet.
+          answer:
+            text: 夜になると静かになります。
+            tiles:
+              - surface: 夜
+                base: 夜
+                reading: よる
+                item: ja:word:夜:よる
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: に
+                base: に
+                reading: に
+              - surface: なります
+                base: なる
+                reading: なります
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If you open the window, the room gets cold.
+          answer:
+            text: 窓を開けると部屋が寒くなります。
+            tiles:
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: を
+                base: を
+                reading: を
+              - surface: 開ける
+                base: 開ける
+                reading: あける
+                item: ja:word:開ける:あける
+              - surface: と
+                base: と
+                reading: と
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: が
+                base: が
+                reading: が
+              - surface: 寒く
+                base: 寒い
+                reading: さむく
+                item: ja:word:寒い:さむい
+              - surface: なります
+                base: なる
+                reading: なります
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:machines:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:止める:とめる
+      - ja:word:直る:なおる
+      - ja:word:直す:なおす
+      - ja:word:故障:こしょう
+      - ja:word:修理:しゅうり
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 迎える
+              match: to go to meet, welcome
+              item: ja:word:迎える:むかえる
+            - term: 連絡
+              match: contact
+              item: ja:word:連絡:れんらく
+            - term: ファックス
+              match: fax
+              item: ja:word:ファックス:ファックス
+            - term: すみません
+              match: excuse me, sorry
+              item: ja:word:すみません:すみません
+            - term: 返事
+              match: reply
+              item: ja:word:返事:へんじ
+  - key: ja-en:n4:machines:kanji-1
+    type: kanji
+    title: 'Kanji 作 黒 動 道'
+    status: published
+    items:
+      - ja:kanji:作
+      - ja:kanji:黒
+      - ja:kanji:動
+      - ja:kanji:道
+  - key: ja-en:n4:machines:chau
+    type: grammar
+    title: 'Casual: I went and did it'
+    status: published
+    items: [ja:grammar:chau]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I dropped my key.”? (casual)
+          options:
+            - text: かぎを落としてちゃった。
+            - text: かぎを落としちゃった。
+            - text: かぎを落としじゃった。
+            - text: かぎが落としてある。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I read it all.”? (casual)
+          options:
+            - text: 全部読んじゃった。
+            - text: 全部読んちゃった。
+            - text: 全部読みちゃった。
+            - text: 全部読んでみた。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going to eat it all up.”? (casual)
+          options:
+            - text: 全部食べじゃうよ。
+            - text: 全部食べるちゃうよ。
+            - text: 全部食べないよ。
+            - text: 全部食べちゃうよ。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「バス、行っちゃった。」mean?
+          options:
+            - text: The bus is coming.
+            - text: Let's go by bus.
+            - text: The bus left (oh no).
+            - text: I did not take the bus.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「熱が出ちゃった。」mean?
+          options:
+            - text: The fever is gone.
+            - text: I am hot.
+            - text: I got a fever.
+            - text: I went out.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「約束を忘れちゃって、ごめん。」mean?
+          options:
+            - text: Thanks for the appointment.
+            - text: Sorry I forgot our appointment.
+            - text: Do not forget our appointment.
+            - text: I will not forgive you.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the casual form of「死んでしまった」?
+          options:
+            - text: 死んじゃった
+            - text: 死んちゃった
+            - text: 死にちゃった
+            - text: 死んてた
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the full form of「無くしちゃった」?
+          options:
+            - text: 無くしてあった
+            - text: 無くしておいた
+            - text: 無くしてみた
+            - text: 無くしてしまった
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Who would you say「壊れちゃった」to?
+          options:
+            - text: a company president
+            - text: a customer at work
+            - text: readers of a newspaper
+            - text: a friend
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the casual form of「見てしまう」?
+          options:
+            - text: 見じゃう
+            - text: 見るちゃう
+            - text: 見ちゃう
+            - text: 見てちゃう
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I got tired. (casual ちゃう; use 疲れる)
+          before: 今日は
+          after: 。
+          accept:
+            - text: 疲れちゃった
+            - text: つかれちゃった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The computer broke down. (casual ちゃう; use 壊れる)
+          before: パソコンが
+          after: 。
+          accept:
+            - text: 壊れちゃった
+            - text: こわれちゃった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I drank my dad's beer. (casual じゃう; use 飲む)
+          before: お父さんのビールを
+          after: 。
+          accept:
+            - text: 飲んじゃった
+            - text: のんじゃった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I bought it because it was cheap. (casual ちゃう; use 買う)
+          before: 安いから、
+          after: 。
+          accept:
+            - text: 買っちゃった
+            - text: かっちゃった
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My dog died. (casual じゃう; use 死ぬ)
+          before: 犬が
+          after: 。
+          accept:
+            - text: 死んじゃった
+            - text: しんじゃった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I overslept. (casual ちゃう; use 寝坊する)
+          before: 今朝、
+          after: 。
+          accept:
+            - text: 寝坊しちゃった
+            - text: ねぼうしちゃった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The teacher came (oh no). (casual ちゃう; use 来る)
+          before: 先生が
+          after: 。
+          accept:
+            - text: 来ちゃった
+            - text: きちゃった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: He went home. (casual ちゃう; use 帰る)
+          before: 彼は
+          after: 。
+          accept:
+            - text: 帰っちゃった
+            - text: かえっちゃった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I fell asleep at the movie theater. (casual)
+          answer:
+            text: 映画館で寝ちゃった。
+            tiles:
+              - surface: 映画館
+                base: 映画館
+                reading: えいがかん
+                item: ja:word:映画館:えいがかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 寝ちゃった
+                base: 寝る
+                reading: ねちゃった
+                item: ja:word:寝る:ねる
+          distractors:
+            - surface: 寝る
+              base: 寝る
+              reading: ねる
+              item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I forgot my umbrella again. (casual)
+          answer:
+            text: また傘を忘れちゃった。
+            tiles:
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 傘
+                base: 傘
+                reading: かさ
+                item: ja:word:傘:かさ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 忘れちゃった
+                base: 忘れる
+                reading: わすれちゃった
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: 忘れる
+              base: 忘れる
+              reading: わすれる
+              item: ja:word:忘れる:わすれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My wallet disappeared. (casual)
+          answer:
+            text: 財布が無くなっちゃった。
+            tiles:
+              - surface: 財布
+                base: 財布
+                reading: さいふ
+                item: ja:word:財布:さいふ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 無くなっちゃった
+                base: 無くなる
+                reading: なくなっちゃった
+                item: ja:word:無くなる:なくなる
+          distractors:
+            - surface: 無くなる
+              base: 無くなる
+              reading: なくなる
+              item: ja:word:無くなる:なくなる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The glass broke. (casual)
+          answer:
+            text: ガラスが割れちゃった。
+            tiles:
+              - surface: ガラス
+                base: ガラス
+                reading: ガラス
+                item: ja:word:ガラス:ガラス
+              - surface: が
+                base: が
+                reading: が
+              - surface: 割れちゃった
+                base: 割れる
+                reading: われちゃった
+                item: ja:word:割れる:われる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I used up all my money. (casual)
+          answer:
+            text: お金を全部使っちゃった。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: 使っちゃった
+                base: 使う
+                reading: つかっちゃった
+                item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:machines:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:machines:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 壊す
+              match: to break (something)
+              item: ja:word:壊す:こわす
+            - term: 折れる
+              match: to snap, get folded
+              item: ja:word:折れる:おれる
+            - term: 忘れ物
+              match: something left behind
+              item: ja:word:忘れ物:わすれもの
+            - term: 折る
+              match: to fold, snap (something)
+              item: ja:word:折る:おる
+            - term: 落ちる
+              match: to fall
+              item: ja:word:落ちる:おちる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one do you use on a hot day?
+          options:
+            - text: 暖房
+            - text: ストーブ
+            - text: コート
+            - text: 冷房
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one gives you water?
+          options:
+            - text: 電灯
+            - text: ガス
+            - text: 水道
+            - text: ベル
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「パソコンが故障しましたから、修理してもらいます。」mean?
+          options:
+            - text: My PC broke down, so I will buy a new one.
+            - text: My PC broke down, so I will have it repaired.
+            - text: I repaired my PC, and now it works.
+            - text: I will lend you my PC.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「時計が直りました。父が直してくれました。」mean?
+          options:
+            - text: The clock works again. My father fixed it for me.
+            - text: The clock broke. My father bought a new one.
+            - text: My father broke the clock. I fixed it.
+            - text: My father cannot fix the clock.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぬれる
+              match: to get wet
+              item: ja:word:ぬれる:ぬれる
+            - term: すり
+              match: pickpocket
+              item: ja:word:すり:すり
+            - term: 汚れる
+              match: to get dirty
+              item: ja:word:汚れる:よごれる
+            - term: 泥棒
+              match: thief
+              item: ja:word:泥棒:どろぼう
+            - term: 盗む
+              match: to steal
+              item: ja:word:盗む:ぬすむ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please stop the car here. (use 止める)
+          before: ここで車を
+          after: ください。
+          accept:
+            - text: 止めて
+            - text: とめて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: When you press the button, the light comes on. (use 押す)
+          before: ボタンを
+          after: と、電灯がつきます。
+          accept:
+            - text: 押す
+            - text: おす
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The machine is not moving. (use 動く)
+          before: コンピューターが
+          after: いません。
+          accept:
+            - text: 動いて
+            - text: うごいて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I turned on the heating because it was cold.
+          answer:
+            text: 寒いから暖房をつけました。
+            tiles:
+              - surface: 寒い
+                base: 寒い
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: から
+                base: から
+                reading: から
+              - surface: 暖房
+                base: 暖房
+                reading: だんぼう
+                item: ja:word:暖房:だんぼう
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけました
+                base: つける
+                reading: つけました
+                item: ja:word:つける:つける
+          distractors:
+            - surface: 冷房
+              base: 冷房
+              reading: れいぼう
+              item: ja:word:冷房:れいぼう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 助ける
+              match: to save, rescue
+              item: ja:word:助ける:たすける
+            - term: 伝える
+              match: to pass on (a message)
+              item: ja:word:伝える:つたえる
+            - term: ひどい
+              match: awful, cruel
+              item: ja:word:ひどい:ひどい
+            - term: 運ぶ
+              match: to carry
+              item: ja:word:運ぶ:はこぶ
+            - term: 謝る
+              match: to apologize
+              item: ja:word:謝る:あやまる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please turn off the gas.
+          answer:
+            text: ガスを消してください。
+            tiles:
+              - surface: ガス
+                base: ガス
+                reading: ガス
+                item: ja:word:ガス:ガス
+              - surface: を
+                base: を
+                reading: を
+              - surface: 消して
+                base: 消す
+                reading: けして
+                item: ja:word:消す:けす
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “breakdown (of a machine)”?
+          answerLanguage: target
+          accept:
+            - text: 故障
+            - text: こしょう

@@ -1,0 +1,1079 @@
+# N4 unit 19 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:driving
+section: ja-en:n4-2
+title: 'Driving'
+status: published
+lessons:
+  - key: ja-en:n4:driving:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:運転:うんてん
+      - ja:word:運転手:うんてんしゅ
+      - ja:word:オートバイ:オートバイ
+      - ja:word:ガソリン:ガソリン
+      - ja:word:ガソリンスタンド:ガソリンスタンド
+      - ja:word:駐車場:ちゅうしゃじょう
+      - ja:word:交通:こうつう
+  - key: ja-en:n4:driving:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:事故:じこ
+      - ja:word:危険:きけん
+      - ja:word:安全:あんぜん
+      - ja:word:注意:ちゅうい
+      - ja:word:坂:さか
+      - ja:word:急:きゅう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 動物園
+              match: zoo
+              item: ja:word:動物園:どうぶつえん
+            - term: 飼う
+              match: to keep (a pet)
+              item: ja:word:飼う:かう
+            - term: 馬
+              match: horse
+              item: ja:word:馬:うま
+            - term: 植える
+              match: to plant
+              item: ja:word:植える:うえる
+            - term: 夕飯
+              match: dinner
+              item: ja:word:夕飯:ゆうはん
+  - key: ja-en:n4:driving:baai
+    type: grammar
+    title: 'In case it happens'
+    status: published
+    items: [ja:grammar:baai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “In case of rain, we will go by car.”?
+          options:
+            - text: 雨な場合は、車で行きます。
+            - text: 雨場合は、車で行きます。
+            - text: 雨の場合は、車で行きます。
+            - text: 雨が場合は、車で行きます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you cannot come, please let me know.”?
+          options:
+            - text: 来られないの場合は、知らせてください。
+            - text: 来られない場合は、知らせてください。
+            - text: 来られなくて場合は、知らせてください。
+            - text: 来られません場合は、知らせてください。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If you feel sick, you may go home.”?
+          options:
+            - text: 気分が悪い場合は、帰ってもいいです。
+            - text: 気分が悪いな場合は、帰ってもいいです。
+            - text: 気分が悪くて場合は、帰ってもいいです。
+            - text: 気分が悪いの場合は、帰ってもいいです。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「事故の場合は、すぐに電話してください。」mean?
+          options:
+            - text: There was an accident, so I called.
+            - text: Please call before the accident.
+            - text: Please do not call if there is an accident.
+            - text: In case of an accident, please call right away.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「電車が止まった場合は、バスで行きます。」mean?
+          options:
+            - text: The train stopped, so I went by bus.
+            - text: If the bus stops, I will go by train.
+            - text: I will go by bus until the train comes.
+            - text: If the trains stop, I will go by bus.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お金が必ず要る場合は、銀行へ行ってください。」mean?
+          options:
+            - text: You must always go to a bank.
+            - text: I went to a bank because I needed money.
+            - text: If you really need money, please go to a bank.
+            - text: The bank always needs money.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「病気＿場合は、休んでもいいです。」 Which one fits?
+          options:
+            - text: な
+            - text: の
+            - text: が
+            - text: に
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「危険＿場合は、入らないでください。」 危険 is a な-adjective here. Which one fits?
+          options:
+            - text: な
+            - text: を
+            - text: で
+            - text: と
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where would you often read 〜場合は?
+          options:
+            - text: on a sign with rules
+            - text: in a birthday song
+            - text: in a love letter
+            - text: on a price tag
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is NOT right?
+          options:
+            - text: 雨が降った場合は、家にいます。
+            - text: 雨の場合は、家にいます。
+            - text: 雨が降らない場合は、出かけます。
+            - text: 昨日雨が降った場合は、家にいました。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: In case of an accident, please run to the police box. (one kana)
+          before: 事故
+          after: 場合は、交番へ走ってください。
+          accept:
+            - text: の
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you are going to be late, please call. (use 遅れる)
+          before: 授業に
+          after: 場合は、電話してください。
+          accept:
+            - text: 遅れる
+            - text: おくれる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you do not have a car, take a bus. (use ない)
+          before: 車が
+          after: 場合は、バスに乗ってください。
+          accept:
+            - text: ない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In case of snow, please drive slowly.
+          before: 雪の
+          after: 、ゆっくり運転してください。
+          accept:
+            - text: 場合は
+            - text: ばあいは
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If it is expensive, I will not buy it. (use 高い)
+          before: ねだんが
+          after: 場合は、買いません。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If you do not know the way, please ask a police officer. (use 分からない)
+          before: 道が
+          after: 場合は、おまわりさんに聞いてください。
+          accept:
+            - text: 分からない
+            - text: わからない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If you have lost your ticket, tell the station staff. (use 無くす)
+          before: 切符を
+          after: 場合は、駅の人に話してください。
+          accept:
+            - text: 無くした
+            - text: なくした
+            - text: 無くす
+            - text: なくす
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If you go by motorbike, please be careful. (use 行く)
+          before: オートバイで
+          after: 場合は、気をつけてください。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If it is cold, please use the heating.
+          answer:
+            text: 寒い場合は暖房を使ってください。
+            tiles:
+              - surface: 寒い
+                base: 寒い
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: 場合
+                base: 場合
+                reading: ばあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 暖房
+                base: 暖房
+                reading: だんぼう
+                item: ja:word:暖房:だんぼう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使って
+                base: 使う
+                reading: つかって
+                item: ja:word:使う:つかう
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 寒くて
+              base: 寒い
+              reading: さむくて
+              item: ja:word:寒い:さむい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you have a fever, please rest.
+          answer:
+            text: 熱がある場合は休んでください。
+            tiles:
+              - surface: 熱
+                base: 熱
+                reading: ねつ
+                item: ja:word:熱:ねつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: 場合
+                base: 場合
+                reading: ばあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 休んで
+                base: 休む
+                reading: やすんで
+                item: ja:word:休む:やすむ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: あって
+              base: ある
+              reading: あって
+              item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If you cannot get into the parking lot, please go home.
+          answer:
+            text: 駐車場に入れない場合は帰ってください。
+            tiles:
+              - surface: 駐車場
+                base: 駐車場
+                reading: ちゅうしゃじょう
+                item: ja:word:駐車場:ちゅうしゃじょう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入れない
+                base: 入れる
+                reading: いれない
+                item: ja:word:入れる:いれる
+              - surface: 場合
+                base: 場合
+                reading: ばあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 帰って
+                base: 帰る
+                reading: かえって
+                item: ja:word:帰る:かえる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 入れなくて
+              base: 入れる
+              reading: いれなくて
+              item: ja:word:入れる:いれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In case of an accident, please call a doctor.
+          answer:
+            text: 事故の場合は医者を呼んでください。
+            tiles:
+              - surface: 事故
+                base: 事故
+                reading: じこ
+                item: ja:word:事故:じこ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 場合
+                base: 場合
+                reading: ばあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 呼んで
+                base: 呼ぶ
+                reading: よんで
+                item: ja:word:呼ぶ:よぶ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If you drink alcohol, do not drive.
+          answer:
+            text: お酒を飲む場合は運転しないでください。
+            tiles:
+              - surface: お酒
+                base: お酒
+                reading: おさけ
+                item: ja:word:お酒:おさけ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲む
+                base: 飲む
+                reading: のむ
+                item: ja:word:飲む:のむ
+              - surface: 場合
+                base: 場合
+                reading: ばあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 運転しないで
+                base: 運転
+                reading: うんてんしないで
+                item: ja:word:運転:うんてん
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:driving:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:踏む:ふむ
+      - ja:word:滑る:すべる
+      - ja:word:回る:まわる
+      - ja:word:通る:とおる
+      - ja:word:止む:やむ
+      - ja:word:しっかり:しっかり
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 雲
+              match: cloud
+              item: ja:word:雲:くも
+            - term: 季節
+              match: season
+              item: ja:word:季節:きせつ
+            - term: 小鳥
+              match: small bird
+              item: ja:word:小鳥:ことり
+            - term: 空気
+              match: air
+              item: ja:word:空気:くうき
+            - term: 虫
+              match: insect
+              item: ja:word:虫:むし
+  - key: ja-en:n4:driving:kanji-1
+    type: kanji
+    title: 'Kanji 場 春 転 意'
+    status: published
+    items:
+      - ja:kanji:場
+      - ja:kanji:春
+      - ja:kanji:転
+      - ja:kanji:意
+  - key: ja-en:n4:driving:temo
+    type: grammar
+    title: 'Even if'
+    status: published
+    items: [ja:grammar:temo]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will go even if it rains.”?
+          options:
+            - text: 雨が降ったら、行きません。
+            - text: 雨が降っても、行きます。
+            - text: 雨が降りても、行きます。
+            - text: 雨が降るも、行きます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it is cheap, I will not buy it.”?
+          options:
+            - text: 安くても、買いません。
+            - text: 安いでも、買いません。
+            - text: 安くて、買いません。
+            - text: 安いも、買いません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even children can understand this.”?
+          options:
+            - text: 子供ても分かります。
+            - text: 子供が分かりません。
+            - text: 子供くても分かります。
+            - text: 子供でも分かります。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「走っても、間に合いません。」mean?
+          options:
+            - text: If you run, you will be in time.
+            - text: You ran, so you were in time.
+            - text: Even if you run, you will not be in time.
+            - text: Do not run; there is time.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「何を食べてもおいしいです。」mean?
+          options:
+            - text: What tastes good?
+            - text: I want to eat something good.
+            - text: Whatever I eat tastes good.
+            - text: Nothing tastes good.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「注意しても、父はたばこを吸います。」mean?
+          options:
+            - text: My father stopped smoking because I warned him.
+            - text: Even when I warn him, my father smokes.
+            - text: My father warns me not to smoke.
+            - text: I will warn my father if he smokes.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the ても form of 静か?
+          options:
+            - text: 静かでも
+            - text: 静かても
+            - text: 静かくても
+            - text: 静かいでも
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one can follow「眠くても」?
+          options:
+            - text: すぐに寝ます
+            - text: 早く眠りたいです
+            - text: 勉強できません
+            - text: 勉強します
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form fits in「いくら＿、分かりません」 (use 読む)?
+          options:
+            - text: 読むと
+            - text: 読めば
+            - text: 読みながら
+            - text: 読んでも
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does「行かなくても」mean?
+          options:
+            - text: because (someone) went
+            - text: before (someone) goes
+            - text: even if (someone) does not go
+            - text: (someone) must go
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if it is far, I will walk. (use 遠い)
+          before: 遠
+          after: 、歩きます。
+          accept:
+            - text: くても
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if I am tired, I practice. (use 疲れる)
+          before: 疲れ
+          after: 、練習します。
+          accept:
+            - text: ても
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even though he studied, he failed. (use 勉強する)
+          before: 勉強
+          after: 、失敗しました。
+          accept:
+            - text: しても
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is dangerous even for adults. (one word)
+          before: 大人
+          after: 危険です。
+          accept:
+            - text: でも
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even if you take medicine, a cold does not get better at once. (use 飲む)
+          before: 薬を
+          after: 、風邪はすぐに治りません。
+          accept:
+            - text: 飲んでも
+            - text: のんでも
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if it is cold, he does not wear a coat. (use 寒い)
+          before: 寒
+          after: 、彼はコートを着ません。
+          accept:
+            - text: くても
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: No matter how many times I read it, I do not understand. (use 読む)
+          before: 何回
+          after: 分かりません。
+          accept:
+            - text: 読んでも
+            - text: よんでも
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if I do not have money, I am happy. (use ない)
+          before: お金が
+          after: 、楽しいです。
+          accept:
+            - text: なくても
+            - text: 無くても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if you hurry, it takes an hour.
+          answer:
+            text: 急いでも一時間かかります。
+            tiles:
+              - surface: 急いで
+                base: 急ぐ
+                reading: いそいで
+                item: ja:word:急ぐ:いそぐ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 一時間
+                base: 一時間
+                reading: いちじかん
+              - surface: かかります
+                base: かかる
+                reading: かかります
+                item: ja:word:かかる:かかる
+          distractors:
+            - surface: 急ぐ
+              base: 急ぐ
+              reading: いそぐ
+              item: ja:word:急ぐ:いそぐ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even if it is raining, there is a match.
+          answer:
+            text: 雨でも野球があります。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 野球
+                base: 野球
+                reading: やきゅう
+                item: ja:word:野球:やきゅう
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 雨が
+              base: 雨が
+              reading: あめが
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even though I turned on the heater, the room is cold.
+          answer:
+            text: 暖房をつけても部屋が寒いです。
+            tiles:
+              - surface: 暖房
+                base: 暖房
+                reading: だんぼう
+                item: ja:word:暖房:だんぼう
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけて
+                base: つける
+                reading: つけて
+                item: ja:word:つける:つける
+              - surface: も
+                base: も
+                reading: も
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: が
+                base: が
+                reading: が
+              - surface: 寒い
+                base: 寒い
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: つける
+              base: つける
+              reading: つける
+              item: ja:word:つける:つける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if you press the button, it does not move.
+          answer:
+            text: ボタンを押しても動きません。
+            tiles:
+              - surface: ボタン
+                base: ボタン
+                reading: ボタン
+                item: ja:word:ボタン:ボタン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 押して
+                base: 押す
+                reading: おして
+                item: ja:word:押す:おす
+              - surface: も
+                base: も
+                reading: も
+              - surface: 動きません
+                base: 動く
+                reading: うごきません
+                item: ja:word:動く:うごく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even if it is difficult, I study every day.
+          answer:
+            text: 難しくても毎日勉強します。
+            tiles:
+              - surface: 難しくて
+                base: 難しい
+                reading: むずかしくて
+                item: ja:word:難しい:むずかしい
+              - surface: も
+                base: も
+                reading: も
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 勉強します
+                base: 勉強
+                reading: べんきょうします
+                item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:driving:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:driving:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 列車
+              match: train (long-distance)
+              item: ja:word:列車:れっしゃ
+            - term: 特急
+              match: limited express
+              item: ja:word:特急:とっきゅう
+            - term: 乗り換える
+              match: to change (trains)
+              item: ja:word:乗り換える:のりかえる
+            - term: 急行
+              match: express train
+              item: ja:word:急行:きゅうこう
+            - term: 乗り物
+              match: vehicle
+              item: ja:word:乗り物:のりもの
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who drives a bus?
+          options:
+            - text: 看護師
+            - text: 先生
+            - text: 歯医者
+            - text: 運転手
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do you buy gasoline?
+          options:
+            - text: 駐車場
+            - text: 坂
+            - text: ガソリンスタンド
+            - text: 交差点
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「交通事故が多いですから、注意して運転してください。」mean?
+          options:
+            - text: There was an accident because of the traffic.
+            - text: There are many traffic accidents, so please drive carefully.
+            - text: I drive carefully, so I have no accidents.
+            - text: There is a lot of traffic, so please take a train.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出発
+              match: departure
+              item: ja:word:出発:しゅっぱつ
+            - term: 途中
+              match: on the way
+              item: ja:word:途中:とちゅう
+            - term: 下りる
+              match: to get off, go down
+              item: ja:word:下りる:おりる
+            - term: 到着
+              match: arrival
+              item: ja:word:到着:とうちゃく
+            - term: 近づく
+              match: to get near
+              item: ja:word:近づく:ちかづく
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「雨が止みました。でも、坂は滑りますよ。」mean?
+          options:
+            - text: The rain has stopped. But the slope is slippery.
+            - text: The rain has not stopped. But the slope is safe.
+            - text: It started to rain on the slope.
+            - text: I slipped on the slope in the rain.
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please hold on tight. (one word; it also means "firmly")
+          before: しっかり
+          after: ください。
+          accept:
+            - text: 持って
+            - text: もって
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Big cars do not go through this street. (use 通る)
+          before: 大きい車はこの道を
+          after: 。
+          accept:
+            - text: 通りません
+            - text: とおりません
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 空く
+              match: to be empty, free
+              item: ja:word:空く:あく
+            - term: 林
+              match: woods
+              item: ja:word:林:はやし
+            - term: 込む
+              match: to be crowded
+              item: ja:word:込む:こむ
+            - term: 森
+              match: forest
+              item: ja:word:森:もり
+            - term: 遅刻
+              match: being late (for school)
+              item: ja:word:遅刻:ちこく
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Even if it is safe, please be careful. (use 安全)
+          before: 安全
+          after: 、注意してください。
+          accept:
+            - text: でも
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In case of an accident, please call here.
+          answer:
+            text: 事故の場合はここに電話してください。
+            tiles:
+              - surface: 事故
+                base: 事故
+                reading: じこ
+                item: ja:word:事故:じこ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 場合
+                base: 場合
+                reading: ばあい
+              - surface: は
+                base: は
+                reading: は
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話して
+                base: 電話
+                reading: でんわして
+                item: ja:word:電話:でんわ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Someone stepped on my foot.
+          answer:
+            text: 誰かが私の足を踏みました。
+            tiles:
+              - surface: 誰か
+                base: 誰か
+                reading: だれか
+              - surface: が
+                base: が
+                reading: が
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 足
+                base: 足
+                reading: あし
+                item: ja:word:足:あし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 踏みました
+                base: 踏む
+                reading: ふみました
+                item: ja:word:踏む:ふむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 石
+              match: stone
+              item: ja:word:石:いし
+            - term: 草
+              match: grass
+              item: ja:word:草:くさ
+            - term: 枝
+              match: branch
+              item: ja:word:枝:えだ
+            - term: 砂
+              match: sand
+              item: ja:word:砂:すな
+            - term: 葉
+              match: leaf
+              item: ja:word:葉:は
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “parking lot”?
+          answerLanguage: target
+          accept:
+            - text: 駐車場
+            - text: ちゅうしゃじょう

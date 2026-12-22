@@ -1,0 +1,1422 @@
+# N4 unit 28 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:housework
+section: ja-en:n4-2
+title: 'Little by little'
+status: published
+lessons:
+  - key: ja-en:n4:housework:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:お宅:おたく
+      - ja:word:糸:いと
+      - ja:word:鏡:かがみ
+      - ja:word:消しゴム:けしゴム
+      - ja:word:道具:どうぐ
+      - ja:word:布団:ふとん
+  - key: ja-en:n4:housework:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:乾く:かわく
+      - ja:word:塗る:ぬる
+      - ja:word:移る:うつる
+      - ja:word:写す:うつす
+      - ja:word:起こす:おこす
+      - ja:word:冷える:ひえる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 得意
+              match: good at
+              item: ja:word:得意:とくい
+            - term: 大分
+              match: quite, a lot
+              item: ja:word:大分:だいぶ
+            - term: 打つ
+              match: to hit
+              item: ja:word:打つ:うつ
+            - term: 苦手
+              match: bad at
+              item: ja:word:苦手:にがて
+            - term: ずっと
+              match: all the time, by far
+              item: ja:word:ずっと:ずっと
+  - key: ja-en:n4:housework:shika-nai
+    type: grammar
+    title: 'Only this, and no more'
+    status: published
+    items: [ja:grammar:shika-nai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have only one hundred yen.”?
+          options:
+            - text: 百円しかあります。
+            - text: 百円だけしかです。
+            - text: 百円しかありません。
+            - text: 百円がしかありません。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Only he came.”?
+          options:
+            - text: 彼しか来ました。
+            - text: 彼しか来ませんでした。
+            - text: 彼は来ませんでした。
+            - text: 彼がしか来ました。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I drank only tea.”?
+          options:
+            - text: お茶しか飲みませんでした。
+            - text: お茶しか飲みました。
+            - text: お茶をしか飲みました。
+            - text: お茶も飲みませんでした。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ひらがなしか読めません。」mean?
+          options:
+            - text: I cannot read hiragana.
+            - text: I can read more than hiragana.
+            - text: I do not want to read hiragana.
+            - text: I can read only hiragana.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「冷蔵庫に牛乳しかありません。」mean?
+          options:
+            - text: There is no milk in the refrigerator.
+            - text: There is milk and more in the refrigerator.
+            - text: Please put only milk in the refrigerator.
+            - text: There is nothing but milk in the refrigerator.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「十分しか待ちませんでした。」mean?
+          options:
+            - text: I waited more than ten minutes.
+            - text: I could not wait ten minutes.
+            - text: I waited only ten minutes.
+            - text: I will wait ten minutes.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「三人＿来ませんでした。」 Three people came. Which one fits?
+          options:
+            - text: だけ
+            - text: しか
+            - text: まで
+            - text: でも
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one feels like “it is not enough”?
+          options:
+            - text: 千円しかありません。
+            - text: 千円あります。
+            - text: 千円だけあります。
+            - text: 千円もあります。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one says the same fact as「一つしかありません」?
+          options:
+            - text: 一つだけあります。
+            - text: 一つもありません。
+            - text: 一つではありません。
+            - text: 二つあります。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「この本は図書館＿読めません。」 Only in the library. Which one fits?
+          options:
+            - text: しかで
+            - text: をしか
+            - text: がしか
+            - text: でしか
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is only one key. (two kana)
+          before: かぎは一つ
+          after: ありません。
+          accept:
+            - text: しか
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I slept only four hours. (use 寝る)
+          before: 四時間しか
+          after: 。
+          accept:
+            - text: 寝ませんでした
+            - text: ねませんでした
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My little brother eats only meat. (use 食べる)
+          before: 弟は肉しか
+          after: 。
+          accept:
+            - text: 食べません
+            - text: たべません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There are only women in this class. (use いる)
+          before: このクラスには女の人しか
+          after: 。
+          accept:
+            - text: いません
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have only one more day. (use ある)
+          before: もう一日しか
+          after: 。
+          accept:
+            - text: ありません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He speaks only English. (use 話す)
+          before: 彼は英語しか
+          after: 。
+          accept:
+            - text: 話しません
+            - text: はなしません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You can buy it only at this shop. (two kana)
+          before: この店で
+          after: 買えません。
+          accept:
+            - text: しか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I know only his name. (use 知る)
+          before: 彼の名前しか
+          after: 。
+          accept:
+            - text: 知りません
+            - text: しりません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have only this pair of shoes.
+          answer:
+            text: 靴はこれしかありません。
+            tiles:
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: ありません
+                base: ある
+                reading: ありません
+                item: ja:word:ある:ある
+          distractors:
+            - surface: だけ
+              base: だけ
+              reading: だけ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Only two people know it.
+          answer:
+            text: 二人しか知りません。
+            tiles:
+              - surface: 二人
+                base: 二人
+                reading: ふたり
+                item: ja:word:二人:ふたり
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: 知りません
+                base: 知る
+                reading: しりません
+                item: ja:word:知る:しる
+          distractors:
+            - surface: 知ります
+              base: 知る
+              reading: しります
+              item: ja:word:知る:しる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I drink only water in the morning.
+          answer:
+            text: 朝は水しか飲みません。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: 飲みません
+                base: 飲む
+                reading: のみません
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: 飲みます
+              base: 飲む
+              reading: のみます
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is only one mirror in this house.
+          answer:
+            text: このうちに鏡は一つしかありません。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: うち
+                base: うち
+                reading: うち
+                item: ja:word:うち:うち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 鏡
+                base: 鏡
+                reading: かがみ
+                item: ja:word:鏡:かがみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一つ
+                base: 一つ
+                reading: ひとつ
+                item: ja:word:一つ:ひとつ
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: ありません
+                base: ある
+                reading: ありません
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In the end I could read only half of the book.
+          answer:
+            text: とうとう本を半分しか読めませんでした。
+            tiles:
+              - surface: とうとう
+                base: とうとう
+                reading: とうとう
+                item: ja:word:とうとう:とうとう
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 半分
+                base: 半分
+                reading: はんぶん
+                item: ja:word:半分:はんぶん
+              - surface: しか
+                base: しか
+                reading: しか
+              - surface: 読めませんでした
+                base: 読める
+                reading: よめませんでした
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:housework:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:以上:いじょう
+      - ja:word:以下:いか
+      - ja:word:以内:いない
+      - ja:word:以外:いがい
+      - ja:word:億:おく
+      - ja:word:倍:ばい
+      - ja:word:割合:わりあい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 試合
+              match: match, game
+              item: ja:word:試合:しあい
+            - term: 勝つ
+              match: to win
+              item: ja:word:勝つ:かつ
+            - term: 投げる
+              match: to throw
+              item: ja:word:投げる:なげる
+            - term: 進む
+              match: to move forward
+              item: ja:word:進む:すすむ
+            - term: 負ける
+              match: to lose (a game)
+              item: ja:word:負ける:まける
+  - key: ja-en:n4:housework:kanji-1
+    type: kanji
+    title: 'Kanji 以 服 写 起'
+    status: published
+    items:
+      - ja:kanji:以
+      - ja:kanji:服
+      - ja:kanji:写
+      - ja:kanji:起
+  - key: ja-en:n4:housework:ijou-ika
+    type: grammar
+    title: 'More, less, within'
+    status: published
+    items: [ja:grammar:ijou-ika]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Ten people or more came.”?
+          options:
+            - text: 以上十人来ました。
+            - text: 十人以上来ました。
+            - text: 十人以下来ました。
+            - text: 十人以外来ました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please pay within three days.”?
+          options:
+            - text: 三日以内に払ってください。
+            - text: 三日以外に払ってください。
+            - text: 以内三日に払ってください。
+            - text: 三日以上に払ってください。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Everyone except him came.”?
+          options:
+            - text: 彼以内はみんな来ました。
+            - text: 彼以上はみんな来ました。
+            - text: 以外彼はみんな来ました。
+            - text: 彼以外はみんな来ました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二十歳以上の人はお酒を飲んでもいいです。」mean?
+          options:
+            - text: People under twenty may drink alcohol.
+            - text: Only people aged twenty may drink alcohol.
+            - text: People aged twenty or over may drink alcohol.
+            - text: People over twenty must drink alcohol.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「千円以下のプレゼントを選びましょう。」mean?
+          options:
+            - text: Let's choose a present for more than a thousand yen.
+            - text: The present cost a thousand yen.
+            - text: Let's choose a present for a thousand yen or less.
+            - text: Let's choose a thousand presents.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「駅から歩いて五分以内です。」mean?
+          options:
+            - text: It is more than five minutes on foot from the station.
+            - text: It is within five minutes on foot from the station.
+            - text: The train leaves in five minutes.
+            - text: It is five minutes by train.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「十人以上」 Does it include ten people?
+          options:
+            - text: yes
+            - text: no
+            - text: only on Sundays
+            - text: it does not say
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「五歳以下の子供」 Which child is NOT one of them?
+          options:
+            - text: a child of five
+            - text: a child of four
+            - text: a child of three
+            - text: a child of six
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「月曜日＿は毎日開いています。」 The shop is closed on Monday. Which one fits?
+          options:
+            - text: 以内
+            - text: 以上
+            - text: 以下
+            - text: 以外
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “within an hour”?
+          options:
+            - text: 一時間以上
+            - text: 一時間以下
+            - text: 一時間以内
+            - text: 一時間以外
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please come back within an hour. (one word)
+          before: 一時間
+          after: に戻ってください。
+          accept:
+            - text: 以内
+            - text: いない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There were a hundred people or more. (one word)
+          before: 百人
+          after: いました。
+          accept:
+            - text: 以上
+            - text: いじょう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It costs a thousand yen or less. (one word)
+          before: 千円
+          after: です。
+          accept:
+            - text: 以下
+            - text: いか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I eat everything except fish. (one word)
+          before: 魚
+          after: は何でも食べます。
+          accept:
+            - text: 以外
+            - text: いがい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have lived here for five years or more. (one word)
+          before: 五年
+          after: ここに住んでいます。
+          accept:
+            - text: 以上
+            - text: いじょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please write it in a hundred characters or less. (one word)
+          before: 百字
+          after: で書いてください。
+          accept:
+            - text: 以下
+            - text: いか
+            - text: 以内
+            - text: いない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The part must be fixed within a week. (one word)
+          before: 一週間
+          after: に直さなければなりません。
+          accept:
+            - text: 以内
+            - text: いない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: People other than students, please do not enter. (one word)
+          before: 学生
+          after: は入らないでください。
+          accept:
+            - text: 以外
+            - text: いがい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It takes two hours or more to get there.
+          answer:
+            text: そこまで二時間以上かかります。
+            tiles:
+              - surface: そこ
+                base: そこ
+                reading: そこ
+                item: ja:word:そこ:そこ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 二時間
+                base: 二時間
+                reading: にじかん
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: かかります
+                base: かかる
+                reading: かかります
+                item: ja:word:かかる:かかる
+          distractors:
+            - surface: 以内
+              base: 以内
+              reading: いない
+              item: ja:word:以内:いない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am free except on Friday.
+          answer:
+            text: 金曜日以外は暇です。
+            tiles:
+              - surface: 金曜日
+                base: 金曜日
+                reading: きんようび
+                item: ja:word:金曜日:きんようび
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 暇
+                base: 暇
+                reading: ひま
+                item: ja:word:暇:ひま
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 以内
+              base: 以内
+              reading: いない
+              item: ja:word:以内:いない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please decide within ten minutes if you can.
+          answer:
+            text: なるべく十分以内に決めてください。
+            tiles:
+              - surface: なるべく
+                base: なるべく
+                reading: なるべく
+                item: ja:word:なるべく:なるべく
+              - surface: 十分
+                base: 十分
+                reading: じゅっぷん
+                item: ja:word:十分:じゅうぶん
+              - surface: 以内
+                base: 以内
+                reading: いない
+                item: ja:word:以内:いない
+              - surface: に
+                base: に
+                reading: に
+              - surface: 決めて
+                base: 決める
+                reading: きめて
+                item: ja:word:決める:きめる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 以外
+              base: 以外
+              reading: いがい
+              item: ja:word:以外:いがい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I sleep eight hours or more every day.
+          answer:
+            text: 毎日八時間以上寝ます。
+            tiles:
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 八時間
+                base: 八時間
+                reading: はちじかん
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: 寝ます
+                base: 寝る
+                reading: ねます
+                item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I bought it for two thousand yen or less.
+          answer:
+            text: 二千円以下で買いました。
+            tiles:
+              - surface: 二千円
+                base: 二千円
+                reading: にせんえん
+              - surface: 以下
+                base: 以下
+                reading: いか
+                item: ja:word:以下:いか
+              - surface: で
+                base: で
+                reading: で
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:housework:sa-nominalizer
+    type: grammar
+    title: 'How high, how heavy'
+    status: published
+    items: [ja:grammar:sa-nominalizer]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How tall is this building?”?
+          options:
+            - text: このビルの高いはどのくらいですか。
+            - text: このビルの高くはどのくらいですか。
+            - text: このビルの高さはどのくらいですか。
+            - text: このビルの高いさはどのくらいですか。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The weight of this box is five kilos.”?
+          options:
+            - text: この箱の重いは五キロです。
+            - text: この箱の重さは五キロです。
+            - text: この箱の重くは五キロです。
+            - text: この箱が重さは五キロです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I understood how important health is.”?
+          options:
+            - text: 健康の大切さが分かりました。
+            - text: 健康の大切が分かりました。
+            - text: 健康の大切なさが分かりました。
+            - text: 健康の大切くが分かりました。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この湖の深さは百メートルです。」mean?
+          options:
+            - text: This lake is one hundred meters long.
+            - text: This lake is one hundred meters wide.
+            - text: This lake is one hundred meters away.
+            - text: This lake is one hundred meters deep.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「町の人の親切さが嬉しかったです。」mean?
+          options:
+            - text: The people in the town were happy to see me.
+            - text: I was kind to the people in the town.
+            - text: I was happy to leave the town.
+            - text: The kindness of the people in the town made me happy.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「駅の便利さで、この家に決めました。」mean?
+          options:
+            - text: This house is near the station but not convenient.
+            - text: I chose the house before I saw the station.
+            - text: I chose this house because the station makes it convenient.
+            - text: The station is convenient, but the house is not.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the noun from 長い?
+          options:
+            - text: 長くさ
+            - text: 長さ
+            - text: 長いさ
+            - text: 長きさ
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the noun from いい?
+          options:
+            - text: よさ
+            - text: いさ
+            - text: いいさ
+            - text: よくさ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word asks for the size of a table?
+          options:
+            - text: 大きさ
+            - text: 重さ
+            - text: 明るさ
+            - text: 暑さ
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the noun from 静か?
+          options:
+            - text: 静かなさ
+            - text: 静さ
+            - text: 静かいさ
+            - text: 静かさ
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The height of the mountain is two thousand meters. (use 高い)
+          before: 山の
+          after: は二千メートルです。
+          accept:
+            - text: 高さ
+            - text: たかさ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please tell me the length of the bridge. (use 長い)
+          before: 橋の
+          after: を教えてください。
+          accept:
+            - text: 長さ
+            - text: ながさ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I cannot sleep because of this heat. (use 暑い)
+          before: この
+          after: で眠れません。
+          accept:
+            - text: 暑さ
+            - text: あつさ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The two boxes have the same size. (use 大きい)
+          before: 二つの箱は
+          after: が同じです。
+          accept:
+            - text: 大きさ
+            - text: おおきさ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What is the weight of this baggage? (use 重い)
+          before: この荷物の
+          after: はどのくらいですか。
+          accept:
+            - text: 重さ
+            - text: おもさ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I was surprised at the speed of the train. (use 速い)
+          before: 電車の
+          after: に驚きました。
+          accept:
+            - text: 速さ
+            - text: はやさ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I like the brightness of this room. (use 明るい)
+          before: この部屋の
+          after: が好きです。
+          accept:
+            - text: 明るさ
+            - text: あかるさ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The difficulty of kanji surprised me. (use 難しい)
+          before: 漢字の
+          after: に驚きました。
+          accept:
+            - text: 難しさ
+            - text: むずかしさ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The size of my room is six tatami mats.
+          answer:
+            text: 部屋の広さは畳六つです。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 広さ
+                base: 広い
+                reading: ひろさ
+                item: ja:word:広い:ひろい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 畳
+                base: 畳
+                reading: たたみ
+                item: ja:word:畳:たたみ
+              - surface: 六つ
+                base: 六つ
+                reading: むっつ
+                item: ja:word:六つ:むっつ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 広い
+              base: 広い
+              reading: ひろい
+              item: ja:word:広い:ひろい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I was surprised by the beauty of the scenery.
+          answer:
+            text: 景色の美しさに驚きました。
+            tiles:
+              - surface: 景色
+                base: 景色
+                reading: けしき
+                item: ja:word:景色:けしき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 美しさ
+                base: 美しい
+                reading: うつくしさ
+                item: ja:word:美しい:うつくしい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 驚きました
+                base: 驚く
+                reading: おどろきました
+                item: ja:word:驚く:おどろく
+          distractors:
+            - surface: 美しい
+              base: 美しい
+              reading: うつくしい
+              item: ja:word:美しい:うつくしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please compare the size of these two.
+          answer:
+            text: 二つの大きさを比べてください。
+            tiles:
+              - surface: 二つ
+                base: 二つ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 大きさ
+                base: 大きい
+                reading: おおきさ
+                item: ja:word:大きい:おおきい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 比べて
+                base: 比べる
+                reading: くらべて
+                item: ja:word:比べる:くらべる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 大きい
+              base: 大きい
+              reading: おおきい
+              item: ja:word:大きい:おおきい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How deep is this river?
+          answer:
+            text: この川の深さはどのくらいですか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 深さ
+                base: 深い
+                reading: ふかさ
+                item: ja:word:深い:ふかい
+              - surface: は
+                base: は
+                reading: は
+              - surface: どのくらい
+                base: どのくらい
+                reading: どのくらい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I understood the fun of sports.
+          answer:
+            text: スポーツの楽しさが分かりました。
+            tiles:
+              - surface: スポーツ
+                base: スポーツ
+                reading: スポーツ
+                item: ja:word:スポーツ:スポーツ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 楽しさ
+                base: 楽しい
+                reading: たのしさ
+                item: ja:word:楽しい:たのしい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 分かりました
+                base: 分かる
+                reading: わかりました
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:housework:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:housework:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 済む
+              match: to finish, be over
+              item: ja:word:済む:すむ
+            - term: 最初
+              match: the first
+              item: ja:word:最初:さいしょ
+            - term: 過ぎる
+              match: to pass, go by
+              item: ja:word:過ぎる:すぎる
+            - term: 終わり
+              match: end
+              item: ja:word:終わり:おわり
+            - term: 最後
+              match: the last
+              item: ja:word:最後:さいご
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You wrote it wrong with a pencil. What do you need?
+          options:
+            - text: 消しゴム
+            - text: 鏡
+            - text: 糸
+            - text: 布団
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: The washing was wet, and now it is not. What happened?
+          options:
+            - text: 冷えました
+            - text: 移りました
+            - text: 塗りました
+            - text: 乾きました
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: このあいだ
+              match: the other day
+              item: ja:word:このあいだ:このあいだ
+            - term: 時代
+              match: era, period
+              item: ja:word:時代:じだい
+            - term: 暮れる
+              match: to get dark, come to an end (a day, a year)
+              item: ja:word:暮れる:くれる
+            - term: 昔
+              match: long ago
+              item: ja:word:昔:むかし
+            - term: 間
+              match: interval, while
+              item: ja:word:間:あいだ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「日曜日以外は毎朝六時に子供を起こします。」mean?
+          options:
+            - text: I wake the children at six only on Sunday.
+            - text: The children wake me at six every morning.
+            - text: I wake the children at six every morning except Sunday.
+            - text: The children get up before six every day.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ノートを写しました。三十分しかかかりませんでした。」mean?
+          options:
+            - text: I bought a notebook. It cost only thirty yen.
+            - text: I copied the notebook. It took only thirty minutes.
+            - text: I wrote in my notebook for more than thirty minutes.
+            - text: I lost my notebook thirty minutes ago.
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 用意
+              match: getting ready
+              item: ja:word:用意:ようい
+            - term: 帰宅
+              match: returning home
+              item: ja:word:帰宅:きたく
+            - term: 準備
+              match: preparation
+              item: ja:word:準備:じゅんび
+            - term: 帰り
+              match: the way home, return
+              item: ja:word:帰り:かえり
+            - term: 誕生
+              match: birth
+              item: ja:word:誕生:たんじょう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: The beer is getting colder and colder. (use 冷える)
+          before: ビールがどんどん
+          after: きました。
+          accept:
+            - text: 冷えて
+            - text: ひえて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: There is only one mirror. (two kana)
+          before: 鏡は一つ
+          after: ありません。
+          accept:
+            - text: しか
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 新聞社
+              match: newspaper company
+              item: ja:word:新聞社:しんぶんしゃ
+            - term: 外出
+              match: going out
+              item: ja:word:外出:がいしゅつ
+            - term: 生産
+              match: production
+              item: ja:word:生産:せいさん
+            - term: 貿易
+              match: foreign trade
+              item: ja:word:貿易:ぼうえき
+            - term: 工場
+              match: workshop, small factory
+              item: ja:word:工場:こうば
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: What is the length of this thread? (use 長い)
+          before: この糸の
+          after: はどのくらいですか。
+          accept:
+            - text: 長さ
+            - text: ながさ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I finally painted the wall.
+          answer:
+            text: やっと壁を塗りました。
+            tiles:
+              - surface: やっと
+                base: やっと
+                reading: やっと
+                item: ja:word:やっと:やっと
+              - surface: 壁
+                base: 壁
+                reading: かべ
+                item: ja:word:壁:かべ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 塗りました
+                base: 塗る
+                reading: ぬりました
+                item: ja:word:塗る:ぬる
+          distractors:
+            - surface: 冷えました
+              base: 冷える
+              reading: ひえました
+              item: ja:word:冷える:ひえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 競争
+              match: competition
+              item: ja:word:競争:きょうそう
+            - term: 頑張る
+              match: to try hard
+              item: ja:word:頑張る:がんばる
+            - term: 成功
+              match: success
+              item: ja:word:成功:せいこう
+            - term: 一生懸命
+              match: with all one's might
+              item: ja:word:一生懸命:いっしょうけんめい
+            - term: 力
+              match: power, strength
+              item: ja:word:力:ちから
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please put the tools into that box.
+          answer:
+            text: その箱に道具を入れてください。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 箱
+                base: 箱
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 道具
+                base: 道具
+                reading: どうぐ
+                item: ja:word:道具:どうぐ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 入れて
+                base: 入れる
+                reading: いれて
+                item: ja:word:入れる:いれる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “double, twice as much”?
+          answerLanguage: target
+          accept:
+            - text: 倍
+            - text: ばい
+            - text: 二倍
+            - text: にばい
