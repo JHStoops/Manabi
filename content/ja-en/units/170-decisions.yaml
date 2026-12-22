@@ -1,0 +1,1366 @@
+# N3 unit 78 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:decisions
+section: ja-en:n3-5
+title: Make up your mind
+status: published
+lessons:
+  - key: ja-en:n3:decisions:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:決心:けっしん
+      - ja:word:考慮:こうりょ
+      - ja:word:無視:むし
+      - ja:word:相続:そうぞく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 実現
+              match: coming true
+              item: ja:word:実現:じつげん
+            - term: 実行
+              match: putting into action
+              item: ja:word:実行:じっこう
+            - term: 実施
+              match: carrying out
+              item: ja:word:実施:じっし
+            - term: 実際
+              match: in fact, reality
+              item: ja:word:実際:じっさい
+            - term: 現実
+              match: reality
+              item: ja:word:現実:げんじつ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 期待
+              match: expectation
+              item: ja:word:期待:きたい
+            - term: 解決
+              match: solution
+              item: ja:word:解決:かいけつ
+            - term: 解釈
+              match: interpretation
+              item: ja:word:解釈:かいしゃく
+            - term: 手段
+              match: means
+              item: ja:word:手段:しゅだん
+            - term: 方法
+              match: method
+              item: ja:word:方法:ほうほう
+  - key: ja-en:n3:decisions:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:限る:かぎる
+      - ja:word:限界:げんかい
+      - ja:word:予測:よそく
+      - ja:word:予期:よき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 優れる
+              match: to be excellent
+              item: ja:word:優れる:すぐれる
+            - term: 優秀
+              match: outstanding
+              item: ja:word:優秀:ゆうしゅう
+            - term: 名人
+              match: master
+              item: ja:word:名人:めいじん
+            - term: 賞
+              match: prize
+              item: ja:word:賞:しょう
+            - term: 収める
+              match: to obtain, to put away
+              item: ja:word:収める:おさめる
+  - key: ja-en:n3:decisions:mai
+    type: grammar
+    title: 'Will not, probably not: まい'
+    status: published
+    items:
+      - ja:grammar:mai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will never go again.” (strong, written)?
+          options:
+            - text: もう二度と行ってまい。
+            - text: もう二度と行くまい。
+            - text: もう二度と行きまい。
+            - text: もう二度と行ったまい。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He probably will not come.” (written)?
+          options:
+            - text: 彼は来たまい。
+            - text: 彼は来るまい。
+            - text: 彼は来てまい。
+            - text: 彼は来ればまい。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “whether it rains or not”?
+          options:
+            - text: 雨が降るまいと降って
+            - text: 雨が降ってと降るまい
+            - text: 雨が降ろうと降るまいと
+            - text: 雨が降りと降らまいと
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お酒はもう飲むまい。」mean?
+          options:
+            - text: I will not drink any more.
+            - text: Let's drink some more.
+            - text: I want to drink more.
+            - text: I have not drunk yet.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「そんなことはあるまい。」mean?
+          options:
+            - text: That is surely not so.
+            - text: That is surely so.
+            - text: Such things happen often.
+            - text: I want it to be so.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「行こうか行くまいか、考えている。」mean?
+          options:
+            - text: I have decided to go.
+            - text: I think that they will not go.
+            - text: I am thinking about whether to go or not.
+            - text: I am thinking about where to go.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What two meanings does まい have?
+          options:
+            - text: “I want” and “please”
+            - text: “I will not” and “probably not”
+            - text: “only” and “also”
+            - text: “already” and “not yet”
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: When the subject is “I”, まい shows...
+          options:
+            - text: a guess
+            - text: a request
+            - text: a hope
+            - text: a strong will not to do it
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the everyday way to say 来るまい (about another person)?
+          options:
+            - text: 来ないだろう
+            - text: 来てください
+            - text: 来るだろう
+            - text: 来たい
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How does まい sound?
+          options:
+            - text: casual
+            - text: childish
+            - text: very polite in shops
+            - text: old and written
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will never tell a lie again. (use つく)
+          before: もう二度とうそは
+          after: まい。
+          accept:
+            - text: つく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It probably will not rain tomorrow. (use 降る)
+          before: 明日は雨は
+          after: まい。
+          accept:
+            - text: 降る
+            - text: ふる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I thought that I would never lose again. (use 負ける)
+          before: もう
+          after: まいと思った。
+          accept:
+            - text: 負ける
+            - text: まける
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Nobody will believe it.
+          before: 誰も信じる
+          after: 。
+          accept:
+            - text: まい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I held on so as not to cry. (use 泣く)
+          before: ''
+          after: まいと、我慢した。
+          accept:
+            - text: 泣く
+            - text: なく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whether you eat or not, the price is the same. (use 食べる)
+          before: 食べようと
+          after: まいと、料金は同じだ。
+          accept:
+            - text: 食べる
+            - text: たべる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is probably no other way. (use ある)
+          before: ほかに方法は
+          after: まい。
+          accept:
+            - text: ある
+            - text: 有る
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I will not see him again. (use 会う)
+          before: 彼にはもう
+          after: まい。
+          accept:
+            - text: 会う
+            - text: あう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will not say it to anyone.
+          answer:
+            text: もう誰にも言うまい。
+            tiles:
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: も
+                base: も
+                reading: も
+              - surface: 言うまい
+                base: 言う
+                reading: いうまい
+                item: ja:word:言う:いう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He probably does not know it.
+          answer:
+            text: 彼はそれを知るまい。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 知るまい
+                base: 知る
+                reading: しるまい
+                item: ja:word:知る:しる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I decided not to go there again.
+          answer:
+            text: もう二度と行くまいと思った。
+            tiles:
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 二度と
+                base: 二度と
+                reading: にどと
+                item: ja:word:二度と:にどと
+              - surface: 行くまい
+                base: 行く
+                reading: いくまい
+                item: ja:word:行く:いく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思った
+                base: 思う
+                reading: おもった
+                item: ja:word:思う:おもう
+          distractors:
+            - surface: 行って
+              base: 行く
+              reading: いって
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is probably not a lie.
+          answer:
+            text: うそではあるまい。
+            tiles:
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: ではあるまい
+                base: だ
+                reading: ではあるまい
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I will never buy such a thing.
+          answer:
+            text: こんな物は二度と買うまい。
+            tiles:
+              - surface: こんな
+                base: こんな
+                reading: こんな
+                item: ja:word:こんな:こんな
+              - surface: 物
+                base: 物
+                reading: もの
+                item: ja:word:物:もの
+              - surface: は
+                base: は
+                reading: は
+              - surface: 二度と
+                base: 二度と
+                reading: にどと
+                item: ja:word:二度と:にどと
+              - surface: 買うまい
+                base: 買う
+                reading: かうまい
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:decisions:ta-ijou
+    type: grammar
+    title: 'Now that, since: た以上'
+    status: published
+    items:
+      - ja:grammar:ta-ijou
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Now that I have promised, I must do it.”?
+          options:
+            - text: 約束して以上、やらなければならない。
+            - text: 約束し以上、やらなければならない。
+            - text: 約束した以上、やらなければならない。
+            - text: 約束しよう以上、やらなければならない。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Since I have decided, I will not stop.”?
+          options:
+            - text: 決めて以上、やめません。
+            - text: 決めの以上、やめません。
+            - text: 決めよう以上、やめません。
+            - text: 決めた以上、やめません。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is right with a noun (“as long as you are a student”)?
+          options:
+            - text: 学生以上である
+            - text: 学生だの以上
+            - text: 学生である以上
+            - text: 学生に以上
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お金をもらった以上、働くべきだ。」mean?
+          options:
+            - text: You should work to get paid.
+            - text: You got more money than your work is worth.
+            - text: Now that you have been paid, you should work.
+            - text: You were paid, so you need not work.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ここに来た以上、帰るわけにはいかない。」mean?
+          options:
+            - text: I came here because I cannot go home.
+            - text: Now that I have come here, I cannot go home.
+            - text: I went home, so I cannot come here.
+            - text: I came here to take you home.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「知ってしまった以上、黙っていられない。」mean?
+          options:
+            - text: Now that I know, I cannot keep quiet.
+            - text: I know that I should keep quiet.
+            - text: I was quiet because I did not know.
+            - text: I do not want to know more.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes after た以上?
+          options:
+            - text: an accident
+            - text: the weather
+            - text: a number
+            - text: a duty, a will or advice
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does 二十歳以上 mean?
+          options:
+            - text: twenty years old or over
+            - text: now that you are twenty
+            - text: under twenty years old
+            - text: almost twenty
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: くせに
+            - text: ものの
+            - text: からには
+            - text: ばかりに
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You started a hard job. You will not give up. What do you say?
+          options:
+            - text: 始めたばかりに、最後までやる。
+            - text: 始めたくせに、最後までやる。
+            - text: 始めたとたん、最後までやる。
+            - text: 始めた以上、最後までやる。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Now that we play, I want to win. (use 出る)
+          before: 試合に
+          after: 以上、勝ちたい。
+          accept:
+            - text: 出る
+            - text: でる
+            - text: 出た
+            - text: でた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Now that you said it, you must do it. (use 言う)
+          before: ''
+          after: 以上、やらなければならない。
+          accept:
+            - text: 言った
+            - text: いった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Now that I bought it, I will use it every day.
+          before: 買った
+          after: 、毎日使う。
+          accept:
+            - text: 以上
+            - text: いじょう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Now that I have signed, I must keep the contract. (use 契約する)
+          before: ''
+          after: 以上、守らなければならない。
+          accept:
+            - text: 契約した
+            - text: けいやくした
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Now that I became a parent, I will work hard. (use なる)
+          before: 親に
+          after: 以上、がんばります。
+          accept:
+            - text: なった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As long as there is a rule, you must follow it. (use ある)
+          before: 規則が
+          after: 以上、守るべきだ。
+          accept:
+            - text: ある
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Now that he broke his promise, I cannot trust him. (use 破る)
+          before: 約束を
+          after: 以上、彼は信じられない。
+          accept:
+            - text: 破った
+            - text: やぶった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Now that I was chosen, I will do my best. (use 選ばれる)
+          before: ''
+          after: 以上、努力します。
+          accept:
+            - text: 選ばれた
+            - text: えらばれた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Now that I failed, I will try again.
+          answer:
+            text: 失敗した以上もう一度やる。
+            tiles:
+              - surface: 失敗した
+                base: 失敗する
+                reading: しっぱいした
+                item: ja:word:失敗:しっぱい
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: もう一度
+                base: もう一度
+                reading: もういちど
+                item: ja:word:もう一度:もういちど
+              - surface: やる
+                base: やる
+                reading: やる
+                item: ja:word:やる:やる
+          distractors:
+            - surface: 失敗して
+              base: 失敗する
+              reading: しっぱいして
+              item: ja:word:失敗:しっぱい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Now that you are here, please help.
+          answer:
+            text: ここにいる以上手伝ってください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: いる
+                base: いる
+                reading: いる
+                item: ja:word:居る:いる
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: 手伝って
+                base: 手伝う
+                reading: てつだって
+                item: ja:word:手伝う:てつだう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Now that I promised, I will wait.
+          answer:
+            text: 約束した以上待ちます。
+            tiles:
+              - surface: 約束した
+                base: 約束する
+                reading: やくそくした
+                item: ja:word:約束:やくそく
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: 待ちます
+                base: 待つ
+                reading: まちます
+                item: ja:word:待つ:まつ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Now that I decided, I will do it alone.
+          answer:
+            text: 決めた以上一人でやります。
+            tiles:
+              - surface: 決めた
+                base: 決める
+                reading: きめた
+                item: ja:word:決める:きめる
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: で
+                base: で
+                reading: で
+              - surface: やります
+                base: やる
+                reading: やります
+                item: ja:word:やる:やる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Now that you know, you must help me.
+          answer:
+            text: 知った以上手伝わなければならない。
+            tiles:
+              - surface: 知った
+                base: 知る
+                reading: しった
+                item: ja:word:知る:しる
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: 手伝わなければならない
+                base: 手伝う
+                reading: てつだわなければならない
+                item: ja:word:手伝う:てつだう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n3:decisions:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:よす:よす
+      - ja:word:取り上げる:とりあげる
+      - ja:word:取れる:とれる
+      - ja:word:去る:さる
+      - ja:word:残す:のこす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 得る
+              match: to gain
+              item: ja:word:得る:える
+            - term: チャンス
+              match: chance
+              item: ja:word:チャンス:チャンス
+            - term: 感心
+              match: admiration
+              item: ja:word:感心:かんしん
+            - term: 満足
+              match: satisfaction
+              item: ja:word:満足:まんぞく
+            - term: 貴重
+              match: precious
+              item: ja:word:貴重:きちょう
+  - key: ja-en:n3:decisions:kanji-1
+    type: kanji
+    title: Kanji 限 余 許 抜
+    status: published
+    items:
+      - ja:kanji:限
+      - ja:kanji:余
+      - ja:kanji:許
+      - ja:kanji:抜
+  - key: ja-en:n3:decisions:nakanaka-nai
+    type: grammar
+    title: 'Not easily, not readily: なかなか～ない'
+    status: published
+    items:
+      - ja:grammar:nakanaka-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The bus just does not come.”?
+          options:
+            - text: バスがなかなか来る。
+            - text: バスがなかなか来ない。
+            - text: バスがなかなか来た。
+            - text: バスがなかなか来よう。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot get to sleep easily.”?
+          options:
+            - text: なかなか眠れない。
+            - text: なかなか眠れる。
+            - text: なかなか眠った。
+            - text: なかなか眠ろう。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is quite good.” (no negative)?
+          options:
+            - text: なかなかよくないですね。
+            - text: なかなかいいないですね。
+            - text: なかなかいいですね。
+            - text: なかなかいくないですね。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「漢字がなかなか覚えられない。」mean?
+          options:
+            - text: I learned kanji easily.
+            - text: I have a hard time learning kanji.
+            - text: I do not want to learn kanji.
+            - text: I know a lot of kanji.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「熱がなかなか下がらない。」mean?
+          options:
+            - text: The fever went down at once.
+            - text: The fever never went up.
+            - text: The fever is not so high.
+            - text: The fever will not go down easily.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼女はなかなか笑わない。」mean?
+          options:
+            - text: It takes a lot to make her laugh.
+            - text: She laughs a lot.
+            - text: She laughed at last.
+            - text: She never stops laughing.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: なかなか with ない says that something...
+          options:
+            - text: is quite good
+            - text: takes more time or effort than you hoped
+            - text: never happens at all
+            - text: happened too fast
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: なかなか without ない means...
+          options:
+            - text: not at all
+            - text: slowly
+            - text: quite, pretty
+            - text: never
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is ぜんぜん〜ない different?
+          options:
+            - text: It means “not easily”.
+            - text: It means “quite”.
+            - text: It means “always”.
+            - text: It means “not at all”.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You wait for a letter from a friend. It is late. What do you say?
+          options:
+            - text: 手紙がなかなかいい。
+            - text: 手紙がなかなか来た。
+            - text: 手紙がなかなか来ない。
+            - text: 手紙がなかなか多い。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The door does not open easily. (use 開く)
+          before: ドアがなかなか
+          after: 。
+          accept:
+            - text: 開かない
+            - text: あかない
+            - text: 開きません
+            - text: あきません
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I just cannot find a good job.
+          before: いい仕事が
+          after: 見つからない。
+          accept:
+            - text: なかなか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I just cannot quit smoking. (use やめられる)
+          before: たばこがなかなか
+          after: 。
+          accept:
+            - text: やめられない
+            - text: やめられません
+            - text: 止められない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The rain does not want to stop. (use やむ)
+          before: 雨がなかなか
+          after: 。
+          accept:
+            - text: やまない
+            - text: やみません
+            - text: 止まない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My cold is slow to get better. (use 治る)
+          before: 風邪がなかなか
+          after: 。
+          accept:
+            - text: 治らない
+            - text: なおらない
+            - text: 治りません
+            - text: なおりません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have few chances to see him. (use 会える)
+          before: 彼にはなかなか
+          after: 。
+          accept:
+            - text: 会えない
+            - text: あえない
+            - text: 会えません
+            - text: あえません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The baby will not go to sleep. (use 寝る)
+          before: 子供がなかなか
+          after: 。
+          accept:
+            - text: 寝ない
+            - text: ねない
+            - text: 寝ません
+            - text: ねません
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: This is quite an interesting book.
+          before: これは
+          after: おもしろい本だ。
+          accept:
+            - text: なかなか
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My English does not get better easily.
+          answer:
+            text: 英語がなかなか上手にならない。
+            tiles:
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: が
+                base: が
+                reading: が
+              - surface: なかなか
+                base: なかなか
+                reading: なかなか
+                item: ja:word:なかなか:なかなか
+              - surface: 上手
+                base: 上手
+                reading: じょうず
+                item: ja:word:上手:じょうず
+              - surface: に
+                base: に
+                reading: に
+              - surface: ならない
+                base: なる
+                reading: ならない
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The meeting just does not end.
+          answer:
+            text: 会議がなかなか終わらない。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: が
+                base: が
+                reading: が
+              - surface: なかなか
+                base: なかなか
+                reading: なかなか
+                item: ja:word:なかなか:なかなか
+              - surface: 終わらない
+                base: 終わる
+                reading: おわらない
+                item: ja:word:終わる:おわる
+          distractors:
+            - surface: は
+              base: は
+              reading: は
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I cannot decide easily.
+          answer:
+            text: なかなか決められない。
+            tiles:
+              - surface: なかなか
+                base: なかなか
+                reading: なかなか
+                item: ja:word:なかなか:なかなか
+              - surface: 決められない
+                base: 決める
+                reading: きめられない
+                item: ja:word:決める:きめる
+          distractors:
+            - surface: 決めて
+              base: 決める
+              reading: きめて
+              item: ja:word:決める:きめる
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He does not tell the truth readily.
+          answer:
+            text: 彼はなかなか本当のことを言わない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: なかなか
+                base: なかなか
+                reading: なかなか
+                item: ja:word:なかなか:なかなか
+              - surface: 本当
+                base: 本当
+                reading: ほんとう
+                item: ja:word:ほんとう:ほんとう
+              - surface: の
+                base: の
+                reading: の
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言わない
+                base: 言う
+                reading: いわない
+                item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The water does not get hot easily.
+          answer:
+            text: 水がなかなか熱くならない。
+            tiles:
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: が
+                base: が
+                reading: が
+              - surface: なかなか
+                base: なかなか
+                reading: なかなか
+                item: ja:word:なかなか:なかなか
+              - surface: 熱く
+                base: 熱い
+                reading: あつく
+                item: ja:word:熱い:あつい
+              - surface: ならない
+                base: なる
+                reading: ならない
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:decisions:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:decisions:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: これら
+              match: these
+              item: ja:word:これら:これら
+            - term: 前者
+              match: the former
+              item: ja:word:前者:ぜんしゃ
+            - term: 後者
+              match: the latter
+              item: ja:word:後者:こうしゃ
+            - term: 対象
+              match: target, object
+              item: ja:word:対象:たいしょう
+            - term: 対する
+              match: to face, be toward
+              item: ja:word:対する:たいする
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「医者になる決心をした。」mean?
+          options:
+            - text: I gave up being a doctor.
+            - text: I met a doctor.
+            - text: I asked a doctor.
+            - text: I made up my mind to be a doctor.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「もう限界だ。」mean?
+          options:
+            - text: I am at my limit.
+            - text: I have time left.
+            - text: It is only the start.
+            - text: I can do more.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「信号を無視する」mean?
+          options:
+            - text: to wait at a traffic light
+            - text: to ignore a traffic light
+            - text: to fix a traffic light
+            - text: to look for a traffic light
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中
+              match: during, middle
+              item: ja:word:中:ちゅう
+            - term: 円
+              match: circle, yen
+              item: ja:word:円:えん
+            - term: 構成
+              match: composition
+              item: ja:word:構成:こうせい
+            - term: 構う
+              match: to mind, care
+              item: ja:word:構う:かまう
+            - term: 組
+              match: group, class
+              item: ja:word:組:くみ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will never go again. (use 行く)
+          before: もう二度と
+          after: まい。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Now that I promised, I will do it. (use 約束する)
+          before: ''
+          after: 以上、やります。
+          accept:
+            - text: 約束した
+            - text: やくそくした
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The bus just does not come. (use 来る)
+          before: バスがなかなか
+          after: 。
+          accept:
+            - text: 来ない
+            - text: こない
+            - text: 来ません
+            - text: きません
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: つなぐ
+              match: to connect
+              item: ja:word:つなぐ:つなぐ
+            - term: 分
+              match: share, portion
+              item: ja:word:分:ぶん
+            - term: 節
+              match: joint, melody
+              item: ja:word:節:ふし
+            - term: 異なる
+              match: to differ
+              item: ja:word:異なる:ことなる
+            - term: 触れる
+              match: to touch
+              item: ja:word:触れる:ふれる
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you do with food that you cannot eat?
+          options:
+            - text: 残す
+            - text: 去る
+            - text: 限る
+            - text: 取れる
+          correct: 0
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A button came off.
+          answer:
+            text: ボタンが取れた。
+            tiles:
+              - surface: ボタン
+                base: ボタン
+                reading: ぼたん
+                item: ja:word:ボタン:ボタン
+              - surface: が
+                base: が
+                reading: が
+              - surface: 取れた
+                base: 取れる
+                reading: とれた
+                item: ja:word:取れる:とれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一致
+              match: agreement, match
+              item: ja:word:一致:いっち
+            - term: 逆
+              match: reverse
+              item: ja:word:逆:ぎゃく
+            - term: 縁
+              match: fate, ties
+              item: ja:word:縁:えん
+            - term: 少しも
+              match: not a bit
+              item: ja:word:少しも:すこしも
+            - term: あらゆる
+              match: every, all
+              item: ja:word:あらゆる:あらゆる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He left the town.
+          answer:
+            text: 彼は町を去った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 去った
+                base: 去る
+                reading: さった
+                item: ja:word:去る:さる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “forecast, estimate”?
+          answerLanguage: target
+          accept:
+            - text: 予測
+            - text: よそく
