@@ -10,11 +10,12 @@ export function findVoice(voices: readonly SpeechSynthesisVoice[], locale: strin
   return voices.find((v) => v.lang.split(/[-_]/)[0]!.toLowerCase() === language);
 }
 
-/** An item or sentence the server has a clip for (FR-130). */
-export interface ClipOwner {
-  type: 'item' | 'sentence';
-  id: number;
-}
+/**
+ * What the server has a clip for: an item or sentence (FR-130), or an exercise of the learner's
+ * session about a value that is no item, such as a price (#394).
+ */
+export type ClipOwner =
+  { type: 'item' | 'sentence'; id: number } | { type: 'session'; sessionId: number; index: number };
 
 /**
  * FR-131, FR-132: the clip's URL: the uploaded recording, or the generated clip (made on the
@@ -22,6 +23,9 @@ export interface ClipOwner {
  * or reading is heard at once.
  */
 export function clipUrl(owner: ClipOwner): string {
+  if (owner.type === 'session') {
+    return `/api/v1/lesson-sessions/${owner.sessionId}/audio/${owner.index}`;
+  }
   return `/api/v1/media/audio/${owner.type}/${owner.id}`;
 }
 

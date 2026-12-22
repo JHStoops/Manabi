@@ -1035,6 +1035,18 @@ export function findSessionPlugin(
   );
 }
 
+/** FR-247 (#394): the state of the learner's own session, completed or not. */
+export function findOwnSessionState(
+  db: Queryable,
+  userId: number,
+  sessionId: number,
+): Promise<{ state: unknown } | null> {
+  return queryOne(db, `SELECT state FROM lesson_sessions WHERE id = $1 AND user_id = $2`, [
+    sessionId,
+    userId,
+  ]);
+}
+
 /** FR-051: a completed session is used up, so it cannot be completed again. */
 export async function deleteSession(db: Queryable, sessionId: number) {
   await query(db, `DELETE FROM lesson_sessions WHERE id = $1`, [sessionId]);
