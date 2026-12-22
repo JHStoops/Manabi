@@ -1,0 +1,1053 @@
+# N4 unit 23 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:trying-hard
+section: ja-en:n4-2
+title: 'Trying hard'
+status: published
+lessons:
+  - key: ja-en:n4:trying-hard:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:一生懸命:いっしょうけんめい
+      - ja:word:頑張る:がんばる
+      - ja:word:力:ちから
+      - ja:word:成功:せいこう
+      - ja:word:競争:きょうそう
+      - ja:word:試合:しあい
+      - ja:word:進む:すすむ
+  - key: ja-en:n4:trying-hard:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:勝つ:かつ
+      - ja:word:負ける:まける
+      - ja:word:投げる:なげる
+      - ja:word:打つ:うつ
+      - ja:word:得意:とくい
+      - ja:word:苦手:にがて
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 込む
+              match: to be crowded
+              item: ja:word:込む:こむ
+            - term: 辺
+              match: area
+              item: ja:word:辺:へん
+            - term: 遅刻
+              match: being late (for school)
+              item: ja:word:遅刻:ちこく
+            - term: 空く
+              match: to be empty, free
+              item: ja:word:空く:あく
+            - term: 廊下
+              match: corridor
+              item: ja:word:廊下:ろうか
+  - key: ja-en:n4:trying-hard:you-ni-naru
+    type: grammar
+    title: 'Now I can do it'
+    status: published
+    items: [ja:grammar:you-ni-naru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have become able to speak Japanese.”?
+          options:
+            - text: 日本語が話すようになりました。
+            - text: 日本語が話せてなりました。
+            - text: 日本語が話せるようにしましょう。
+            - text: 日本語が話せるようになりました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My son has become able to ride a bicycle.”?
+          options:
+            - text: 息子は自転車に乗れるになりました。
+            - text: 息子は自転車に乗れようになりました。
+            - text: 息子は自転車に乗れるようになりました。
+            - text: 息子は自転車に乗れるとなりました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I no longer drink coffee.”?
+          options:
+            - text: コーヒーを飲まないになりました。
+            - text: コーヒーを飲まなくなりました。
+            - text: コーヒーを飲まなくようになりました。
+            - text: コーヒーを飲むなくなりました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「薬を飲んで、眠れるようになりました。」mean?
+          options:
+            - text: I took medicine and became able to sleep.
+            - text: I took medicine, but I could not sleep.
+            - text: I slept and forgot to take my medicine.
+            - text: I can sleep without medicine.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「毎朝走るようになりました。」mean?
+          options:
+            - text: I have started to run every morning.
+            - text: I want to run every morning.
+            - text: I stopped running in the morning.
+            - text: I had to run this morning.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「練習すれば、速く泳げるようになります。」mean?
+          options:
+            - text: You practiced, so you swim fast.
+            - text: You swim fast even if you do not practice.
+            - text: You must practice swimming fast.
+            - text: If you practice, you will become able to swim fast.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one describes a change?
+          options:
+            - text: ギターが弾けます。
+            - text: ギターを弾いています。
+            - text: ギターが弾けるようになりました。
+            - text: ギターを弾いたことがあります。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before ようになる?
+          options:
+            - text: 書けて
+            - text: 書ける
+            - text: 書けた
+            - text: 書け
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is right with the adjective 上手?
+          options:
+            - text: 上手ようになりました。
+            - text: 上手になりました。
+            - text: 上手くようになりました。
+            - text: 上手だようになりました。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「野菜を食べなくなりました」 What is true now?
+          options:
+            - text: The person does not eat vegetables.
+            - text: The person eats vegetables every day.
+            - text: The person has never eaten vegetables.
+            - text: The person wants to eat vegetables.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have become able to understand the news. (use 分かる)
+          before: ニュースが
+          after: ようになりました。
+          accept:
+            - text: 分かる
+            - text: わかる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have become able to write kanji. (use the "can" form of 書く)
+          before: 漢字が
+          after: ようになりました。
+          accept:
+            - text: 書ける
+            - text: かける
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you try hard, you will be able to win. (use the "can" form of 勝つ)
+          before: 頑張れば、
+          after: ようになります。
+          accept:
+            - text: 勝てる
+            - text: かてる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The baby has become able to walk. (use the "can" form of 歩く)
+          before: 赤ん坊が
+          after: ようになりました。
+          accept:
+            - text: 歩ける
+            - text: あるける
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My daughter has started to help me every day. (use 手伝う)
+          before: 娘は毎日
+          after: ようになりました。
+          accept:
+            - text: 手伝う
+            - text: てつだう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He no longer gets angry. (use 怒る)
+          before: 彼は
+          after: なりました。
+          accept:
+            - text: 怒らなく
+            - text: おこらなく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I have become able to throw the ball far. (past)
+          before: 遠くへ投げられるように
+          after: 。
+          accept:
+            - text: なりました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I have become able to get up early. (one word)
+          before: 早く起きられる
+          after: なりました。
+          accept:
+            - text: ように
+            - text: 様に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have become able to read the newspaper.
+          answer:
+            text: 新聞が読めるようになりました。
+            tiles:
+              - surface: 新聞
+                base: 新聞
+                reading: しんぶん
+                item: ja:word:新聞:しんぶん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 読める
+                base: 読める
+                reading: よめる
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 読んで
+              base: 読む
+              reading: よんで
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He has become able to make his own lunch.
+          answer:
+            text: 彼はお弁当を作れるようになりました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: お弁当
+                base: お弁当
+                reading: おべんとう
+                item: ja:word:お弁当:おべんとう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作れる
+                base: 作れる
+                reading: つくれる
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 作って
+              base: 作る
+              reading: つくって
+              item: ja:word:作る:つくる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I have started to study in the morning.
+          answer:
+            text: 朝勉強するようになりました。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: 勉強する
+                base: 勉強
+                reading: べんきょうする
+                item: ja:word:勉強:べんきょう
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 勉強して
+              base: 勉強
+              reading: べんきょうして
+              item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have become able to sing this song.
+          answer:
+            text: この歌が歌えるようになりました。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 歌える
+                base: 歌える
+                reading: うたえる
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My older brother no longer comes home.
+          answer:
+            text: 兄はうちに帰らなくなりました。
+            tiles:
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: は
+                base: は
+                reading: は
+              - surface: うち
+                base: うち
+                reading: うち
+                item: ja:word:うち:うち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰らなく
+                base: 帰る
+                reading: かえらなく
+                item: ja:word:帰る:かえる
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:trying-hard:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:大分:だいぶ
+      - ja:word:ずっと:ずっと
+      - ja:word:やっと:やっと
+      - ja:word:とうとう:とうとう
+      - ja:word:なるべく:なるべく
+      - ja:word:どんどん:どんどん
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出発
+              match: departure
+              item: ja:word:出発:しゅっぱつ
+            - term: 途中
+              match: on the way
+              item: ja:word:途中:とちゅう
+            - term: 近づく
+              match: to get near
+              item: ja:word:近づく:ちかづく
+            - term: 到着
+              match: arrival
+              item: ja:word:到着:とうちゃく
+            - term: 通り
+              match: street
+              item: ja:word:通り:とおり
+  - key: ja-en:n4:trying-hard:kanji-1
+    type: kanji
+    title: 'Kanji 力 秋 手'
+    status: published
+    items:
+      - ja:kanji:力
+      - ja:kanji:秋
+      - ja:kanji:手
+  - key: ja-en:n4:trying-hard:you-ni-suru
+    type: grammar
+    title: 'I make sure to do it'
+    status: published
+    items: [ja:grammar:you-ni-suru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I make a point of getting up early.”?
+          options:
+            - text: 早く起きてようにしています。
+            - text: 早く起きるようになってください。
+            - text: 早く起きるようにしています。
+            - text: 早く起きたようにしています。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will make sure not to forget.”?
+          options:
+            - text: 忘れなくようにします。
+            - text: 忘れないようにします。
+            - text: 忘れるないようにします。
+            - text: 忘れないになります。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please make sure to call me.”?
+          options:
+            - text: 私に電話するようにしてください。
+            - text: 私に電話するようになってください。
+            - text: 私に電話してようにしてください。
+            - text: 私に電話しようにしてください。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「なるべく階段を使うようにしています。」mean?
+          options:
+            - text: I cannot use the stairs.
+            - text: I have become able to use the stairs.
+            - text: I use the stairs only when I have to.
+            - text: I try to use the stairs as much as possible.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お酒を飲みすぎないようにしてください。」mean?
+          options:
+            - text: Please drink as much as you like.
+            - text: Please do not drink at all.
+            - text: You drank too much.
+            - text: Please take care not to drink too much.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「毎日日記を書くようにします。」mean?
+          options:
+            - text: I have written in my diary every day.
+            - text: I can write in my diary every day.
+            - text: I will make a point of writing in my diary every day.
+            - text: I no longer write in my diary.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is about your own effort?
+          options:
+            - text: 歩けるようになりました。
+            - text: 毎日歩くようにしています。
+            - text: 歩かなくなりました。
+            - text: 歩いてしまいました。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You were late yesterday. What do you say to your teacher?
+          options:
+            - text: もう遅れないようにします。
+            - text: もう遅れるようにします。
+            - text: まだ遅れないことがあります。
+            - text: もう遅れてもいいです。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before ようにする?
+          options:
+            - text: 食べない
+            - text: 食べなくて
+            - text: 食べません
+            - text: 食べなかった
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「なるべく歩く＿しています。」 Which one fits?
+          options:
+            - text: ために
+            - text: のに
+            - text: までに
+            - text: ように
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I make a point of drinking water. (use 飲む)
+          before: 水を
+          after: ようにしています。
+          accept:
+            - text: 飲む
+            - text: のむ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I will take care not to lose the game. (use 負ける)
+          before: 試合に
+          after: ようにします。
+          accept:
+            - text: 負けない
+            - text: まけない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I try to go to bed before eleven. (use 寝る)
+          before: 十一時までに
+          after: ようにしています。
+          accept:
+            - text: 寝る
+            - text: ねる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please take care not to catch a cold. (use 引く)
+          before: 風邪を
+          after: ようにしてください。
+          accept:
+            - text: 引かない
+            - text: ひかない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I make a point of speaking Japanese at home.
+          before: 家で日本語を話すように
+          after: 。
+          accept:
+            - text: しています
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will try not to eat sweets. (use 食べる)
+          before: お菓子を
+          after: ようにします。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I try to write new words every day. (use 書く)
+          before: 新しい言葉を毎日
+          after: ようにしています。
+          accept:
+            - text: 書く
+            - text: かく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please make sure to be in time for the class. (one word)
+          before: 授業に間に合う
+          after: してください。
+          accept:
+            - text: ように
+            - text: 様に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I make a point of reading a book every night.
+          answer:
+            text: 毎晩本を読むようにしています。
+            tiles:
+              - surface: 毎晩
+                base: 毎晩
+                reading: まいばん
+                item: ja:word:毎晩:まいばん
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 読んで
+              base: 読む
+              reading: よんで
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will take care not to drop it.
+          answer:
+            text: 落とさないようにします。
+            tiles:
+              - surface: 落とさない
+                base: 落とす
+                reading: おとさない
+                item: ja:word:落とす:おとす
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: 落とす
+              base: 落とす
+              reading: おとす
+              item: ja:word:落とす:おとす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please make sure to close the windows.
+          answer:
+            text: 窓を閉めるようにしてください。
+            tiles:
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: を
+                base: を
+                reading: を
+              - surface: 閉める
+                base: 閉める
+                reading: しめる
+                item: ja:word:閉める:しめる
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 閉めて
+              base: 閉める
+              reading: しめて
+              item: ja:word:閉める:しめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I make a point of studying every day.
+          answer:
+            text: 毎日勉強するようにしています。
+            tiles:
+              - surface: 毎日
+                base: 毎日
+                reading: まいにち
+                item: ja:word:毎日:まいにち
+              - surface: 勉強する
+                base: 勉強
+                reading: べんきょうする
+                item: ja:word:勉強:べんきょう
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I will make sure not to forget the appointment.
+          answer:
+            text: 約束を忘れないようにします。
+            tiles:
+              - surface: 約束
+                base: 約束
+                reading: やくそく
+                item: ja:word:約束:やくそく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 忘れない
+                base: 忘れる
+                reading: わすれない
+                item: ja:word:忘れる:わすれる
+              - surface: ように
+                base: ように
+                reading: ように
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:trying-hard:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:trying-hard:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: アルバイト
+              match: part-time job (student's)
+              item: ja:word:アルバイト:アルバイト
+            - term: 事務所
+              match: office
+              item: ja:word:事務所:じむしょ
+            - term: 課長
+              match: section chief
+              item: ja:word:課長:かちょう
+            - term: パート
+              match: part-timer, part-time work
+              item: ja:word:パート:パート
+            - term: 社長
+              match: company president
+              item: ja:word:社長:しゃちょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: The team lost. What happened?
+          options:
+            - text: 負けました
+            - text: 勝ちました
+            - text: 成功しました
+            - text: 進みました
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You are good at cooking. How do you say it?
+          options:
+            - text: 料理が苦手です。
+            - text: 料理が嫌いです。
+            - text: 料理が簡単です。
+            - text: 料理が得意です。
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 公務員
+              match: public employee
+              item: ja:word:公務員:こうむいん
+            - term: 続ける
+              match: to continue (something)
+              item: ja:word:続ける:つづける
+            - term: 部長
+              match: department head
+              item: ja:word:部長:ぶちょう
+            - term: 始める
+              match: to start (something)
+              item: ja:word:始める:はじめる
+            - term: 続く
+              match: to go on, last
+              item: ja:word:続く:つづく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「一生懸命練習して、とうとう試合に勝ちました。」mean?
+          options:
+            - text: We practiced very hard but lost the game.
+            - text: We won the game, so we stopped practicing.
+            - text: We practiced very hard and won the game at last.
+            - text: We have a game, so we must practice.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「日本語が大分上手になりましたね。」mean?
+          options:
+            - text: Your Japanese was better before.
+            - text: Your Japanese has become quite good.
+            - text: You should practice Japanese more.
+            - text: My Japanese is not very good.
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 工場
+              match: factory
+              item: ja:word:工場:こうじょう
+            - term: 産業
+              match: industry
+              item: ja:word:産業:さんぎょう
+            - term: 向かう
+              match: to head toward
+              item: ja:word:向かう:むかう
+            - term: 工業
+              match: manufacturing industry
+              item: ja:word:工業:こうぎょう
+            - term: 通う
+              match: to commute
+              item: ja:word:通う:かよう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I finally finished my homework. (one word; it took great effort)
+          before: 宿題が
+          after: 終わりました。
+          accept:
+            - text: やっと
+            - text: とうとう
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I am bad at singing. (use 苦手)
+          before: 歌が
+          after: です。
+          accept:
+            - text: 苦手
+            - text: にがて
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貿易
+              match: foreign trade
+              item: ja:word:貿易:ぼうえき
+            - term: 工場
+              match: workshop, small factory
+              item: ja:word:工場:こうば
+            - term: 新聞社
+              match: newspaper company
+              item: ja:word:新聞社:しんぶんしゃ
+            - term: 列車
+              match: train (long-distance)
+              item: ja:word:列車:れっしゃ
+            - term: 生産
+              match: production
+              item: ja:word:生産:せいさん
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I have become able to swim. (use the "can" form of 泳ぐ)
+          before: 私は
+          after: ようになりました。
+          accept:
+            - text: 泳げる
+            - text: およげる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please do your best in the exam.
+          answer:
+            text: 試験を頑張ってください。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 頑張って
+                base: 頑張る
+                reading: がんばって
+                item: ja:word:頑張る:がんばる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 負けて
+              base: 負ける
+              reading: まけて
+              item: ja:word:負ける:まける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下りる
+              match: to get off, go down
+              item: ja:word:下りる:おりる
+            - term: 特急
+              match: limited express
+              item: ja:word:特急:とっきゅう
+            - term: 乗り換える
+              match: to change (trains)
+              item: ja:word:乗り換える:のりかえる
+            - term: 急行
+              match: express train
+              item: ja:word:急行:きゅうこう
+            - term: 乗り物
+              match: vehicle
+              item: ja:word:乗り物:のりもの
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The work is moving forward quickly, step by step.
+          answer:
+            text: 仕事がどんどん進んでいます。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: が
+                base: が
+                reading: が
+              - surface: どんどん
+                base: どんどん
+                reading: どんどん
+                item: ja:word:どんどん:どんどん
+              - surface: 進んで
+                base: 進む
+                reading: すすんで
+                item: ja:word:進む:すすむ
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “power, strength”?
+          answerLanguage: target
+          accept:
+            - text: 力
+            - text: ちから

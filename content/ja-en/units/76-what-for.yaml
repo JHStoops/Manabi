@@ -1,0 +1,1473 @@
+# N4 unit 24 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:what-for
+section: ja-en:n4-2
+title: 'What for?'
+status: published
+lessons:
+  - key: ja-en:n4:what-for:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:医学:いがく
+      - ja:word:科学:かがく
+      - ja:word:技術:ぎじゅつ
+      - ja:word:研究:けんきゅう
+      - ja:word:研究室:けんきゅうしつ
+  - key: ja-en:n4:what-for:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:調べる:しらべる
+      - ja:word:考え:かんがえ
+      - ja:word:考える:かんがえる
+      - ja:word:歴史:れきし
+      - ja:word:地理:ちり
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 止む
+              match: to stop (rain, wind)
+              item: ja:word:止む:やむ
+            - term: 入口
+              match: entrance
+              item: ja:word:入口:いりぐち
+            - term: 通る
+              match: to pass through
+              item: ja:word:通る:とおる
+            - term: しっかり
+              match: firmly, tightly
+              item: ja:word:しっかり:しっかり
+            - term: 三つ
+              match: three (things)
+              item: ja:word:三つ:みっつ
+  - key: ja-en:n4:what-for:tame-ni
+    type: grammar
+    title: 'For a purpose'
+    status: published
+    items: [ja:grammar:tame-ni]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I study in order to become a doctor.”?
+          options:
+            - text: 医者になりために勉強します。
+            - text: 医者になったために勉強します。
+            - text: 医者のなるために勉強します。
+            - text: 医者になるために勉強します。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I walk every day for my health.”?
+          options:
+            - text: 健康ために毎日歩きます。
+            - text: 健康なために毎日歩きます。
+            - text: 健康のために毎日歩きます。
+            - text: 健康になために毎日歩きます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I made dinner for my family.”?
+          options:
+            - text: 家族ために晩御飯を作りました。
+            - text: 家族のために晩御飯を作りました。
+            - text: 家族のために晩御飯が作りました。
+            - text: 家族がために晩御飯を作りました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「旅行するためにお金を集めています。」mean?
+          options:
+            - text: I am collecting money in order to travel.
+            - text: I traveled and spent all my money.
+            - text: I have money, but I do not travel.
+            - text: I collect money when I travel.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「雨のために花見ができませんでした。」mean?
+          options:
+            - text: Because of the rain, we could not do the flower viewing.
+            - text: We did the flower viewing in the rain.
+            - text: We did the flower viewing, and then it rained.
+            - text: We could see the flowers after the rain.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「科学を研究するためにこの大学に入りました。」mean?
+          options:
+            - text: I will do research after I leave this university.
+            - text: This university is famous for science.
+            - text: I could not do scientific research at this university.
+            - text: I entered this university in order to research science.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「試験＿ために勉強します。」 Which particle fits?
+          options:
+            - text: に
+            - text: が
+            - text: の
+            - text: を
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which question does「漢字を覚えるために」answer?
+          options:
+            - text: When?
+            - text: What for?
+            - text: Where?
+            - text: Who with?
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before ために to give a purpose?
+          options:
+            - text: 買って
+            - text: 買う
+            - text: 買った
+            - text: 買い
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one gives a reason, not a goal?
+          options:
+            - text: 事故のために遅れました。
+            - text: 子供のために買いました。
+            - text: 健康のために走ります。
+            - text: 勝つために練習します。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am studying in order to go to Japan. (use 行く)
+          before: 日本へ
+          after: ために勉強しています。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I work for my children. (one kana)
+          before: 子供
+          after: ために働いています。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I practice in order to win. (use 勝つ)
+          before: 試合に
+          after: ために練習します。
+          accept:
+            - text: 勝つ
+            - text: かつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I bought a dictionary to study the language. (use 習う)
+          before: フランス語を
+          after: ために辞書を買いました。
+          accept:
+            - text: 習う
+            - text: ならう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The road was closed because of an accident. (one word)
+          before: 事故の
+          after: 、道が通れませんでした。
+          accept:
+            - text: ため
+            - text: ために
+            - text: 為に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I went to the library in order to do research. (use 研究する)
+          before: 歴史を
+          after: ために図書館を使います。
+          accept:
+            - text: 研究する
+            - text: けんきゅうする
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I get up early to be in time for the train. (use 乗る)
+          before: 早い電車に
+          after: ために五時に起きます。
+          accept:
+            - text: 乗る
+            - text: のる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I bought flowers for my mother. (one word)
+          before: 母の
+          after: 花を買いました。
+          accept:
+            - text: ために
+            - text: 為に
+            - text: ため
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am working hard in order to build a house.
+          answer:
+            text: 家を建てるために働いています。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 建てる
+                base: 建てる
+                reading: たてる
+                item: ja:word:建てる:たてる
+              - surface: ために
+                base: ために
+                reading: ために
+              - surface: 働いて
+                base: 働く
+                reading: はたらいて
+                item: ja:word:働く:はたらく
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 建てて
+              base: 建てる
+              reading: たてて
+              item: ja:word:建てる:たてる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not smoke for the good of my health.
+          answer:
+            text: 健康のためにたばこを吸いません。
+            tiles:
+              - surface: 健康
+                base: 健康
+                reading: けんこう
+                item: ja:word:健康:けんこう
+              - surface: の
+                base: の
+                reading: の
+              - surface: ために
+                base: ために
+                reading: ために
+              - surface: たばこ
+                base: たばこ
+                reading: たばこ
+                item: ja:word:たばこ:たばこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 吸いません
+                base: 吸う
+                reading: すいません
+                item: ja:word:吸う:すう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am studying in order to learn technology.
+          answer:
+            text: 技術を習うために勉強しています。
+            tiles:
+              - surface: 技術
+                base: 技術
+                reading: ぎじゅつ
+                item: ja:word:技術:ぎじゅつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 習う
+                base: 習う
+                reading: ならう
+                item: ja:word:習う:ならう
+              - surface: ために
+                base: ために
+                reading: ために
+              - surface: 勉強して
+                base: 勉強
+                reading: べんきょうして
+                item: ja:word:勉強:べんきょう
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: 習って
+              base: 習う
+              reading: ならって
+              item: ja:word:習う:ならう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I bought a camera in order to take photos.
+          answer:
+            text: 写真を撮るためにカメラを買いました。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 撮る
+                base: 撮る
+                reading: とる
+                item: ja:word:撮る:とる
+              - surface: ために
+                base: ために
+                reading: ために
+              - surface: カメラ
+                base: カメラ
+                reading: カメラ
+                item: ja:word:カメラ:カメラ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Because of the snow, the school is closed today.
+          answer:
+            text: 雪のために学校は休みです。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: の
+                base: の
+                reading: の
+              - surface: ために
+                base: ために
+                reading: ために
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 休み
+                base: 休み
+                reading: やすみ
+                item: ja:word:休み:やすみ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:what-for:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:文学:ぶんがく
+      - ja:word:政治:せいじ
+      - ja:word:法律:ほうりつ
+      - ja:word:経済:けいざい
+      - ja:word:教育:きょういく
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 坂
+              match: slope, hill
+              item: ja:word:坂:さか
+            - term: 踏む
+              match: to step on
+              item: ja:word:踏む:ふむ
+            - term: 回る
+              match: to turn, go around
+              item: ja:word:回る:まわる
+            - term: 急
+              match: sudden, steep
+              item: ja:word:急:きゅう
+            - term: 滑る
+              match: to slip, slide
+              item: ja:word:滑る:すべる
+  - key: ja-en:n4:what-for:kanji-1
+    type: kanji
+    title: 'Kanji 考 研 究 地 文'
+    status: published
+    items:
+      - ja:kanji:考
+      - ja:kanji:研
+      - ja:kanji:究
+      - ja:kanji:地
+      - ja:kanji:文
+  - key: ja-en:n4:what-for:noni-use
+    type: grammar
+    title: 'What it is used for'
+    status: published
+    items: [ja:grammar:noni-use]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is used for cutting meat.”?
+          options:
+            - text: これは肉を切るで使います。
+            - text: これは肉を切ってのに使います。
+            - text: これは肉を切るのに使います。
+            - text: これは肉を切りのに使います。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It took a week to read this book.”?
+          options:
+            - text: この本を読むから一週間かかりました。
+            - text: この本を読むのに一週間かかりました。
+            - text: この本を読むが一週間かかりました。
+            - text: この本を読んでのに一週間かかりました。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This dictionary is good for looking up kanji.”?
+          options:
+            - text: この辞書は漢字を調べるのにいいです。
+            - text: この辞書は漢字を調べたのにいいです。
+            - text: この辞書は漢字を調べるまでいいです。
+            - text: この辞書は漢字を調べのにいいです。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この箱はおもちゃを入れるのに使います。」mean?
+          options:
+            - text: I will buy toys and a box.
+            - text: Someone took the toys out of the box.
+            - text: This box is a toy.
+            - text: This box is used for putting toys in.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「うちから会社へ行くのに一時間かかります。」mean?
+          options:
+            - text: I leave home at one o'clock.
+            - text: I work one hour at home.
+            - text: I will be an hour late for work.
+            - text: It takes an hour to get from home to work.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この部屋は勉強するのに便利です。」mean?
+          options:
+            - text: I studied in this room, but it was hard.
+            - text: You must study in this room.
+            - text: This room is convenient for studying.
+            - text: Studying is convenient.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「お茶を飲むのに使います」 What is it?
+          options:
+            - text: a wallet
+            - text: a teacup
+            - text: a key
+            - text: a bicycle
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「家を建てる＿一年かかりました。」 Which one fits?
+          options:
+            - text: のに
+            - text: まで
+            - text: ながら
+            - text: ほど
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before のに here?
+          options:
+            - text: 作る
+            - text: 作って
+            - text: 作り
+            - text: 作ろう
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one tells how long something takes?
+          options:
+            - text: 三日前に直しました。
+            - text: 三日後に直します。
+            - text: 三日も直しません。
+            - text: 直すのに三日かかりました。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This knife is used for cutting fruit. (use 切る)
+          before: このナイフは果物を
+          after: のに使います。
+          accept:
+            - text: 切る
+            - text: きる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It took three hours to make dinner. (use 作る)
+          before: 晩御飯を
+          after: のに三時間かかりました。
+          accept:
+            - text: 作る
+            - text: つくる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This place is good for swimming. (use 泳ぐ)
+          before: ここは
+          after: のにいいです。
+          accept:
+            - text: 泳ぐ
+            - text: およぐ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I use a computer to look up words. (one word)
+          before: 言葉を調べる
+          after: パソコンを使います。
+          accept:
+            - text: のに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A bicycle is convenient for shopping. (use 行く)
+          before: 自転車は買い物に
+          after: のに便利です。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It took a year to learn these kanji. (use 覚える)
+          before: この漢字を
+          after: のに一年かかりました。
+          accept:
+            - text: 覚える
+            - text: おぼえる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: What is this used for? (question word)
+          before: これは
+          after: をするのに使いますか。
+          accept:
+            - text: 何
+            - text: なに
+            - text: なん
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It takes time to get used to a new job. (use 慣れる)
+          before: 新しい仕事に
+          after: のに時間がかかります。
+          accept:
+            - text: 慣れる
+            - text: なれる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This book is good for learning grammar.
+          answer:
+            text: この本は文法を習うのにいいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 文法
+                base: 文法
+                reading: ぶんぽう
+                item: ja:word:文法:ぶんぽう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 習う
+                base: 習う
+                reading: ならう
+                item: ja:word:習う:ならう
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 習って
+              base: 習う
+              reading: ならって
+              item: ja:word:習う:ならう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It took an hour to repair the clock.
+          answer:
+            text: 時計を直すのに一時間かかりました。
+            tiles:
+              - surface: 時計
+                base: 時計
+                reading: とけい
+                item: ja:word:時計:とけい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 直す
+                base: 直す
+                reading: なおす
+                item: ja:word:直す:なおす
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 一時間
+                base: 一時間
+                reading: いちじかん
+              - surface: かかりました
+                base: かかる
+                reading: かかりました
+                item: ja:word:かかる:かかる
+          distractors:
+            - surface: 直して
+              base: 直す
+              reading: なおして
+              item: ja:word:直す:なおす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I use this for boiling water.
+          answer:
+            text: これはお湯を沸かすのに使います。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: お湯
+                base: お湯
+                reading: おゆ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 沸かす
+                base: 沸かす
+                reading: わかす
+                item: ja:word:沸かす:わかす
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 使います
+                base: 使う
+                reading: つかいます
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: 沸いて
+              base: 沸く
+              reading: わいて
+              item: ja:word:沸く:わく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It took five years to build this church.
+          answer:
+            text: この教会を建てるのに五年かかりました。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 教会
+                base: 教会
+                reading: きょうかい
+                item: ja:word:教会:きょうかい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 建てる
+                base: 建てる
+                reading: たてる
+                item: ja:word:建てる:たてる
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 五年
+                base: 五年
+                reading: ごねん
+              - surface: かかりました
+                base: かかる
+                reading: かかりました
+                item: ja:word:かかる:かかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This map is handy for traveling.
+          answer:
+            text: この地図は旅行するのに便利です。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 地図
+                base: 地図
+                reading: ちず
+                item: ja:word:地図:ちず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 旅行する
+                base: 旅行
+                reading: りょこうする
+                item: ja:word:旅行:りょこう
+              - surface: のに
+                base: のに
+                reading: のに
+              - surface: 便利
+                base: 便利
+                reading: べんり
+                item: ja:word:便利:べんり
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:what-for:ni-tsuite
+    type: grammar
+    title: 'Talking about a topic'
+    status: published
+    items: [ja:grammar:ni-tsuite]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I wrote about my trip.”?
+          options:
+            - text: 旅行をついて書きました。
+            - text: 旅行について書かれました。
+            - text: 旅行がついて書きました。
+            - text: 旅行について書きました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I read a book about France.”?
+          options:
+            - text: フランスについて本に読みました。
+            - text: フランスのついて本を読みました。
+            - text: フランスについての本を読みました。
+            - text: フランスをついての本を読みました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What are you thinking about?”?
+          options:
+            - text: 何をついて考えていますか。
+            - text: 何について考えていますか。
+            - text: 何か考えてもいいですか。
+            - text: 何についての考えますか。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生は日本の経済について話しました。」mean?
+          options:
+            - text: The teacher talked about the Japanese economy.
+            - text: The teacher went to Japan for business.
+            - text: The teacher asked us about Japan.
+            - text: The teacher spoke Japanese.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この町について調べています。」mean?
+          options:
+            - text: I am looking into this town.
+            - text: I have arrived in this town.
+            - text: I live in this town.
+            - text: I am lost in this town.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「法律についての本はどこですか。」mean?
+          options:
+            - text: Where did you study law?
+            - text: What does the law say?
+            - text: Who wrote this law?
+            - text: Where are the books about law?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「文学＿について話しましょう。」 What goes in the gap?
+          options:
+            - text: を
+            - text: が
+            - text: nothing
+            - text: の
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “a story about animals”?
+          options:
+            - text: 動物についてを話
+            - text: 動物についての話
+            - text: 動物のついて話
+            - text: 動物については話す
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verb fits after「問題について」?
+          options:
+            - text: 着ます
+            - text: 考えます
+            - text: 泊まります
+            - text: 座ります
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which 「ついて」 is NOT “about”?
+          options:
+            - text: 駅についてから電話します。
+            - text: 歴史について書きます。
+            - text: 教育について話します。
+            - text: 科学について調べます。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please talk about your hobby.
+          before: 趣味に
+          after: 話してください。
+          accept:
+            - text: ついて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am thinking about my work. (use 考える)
+          before: 仕事について
+          after: います。
+          accept:
+            - text: 考えて
+            - text: かんがえて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I looked into the politics of this country. (one kana)
+          before: この国の政治
+          after: ついて調べました。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is a book about Japanese literature. (one kana)
+          before: 日本の文学について
+          after: 本です。
+          accept:
+            - text: の
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: What did you talk about? (question word)
+          before: 昨日、
+          after: について話しましたか。
+          accept:
+            - text: 何
+            - text: なに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will explain about the plan. (use 説明する)
+          before: 予定について
+          after: 。
+          accept:
+            - text: 説明します
+            - text: せつめいします
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I do not know anything about him. (use 知る)
+          before: 彼について何も
+          after: 。
+          accept:
+            - text: 知りません
+            - text: しりません
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I wrote a composition about education. (use “about”)
+          before: 教育
+          after: 作文を書きました。
+          accept:
+            - text: について
+            - text: に付いて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I want to talk about the future.
+          answer:
+            text: 将来について話したいです。
+            tiles:
+              - surface: 将来
+                base: 将来
+                reading: しょうらい
+                item: ja:word:将来:しょうらい
+              - surface: に
+                base: に
+                reading: に
+              - surface: ついて
+                base: つく
+                reading: ついて
+              - surface: 話したい
+                base: 話す
+                reading: はなしたい
+                item: ja:word:話す:はなす
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am writing about the history of this temple.
+          answer:
+            text: この寺の歴史について書いています。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 寺
+                base: 寺
+                reading: てら
+                item: ja:word:寺:てら
+              - surface: の
+                base: の
+                reading: の
+              - surface: 歴史
+                base: 歴史
+                reading: れきし
+                item: ja:word:歴史:れきし
+              - surface: に
+                base: に
+                reading: に
+              - surface: ついて
+                base: つく
+                reading: ついて
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please teach me about the law.
+          answer:
+            text: 法律について教えてください。
+            tiles:
+              - surface: 法律
+                base: 法律
+                reading: ほうりつ
+                item: ja:word:法律:ほうりつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ついて
+                base: つく
+                reading: ついて
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I asked my teacher about the exam.
+          answer:
+            text: 試験について先生に聞きました。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: に
+                base: に
+                reading: に
+              - surface: ついて
+                base: つく
+                reading: ついて
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 聞きました
+                base: 聞く
+                reading: ききました
+                item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I bought a book about geography.
+          answer:
+            text: 地理についての本を買いました。
+            tiles:
+              - surface: 地理
+                base: 地理
+                reading: ちり
+                item: ja:word:地理:ちり
+              - surface: に
+                base: に
+                reading: に
+              - surface: ついて
+                base: つく
+                reading: ついて
+              - surface: の
+                base: の
+                reading: の
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:what-for:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:what-for:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一生懸命
+              match: with all one's might
+              item: ja:word:一生懸命:いっしょうけんめい
+            - term: 力
+              match: power, strength
+              item: ja:word:力:ちから
+            - term: 競争
+              match: competition
+              item: ja:word:競争:きょうそう
+            - term: 頑張る
+              match: to try hard
+              item: ja:word:頑張る:がんばる
+            - term: 成功
+              match: success
+              item: ja:word:成功:せいこう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is about the past?
+          options:
+            - text: 地理
+            - text: 歴史
+            - text: 科学
+            - text: 技術
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where does a scientist work?
+          options:
+            - text: 研究室
+            - text: 郊外
+            - text: 売り場
+            - text: 屋上
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 負ける
+              match: to lose (a game)
+              item: ja:word:負ける:まける
+            - term: 打つ
+              match: to hit
+              item: ja:word:打つ:うつ
+            - term: 進む
+              match: to move forward
+              item: ja:word:進む:すすむ
+            - term: 投げる
+              match: to throw
+              item: ja:word:投げる:なげる
+            - term: 苦手
+              match: bad at
+              item: ja:word:苦手:にがて
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「医学を研究するために大学に入りました。」mean?
+          options:
+            - text: I am ill, so I left university.
+            - text: I researched the history of the university.
+            - text: I entered university because of my illness.
+            - text: I entered university in order to research medicine.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「いい考えですね。みんなで考えましょう。」mean?
+          options:
+            - text: That is a bad idea. Let's not think about it.
+            - text: I have no idea. Please think about it.
+            - text: That is a good idea. Let's think about it together.
+            - text: I thought about it, but I do not know.
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: やっと
+              match: finally (after effort)
+              item: ja:word:やっと:やっと
+            - term: なるべく
+              match: as much as possible
+              item: ja:word:なるべく:なるべく
+            - term: ずっと
+              match: all the time, by far
+              item: ja:word:ずっと:ずっと
+            - term: とうとう
+              match: at last, in the end
+              item: ja:word:とうとう:とうとう
+            - term: 大分
+              match: quite, a lot
+              item: ja:word:大分:だいぶ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I looked up the word in a dictionary. (use 調べる)
+          before: 辞書で言葉を
+          after: 。
+          accept:
+            - text: 調べました
+            - text: しらべました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I study for the exam. (one word)
+          before: 試験の
+          after: 勉強します。
+          accept:
+            - text: ために
+            - text: 為に
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: オートバイ
+              match: motorcycle
+              item: ja:word:オートバイ:オートバイ
+            - term: どんどん
+              match: steadily, rapidly
+              item: ja:word:どんどん:どんどん
+            - term: 運転手
+              match: driver
+              item: ja:word:運転手:うんてんしゅ
+            - term: ガソリン
+              match: gasoline
+              item: ja:word:ガソリン:ガソリン
+            - term: 運転
+              match: driving
+              item: ja:word:運転:うんてん
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: It took ten minutes to walk to the station. (one word)
+          before: 駅まで歩く
+          after: 十分かかりました。
+          accept:
+            - text: のに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am studying Japanese literature.
+          answer:
+            text: 日本の文学を勉強しています。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にほん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 文学
+                base: 文学
+                reading: ぶんがく
+                item: ja:word:文学:ぶんがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 勉強して
+                base: 勉強
+                reading: べんきょうして
+                item: ja:word:勉強:べんきょう
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 注意
+              match: care, caution
+              item: ja:word:注意:ちゅうい
+            - term: 駐車場
+              match: parking lot
+              item: ja:word:駐車場:ちゅうしゃじょう
+            - term: 危険
+              match: danger, dangerous
+              item: ja:word:危険:きけん
+            - term: ガソリンスタンド
+              match: gas station
+              item: ja:word:ガソリンスタンド:ガソリンスタンド
+            - term: 交通
+              match: traffic
+              item: ja:word:交通:こうつう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's talk about politics.
+          answer:
+            text: 政治について話しましょう。
+            tiles:
+              - surface: 政治
+                base: 政治
+                reading: せいじ
+                item: ja:word:政治:せいじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ついて
+                base: つく
+                reading: ついて
+              - surface: 話しましょう
+                base: 話す
+                reading: はなしましょう
+                item: ja:word:話す:はなす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “technology, technique”?
+          answerLanguage: target
+          accept:
+            - text: 技術
+            - text: ぎじゅつ

@@ -1,0 +1,1020 @@
+# N4 unit 18 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:trains
+section: ja-en:n4-2
+title: 'Trains and stations'
+status: published
+lessons:
+  - key: ja-en:n4:trains:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:列車:れっしゃ
+      - ja:word:急行:きゅうこう
+      - ja:word:特急:とっきゅう
+      - ja:word:乗り物:のりもの
+      - ja:word:乗り換える:のりかえる
+      - ja:word:下りる:おりる
+  - key: ja-en:n4:trains:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:出発:しゅっぱつ
+      - ja:word:到着:とうちゃく
+      - ja:word:途中:とちゅう
+      - ja:word:遠く:とおく
+      - ja:word:通り:とおり
+      - ja:word:近づく:ちかづく
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 晩御飯
+              match: dinner
+              item: ja:word:晩御飯:ばんごはん
+            - term: すぐに
+              match: immediately
+              item: ja:word:すぐに:すぐに
+            - term: うまい
+              match: tasty, skillful
+              item: ja:word:うまい:うまい
+            - term: いつも
+              match: always
+              item: ja:word:いつも:いつも
+            - term: いろいろ
+              match: various
+              item: ja:word:いろいろ:いろいろ
+  - key: ja-en:n4:trains:made-ni
+    type: grammar
+    title: 'Until and by'
+    status: published
+    items: [ja:grammar:made-ni]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please come by nine o'clock.”?
+          options:
+            - text: 九時まで来てください。
+            - text: 九時から来てください。
+            - text: 九時までに来てください。
+            - text: 九時だけ来てください。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will wait here until six.”?
+          options:
+            - text: 六時までにここで待ちます。
+            - text: 六時までここで待ちます。
+            - text: 六時にここで待ちました。
+            - text: 六時からここで待ちます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please wait until I come back.”?
+          options:
+            - text: 私が帰るまで待ってください。
+            - text: 私が帰るまでに待ってください。
+            - text: 私が帰ってまで待ってください。
+            - text: 私が帰ったから待ってください。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「列車は八時までに到着します。」mean?
+          options:
+            - text: The train will run until eight.
+            - text: The train arrived after eight.
+            - text: The train leaves at eight.
+            - text: The train will arrive by eight.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「子供が寝るまで本を読んであげます。」mean?
+          options:
+            - text: The child reads books before going to sleep.
+            - text: I read books after the child is asleep.
+            - text: The child fell asleep without a book.
+            - text: I read to the child until the child falls asleep.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「来週までに決めておきます。」mean?
+          options:
+            - text: I will keep deciding until next week.
+            - text: I decided last week.
+            - text: I will decide by next week.
+            - text: I will decide after next week.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「土曜日＿この本を返さなければなりません。」 Which one fits?
+          options:
+            - text: まで
+            - text: までに
+            - text: までから
+            - text: までを
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「十二時＿テレビを見ていました。」 Which one fits?
+          options:
+            - text: まで
+            - text: までに
+            - text: までにを
+            - text: までへ
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verb fits after「五時までに」?
+          options:
+            - text: 着きます
+            - text: 待っています
+            - text: 寝ています
+            - text: 働いています
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before まで?
+          options:
+            - text: 電車が来て
+            - text: 電車が来た
+            - text: 電車が来ます
+            - text: 電車が来る
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I work until seven. (one word)
+          before: 七時
+          after: 働きます。
+          accept:
+            - text: まで
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I must write the letter by tomorrow. (one word)
+          before: 明日
+          after: 手紙を書かなければなりません。
+          accept:
+            - text: までに
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I waited until the sky cleared up. (use 晴れる)
+          before: 空が
+          after: まで待ちました。
+          accept:
+            - text: 晴れる
+            - text: はれる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We walked as far as the station.
+          before: 駅
+          after: 歩きました。
+          accept:
+            - text: まで
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please go to the hospital by Friday. (one word)
+          before: 金曜日
+          after: 病院へ行ってください。
+          accept:
+            - text: までに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will clean the room before my mother gets home. (by the time; use 帰る)
+          before: 母が
+          after: までに部屋を掃除します。
+          accept:
+            - text: 帰る
+            - text: かえる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I play the piano until dinner is ready. (use できる)
+          before: 晩御飯が
+          after: までピアノを弾きます。
+          accept:
+            - text: できる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The bank is open until three. (one word)
+          before: 銀行は三時
+          after: です。
+          accept:
+            - text: まで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I studied until late.
+          answer:
+            text: 遅くまで勉強しました。
+            tiles:
+              - surface: 遅く
+                base: 遅い
+                reading: おそく
+                item: ja:word:遅い:おそい
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 勉強しました
+                base: 勉強
+                reading: べんきょうしました
+                item: ja:word:勉強:べんきょう
+          distractors:
+            - surface: までに
+              base: までに
+              reading: までに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please get on the express by ten o'clock.
+          answer:
+            text: 十時までに急行に乗ってください。
+            tiles:
+              - surface: 十時
+                base: 十時
+                reading: じゅうじ
+              - surface: までに
+                base: までに
+                reading: までに
+              - surface: 急行
+                base: 急行
+                reading: きゅうこう
+                item: ja:word:急行:きゅうこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗って
+                base: 乗る
+                reading: のって
+                item: ja:word:乗る:のる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I waited on the street until he came.
+          answer:
+            text: 彼が来るまで通りで待ちました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来る
+                base: 来る
+                reading: くる
+                item: ja:word:来る:くる
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 通り
+                base: 通り
+                reading: とおり
+                item: ja:word:通り:とおり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 待ちました
+                base: 待つ
+                reading: まちました
+                item: ja:word:待つ:まつ
+          distractors:
+            - surface: までに
+              base: までに
+              reading: までに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I live here until next year.
+          answer:
+            text: 来年までここに住みます。
+            tiles:
+              - surface: 来年
+                base: 来年
+                reading: らいねん
+                item: ja:word:来年:らいねん
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住みます
+                base: 住む
+                reading: すみます
+                item: ja:word:住む:すむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: We depart by noon tomorrow.
+          answer:
+            text: 明日の昼までに出発します。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: の
+                base: の
+                reading: の
+              - surface: 昼
+                base: 昼
+                reading: ひる
+                item: ja:word:昼:ひる
+              - surface: までに
+                base: までに
+                reading: までに
+              - surface: 出発します
+                base: 出発
+                reading: しゅっぱつします
+                item: ja:word:出発:しゅっぱつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:trains:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:急ぐ:いそぐ
+      - ja:word:遅れる:おくれる
+      - ja:word:遅刻:ちこく
+      - ja:word:間に合う:まにあう
+      - ja:word:込む:こむ
+      - ja:word:空く:あく
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: チーズ
+              match: cheese
+              item: ja:word:チーズ:チーズ
+            - term: 苦い
+              match: bitter
+              item: ja:word:苦い:にがい
+            - term: 足す
+              match: to add
+              item: ja:word:足す:たす
+            - term: ピザ
+              match: pizza
+              item: ja:word:ピザ:ピザ
+            - term: 漬ける
+              match: to pickle, soak
+              item: ja:word:漬ける:つける
+  - key: ja-en:n4:trains:kanji-1
+    type: kanji
+    title: 'Kanji 特 通 急 着'
+    status: published
+    items:
+      - ja:kanji:特
+      - ja:kanji:通
+      - ja:kanji:急
+      - ja:kanji:着
+  - key: ja-en:n4:trains:ba
+    type: grammar
+    title: 'If, with ば'
+    status: published
+    items: [ja:grammar:ba]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you take a taxi, you will be in time.”?
+          options:
+            - text: タクシーに乗らば、間に合います。
+            - text: タクシーに乗れば、間に合います。
+            - text: タクシーに乗ってば、間に合います。
+            - text: タクシーに乗れば、間に合いません。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If it is not expensive, I will buy it.”?
+          options:
+            - text: 高くなければ、買います。
+            - text: 高いなければ、買います。
+            - text: 高ければ、買います。
+            - text: 高くなくて、買いました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What should I do?”?
+          options:
+            - text: どうするばいいですか。
+            - text: どうしなければいいですか。
+            - text: どうしたいいですか。
+            - text: どうすればいいですか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「薬を飲めば、治ります。」mean?
+          options:
+            - text: You took medicine, so you got better.
+            - text: You do not need any medicine.
+            - text: If you take medicine, you will get better.
+            - text: You must not take medicine.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「天気がよければ、山に登りましょう。」mean?
+          options:
+            - text: The weather is good, so we are climbing.
+            - text: Let's climb, even in bad weather.
+            - text: If the weather is good, let's climb a mountain.
+            - text: The weather on the mountain was good.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「特急に乗らなければ、遅刻します。」mean?
+          options:
+            - text: If I take the limited express, I will be late.
+            - text: If I do not take the limited express, I will be late.
+            - text: I did not take the limited express, but I was in time.
+            - text: I do not have to take the limited express.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the ば form of 待つ?
+          options:
+            - text: 待てば
+            - text: 待たば
+            - text: 待ちば
+            - text: 待つば
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the ば form of いい?
+          options:
+            - text: いければ
+            - text: いいければ
+            - text: よいれば
+            - text: よければ
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the ば form of 来る (くる)?
+          options:
+            - text: こければ
+            - text: きれば
+            - text: くるば
+            - text: くれば
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one asks where to change trains?
+          options:
+            - text: どこで乗り換えてしまいましたか。
+            - text: どこで乗り換えたことがありますか。
+            - text: どこで乗り換えればいいですか。
+            - text: どこで乗り換えていますか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If you walk, it takes ten minutes. (ば; use 歩く)
+          before: 駅まで
+          after: 、十分かかります。
+          accept:
+            - text: 歩けば
+            - text: あるけば
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If it is hot, please open the window. (ば; use 暑い)
+          before: 暑
+          after: 、窓を開けてください。
+          accept:
+            - text: ければ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you read this book, you will understand. (ば; use 読む)
+          before: この本を
+          after: 、分かります。
+          accept:
+            - text: 読めば
+            - text: よめば
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you practice, you will get good at it. (ば; use 練習する)
+          before: 練習
+          after: 、上手になります。
+          accept:
+            - text: すれば
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If I have money, I will travel. (ば; use ある)
+          before: お金が
+          after: 、旅行します。
+          accept:
+            - text: あれば
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If it is cheap, everyone buys it. (ば; use 安い)
+          before: 安
+          after: 、みんな買います。
+          accept:
+            - text: ければ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If you do not hurry, you will not be in time. (ば; use 急ぐ)
+          before: 急が
+          after: 、間に合いません。
+          accept:
+            - text: なければ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If you ask a police officer, they will tell you. (ば; use 聞く)
+          before: おまわりさんに
+          after: 、教えてくれます。
+          accept:
+            - text: 聞けば
+            - text: きけば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you look at the map, you will know the way.
+          answer:
+            text: 地図を見れば道が分かります。
+            tiles:
+              - surface: 地図
+                base: 地図
+                reading: ちず
+                item: ja:word:地図:ちず
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見れば
+                base: 見る
+                reading: みれば
+                item: ja:word:見る:みる
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 分かります
+                base: 分かる
+                reading: わかります
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: 見る
+              base: 見る
+              reading: みる
+              item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If the train is empty, I can sit.
+          answer:
+            text: 電車が空いていれば座れます。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 空いて
+                base: 空く
+                reading: あいて
+                item: ja:word:空く:あく
+              - surface: いれば
+                base: いる
+                reading: いれば
+              - surface: 座れます
+                base: 座れる
+                reading: すわれます
+          distractors:
+            - surface: いる
+              base: いる
+              reading: いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Which train should I take?
+          answer:
+            text: どの電車に乗ればいいですか。
+            tiles:
+              - surface: どの
+                base: どの
+                reading: どの
+                item: ja:word:どの:どの
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗れば
+                base: 乗る
+                reading: のれば
+                item: ja:word:乗る:のる
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: 乗る
+              base: 乗る
+              reading: のる
+              item: ja:word:乗る:のる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If it rains, I will not go out.
+          answer:
+            text: 雨が降れば出かけません。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降れば
+                base: 降る
+                reading: ふれば
+                item: ja:word:降る:ふる
+              - surface: 出かけません
+                base: 出かける
+                reading: でかけません
+                item: ja:word:出かける:でかける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If you change trains here, it is faster.
+          answer:
+            text: ここで乗り換えれば速いです。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 乗り換えれば
+                base: 乗り換える
+                reading: のりかえれば
+                item: ja:word:乗り換える:のりかえる
+              - surface: 速い
+                base: 速い
+                reading: はやい
+                item: ja:word:速い:はやい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:trains:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:trains:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: パソコン
+              match: personal computer
+              item: ja:word:パソコン:パソコン
+            - term: 冷房
+              match: air conditioning
+              item: ja:word:冷房:れいぼう
+            - term: 水道
+              match: water supply
+              item: ja:word:水道:すいどう
+            - term: コンピューター
+              match: computer
+              item: ja:word:コンピューター:コンピューター
+            - term: 電灯
+              match: electric light
+              item: ja:word:電灯:でんとう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is the fastest?
+          options:
+            - text: 自転車
+            - text: 歩くこと
+            - text: 馬
+            - text: 特急
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What happens when you oversleep?
+          options:
+            - text: 出発します
+            - text: 到着します
+            - text: 遅刻します
+            - text: 急ぎます
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「電車は込んでいましたが、バスは空いていました。」mean?
+          options:
+            - text: The train and the bus were both crowded.
+            - text: The train was crowded, but the bus was not.
+            - text: The bus was crowded, but the train was not.
+            - text: The train was late, but the bus was on time.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「途中で急行に乗り換えます。」mean?
+          options:
+            - text: I change to an express on the way.
+            - text: I get off the express at the end.
+            - text: The express does not stop here.
+            - text: I take the express from the start.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ベル
+              match: bell
+              item: ja:word:ベル:ベル
+            - term: 止める
+              match: to stop (something)
+              item: ja:word:止める:とめる
+            - term: ガス
+              match: gas
+              item: ja:word:ガス:ガス
+            - term: 付く
+              match: to come on (a light)
+              item: ja:word:付く:つく
+            - term: 直る
+              match: to be fixed
+              item: ja:word:直る:なおる
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I was thirty minutes late. (use 遅れる)
+          before: 三十分
+          after: 。
+          accept:
+            - text: 遅れました
+            - text: おくれました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Please be at the station by eight. (one word)
+          before: 八時
+          after: 駅に来てください。
+          accept:
+            - text: までに
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: If you hurry, you will be in time. (ば; use 急ぐ)
+          before: 急
+          after: 、間に合います。
+          accept:
+            - text: げば
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please get off at the next station.
+          answer:
+            text: 次の駅で下りてください。
+            tiles:
+              - surface: 次
+                base: 次
+                reading: つぎ
+                item: ja:word:次:つぎ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: で
+                base: で
+                reading: で
+              - surface: 下りて
+                base: 下りる
+                reading: おりて
+                item: ja:word:下りる:おりる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 修理
+              match: repair
+              item: ja:word:修理:しゅうり
+            - term: ぶどう
+              match: grapes
+              item: ja:word:ぶどう:ぶどう
+            - term: 故障
+              match: breakdown
+              item: ja:word:故障:こしょう
+            - term: 米
+              match: rice (uncooked)
+              item: ja:word:米:こめ
+            - term: 直す
+              match: to fix
+              item: ja:word:直す:なおす
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The train is approaching the station.
+          answer:
+            text: 電車が駅に近づいています。
+            tiles:
+              - surface: 電車
+                base: 電車
+                reading: でんしゃ
+                item: ja:word:電車:でんしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: に
+                base: に
+                reading: に
+              - surface: 近づいて
+                base: 近づく
+                reading: ちかづいて
+                item: ja:word:近づく:ちかづく
+              - surface: います
+                base: いる
+                reading: います
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “vehicle”?
+          answerLanguage: target
+          accept:
+            - text: 乗り物
+            - text: のりもの

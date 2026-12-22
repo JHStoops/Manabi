@@ -1,0 +1,1133 @@
+# N4 unit 15 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:new-home
+section: ja-en:n4-2
+title: 'A new home'
+status: published
+lessons:
+  - key: ja-en:n4:new-home:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:うち:うち
+      - ja:word:引っ越す:ひっこす
+      - ja:word:近所:きんじょ
+      - ja:word:田舎:いなか
+      - ja:word:郊外:こうがい
+      - ja:word:二階建て:にかいだて
+      - ja:word:屋上:おくじょう
+  - key: ja-en:n4:new-home:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:壁:かべ
+      - ja:word:棚:たな
+      - ja:word:床:ゆか
+      - ja:word:畳:たたみ
+      - ja:word:隅:すみ
+      - ja:word:押し入れ:おしいれ
+      - ja:word:カーテン:カーテン
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 半
+              match: half
+              item: ja:word:半:はん
+            - term: 午後
+              match: p.m., afternoon
+              item: ja:word:午後:ごご
+            - term: さ来月
+              match: the month after next
+              item: ja:word:さ来月:さらいげつ
+            - term: 午前
+              match: a.m., before noon
+              item: ja:word:午前:ごぜん
+            - term: あびる
+              match: to take (a shower)
+              item: ja:word:あびる:あびる
+  - key: ja-en:n4:new-home:te-oku
+    type: grammar
+    title: 'Doing it in advance'
+    status: published
+    items: [ja:grammar:te-oku]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will buy the tickets in advance.”?
+          options:
+            - text: 切符を買っています。
+            - text: 切符を買うおきます。
+            - text: 切符を買っておきます。
+            - text: 切符を買ってみます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please leave the curtains open.”?
+          options:
+            - text: カーテンを開けてみてください。
+            - text: カーテンを開けておいてください。
+            - text: カーテンを開けないでください。
+            - text: カーテンを開けるおいてください。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I looked at a map before the trip, to be ready.”?
+          options:
+            - text: 旅行の前に地図を見ておきました。
+            - text: 旅行の前に地図を見てみたいです。
+            - text: 旅行の後で地図を見ました。
+            - text: 旅行の前に地図を見ておきません。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「晩御飯を作っておきました。」mean?
+          options:
+            - text: I am making dinner now.
+            - text: I tried making dinner.
+            - text: I have never made dinner.
+            - text: I made dinner ahead of time.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「荷物を部屋の隅に置いておいてください。」mean?
+          options:
+            - text: Please carry the bags out of the room.
+            - text: Please open the bags in the corner.
+            - text: Do not put the bags in the room.
+            - text: Please leave the bags in the corner of the room.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「漢字を覚えておいたほうがいいです。」mean?
+          options:
+            - text: You do not have to learn the kanji.
+            - text: You may forget the kanji.
+            - text: You had better learn the kanji beforehand.
+            - text: You learned the kanji well.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Why do people say「飲み物を買っておきます」?
+          options:
+            - text: They are drinking now.
+            - text: They will need the drinks later.
+            - text: They do not want drinks.
+            - text: They bought the drinks by mistake.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before おきます?
+          options:
+            - text: 予約して
+            - text: 予約する
+            - text: 予約し
+            - text: 予約した
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does the casual「買っとく」stand for?
+          options:
+            - text: 買っておく
+            - text: 買ってくる
+            - text: 買っている
+            - text: 買ってみる
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Guests are coming tonight. What do you do first?
+          options:
+            - text: 部屋を掃除したことがあります。
+            - text: 部屋を掃除しすぎます。
+            - text: 部屋を掃除しなくてもいいです。
+            - text: 部屋を掃除しておきます。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will study the words before the test. (use 覚える)
+          before: テストの前に言葉を
+          after: おきます。
+          accept:
+            - text: 覚えて
+            - text: おぼえて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I called the hotel in advance. (use 電話する)
+          before: ホテルに
+          after: おきました。
+          accept:
+            - text: 電話して
+            - text: でんわして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please leave the door closed. (use 閉める)
+          before: ドアを
+          after: おいてください。
+          accept:
+            - text: 閉めて
+            - text: しめて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I put the milk in the refrigerator for later. (use 入れる)
+          before: 牛乳を冷蔵庫に
+          after: おきました。
+          accept:
+            - text: 入れて
+            - text: いれて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will ask the teacher beforehand. (use 聞く)
+          before: 先生に
+          after: おきます。
+          accept:
+            - text: 聞いて
+            - text: きいて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I washed the shirts ahead of time.
+          before: シャツを洗って
+          after: 。
+          accept:
+            - text: おきました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I will tell my family beforehand. (use 話す)
+          before: 家族に
+          after: おきます。
+          accept:
+            - text: 話して
+            - text: はなして
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We move next week, so I will clean the floor first. (use 掃除する)
+          before: 来週引っ越しますから、床を
+          after: おきます。
+          accept:
+            - text: 掃除して
+            - text: そうじして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cut the vegetables in advance.
+          answer:
+            text: 野菜を切っておきました。
+            tiles:
+              - surface: 野菜
+                base: 野菜
+                reading: やさい
+                item: ja:word:野菜:やさい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 切って
+                base: 切る
+                reading: きって
+                item: ja:word:切る:きる
+              - surface: おきました
+                base: おく
+                reading: おきました
+                item: ja:word:置く:おく
+          distractors:
+            - surface: 切る
+              base: 切る
+              reading: きる
+              item: ja:word:切る:きる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will write down the address so I have it.
+          answer:
+            text: 住所を書いておきます。
+            tiles:
+              - surface: 住所
+                base: 住所
+                reading: じゅうしょ
+                item: ja:word:住所:じゅうしょ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: おきます
+                base: おく
+                reading: おきます
+                item: ja:word:置く:おく
+          distractors:
+            - surface: 書く
+              base: 書く
+              reading: かく
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please put out the dishes on the table beforehand.
+          answer:
+            text: テーブルにお皿を並べておいてください。
+            tiles:
+              - surface: テーブル
+                base: テーブル
+                reading: テーブル
+                item: ja:word:テーブル:テーブル
+              - surface: に
+                base: に
+                reading: に
+              - surface: お皿
+                base: お皿
+                reading: おさら
+                item: ja:word:お皿:おさら
+              - surface: を
+                base: を
+                reading: を
+              - surface: 並べて
+                base: 並べる
+                reading: ならべて
+                item: ja:word:並べる:ならべる
+              - surface: おいて
+                base: おく
+                reading: おいて
+                item: ja:word:置く:おく
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 並べる
+              base: 並べる
+              reading: ならべる
+              item: ja:word:並べる:ならべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will send the present tomorrow, ahead of time.
+          answer:
+            text: 明日プレゼントを送っておきます。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: プレゼント
+                base: プレゼント
+                reading: プレゼント
+                item: ja:word:プレゼント:プレゼント
+              - surface: を
+                base: を
+                reading: を
+              - surface: 送って
+                base: 送る
+                reading: おくって
+                item: ja:word:送る:おくる
+              - surface: おきます
+                base: おく
+                reading: おきます
+                item: ja:word:置く:おく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I read the text before class.
+          answer:
+            text: 授業の前にテキストを読んでおきました。
+            tiles:
+              - surface: 授業
+                base: 授業
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: テキスト
+                base: テキスト
+                reading: テキスト
+                item: ja:word:テキスト:テキスト
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: おきました
+                base: おく
+                reading: おきました
+                item: ja:word:置く:おく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+  - key: ja-en:n4:new-home:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:片付ける:かたづける
+      - ja:word:掛ける:かける
+      - ja:word:立てる:たてる
+      - ja:word:建てる:たてる
+      - ja:word:捨てる:すてる
+      - ja:word:引き出し:ひきだし
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夢
+              match: dream
+              item: ja:word:夢:ゆめ
+            - term: 今度
+              match: next time, this time
+              item: ja:word:今度:こんど
+            - term: さ来週
+              match: the week after next
+              item: ja:word:さ来週:さらいしゅう
+            - term: 機会
+              match: chance
+              item: ja:word:機会:きかい
+            - term: そろそろ
+              match: it is about time
+              item: ja:word:そろそろ:そろそろ
+  - key: ja-en:n4:new-home:kanji-1
+    type: kanji
+    title: 'Kanji 田 歩 建 屋'
+    status: published
+    items:
+      - ja:kanji:田
+      - ja:kanji:歩
+      - ja:kanji:建
+      - ja:kanji:屋
+  - key: ja-en:n4:new-home:te-aru
+    type: grammar
+    title: 'It has been done'
+    status: published
+    items: [ja:grammar:te-aru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “A picture has been hung on the wall.”?
+          options:
+            - text: 壁に絵を掛けています。
+            - text: 壁に絵が掛けてあります。
+            - text: 壁に絵が掛けます。
+            - text: 壁に絵が掛けておきます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The window has been opened (by someone).”?
+          options:
+            - text: 窓が開けてあります。
+            - text: 窓を開けています。
+            - text: 窓を開けましょう。
+            - text: 窓が開けるあります。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The room has already been tidied up.”?
+          options:
+            - text: 部屋はまだ片付けていません。
+            - text: 部屋をもう片付けています。
+            - text: 部屋はもう片付けるあります。
+            - text: 部屋はもう片付けてあります。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「引き出しに切手が入れてあります。」mean?
+          options:
+            - text: I am putting stamps in the drawer.
+            - text: There are no stamps in the drawer.
+            - text: Stamps have been put in the drawer.
+            - text: Please put the stamps in the drawer.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「箱に名前が書いてあります。」mean?
+          options:
+            - text: I will write a name on the box.
+            - text: I forgot the name on the box.
+            - text: A name is written on the box.
+            - text: Someone is writing on the box now.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ホテルはもう予約してあります。」mean?
+          options:
+            - text: The hotel is already full.
+            - text: The hotel has already been booked.
+            - text: I will book the hotel soon.
+            - text: I do not need to book a hotel.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「部屋に花＿飾ってあります。」 The flowers are what someone put out. Which particle fits?
+          options:
+            - text: が
+            - text: に
+            - text: で
+            - text: へ
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence tells you that a person did it on purpose?
+          options:
+            - text: ドアが開いています。
+            - text: ドアが開きます。
+            - text: ドアが開きました。
+            - text: ドアが開けてあります。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes before あります?
+          options:
+            - text: 掛ける
+            - text: 掛け
+            - text: 掛けた
+            - text: 掛けて
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which question asks if the tickets have been bought already?
+          options:
+            - text: 切符は買いましょうか。
+            - text: 切符を買っていますか。
+            - text: 切符は買ってありますか。
+            - text: 切符を買いたいですか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The light has been left on. (use つける)
+          before: 電気が
+          after: あります。
+          accept:
+            - text: つけて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Books are lined up on the shelf. (use 並べる)
+          before: 棚に本が
+          after: あります。
+          accept:
+            - text: 並べて
+            - text: ならべて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The answer is written here. (use 書く)
+          before: ここに答えが
+          after: あります。
+          accept:
+            - text: 書いて
+            - text: かいて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: A calendar has been put up on the wall. (use 貼る)
+          before: 壁にカレンダーが
+          after: あります。
+          accept:
+            - text: 貼って
+            - text: はって
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The old clothes have already been thrown away. (use 捨てる)
+          before: 古い服はもう
+          after: あります。
+          accept:
+            - text: 捨てて
+            - text: すてて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The curtains have been closed. (use 閉める)
+          before: カーテンが
+          after: あります。
+          accept:
+            - text: 閉めて
+            - text: しめて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: An umbrella has been stood in the corner of the entrance. (use 立てる)
+          before: 玄関の隅に傘が
+          after: あります。
+          accept:
+            - text: 立てて
+            - text: たてて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Lunch has already been made.
+          before: 昼食はもう作って
+          after: 。
+          accept:
+            - text: あります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Photos have been put out on the desk.
+          answer:
+            text: 机の上に写真が並べてあります。
+            tiles:
+              - surface: 机
+                base: 机
+                reading: つくえ
+                item: ja:word:机:つくえ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 並べて
+                base: 並べる
+                reading: ならべて
+                item: ja:word:並べる:ならべる
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 並べる
+              base: 並べる
+              reading: ならべる
+              item: ja:word:並べる:ならべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: A map has been put up in the classroom.
+          answer:
+            text: 教室に地図が貼ってあります。
+            tiles:
+              - surface: 教室
+                base: 教室
+                reading: きょうしつ
+                item: ja:word:教室:きょうしつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 地図
+                base: 地図
+                reading: ちず
+                item: ja:word:地図:ちず
+              - surface: が
+                base: が
+                reading: が
+              - surface: 貼って
+                base: 貼る
+                reading: はって
+                item: ja:word:貼る:はる
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 貼る
+              base: 貼る
+              reading: はる
+              item: ja:word:貼る:はる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The beer has been put in the refrigerator.
+          answer:
+            text: ビールは冷蔵庫に入れてあります。
+            tiles:
+              - surface: ビール
+                base: ビール
+                reading: ビール
+                item: ja:word:ビール:ビール
+              - surface: は
+                base: は
+                reading: は
+              - surface: 冷蔵庫
+                base: 冷蔵庫
+                reading: れいぞうこ
+                item: ja:word:冷蔵庫:れいぞうこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入れて
+                base: 入れる
+                reading: いれて
+                item: ja:word:入れる:いれる
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 入れる
+              base: 入れる
+              reading: いれる
+              item: ja:word:入れる:いれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: His address is written on the letter.
+          answer:
+            text: 手紙に彼の住所が書いてあります。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 住所
+                base: 住所
+                reading: じゅうしょ
+                item: ja:word:住所:じゅうしょ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: A clock has been hung in the kitchen.
+          answer:
+            text: 台所に時計が掛けてあります。
+            tiles:
+              - surface: 台所
+                base: 台所
+                reading: だいどころ
+                item: ja:word:台所:だいどころ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 時計
+                base: 時計
+                reading: とけい
+                item: ja:word:時計:とけい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 掛けて
+                base: 掛ける
+                reading: かけて
+                item: ja:word:掛ける:かける
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ja-en:n4:new-home:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:new-home:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 森
+              match: forest
+              item: ja:word:森:もり
+            - term: 草
+              match: grass
+              item: ja:word:草:くさ
+            - term: 砂
+              match: sand
+              item: ja:word:砂:すな
+            - term: 林
+              match: woods
+              item: ja:word:林:はやし
+            - term: 石
+              match: stone
+              item: ja:word:石:いし
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one do you open and close at the window?
+          options:
+            - text: 畳
+            - text: 床
+            - text: 棚
+            - text: カーテン
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where do people put a futon away?
+          options:
+            - text: 屋上
+            - text: 近所
+            - text: 押し入れ
+            - text: 壁
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「田舎の静かな家に引っ越したいです。」mean?
+          options:
+            - text: I moved from the countryside to a noisy town.
+            - text: I want to move to a quiet house in the countryside.
+            - text: My house in the countryside is quiet.
+            - text: I do not want to live in the countryside.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 空気
+              match: air
+              item: ja:word:空気:くうき
+            - term: 景色
+              match: scenery
+              item: ja:word:景色:けしき
+            - term: 雲
+              match: cloud
+              item: ja:word:雲:くも
+            - term: 季節
+              match: season
+              item: ja:word:季節:きせつ
+            - term: 美しい
+              match: beautiful
+              item: ja:word:美しい:うつくしい
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二階建てのうちを建てます。」mean?
+          options:
+            - text: We are going to build a two-story house.
+            - text: We live on the second floor.
+            - text: We bought an old house.
+            - text: We will sell our two-story house.
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I will tidy the room before the party. (in advance; use 片付ける)
+          before: パーティーの前に部屋を
+          after: おきます。
+          accept:
+            - text: 片付けて
+            - text: かたづけて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: A picture has been hung on the wall. (use 掛ける)
+          before: 壁に絵が
+          after: あります。
+          accept:
+            - text: 掛けて
+            - text: かけて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 馬
+              match: horse
+              item: ja:word:馬:うま
+            - term: 植える
+              match: to plant
+              item: ja:word:植える:うえる
+            - term: 小鳥
+              match: small bird
+              item: ja:word:小鳥:ことり
+            - term: 動物園
+              match: zoo
+              item: ja:word:動物園:どうぶつえん
+            - term: 虫
+              match: insect
+              item: ja:word:虫:むし
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please do not throw it away. (use 捨てる)
+          before: それを
+          after: ください。
+          accept:
+            - text: 捨てないで
+            - text: すてないで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is a bank in the neighborhood.
+          answer:
+            text: 近所に銀行があります。
+            tiles:
+              - surface: 近所
+                base: 近所
+                reading: きんじょ
+                item: ja:word:近所:きんじょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 銀行
+                base: 銀行
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We ate lunch on the roof.
+          answer:
+            text: 屋上で昼食を食べました。
+            tiles:
+              - surface: 屋上
+                base: 屋上
+                reading: おくじょう
+                item: ja:word:屋上:おくじょう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 昼食
+                base: 昼食
+                reading: ちゅうしょく
+                item: ja:word:昼食:ちゅうしょく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べました
+                base: 食べる
+                reading: たべました
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: つもり
+              match: intention
+              item: ja:word:つもり:つもり
+            - term: 飼う
+              match: to keep (a pet)
+              item: ja:word:飼う:かう
+            - term: 都合
+              match: convenience, circumstances
+              item: ja:word:都合:つごう
+            - term: 用
+              match: business, something to do
+              item: ja:word:用:よう
+            - term: 用事
+              match: errand, things to do
+              item: ja:word:用事:ようじ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “shelf”?
+          answerLanguage: target
+          accept:
+            - text: 棚
+            - text: たな

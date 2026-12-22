@@ -1,0 +1,1015 @@
+# N4 unit 16 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:oops
+section: ja-en:n4-2
+title: 'Oops!'
+status: published
+lessons:
+  - key: ja-en:n4:oops:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:壊す:こわす
+      - ja:word:壊れる:こわれる
+      - ja:word:割れる:われる
+      - ja:word:折る:おる
+      - ja:word:折れる:おれる
+      - ja:word:落とす:おとす
+      - ja:word:落ちる:おちる
+  - key: ja-en:n4:oops:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:忘れ物:わすれもの
+      - ja:word:無くなる:なくなる
+      - ja:word:汚れる:よごれる
+      - ja:word:ぬれる:ぬれる
+      - ja:word:ガラス:ガラス
+      - ja:word:失敗:しっぱい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お祭り
+              match: festival
+              item: ja:word:お祭り:おまつり
+            - term: 飾る
+              match: to decorate
+              item: ja:word:飾る:かざる
+            - term: 届ける
+              match: to deliver
+              item: ja:word:届ける:とどける
+            - term: 包む
+              match: to wrap
+              item: ja:word:包む:つつむ
+            - term: 気に入る
+              match: to like, be pleased with
+              item: ja:word:気に入る:きにいる
+  - key: ja-en:n4:oops:te-shimau
+    type: grammar
+    title: 'Oh no, I did it'
+    status: published
+    items: [ja:grammar:te-shimau]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I dropped my phone by accident.”?
+          options:
+            - text: 電話を落としておきました。
+            - text: 電話を落とすしまいました。
+            - text: 電話を落としてしまいました。
+            - text: 電話が落としてありました。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I forgot his name, unfortunately.”?
+          options:
+            - text: 彼の名前を忘れてみました。
+            - text: 彼の名前を忘れてしまいました。
+            - text: 彼の名前を忘れてあげました。
+            - text: 彼の名前を忘れたことがありません。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I finished reading the whole book.”?
+          options:
+            - text: 本を全部読んでしまいました。
+            - text: 本を全部読んでみたいです。
+            - text: 本を全部読んでいます。
+            - text: 本を全部読むしまいました。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「眼鏡が壊れてしまいました。」mean?
+          options:
+            - text: I fixed my glasses.
+            - text: I bought new glasses.
+            - text: I cannot find my glasses.
+            - text: My glasses broke, unfortunately.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ケーキを全部食べてしまいました。」mean?
+          options:
+            - text: I tried some of the cake.
+            - text: I will eat the cake later.
+            - text: I did not eat the cake.
+            - text: I ate up all the cake.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「バスの中で寝てしまいました。」mean?
+          options:
+            - text: I never sleep on the bus.
+            - text: I like sleeping on the bus.
+            - text: I fell asleep on the bus by accident.
+            - text: I slept well after the bus trip.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does「行ってしまいました」tell you about the speaker's feeling?
+          options:
+            - text: The speaker is proud.
+            - text: It is a pity that someone left.
+            - text: The speaker planned it well.
+            - text: The speaker is not interested.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before しまいます?
+          options:
+            - text: 忘れて
+            - text: 忘れる
+            - text: 忘れ
+            - text: 忘れた
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You broke a friend's cup. What do you say?
+          options:
+            - text: すみません、カップが割れてしまいました。
+            - text: すみません、カップが割れてあります。
+            - text: すみません、カップが割れるつもりです。
+            - text: すみません、カップが割れてもいいです。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means that the work is completely done?
+          options:
+            - text: 仕事をしてみました。
+            - text: 仕事をしています。
+            - text: 仕事をしたいです。
+            - text: 仕事をしてしまいました。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I left my umbrella on the train. (use 忘れる)
+          before: 電車に傘を
+          after: しまいました。
+          accept:
+            - text: 忘れて
+            - text: わすれて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The glass got broken. (use 割れる)
+          before: ガラスが
+          after: しまいました。
+          accept:
+            - text: 割れて
+            - text: われて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My shirt got wet. (use ぬれる)
+          before: シャツが
+          after: しまいました。
+          accept:
+            - text: ぬれて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I failed the exam, unfortunately. (use 失敗する)
+          before: 試験に
+          after: しまいました。
+          accept:
+            - text: 失敗して
+            - text: しっぱいして
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I overslept this morning. (use 寝坊する)
+          before: 今朝
+          after: しまいました。
+          accept:
+            - text: 寝坊して
+            - text: ねぼうして
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My wallet disappeared. (use 無くなる)
+          before: 財布が
+          after: しまいました。
+          accept:
+            - text: 無くなって
+            - text: なくなって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I spent all my money.
+          before: お金を全部使って
+          after: 。
+          accept:
+            - text: しまいました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The tree branch broke. (use 折れる)
+          before: 木の枝が
+          after: しまいました。
+          accept:
+            - text: 折れて
+            - text: おれて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I lost my key.
+          answer:
+            text: かぎを無くしてしまいました。
+            tiles:
+              - surface: かぎ
+                base: かぎ
+                reading: かぎ
+                item: ja:word:かぎ:かぎ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 無くして
+                base: 無くす
+                reading: なくして
+                item: ja:word:無くす:なくす
+              - surface: しまいました
+                base: しまう
+                reading: しまいました
+          distractors:
+            - surface: 無くす
+              base: 無くす
+              reading: なくす
+              item: ja:word:無くす:なくす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I drank too much last night.
+          answer:
+            text: 昨夜お酒を飲みすぎてしまいました。
+            tiles:
+              - surface: 昨夜
+                base: 昨夜
+                reading: ゆうべ
+                item: ja:word:昨夜:ゆうべ
+              - surface: お酒
+                base: お酒
+                reading: おさけ
+                item: ja:word:お酒:おさけ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みすぎて
+                base: 飲む
+                reading: のみすぎて
+                item: ja:word:飲む:のむ
+              - surface: しまいました
+                base: しまう
+                reading: しまいました
+          distractors:
+            - surface: 飲む
+              base: 飲む
+              reading: のむ
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My new shoes got dirty.
+          answer:
+            text: 新しい靴が汚れてしまいました。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 汚れて
+                base: 汚れる
+                reading: よごれて
+                item: ja:word:汚れる:よごれる
+              - surface: しまいました
+                base: しまう
+                reading: しまいました
+          distractors:
+            - surface: 汚れた
+              base: 汚れる
+              reading: よごれた
+              item: ja:word:汚れる:よごれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I wrote the wrong address.
+          answer:
+            text: 住所を間違えてしまいました。
+            tiles:
+              - surface: 住所
+                base: 住所
+                reading: じゅうしょ
+                item: ja:word:住所:じゅうしょ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 間違えて
+                base: 間違える
+                reading: まちがえて
+                item: ja:word:間違える:まちがえる
+              - surface: しまいました
+                base: しまう
+                reading: しまいました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The leaves have all fallen.
+          answer:
+            text: 葉が全部落ちてしまいました。
+            tiles:
+              - surface: 葉
+                base: 葉
+                reading: は
+                item: ja:word:葉:は
+              - surface: が
+                base: が
+                reading: が
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: 落ちて
+                base: 落ちる
+                reading: おちて
+                item: ja:word:落ちる:おちる
+              - surface: しまいました
+                base: しまう
+                reading: しまいました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:oops:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:泥棒:どろぼう
+      - ja:word:すり:すり
+      - ja:word:盗む:ぬすむ
+      - ja:word:謝る:あやまる
+      - ja:word:ひどい:ひどい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 建てる
+              match: to build
+              item: ja:word:建てる:たてる
+            - term: 差し上げる
+              match: to give (humble)
+              item: ja:word:差し上げる:さしあげる
+            - term: 送る
+              match: to send
+              item: ja:word:送る:おくる
+            - term: 人形
+              match: doll
+              item: ja:word:人形:にんぎょう
+            - term: いただく
+              match: to receive (humble)
+              item: ja:word:いただく:いただく
+  - key: ja-en:n4:oops:kanji-1
+    type: kanji
+    title: 'Kanji 題 紙 親 青'
+    status: published
+    items:
+      - ja:kanji:題
+      - ja:kanji:紙
+      - ja:kanji:親
+      - ja:kanji:青
+  - key: ja-en:n4:oops:transitive-pairs
+    type: grammar
+    title: 'Verbs that come in pairs'
+    status: published
+    items: [ja:grammar:transitive-pairs]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The door closes.”?
+          options:
+            - text: ドアを閉めます。
+            - text: ドアが閉まります。
+            - text: ドアを閉まります。
+            - text: ドアが閉めます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I turned off the TV.”?
+          options:
+            - text: テレビを消しました。
+            - text: テレビが消えました。
+            - text: テレビを消えました。
+            - text: テレビが消しました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The class has been decided.”?
+          options:
+            - text: クラスを決めました。
+            - text: クラスを決まりました。
+            - text: クラスが決めました。
+            - text: クラスが決まりました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「弟が窓を壊しました。窓が壊れています。」mean?
+          options:
+            - text: The window broke. My little brother is fixing it.
+            - text: My little brother opened the window. The window is open.
+            - text: My little brother broke the window. The window is broken.
+            - text: My little brother cleaned the window. The window is clean.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「木からりんごが落ちました。」mean?
+          options:
+            - text: I dropped an apple under the tree.
+            - text: I picked an apple from the tree.
+            - text: An apple fell from the tree.
+            - text: There are no apples on the tree.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「みんなをここに集めてください。」mean?
+          options:
+            - text: Everyone gathers here.
+            - text: Please gather everyone here.
+            - text: Everyone, please go home.
+            - text: Please come here with everyone.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「時計＿壊れました。」 Which particle fits?
+          options:
+            - text: が
+            - text: を
+            - text: で
+            - text: へ
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「子供が時計＿壊しました。」 Which particle fits?
+          options:
+            - text: が
+            - text: に
+            - text: と
+            - text: を
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verb is the partner of 出す?
+          options:
+            - text: 出かける
+            - text: 入る
+            - text: 入れる
+            - text: 出る
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The wind did it, not a person. Which one fits?
+          options:
+            - text: ドアを開けました。
+            - text: ドアが開けてあります。
+            - text: ドアが開きました。
+            - text: ドアを開けておきました。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I broke a branch. (use 折る)
+          before: 枝を
+          after: 。
+          accept:
+            - text: 折りました
+            - text: おりました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The branch broke. (use 折れる)
+          before: 枝が
+          after: 。
+          accept:
+            - text: 折れました
+            - text: おれました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I put the letter in the box. (use 入れる)
+          before: 手紙を箱に
+          after: 。
+          accept:
+            - text: 入れました
+            - text: いれました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The shop is open. (use 開く)
+          before: 店が
+          after: います。
+          accept:
+            - text: 開いて
+            - text: あいて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The light has gone out.
+          before: 電気
+          after: 消えました。
+          accept:
+            - text: が
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My money fell. (use 落ちる)
+          before: お金が
+          after: 。
+          accept:
+            - text: 落ちました
+            - text: おちました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I closed the window because it was cold. (use 閉める)
+          before: 寒かったから、窓を
+          after: 。
+          accept:
+            - text: 閉めました
+            - text: しめました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My watch is broken. (use 壊れる)
+          before: 時計が
+          after: います。
+          accept:
+            - text: 壊れて
+            - text: こわれて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Who broke this chair?
+          answer:
+            text: 誰がこのいすを壊しましたか。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: いす
+                base: いす
+                reading: いす
+                item: ja:word:いす:いす
+              - surface: を
+                base: を
+                reading: を
+              - surface: 壊しました
+                base: 壊す
+                reading: こわしました
+                item: ja:word:壊す:こわす
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: 壊れました
+              base: 壊れる
+              reading: こわれました
+              item: ja:word:壊れる:こわれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The glass fell from the table.
+          answer:
+            text: テーブルからコップが落ちました。
+            tiles:
+              - surface: テーブル
+                base: テーブル
+                reading: テーブル
+                item: ja:word:テーブル:テーブル
+              - surface: から
+                base: から
+                reading: から
+              - surface: コップ
+                base: コップ
+                reading: コップ
+                item: ja:word:コップ:コップ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 落ちました
+                base: 落ちる
+                reading: おちました
+                item: ja:word:落ちる:おちる
+          distractors:
+            - surface: 落としました
+              base: 落とす
+              reading: おとしました
+              item: ja:word:落とす:おとす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I changed the plan.
+          answer:
+            text: 予定を変えました。
+            tiles:
+              - surface: 予定
+                base: 予定
+                reading: よてい
+                item: ja:word:予定:よてい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 変えました
+                base: 変える
+                reading: かえました
+                item: ja:word:変える:かえる
+          distractors:
+            - surface: 変わりました
+              base: 変わる
+              reading: かわりました
+              item: ja:word:変わる:かわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The plan has changed.
+          answer:
+            text: 予定が変わりました。
+            tiles:
+              - surface: 予定
+                base: 予定
+                reading: よてい
+                item: ja:word:予定:よてい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 変わりました
+                base: 変わる
+                reading: かわりました
+                item: ja:word:変わる:かわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I took a book out of my bag.
+          answer:
+            text: かばんから本を出しました。
+            tiles:
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: から
+                base: から
+                reading: から
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 出しました
+                base: 出す
+                reading: だしました
+                item: ja:word:出す:だす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+  - key: ja-en:n4:oops:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:oops:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: うち
+              match: home (one's own)
+              item: ja:word:うち:うち
+            - term: 近所
+              match: neighborhood
+              item: ja:word:近所:きんじょ
+            - term: 郊外
+              match: suburbs
+              item: ja:word:郊外:こうがい
+            - term: 引っ越す
+              match: to move (house)
+              item: ja:word:引っ越す:ひっこす
+            - term: 田舎
+              match: countryside
+              item: ja:word:田舎:いなか
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who takes things that are not theirs?
+          options:
+            - text: 先輩
+            - text: 看護師
+            - text: 校長
+            - text: 泥棒
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one breaks easily?
+          options:
+            - text: 石
+            - text: 砂
+            - text: ガラス
+            - text: 水
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「すみません、忘れ物をしてしまいました。」mean?
+          options:
+            - text: Excuse me, is this yours?
+            - text: Excuse me, I left something behind.
+            - text: Excuse me, I found something.
+            - text: Excuse me, I do not remember you.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 屋上
+              match: rooftop
+              item: ja:word:屋上:おくじょう
+            - term: 棚
+              match: shelf
+              item: ja:word:棚:たな
+            - term: 二階建て
+              match: two-story
+              item: ja:word:二階建て:にかいだて
+            - term: 壁
+              match: wall
+              item: ja:word:壁:かべ
+            - term: 畳
+              match: tatami mat
+              item: ja:word:畳:たたみ
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「電車ですりが財布を盗みました。すりはひどいです。」mean?
+          options:
+            - text: A pickpocket stole my wallet on the train. Pickpockets are awful.
+            - text: I found a wallet on the train. I was happy.
+            - text: I dropped my wallet on the train. The train was awful.
+            - text: I bought a wallet at the station. It was awful.
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I am sorry, I broke the cup. (use 壊す)
+          before: すみません、カップを
+          after: しまいました。
+          accept:
+            - text: 壊して
+            - text: こわして
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I apologized to my friend. (use 謝る)
+          before: 友達に
+          after: 。
+          accept:
+            - text: 謝りました
+            - text: あやまりました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カーテン
+              match: curtain
+              item: ja:word:カーテン:カーテン
+            - term: 掛ける
+              match: to hang
+              item: ja:word:掛ける:かける
+            - term: 押し入れ
+              match: closet (for futon)
+              item: ja:word:押し入れ:おしいれ
+            - term: 片付ける
+              match: to tidy up
+              item: ja:word:片付ける:かたづける
+            - term: 隅
+              match: corner (of a room)
+              item: ja:word:隅:すみ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The light went out. (use 消える)
+          before: 電気が
+          after: 。
+          accept:
+            - text: 消えました
+            - text: きえました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My clothes got wet in the rain.
+          answer:
+            text: 雨で服がぬれました。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: が
+                base: が
+                reading: が
+              - surface: ぬれました
+                base: ぬれる
+                reading: ぬれました
+                item: ja:word:ぬれる:ぬれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The key fell on the floor.
+          answer:
+            text: 床にかぎが落ちました。
+            tiles:
+              - surface: 床
+                base: 床
+                reading: ゆか
+                item: ja:word:床:ゆか
+              - surface: に
+                base: に
+                reading: に
+              - surface: かぎ
+                base: かぎ
+                reading: かぎ
+                item: ja:word:かぎ:かぎ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 落ちました
+                base: 落ちる
+                reading: おちました
+                item: ja:word:落ちる:おちる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 贈り物
+              match: gift (native word)
+              item: ja:word:贈り物:おくりもの
+            - term: 立てる
+              match: to stand (something) up
+              item: ja:word:立てる:たてる
+            - term: 引き出し
+              match: drawer
+              item: ja:word:引き出し:ひきだし
+            - term: クリスマス
+              match: Christmas
+              item: ja:word:クリスマス:クリスマス
+            - term: 捨てる
+              match: to throw away
+              item: ja:word:捨てる:すてる
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “to steal”?
+          answerLanguage: target
+          accept:
+            - text: 盗む
+            - text: ぬすむ

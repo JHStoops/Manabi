@@ -1,0 +1,1097 @@
+# N4 unit 21 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:city
+section: ja-en:n4-2
+title: 'Around the city'
+status: published
+lessons:
+  - key: ja-en:n4:city:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:市:し
+      - ja:word:市民:しみん
+      - ja:word:人口:じんこう
+      - ja:word:ビル:ビル
+      - ja:word:空港:くうこう
+      - ja:word:飛行場:ひこうじょう
+      - ja:word:教会:きょうかい
+      - ja:word:東京:とうきょう
+  - key: ja-en:n4:city:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:美術館:びじゅつかん
+      - ja:word:展覧会:てんらんかい
+      - ja:word:受付:うけつけ
+      - ja:word:エスカレーター:エスカレーター
+      - ja:word:スーツケース:スーツケース
+      - ja:word:チケット:チケット
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: すり
+              match: pickpocket
+              item: ja:word:すり:すり
+            - term: 謝る
+              match: to apologize
+              item: ja:word:謝る:あやまる
+            - term: 泥棒
+              match: thief
+              item: ja:word:泥棒:どろぼう
+            - term: 盗む
+              match: to steal
+              item: ja:word:盗む:ぬすむ
+            - term: ひどい
+              match: awful, cruel
+              item: ja:word:ひどい:ひどい
+  - key: ja-en:n4:city:tara
+    type: grammar
+    title: 'If and when'
+    status: published
+    items: [ja:grammar:tara]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If it is cheap, I will buy it.”?
+          options:
+            - text: 安いだったら、買います。
+            - text: 安くたら、買います。
+            - text: 安いたら、買いました。
+            - text: 安かったら、買います。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When you get to the airport, please call.”?
+          options:
+            - text: 空港に着くたら、電話してください。
+            - text: 空港に着きたら、電話してください。
+            - text: 空港に着いたら、電話してください。
+            - text: 空港に着くまで、電話してください。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “How about taking a taxi?”?
+          options:
+            - text: タクシーに乗りますがどうですか。
+            - text: タクシーに乗ったらどうですか。
+            - text: タクシーに乗らないでください。
+            - text: タクシーに乗ったことがありますか。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「二十歳になったら、お酒を飲んでもいいです。」mean?
+          options:
+            - text: When you turn twenty, you may drink alcohol.
+            - text: You drank alcohol when you were twenty.
+            - text: You must not drink even at twenty.
+            - text: You may drink until you are twenty.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「天気がよかったら、海へ行きませんか。」mean?
+          options:
+            - text: If the weather is good, shall we go to the sea?
+            - text: The weather was good, so I went to the sea.
+            - text: I do not go to the sea in good weather.
+            - text: Was the weather good at the sea?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「薬を飲んだらどうですか。」mean?
+          options:
+            - text: How was the medicine?
+            - text: Did you take your medicine?
+            - text: You must not take medicine.
+            - text: How about taking some medicine?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the たら form of 読む?
+          options:
+            - text: 読みたら
+            - text: 読むたら
+            - text: 読んだら
+            - text: 読んたら
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the たら form of 学生だ?
+          options:
+            - text: 学生たら
+            - text: 学生だったら
+            - text: 学生なったら
+            - text: 学生でたら
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the たら form of 来ない?
+          options:
+            - text: 来ないたら
+            - text: 来なかったら
+            - text: 来なくたら
+            - text: 来ないだったら
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend looks ill. What do you say?
+          options:
+            - text: 病院へ行ったらどうですか。
+            - text: 病院へ行ったことがありますか。
+            - text: 病院へ行きすぎます。
+            - text: 病院へ行くまでです。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If I have time, I will go to the museum. (たら; use ある)
+          before: 時間が
+          after: 、美術館へ行きます。
+          accept:
+            - text: あったら
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When the class ends, let's go home. (たら; use 終わる)
+          before: 授業が
+          after: 、帰りましょう。
+          accept:
+            - text: 終わったら
+            - text: おわったら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you do not understand, please ask. (たら; use 分からない)
+          before: 分から
+          after: 、聞いてください。
+          accept:
+            - text: なかったら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If it is hot, please open the window. (たら; use 暑い)
+          before: 暑
+          after: 、窓を開けてください。
+          accept:
+            - text: かったら
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If it is Sunday, I am free. (たら)
+          before: 日曜日
+          after: 、暇です。
+          accept:
+            - text: だったら
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How about resting a little? (たら; use 休む)
+          before: 少し
+          after: どうですか。
+          accept:
+            - text: 休んだら
+            - text: やすんだら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When I opened the box, there was a ring. (たら; use 開ける)
+          before: 箱を
+          after: 、指輪がありました。
+          accept:
+            - text: 開けたら
+            - text: あけたら
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: When I grow up, I will buy a building. (たら; use なる)
+          before: 大人に
+          after: 、ビルを買います。
+          accept:
+            - text: なったら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you see him, please give him this.
+          answer:
+            text: 彼に会ったらこれを渡してください。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会ったら
+                base: 会う
+                reading: あったら
+                item: ja:word:会う:あう
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 渡して
+                base: 渡す
+                reading: わたして
+                item: ja:word:渡す:わたす
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 会って
+              base: 会う
+              reading: あって
+              item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If I go to Tokyo, I want to see the exhibition.
+          answer:
+            text: 東京へ行ったら展覧会が見たいです。
+            tiles:
+              - surface: 東京
+                base: 東京
+                reading: とうきょう
+                item: ja:word:東京:とうきょう
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行ったら
+                base: 行く
+                reading: いったら
+                item: ja:word:行く:いく
+              - surface: 展覧会
+                base: 展覧会
+                reading: てんらんかい
+                item: ja:word:展覧会:てんらんかい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 見たい
+                base: 見る
+                reading: みたい
+                item: ja:word:見る:みる
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 行く
+              base: 行く
+              reading: いく
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: How about buying a new suitcase?
+          answer:
+            text: 新しいスーツケースを買ったらどうですか。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: スーツケース
+                base: スーツケース
+                reading: スーツケース
+                item: ja:word:スーツケース:スーツケース
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買ったら
+                base: 買う
+                reading: かったら
+                item: ja:word:買う:かう
+              - surface: どう
+                base: どう
+                reading: どう
+                item: ja:word:どう:どう
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: 買って
+              base: 買う
+              reading: かって
+              item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When I got home, my mother was sleeping.
+          answer:
+            text: 家に帰ったら母が寝ていました。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 帰ったら
+                base: 帰る
+                reading: かえったら
+                item: ja:word:帰る:かえる
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: が
+                base: が
+                reading: が
+              - surface: 寝ていました
+                base: 寝る
+                reading: ねていました
+                item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If the ticket is expensive, I will not go.
+          answer:
+            text: チケットが高かったら行きません。
+            tiles:
+              - surface: チケット
+                base: チケット
+                reading: チケット
+                item: ja:word:チケット:チケット
+              - surface: が
+                base: が
+                reading: が
+              - surface: 高かったら
+                base: 高い
+                reading: たかかったら
+                item: ja:word:高い:たかい
+              - surface: 行きません
+                base: 行く
+                reading: いきません
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:city:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:真ん中:まんなか
+      - ja:word:周り:まわり
+      - ja:word:表:おもて
+      - ja:word:裏:うら
+      - ja:word:場所:ばしょ
+      - ja:word:迷う:まよう
+      - ja:word:寄る:よる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 無くなる
+              match: to disappear, run out
+              item: ja:word:無くなる:なくなる
+            - term: ぬれる
+              match: to get wet
+              item: ja:word:ぬれる:ぬれる
+            - term: 失敗
+              match: failure, mistake
+              item: ja:word:失敗:しっぱい
+            - term: 汚れる
+              match: to get dirty
+              item: ja:word:汚れる:よごれる
+            - term: ガラス
+              match: glass (material)
+              item: ja:word:ガラス:ガラス
+  - key: ja-en:n4:city:kanji-1
+    type: kanji
+    title: 'Kanji 強 真 口 教 京'
+    status: published
+    items:
+      - ja:kanji:強
+      - ja:kanji:真
+      - ja:kanji:口
+      - ja:kanji:教
+      - ja:kanji:京
+  - key: ja-en:n4:city:nara
+    type: grammar
+    title: 'If that is what you mean'
+    status: published
+    items: [ja:grammar:nara]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you want books, that shop is good.”?
+          options:
+            - text: 本だなら、あの店がいいです。
+            - text: 本のなら、あの店がいいです。
+            - text: 本なら、あの店がいいです。
+            - text: 本になら、あの店がいいですか。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you are going to the airport, a bus is
+            convenient.”?
+          options:
+            - text: 空港へ行くだなら、バスが便利です。
+            - text: 空港へ行くなら、バスが便利です。
+            - text: 空港へ行ってなら、バスが便利です。
+            - text: 空港へ行きなら、バスが便利です。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If you are busy, I will help you.”?
+          options:
+            - text: 忙しいなら、手伝います。
+            - text: 忙しいだなら、手伝います。
+            - text: 忙しくなら、手伝います。
+            - text: 忙しなら、手伝います。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「日曜日なら、大丈夫です。」mean?
+          options:
+            - text: It was fine on Sunday.
+            - text: Sunday is not possible.
+            - text: Every day but Sunday is fine.
+            - text: If it is Sunday, it is fine.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「ピアノを習うなら、いい先生を知っています。」mean?
+          options:
+            - text: I learned piano from a good teacher.
+            - text: A good teacher knows the piano.
+            - text: If you know a good teacher, please tell me.
+            - text: If you are going to learn piano, I know a good teacher.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「京都へ行くなら、このホテルがいいですよ。」mean?
+          options:
+            - text: I went to Kyoto and stayed at this hotel.
+            - text: This hotel is better than Kyoto.
+            - text: If you go to Kyoto, this hotel is good.
+            - text: When I get to Kyoto, I will look for a hotel.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: A friend says「カメラが欲しいです」. What do you say?
+          options:
+            - text: カメラまで、このビルの店が安いですよ。
+            - text: カメラなら、このビルの店が安いですよ。
+            - text: カメラほど、このビルの店が安いですよ。
+            - text: カメラでも、このビルの店が安いですよ。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「静か＿なら」 What goes in the gap?
+          options:
+            - text: nothing
+            - text: だ
+            - text: な
+            - text: の
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「車を買うなら」 Has the person bought the car?
+          options:
+            - text: not yet
+            - text: yes, yesterday
+            - text: yes, long ago
+            - text: the car was sold
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one gives advice before a trip?
+          options:
+            - text: 旅行に行って、地図を買いました。
+            - text: 旅行に行ったとき、地図を買いました。
+            - text: 旅行に行きながら、地図を買います。
+            - text: 旅行に行くなら、地図を買ったほうがいいです。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If it is sushi you want, that restaurant is good.
+          before: すし
+          after: 、あの店がおいしいです。
+          accept:
+            - text: なら
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you are going to drink, do not drive. (なら; use 飲む)
+          before: お酒を
+          after: 、運転しないでください。
+          accept:
+            - text: 飲むなら
+            - text: のむなら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If you are sleepy, you may sleep. (なら; use 眠い)
+          before: 眠い
+          after: 、寝てもいいです。
+          accept:
+            - text: なら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If it is a convenient place, I want to live there. (なら)
+          before: 便利
+          after: 、そこに住みたいです。
+          accept:
+            - text: なら
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If you are not going, I will not go either. (なら; use 行く)
+          before: あなたが
+          after: なら、私も行きません。
+          accept:
+            - text: 行かない
+            - text: いかない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If you mean him, he is at the reception desk.
+          before: 彼
+          after: 、受付にいますよ。
+          accept:
+            - text: なら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If you use a bicycle, please use this one. (なら; use 使う)
+          before: 自転車を
+          after: なら、これを使ってください。
+          accept:
+            - text: 使う
+            - text: つかう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If it is tomorrow, I have time.
+          before: 明日
+          after: 、時間があります。
+          accept:
+            - text: なら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you go to the museum, Friday is good.
+          answer:
+            text: 美術館へ行くなら金曜日がいいです。
+            tiles:
+              - surface: 美術館
+                base: 美術館
+                reading: びじゅつかん
+                item: ja:word:美術館:びじゅつかん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: なら
+                base: なら
+                reading: なら
+              - surface: 金曜日
+                base: 金曜日
+                reading: きんようび
+                item: ja:word:金曜日:きんようび
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 行って
+              base: 行く
+              reading: いって
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If you want the escalator, it is over there.
+          answer:
+            text: エスカレーターならあそこです。
+            tiles:
+              - surface: エスカレーター
+                base: エスカレーター
+                reading: エスカレーター
+                item: ja:word:エスカレーター:エスカレーター
+              - surface: なら
+                base: なら
+                reading: なら
+              - surface: あそこ
+                base: あそこ
+                reading: あそこ
+                item: ja:word:あそこ:あそこ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If it hurts, please go to a dentist.
+          answer:
+            text: 痛いなら歯医者へ行ってください。
+            tiles:
+              - surface: 痛い
+                base: 痛い
+                reading: いたい
+                item: ja:word:痛い:いたい
+              - surface: なら
+                base: なら
+                reading: なら
+              - surface: 歯医者
+                base: 歯医者
+                reading: はいしゃ
+                item: ja:word:歯医者:はいしゃ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行って
+                base: 行く
+                reading: いって
+                item: ja:word:行く:いく
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 痛く
+              base: 痛い
+              reading: いたく
+              item: ja:word:痛い:いたい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If it is English, I can speak it.
+          answer:
+            text: 英語なら話せます。
+            tiles:
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: なら
+                base: なら
+                reading: なら
+              - surface: 話せます
+                base: 話せる
+                reading: はなせます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If you buy a house, the suburbs are good.
+          answer:
+            text: 家を買うなら郊外がいいです。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+              - surface: なら
+                base: なら
+                reading: なら
+              - surface: 郊外
+                base: 郊外
+                reading: こうがい
+                item: ja:word:郊外:こうがい
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:city:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:city:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 売り場
+              match: sales counter
+              item: ja:word:売り場:うりば
+            - term: レジ
+              match: cash register
+              item: ja:word:レジ:レジ
+            - term: ねだん
+              match: price
+              item: ja:word:ねだん:ねだん
+            - term: 店員
+              match: shop clerk
+              item: ja:word:店員:てんいん
+            - term: おつり
+              match: change (money back)
+              item: ja:word:おつり:おつり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do planes land?
+          options:
+            - text: 空港
+            - text: 教会
+            - text: 受付
+            - text: 美術館
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word means the number of people in a town?
+          options:
+            - text: 市民
+            - text: 場所
+            - text: ビル
+            - text: 人口
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 客
+              match: customer, guest
+              item: ja:word:客:きゃく
+            - term: 下着
+              match: underwear
+              item: ja:word:下着:したぎ
+            - term: 品物
+              match: goods, article
+              item: ja:word:品物:しなもの
+            - term: スーツ
+              match: suit
+              item: ja:word:スーツ:スーツ
+            - term: 手袋
+              match: gloves
+              item: ja:word:手袋:てぶくろ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「道に迷ったら、おまわりさんに聞いてください。」mean?
+          options:
+            - text: I got lost, so I asked a police officer.
+            - text: The police officer got lost.
+            - text: If you get lost, please ask a police officer.
+            - text: Please do not get lost.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「市の真ん中に大きな教会があります。」mean?
+          options:
+            - text: There is a big city around the church.
+            - text: There is a big church in the middle of the city.
+            - text: The church is outside the city.
+            - text: The church in the city is not big.
+          correct: 1
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 木綿
+              match: cotton
+              item: ja:word:木綿:もめん
+            - term: 選ぶ
+              match: to choose
+              item: ja:word:選ぶ:えらぶ
+            - term: 絹
+              match: silk
+              item: ja:word:絹:きぬ
+            - term: サンダル
+              match: sandals
+              item: ja:word:サンダル:サンダル
+            - term: 着物
+              match: kimono
+              item: ja:word:着物:きもの
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I stop by the bank on the way home. (use 寄る)
+          before: 銀行に
+          after: から帰ります。
+          accept:
+            - text: 寄って
+            - text: よって
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: If you have time, how about going to the exhibition? (たら; use 行く)
+          before: 展覧会に
+          after: どうですか。
+          accept:
+            - text: 行ったら
+            - text: いったら
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: チェック
+              match: check, inspection
+              item: ja:word:チェック:チェック
+            - term: 比べる
+              match: to compare
+              item: ja:word:比べる:くらべる
+            - term: 取り替える
+              match: to exchange
+              item: ja:word:取り替える:とりかえる
+            - term: 壊す
+              match: to break (something)
+              item: ja:word:壊す:こわす
+            - term: 払う
+              match: to pay
+              item: ja:word:払う:はらう
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: If you want a ticket, it is at the reception desk.
+          before: チケット
+          after: 、受付にあります。
+          accept:
+            - text: なら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There are many trees around the airport.
+          answer:
+            text: 空港の周りに木がたくさんあります。
+            tiles:
+              - surface: 空港
+                base: 空港
+                reading: くうこう
+                item: ja:word:空港:くうこう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 周り
+                base: 周り
+                reading: まわり
+                item: ja:word:周り:まわり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 木
+                base: 木
+                reading: き
+                item: ja:word:木:き
+              - surface: が
+                base: が
+                reading: が
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 忘れ物
+              match: something left behind
+              item: ja:word:忘れ物:わすれもの
+            - term: 折る
+              match: to fold, snap (something)
+              item: ja:word:折る:おる
+            - term: 落ちる
+              match: to fall
+              item: ja:word:落ちる:おちる
+            - term: 割れる
+              match: to crack, shatter
+              item: ja:word:割れる:われる
+            - term: 折れる
+              match: to snap, get folded
+              item: ja:word:折れる:おれる
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please write your name on the back of the paper.
+          answer:
+            text: 紙の裏に名前を書いてください。
+            tiles:
+              - surface: 紙
+                base: 紙
+                reading: かみ
+                item: ja:word:紙:かみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 裏
+                base: 裏
+                reading: うら
+                item: ja:word:裏:うら
+              - surface: に
+                base: に
+                reading: に
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “place”?
+          answerLanguage: target
+          accept:
+            - text: 場所
+            - text: ばしょ
+            - text: 所
+            - text: ところ

@@ -1,0 +1,1028 @@
+# N4 unit 22 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:part-time-job
+section: ja-en:n4-2
+title: 'Part-time job'
+status: published
+lessons:
+  - key: ja-en:n4:part-time-job:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:アルバイト:アルバイト
+      - ja:word:パート:パート
+      - ja:word:事務所:じむしょ
+      - ja:word:社長:しゃちょう
+      - ja:word:課長:かちょう
+      - ja:word:部長:ぶちょう
+      - ja:word:公務員:こうむいん
+  - key: ja-en:n4:part-time-job:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:始める:はじめる
+      - ja:word:続ける:つづける
+      - ja:word:続く:つづく
+      - ja:word:慣れる:なれる
+      - ja:word:通う:かよう
+      - ja:word:向かう:むかう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 修理
+              match: repair
+              item: ja:word:修理:しゅうり
+            - term: 後ろ
+              match: behind
+              item: ja:word:後ろ:うしろ
+            - term: 故障
+              match: breakdown
+              item: ja:word:故障:こしょう
+            - term: 横
+              match: beside, side
+              item: ja:word:横:よこ
+            - term: 向こう
+              match: over there, beyond
+              item: ja:word:向こう:むこう
+  - key: ja-en:n4:part-time-job:hajimeru-owaru-tsuzukeru
+    type: grammar
+    title: 'Start, keep on, finish'
+    status: published
+    items: [ja:grammar:hajimeru-owaru-tsuzukeru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I started learning the piano.”?
+          options:
+            - text: ピアノを習う始めました。
+            - text: ピアノを習って始めました。
+            - text: ピアノを習い終わりました。
+            - text: ピアノを習い始めました。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I finished reading the newspaper.”?
+          options:
+            - text: 新聞を読み始めました。
+            - text: 新聞を読む終わりました。
+            - text: 新聞を読み終わりました。
+            - text: 新聞を読み続けました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He kept working for ten hours.”?
+          options:
+            - text: 彼は十時間働く続けました。
+            - text: 彼は十時間働き続けました。
+            - text: 彼は十時間働き始めました。
+            - text: 彼は十時間働いて続けました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「赤ん坊が泣き出しました。」mean?
+          options:
+            - text: The baby suddenly started crying.
+            - text: The baby stopped crying.
+            - text: The baby kept crying.
+            - text: The baby cried and went outside.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「食べ終わったら、お皿を洗ってください。」mean?
+          options:
+            - text: When you finish eating, please wash the dishes.
+            - text: Please eat before you wash the dishes.
+            - text: Please start eating.
+            - text: I washed the dishes after I ate.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「三年前に働き始めました。」mean?
+          options:
+            - text: I worked for three years.
+            - text: I stopped working three years ago.
+            - text: I will work for three more years.
+            - text: I started working three years ago.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before 始める?
+          options:
+            - text: 書く
+            - text: 書いて
+            - text: 書き
+            - text: 書いた
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one says that it happened suddenly?
+          options:
+            - text: 笑い終わりました
+            - text: 笑い出しました
+            - text: 笑い続けました
+            - text: 笑いませんでした
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「歩き続ける」mean?
+          options:
+            - text: to start walking
+            - text: to keep walking
+            - text: to finish walking
+            - text: to walk quickly
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is NOT natural for your own plan?
+          options:
+            - text: 明日から勉強し出します。
+            - text: 明日から勉強し始めます。
+            - text: 明日から勉強します。
+            - text: 明日まで勉強し続けます。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I started writing a diary. (start; use 書く)
+          before: 日記を
+          after: ました。
+          accept:
+            - text: 書き始め
+            - text: かきはじめ
+            - text: 書きはじめ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I finished making dinner. (finish; use 作る)
+          before: 晩御飯を
+          after: ました。
+          accept:
+            - text: 作り終わり
+            - text: つくりおわり
+            - text: 作りおわり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It kept raining the whole day. (keep; use 降る)
+          before: 一日雨が
+          after: ました。
+          accept:
+            - text: 降り続け
+            - text: ふりつづけ
+            - text: 降りつづけ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She suddenly started singing. (suddenly start; use 歌う)
+          before: 彼女は
+          after: ました。
+          accept:
+            - text: 歌い出し
+            - text: うたいだし
+            - text: 歌いだし
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I began to understand Japanese a little. (start; use 分かる)
+          before: 日本語が少し
+          after: ました。
+          accept:
+            - text: 分かり始め
+            - text: わかりはじめ
+            - text: 分かりはじめ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I finished using the computer. (finish; use 使う)
+          before: コンピューターを
+          after: ました。
+          accept:
+            - text: 使い終わり
+            - text: つかいおわり
+            - text: 使いおわり
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I will keep living in this town. (keep; use 住む)
+          before: この町に
+          after: ます。
+          accept:
+            - text: 住み続け
+            - text: すみつづけ
+            - text: 住みつづけ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The dog suddenly started running. (suddenly start; use 走る)
+          before: 犬が
+          after: ました。
+          accept:
+            - text: 走り出し
+            - text: はしりだし
+            - text: 走りだし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I started learning Japanese last year.
+          answer:
+            text: 去年日本語を習い始めました。
+            tiles:
+              - surface: 去年
+                base: 去年
+                reading: きょねん
+                item: ja:word:去年:きょねん
+              - surface: 日本語
+                base: 日本語
+                reading: にほんご
+                item: ja:word:日本語:にほんご
+              - surface: を
+                base: を
+                reading: を
+              - surface: 習い始めました
+                base: 習う
+                reading: ならいはじめました
+                item: ja:word:習う:ならう
+          distractors:
+            - surface: 習い終わりました
+              base: 習う
+              reading: ならいおわりました
+              item: ja:word:習う:ならう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please return the book when you finish reading.
+          answer:
+            text: 読み終わったら本を返してください。
+            tiles:
+              - surface: 読み終わったら
+                base: 読む
+                reading: よみおわったら
+                item: ja:word:読む:よむ
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 返して
+                base: 返す
+                reading: かえして
+                item: ja:word:返す:かえす
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 読み始めたら
+              base: 読む
+              reading: よみはじめたら
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He kept waiting for one hour.
+          answer:
+            text: 彼は一時間待ち続けました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一時間
+                base: 一時間
+                reading: いちじかん
+              - surface: 待ち続けました
+                base: 待つ
+                reading: まちつづけました
+                item: ja:word:待つ:まつ
+          distractors:
+            - surface: 待ち出しました
+              base: 待ち出しました
+              reading: まちだしました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everyone suddenly started laughing.
+          answer:
+            text: みんなが笑い出しました。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 笑い出しました
+                base: 笑う
+                reading: わらいだしました
+                item: ja:word:笑う:わらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I finished washing the car.
+          answer:
+            text: 車を洗い終わりました。
+            tiles:
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: を
+                base: を
+                reading: を
+              - surface: 洗い終わりました
+                base: 洗う
+                reading: あらいおわりました
+                item: ja:word:洗う:あらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n4:part-time-job:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:工場:こうじょう
+      - ja:word:工場:こうば
+      - ja:word:工業:こうぎょう
+      - ja:word:産業:さんぎょう
+      - ja:word:生産:せいさん
+      - ja:word:新聞社:しんぶんしゃ
+      - ja:word:貿易:ぼうえき
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 電灯
+              match: electric light
+              item: ja:word:電灯:でんとう
+            - term: 付く
+              match: to come on (a light)
+              item: ja:word:付く:つく
+            - term: 直る
+              match: to be fixed
+              item: ja:word:直る:なおる
+            - term: 水道
+              match: water supply
+              item: ja:word:水道:すいどう
+            - term: 動く
+              match: to move (by itself)
+              item: ja:word:動く:うごく
+  - key: ja-en:n4:part-time-job:kanji-1
+    type: kanji
+    title: 'Kanji 工 走 公 新 始'
+    status: published
+    items:
+      - ja:kanji:工
+      - ja:kanji:走
+      - ja:kanji:公
+      - ja:kanji:新
+      - ja:kanji:始
+  - key: ja-en:n4:part-time-job:te-iku-te-kuru
+    type: grammar
+    title: 'Going and coming with て'
+    status: published
+    items: [ja:grammar:te-iku-te-kuru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will go and buy some milk (and come back).”?
+          options:
+            - text: 牛乳を買いきます。
+            - text: 牛乳を買うきます。
+            - text: 牛乳を買ってきます。
+            - text: 牛乳を買っておきます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please bring your textbook here.”?
+          options:
+            - text: テキストを持っていってください。
+            - text: テキストを持ってきてください。
+            - text: テキストを持ちてください。
+            - text: テキストを持つきてください。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It has become cold (up to now).”?
+          options:
+            - text: 寒くなってきました。
+            - text: 寒くなっていきます。
+            - text: 寒いになってきました。
+            - text: 寒くなってあります。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お弁当を持っていきます。」mean?
+          options:
+            - text: I will make a boxed lunch.
+            - text: Please bring me a boxed lunch.
+            - text: I ate a boxed lunch on the way.
+            - text: I will take a boxed lunch with me.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今朝、工場まで歩いてきました。」mean?
+          options:
+            - text: I will walk home from the factory.
+            - text: I walked around the factory.
+            - text: I did not walk to the factory.
+            - text: I came to the factory on foot this morning.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「これから人口が少なくなっていきます。」mean?
+          options:
+            - text: The population has gone down until now.
+            - text: The population will not change.
+            - text: From now on, the population will go down.
+            - text: The population went up before.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: You leave the house and will be back. What do you say?
+          options:
+            - text: 帰ってきました。
+            - text: 行ってきます。
+            - text: 来ていきます。
+            - text: 行っておきます。
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You are at home. A friend is coming. Which one do you ask for?
+          options:
+            - text: 飲み物を持ってきてください。
+            - text: 飲み物を持っていってください。
+            - text: 飲み物を持っておいてください。
+            - text: 飲み物を持ってみてください。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one describes a change until now?
+          options:
+            - text: 太ってきました
+            - text: 太っていきます
+            - text: 太っておきます
+            - text: 太ってみます
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one describes a change from now on?
+          options:
+            - text: 高くなってきました
+            - text: 高くなりました
+            - text: 高かったです
+            - text: 高くなっていきます
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will go and see. (I will be back; use 見る)
+          before: ちょっと
+          after: きます。
+          accept:
+            - text: 見て
+            - text: みて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Take an umbrella with you; it will rain. (use 持つ)
+          before: 雨が降りますから、傘を
+          after: いってください。
+          accept:
+            - text: 持って
+            - text: もって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have come to like Japanese food. (use なる)
+          before: 日本料理が好きに
+          after: きました。
+          accept:
+            - text: なって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It will get warmer from now on.
+          before: これから暖かくなって
+          after: 。
+          accept:
+            - text: いきます
+            - text: 行きます
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: May I bring a friend to the party? (use 連れる)
+          before: パーティーに友達を
+          after: きてもいいですか。
+          accept:
+            - text: 連れて
+            - text: つれて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I ate lunch before I came. (use 食べる)
+          before: 昼御飯を
+          after: きました。
+          accept:
+            - text: 食べて
+            - text: たべて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The section chief came back to the office. (use 帰る)
+          before: 課長が事務所に
+          after: きました。
+          accept:
+            - text: 帰って
+            - text: かえって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My stomach has started to hurt. (use 痛い, なる)
+          before: おなかが痛くなって
+          after: 。
+          accept:
+            - text: きました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I will go and mail this letter.
+          answer:
+            text: この手紙を出してきます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 出して
+                base: 出す
+                reading: だして
+                item: ja:word:出す:だす
+              - surface: きます
+                base: くる
+                reading: きます
+                item: ja:word:来る:くる
+          distractors:
+            - surface: 出す
+              base: 出す
+              reading: だす
+              item: ja:word:出す:だす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will take the president to the airport.
+          answer:
+            text: 社長を空港に連れていきます。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 空港
+                base: 空港
+                reading: くうこう
+                item: ja:word:空港:くうこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 連れて
+                base: 連れる
+                reading: つれて
+                item: ja:word:連れる:つれる
+              - surface: いきます
+                base: いく
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: 連れる
+              base: 連れる
+              reading: つれる
+              item: ja:word:連れる:つれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It has gotten dark outside.
+          answer:
+            text: 外が暗くなってきました。
+            tiles:
+              - surface: 外
+                base: 外
+                reading: そと
+                item: ja:word:外:そと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 暗く
+                base: 暗い
+                reading: くらく
+                item: ja:word:暗い:くらい
+              - surface: なって
+                base: なる
+                reading: なって
+                item: ja:word:なる:なる
+              - surface: きました
+                base: くる
+                reading: きました
+                item: ja:word:来る:くる
+          distractors:
+            - surface: 暗い
+              base: 暗い
+              reading: くらい
+              item: ja:word:暗い:くらい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please bring a chair from the office.
+          answer:
+            text: 事務所からいすを持ってきてください。
+            tiles:
+              - surface: 事務所
+                base: 事務所
+                reading: じむしょ
+                item: ja:word:事務所:じむしょ
+              - surface: から
+                base: から
+                reading: から
+              - surface: いす
+                base: いす
+                reading: いす
+                item: ja:word:いす:いす
+              - surface: を
+                base: を
+                reading: を
+              - surface: 持って
+                base: 持つ
+                reading: もって
+                item: ja:word:持つ:もつ
+              - surface: きて
+                base: くる
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The town is going to change.
+          answer:
+            text: 町が変わっていきます。
+            tiles:
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 変わって
+                base: 変わる
+                reading: かわって
+                item: ja:word:変わる:かわる
+              - surface: いきます
+                base: いく
+                reading: いきます
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:part-time-job:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:part-time-job:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 市
+              match: city
+              item: ja:word:市:し
+            - term: ビル
+              match: building (tall)
+              item: ja:word:ビル:ビル
+            - term: 東京
+              match: Tokyo
+              item: ja:word:東京:とうきょう
+            - term: 市民
+              match: citizen
+              item: ja:word:市民:しみん
+            - term: 飛行場
+              match: airfield
+              item: ja:word:飛行場:ひこうじょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who works for the city or the country?
+          options:
+            - text: 公務員
+            - text: 社長
+            - text: 店員
+            - text: 留学生
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one makes things?
+          options:
+            - text: 新聞社
+            - text: 受付
+            - text: 事務所
+            - text: 工場
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「仕事に慣れてきました。」mean?
+          options:
+            - text: I started to look for work.
+            - text: I do not like the work.
+            - text: I have gotten used to the work.
+            - text: I am tired of the work.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 展覧会
+              match: exhibition
+              item: ja:word:展覧会:てんらんかい
+            - term: エスカレーター
+              match: escalator
+              item: ja:word:エスカレーター:エスカレーター
+            - term: 美術館
+              match: art museum
+              item: ja:word:美術館:びじゅつかん
+            - term: 受付
+              match: reception desk
+              item: ja:word:受付:うけつけ
+            - term: スーツケース
+              match: suitcase
+              item: ja:word:スーツケース:スーツケース
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「兄は自転車で工場に通っています。」mean?
+          options:
+            - text: My older brother makes bicycles in a factory.
+            - text: My older brother commutes to the factory by bicycle.
+            - text: My older brother went to the factory by bicycle once.
+            - text: My older brother lives near the factory.
+          correct: 1
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I started a part-time job. (use 始める)
+          before: アルバイトを
+          after: 。
+          accept:
+            - text: 始めました
+            - text: はじめました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The rain continued for three days. (use 続く)
+          before: 雨が三日
+          after: 。
+          accept:
+            - text: 続きました
+            - text: つづきました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 周り
+              match: surroundings
+              item: ja:word:周り:まわり
+            - term: 裏
+              match: back, reverse side
+              item: ja:word:裏:うら
+            - term: 真ん中
+              match: middle, center
+              item: ja:word:真ん中:まんなか
+            - term: 表
+              match: front, surface
+              item: ja:word:表:おもて
+            - term: チケット
+              match: ticket (for an event)
+              item: ja:word:チケット:チケット
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I finished reading the book. (finish; use 読む)
+          before: 本を
+          after: ました。
+          accept:
+            - text: 読み終わり
+            - text: よみおわり
+            - text: 読みおわり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The section chief is heading for the airport.
+          answer:
+            text: 課長は空港に向かっています。
+            tiles:
+              - surface: 課長
+                base: 課長
+                reading: かちょう
+                item: ja:word:課長:かちょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 空港
+                base: 空港
+                reading: くうこう
+                item: ja:word:空港:くうこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 向かって
+                base: 向かう
+                reading: むかって
+                item: ja:word:向かう:むかう
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to work for a newspaper company.
+          answer:
+            text: 新聞社で働きたいです。
+            tiles:
+              - surface: 新聞社
+                base: 新聞社
+                reading: しんぶんしゃ
+                item: ja:word:新聞社:しんぶんしゃ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 働きたい
+                base: 働く
+                reading: はたらきたい
+                item: ja:word:働く:はたらく
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冷房
+              match: air conditioning
+              item: ja:word:冷房:れいぼう
+            - term: 場所
+              match: place
+              item: ja:word:場所:ばしょ
+            - term: 寄る
+              match: to stop by
+              item: ja:word:寄る:よる
+            - term: 暖房
+              match: heating
+              item: ja:word:暖房:だんぼう
+            - term: 迷う
+              match: to get lost
+              item: ja:word:迷う:まよう
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “company president”?
+          answerLanguage: target
+          accept:
+            - text: 社長
+            - text: しゃちょう

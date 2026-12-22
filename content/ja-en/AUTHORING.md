@@ -619,3 +619,5 @@ order). The author decides whether to keep it.
 - Write people's names in hiragana (たなかさん): plain exercise text has no readings to show.
 - To check that an import leaves progress alone, seed a learner with the review types that `reviewFacets` gives
   each item. Otherwise the import corrects those rows, and the comparison shows a difference.
+- A unit that teaches a word outside the level lists (東京) needs it in `lists/supplementary-words.yaml`, and lint
+  reports the word as missing until the JMdict import has run again.
