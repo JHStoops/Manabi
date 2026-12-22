@@ -1,0 +1,1094 @@
+# N4 unit 5 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:trips
+section: ja-en:n4-1
+title: 'Trips I have taken'
+status: published
+lessons:
+  - key: ja-en:n4:trips:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:旅:たび
+      - ja:word:お土産:おみやげ
+      - ja:word:島:しま
+      - ja:word:海岸:かいがん
+      - ja:word:湖:みずうみ
+      - ja:word:港:みなと
+  - key: ja-en:n4:trips:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:アジア:アジア
+      - ja:word:アフリカ:アフリカ
+      - ja:word:西洋:せいよう
+      - ja:word:海外:かいがい
+      - ja:word:世界:せかい
+      - ja:word:一度:いちど
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たて
+              match: length, height
+              item: ja:word:たて:たて
+            - term: 曲る
+              match: to turn (a corner)
+              item: ja:word:曲る:まがる
+            - term: まっすぐ
+              match: straight ahead
+              item: ja:word:まっすぐ:まっすぐ
+            - term: 渡る
+              match: to cross
+              item: ja:word:渡る:わたる
+            - term: 止まる
+              match: to stop (stand still)
+              item: ja:word:止まる:とまる
+  - key: ja-en:n4:trips:ta-koto-ga-aru
+    type: grammar
+    title: 'Have you ever ...?'
+    status: published
+    items: [ja:grammar:ta-koto-ga-aru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have seen this movie before.”?
+          options:
+            - text: この映画を見たことがあります。
+            - text: この映画を見ることがあります。
+            - text: この映画を見ますことがあります。
+            - text: この映画を見たのがあります。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have never been to America.”?
+          options:
+            - text: アメリカへ行くことがありません。
+            - text: アメリカへ行ったことがあります。
+            - text: アメリカへ行かなかったことがあります。
+            - text: アメリカへ行ったことがありません。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Have you ever eaten Japanese sweets?”?
+          options:
+            - text: 日本のお菓子を食べてことがありますか。
+            - text: 日本のお菓子を食べることができますか。
+            - text: 日本のお菓子を食べたことがありますか。
+            - text: 日本のお菓子を食べたものがありますか。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼に一度会ったことがあります。」mean?
+          options:
+            - text: I will meet him once.
+            - text: I have met him once.
+            - text: I met him one day last week.
+            - text: I have never met him.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「雪を見たことがない人もいます。」mean?
+          options:
+            - text: No one can see the snow.
+            - text: There are also people who have never seen snow.
+            - text: People do not like snow.
+            - text: Some people saw the snow.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この歌を聞いたことがありますか。」mean?
+          options:
+            - text: Have you ever heard this song?
+            - text: Can you hear this song?
+            - text: Do you want to hear this song?
+            - text: Do you sometimes sing this song?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before ことがあります for “have done”?
+          options:
+            - text: 読む
+            - text: 読んで
+            - text: 読みます
+            - text: 読んだ
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence is right?
+          options:
+            - text: 昨日、カレーを食べたことがあります。
+            - text: 昨日、カレーを食べることがあります。
+            - text: 昨日、カレーを食べました。
+            - text: 昨日、カレーを食べますことがあります。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「一度＿行ったことがありません。」 (not even once) Which particle fits?
+          options:
+            - text: が
+            - text: を
+            - text: も
+            - text: に
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone asks「日本へ行ったことがありますか。」 What is a natural “no”?
+          options:
+            - text: いいえ、行きません。
+            - text: いいえ、ありません。
+            - text: いいえ、行きたくないです。
+            - text: いいえ、できません。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have climbed that mountain. (use 登る)
+          before: あの山に
+          after: ことがあります。
+          accept:
+            - text: 登った
+            - text: のぼった
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Have you ever ridden in an airplane?
+          before: 飛行機に
+          after: ことがありますか。
+          accept:
+            - text: 乗った
+            - text: のった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have read this book.
+          before: この本を読んだ
+          after: があります。
+          accept:
+            - text: こと
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I have never drunk alcohol. (use ある)
+          before: お酒を飲んだことが
+          after: 。
+          accept:
+            - text: ありません
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have lived abroad. (use 住む)
+          before: 海外に
+          after: ことがあります。
+          accept:
+            - text: 住んだ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have never swum in the sea. (use 泳ぐ)
+          before: 海で
+          after: ことがありません。
+          accept:
+            - text: 泳いだ
+            - text: およいだ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She has met a famous person.
+          before: 彼女は有名な人に会ったこと
+          after: あります。
+          accept:
+            - text: が
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I have worked at a hotel. (use 働く)
+          before: ホテルで
+          after: ことがあります。
+          accept:
+            - text: 働いた
+            - text: はたらいた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have been to that island once.
+          answer:
+            text: あの島へ一度行ったことがあります。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 一度
+                base: 一度
+                reading: いちど
+                item: ja:word:一度:いちど
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 行く
+              base: 行く
+              reading: いく
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have never written a letter in Japanese.
+          answer:
+            text: 日本語で手紙を書いたことがありません。
+            tiles:
+              - surface: 日本語
+                base: 日本語
+                reading: にほんご
+                item: ja:word:日本語:にほんご
+              - surface: で
+                base: で
+                reading: で
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: ありません
+                base: ある
+                reading: ありません
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 書く
+              base: 書く
+              reading: かく
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Have you ever sung in front of people?
+          answer:
+            text: 人の前で歌ったことがありますか。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: の
+                base: の
+                reading: の
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 歌った
+                base: 歌う
+                reading: うたった
+                item: ja:word:歌う:うたう
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: ありますか
+                base: ある
+                reading: ありますか
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 歌う
+              base: 歌う
+              reading: うたう
+              item: ja:word:歌う:うたう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have studied French.
+          answer:
+            text: フランス語を勉強したことがあります。
+            tiles:
+              - surface: フランス語
+                base: フランス語
+                reading: フランスご
+                item: ja:word:フランス語:フランスご
+              - surface: を
+                base: を
+                reading: を
+              - surface: 勉強した
+                base: 勉強
+                reading: べんきょうした
+                item: ja:word:勉強:べんきょう
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I have never seen that lake.
+          answer:
+            text: あの湖を見たことがありません。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 湖
+                base: 湖
+                reading: みずうみ
+                item: ja:word:湖:みずうみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: ありません
+                base: ある
+                reading: ありません
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:trips:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:見物:けんぶつ
+      - ja:word:泊まる:とまる
+      - ja:word:寺:てら
+      - ja:word:神社:じんじゃ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 北
+              match: north
+              item: ja:word:北:きた
+            - term: 東
+              match: east
+              item: ja:word:東:ひがし
+            - term: 角
+              match: corner
+              item: ja:word:角:かど
+            - term: 南
+              match: south
+              item: ja:word:南:みなみ
+            - term: 西
+              match: west
+              item: ja:word:西:にし
+  - key: ja-en:n4:trips:kanji-1
+    type: kanji
+    title: 'Kanji 世 界 漢 海 洋'
+    status: published
+    items:
+      - ja:kanji:世
+      - ja:kanji:界
+      - ja:kanji:漢
+      - ja:kanji:海
+      - ja:kanji:洋
+  - key: ja-en:n4:trips:koto-ga-aru
+    type: grammar
+    title: 'It happens that ...'
+    status: published
+    items: [ja:grammar:koto-ga-aru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I sometimes walk to work.”?
+          options:
+            - text: 会社まで歩いたことがあります。
+            - text: 会社まで歩いてことがあります。
+            - text: 会社まで歩くことができます。
+            - text: 会社まで歩くことがあります。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Sometimes I do not eat breakfast.”?
+          options:
+            - text: 朝御飯を食べなかったことがあります。
+            - text: 朝御飯を食べることがありません。
+            - text: 朝御飯を食べないことがあります。
+            - text: 朝御飯を食べないことができます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He sometimes forgets the time.”?
+          options:
+            - text: 彼は時々時間を忘れたことができます。
+            - text: 彼は時々時間を忘れることがあります。
+            - text: 彼は時々時間を忘れるものがあります。
+            - text: 彼は時々時間を忘れてことがあります。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「兄は海外へ行くことがあります。」mean?
+          options:
+            - text: My older brother sometimes goes abroad.
+            - text: My older brother has been abroad.
+            - text: My older brother can go abroad.
+            - text: My older brother will go abroad soon.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この海岸で大きい魚が釣れることがあります。」mean?
+          options:
+            - text: You can sometimes catch big fish at this beach.
+            - text: I once caught a big fish at this beach.
+            - text: You can always catch big fish at this beach.
+            - text: There are no big fish at this beach.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「忙しくて、寝ないこともあります。」mean?
+          options:
+            - text: I was busy, and I slept.
+            - text: I have never been busy.
+            - text: I am not busy, so I sleep a lot.
+            - text: I am so busy that I sometimes do not sleep.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means “I have stayed at a hotel”?
+          options:
+            - text: ホテルに泊まることがあります。
+            - text: ホテルに泊まることができます。
+            - text: ホテルに泊まったことがあります。
+            - text: ホテルに泊まります。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “I sometimes stay at a hotel”?
+          options:
+            - text: ホテルに泊まったことがあります。
+            - text: ホテルに泊まることがあります。
+            - text: ホテルに泊まりたいです。
+            - text: ホテルに泊まりました。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word goes well with「〜することがあります」?
+          options:
+            - text: 昨日
+            - text: 時々
+            - text: 一度も
+            - text: もう
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「冬に雪が降る＿があります。」 Which word fits?
+          options:
+            - text: こと
+            - text: もの
+            - text: ところ
+            - text: ほう
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I sometimes go out alone. (use 出かける)
+          before: 一人で
+          after: ことがあります。
+          accept:
+            - text: 出かける
+            - text: でかける
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Sometimes the bus does not come. (use 来る)
+          before: バスが
+          after: ことがあります。
+          accept:
+            - text: 来ない
+            - text: こない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I sometimes make sweets at home.
+          before: 家でお菓子を作る
+          after: があります。
+          accept:
+            - text: こと
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We sometimes meet at the station. (use 会う)
+          before: 駅で
+          after: ことがあります。
+          accept:
+            - text: 会う
+            - text: あう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My father sometimes comes home late. (use 帰る)
+          before: 父は遅く
+          after: ことがあります。
+          accept:
+            - text: 帰る
+            - text: かえる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It sometimes snows in April. (use 降る)
+          before: 四月に雪が
+          after: ことがあります。
+          accept:
+            - text: 降る
+            - text: ふる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I sometimes make a mistake with the kanji.
+          before: 漢字を間違えること
+          after: あります。
+          accept:
+            - text: が
+            - text: も
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Sometimes I do not understand the teacher's words. (use 分かる)
+          before: 先生の言葉が
+          after: ことがあります。
+          accept:
+            - text: 分からない
+            - text: わからない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I sometimes stay at my friend's house.
+          answer:
+            text: 友達の家に泊まることがあります。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: の
+                base: の
+                reading: の
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 泊まる
+                base: 泊まる
+                reading: とまる
+                item: ja:word:泊まる:とまる
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 泊まった
+              base: 泊まる
+              reading: とまった
+              item: ja:word:泊まる:とまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This door sometimes does not open.
+          answer:
+            text: このドアは開かないことがあります。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ドア
+                base: ドア
+                reading: ドア
+                item: ja:word:ドア:ドア
+              - surface: は
+                base: は
+                reading: は
+              - surface: 開かない
+                base: 開く
+                reading: あかない
+                item: ja:word:開く:あく
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 開いた
+              base: 開く
+              reading: あいた
+              item: ja:word:開く:あく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I sometimes read English newspapers.
+          answer:
+            text: 英語の新聞を読むことがあります。
+            tiles:
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: の
+                base: の
+                reading: の
+              - surface: 新聞
+                base: 新聞
+                reading: しんぶん
+                item: ja:word:新聞:しんぶん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 読んだ
+              base: 読む
+              reading: よんだ
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The teacher sometimes gets sick.
+          answer:
+            text: 先生は病気になることがあります。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Sometimes I do not go to school.
+          answer:
+            text: 学校へ行かないことがあります。
+            tiles:
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行かない
+                base: 行く
+                reading: いかない
+                item: ja:word:行く:いく
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:trips:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:trips:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 文法
+              match: grammar
+              item: ja:word:文法:ぶんぽう
+            - term: 会話
+              match: conversation
+              item: ja:word:会話:かいわ
+            - term: 字
+              match: character, letter
+              item: ja:word:字:じ
+            - term: 発音
+              match: pronunciation
+              item: ja:word:発音:はつおん
+            - term: 翻訳
+              match: translation
+              item: ja:word:翻訳:ほんやく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do ships stop?
+          options:
+            - text: 寺
+            - text: 港
+            - text: 湖
+            - text: 世界
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You bring sweets home from a trip. What are they?
+          options:
+            - text: お土産
+            - text: 見物
+            - text: 海岸
+            - text: 神社
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「きょうとで寺や神社を見物しました。」mean?
+          options:
+            - text: I built a temple and a shrine in Kyoto.
+            - text: I stayed at a temple in Kyoto.
+            - text: I have never seen the temples in Kyoto.
+            - text: I went sightseeing at temples and shrines in Kyoto.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一度世界を旅したいです。」mean?
+          options:
+            - text: I have traveled the world once.
+            - text: I travel the world every year.
+            - text: I want to travel the world once.
+            - text: I do not want to travel.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: テキスト
+              match: textbook
+              item: ja:word:テキスト:テキスト
+            - term: 復習
+              match: reviewing a lesson
+              item: ja:word:復習:ふくしゅう
+            - term: 辞典
+              match: dictionary (formal word)
+              item: ja:word:辞典:じてん
+            - term: 予習
+              match: preparing for a lesson
+              item: ja:word:予習:よしゅう
+            - term: 簡単
+              match: simple, easy
+              item: ja:word:簡単:かんたん
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I have been abroad. (use 行く)
+          before: 海外へ
+          after: ことがあります。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I sometimes swim in the lake. (use 泳ぐ)
+          before: 湖で
+          after: ことがあります。
+          accept:
+            - text: 泳ぐ
+            - text: およぐ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I will stay at a hotel for two nights. (use 泊まる)
+          before: ホテルに二日
+          after: 。
+          accept:
+            - text: 泊まります
+            - text: とまります
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I bought a souvenir for my grandmother.
+          answer:
+            text: 祖母にお土産を買いました。
+            tiles:
+              - surface: 祖母
+                base: 祖母
+                reading: そぼ
+                item: ja:word:祖母:そぼ
+              - surface: に
+                base: に
+                reading: に
+              - surface: お土産
+                base: お土産
+                reading: おみやげ
+                item: ja:word:お土産:おみやげ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 上がる
+              match: to go up
+              item: ja:word:上がる:あがる
+            - term: 複雑
+              match: complicated
+              item: ja:word:複雑:ふくざつ
+            - term: 間違う
+              match: to be wrong
+              item: ja:word:間違う:まちがう
+            - term: 泳ぎ方
+              match: way of swimming
+              item: ja:word:泳ぎ方:およぎかた
+            - term: 説明
+              match: explanation
+              item: ja:word:説明:せつめい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to live on a quiet island.
+          answer:
+            text: 静かな島に住みたいです。
+            tiles:
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: な
+                base: な
+                reading: な
+              - surface: 島
+                base: 島
+                reading: しま
+                item: ja:word:島:しま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住みたい
+                base: 住む
+                reading: すみたい
+                item: ja:word:住む:すむ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “world”?
+          answerLanguage: target
+          accept:
+            - text: 世界
+            - text: せかい

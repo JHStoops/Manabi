@@ -1,0 +1,1001 @@
+# N4 unit 12 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:favors
+section: ja-en:n4-1
+title: 'Can you help me?'
+status: published
+lessons:
+  - key: ja-en:n4:favors:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:手伝う:てつだう
+      - ja:word:助ける:たすける
+      - ja:word:運ぶ:はこぶ
+      - ja:word:伝える:つたえる
+      - ja:word:知らせる:しらせる
+      - ja:word:迎える:むかえる
+      - ja:word:連れる:つれる
+  - key: ja-en:n4:favors:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:すみません:すみません
+      - ja:word:住所:じゅうしょ
+      - ja:word:連絡:れんらく
+      - ja:word:返事:へんじ
+      - ja:word:ファックス:ファックス
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気
+              match: mind, feeling (used in phrases)
+              item: ja:word:気:き
+            - term: おかしい
+              match: funny, strange
+              item: ja:word:おかしい:おかしい
+            - term: 気分
+              match: mood
+              item: ja:word:気分:きぶん
+            - term: 心
+              match: heart
+              item: ja:word:心:こころ
+            - term: 万
+              match: ten thousand
+              item: ja:word:万:まん
+  - key: ja-en:n4:favors:te-moraemasen-ka
+    type: grammar
+    title: 'Could you please ...?'
+    status: published
+    items: [ja:grammar:te-moraemasen-ka]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you help me?”?
+          options:
+            - text: 手伝いもらえませんか。
+            - text: 手伝ってあげませんか。
+            - text: 手伝ってもらえませんか。
+            - text: 手伝うもらえませんか。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you please wait a little, sir?”?
+          options:
+            - text: 少し待つていただけませんか。
+            - text: 少し待っていただけませんか。
+            - text: 少し待ってあげませんか。
+            - text: 少し待っていただきました。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you take my photo?”?
+          options:
+            - text: 写真を撮ってもらえませんか。
+            - text: 写真を撮ってもらいましたか。
+            - text: 写真を撮るもらえませんか。
+            - text: 写真を撮ってあげましょうか。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼に伝えてもらえませんか。」mean?
+          options:
+            - text: Did he tell you?
+            - text: Shall I tell him for you?
+            - text: Could he tell me?
+            - text: Could you pass that on to him?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「日本語で説明していただけませんか。」mean?
+          options:
+            - text: Can you not explain in Japanese?
+            - text: Shall I explain in Japanese?
+            - text: Did you explain in Japanese?
+            - text: Could you please explain it in Japanese?
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「荷物を運んでもらえませんか。」mean?
+          options:
+            - text: May I carry your bags?
+            - text: I had my bags carried.
+            - text: Could you carry my bags?
+            - text: Can you not carry bags?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is the most polite?
+          options:
+            - text: 教えて。
+            - text: 教えていただけませんか。
+            - text: 教えてください。
+            - text: 教えてくれない？
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: You ask your little brother to open the window. What sounds natural?
+          options:
+            - text: 窓を開けてくれない？
+            - text: 窓を開けていただけませんか。
+            - text: 窓を開けて差し上げます。
+            - text: 窓を開けていただきました。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「＿、駅はどこですか。教えてもらえませんか。」 How do you begin?
+          options:
+            - text: すみません
+            - text: なるほど
+            - text: うん
+            - text: 久しぶり
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before いただけませんか?
+          options:
+            - text: 来る
+            - text: 来た
+            - text: 来よう
+            - text: 来て
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Could you lend me an umbrella? (use 貸す)
+          before: 傘を
+          after: もらえませんか。
+          accept:
+            - text: 貸して
+            - text: かして
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Could you write it here, please? (use 書く)
+          before: ここに
+          after: いただけませんか。
+          accept:
+            - text: 書いて
+            - text: かいて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Could you speak slowly? (use 話す)
+          before: ゆっくり
+          after: もらえませんか。
+          accept:
+            - text: 話して
+            - text: はなして
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Could you let me know tomorrow? (use 知らせる)
+          before: 明日
+          after: もらえませんか。
+          accept:
+            - text: 知らせて
+            - text: しらせて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Could you close the door? (polite request with もらう)
+          before: ドアを閉めて
+          after: 。
+          accept:
+            - text: もらえませんか
+            - text: もらえますか
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Could you please come early, sir? (very polite)
+          before: 早く来て
+          after: 。
+          accept:
+            - text: いただけませんか
+            - text: いただけますか
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Could you turn off the radio? (use 消す)
+          before: ラジオを
+          after: もらえませんか。
+          accept:
+            - text: 消して
+            - text: けして
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Could you call the doctor? (use 呼ぶ)
+          before: 医者を
+          after: もらえませんか。
+          accept:
+            - text: 呼んで
+            - text: よんで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Could you show me that ring?
+          answer:
+            text: その指輪を見せてもらえませんか。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 指輪
+                base: 指輪
+                reading: ゆびわ
+                item: ja:word:指輪:ゆびわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見せて
+                base: 見せる
+                reading: みせて
+                item: ja:word:見せる:みせる
+              - surface: もらえませんか
+                base: もらえる
+                reading: もらえませんか
+          distractors:
+            - surface: 見せる
+              base: 見せる
+              reading: みせる
+              item: ja:word:見せる:みせる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Could you please read this letter for me, sir?
+          answer:
+            text: この手紙を読んでいただけませんか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: いただけませんか
+                base: いただける
+                reading: いただけませんか
+          distractors:
+            - surface: 読む
+              base: 読む
+              reading: よむ
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Could you take my child to school?
+          answer:
+            text: 子供を学校へ連れて行ってもらえませんか。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: を
+                base: を
+                reading: を
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 連れて
+                base: 連れる
+                reading: つれて
+                item: ja:word:連れる:つれる
+              - surface: 行って
+                base: 行く
+                reading: いって
+                item: ja:word:行く:いく
+              - surface: もらえませんか
+                base: もらえる
+                reading: もらえませんか
+          distractors:
+            - surface: 連れる
+              base: 連れる
+              reading: つれる
+              item: ja:word:連れる:つれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Could you teach me how to use it?
+          answer:
+            text: 使い方を教えてもらえませんか。
+            tiles:
+              - surface: 使い方
+                base: 使い方
+                reading: つかいかた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: もらえませんか
+                base: もらえる
+                reading: もらえませんか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Could you please say it once more?
+          answer:
+            text: もう一度言っていただけませんか。
+            tiles:
+              - surface: もう一度
+                base: もう一度
+                reading: もういちど
+                item: ja:word:もう一度:もういちど
+              - surface: 言って
+                base: 言う
+                reading: いって
+                item: ja:word:言う:いう
+              - surface: いただけませんか
+                base: いただける
+                reading: いただけませんか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n4:favors:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:留守:るす
+      - ja:word:都:と
+      - ja:word:親切:しんせつ
+      - ja:word:丁寧:ていねい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 喜ぶ
+              match: to be delighted
+              item: ja:word:喜ぶ:よろこぶ
+            - term: 怒る
+              match: to get angry
+              item: ja:word:怒る:おこる
+            - term: 気持ち
+              match: feeling
+              item: ja:word:気持ち:きもち
+            - term: 驚く
+              match: to be surprised
+              item: ja:word:驚く:おどろく
+            - term: 黙る
+              match: to be silent
+              item: ja:word:黙る:だまる
+  - key: ja-en:n4:favors:kanji-1
+    type: kanji
+    title: 'Kanji 運 歌 知 住 切'
+    status: published
+    items:
+      - ja:kanji:運
+      - ja:kanji:歌
+      - ja:kanji:知
+      - ja:kanji:住
+      - ja:kanji:切
+  - key: ja-en:n4:favors:demo-suggestion
+    type: grammar
+    title: 'Tea or something?'
+    status: published
+    items: [ja:grammar:demo-suggestion]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Shall we drink tea or something?”?
+          options:
+            - text: お茶だけ飲みませんか。
+            - text: お茶でも飲みませんか。
+            - text: お茶は飲みませんでした。
+            - text: でもお茶を飲みません。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's watch TV or something.”?
+          options:
+            - text: テレビでも見ましょう。
+            - text: テレビへも見ましょう。
+            - text: テレビにでも見ました。
+            - text: でもテレビを見ました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Shall we go to the sea or somewhere?”?
+          options:
+            - text: 海をでも行きましょうか。
+            - text: 海でもへ行きましょうか。
+            - text: 海へは行きませんか。
+            - text: 海へでも行きましょうか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「雑誌でも読んで、待ってください。」mean?
+          options:
+            - text: Please wait, but do not read a magazine.
+            - text: Please bring a magazine and wait.
+            - text: Please read a magazine or something while you wait.
+            - text: I read a magazine while I waited.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今度食事でもどうですか。」mean?
+          options:
+            - text: How was the meal this time?
+            - text: What did you eat this time?
+            - text: How about a meal or something some time?
+            - text: But how is the meal?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼にでも聞こうか。」mean?
+          options:
+            - text: Shall we ask him, too?
+            - text: Shall we ask him or someone?
+            - text: But did he ask?
+            - text: He asked someone.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「ケーキ＿食べませんか。」 (cake or something) Which word fits?
+          options:
+            - text: でも
+            - text: だけ
+            - text: まで
+            - text: から
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does でも replace in「お茶でも飲みませんか」?
+          options:
+            - text: に
+            - text: へ
+            - text: の
+            - text: を
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence is a light suggestion?
+          options:
+            - text: 買い物をしなければなりません。
+            - text: 買い物をしました。
+            - text: でも、買い物は嫌いです。
+            - text: 買い物でもしませんか。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In which sentence does でも mean “but”?
+          options:
+            - text: お茶でも飲みましょう。
+            - text: 映画でも見ようか。
+            - text: でも、時間がありません。
+            - text: 旅行でもしませんか。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Shall we eat sweets or something?
+          before: お菓子
+          after: 食べませんか。
+          accept:
+            - text: でも
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let's play tennis or something.
+          before: テニス
+          after: しましょう。
+          accept:
+            - text: でも
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Shall we listen to music or something? (casual)
+          before: 音楽
+          after: 聞こうか。
+          accept:
+            - text: でも
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Let's go to the library or somewhere.
+          before: 図書館
+          after: 行きましょう。
+          accept:
+            - text: へでも
+            - text: にでも
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Shall we take a walk or something? (use する)
+          before: 散歩でも
+          after: 。
+          accept:
+            - text: しませんか
+            - text: しましょうか
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How about a beer or something?
+          before: ビール
+          after: どうですか。
+          accept:
+            - text: でも
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Shall we rest at a coffee shop or somewhere?
+          before: 喫茶店
+          after: 休みませんか。
+          accept:
+            - text: ででも
+            - text: でも
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Let's drink milk or something.
+          before: 牛乳
+          after: 飲みましょう。
+          accept:
+            - text: でも
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Shall we have dinner or something?
+          answer:
+            text: 夕食でも食べませんか。
+            tiles:
+              - surface: 夕食
+                base: 夕食
+                reading: ゆうしょく
+                item: ja:word:夕食:ゆうしょく
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 食べませんか
+                base: 食べる
+                reading: たべませんか
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Shall we sing songs or something?
+          answer:
+            text: 歌でも歌いましょうか。
+            tiles:
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 歌いましょうか
+                base: 歌う
+                reading: うたいましょうか
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Let's take photos or something at the lake.
+          answer:
+            text: 湖で写真でも撮りましょう。
+            tiles:
+              - surface: 湖
+                base: 湖
+                reading: みずうみ
+                item: ja:word:湖:みずうみ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 撮りましょう
+                base: 撮る
+                reading: とりましょう
+                item: ja:word:撮る:とる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Shall we go for a trip or something on the weekend?
+          answer:
+            text: 週末旅行でもしませんか。
+            tiles:
+              - surface: 週末
+                base: 週末
+                reading: しゅうまつ
+                item: ja:word:週末:しゅうまつ
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: しませんか
+                base: する
+                reading: しませんか
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Let's read a book or something while we wait.
+          answer:
+            text: 待ちながら本でも読みましょう。
+            tiles:
+              - surface: 待ちながら
+                base: 待つ
+                reading: まちながら
+                item: ja:word:待つ:まつ
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: でも
+                base: でも
+                reading: でも
+                item: ja:word:でも:でも
+              - surface: 読みましょう
+                base: 読む
+                reading: よみましょう
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:favors:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:favors:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: プレゼント
+              match: present
+              item: ja:word:プレゼント:プレゼント
+            - term: クリスマス
+              match: Christmas
+              item: ja:word:クリスマス:クリスマス
+            - term: おもちゃ
+              match: toy
+              item: ja:word:おもちゃ:おもちゃ
+            - term: 贈り物
+              match: gift (native word)
+              item: ja:word:贈り物:おくりもの
+            - term: 人形
+              match: doll
+              item: ja:word:人形:にんぎょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: No one is home. Which word fits?
+          options:
+            - text: 返事
+            - text: 連絡
+            - text: 住所
+            - text: 留守
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word describes a person who helps everyone?
+          options:
+            - text: 留守
+            - text: 都
+            - text: 親切
+            - text: 住所
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「友達を駅へ迎えに行きます。」mean?
+          options:
+            - text: I am going to the station with my friend.
+            - text: I am going to the station to meet my friend.
+            - text: My friend is coming to the station to meet me.
+            - text: I met my friend at the station.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いただく
+              match: to receive (humble)
+              item: ja:word:いただく:いただく
+            - term: 届ける
+              match: to deliver
+              item: ja:word:届ける:とどける
+            - term: あげる
+              match: to give
+              item: ja:word:あげる:あげる
+            - term: 送る
+              match: to send
+              item: ja:word:送る:おくる
+            - term: お祭り
+              match: festival
+              item: ja:word:お祭り:おまつり
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「住所と電話番号を書いてください。」mean?
+          options:
+            - text: Please write your address and phone number.
+            - text: Please write a letter and call me.
+            - text: Please tell me where you live.
+            - text: Please call this number.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼からまだ返事が来ません。」mean?
+          options:
+            - text: I have not got a reply from him yet.
+            - text: I have not replied to him yet.
+            - text: He has already replied.
+            - text: He is not coming.
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Could you contact me tomorrow? (use 連絡する)
+          before: 明日
+          after: もらえませんか。
+          accept:
+            - text: 連絡して
+            - text: れんらくして
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 包む
+              match: to wrap
+              item: ja:word:包む:つつむ
+            - term: 気に入る
+              match: to like, be pleased with
+              item: ja:word:気に入る:きにいる
+            - term: 花見
+              match: cherry blossom viewing
+              item: ja:word:花見:はなみ
+            - term: 飾る
+              match: to decorate
+              item: ja:word:飾る:かざる
+            - term: くれる
+              match: to give (to me)
+              item: ja:word:くれる:くれる
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Shall we have coffee or something?
+          before: コーヒー
+          after: 飲みませんか。
+          accept:
+            - text: でも
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I helped my mother in the kitchen. (use 手伝う)
+          before: 台所で母を
+          after: 。
+          accept:
+            - text: 手伝いました
+            - text: てつだいました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Could you carry this table?
+          answer:
+            text: このテーブルを運んでもらえませんか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: テーブル
+                base: テーブル
+                reading: テーブル
+                item: ja:word:テーブル:テーブル
+              - surface: を
+                base: を
+                reading: を
+              - surface: 運んで
+                base: 運ぶ
+                reading: はこんで
+                item: ja:word:運ぶ:はこぶ
+              - surface: もらえませんか
+                base: もらえる
+                reading: もらえませんか
+          distractors:
+            - surface: 運ぶ
+              base: 運ぶ
+              reading: はこぶ
+              item: ja:word:運ぶ:はこぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恥ずかしい
+              match: embarrassing
+              item: ja:word:恥ずかしい:はずかしい
+            - term: 差し上げる
+              match: to give (humble)
+              item: ja:word:差し上げる:さしあげる
+            - term: 怖い
+              match: scary
+              item: ja:word:怖い:こわい
+            - term: 凄い
+              match: amazing
+              item: ja:word:凄い:すごい
+            - term: 嬉しい
+              match: happy, glad
+              item: ja:word:嬉しい:うれしい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will let you know the time later.
+          answer:
+            text: 時間は後で知らせます。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 後
+                base: 後
+                reading: あと
+                item: ja:word:後:あと
+              - surface: で
+                base: で
+                reading: で
+              - surface: 知らせます
+                base: 知らせる
+                reading: しらせます
+                item: ja:word:知らせる:しらせる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “address”?
+          answerLanguage: target
+          accept:
+            - text: 住所
+            - text: じゅうしょ

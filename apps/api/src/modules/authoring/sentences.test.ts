@@ -21,6 +21,9 @@ const ORIGIN = 'http://localhost:3000';
 const PACK = join(__dirname, '../../../../../content/ja-en');
 const TATOEBA = join(__dirname, '../../../../../packages/importers/fixtures/tatoeba-grammar');
 
+// `seed` reads the whole pack, which grows with each level.
+jest.setTimeout(30_000);
+
 describeWithDb('sentence editor API', () => {
   const pool = useTestDatabase();
   let current: TestApp | undefined;

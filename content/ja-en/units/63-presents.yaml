@@ -1,0 +1,1479 @@
+# N4 unit 11 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:presents
+section: ja-en:n4-1
+title: 'Presents'
+status: published
+lessons:
+  - key: ja-en:n4:presents:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:プレゼント:プレゼント
+      - ja:word:贈り物:おくりもの
+      - ja:word:クリスマス:クリスマス
+      - ja:word:人形:にんぎょう
+      - ja:word:指輪:ゆびわ
+      - ja:word:おもちゃ:おもちゃ
+  - key: ja-en:n4:presents:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:あげる:あげる
+      - ja:word:くれる:くれる
+      - ja:word:もらう:もらう
+      - ja:word:差し上げる:さしあげる
+      - ja:word:いただく:いただく
+      - ja:word:送る:おくる
+      - ja:word:届ける:とどける
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 朝食
+              match: breakfast
+              item: ja:word:朝食:ちょうしょく
+            - term: 眠る
+              match: to sleep
+              item: ja:word:眠る:ねむる
+            - term: 今夜
+              match: tonight
+              item: ja:word:今夜:こんや
+            - term: 寝坊
+              match: oversleeping
+              item: ja:word:寝坊:ねぼう
+            - term: しばらく
+              match: for a while
+              item: ja:word:しばらく:しばらく
+  - key: ja-en:n4:presents:te-ageru
+    type: grammar
+    title: 'Doing something for someone'
+    status: published
+    items: [ja:grammar:te-ageru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I taught my friend English.”?
+          options:
+            - text: 友達が英語を教えてくれました。
+            - text: 友達に英語を教えてあげました。
+            - text: 友達に英語を教えあげました。
+            - text: 友達は英語を教えてあげます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I will buy a doll for my daughter.”?
+          options:
+            - text: 娘に人形を買ってあげます。
+            - text: 娘に人形を買うあげます。
+            - text: 娘が人形を買ってくれます。
+            - text: 娘に人形を買いますあげます。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He made food for her.”?
+          options:
+            - text: 彼女は彼に料理を作ってあげました。
+            - text: 彼は彼女に料理を作りあげました。
+            - text: 彼は彼女が料理を作ってください。
+            - text: 彼は彼女に料理を作ってあげました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「弟に自転車を貸してあげました。」mean?
+          options:
+            - text: My little brother lent me a bicycle.
+            - text: I borrowed my little brother's bicycle.
+            - text: I lent my little brother a bicycle.
+            - text: I bought my little brother a bicycle.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「おばあさんに道を教えてあげました。」mean?
+          options:
+            - text: An old woman told me the way.
+            - text: I asked an old woman the way.
+            - text: I told an old woman the way.
+            - text: I walked with an old woman.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「姉は子供に歌を歌ってあげます。」mean?
+          options:
+            - text: The children sing songs for my older sister.
+            - text: My older sister sings songs for the children.
+            - text: My older sister sings with me.
+            - text: My older sister teaches singing.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who is helped in「友達に写真を撮ってあげました」?
+          options:
+            - text: the friend
+            - text: the speaker
+            - text: the photographer
+            - text: nobody
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before あげます?
+          options:
+            - text: 貸す
+            - text: 貸し
+            - text: 貸した
+            - text: 貸して
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your teacher has a heavy bag. What do you say?
+          options:
+            - text: 荷物を持ってあげます。
+            - text: 荷物を持ってください。
+            - text: 荷物を持っていますか。
+            - text: 荷物を持ちましょうか。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: 妹は私にお菓子を作ってあげました。
+            - text: 私は妹にお菓子を作るあげました。
+            - text: 私は妹にお菓子を作ってあげました。
+            - text: 私は妹がお菓子を作ってあげました。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I read a newspaper to my grandfather. (use 読む)
+          before: 祖父に新聞を
+          after: あげました。
+          accept:
+            - text: 読んで
+            - text: よんで
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I showed my friend my room. (use 見せる)
+          before: 友達に部屋を
+          after: あげました。
+          accept:
+            - text: 見せて
+            - text: みせて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I opened the door for the child. (use 開ける)
+          before: 子供にドアを
+          after: あげました。
+          accept:
+            - text: 開けて
+            - text: あけて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wrote a letter for my mother. (I did it for her)
+          before: 母に手紙を書いて
+          after: 。
+          accept:
+            - text: あげました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I explained the way to a foreigner. (use 教える)
+          before: 外国人
+          after: 道を教えてあげました。
+          accept:
+            - text: に
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I lent my friend an umbrella. (use 貸す)
+          before: 友達に傘を
+          after: あげました。
+          accept:
+            - text: 貸して
+            - text: かして
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I washed my father's car for him. (use 洗う)
+          before: 父の車を
+          after: あげました。
+          accept:
+            - text: 洗って
+            - text: あらって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I will buy my son a toy. (use 買う)
+          before: 息子におもちゃを
+          after: あげます。
+          accept:
+            - text: 買って
+            - text: かって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I called a taxi for my friend.
+          answer:
+            text: 友達にタクシーを呼んであげました。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: タクシー
+                base: タクシー
+                reading: タクシー
+                item: ja:word:タクシー:タクシー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 呼んで
+                base: 呼ぶ
+                reading: よんで
+                item: ja:word:呼ぶ:よぶ
+              - surface: あげました
+                base: あげる
+                reading: あげました
+                item: ja:word:あげる:あげる
+          distractors:
+            - surface: 呼ぶ
+              base: 呼ぶ
+              reading: よぶ
+              item: ja:word:呼ぶ:よぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I drew a picture for my little brother.
+          answer:
+            text: 弟に絵を描いてあげました。
+            tiles:
+              - surface: 弟
+                base: 弟
+                reading: おとうと
+                item: ja:word:弟:おとうと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: を
+                base: を
+                reading: を
+              - surface: 描いて
+                base: 描く
+                reading: かいて
+                item: ja:word:描く:かく
+              - surface: あげました
+                base: あげる
+                reading: あげました
+                item: ja:word:あげる:あげる
+          distractors:
+            - surface: 描く
+              base: 描く
+              reading: かく
+              item: ja:word:描く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I told her my phone number.
+          answer:
+            text: 彼女に電話番号を教えてあげました。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話番号
+                base: 電話番号
+                reading: でんわばんごう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: あげました
+                base: あげる
+                reading: あげました
+                item: ja:word:あげる:あげる
+          distractors:
+            - surface: 教える
+              base: 教える
+              reading: おしえる
+              item: ja:word:教える:おしえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I bought a ring for my wife.
+          answer:
+            text: 妻に指輪を買ってあげました。
+            tiles:
+              - surface: 妻
+                base: 妻
+                reading: つま
+                item: ja:word:妻:つま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 指輪
+                base: 指輪
+                reading: ゆびわ
+                item: ja:word:指輪:ゆびわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買って
+                base: 買う
+                reading: かって
+                item: ja:word:買う:かう
+              - surface: あげました
+                base: あげる
+                reading: あげました
+                item: ja:word:あげる:あげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I sang a song for my daughter.
+          answer:
+            text: 娘に歌を歌ってあげました。
+            tiles:
+              - surface: 娘
+                base: 娘
+                reading: むすめ
+                item: ja:word:娘:むすめ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 歌って
+                base: 歌う
+                reading: うたって
+                item: ja:word:歌う:うたう
+              - surface: あげました
+                base: あげる
+                reading: あげました
+                item: ja:word:あげる:あげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ja-en:n4:presents:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:お祭り:おまつり
+      - ja:word:花見:はなみ
+      - ja:word:包む:つつむ
+      - ja:word:飾る:かざる
+      - ja:word:気に入る:きにいる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たいてい
+              match: mostly, usually
+              item: ja:word:たいてい:たいてい
+            - term: ほとんど
+              match: almost all
+              item: ja:word:ほとんど:ほとんど
+            - term: 昼休み
+              match: lunch break
+              item: ja:word:昼休み:ひるやすみ
+            - term: たまに
+              match: once in a while
+              item: ja:word:たまに:たまに
+            - term: 昼間
+              match: daytime
+              item: ja:word:昼間:ひるま
+  - key: ja-en:n4:presents:kanji-1
+    type: kanji
+    title: 'Kanji 送 古 花 物'
+    status: published
+    items:
+      - ja:kanji:送
+      - ja:kanji:古
+      - ja:kanji:花
+      - ja:kanji:物
+  - key: ja-en:n4:presents:te-kureru
+    type: grammar
+    title: 'Someone does it for me'
+    status: published
+    items: [ja:grammar:te-kureru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My friend took a photo for me.”?
+          options:
+            - text: 友達が写真を撮ってくれました。
+            - text: 友達に写真を撮ってあげました。
+            - text: 友達が写真を撮るくれました。
+            - text: 友達を写真が撮ってくれました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My father bought me a bicycle.”?
+          options:
+            - text: 父に自転車を買ってあげました。
+            - text: 父が自転車を買いくれました。
+            - text: 父の自転車を買いました。
+            - text: 父が自転車を買ってくれました。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Everyone came for me.”?
+          options:
+            - text: みんなが来るくれました。
+            - text: みんなに来てあげました。
+            - text: みんなが来てくれました。
+            - text: みんなが来てください。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼が駅まで送ってくれました。」mean?
+          options:
+            - text: I took him to the station.
+            - text: He took me to the station.
+            - text: He sent something to the station.
+            - text: I met him at the station.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「友達が誕生日の歌を歌ってくれました。」mean?
+          options:
+            - text: I sang a birthday song for my friend.
+            - text: My friends sang a birthday song for me.
+            - text: My friend asked me to sing.
+            - text: My friends like birthday songs.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「祖母が人形を送ってくれました。」mean?
+          options:
+            - text: My grandmother sent me a doll.
+            - text: I sent my grandmother a doll.
+            - text: My grandmother wants a doll.
+            - text: My grandmother made a doll.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who is helped in「先生が教えてくれました」?
+          options:
+            - text: the teacher
+            - text: another student only
+            - text: nobody
+            - text: the speaker
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「母＿作ってくれました。」 Which particle marks the person who did it?
+          options:
+            - text: を
+            - text: に
+            - text: が
+            - text: で
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “My friend lent me a book”?
+          options:
+            - text: 友達に本を貸してあげました。
+            - text: 友達が本を借りました。
+            - text: 友達が本を貸してくれました。
+            - text: 友達に本を貸しました。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence shows that you are thankful?
+          options:
+            - text: 友達が来ました。
+            - text: 友達が来てくれました。
+            - text: 友達が来ますか。
+            - text: 友達が来ません。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My mother made me lunch. (use 作る)
+          before: 母が昼食を
+          after: くれました。
+          accept:
+            - text: 作って
+            - text: つくって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My older sister taught me the piano.
+          before: 姉がピアノを教えて
+          after: 。
+          accept:
+            - text: くれました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My friend waited for me. (use 待つ)
+          before: 友達が
+          after: くれました。
+          accept:
+            - text: 待って
+            - text: まって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He told me the answer.
+          before: 彼
+          after: 答えを教えてくれました。
+          accept:
+            - text: が
+            - text: は
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My wife bought me a tie. (use 買う)
+          before: 妻がネクタイを
+          after: くれました。
+          accept:
+            - text: 買って
+            - text: かって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My older brother carried my bag for me. (use 持つ)
+          before: 兄がかばんを
+          after: くれました。
+          accept:
+            - text: 持って
+            - text: もって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: A nurse opened the window for me. (use 開ける)
+          before: 看護師が窓を
+          after: くれました。
+          accept:
+            - text: 開けて
+            - text: あけて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My father read to me every night. (use 読む)
+          before: 父が毎晩本を
+          after: くれました。
+          accept:
+            - text: 読んで
+            - text: よんで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My friend showed me photos.
+          answer:
+            text: 友達が写真を見せてくれました。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見せて
+                base: 見せる
+                reading: みせて
+                item: ja:word:見せる:みせる
+              - surface: くれました
+                base: くれる
+                reading: くれました
+                item: ja:word:くれる:くれる
+          distractors:
+            - surface: 見せる
+              base: 見せる
+              reading: みせる
+              item: ja:word:見せる:みせる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My little brother cleaned the room for me.
+          answer:
+            text: 弟が部屋を掃除してくれました。
+            tiles:
+              - surface: 弟
+                base: 弟
+                reading: おとうと
+                item: ja:word:弟:おとうと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掃除して
+                base: 掃除
+                reading: そうじして
+                item: ja:word:掃除:そうじ
+              - surface: くれました
+                base: くれる
+                reading: くれました
+                item: ja:word:くれる:くれる
+          distractors:
+            - surface: 掃除する
+              base: 掃除
+              reading: そうじする
+              item: ja:word:掃除:そうじ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My daughter wrote me a letter.
+          answer:
+            text: 娘が手紙を書いてくれました。
+            tiles:
+              - surface: 娘
+                base: 娘
+                reading: むすめ
+                item: ja:word:娘:むすめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: くれました
+                base: くれる
+                reading: くれました
+                item: ja:word:くれる:くれる
+          distractors:
+            - surface: 書く
+              base: 書く
+              reading: かく
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A police officer told me the way.
+          answer:
+            text: おまわりさんが道を教えてくれました。
+            tiles:
+              - surface: おまわりさん
+                base: おまわりさん
+                reading: おまわりさん
+                item: ja:word:おまわりさん:おまわりさん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: くれました
+                base: くれる
+                reading: くれました
+                item: ja:word:くれる:くれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: My grandfather made me a toy.
+          answer:
+            text: 祖父がおもちゃを作ってくれました。
+            tiles:
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: が
+                base: が
+                reading: が
+              - surface: おもちゃ
+                base: おもちゃ
+                reading: おもちゃ
+                item: ja:word:おもちゃ:おもちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作って
+                base: 作る
+                reading: つくって
+                item: ja:word:作る:つくる
+              - surface: くれました
+                base: くれる
+                reading: くれました
+                item: ja:word:くれる:くれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:presents:te-morau
+    type: grammar
+    title: 'Getting someone to do it'
+    status: published
+    items: [ja:grammar:te-morau]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I had my friend teach me the way.”?
+          options:
+            - text: 友達が道を教えてもらいました。
+            - text: 友達に道を教えてもらいました。
+            - text: 友達に道を教えるもらいました。
+            - text: 友達に道を教えてあげました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I got my older sister to lend me money.”?
+          options:
+            - text: 姉にお金を貸してもらいました。
+            - text: 姉がお金を貸してもらいました。
+            - text: 姉にお金を貸してくれました。
+            - text: 姉にお金を借りてあげました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I had a doctor look at my eye.”?
+          options:
+            - text: 医者が目を見てもらいました。
+            - text: 医者に目を見せてくれました。
+            - text: 医者に目を見るもらいました。
+            - text: 医者に目を見てもらいました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「母に服を作ってもらいました。」mean?
+          options:
+            - text: I made clothes for my mother.
+            - text: My mother had me make clothes.
+            - text: I had my mother make clothes for me.
+            - text: My mother bought clothes for me.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「たなかさんに写真を撮ってもらいましょう。」mean?
+          options:
+            - text: Let's take a photo of Tanaka.
+            - text: Tanaka had us take a photo.
+            - text: Let's have Tanaka take a photo of us.
+            - text: Let's give Tanaka a photo.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「弟は父に車を買ってもらいました。」mean?
+          options:
+            - text: My father got a car from my little brother.
+            - text: My little brother got our father to buy him a car.
+            - text: My little brother bought our father a car.
+            - text: My little brother sold his car to our father.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「兄＿教えてもらいました。」 Which particle marks the helper?
+          options:
+            - text: に
+            - text: が
+            - text: を
+            - text: で
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which sentence tells the same story as「友達が貸してくれました」?
+          options:
+            - text: 友達に貸してあげました。
+            - text: 友達が貸してもらいました。
+            - text: 友達に借りてくれました。
+            - text: 友達に貸してもらいました。
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Who gets the favor in「私は先生に説明してもらいました」?
+          options:
+            - text: the teacher
+            - text: both
+            - text: nobody
+            - text: the speaker
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before もらいます?
+          options:
+            - text: 手紙を読む
+            - text: 手紙を読み
+            - text: 手紙を読んで
+            - text: 手紙を読んだ
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I had my friend wait. (use 待つ)
+          before: 友達に
+          after: もらいました。
+          accept:
+            - text: 待って
+            - text: まって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I got the teacher to explain it. (use 説明する)
+          before: 先生に
+          after: もらいました。
+          accept:
+            - text: 説明して
+            - text: せつめいして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I had my wife make a bag.
+          before: 妻
+          after: かばんを作ってもらいました。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I had my mother send me a package.
+          before: 母に荷物を送って
+          after: 。
+          accept:
+            - text: もらいました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I got my older brother to buy me a ticket. (use 買う)
+          before: 兄に切符を
+          after: もらいました。
+          accept:
+            - text: 買って
+            - text: かって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I will get my friend to teach me French. (use 教える)
+          before: 友達にフランス語を
+          after: もらいます。
+          accept:
+            - text: 教えて
+            - text: おしえて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I had the nurse call the doctor. (use 呼ぶ)
+          before: 看護師に医者を
+          after: もらいました。
+          accept:
+            - text: 呼んで
+            - text: よんで
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I had him open the window. (use 開ける)
+          before: 彼に窓を
+          after: もらいました。
+          accept:
+            - text: 開けて
+            - text: あけて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I had my friend write her name.
+          answer:
+            text: 友達に名前を書いてもらいました。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いて
+                base: 書く
+                reading: かいて
+                item: ja:word:書く:かく
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+                item: ja:word:もらう:もらう
+          distractors:
+            - surface: 書く
+              base: 書く
+              reading: かく
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I had my father read the letter to me.
+          answer:
+            text: 父に手紙を読んでもらいました。
+            tiles:
+              - surface: 父
+                base: 父
+                reading: ちち
+                item: ja:word:父:ちち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+                item: ja:word:もらう:もらう
+          distractors:
+            - surface: 読む
+              base: 読む
+              reading: よむ
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I had my older sister wash my shirt.
+          answer:
+            text: 姉にシャツを洗ってもらいました。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: に
+                base: に
+                reading: に
+              - surface: シャツ
+                base: シャツ
+                reading: シャツ
+                item: ja:word:シャツ:シャツ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 洗って
+                base: 洗う
+                reading: あらって
+                item: ja:word:洗う:あらう
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+                item: ja:word:もらう:もらう
+          distractors:
+            - surface: 洗う
+              base: 洗う
+              reading: あらう
+              item: ja:word:洗う:あらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I had my grandmother teach me how to make sweets.
+          answer:
+            text: 祖母にお菓子の作り方を教えてもらいました。
+            tiles:
+              - surface: 祖母
+                base: 祖母
+                reading: そぼ
+                item: ja:word:祖母:そぼ
+              - surface: に
+                base: に
+                reading: に
+              - surface: お菓子
+                base: お菓子
+                reading: おかし
+                item: ja:word:お菓子:おかし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 作り方
+                base: 作り方
+                reading: つくりかた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+                item: ja:word:もらう:もらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I had my friend come to my house.
+          answer:
+            text: 友達に家へ来てもらいました。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: もらいました
+                base: もらう
+                reading: もらいました
+                item: ja:word:もらう:もらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ja-en:n4:presents:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:presents:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 予定
+              match: plan, schedule
+              item: ja:word:予定:よてい
+            - term: 用事
+              match: errand, things to do
+              item: ja:word:用事:ようじ
+            - term: つもり
+              match: intention
+              item: ja:word:つもり:つもり
+            - term: 約束
+              match: promise, appointment
+              item: ja:word:約束:やくそく
+            - term: 都合
+              match: convenience, circumstances
+              item: ja:word:都合:つごう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You receive something from your teacher. Which word is polite?
+          options:
+            - text: くれました
+            - text: あげました
+            - text: 送りました
+            - text: いただきました
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: When do people give presents on December 25?
+          options:
+            - text: 花見
+            - text: お祭り
+            - text: クリスマス
+            - text: 誕生日
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「毎年春に友達と花見をします。」mean?
+          options:
+            - text: I buy flowers for my friend every spring.
+            - text: Every spring I go cherry blossom viewing with friends.
+            - text: My friend and I plant flowers every spring.
+            - text: I saw flowers with my friend last spring.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 用
+              match: business, something to do
+              item: ja:word:用:よう
+            - term: 夢
+              match: dream
+              item: ja:word:夢:ゆめ
+            - term: 予約
+              match: reservation
+              item: ja:word:予約:よやく
+            - term: 将来
+              match: future (one's own)
+              item: ja:word:将来:しょうらい
+            - term: 機会
+              match: chance
+              item: ja:word:機会:きかい
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この贈り物はきれいな紙で包みましょう。」mean?
+          options:
+            - text: Let's wrap this gift in pretty paper.
+            - text: Let's buy a gift and some paper.
+            - text: Please open this gift.
+            - text: This gift is made of pretty paper.
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: My mother bought me a ring. (for me)
+          before: 母が指輪を買って
+          after: 。
+          accept:
+            - text: くれました
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I had my friend send me the photos. (I got ...)
+          before: 友達に写真を送って
+          after: 。
+          accept:
+            - text: もらいました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そろそろ
+              match: it is about time
+              item: ja:word:そろそろ:そろそろ
+            - term: さ来月
+              match: the month after next
+              item: ja:word:さ来月:さらいげつ
+            - term: もうすぐ
+              match: soon
+              item: ja:word:もうすぐ:もうすぐ
+            - term: さ来週
+              match: the week after next
+              item: ja:word:さ来週:さらいしゅう
+            - term: これから
+              match: from now on
+              item: ja:word:これから:これから
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I liked this doll. (use 気に入る)
+          before: この人形が
+          after: 。
+          accept:
+            - text: 気に入りました
+            - text: きにいりました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We decorated the room with flowers.
+          answer:
+            text: 部屋を花で飾りました。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: で
+                base: で
+                reading: で
+              - surface: 飾りました
+                base: 飾る
+                reading: かざりました
+                item: ja:word:飾る:かざる
+          distractors:
+            - surface: 送りました
+              base: 送る
+              reading: おくりました
+              item: ja:word:送る:おくる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I gave the teacher a present. (humble)
+          answer:
+            text: 先生にプレゼントを差し上げました。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: に
+                base: に
+                reading: に
+              - surface: プレゼント
+                base: プレゼント
+                reading: プレゼント
+                item: ja:word:プレゼント:プレゼント
+              - surface: を
+                base: を
+                reading: を
+              - surface: 差し上げました
+                base: 差し上げる
+                reading: さしあげました
+                item: ja:word:差し上げる:さしあげる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 変わる
+              match: (something) changes
+              item: ja:word:変わる:かわる
+            - term: 決める
+              match: to decide
+              item: ja:word:決める:きめる
+            - term: 変える
+              match: to change (something)
+              item: ja:word:変える:かえる
+            - term: 普段
+              match: usually, everyday
+              item: ja:word:普段:ふだん
+            - term: 決まる
+              match: to be decided
+              item: ja:word:決まる:きまる
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “toy”?
+          answerLanguage: target
+          accept:
+            - text: おもちゃ

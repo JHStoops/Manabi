@@ -1,0 +1,904 @@
+# N4 unit 1 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:catching-up
+section: ja-en:n4-1
+title: 'Catching up'
+status: published
+lessons:
+  - key: ja-en:n4:catching-up:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:彼:かれ
+      - ja:word:彼女:かのじょ
+      - ja:word:彼ら:かれら
+      - ja:word:僕:ぼく
+      - ja:word:君:きみ
+      - ja:word:君:くん
+      - ja:word:ちゃん:ちゃん
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ほか
+              match: other
+              item: ja:word:ほか:ほか
+            - term: 違う
+              match: to be different
+              item: ja:word:違う:ちがう
+            - term: など
+              match: and so on
+              item: ja:word:など:など
+            - term: 終る
+              match: to end
+              item: ja:word:終る:おわる
+            - term: はい
+              match: yes
+              item: ja:word:はい:はい
+  - key: ja-en:n4:catching-up:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:うん:うん
+      - ja:word:あ:あ
+      - ja:word:なるほど:なるほど
+      - ja:word:久しぶり:ひさしぶり
+      - ja:word:最近:さいきん
+      - ja:word:このごろ:このごろ
+      - ja:word:さっき:さっき
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 登る
+              match: to climb
+              item: ja:word:登る:のぼる
+            - term: 走る
+              match: to run
+              item: ja:word:走る:はしる
+            - term: より
+              match: than
+              item: ja:word:より:より
+            - term: 止まる
+              match: to stop (stand still)
+              item: ja:word:止まる:とまる
+            - term: もう
+              match: already
+              item: ja:word:もう:もう
+  - key: ja-en:n4:catching-up:casual-speech
+    type: grammar
+    title: 'Talking with friends'
+    status: published
+    items: [ja:grammar:casual-speech]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He is a doctor.”? (to a friend)
+          options:
+            - text: 彼は医者い。
+            - text: 彼は医者だ。
+            - text: 彼は医者だです。
+            - text: 彼は医者する。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not drink coffee.”? (to a friend)
+          options:
+            - text: コーヒーは飲まない。
+            - text: コーヒーは飲みない。
+            - text: コーヒーは飲むない。
+            - text: コーヒーは飲んだ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday was not cold.”? (to a friend)
+          options:
+            - text: 昨日は寒いじゃなかった。
+            - text: 昨日は寒くない。
+            - text: 昨日は寒かった。
+            - text: 昨日は寒くなかった。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼女、もう帰った？」mean?
+          options:
+            - text: Is she going home soon?
+            - text: She has not gone home yet.
+            - text: Did she go home already?
+            - text: Why did she go home?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「うん、昨日は暇だった。」mean?
+          options:
+            - text: Yeah, I am free today.
+            - text: No, I was busy yesterday.
+            - text: Yeah, I was free yesterday.
+            - text: Yeah, I was not free yesterday.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「君は学生じゃない？」mean?
+          options:
+            - text: Weren't you a student?
+            - text: Aren't you a student?
+            - text: You were a student.
+            - text: I am not a student.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the casual form of「静かです」?
+          options:
+            - text: 静かだ
+            - text: 静かい
+            - text: 静かな
+            - text: 静かする
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the casual form of「行きませんでした」?
+          options:
+            - text: 行きなかった
+            - text: 行くなかった
+            - text: 行かないだった
+            - text: 行かなかった
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: A friend asks「コーヒー、飲む？」. What is a casual “yes”?
+          options:
+            - text: うん、飲むだ。
+            - text: はい、飲んだ。
+            - text: うん、飲みない。
+            - text: うん、飲む。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Who do you usually speak to with だ and plain verbs?
+          options:
+            - text: a teacher you just met
+            - text: a customer in a shop
+            - text: a close friend
+            - text: a police officer
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He is my friend. (casual)
+          before: 彼は友達
+          after: 。
+          accept:
+            - text: だ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was a student. (casual)
+          before: 僕は学生
+          after: 。
+          accept:
+            - text: だった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is not Sunday today. (casual)
+          before: 今日は日曜日
+          after: 。
+          accept:
+            - text: じゃない
+            - text: ではない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Did you see the movie? (casual)
+          before: 映画、
+          after: ？
+          accept:
+            - text: 見た
+            - text: 観た
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I will not go tomorrow. (casual)
+          before: 明日は
+          after: 。
+          accept:
+            - text: 行かない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This candy is not sweet. (casual; use 甘い)
+          before: このお菓子は
+          after: 。
+          accept:
+            - text: 甘くない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I did not buy the book. (casual)
+          before: 本は
+          after: 。
+          accept:
+            - text: 買わなかった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: She was famous. (casual)
+          before: 彼女は有名
+          after: 。
+          accept:
+            - text: だった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He is my older brother. (casual)
+          answer:
+            text: 彼は僕の兄だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 僕
+                base: 僕
+                reading: ぼく
+                item: ja:word:僕:ぼく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 兄
+                base: 兄
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: です
+              base: です
+              reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I ate a lot recently. (casual)
+          answer:
+            text: 最近たくさん食べた。
+            tiles:
+              - surface: 最近
+                base: 最近
+                reading: さいきん
+                item: ja:word:最近:さいきん
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: 食べた
+                base: 食べる
+                reading: たべた
+                item: ja:word:食べる:たべる
+          distractors:
+            - surface: 食べない
+              base: 食べる
+              reading: たべない
+              item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: That was not my car. (casual)
+          answer:
+            text: それは僕の車じゃなかった。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 僕
+                base: 僕
+                reading: ぼく
+                item: ja:word:僕:ぼく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: じゃなかった
+                base: じゃなかった
+                reading: じゃなかった
+          distractors:
+            - surface: だった
+              base: だった
+              reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will not watch TV tonight. (casual)
+          answer:
+            text: 今晩はテレビを見ない。
+            tiles:
+              - surface: 今晩
+                base: 今晩
+                reading: こんばん
+                item: ja:word:今晩:こんばん
+              - surface: は
+                base: は
+                reading: は
+              - surface: テレビ
+                base: テレビ
+                reading: テレビ
+                item: ja:word:テレビ:テレビ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見ない
+                base: 見る
+                reading: みない
+                item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The test was not difficult. (casual)
+          answer:
+            text: テストは難しくなかった。
+            tiles:
+              - surface: テスト
+                base: テスト
+                reading: テスト
+                item: ja:word:テスト:テスト
+              - surface: は
+                base: は
+                reading: は
+              - surface: 難しくなかった
+                base: 難しい
+                reading: むずかしくなかった
+                item: ja:word:難しい:むずかしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n4:catching-up:kanji-1
+    type: kanji
+    title: 'Kanji 悪 質 兄 近'
+    status: published
+    items:
+      - ja:kanji:悪
+      - ja:kanji:質
+      - ja:kanji:兄
+      - ja:kanji:近
+  - key: ja-en:n4:catching-up:question-ka
+    type: grammar
+    title: 'Something, someone, somewhere'
+    status: published
+    items: [ja:grammar:question-ka]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Did you eat anything?”?
+          options:
+            - text: 何を食べましたか。
+            - text: 何も食べませんでした。
+            - text: 何が食べましたか。
+            - text: 何か食べましたか。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Someone is in the garden.”?
+          options:
+            - text: 庭にだれがいますか。
+            - text: 庭にだれもいません。
+            - text: 庭にだれかいます。
+            - text: 庭にどこかいます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to go somewhere.”?
+          options:
+            - text: どこへ行きたいですか。
+            - text: どこかへ行きたいです。
+            - text: どこへも行きたくないです。
+            - text: いつか行きたいです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「何か冷たいものを飲みましょう。」mean?
+          options:
+            - text: Let's drink something cold.
+            - text: What cold thing did you drink?
+            - text: Let's not drink anything cold.
+            - text: Did you drink something cold?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「だれか来ましたか。」mean?
+          options:
+            - text: Did anyone come?
+            - text: Who came?
+            - text: No one came.
+            - text: When did they come?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「いつか彼に会いたいです。」mean?
+          options:
+            - text: When will I meet him?
+            - text: I always meet him.
+            - text: I do not want to meet him.
+            - text: I want to meet him some day.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one can you answer with「はい」?
+          options:
+            - text: 何を買いましたか。
+            - text: だれが買いましたか。
+            - text: 何か買いましたか。
+            - text: どこで買いましたか。
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word means “no one” with a negative verb?
+          options:
+            - text: だれか
+            - text: だれも
+            - text: だれが
+            - text: だれと
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「どこか＿行きましたか。」 Which particle fits?
+          options:
+            - text: を
+            - text: へ
+            - text: が
+            - text: は
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You come home and want to know if anyone called. What do you ask?
+          options:
+            - text: だれか電話しましたか。
+            - text: だれも電話しましたか。
+            - text: どこか電話しましたか。
+            - text: だれが電話しましたか。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Is something in the box?
+          before: 箱の中に
+          after: ありますか。
+          accept:
+            - text: 何か
+            - text: なにか
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Someone opened the window.
+          before: だれ
+          after: 窓を開けました。
+          accept:
+            - text: か
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Let's meet somewhere tomorrow.
+          before: 明日、
+          after: で会いましょう。
+          accept:
+            - text: どこか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I want to ride in an airplane some day.
+          before: いつ
+          after: 飛行機に乗りたいです。
+          accept:
+            - text: か
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I did not buy anything.
+          before: 何
+          after: 買いませんでした。
+          accept:
+            - text: も
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: No one is in the classroom.
+          before: 教室には
+          after: いません。
+          accept:
+            - text: だれも
+            - text: 誰も
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Did you go anywhere last week?
+          before: 先週、どこか
+          after: 行きましたか。
+          accept:
+            - text: へ
+            - text: に
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Shall we eat something tasty?
+          before: 何か
+          after: 物を食べませんか。
+          accept:
+            - text: おいしい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Is anyone at home?
+          answer:
+            text: 家にだれかいますか。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: だれか
+                base: だれか
+                reading: だれか
+              - surface: いますか
+                base: いる
+                reading: いますか
+          distractors:
+            - surface: だれも
+              base: だれも
+              reading: だれも
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I forgot something.
+          answer:
+            text: 何か忘れました。
+            tiles:
+              - surface: 何か
+                base: 何か
+                reading: なにか
+              - surface: 忘れました
+                base: 忘れる
+                reading: わすれました
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: 何
+              base: 何
+              reading: なに
+              item: ja:word:何:なに
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Someone is singing a song.
+          answer:
+            text: だれかが歌を歌っています。
+            tiles:
+              - surface: だれか
+                base: だれか
+                reading: だれか
+              - surface: が
+                base: が
+                reading: が
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 歌っています
+                base: 歌う
+                reading: うたっています
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: どこか
+              base: どこか
+              reading: どこか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Did you hear something a moment ago?
+          answer:
+            text: さっき何か聞きましたか。
+            tiles:
+              - surface: さっき
+                base: さっき
+                reading: さっき
+                item: ja:word:さっき:さっき
+              - surface: 何か
+                base: 何か
+                reading: なにか
+              - surface: 聞きましたか
+                base: 聞く
+                reading: ききましたか
+                item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I want to live somewhere quiet.
+          answer:
+            text: どこか静かな所に住みたいです。
+            tiles:
+              - surface: どこか
+                base: どこか
+                reading: どこか
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: な
+                base: な
+                reading: な
+              - surface: 所
+                base: 所
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住みたいです
+                base: 住む
+                reading: すみたいです
+                item: ja:word:住む:すむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:catching-up:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:catching-up:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 北
+              match: north
+              item: ja:word:北:きた
+            - term: 東
+              match: east
+              item: ja:word:東:ひがし
+            - term: 角
+              match: corner
+              item: ja:word:角:かど
+            - term: 南
+              match: south
+              item: ja:word:南:みなみ
+            - term: 西
+              match: west
+              item: ja:word:西:にし
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence is casual?
+          options:
+            - text: 彼は元気ですよ。
+            - text: 彼は元気だよ。
+            - text: 彼は元気ですか。
+            - text: 彼は元気でした。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You meet a friend after a long time. What do you say?
+          options:
+            - text: 久しぶり！
+            - text: なるほど。
+            - text: さっき。
+            - text: ごめん。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「最近、彼女に会った？」mean?
+          options:
+            - text: When did you meet her?
+            - text: Will you meet her soon?
+            - text: You met her a moment ago.
+            - text: Have you met her recently?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「このごろ、よく雨が降ります。」mean?
+          options:
+            - text: It is raining now.
+            - text: It rained a moment ago.
+            - text: It rains a lot these days.
+            - text: It does not rain much these days.
+          correct: 2
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Is anyone there?
+          before: だれ
+          after: いますか。
+          accept:
+            - text: か
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たて
+              match: length, height
+              item: ja:word:たて:たて
+            - term: 渡る
+              match: to cross
+              item: ja:word:渡る:わたる
+            - term: まっすぐ
+              match: straight ahead
+              item: ja:word:まっすぐ:まっすぐ
+            - term: 着く
+              match: to arrive
+              item: ja:word:着く:つく
+            - term: 曲る
+              match: to turn (a corner)
+              item: ja:word:曲る:まがる
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Tanaka came a moment ago. (casual)
+          before: たなか君はさっき
+          after: 。
+          accept:
+            - text: 来た
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: They are students. (polite)
+          before: 彼ら
+          after: 学生です。
+          accept:
+            - text: は
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I met him somewhere.
+          answer:
+            text: どこかで彼に会いました。
+            tiles:
+              - surface: どこか
+                base: どこか
+                reading: どこか
+              - surface: で
+                base: で
+                reading: で
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会いました
+                base: 会う
+                reading: あいました
+                item: ja:word:会う:あう
+          distractors:
+            - surface: どこ
+              base: どこ
+              reading: どこ
+              item: ja:word:どこ:どこ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am busy these days. (casual)
+          answer:
+            text: このごろは忙しい。
+            tiles:
+              - surface: このごろ
+                base: このごろ
+                reading: このごろ
+                item: ja:word:このごろ:このごろ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 忙しい
+                base: 忙しい
+                reading: いそがしい
+                item: ja:word:忙しい:いそがしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “she”?
+          answerLanguage: target
+          accept:
+            - text: 彼女
+            - text: かのじょ

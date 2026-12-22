@@ -1,0 +1,1104 @@
+# N4 unit 3 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:hobbies
+section: ja-en:n4-1
+title: 'Hobbies'
+status: published
+lessons:
+  - key: ja-en:n4:hobbies:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:趣味:しゅみ
+      - ja:word:興味:きょうみ
+      - ja:word:泳ぎ:およぎ
+      - ja:word:釣り:つり
+      - ja:word:踊り:おどり
+      - ja:word:遊び:あそび
+      - ja:word:漫画:まんが
+  - key: ja-en:n4:hobbies:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:野球:やきゅう
+      - ja:word:水泳:すいえい
+      - ja:word:柔道:じゅうどう
+      - ja:word:ピアノ:ピアノ
+      - ja:word:コンサート:コンサート
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 曇り
+              match: cloudy weather
+              item: ja:word:曇り:くもり
+            - term: ごめん
+              match: sorry
+              item: ja:word:ごめん:ごめん
+            - term: 晴れ
+              match: sunny weather
+              item: ja:word:晴れ:はれ
+            - term: 晴れる
+              match: to clear up
+              item: ja:word:晴れる:はれる
+            - term: どなた
+              match: who
+              item: ja:word:どなた:どなた
+  - key: ja-en:n4:hobbies:no-nominalizer
+    type: grammar
+    title: 'I like doing ...'
+    status: published
+    items: [ja:grammar:no-nominalizer]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like listening to music.”?
+          options:
+            - text: 音楽を聞くのが好きです。
+            - text: 音楽を聞きますが好きです。
+            - text: 音楽を聞くが好きです。
+            - text: 音楽が聞くの好きです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He is good at playing the guitar.”?
+          options:
+            - text: 彼はギターを弾くのが下手です。
+            - text: 彼はギターを弾いてが上手です。
+            - text: 彼はギターが弾くを上手です。
+            - text: 彼はギターを弾くのが上手です。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I dislike getting up early.”?
+          options:
+            - text: 早く起きるのが好きです。
+            - text: 早く起きてのが嫌いです。
+            - text: 早く起きるのが嫌いです。
+            - text: 早く起きるが嫌いです。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「娘は漫画を読むのが大好きです。」mean?
+          options:
+            - text: My daughter is reading a comic she loves.
+            - text: My daughter loves reading comics.
+            - text: My daughter reads comics well.
+            - text: My daughter loves the comic I read.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一人で旅行するのは楽しいです。」mean?
+          options:
+            - text: I traveled alone.
+            - text: Traveling alone is fun.
+            - text: I want to travel alone.
+            - text: One person had fun on a trip.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「私は歌を歌うのが下手です。」mean?
+          options:
+            - text: I am bad at singing.
+            - text: I do not like singing.
+            - text: I sing a bad song.
+            - text: I cannot hear the song.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before の in「＿のが好きです」?
+          options:
+            - text: 泳ぎます
+            - text: 泳いで
+            - text: 泳ぎ
+            - text: 泳ぐ
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “taking photos is fun”?
+          options:
+            - text: 写真を撮りますは楽しいです。
+            - text: 写真を撮るは楽しいです。
+            - text: 写真を撮るのは楽しいです。
+            - text: 楽しい写真を撮ります。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「野球を見るの＿好きです。」 Which particle fits?
+          options:
+            - text: を
+            - text: に
+            - text: が
+            - text: へ
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend asks about your hobby. Which answer fits?
+          options:
+            - text: 本を読んでください。
+            - text: 本を読むのが好きです。
+            - text: 本を読みませんか。
+            - text: 本を読んだほうです。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like swimming in the sea.
+          before: 海で
+          after: のが好きです。
+          accept:
+            - text: 泳ぐ
+            - text: およぐ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My older sister is good at cooking. (use 作る)
+          before: 姉は料理を作る
+          after: が上手です。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I like walking.
+          before: 歩くの
+          after: 好きです。
+          accept:
+            - text: が
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Studying kanji is fun.
+          before: 漢字を勉強するの
+          after: 楽しいです。
+          accept:
+            - text: は
+            - text: が
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He is bad at writing kanji. (use 書く)
+          before: 彼は漢字を
+          after: のが下手です。
+          accept:
+            - text: 書く
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I love playing tennis.
+          before: テニスを
+          after: のが大好きです。
+          accept:
+            - text: する
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Living alone is hard. (use 住む)
+          before: 一人で
+          after: のはたいへんです。
+          accept:
+            - text: 住む
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: My little brother likes playing in the park.
+          before: 弟は公園で
+          after: のが好きです。
+          accept:
+            - text: 遊ぶ
+            - text: あそぶ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I like going to concerts.
+          answer:
+            text: コンサートに行くのが好きです。
+            tiles:
+              - surface: コンサート
+                base: コンサート
+                reading: コンサート
+                item: ja:word:コンサート:コンサート
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: の
+                base: の
+                reading: の
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 行きます
+              base: 行く
+              reading: いきます
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My grandfather likes watching baseball.
+          answer:
+            text: 祖父は野球を見るのが好きです。
+            tiles:
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 野球
+                base: 野球
+                reading: やきゅう
+                item: ja:word:野球:やきゅう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見る
+                base: 見る
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: の
+                base: の
+                reading: の
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 見て
+              base: 見る
+              reading: みて
+              item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Learning words is difficult.
+          answer:
+            text: 言葉を覚えるのは難しいです。
+            tiles:
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: を
+                base: を
+                reading: を
+              - surface: 覚える
+                base: 覚える
+                reading: おぼえる
+                item: ja:word:覚える:おぼえる
+              - surface: の
+                base: の
+                reading: の
+              - surface: は
+                base: は
+                reading: は
+              - surface: 難しい
+                base: 難しい
+                reading: むずかしい
+                item: ja:word:難しい:むずかしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 覚えて
+              base: 覚える
+              reading: おぼえて
+              item: ja:word:覚える:おぼえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My son is good at swimming.
+          answer:
+            text: 息子は泳ぐのが上手です。
+            tiles:
+              - surface: 息子
+                base: 息子
+                reading: むすこ
+                item: ja:word:息子:むすこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 泳ぐ
+                base: 泳ぐ
+                reading: およぐ
+                item: ja:word:泳ぐ:およぐ
+              - surface: の
+                base: の
+                reading: の
+              - surface: が
+                base: が
+                reading: が
+              - surface: 上手
+                base: 上手
+                reading: じょうず
+                item: ja:word:上手:じょうず
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I like taking walks in the morning.
+          answer:
+            text: 朝散歩するのが好きです。
+            tiles:
+              - surface: 朝
+                base: 朝
+                reading: あさ
+                item: ja:word:朝:あさ
+              - surface: 散歩する
+                base: 散歩
+                reading: さんぽする
+                item: ja:word:散歩:さんぽ
+              - surface: の
+                base: の
+                reading: の
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:hobbies:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:描く:かく
+      - ja:word:踊る:おどる
+      - ja:word:釣る:つる
+      - ja:word:楽しむ:たのしむ
+      - ja:word:大嫌い:だいきらい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 河
+              match: river
+              item: ja:word:河:かわ
+            - term: 犬
+              match: dog
+              item: ja:word:犬:いぬ
+            - term: 鳥
+              match: bird
+              item: ja:word:鳥:とり
+            - term: 池
+              match: pond
+              item: ja:word:池:いけ
+            - term: 猫
+              match: cat
+              item: ja:word:猫:ねこ
+  - key: ja-en:n4:hobbies:kanji-1
+    type: kanji
+    title: 'Kanji 同 族 妹 野 画'
+    status: published
+    items:
+      - ja:kanji:同
+      - ja:kanji:族
+      - ja:kanji:妹
+      - ja:kanji:野
+      - ja:kanji:画
+  - key: ja-en:n4:hobbies:koto-ga-dekiru
+    type: grammar
+    title: 'Can do'
+    status: published
+    items: [ja:grammar:koto-ga-dekiru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I can play the piano.”?
+          options:
+            - text: ピアノを弾くのできます。
+            - text: ピアノを弾いてことができます。
+            - text: ピアノを弾くことがあります。
+            - text: ピアノを弾くことができます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You can swim in this river.”?
+          options:
+            - text: この川で泳ぐことができません。
+            - text: この川が泳ぐことをできます。
+            - text: この川で泳ぐことができます。
+            - text: この川で泳ぎことができます。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My daughter cannot read kanji yet.”?
+          options:
+            - text: 娘はまだ漢字を読むことができました。
+            - text: 娘はまだ漢字を読むことができません。
+            - text: 娘はまだ漢字を読まないことができます。
+            - text: 娘はもう漢字を読むことができます。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この部屋では食べることができません。」mean?
+          options:
+            - text: You cannot eat in this room.
+            - text: I do not want to eat in this room.
+            - text: I did not eat in this room.
+            - text: Please eat in this room.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「祖母は柔道をすることができます。」mean?
+          options:
+            - text: My grandmother can do judo.
+            - text: My grandmother likes judo.
+            - text: My grandmother did judo.
+            - text: My grandmother wants to do judo.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「昨日は寝ることができませんでした。」mean?
+          options:
+            - text: I did not want to sleep yesterday.
+            - text: I cannot sleep today.
+            - text: I slept a lot yesterday.
+            - text: I could not sleep yesterday.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before ことができます?
+          options:
+            - text: 釣ります
+            - text: 釣って
+            - text: 釣る
+            - text: 釣った
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「泳ぐ＿ができます。」 Which word fits?
+          options:
+            - text: もの
+            - text: こと
+            - text: の
+            - text: とき
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same as「テニスができます」?
+          options:
+            - text: テニスが好きです
+            - text: テニスをすることができます
+            - text: テニスをしています
+            - text: テニスをしたいです
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A sign says you may take photos here. What do you tell a friend?
+          options:
+            - text: ここで写真を撮ることができます。
+            - text: ここで写真を撮ることができません。
+            - text: ここで写真を撮りました。
+            - text: ここで写真を撮ってはいけません。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I can speak English.
+          before: 英語を
+          after: ことができます。
+          accept:
+            - text: 話す
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You can borrow books here.
+          before: ここで本を
+          after: ことができます。
+          accept:
+            - text: 借りる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My little brother can draw well. (use 描く)
+          before: 弟は絵を
+          after: ことができます。
+          accept:
+            - text: 描く
+            - text: かく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I cannot dance.
+          before: 私は踊る
+          after: ができません。
+          accept:
+            - text: こと
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We could enjoy the trip.
+          before: 旅行を
+          after: ことができました。
+          accept:
+            - text: 楽しむ
+            - text: たのしむ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You can buy tickets at the station.
+          before: 駅で切符を買うことが
+          after: 。
+          accept:
+            - text: できます
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My friend can catch big fish.
+          before: 友達は大きい魚を
+          after: ことができます。
+          accept:
+            - text: 釣る
+            - text: つる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I could not call yesterday. (use できる)
+          before: 昨日は電話することが
+          after: 。
+          accept:
+            - text: できませんでした
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You can borrow a bicycle at this shop.
+          answer:
+            text: この店で自転車を借りることができます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 自転車
+                base: 自転車
+                reading: じてんしゃ
+                item: ja:word:自転車:じてんしゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 借りる
+                base: 借りる
+                reading: かりる
+                item: ja:word:借りる:かりる
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+          distractors:
+            - surface: 借りて
+              base: 借りる
+              reading: かりて
+              item: ja:word:借りる:かりる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I cannot sing well.
+          answer:
+            text: 上手に歌うことができません。
+            tiles:
+              - surface: 上手
+                base: 上手
+                reading: じょうず
+                item: ja:word:上手:じょうず
+              - surface: に
+                base: に
+                reading: に
+              - surface: 歌う
+                base: 歌う
+                reading: うたう
+                item: ja:word:歌う:うたう
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できません
+                base: できる
+                reading: できません
+                item: ja:word:できる:できる
+          distractors:
+            - surface: 歌って
+              base: 歌う
+              reading: うたって
+              item: ja:word:歌う:うたう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I can ride a bicycle.
+          answer:
+            text: 私は自転車に乗ることができます。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 自転車
+                base: 自転車
+                reading: じてんしゃ
+                item: ja:word:自転車:じてんしゃ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 乗る
+                base: 乗る
+                reading: のる
+                item: ja:word:乗る:のる
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+          distractors:
+            - surface: 乗って
+              base: 乗る
+              reading: のって
+              item: ja:word:乗る:のる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You cannot smoke here.
+          answer:
+            text: ここではたばこを吸うことができません。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: たばこ
+                base: たばこ
+                reading: たばこ
+                item: ja:word:たばこ:たばこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 吸う
+                base: 吸う
+                reading: すう
+                item: ja:word:吸う:すう
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できません
+                base: できる
+                reading: できません
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I can play the guitar and sing.
+          answer:
+            text: ギターを弾いて歌うことができます。
+            tiles:
+              - surface: ギター
+                base: ギター
+                reading: ギター
+                item: ja:word:ギター:ギター
+              - surface: を
+                base: を
+                reading: を
+              - surface: 弾いて
+                base: 弾く
+                reading: ひいて
+                item: ja:word:弾く:ひく
+              - surface: 歌う
+                base: 歌う
+                reading: うたう
+                item: ja:word:歌う:うたう
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:hobbies:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:hobbies:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夫
+              match: (my) husband
+              item: ja:word:夫:おっと
+            - term: 家内
+              match: my wife (humble)
+              item: ja:word:家内:かない
+            - term: お嬢さん
+              match: your daughter (polite)
+              item: ja:word:お嬢さん:おじょうさん
+            - term: 親
+              match: parent
+              item: ja:word:親:おや
+            - term: 御主人
+              match: your husband (polite)
+              item: ja:word:御主人:ごしゅじん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which word means “hobby”?
+          options:
+            - text: 興味
+            - text: 趣味
+            - text: 遊び
+            - text: 踊り
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is a sport?
+          options:
+            - text: 柔道
+            - text: 漫画
+            - text: ピアノ
+            - text: 趣味
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「音楽に興味がありますか。」mean?
+          options:
+            - text: Is the music interesting?
+            - text: Do you play music?
+            - text: Do you have music?
+            - text: Are you interested in music?
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「父は釣りが大好きですが、母は大嫌いです。」mean?
+          options:
+            - text: My mother loves fishing, but my father hates it.
+            - text: My parents both love fishing.
+            - text: My father loves fishing, but my mother hates it.
+            - text: My father hates fishing, but my mother likes it.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 赤ん坊
+              match: baby
+              item: ja:word:赤ん坊:あかんぼう
+            - term: 男性
+              match: man (polite)
+              item: ja:word:男性:だんせい
+            - term: 妻
+              match: (my) wife
+              item: ja:word:妻:つま
+            - term: 子
+              match: child, kid
+              item: ja:word:子:こ
+            - term: 女性
+              match: woman (polite)
+              item: ja:word:女性:じょせい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I like dancing.
+          before: 踊る
+          after: が好きです。
+          accept:
+            - text: の
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I can play baseball.
+          before: 野球をする
+          after: ができます。
+          accept:
+            - text: こと
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: We enjoyed the concert.
+          before: コンサートを
+          after: 。
+          accept:
+            - text: 楽しみました
+            - text: たのしみました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My hobby is drawing pictures. (use の)
+          answer:
+            text: 絵を描くのが好きです。
+            tiles:
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: を
+                base: を
+                reading: を
+              - surface: 描く
+                base: 描く
+                reading: かく
+                item: ja:word:描く:かく
+              - surface: の
+                base: の
+                reading: の
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 描いて
+              base: 描く
+              reading: かいて
+              item: ja:word:描く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 似る
+              match: to look like
+              item: ja:word:似る:にる
+            - term: 育つ
+              match: to grow up
+              item: ja:word:育つ:そだつ
+            - term: 少年
+              match: boy
+              item: ja:word:少年:しょうねん
+            - term: 育てる
+              match: to raise (a child)
+              item: ja:word:育てる:そだてる
+            - term: あかちゃん
+              match: baby (cute word)
+              item: ja:word:あかちゃん:あかちゃん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You can swim in this pool.
+          answer:
+            text: このプールで泳ぐことができます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: プール
+                base: プール
+                reading: プール
+                item: ja:word:プール:プール
+              - surface: で
+                base: で
+                reading: で
+              - surface: 泳ぐ
+                base: 泳ぐ
+                reading: およぐ
+                item: ja:word:泳ぐ:およぐ
+              - surface: こと
+                base: こと
+                reading: こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できます
+                base: できる
+                reading: できます
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “comic”?
+          answerLanguage: target
+          accept:
+            - text: 漫画
+            - text: まんが
+            - text: マンガ

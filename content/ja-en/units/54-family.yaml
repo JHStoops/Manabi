@@ -1,0 +1,1017 @@
+# N4 unit 2 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:family
+section: ja-en:n4-1
+title: 'My family'
+status: published
+lessons:
+  - key: ja-en:n4:family:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:夫:おっと
+      - ja:word:妻:つま
+      - ja:word:息子:むすこ
+      - ja:word:娘:むすめ
+      - ja:word:祖父:そふ
+      - ja:word:祖母:そぼ
+      - ja:word:親:おや
+  - key: ja-en:n4:family:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:家内:かない
+      - ja:word:御主人:ごしゅじん
+      - ja:word:お嬢さん:おじょうさん
+      - ja:word:赤ん坊:あかんぼう
+      - ja:word:あかちゃん:あかちゃん
+      - ja:word:子:こ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 弱い
+              match: weak
+              item: ja:word:弱い:よわい
+            - term: ありがとう
+              match: thank you
+              item: ja:word:ありがとう:ありがとう
+            - term: 細い
+              match: thin (round things)
+              item: ja:word:細い:ほそい
+            - term: ええ
+              match: yes
+              item: ja:word:ええ:ええ
+            - term: どうも
+              match: thanks, very (much)
+              item: ja:word:どうも:どうも
+  - key: ja-en:n4:family:relative-clause
+    type: grammar
+    title: 'Describing a noun with a sentence'
+    status: published
+    items: [ja:grammar:relative-clause]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a book that my father bought.”?
+          options:
+            - text: これは父が買った本です。
+            - text: これは父が買いました本です。
+            - text: これは父が買ったの本です。
+            - text: これは本が買った父です。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The person who is singing is my wife.”?
+          options:
+            - text: 歌っていますは妻です。
+            - text: 妻は歌っている人がいます。
+            - text: 歌っているの人は妻です。
+            - text: 歌っている人は妻です。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I want a house that has a garden.”?
+          options:
+            - text: 庭があります家が欲しいです。
+            - text: 家がある庭が欲しいです。
+            - text: 庭がある家が欲しいです。
+            - text: 庭がある家が欲しくないです。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「祖父が住んでいる町はとても静かです。」mean?
+          options:
+            - text: My grandfather lives quietly in the town.
+            - text: The town where my grandfather lives is very quiet.
+            - text: My grandfather likes quiet towns.
+            - text: The town where I live is near my grandfather.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「昨日来た人は息子の先生です。」mean?
+          options:
+            - text: My son's teacher will come tomorrow.
+            - text: The person who came yesterday is my son's teacher.
+            - text: My son came with the teacher yesterday.
+            - text: The teacher met my son yesterday.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「これは祖母が作ったお菓子です。」mean?
+          options:
+            - text: These are sweets that my grandmother made.
+            - text: My grandmother likes these sweets.
+            - text: I made these sweets for my grandmother.
+            - text: These are the sweets that Grandmother ate.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means “a person who does not smoke”?
+          options:
+            - text: たばこを吸いません人
+            - text: たばこを吸わないの人
+            - text: 人を吸わないたばこ
+            - text: たばこを吸わない人
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “the letter I wrote yesterday”?
+          options:
+            - text: 昨日の手紙を書いた
+            - text: 昨日書きました手紙
+            - text: 昨日書いた手紙
+            - text: 手紙が書いた昨日
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '「母＿作った料理」: which particle fits?'
+          options:
+            - text: は
+            - text: を
+            - text: が
+            - text: に
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In 「娘が読んでいる本は難しいです。」, what is difficult?
+          options:
+            - text: the daughter
+            - text: the book
+            - text: reading
+            - text: the school
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The person who teaches English is my wife. (use 教える)
+          before: 英語を
+          after: 人は妻です。
+          accept:
+            - text: 教える
+            - text: 教えている
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This is a photo I took last year.
+          before: これは去年
+          after: 写真です。
+          accept:
+            - text: 撮った
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The food that my mother makes is tasty.
+          before: 母
+          after: 作る料理はおいしいです。
+          accept:
+            - text: が
+            - text: の
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There are many people who do not have money.
+          before: お金が
+          after: 人もたくさんいます。
+          accept:
+            - text: ない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The shop I went to yesterday was cheap.
+          before: 昨日
+          after: 店は安かったです。
+          accept:
+            - text: 行った
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The person wearing red clothes is my daughter.
+          before: 赤い服を着ている
+          after: は娘です。
+          accept:
+            - text: 人
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Where is the book I was reading?
+          before: 私が
+          after: 本はどこですか。
+          accept:
+            - text: 読んでいた
+            - text: よんでいた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: A room with no windows is dark. (use ない)
+          before: 窓が
+          after: 部屋は暗いです。
+          accept:
+            - text: ない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The person sitting over there is my grandfather.
+          answer:
+            text: あそこに座っている人は祖父です。
+            tiles:
+              - surface: あそこ
+                base: あそこ
+                reading: あそこ
+                item: ja:word:あそこ:あそこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 座っている
+                base: 座る
+                reading: すわっている
+                item: ja:word:座る:すわる
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 座っています
+              base: 座る
+              reading: すわっています
+              item: ja:word:座る:すわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Where is the umbrella I bought yesterday?
+          answer:
+            text: 昨日買った傘はどこですか。
+            tiles:
+              - surface: 昨日
+                base: 昨日
+                reading: きのう
+                item: ja:word:昨日:きのう
+              - surface: 買った
+                base: 買う
+                reading: かった
+                item: ja:word:買う:かう
+              - surface: 傘
+                base: 傘
+                reading: かさ
+                item: ja:word:傘:かさ
+              - surface: は
+                base: は
+                reading: は
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: ですか
+                base: ですか
+                reading: ですか
+          distractors:
+            - surface: 買いました
+              base: 買う
+              reading: かいました
+              item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The friend I met at the station is an exchange student.
+          answer:
+            text: 駅で会った友達は留学生です。
+            tiles:
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: で
+                base: で
+                reading: で
+              - surface: 会った
+                base: 会う
+                reading: あった
+                item: ja:word:会う:あう
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 留学生
+                base: 留学生
+                reading: りゅうがくせい
+                item: ja:word:留学生:りゅうがくせい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 会います
+              base: 会う
+              reading: あいます
+              item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That is the company where my husband works.
+          answer:
+            text: あれは夫が働いている会社です。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 夫
+                base: 夫
+                reading: おっと
+                item: ja:word:夫:おっと
+              - surface: が
+                base: が
+                reading: が
+              - surface: 働いている
+                base: 働く
+                reading: はたらいている
+                item: ja:word:働く:はたらく
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Who is the person who opened the window?
+          answer:
+            text: 窓を開けた人は誰ですか。
+            tiles:
+              - surface: 窓
+                base: 窓
+                reading: まど
+                item: ja:word:窓:まど
+              - surface: を
+                base: を
+                reading: を
+              - surface: 開けた
+                base: 開ける
+                reading: あけた
+                item: ja:word:開ける:あける
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: ですか
+                base: ですか
+                reading: ですか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:family:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:男性:だんせい
+      - ja:word:女性:じょせい
+      - ja:word:少年:しょうねん
+      - ja:word:似る:にる
+      - ja:word:育てる:そだてる
+      - ja:word:育つ:そだつ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: このごろ
+              match: these days
+              item: ja:word:このごろ:このごろ
+            - term: 厚い
+              match: thick (book)
+              item: ja:word:厚い:あつい
+            - term: 強い
+              match: strong
+              item: ja:word:強い:つよい
+            - term: さっき
+              match: a moment ago
+              item: ja:word:さっき:さっき
+            - term: 薄い
+              match: thin (book)
+              item: ja:word:薄い:うすい
+  - key: ja-en:n4:family:kanji-1
+    type: kanji
+    title: 'Kanji 主 待 犬 家 赤'
+    status: published
+    items:
+      - ja:kanji:主
+      - ja:kanji:待
+      - ja:kanji:犬
+      - ja:kanji:家
+      - ja:kanji:赤
+  - key: ja-en:n4:family:to-iu-name
+    type: grammar
+    title: 'A ... called ...'
+    status: published
+    items: [ja:grammar:to-iu-name]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I live in a town called Nara.”?
+          options:
+            - text: ならと町に住んでいます。
+            - text: 町というならに住んでいます。
+            - text: ならをいう町に住んでいます。
+            - text: ならという町に住んでいます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know a movie called “Haru”?”?
+          options:
+            - text: 「はる」が映画を知っていますか。
+            - text: 映画という「はる」を知っていますか。
+            - text: 「はる」という映画を知っていますか。
+            - text: 「はる」は映画と知っていますか。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What is this flower called?”?
+          options:
+            - text: これはだれという花ですか。
+            - text: これは何という花ですか。
+            - text: これは花という何ですか。
+            - text: これは何をいう花ですか。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「たなかさんという女性から電話がありました。」mean?
+          options:
+            - text: There was a call from a woman called Tanaka.
+            - text: I called a woman named Tanaka.
+            - text: Tanaka said that a woman called.
+            - text: Tanaka is not a woman.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「妹は「もも」という猫が大好きです。」mean?
+          options:
+            - text: My little sister loves a cat called Momo.
+            - text: My little sister is called Momo.
+            - text: My cat loves my sister Momo.
+            - text: My little sister says she loves cats.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「あれは何という建物ですか。」mean?
+          options:
+            - text: What did he say about that building?
+            - text: Who built that building?
+            - text: Where is that building?
+            - text: What is that building called?
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 'In casual speech, 「たなかという人」 can become:'
+          options:
+            - text: たなかで人
+            - text: たなかは人
+            - text: たなかって人
+            - text: たなかを人
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: When do you say 「やまだという人」?
+          options:
+            - text: when Yamada is your wife
+            - text: when your listener may not know Yamada
+            - text: when you talk to Yamada
+            - text: when Yamada is famous to everyone
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “a book called ‘Kokoro’”?
+          options:
+            - text: 「こころ」の中の本
+            - text: 「こころ」という本
+            - text: 本という「こころ」
+            - text: 「こころ」を読む本
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「＿という店ですか。」 You want to know the shop's name. Which word fits?
+          options:
+            - text: 何
+            - text: だれ
+            - text: いつ
+            - text: どう
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: A boy called Ken came.
+          before: 「けん」と
+          after: 少年が来ました。
+          accept:
+            - text: いう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am reading a book called “Yuki”.
+          before: 「ゆき」
+          after: 本を読んでいます。
+          accept:
+            - text: という
+            - text: って
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What is this dish called?
+          before: これは
+          after: という料理ですか。
+          accept:
+            - text: 何
+            - text: なん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is a park called Midori.
+          before: みどり
+          after: 公園があります。
+          accept:
+            - text: という
+            - text: って
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you know the word “kawaii”?
+          before: 「かわいい」という
+          after: を知っていますか。
+          accept:
+            - text: 言葉
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I met someone called Sato at the bank.
+          before: 銀行でさとうさん
+          after: 人に会いました。
+          accept:
+            - text: という
+            - text: って
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: My son has a friend called Taro.
+          before: 息子にはたろうという
+          after: がいます。
+          accept:
+            - text: 友達
+            - text: 友だち
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: What was that restaurant called?
+          before: あのレストランは何
+          after: いいましたか。
+          accept:
+            - text: と
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I went to a coffee shop called “Sora”.
+          answer:
+            text: 「そら」という喫茶店へ行きました。
+            tiles:
+              - surface: 「そら」
+                base: 「そら」
+                reading: 「そら」
+              - surface: という
+                base: という
+                reading: という
+              - surface: 喫茶店
+                base: 喫茶店
+                reading: きっさてん
+                item: ja:word:喫茶店:きっさてん
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行きました
+                base: 行く
+                reading: いきました
+                item: ja:word:行く:いく
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Is there anyone called Suzuki here?
+          answer:
+            text: すずきさんという人はいますか。
+            tiles:
+              - surface: すずきさん
+                base: すずきさん
+                reading: すずきさん
+              - surface: という
+                base: という
+                reading: という
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: いますか
+                base: いる
+                reading: いますか
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I have a dog called Shiro.
+          answer:
+            text: 「しろ」という犬がいます。
+            tiles:
+              - surface: 「しろ」
+                base: 「しろ」
+                reading: 「しろ」
+              - surface: という
+                base: という
+                reading: という
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: が
+                base: が
+                reading: が
+              - surface: います
+                base: いる
+                reading: います
+          distractors:
+            - surface: あります
+              base: ある
+              reading: あります
+              item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I was born in a village called Aoki.
+          answer:
+            text: あおきという村で生まれました。
+            tiles:
+              - surface: あおき
+                base: あおい
+                reading: あおき
+                item: ja:word:青い:あおい
+              - surface: という
+                base: という
+                reading: という
+              - surface: 村
+                base: 村
+                reading: むら
+                item: ja:word:村:むら
+              - surface: で
+                base: で
+                reading: で
+              - surface: 生まれました
+                base: 生まれる
+                reading: うまれました
+                item: ja:word:生まれる:うまれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: What is that mountain called?
+          answer:
+            text: あれは何という山ですか。
+            tiles:
+              - surface: あれ
+                base: あれ
+                reading: あれ
+                item: ja:word:あれ:あれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なん
+                item: ja:word:何:なん
+              - surface: という
+                base: という
+                reading: という
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: ですか
+                base: ですか
+                reading: ですか
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:family:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:family:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 彼ら
+              match: they, them
+              item: ja:word:彼ら:かれら
+            - term: 君
+              match: you (casual)
+              item: ja:word:君:きみ
+            - term: うん
+              match: yeah
+              item: ja:word:うん:うん
+            - term: 僕
+              match: I, me (men, casual)
+              item: ja:word:僕:ぼく
+            - term: ちゃん
+              match: Dear (after a child's name)
+              item: ja:word:ちゃん:ちゃん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which word means your own wife?
+          options:
+            - text: お嬢さん
+            - text: 家内
+            - text: 御主人
+            - text: 祖母
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Someone asks about your teacher's husband. Which word is polite?
+          options:
+            - text: 御主人
+            - text: 夫
+            - text: 息子
+            - text: 少年
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「娘は父に似ています。」mean?
+          options:
+            - text: My daughter likes my father.
+            - text: My father likes my daughter.
+            - text: My daughter does not look like my father.
+            - text: My daughter looks like my father.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「赤ん坊が寝ている部屋は静かです。」mean?
+          options:
+            - text: The baby is quiet in the room.
+            - text: The baby sleeps in a big room.
+            - text: The room where the baby is sleeping is quiet.
+            - text: Please be quiet, the baby is sleeping.
+          correct: 2
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: That is the man I met yesterday.
+          before: あれは昨日
+          after: 男性です。
+          accept:
+            - text: 会った
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あ
+              match: ah, oh
+              item: ja:word:あ:あ
+            - term: 久しぶり
+              match: a long time since last time
+              item: ja:word:久しぶり:ひさしぶり
+            - term: 君
+              match: Mr. (after a boy's name)
+              item: ja:word:君:くん
+            - term: なるほど
+              match: I see, that makes sense
+              item: ja:word:なるほど:なるほど
+            - term: 最近
+              match: recently
+              item: ja:word:最近:さいきん
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My grandmother raised five children.
+          before: 祖母は子供を五人
+          after: 。
+          accept:
+            - text: 育てました
+            - text: そだてました
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: A person called Mori is here.
+          before: もりさんと
+          after: 人が来ています。
+          accept:
+            - text: いう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The child who is sitting there is my son.
+          answer:
+            text: そこに座っている子は息子です。
+            tiles:
+              - surface: そこ
+                base: そこ
+                reading: そこ
+                item: ja:word:そこ:そこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 座っている
+                base: 座る
+                reading: すわっている
+                item: ja:word:座る:すわる
+              - surface: 子
+                base: 子
+                reading: こ
+                item: ja:word:子:こ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 息子
+                base: 息子
+                reading: むすこ
+                item: ja:word:息子:むすこ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 座っています
+              base: 座る
+              reading: すわっています
+              item: ja:word:座る:すわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My wife was raised in this town.
+          answer:
+            text: 妻はこの町で育ちました。
+            tiles:
+              - surface: 妻
+                base: 妻
+                reading: つま
+                item: ja:word:妻:つま
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: で
+                base: で
+                reading: で
+              - surface: 育ちました
+                base: 育つ
+                reading: そだちました
+                item: ja:word:育つ:そだつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “parent”?
+          answerLanguage: target
+          accept:
+            - text: 親
+            - text: おや

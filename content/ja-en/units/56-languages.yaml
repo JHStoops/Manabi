@@ -1,0 +1,995 @@
+# N4 unit 4 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:languages
+section: ja-en:n4-1
+title: 'Learning languages'
+status: published
+lessons:
+  - key: ja-en:n4:languages:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:日本語:にほんご
+      - ja:word:フランス語:フランスご
+      - ja:word:文法:ぶんぽう
+      - ja:word:発音:はつおん
+      - ja:word:会話:かいわ
+      - ja:word:翻訳:ほんやく
+      - ja:word:字:じ
+  - key: ja-en:n4:languages:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:辞典:じてん
+      - ja:word:テキスト:テキスト
+      - ja:word:日記:にっき
+      - ja:word:答え:こたえ
+      - ja:word:予習:よしゅう
+      - ja:word:復習:ふくしゅう
+      - ja:word:簡単:かんたん
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: カレンダー
+              match: calendar
+              item: ja:word:カレンダー:カレンダー
+            - term: どの
+              match: which (thing)
+              item: ja:word:どの:どの
+            - term: ラジカセ
+              match: radio-cassette player
+              item: ja:word:ラジカセ:ラジカセ
+            - term: 自分
+              match: oneself
+              item: ja:word:自分:じぶん
+            - term: 本棚
+              match: bookshelf
+              item: ja:word:本棚:ほんだな
+  - key: ja-en:n4:languages:potential
+    type: grammar
+    title: 'The potential form'
+    status: published
+    items: [ja:grammar:potential]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I can speak French.”?
+          options:
+            - text: フランス語が話せます。
+            - text: フランス語が話します。
+            - text: フランス語が話されます。
+            - text: フランス語が話すます。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot eat meat.”?
+          options:
+            - text: 肉が食べません。
+            - text: 肉が食べられます。
+            - text: 肉が食べらません。
+            - text: 肉が食べられません。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Can you read this character?”?
+          options:
+            - text: この字が読みますか。
+            - text: この字が読まれますか。
+            - text: この字が読めますか。
+            - text: この字が読めましたか。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「明日は早く来られますか。」mean?
+          options:
+            - text: Will you come early tomorrow?
+            - text: Can you come early tomorrow?
+            - text: Did you come early?
+            - text: Please come early tomorrow.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「図書館で辞書が借りられます。」mean?
+          options:
+            - text: You must borrow a dictionary at the library.
+            - text: You can borrow a dictionary at the library.
+            - text: The library lost a dictionary.
+            - text: I borrowed a dictionary at the library.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「難しくて、答えが書けませんでした。」mean?
+          options:
+            - text: It was difficult, and I could not write the answer.
+            - text: It was difficult, but I wrote the answer.
+            - text: The answer was not difficult.
+            - text: I did not read the difficult answer.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the potential form of「泳ぐ」?
+          options:
+            - text: 泳がれる
+            - text: 泳ぎられる
+            - text: 泳ぐれる
+            - text: 泳げる
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the potential form of「見せる」?
+          options:
+            - text: 見せれられる
+            - text: 見せえる
+            - text: 見せられる
+            - text: 見せりる
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the potential form of「する」?
+          options:
+            - text: すられる
+            - text: しれる
+            - text: できる
+            - text: せる
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the potential form of「買う」?
+          options:
+            - text: 買われる
+            - text: 買える
+            - text: 買うれる
+            - text: 買いられる
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I can write my name in kanji. (use 書く)
+          before: 名前が漢字で
+          after: 。
+          accept:
+            - text: 書けます
+            - text: かけます
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She can play the piano. (use 弾く)
+          before: 彼女はピアノが
+          after: 。
+          accept:
+            - text: 弾けます
+            - text: ひけます
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I cannot get up early. (use 起きる)
+          before: 早く
+          after: 。
+          accept:
+            - text: 起きられません
+            - text: 起きれません
+            - text: おきられません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My son can already walk. (use 歩く)
+          before: 息子はもう
+          after: 。
+          accept:
+            - text: 歩けます
+            - text: あるけます
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I cannot go tomorrow. (use 行く)
+          before: 明日は
+          after: 。
+          accept:
+            - text: 行けません
+            - text: いけません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Can you play tennis?
+          before: テニス
+          after: できますか。
+          accept:
+            - text: が
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I could not buy the textbook. (use 買う)
+          before: テキストが
+          after: 。
+          accept:
+            - text: 買えませんでした
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I can speak with her in Japanese. (use 話す)
+          before: 彼女とは日本語で
+          after: 。
+          accept:
+            - text: 話せます
+            - text: はなせます
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I can sing a Japanese song.
+          answer:
+            text: 日本の歌が歌えます。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にほん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 歌えます
+                base: 歌える
+                reading: うたえます
+          distractors:
+            - surface: 歌います
+              base: 歌う
+              reading: うたいます
+              item: ja:word:歌う:うたう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I cannot remember the new words.
+          answer:
+            text: 新しい言葉が覚えられません。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: が
+                base: が
+                reading: が
+              - surface: 覚えられません
+                base: 覚える
+                reading: おぼえられません
+                item: ja:word:覚える:おぼえる
+          distractors:
+            - surface: 覚えません
+              base: 覚える
+              reading: おぼえません
+              item: ja:word:覚える:おぼえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Can you wait a little?
+          answer:
+            text: 少し待てますか。
+            tiles:
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: 待てますか
+                base: 待てる
+                reading: まてますか
+          distractors:
+            - surface: 待ちますか
+              base: 待つ
+              reading: まちますか
+              item: ja:word:待つ:まつ
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I can cook simple food.
+          answer:
+            text: 簡単な料理が作れます。
+            tiles:
+              - surface: 簡単
+                base: 簡単
+                reading: かんたん
+                item: ja:word:簡単:かんたん
+              - surface: な
+                base: な
+                reading: な
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 作れます
+                base: 作れる
+                reading: つくれます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You can study at home, too.
+          answer:
+            text: 家でも勉強できます。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: 勉強できます
+                base: 勉強できます
+                reading: べんきょうできます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:languages:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:説明:せつめい
+      - ja:word:間違える:まちがえる
+      - ja:word:間違う:まちがう
+      - ja:word:上がる:あがる
+      - ja:word:泳ぎ方:およぎかた
+      - ja:word:複雑:ふくざつ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しょうゆ
+              match: soy sauce
+              item: ja:word:しょうゆ:しょうゆ
+            - term: テープ
+              match: tape
+              item: ja:word:テープ:テープ
+            - term: フィルム
+              match: film
+              item: ja:word:フィルム:フィルム
+            - term: ラジオカセット
+              match: radio-cassette player
+              item: ja:word:ラジオカセット:ラジオカセット
+            - term: テープレコーダー
+              match: tape recorder
+              item: ja:word:テープレコーダー:テープレコーダー
+  - key: ja-en:n4:languages:kanji-1
+    type: kanji
+    title: 'Kanji 発 銀 姉 字 答'
+    status: published
+    items:
+      - ja:kanji:発
+      - ja:kanji:銀
+      - ja:kanji:姉
+      - ja:kanji:字
+      - ja:kanji:答
+  - key: ja-en:n4:languages:kata
+    type: grammar
+    title: 'How to do ...'
+    status: published
+    items: [ja:grammar:kata]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please teach me how to write this character.”?
+          options:
+            - text: この字を書く方を教えてください。
+            - text: この字の書く方を教えてください。
+            - text: この字が書いて方を教えてください。
+            - text: この字の書き方を教えてください。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not know how to use this.”?
+          options:
+            - text: これを使う方が分かりません。
+            - text: これは使ってが分かりません。
+            - text: これの使い方が分かりません。
+            - text: これの使い方が分かります。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The way he talks is interesting.”?
+          options:
+            - text: 彼の話す方はおもしろいです。
+            - text: 彼の話し方はおもしろいです。
+            - text: 彼は話し方おもしろいです。
+            - text: 彼の話はおもしろいです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「このお菓子の作り方を知っていますか。」mean?
+          options:
+            - text: Do you know how to make these sweets?
+            - text: Do you know who made these sweets?
+            - text: Do you want to make these sweets?
+            - text: Did you make these sweets?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「泳ぎ方を兄に習いました。」mean?
+          options:
+            - text: I learned how to swim from my older brother.
+            - text: I taught my older brother how to swim.
+            - text: My older brother swims well.
+            - text: I went swimming with my older brother.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「勉強のし方が悪いです。」mean?
+          options:
+            - text: Studying is bad.
+            - text: I am bad at studying.
+            - text: I do not like studying.
+            - text: The way of studying is bad.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you say “how to read” (読む)?
+          options:
+            - text: 読む方
+            - text: 読んで方
+            - text: 読み方
+            - text: 読め方
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say “how to eat” (食べる)?
+          options:
+            - text: 食べる方
+            - text: 食べ方
+            - text: 食べり方
+            - text: 食べて方
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '「漢字＿覚え方」: which particle fits?'
+          options:
+            - text: を
+            - text: の
+            - text: が
+            - text: に
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “how to clean” (掃除する)?
+          options:
+            - text: 掃除のし方
+            - text: 掃除をする人
+            - text: 掃除しる方
+            - text: 掃除の中
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please tell me how to go to the station. (use 行く)
+          before: 駅への
+          after: を教えてください。
+          accept:
+            - text: 行き方
+            - text: いき方
+            - text: 行きかた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The way to answer is simple. (use 答える)
+          before: 答え
+          after: は簡単です。
+          accept:
+            - text: 方
+            - text: かた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do you know how to put on these clothes? (use 着る)
+          before: この服の
+          after: を知っていますか。
+          accept:
+            - text: 着方
+            - text: 着かた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He walks fast. (his way of walking; use 歩く)
+          before: 彼は
+          after: が速いです。
+          accept:
+            - text: 歩き方
+            - text: あるき方
+            - text: 歩きかた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How do you read this word?
+          before: この言葉の
+          after: は何ですか。
+          accept:
+            - text: 読み方
+            - text: よみ方
+            - text: 読みかた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: How to use this camera is complicated.
+          before: このカメラ
+          after: 使い方は複雑です。
+          accept:
+            - text: の
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I will explain how to make it. (use 作る)
+          before: 作り
+          after: を説明します。
+          accept:
+            - text: 方
+            - text: かた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I learned how to take photos. (use 撮る)
+          before: 写真の
+          after: を習いました。
+          accept:
+            - text: 撮り方
+            - text: とり方
+            - text: 撮りかた
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please teach me how to make curry.
+          answer:
+            text: カレーの作り方を教えてください。
+            tiles:
+              - surface: カレー
+                base: カレー
+                reading: カレー
+                item: ja:word:カレー:カレー
+              - surface: の
+                base: の
+                reading: の
+              - surface: 作り方
+                base: 作り方
+                reading: つくりかた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: How do you use this dictionary?
+          answer:
+            text: この辞典の使い方は何ですか。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 辞典
+                base: 辞典
+                reading: じてん
+                item: ja:word:辞典:じてん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 使い方
+                base: 使い方
+                reading: つかいかた
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: ですか
+                base: ですか
+                reading: ですか
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The way she sings is good.
+          answer:
+            text: 彼女の歌い方はいいです。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 歌い方
+                base: 歌う
+                reading: うたいかた
+                item: ja:word:歌う:うたう
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 歌う
+              base: 歌う
+              reading: うたう
+              item: ja:word:歌う:うたう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I forgot how to write this kanji.
+          answer:
+            text: この漢字の書き方を忘れました。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 漢字
+                base: 漢字
+                reading: かんじ
+                item: ja:word:漢字:かんじ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 書き方
+                base: 書き方
+                reading: かきかた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 忘れました
+                base: 忘れる
+                reading: わすれました
+                item: ja:word:忘れる:わすれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I do not know how to study grammar.
+          answer:
+            text: 文法の勉強のし方が分かりません。
+            tiles:
+              - surface: 文法
+                base: 文法
+                reading: ぶんぽう
+                item: ja:word:文法:ぶんぽう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 勉強
+                base: 勉強
+                reading: べんきょう
+                item: ja:word:勉強:べんきょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: し方
+                base: する
+                reading: しかた
+                item: ja:word:する:する
+              - surface: が
+                base: が
+                reading: が
+              - surface: 分かりません
+                base: 分かる
+                reading: わかりません
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:languages:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:languages:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 趣味
+              match: hobby
+              item: ja:word:趣味:しゅみ
+            - term: 泳ぎ
+              match: swimming (native word)
+              item: ja:word:泳ぎ:およぎ
+            - term: 踊り
+              match: dance
+              item: ja:word:踊り:おどり
+            - term: 興味
+              match: interest (in something)
+              item: ja:word:興味:きょうみ
+            - term: 釣り
+              match: fishing
+              item: ja:word:釣り:つり
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You read the lesson before class. What is that?
+          options:
+            - text: 復習
+            - text: 予習
+            - text: 日記
+            - text: 翻訳
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word is the opposite of 簡単?
+          options:
+            - text: 複雑
+            - text: 元気
+            - text: 有名
+            - text: 便利
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「先生の説明は簡単でした。」mean?
+          options:
+            - text: The teacher's explanation was complicated.
+            - text: The teacher did not explain.
+            - text: The teacher's answer is wrong.
+            - text: The teacher's explanation was simple.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「昨日習った文法を復習します。」mean?
+          options:
+            - text: I will teach the grammar tomorrow.
+            - text: I prepared the grammar yesterday.
+            - text: I will review the grammar I learned yesterday.
+            - text: I forgot the grammar I learned yesterday.
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 漫画
+              match: comic, manga
+              item: ja:word:漫画:まんが
+            - term: 水泳
+              match: swimming (as a sport)
+              item: ja:word:水泳:すいえい
+            - term: 遊び
+              match: play, a game
+              item: ja:word:遊び:あそび
+            - term: 野球
+              match: baseball
+              item: ja:word:野球:やきゅう
+            - term: 柔道
+              match: judo
+              item: ja:word:柔道:じゅうどう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I can speak Japanese a little. (use 話す)
+          before: 日本語が少し
+          after: 。
+          accept:
+            - text: 話せます
+            - text: はなせます
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Please tell me how to read this character. (use 読む)
+          before: この字の
+          after: を教えてください。
+          accept:
+            - text: 読み方
+            - text: よみ方
+            - text: 読みかた
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I wrote the wrong answer. (use 間違える)
+          before: 答えを
+          after: 。
+          accept:
+            - text: 間違えました
+            - text: まちがえました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I write in my diary every night.
+          answer:
+            text: 毎晩日記を書きます。
+            tiles:
+              - surface: 毎晩
+                base: 毎晩
+                reading: まいばん
+                item: ja:word:毎晩:まいばん
+              - surface: 日記
+                base: 日記
+                reading: にっき
+                item: ja:word:日記:にっき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書きます
+                base: 書く
+                reading: かきます
+                item: ja:word:書く:かく
+          distractors:
+            - surface: 読みます
+              base: 読む
+              reading: よみます
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大嫌い
+              match: to hate, hated
+              item: ja:word:大嫌い:だいきらい
+            - term: 砂糖
+              match: sugar
+              item: ja:word:砂糖:さとう
+            - term: 楽しむ
+              match: to enjoy
+              item: ja:word:楽しむ:たのしむ
+            - term: そば
+              match: soba noodles
+              item: ja:word:そば:そば
+            - term: コンサート
+              match: concert
+              item: ja:word:コンサート:コンサート
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot understand this conversation yet.
+          answer:
+            text: この会話はまだ分かりません。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 会話
+                base: 会話
+                reading: かいわ
+                item: ja:word:会話:かいわ
+              - surface: は
+                base: は
+                reading: は
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: 分かりません
+                base: 分かる
+                reading: わかりません
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “grammar”?
+          answerLanguage: target
+          accept:
+            - text: 文法
+            - text: ぶんぽう
