@@ -1,0 +1,1109 @@
+# N3 unit 28 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:post-and-phone
+section: ja-en:n3-2
+title: Any messages?
+status: published
+lessons:
+  - key: ja-en:n3:post-and-phone:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:郵便:ゆうびん
+      - ja:word:小包:こづつみ
+      - ja:word:便:びん
+      - ja:word:配達:はいたつ
+      - ja:word:届く:とどく
+      - ja:word:受け取る:うけとる
+      - ja:word:便り:たより
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 企業
+              match: company, enterprise
+              item: ja:word:企業:きぎょう
+            - term: 商売
+              match: trade, business
+              item: ja:word:商売:しょうばい
+            - term: 商人
+              match: merchant
+              item: ja:word:商人:しょうにん
+            - term: 経営
+              match: running a business
+              item: ja:word:経営:けいえい
+            - term: 利益
+              match: profit
+              item: ja:word:利益:りえき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 支店
+              match: branch office
+              item: ja:word:支店:してん
+            - term: 会員
+              match: member
+              item: ja:word:会員:かいいん
+            - term: 組合
+              match: union
+              item: ja:word:組合:くみあい
+            - term: 破産
+              match: bankruptcy
+              item: ja:word:破産:はさん
+            - term: 借金
+              match: debt
+              item: ja:word:借金:しゃっきん
+  - key: ja-en:n3:post-and-phone:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:メール:メール
+      - ja:word:通信:つうしん
+      - ja:word:以来:いらい
+      - ja:word:知らせ:しらせ
+      - ja:word:直接:ちょくせつ
+      - ja:word:じかに:じかに
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 損
+              match: loss
+              item: ja:word:損:そん
+            - term: 損害
+              match: damage
+              item: ja:word:損害:そんがい
+            - term: 扱う
+              match: to handle
+              item: ja:word:扱う:あつかう
+            - term: 輸出
+              match: export
+              item: ja:word:輸出:ゆしゅつ
+            - term: 輸入
+              match: import
+              item: ja:word:輸入:ゆにゅう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 景気
+              match: business conditions
+              item: ja:word:景気:けいき
+            - term: 保証
+              match: guarantee
+              item: ja:word:保証:ほしょう
+            - term: 議論
+              match: discussion, argument
+              item: ja:word:議論:ぎろん
+            - term: 提案
+              match: proposal
+              item: ja:word:提案:ていあん
+            - term: 案
+              match: idea, plan
+              item: ja:word:案:あん
+  - key: ja-en:n3:post-and-phone:te-irai
+    type: grammar
+    title: 'Ever since: て以来'
+    status: published
+    items:
+      - ja:grammar:te-irai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Since I got married, I have lived here.”?
+          options:
+            - text: 結婚した以来、ここに住んでいます。
+            - text: 結婚する以来、ここに住んでいます。
+            - text: 結婚し以来、ここに住んでいます。
+            - text: 結婚して以来、ここに住んでいます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Since last year I have not seen him.”?
+          options:
+            - text: 去年以来、彼に会っていません。
+            - text: 去年の以来、彼に会っていません。
+            - text: 去年に以来、彼に会っていません。
+            - text: 去年て以来、彼に会っていません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Since I came to Japan, I have had no meat.”?
+          options:
+            - text: 日本に来て以来、肉を食べていません。
+            - text: 日本に来た以来、肉を食べていません。
+            - text: 日本に来る以来、肉を食べていません。
+            - text: 日本に来以来、肉を食べていません。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「卒業して以来、先生に会っていません。」mean?
+          options:
+            - text: I have not seen my teacher since I graduated.
+            - text: I saw my teacher when I graduated.
+            - text: I graduated without a teacher.
+            - text: I will see my teacher after I graduate.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「あの日以来、彼女は笑いません。」mean?
+          options:
+            - text: Since that day she has not smiled.
+            - text: She smiled only on that day.
+            - text: She did not smile on that day.
+            - text: She will smile one day.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「病気になって以来、お酒を飲んでいません。」mean?
+          options:
+            - text: I became ill because I drank.
+            - text: I drank when I was ill.
+            - text: I will drink when I am well.
+            - text: I have not drunk alcohol since I became ill.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which ending fits て以来?
+          options:
+            - text: 〜てください
+            - text: 〜ましょう
+            - text: 〜ています
+            - text: 〜なさい
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before 以来?
+          options:
+            - text: 食べた
+            - text: 食べる
+            - text: 食べて
+            - text: 食べ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does て以来 say?
+          options:
+            - text: Something ended then.
+            - text: Something has gone on from then till now.
+            - text: Something will start soon.
+            - text: Something happened once.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one can you NOT say?
+          options:
+            - text: 入院して以来、会社を休んでいます。
+            - text: 朝起きて以来、顔を洗いました。
+            - text: 生まれて以来、この町に住んでいます。
+            - text: 引っ越して以来、電話がありません。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Since I met her, I think of her every day. (use 会う)
+          before: 彼女に
+          after: 以来、毎日彼女のことを考えています。
+          accept:
+            - text: 会って
+            - text: あって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Since I moved, I have been busy.
+          before: 引っ越して
+          after: 、忙しいです。
+          accept:
+            - text: 以来
+            - text: いらい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Since he entered the company, he has never been absent. (use 入る)
+          before: 会社に
+          after: 以来、一度も休んでいません。
+          accept:
+            - text: 入って
+            - text: はいって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I have lived in this town since I was born. (use 生まれる)
+          before: ''
+          after: 以来、この町に住んでいます。
+          accept:
+            - text: 生まれて
+            - text: うまれて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There has been no letter since spring.
+          before: 春
+          after: 、手紙が来ていません。
+          accept:
+            - text: 以来
+            - text: いらい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Since I quit smoking, I have been well. (use やめる)
+          before: たばこを
+          after: 以来、元気です。
+          accept:
+            - text: やめて
+            - text: 止めて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Since the accident, he has not driven.
+          before: 事故
+          after: 、彼は運転していません。
+          accept:
+            - text: 以来
+            - text: いらい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Since our child was born, we have not gone out.
+          before: 子供が生まれて
+          after: 、出かけていません。
+          accept:
+            - text: 以来
+            - text: いらい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Since I came here, I have made many friends.
+          answer:
+            text: ここに来て以来友達がたくさんできました。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: 以来
+                base: 以来
+                reading: いらい
+                item: ja:word:以来:いらい
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: できました
+                base: できる
+                reading: できました
+                item: ja:word:できる:できる
+          distractors:
+            - surface: 来た
+              base: 来る
+              reading: きた
+              item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have been ill since last week.
+          answer:
+            text: 先週以来ずっと病気です。
+            tiles:
+              - surface: 先週
+                base: 先週
+                reading: せんしゅう
+                item: ja:word:先週:せんしゅう
+              - surface: 以来
+                base: 以来
+                reading: いらい
+                item: ja:word:以来:いらい
+              - surface: ずっと
+                base: ずっと
+                reading: ずっと
+                item: ja:word:ずっと:ずっと
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Since I read that book, I like history.
+          answer:
+            text: その本を読んで以来歴史が好きです。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: 以来
+                base: 以来
+                reading: いらい
+                item: ja:word:以来:いらい
+              - surface: 歴史
+                base: 歴史
+                reading: れきし
+                item: ja:word:歴史:れきし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 読む
+              base: 読む
+              reading: よむ
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Since my dog died, I have been sad.
+          answer:
+            text: 犬が死んで以来ずっと悲しいです。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 死んで
+                base: 死ぬ
+                reading: しんで
+                item: ja:word:死ぬ:しぬ
+              - surface: 以来
+                base: 以来
+                reading: いらい
+                item: ja:word:以来:いらい
+              - surface: ずっと
+                base: ずっと
+                reading: ずっと
+                item: ja:word:ずっと:ずっと
+              - surface: 悲しい
+                base: 悲しい
+                reading: かなしい
+                item: ja:word:悲しい:かなしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I have not met him since the wedding.
+          answer:
+            text: 結婚以来彼に会っていません。
+            tiles:
+              - surface: 結婚
+                base: 結婚
+                reading: けっこん
+                item: ja:word:結婚:けっこん
+              - surface: 以来
+                base: 以来
+                reading: いらい
+                item: ja:word:以来:いらい
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会っていません
+                base: 会う
+                reading: あっていません
+                item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n3:post-and-phone:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:注文:ちゅうもん
+      - ja:word:訪問:ほうもん
+      - ja:word:伺う:うかがう
+      - ja:word:メモ:メモ
+      - ja:word:ケース:ケース
+      - ja:word:本人:ほんにん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 需要
+              match: demand
+              item: ja:word:需要:じゅよう
+            - term: 供給
+              match: supply
+              item: ja:word:供給:きょうきゅう
+            - term: 消費
+              match: consumption
+              item: ja:word:消費:しょうひ
+            - term: 製品
+              match: product
+              item: ja:word:製品:せいひん
+            - term: 製造
+              match: manufacturing
+              item: ja:word:製造:せいぞう
+  - key: ja-en:n3:post-and-phone:kanji-1
+    type: kanji
+    title: Kanji 庭 受 訪 便 取
+    status: published
+    items:
+      - ja:kanji:庭
+      - ja:kanji:受
+      - ja:kanji:訪
+      - ja:kanji:便
+      - ja:kanji:取
+  - key: ja-en:n3:post-and-phone:toori
+    type: grammar
+    title: 'As expected, as planned: どおり'
+    status: published
+    items:
+      - ja:grammar:toori
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Everything went as planned.”?
+          options:
+            - text: 計画どおりに終わりました。
+            - text: 計画のどおりに終わりました。
+            - text: 計画をどおりに終わりました。
+            - text: 計画だどおりに終わりました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It was as the forecast said.”?
+          options:
+            - text: 予報のどおりでした。
+            - text: 予報などおりでした。
+            - text: 予報どおりでした。
+            - text: 予報でどおりでした。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He came at seven as promised.”?
+          options:
+            - text: 彼は約束をどおり七時に来ました。
+            - text: 彼は約束がどおり七時に来ました。
+            - text: 彼は約束どおり七時に来ました。
+            - text: 彼は約束にどおり七時に来ました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「いつもどおりに起きました。」mean?
+          options:
+            - text: I always get up late.
+            - text: I got up on the street.
+            - text: I got up as usual.
+            - text: I did not get up as usual.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「電車は時間どおりに着きました。」mean?
+          options:
+            - text: The train arrived after an hour.
+            - text: The train passed the street.
+            - text: The train arrived on time.
+            - text: The train took a long time.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「すべて予定どおりです。」mean?
+          options:
+            - text: Everything is as planned.
+            - text: All the plans were changed.
+            - text: There is no plan.
+            - text: The plan is on this street.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the difference between 計画のとおり and 計画どおり?
+          options:
+            - text: どおり means “street”.
+            - text: They mean opposite things.
+            - text: の is not used before どおり.
+            - text: 計画どおり is a question.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What kind of word goes right before どおり?
+          options:
+            - text: a verb in the た-form
+            - text: a noun
+            - text: an adjective
+            - text: a particle
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You are asked if anything changed. Nothing did. What do you say?
+          options:
+            - text: いつものどおりがです。
+            - text: いつもだけです。
+            - text: いつもどおりです。
+            - text: いつもまでです。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「注文＿の製品が届きました。」
+          options:
+            - text: だらけ
+            - text: がち
+            - text: っぽい
+            - text: どおり
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The work ended as planned.
+          before: 仕事は予定
+          after: 終わりました。
+          accept:
+            - text: どおりに
+            - text: どおり
+            - text: 通りに
+            - text: 通り
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please come at the usual time.
+          before: いつも
+          after: の時間に来てください。
+          accept:
+            - text: どおり
+            - text: 通り
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is just as I ordered.
+          before: 注文
+          after: です。
+          accept:
+            - text: どおり
+            - text: 通り
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He paid back the money as promised.
+          before: 彼は約束
+          after: お金を返しました。
+          accept:
+            - text: どおり
+            - text: どおりに
+            - text: 通り
+            - text: 通りに
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The weather was as in the forecast.
+          before: 天気は予報
+          after: でした。
+          accept:
+            - text: どおり
+            - text: 通り
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The meeting began on time.
+          before: 会議は時間
+          after: 始まりました。
+          accept:
+            - text: どおりに
+            - text: どおり
+            - text: 通りに
+            - text: 通り
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I made it according to the teacher's instructions. (guidance)
+          before: 先生の指導
+          after: 作りました。
+          accept:
+            - text: どおりに
+            - text: どおり
+            - text: 通りに
+            - text: 通り
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The trip was as planned.
+          before: 旅行は計画
+          after: でした。
+          accept:
+            - text: どおり
+            - text: 通り
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The bus came on time.
+          answer:
+            text: バスは時間どおりに来ました。
+            tiles:
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: は
+                base: は
+                reading: は
+              - surface: 時間どおり
+                base: 時間どおり
+                reading: じかんどおり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来ました
+                base: 来る
+                reading: きました
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Everything is as usual.
+          answer:
+            text: 全部いつもどおりです。
+            tiles:
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: いつもどおり
+                base: いつもどおり
+                reading: いつもどおり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: いつもより
+              base: いつもより
+              reading: いつもより
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We left as planned.
+          answer:
+            text: 予定どおりに出発しました。
+            tiles:
+              - surface: 予定どおり
+                base: 予定どおり
+                reading: よていどおり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 出発しました
+                base: 出発する
+                reading: しゅっぱつしました
+                item: ja:word:出発:しゅっぱつ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The parcel arrived as promised.
+          answer:
+            text: 小包は約束どおりに届きました。
+            tiles:
+              - surface: 小包
+                base: 小包
+                reading: こづつみ
+                item: ja:word:小包:こづつみ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 約束どおり
+                base: 約束どおり
+                reading: やくそくどおり
+              - surface: に
+                base: に
+                reading: に
+              - surface: 届きました
+                base: 届く
+                reading: とどきました
+                item: ja:word:届く:とどく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please do it according to the plan.
+          answer:
+            text: 計画どおりにしてください。
+            tiles:
+              - surface: 計画どおり
+                base: 計画どおり
+                reading: けいかくどおり
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n3:post-and-phone:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:post-and-phone:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 都会
+              match: the city
+              item: ja:word:都会:とかい
+            - term: 都市
+              match: city (formal)
+              item: ja:word:都市:とし
+            - term: 首都
+              match: capital city
+              item: ja:word:首都:しゅと
+            - term: 街
+              match: town, streets
+              item: ja:word:街:まち
+            - term: 中心
+              match: center
+              item: ja:word:中心:ちゅうしん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does the postman bring?
+          options:
+            - text: 本人
+            - text: 訪問
+            - text: 小包
+            - text: 通信
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「荷物が届きました。」mean?
+          options:
+            - text: I sent the package.
+            - text: I lost the package.
+            - text: The package is heavy.
+            - text: The package arrived.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中央
+              match: the middle
+              item: ja:word:中央:ちゅうおう
+            - term: 地区
+              match: district
+              item: ja:word:地区:ちく
+            - term: センター
+              match: center (facility)
+              item: ja:word:センター:センター
+            - term: 地下
+              match: underground
+              item: ja:word:地下:ちか
+            - term: 建築
+              match: architecture
+              item: ja:word:建築:けんちく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「直接、本人に聞いてください。」mean?
+          options:
+            - text: Please ask the person directly.
+            - text: Please ask someone else.
+            - text: Please ask by letter.
+            - text: Please ask me later.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There has been no news since he left. (use 出る)
+          before: 彼が町を
+          after: 以来、便りがありません。
+          accept:
+            - text: 出て
+            - text: でて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 建設
+              match: construction
+              item: ja:word:建設:けんせつ
+            - term: 塔
+              match: tower
+              item: ja:word:塔:とう
+            - term: 城
+              match: castle
+              item: ja:word:城:しろ
+            - term: 市場
+              match: market
+              item: ja:word:市場:いちば
+            - term: 博物館
+              match: museum
+              item: ja:word:博物館:はくぶつかん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The order came as I had asked.
+          before: 注文
+          after: 、小包が届きました。
+          accept:
+            - text: どおり
+            - text: どおりに
+            - text: 通り
+            - text: 通りに
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which one is the humble way to say 行く or 聞く?
+          options:
+            - text: 伺う
+            - text: 届く
+            - text: 受け取る
+            - text: 配達する
+          correct: 0
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 劇場
+              match: theater
+              item: ja:word:劇場:げきじょう
+            - term: トンネル
+              match: tunnel
+              item: ja:word:トンネル:トンネル
+            - term: 通り過ぎる
+              match: to go past
+              item: ja:word:通り過ぎる:とおりすぎる
+            - term: 迷子
+              match: lost child
+              item: ja:word:迷子:まいご
+            - term: 地
+              match: ground, land
+              item: ja:word:地:ち
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What do you write so that you do not forget?
+          options:
+            - text: ケース
+            - text: 郵便
+            - text: 航空
+            - text: メモ
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I received your email.
+          answer:
+            text: あなたのメールを受け取りました。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: メール
+                base: メール
+                reading: めーる
+                item: ja:word:メール:メール
+              - surface: を
+                base: を
+                reading: を
+              - surface: 受け取りました
+                base: 受け取る
+                reading: うけとりました
+                item: ja:word:受け取る:うけとる
+          distractors:
+            - surface: 知らせ
+              base: 知らせ
+              reading: しらせ
+              item: ja:word:知らせ:しらせ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 穴
+              match: hole
+              item: ja:word:穴:あな
+            - term: 人込み
+              match: crowd
+              item: ja:word:人込み:ひとごみ
+            - term: 鉄道
+              match: railway
+              item: ja:word:鉄道:てつどう
+            - term: ホーム
+              match: platform
+              item: ja:word:ホーム:ホーム
+            - term: 乗客
+              match: passenger
+              item: ja:word:乗客:じょうきゃく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I ordered a coffee.
+          answer:
+            text: コーヒーを注文しました。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: こーひー
+                item: ja:word:コーヒー:コーヒー
+              - surface: を
+                base: を
+                reading: を
+              - surface: 注文しました
+                base: 注文する
+                reading: ちゅうもんしました
+                item: ja:word:注文:ちゅうもん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “mail (post)”?
+          answerLanguage: target
+          accept:
+            - text: 郵便
+            - text: ゆうびん

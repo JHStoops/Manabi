@@ -1,0 +1,1508 @@
+# N3 unit 19 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:exams
+section: ja-en:n3-2
+title: Pass or fail
+status: published
+lessons:
+  - key: ja-en:n3:exams:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:合格:ごうかく
+      - ja:word:答案:とうあん
+      - ja:word:解く:とく
+      - ja:word:解ける:とける
+      - ja:word:問い:とい
+      - ja:word:数字:すうじ
+      - ja:word:計算:けいさん
+      - ja:word:集中:しゅうちゅう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: うさぎ
+              match: rabbit
+              item: ja:word:うさぎ:うさぎ
+            - term: さる
+              match: monkey
+              item: ja:word:さる:さる
+            - term: ねずみ
+              match: mouse, rat
+              item: ja:word:ねずみ:ねずみ
+            - term: 虎
+              match: tiger
+              item: ja:word:虎:とら
+            - term: 象
+              match: elephant
+              item: ja:word:象:ぞう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: うなる
+              match: to growl, groan
+              item: ja:word:うなる:うなる
+            - term: 鎖
+              match: chain
+              item: ja:word:鎖:くさり
+            - term: 放す
+              match: to set free
+              item: ja:word:放す:はなす
+            - term: 離す
+              match: to separate, let go of
+              item: ja:word:離す:はなす
+            - term: 桜
+              match: cherry tree, blossom
+              item: ja:word:桜:さくら
+  - key: ja-en:n3:exams:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:努力:どりょく
+      - ja:word:進学:しんがく
+      - ja:word:留学:りゅうがく
+      - ja:word:専攻:せんこう
+      - ja:word:奨学金:しょうがくきん
+      - ja:word:上達:じょうたつ
+      - ja:word:たとえ:たとえ
+      - ja:word:ミス:ミス
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 牛
+              match: cow
+              item: ja:word:牛:うし
+            - term: 生き物
+              match: living thing
+              item: ja:word:生き物:いきもの
+            - term: 追う
+              match: to chase
+              item: ja:word:追う:おう
+            - term: 巣
+              match: nest
+              item: ja:word:巣:す
+            - term: 餌
+              match: animal food, bait
+              item: ja:word:餌:えさ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 稲
+              match: rice plant
+              item: ja:word:稲:いね
+            - term: 狂う
+              match: to go mad, go wrong
+              item: ja:word:狂う:くるう
+            - term: 気温
+              match: air temperature
+              item: ja:word:気温:きおん
+            - term: 気候
+              match: climate
+              item: ja:word:気候:きこう
+            - term: 天候
+              match: weather (formal)
+              item: ja:word:天候:てんこう
+  - key: ja-en:n3:exams:tatoe-temo
+    type: grammar
+    title: 'Even if: たとえ～ても'
+    status: published
+    items:
+      - ja:grammar:tatoe-temo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it rains, I will go.”?
+          options:
+            - text: たとえ雨が降ったら、行きます。
+            - text: たとえ雨が降るので、行きます。
+            - text: たとえ雨が降っては、行きます。
+            - text: たとえ雨が降っても、行きます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it is expensive, I want it.”?
+          options:
+            - text: たとえ高いので、ほしいです。
+            - text: たとえ高いでも、ほしいです。
+            - text: たとえ高ければ、ほしいです。
+            - text: たとえ高くても、ほしいです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if you are a child, you must pay.”?
+          options:
+            - text: たとえ子供ても、お金を払わなければなりません。
+            - text: たとえ子供なら、お金を払わなければなりません。
+            - text: たとえ子供くても、お金を払わなければなりません。
+            - text: たとえ子供でも、お金を払わなければなりません。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「たとえ失敗しても、またやります。」mean?
+          options:
+            - text: If I fail, I will not do it again.
+            - text: Even if I fail, I will do it again.
+            - text: I failed because I did it again.
+            - text: I will do it so that I do not fail.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「たとえ誰が反対しても、私は行きます。」mean?
+          options:
+            - text: I will not go because someone is against it.
+            - text: If someone is against it, I will ask.
+            - text: No matter who is against it, I will go.
+            - text: Who is against my going?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「たとえ忙しくても、朝ご飯は食べるべきです。」mean?
+          options:
+            - text: Even if you are busy, you should eat breakfast.
+            - text: If you are busy, you need not eat breakfast.
+            - text: You are busy because you eat breakfast.
+            - text: You should be busy after breakfast.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes with たとえ?
+          options:
+            - text: ても
+            - text: たら
+            - text: から
+            - text: ので
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where does たとえ go?
+          options:
+            - text: at the end of the sentence
+            - text: after ても
+            - text: after the verb of the main part
+            - text: before the “even if” part
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does たとえ do?
+          options:
+            - text: It makes “even if” stronger.
+            - text: It turns the sentence into a question.
+            - text: It makes the sentence polite.
+            - text: It gives an example.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「たとえ＿、最後までやります。」 Which one fits?
+          options:
+            - text: 難しいから
+            - text: 難しくても
+            - text: 難しければ
+            - text: 難しいので
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if it is a joke, do not say that.
+          before: たとえ冗談
+          after: 、そんなことを言わないで。
+          accept:
+            - text: でも
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if he comes, I will not meet him. (use 来る)
+          before: たとえ彼が
+          after: 、会いません。
+          accept:
+            - text: 来ても
+            - text: きても
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even if I have no money, I am happy. (use ない)
+          before: たとえお金が
+          after: 、幸せです。
+          accept:
+            - text: なくても
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even if it is cold, he swims. (use 寒い)
+          before: たとえ
+          after: 、彼は泳ぎます。
+          accept:
+            - text: 寒くても
+            - text: さむくても
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even if you hurry, you will be late. (use 急ぐ)
+          before: たとえ
+          after: 、間に合いません。
+          accept:
+            - text: 急いでも
+            - text: いそいでも
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if I say so, nobody will believe it. (use 言う)
+          before: たとえ私がそう
+          after: 、誰も信じません。
+          accept:
+            - text: 言っても
+            - text: いっても
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even if it is far, I will walk.
+          before: ''
+          after: 遠くても、歩いて行きます。
+          accept:
+            - text: たとえ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if I become ill, I will work. (use なる)
+          before: たとえ病気に
+          after: 、働きます。
+          accept:
+            - text: なっても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if it snows, there is school.
+          answer:
+            text: たとえ雪が降っても学校があります。
+            tiles:
+              - surface: たとえ
+                base: たとえ
+                reading: たとえ
+                item: ja:word:たとえ:たとえ
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降って
+                base: 降る
+                reading: ふって
+                item: ja:word:降る:ふる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: 降ったら
+              base: 降る
+              reading: ふったら
+              item: ja:word:降る:ふる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even if it is small, I want a house.
+          answer:
+            text: たとえ小さくても家がほしいです。
+            tiles:
+              - surface: たとえ
+                base: たとえ
+                reading: たとえ
+                item: ja:word:たとえ:たとえ
+              - surface: 小さくて
+                base: 小さい
+                reading: ちいさくて
+                item: ja:word:小さい:ちいさい
+              - surface: も
+                base: も
+                reading: も
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 小さい
+              base: 小さい
+              reading: ちいさい
+              item: ja:word:小さい:ちいさい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even if you laugh, I will do it.
+          answer:
+            text: たとえあなたが笑っても私はやります。
+            tiles:
+              - surface: たとえ
+                base: たとえ
+                reading: たとえ
+                item: ja:word:たとえ:たとえ
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: が
+                base: が
+                reading: が
+              - surface: 笑って
+                base: 笑う
+                reading: わらって
+                item: ja:word:笑う:わらう
+              - surface: も
+                base: も
+                reading: も
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: やります
+                base: やる
+                reading: やります
+                item: ja:word:やる:やる
+          distractors:
+            - surface: 笑うから
+              base: 笑う
+              reading: わらうから
+              item: ja:word:笑う:わらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if I am tired, I study.
+          answer:
+            text: たとえ疲れていても勉強します。
+            tiles:
+              - surface: たとえ
+                base: たとえ
+                reading: たとえ
+                item: ja:word:たとえ:たとえ
+              - surface: 疲れていて
+                base: 疲れる
+                reading: つかれていて
+                item: ja:word:疲れる:つかれる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 勉強します
+                base: 勉強する
+                reading: べんきょうします
+                item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even if it is Sunday, he works.
+          answer:
+            text: たとえ日曜日でも彼は働きます。
+            tiles:
+              - surface: たとえ
+                base: たとえ
+                reading: たとえ
+                item: ja:word:たとえ:たとえ
+              - surface: 日曜日
+                base: 日曜日
+                reading: にちようび
+                item: ja:word:日曜日:にちようび
+              - surface: でも
+                base: でも
+                reading: でも
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 働きます
+                base: 働く
+                reading: はたらきます
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:exams:koto-da
+    type: grammar
+    title: 'You should (advice): ことだ'
+    status: published
+    items:
+      - ja:grammar:koto-da
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If you want to get well, you should rest.”?
+          options:
+            - text: 治りたいなら、よく休むことです。
+            - text: 治りたいなら、よく休んでことです。
+            - text: 治りたいなら、よく休みことです。
+            - text: 治りたいなら、よく休むのことです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You should not worry.”?
+          options:
+            - text: 心配しなくことです。
+            - text: 心配してことです。
+            - text: 心配しませんことです。
+            - text: 心配しないことです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “To get better, you should practice every day.”?
+          options:
+            - text: 上手になりたいなら、毎日練習しことです。
+            - text: 上手になりたいなら、毎日練習したのことです。
+            - text: 上手になりたいなら、毎日練習すべことです。
+            - text: 上手になりたいなら、毎日練習することです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「風邪の時は、早く寝ることだ。」mean?
+          options:
+            - text: I went to bed early because I had a cold.
+            - text: You caught a cold because you slept.
+            - text: When you have a cold, you should go to bed early.
+            - text: It is about sleeping with a cold.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「合格したいなら、努力することだ。」mean?
+          options:
+            - text: If you want to pass, you should make an effort.
+            - text: You passed because you made an effort.
+            - text: You want to pass without effort.
+            - text: Effort is not needed to pass.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「やせたいなら、甘い物を食べないことだよ。」mean?
+          options:
+            - text: You lost weight without sweets.
+            - text: If you want to lose weight, do not eat sweets.
+            - text: You do not want to eat sweets.
+            - text: Eating sweets makes you happy.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who usually says ことだ?
+          options:
+            - text: a student to a teacher
+            - text: someone giving advice to a friend or a younger person
+            - text: a clerk to a customer
+            - text: a child to a parent
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before ことだ?
+          options:
+            - text: 聞く
+            - text: 聞いて
+            - text: 聞き
+            - text: 聞いた後
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your friend is always late. What do you advise?
+          options:
+            - text: もっと早く起きないことだね。
+            - text: もっと早く起きることだね。
+            - text: もっと早く起きたことがあるね。
+            - text: もっと早く起きることができたね。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is advice?
+          options:
+            - text: 薬を飲むことができる。
+            - text: 薬を飲むことだ。
+            - text: 薬を飲んだことがある。
+            - text: 薬を飲むことになった。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If you do not know, you should ask. (use 聞く)
+          before: 分からないなら、先生に
+          after: ことだ。
+          accept:
+            - text: 聞く
+            - text: きく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you want to pass, you should study. (use 勉強する)
+          before: 合格したいなら、
+          after: ことだ。
+          accept:
+            - text: 勉強する
+            - text: べんきょうする
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You should not drink too much. (use 飲みすぎる)
+          before: お酒を
+          after: ことだ。
+          accept:
+            - text: 飲みすぎない
+            - text: のみすぎない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You should say it clearly.
+          before: はっきり言う
+          after: だよ。
+          accept:
+            - text: こと
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If you want to save money, you should not buy things. (use 買う)
+          before: お金をためたいなら、物を
+          after: ことです。
+          accept:
+            - text: 買わない
+            - text: かわない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If you want to be healthy, you should walk. (use 歩く)
+          before: 元気でいたいなら、毎日
+          after: ことです。
+          accept:
+            - text: 歩く
+            - text: あるく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: First, you should calm down and think. (use 考える)
+          before: まず、よく
+          after: ことだ。
+          accept:
+            - text: 考える
+            - text: かんがえる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You should not run away. (use 逃げる)
+          before: ''
+          after: ことです。
+          accept:
+            - text: 逃げない
+            - text: にげない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If you want friends, you should talk to people.
+          answer:
+            text: 友達がほしいなら人と話すことです。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: ほしい
+                base: ほしい
+                reading: ほしい
+                item: ja:word:欲しい:ほしい
+              - surface: なら
+                base: だ
+                reading: なら
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: と
+                base: と
+                reading: と
+              - surface: 話す
+                base: 話す
+                reading: はなす
+                item: ja:word:話す:はなす
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 話して
+              base: 話す
+              reading: はなして
+              item: ja:word:話す:はなす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You should do it yourself.
+          answer:
+            text: 自分でやることです。
+            tiles:
+              - surface: 自分
+                base: 自分
+                reading: じぶん
+                item: ja:word:自分:じぶん
+              - surface: で
+                base: で
+                reading: で
+              - surface: やる
+                base: やる
+                reading: やる
+                item: ja:word:やる:やる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: やって
+              base: やる
+              reading: やって
+              item: ja:word:やる:やる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You should not be late.
+          answer:
+            text: 遅れないことです。
+            tiles:
+              - surface: 遅れない
+                base: 遅れる
+                reading: おくれない
+                item: ja:word:遅れる:おくれる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 遅れなく
+              base: 遅れる
+              reading: おくれなく
+              item: ja:word:遅れる:おくれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If you are tired, you should sleep.
+          answer:
+            text: 疲れたなら寝ることです。
+            tiles:
+              - surface: 疲れた
+                base: 疲れる
+                reading: つかれた
+                item: ja:word:疲れる:つかれる
+              - surface: なら
+                base: だ
+                reading: なら
+              - surface: 寝る
+                base: 寝る
+                reading: ねる
+                item: ja:word:寝る:ねる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You should read many books.
+          answer:
+            text: 本をたくさん読むことです。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:exams:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:覚悟:かくご
+      - ja:word:失望:しつぼう
+      - ja:word:がっかり:がっかり
+      - ja:word:頼る:たよる
+      - ja:word:真剣:しんけん
+      - ja:word:必死:ひっし
+      - ja:word:参加:さんか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 角
+              match: horn
+              item: ja:word:角:つの
+            - term: 羽
+              match: feather, wing
+              item: ja:word:羽:はね
+            - term: 翼
+              match: wing
+              item: ja:word:翼:つばさ
+            - term: 飛び出す
+              match: to jump out
+              item: ja:word:飛び出す:とびだす
+            - term: 吠える
+              match: to bark
+              item: ja:word:吠える:ほえる
+  - key: ja-en:n3:exams:kanji-1
+    type: kanji
+    title: Kanji 危 努 加 進 数
+    status: published
+    items:
+      - ja:kanji:危
+      - ja:kanji:努
+      - ja:kanji:加
+      - ja:kanji:進
+      - ja:kanji:数
+  - key: ja-en:n3:exams:totemo-nai
+    type: grammar
+    title: 'Cannot possibly: とても～ない'
+    status: published
+    items:
+      - ja:grammar:totemo-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot possibly eat this much.”?
+          options:
+            - text: こんなにたくさん、とても食べます。
+            - text: こんなにたくさん、とても食べられません。
+            - text: こんなにたくさん、とても食べられます。
+            - text: こんなにたくさん、とても食べました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot possibly believe it.”?
+          options:
+            - text: とても信じます。
+            - text: とても信じられます。
+            - text: とても信じられません。
+            - text: とても信じてください。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot possibly finish by tomorrow.”?
+          options:
+            - text: 明日までにはとても終わります。
+            - text: 明日までにはとても終わりました。
+            - text: 明日までにはとても終わりません。
+            - text: 明日までにはとても終わりましょう。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私にはとてもできません。」mean?
+          options:
+            - text: I can do it very well.
+            - text: I cannot possibly do it.
+            - text: I do not do it very often.
+            - text: I did it well.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は五十歳にはとても見えません。」mean?
+          options:
+            - text: He does not look fifty at all.
+            - text: He looks much older than fifty.
+            - text: He sees very well at fifty.
+            - text: He cannot see at fifty.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「一人ではとても無理です。」mean?
+          options:
+            - text: It is very easy alone.
+            - text: I am very lonely.
+            - text: It is quite impossible alone.
+            - text: I want to do it alone.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: In which sentence does とても mean “cannot possibly”?
+          options:
+            - text: とても楽しいです。
+            - text: とても大きいです。
+            - text: とても好きです。
+            - text: とても言えません。
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verb form often follows とても in this use?
+          options:
+            - text: the past of “want”
+            - text: the command form
+            - text: the て-form with ください
+            - text: the negative of “can”
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: The test was far too hard. What do you say?
+          options:
+            - text: こんな問題、とても解けます。
+            - text: こんな問題、とても解きましょう。
+            - text: こんな問題、とても解いてください。
+            - text: こんな問題、とても解けません。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「このかばんは高くて、とても＿。」
+          options:
+            - text: 買えます
+            - text: 買いました
+            - text: 買えません
+            - text: 買いましょう
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot possibly walk that far. (use 歩ける)
+          before: そんなに遠くまで、とても
+          after: 。
+          accept:
+            - text: 歩けません
+            - text: 歩けない
+            - text: あるけません
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I cannot possibly tell her. (use 言える)
+          before: 彼女にはとても
+          after: 。
+          accept:
+            - text: 言えません
+            - text: 言えない
+            - text: いえません
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I cannot possibly win against him. (use 勝てる)
+          before: 彼にはとても
+          after: 。
+          accept:
+            - text: 勝てません
+            - text: 勝てない
+            - text: かてません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I cannot possibly memorize all this. (use 覚えられる)
+          before: 全部は
+          after: 覚えられません。
+          accept:
+            - text: とても
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is so loud that I cannot possibly sleep. (use 眠れる)
+          before: うるさくて、とても
+          after: 。
+          accept:
+            - text: 眠れません
+            - text: 眠れない
+            - text: ねむれません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot possibly wait three hours. (use 待てる)
+          before: 三時間もとても
+          after: 。
+          accept:
+            - text: 待てません
+            - text: 待てない
+            - text: まてません
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I cannot possibly forget it. (use 忘れられる)
+          before: あの日のことは、とても
+          after: 。
+          accept:
+            - text: 忘れられません
+            - text: 忘れられない
+            - text: わすれられません
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: She does not look like a student at all. (use 見える)
+          before: 彼女は学生にはとても
+          after: 。
+          accept:
+            - text: 見えません
+            - text: 見えない
+            - text: みえません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cannot possibly lift this.
+          answer:
+            text: これはとても持てません。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 持てません
+                base: 持てる
+                reading: もてません
+                item: ja:word:持つ:もつ
+          distractors:
+            - surface: 持てます
+              base: 持てる
+              reading: もてます
+              item: ja:word:持つ:もつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I cannot possibly drink this coffee.
+          answer:
+            text: このコーヒーはとても飲めません。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: コーヒー
+                base: コーヒー
+                reading: こーひー
+                item: ja:word:コーヒー:コーヒー
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 飲めません
+                base: 飲める
+                reading: のめません
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: 飲めました
+              base: 飲める
+              reading: のめました
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I cannot possibly live alone.
+          answer:
+            text: 一人ではとても暮らせません。
+            tiles:
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: で
+                base: だ
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 暮らせません
+                base: 暮らせる
+                reading: くらせません
+                item: ja:word:暮らす:くらす
+          distractors:
+            - surface: 暮らします
+              base: 暮らす
+              reading: くらします
+              item: ja:word:暮らす:くらす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot possibly buy such an expensive car.
+          answer:
+            text: そんな高い車はとても買えません。
+            tiles:
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: 高い
+                base: 高い
+                reading: たかい
+                item: ja:word:高い:たかい
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 買えません
+                base: 買える
+                reading: かえません
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I cannot possibly remember all the names.
+          answer:
+            text: 名前を全部はとても覚えられません。
+            tiles:
+              - surface: 名前
+                base: 名前
+                reading: なまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: は
+                base: は
+                reading: は
+              - surface: とても
+                base: とても
+                reading: とても
+                item: ja:word:とても:とても
+              - surface: 覚えられません
+                base: 覚える
+                reading: おぼえられません
+                item: ja:word:覚える:おぼえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:exams:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:exams:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 単語
+              match: word
+              item: ja:word:単語:たんご
+            - term: 動詞
+              match: verb
+              item: ja:word:動詞:どうし
+            - term: 句
+              match: phrase
+              item: ja:word:句:く
+            - term: 文
+              match: sentence
+              item: ja:word:文:ぶん
+            - term: 文字
+              match: letter, character
+              item: ja:word:文字:もじ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you hope for after an exam?
+          options:
+            - text: 合格
+            - text: 失望
+            - text: 欠席
+            - text: ミス
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この問題は簡単に解けました。」mean?
+          options:
+            - text: This problem was too hard.
+            - text: I solved this problem easily.
+            - text: I made an easy problem.
+            - text: I read the problem quickly.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 読み
+              match: reading (of a kanji)
+              item: ja:word:読み:よみ
+            - term: 日本
+              match: Japan
+              item: ja:word:日本:にほん
+            - term: 表現
+              match: expression
+              item: ja:word:表現:ひょうげん
+            - term: 訳す
+              match: to translate
+              item: ja:word:訳す:やくす
+            - term: 訳
+              match: translation
+              item: ja:word:訳:やく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「留学したいです。」mean?
+          options:
+            - text: I want to stay at home.
+            - text: I want to travel by ship.
+            - text: I want to study abroad.
+            - text: I want to leave school.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if I fail, I will take part. (use 失敗する)
+          before: たとえ
+          after: 、参加します。
+          accept:
+            - text: 失敗しても
+            - text: しっぱいしても
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ことわざ
+              match: proverb
+              item: ja:word:ことわざ:ことわざ
+            - term: 言語
+              match: language (formal)
+              item: ja:word:言語:げんご
+            - term: ドイツ語
+              match: German
+              item: ja:word:ドイツ語:ドイツご
+            - term: 熱中
+              match: being wild about
+              item: ja:word:熱中:ねっちゅう
+            - term: 例
+              match: example
+              item: ja:word:例:れい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You should concentrate. (use 集中する)
+          before: ''
+          after: ことだ。
+          accept:
+            - text: 集中する
+            - text: しゅうちゅうする
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I cannot possibly solve it. (use 解ける)
+          before: 私にはとても
+          after: 。
+          accept:
+            - text: 解けません
+            - text: 解けない
+            - text: とけません
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 章
+              match: chapter
+              item: ja:word:章:しょう
+            - term: 題
+              match: title, theme
+              item: ja:word:題:だい
+            - term: 要点
+              match: main point
+              item: ja:word:要点:ようてん
+            - term: 内容
+              match: contents
+              item: ja:word:内容:ないよう
+            - term: 注
+              match: note (in a text)
+              item: ja:word:注:ちゅう
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you do with numbers?
+          options:
+            - text: 進学
+            - text: 参加
+            - text: 出席
+            - text: 計算
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was let down by my grades.
+          answer:
+            text: 成績にがっかりしました。
+            tiles:
+              - surface: 成績
+                base: 成績
+                reading: せいせき
+                item: ja:word:成績:せいせき
+              - surface: に
+                base: に
+                reading: に
+              - surface: がっかり
+                base: がっかり
+                reading: がっかり
+                item: ja:word:がっかり:がっかり
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: 覚悟
+              base: 覚悟
+              reading: かくご
+              item: ja:word:覚悟:かくご
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 偶然
+              match: by chance
+              item: ja:word:偶然:ぐうぜん
+            - term: 学期
+              match: school term
+              item: ja:word:学期:がっき
+            - term: 科目
+              match: school subject
+              item: ja:word:科目:かもく
+            - term: 教科書
+              match: textbook
+              item: ja:word:教科書:きょうかしょ
+            - term: 黒板
+              match: blackboard
+              item: ja:word:黒板:こくばん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He is studying desperately.
+          answer:
+            text: 彼は必死に勉強しています。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 必死
+                base: 必死
+                reading: ひっし
+                item: ja:word:必死:ひっし
+              - surface: に
+                base: に
+                reading: に
+              - surface: 勉強しています
+                base: 勉強する
+                reading: べんきょうしています
+                item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “effort”?
+          answerLanguage: target
+          accept:
+            - text: 努力
+            - text: どりょく

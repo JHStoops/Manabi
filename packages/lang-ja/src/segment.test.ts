@@ -225,4 +225,19 @@ describe('segment (FR-238, rules R0 to R10)', () => {
       { surface: 'ピカチュウ', base: 'ピカチュウ', reading: 'ぴかちゅう', counted: true },
     ]);
   });
+
+  it('reads 金 alone as money, or as gold beside a word such as 銀 (#101)', () => {
+    const noun = (surface: string, reading: string): AnalyzerToken => ({
+      surface,
+      pos: ['名詞', '一般'],
+      conjugationType: null,
+      conjugationForm: null,
+      baseForm: surface,
+      reading,
+    });
+    const readings = (input: AnalyzerToken[]) => segment(input).map((t) => t.reading);
+    expect(readings([noun('金', 'キン')])).toEqual(['かね']);
+    expect(readings([noun('金', 'キン'), noun('銀', 'ギン')])).toEqual(['きん', 'ぎん']);
+    expect(readings([noun('お金', 'オカネ')])).toEqual(['おかね']);
+  });
 });

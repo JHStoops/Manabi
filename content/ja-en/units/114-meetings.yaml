@@ -1,0 +1,1145 @@
+# N3 unit 22 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:meetings
+section: ja-en:n3-2
+title: Any other opinions?
+status: published
+lessons:
+  - key: ja-en:n3:meetings:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:議論:ぎろん
+      - ja:word:提案:ていあん
+      - ja:word:案:あん
+      - ja:word:主張:しゅちょう
+      - ja:word:賛成:さんせい
+      - ja:word:反抗:はんこう
+      - ja:word:課:か
+      - ja:word:何か:なにか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 学期
+              match: school term
+              item: ja:word:学期:がっき
+            - term: 科目
+              match: school subject
+              item: ja:word:科目:かもく
+            - term: 教科書
+              match: textbook
+              item: ja:word:教科書:きょうかしょ
+            - term: 黒板
+              match: blackboard
+              item: ja:word:黒板:こくばん
+            - term: 体育
+              match: PE, gym class
+              item: ja:word:体育:たいいく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 級
+              match: grade, level
+              item: ja:word:級:きゅう
+            - term: 曜日
+              match: day of the week
+              item: ja:word:曜日:ようび
+            - term: 放課後
+              match: after school
+              item: ja:word:放課後:ほうかご
+            - term: 出席
+              match: attendance
+              item: ja:word:出席:しゅっせき
+            - term: 欠席
+              match: absence
+              item: ja:word:欠席:けっせき
+  - key: ja-en:n3:meetings:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:結論:けつろん
+      - ja:word:結局:けっきょく
+      - ja:word:要するに:ようするに
+      - ja:word:話し合う:はなしあう
+      - ja:word:述べる:のべる
+      - ja:word:検討:けんとう
+      - ja:word:見解:けんかい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 国語
+              match: Japanese (as a school subject)
+              item: ja:word:国語:こくご
+            - term: 語学
+              match: language study
+              item: ja:word:語学:ごがく
+            - term: 指導
+              match: guidance, coaching
+              item: ja:word:指導:しどう
+            - term: 学習
+              match: learning
+              item: ja:word:学習:がくしゅう
+            - term: 学ぶ
+              match: to learn
+              item: ja:word:学ぶ:まなぶ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 通学
+              match: going to school
+              item: ja:word:通学:つうがく
+            - term: 成績
+              match: grades, results
+              item: ja:word:成績:せいせき
+            - term: 図書
+              match: books (formal)
+              item: ja:word:図書:としょ
+            - term: 招待
+              match: invitation
+              item: ja:word:招待:しょうたい
+            - term: 招く
+              match: to invite (formal)
+              item: ja:word:招く:まねく
+  - key: ja-en:n3:meetings:ni-taishite
+    type: grammar
+    title: 'Towards, in contrast to: に対して'
+    status: published
+    items:
+      - ja:grammar:ni-taishite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He is kind to everyone.”?
+          options:
+            - text: 彼は誰を対しても親切です。
+            - text: 彼は誰に対しても親切です。
+            - text: 彼は誰が対しても親切です。
+            - text: 彼は誰の対しても親切です。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You must not say that to your teacher.”?
+          options:
+            - text: 先生に対してそんなことを言ってはいけません。
+            - text: 先生を対してそんなことを言ってはいけません。
+            - text: 先生で対してそんなことを言ってはいけません。
+            - text: 先生の対してそんなことを言ってはいけません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My brother is quiet, while my sister is noisy.”?
+          options:
+            - text: 兄が静かに対して、姉はうるさいです。
+            - text: 兄が静かなのに対して、姉はうるさいです。
+            - text: 兄が静かだに対して、姉はうるさいです。
+            - text: 兄が静かなを対して、姉はうるさいです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「その提案に対して、意見がありますか。」mean?
+          options:
+            - text: Who made that proposal?
+            - text: Do you want to make a proposal?
+            - text: Is that your opinion?
+            - text: Do you have an opinion on that proposal?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「子供は親に対して反抗します。」mean?
+          options:
+            - text: Children rebel against their parents.
+            - text: Children agree with their parents.
+            - text: Parents are angry with their children.
+            - text: Children help their parents.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「昨日は暖かかったのに対して、今日は寒いです。」mean?
+          options:
+            - text: It was warm yesterday, so it is warm today.
+            - text: It is cold today because it was warm yesterday.
+            - text: Yesterday and today are both cold.
+            - text: Yesterday was warm; today, in contrast, is cold.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before a noun?
+          options:
+            - text: に対して
+            - text: に対した後
+            - text: に対しても
+            - text: に対する
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes after a verb before に対して in the contrast use?
+          options:
+            - text: を
+            - text: の
+            - text: と
+            - text: が
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “his feelings towards her”?
+          options:
+            - text: 彼女に対して気持ち
+            - text: 彼女の対する気持ち
+            - text: 彼女に対する気持ち
+            - text: 彼女を対する気持ち
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「質問＿、彼は何も答えませんでした。」
+          options:
+            - text: にとって
+            - text: に対して
+            - text: をはじめ
+            - text: のたびに
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He is strict with his students.
+          before: 彼は学生に
+          after: 厳しいです。
+          accept:
+            - text: 対して
+            - text: たいして
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have no complaint against you.
+          before: あなた
+          after: 対して、何も言うことはありません。
+          accept:
+            - text: に
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She is polite to customers.
+          before: 彼女は客
+          after: 丁寧です。
+          accept:
+            - text: に対して
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The older brother is tall, while the younger one is short. (use 高い)
+          before: 兄は背が
+          after: のに対して、弟は低いです。
+          accept:
+            - text: 高い
+            - text: たかい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This is my answer to your question.
+          before: これはあなたの質問に
+          after: 答えです。
+          accept:
+            - text: 対する
+            - text: たいする
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My father likes fish, while my mother likes meat. (use 好き)
+          before: 父は魚が
+          after: のに対して、母は肉が好きです。
+          accept:
+            - text: 好きな
+            - text: すきな
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: What do you think of this idea?
+          before: この案に
+          after: 、どう思いますか。
+          accept:
+            - text: 対して
+            - text: たいして
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: In the city there are many people; in contrast, here there are few. (use 多い)
+          before: 町は人が
+          after: のに対して、ここは少ないです。
+          accept:
+            - text: 多い
+            - text: おおい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You should be kind to old people.
+          answer:
+            text: 老人に対して親切にするべきです。
+            tiles:
+              - surface: 老人
+                base: 老人
+                reading: ろうじん
+                item: ja:word:老人:ろうじん
+              - surface: に対して
+                base: に対して
+                reading: にたいして
+              - surface: 親切
+                base: 親切
+                reading: しんせつ
+                item: ja:word:親切:しんせつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: として
+              base: として
+              reading: として
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He got angry with me.
+          answer:
+            text: 彼は私に対して怒りました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: に対して
+                base: に対して
+                reading: にたいして
+              - surface: 怒りました
+                base: 怒る
+                reading: おこりました
+                item: ja:word:怒る:おこる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My sister studies, while my brother plays.
+          answer:
+            text: 姉が勉強するのに対して弟は遊んでいます。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: が
+                base: が
+                reading: が
+              - surface: 勉強する
+                base: 勉強する
+                reading: べんきょうする
+                item: ja:word:勉強:べんきょう
+              - surface: の
+                base: の
+                reading: の
+              - surface: に対して
+                base: に対して
+                reading: にたいして
+              - surface: 弟
+                base: 弟
+                reading: おとうと
+                item: ja:word:弟:おとうと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 遊んでいます
+                base: 遊ぶ
+                reading: あそんでいます
+                item: ja:word:遊ぶ:あそぶ
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Everyone was in favor of the proposal.
+          answer:
+            text: みんなは提案に対して賛成しました。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: は
+                base: は
+                reading: は
+              - surface: 提案
+                base: 提案
+                reading: ていあん
+                item: ja:word:提案:ていあん
+              - surface: に対して
+                base: に対して
+                reading: にたいして
+              - surface: 賛成しました
+                base: 賛成する
+                reading: さんせいしました
+                item: ja:word:賛成:さんせい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: She is cold to me.
+          answer:
+            text: 彼女は私に対して冷たいです。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: に対して
+                base: に対して
+                reading: にたいして
+              - surface: 冷たい
+                base: 冷たい
+                reading: つめたい
+                item: ja:word:冷たい:つめたい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ja-en:n3:meetings:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:納得:なっとく
+      - ja:word:誤解:ごかい
+      - ja:word:承知:しょうち
+      - ja:word:同意:どうい
+      - ja:word:見当:けんとう
+      - ja:word:決定:けってい
+      - ja:word:委員:いいん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 暗記
+              match: learning by heart
+              item: ja:word:暗記:あんき
+            - term: 教師
+              match: teacher (formal)
+              item: ja:word:教師:きょうし
+            - term: 教授
+              match: professor
+              item: ja:word:教授:きょうじゅ
+            - term: 助手
+              match: assistant
+              item: ja:word:助手:じょしゅ
+            - term: 中学
+              match: junior high school
+              item: ja:word:中学:ちゅうがく
+  - key: ja-en:n3:meetings:kanji-1
+    type: kanji
+    title: Kanji 馬 賛 定 決
+    status: published
+    items:
+      - ja:kanji:馬
+      - ja:kanji:賛
+      - ja:kanji:定
+      - ja:kanji:決
+  - key: ja-en:n3:meetings:to-wa-kagiranai
+    type: grammar
+    title: 'Not necessarily: とは限らない'
+    status: published
+    items:
+      - ja:grammar:to-wa-kagiranai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Expensive things are not always good.”?
+          options:
+            - text: 高い物がよくとは限りません。
+            - text: 高い物がいいをは限りません。
+            - text: 高い物がいいに限りません。
+            - text: 高い物がいいとは限りません。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Teachers are not always right.”?
+          options:
+            - text: 先生がいつも正しいとは限りません。
+            - text: 先生がいつも正しくとは限りません。
+            - text: 先生がいつも正しいとは限ります。
+            - text: 先生がいつも正しいには限りません。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He will not necessarily come.”?
+          options:
+            - text: 彼が来てとは限りません。
+            - text: 彼が来るとは限りません。
+            - text: 彼が来とは限りません。
+            - text: 彼が来るのは限りません。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お金があれば幸せだとは限らない。」mean?
+          options:
+            - text: You are happy only if you have money.
+            - text: Having money does not always make you happy.
+            - text: You have no money, but you are happy.
+            - text: Money is never good.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「学生がみんな漢字に強いとは限りません。」mean?
+          options:
+            - text: Not all students are good at kanji.
+            - text: No student is good at kanji.
+            - text: All students are good at kanji.
+            - text: Only students are good at kanji.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「誰でも合格するとは限りません。」mean?
+          options:
+            - text: Everyone passes.
+            - text: Nobody passes.
+            - text: Anyone may take the exam.
+            - text: Not everyone passes.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which word often goes with とは限らない?
+          options:
+            - text: いつも
+            - text: もう
+            - text: さっき
+            - text: たぶん
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes before とは限らない after a noun?
+          options:
+            - text: だ, or nothing
+            - text: の
+            - text: な
+            - text: に
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your friend says “It is a famous shop, so it must be good.” How do you disagree?
+          options:
+            - text: 有名だから、おいしいに違いないよ。
+            - text: 有名なほど、おいしいんだよ。
+            - text: 有名でも、おいしいとは限らないよ。
+            - text: 有名なら、おいしいべきだよ。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does とは限らない tell you?
+          options:
+            - text: It is never true.
+            - text: There are cases that are different.
+            - text: It is always true.
+            - text: It must not be done.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It will not always be sunny.
+          before: いつも晴れる
+          after: 限りません。
+          accept:
+            - text: とは
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: New things are not always better. (use いい)
+          before: 新しい物のほうが
+          after: とは限りません。
+          accept:
+            - text: いい
+            - text: 良い
+            - text: よい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The news is not always true.
+          before: ニュースがいつも本当だとは
+          after: 。
+          accept:
+            - text: 限りません
+            - text: 限らない
+            - text: かぎりません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Big does not always mean strong. (use 強い)
+          before: 大きければ
+          after: とは限りません。
+          accept:
+            - text: 強い
+            - text: つよい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Not everybody agrees. (use 賛成する)
+          before: みんなが
+          after: とは限りません。
+          accept:
+            - text: 賛成する
+            - text: 賛成だ
+            - text: さんせいする
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You will not always win. (use 勝つ)
+          before: いつも
+          after: とは限りません。
+          accept:
+            - text: 勝てる
+            - text: 勝つ
+            - text: かつ
+            - text: かてる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Children do not all like candy. (use 好き)
+          before: 子供がみんなお菓子が
+          after: とは限りません。
+          accept:
+            - text: 好きだ
+            - text: すきだ
+            - text: 好き
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The first answer is not always right. (use 正しい)
+          before: 最初の答えが
+          after: とは限りません。
+          accept:
+            - text: 正しい
+            - text: ただしい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Cheap things are not always bad.
+          answer:
+            text: 安い物が悪いとは限りません。
+            tiles:
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: 物
+                base: 物
+                reading: もの
+                item: ja:word:物:もの
+              - surface: が
+                base: が
+                reading: が
+              - surface: 悪い
+                base: 悪い
+                reading: わるい
+                item: ja:word:悪い:わるい
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 限りません
+                base: 限る
+                reading: かぎりません
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Studying does not always mean you pass.
+          answer:
+            text: 勉強すれば合格するとは限りません。
+            tiles:
+              - surface: 勉強すれば
+                base: 勉強する
+                reading: べんきょうすれば
+                item: ja:word:勉強:べんきょう
+              - surface: 合格する
+                base: 合格する
+                reading: ごうかくする
+                item: ja:word:合格:ごうかく
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 限りません
+                base: 限る
+                reading: かぎりません
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is not always hot in summer.
+          answer:
+            text: 夏がいつも暑いとは限りません。
+            tiles:
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いつも
+                base: いつも
+                reading: いつも
+                item: ja:word:いつも:いつも
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 限りません
+                base: 限る
+                reading: かぎりません
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Doctors do not know everything.
+          answer:
+            text: 医者が全部知っているとは限りません。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: 知っている
+                base: 知る
+                reading: しっている
+                item: ja:word:知る:しる
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 限りません
+                base: 限る
+                reading: かぎりません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The conclusion is not always one.
+          answer:
+            text: 結論が一つだとは限りません。
+            tiles:
+              - surface: 結論
+                base: 結論
+                reading: けつろん
+                item: ja:word:結論:けつろん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一つ
+                base: 一つ
+                reading: ひとつ
+                item: ja:word:一つ:ひとつ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: は
+                base: は
+                reading: は
+              - surface: 限りません
+                base: 限る
+                reading: かぎりません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:meetings:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:meetings:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 事務
+              match: office work
+              item: ja:word:事務:じむ
+            - term: 営業
+              match: sales, business
+              item: ja:word:営業:えいぎょう
+            - term: 会計
+              match: accounting, the bill
+              item: ja:word:会計:かいけい
+            - term: 印刷
+              match: printing
+              item: ja:word:印刷:いんさつ
+            - term: インク
+              match: ink
+              item: ja:word:インク:インク
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is the end of a discussion?
+          options:
+            - text: 結論
+            - text: 案
+            - text: 課
+            - text: 委員
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「私はその案に賛成です。」mean?
+          options:
+            - text: I am against that plan.
+            - text: I agree with that plan.
+            - text: I made that plan.
+            - text: I do not know that plan.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 預ける
+              match: to leave with someone
+              item: ja:word:預ける:あずける
+            - term: 案内
+              match: showing around
+              item: ja:word:案内:あんない
+            - term: 同僚
+              match: co-worker
+              item: ja:word:同僚:どうりょう
+            - term: 担当
+              match: being in charge
+              item: ja:word:担当:たんとう
+            - term: 係
+              match: person in charge
+              item: ja:word:係:かかり
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「結局、誰も来ませんでした。」mean?
+          options:
+            - text: At first, nobody came.
+            - text: Someone came in the end.
+            - text: In the end, nobody came.
+            - text: Nobody will come.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I gave my opinion on the proposal.
+          before: 提案
+          after: 意見を述べました。
+          accept:
+            - text: に対して
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 作業
+              match: work, task
+              item: ja:word:作業:さぎょう
+            - term: 会合
+              match: gathering
+              item: ja:word:会合:かいごう
+            - term: 予算
+              match: budget
+              item: ja:word:予算:よさん
+            - term: 計画
+              match: plan
+              item: ja:word:計画:けいかく
+            - term: 処理
+              match: processing, dealing with
+              item: ja:word:処理:しょり
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Everyone does not necessarily agree. (use 同意する)
+          before: みんなが
+          after: とは限りません。
+          accept:
+            - text: 同意する
+            - text: どういする
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「それは誤解です。」mean?
+          options:
+            - text: That is a misunderstanding.
+            - text: That is a decision.
+            - text: That is a good guess.
+            - text: That is the main point.
+          correct: 0
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 提出
+              match: handing in
+              item: ja:word:提出:ていしゅつ
+            - term: 確認
+              match: checking, confirming
+              item: ja:word:確認:かくにん
+            - term: 契約
+              match: contract
+              item: ja:word:契約:けいやく
+            - term: 相談
+              match: asking for advice
+              item: ja:word:相談:そうだん
+            - term: 急速
+              match: rapid
+              item: ja:word:急速:きゅうそく
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one means “in short”?
+          options:
+            - text: 結局
+            - text: 偶然
+            - text: 要するに
+            - text: 必死に
+          correct: 2
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Let's talk it over tomorrow.
+          answer:
+            text: 明日話し合いましょう。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: 話し合いましょう
+                base: 話し合う
+                reading: はなしあいましょう
+                item: ja:word:話し合う:はなしあう
+          distractors:
+            - surface: 主張
+              base: 主張
+              reading: しゅちょう
+              item: ja:word:主張:しゅちょう
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 件
+              match: matter
+              item: ja:word:件:けん
+            - term: 職
+              match: job, position
+              item: ja:word:職:しょく
+            - term: 職業
+              match: occupation
+              item: ja:word:職業:しょくぎょう
+            - term: 就職
+              match: getting a job
+              item: ja:word:就職:しゅうしょく
+            - term: 失業
+              match: losing one's job
+              item: ja:word:失業:しつぎょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am not convinced yet.
+          answer:
+            text: 私はまだ納得していません。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: 納得していません
+                base: 納得する
+                reading: なっとくしていません
+                item: ja:word:納得:なっとく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “something”?
+          answerLanguage: target
+          accept:
+            - text: 何か
+            - text: なにか
+            - text: なんか

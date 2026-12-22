@@ -1,0 +1,1160 @@
+# N3 unit 23 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:business
+section: ja-en:n3-2
+title: Buying and selling
+status: published
+lessons:
+  - key: ja-en:n3:business:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:企業:きぎょう
+      - ja:word:商売:しょうばい
+      - ja:word:商人:しょうにん
+      - ja:word:経営:けいえい
+      - ja:word:利益:りえき
+      - ja:word:損:そん
+      - ja:word:損害:そんがい
+      - ja:word:扱う:あつかう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 単語
+              match: word
+              item: ja:word:単語:たんご
+            - term: 動詞
+              match: verb
+              item: ja:word:動詞:どうし
+            - term: 句
+              match: phrase
+              item: ja:word:句:く
+            - term: 文
+              match: sentence
+              item: ja:word:文:ぶん
+            - term: 文字
+              match: letter, character
+              item: ja:word:文字:もじ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 章
+              match: chapter
+              item: ja:word:章:しょう
+            - term: 題
+              match: title, theme
+              item: ja:word:題:だい
+            - term: 要点
+              match: main point
+              item: ja:word:要点:ようてん
+            - term: 内容
+              match: contents
+              item: ja:word:内容:ないよう
+            - term: 注
+              match: note (in a text)
+              item: ja:word:注:ちゅう
+  - key: ja-en:n3:business:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:輸出:ゆしゅつ
+      - ja:word:輸入:ゆにゅう
+      - ja:word:需要:じゅよう
+      - ja:word:供給:きょうきゅう
+      - ja:word:消費:しょうひ
+      - ja:word:製品:せいひん
+      - ja:word:製造:せいぞう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 読み
+              match: reading (of a kanji)
+              item: ja:word:読み:よみ
+            - term: 日本
+              match: Japan
+              item: ja:word:日本:にほん
+            - term: 表現
+              match: expression
+              item: ja:word:表現:ひょうげん
+            - term: 訳す
+              match: to translate
+              item: ja:word:訳す:やくす
+            - term: 訳
+              match: translation
+              item: ja:word:訳:やく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 偶然
+              match: by chance
+              item: ja:word:偶然:ぐうぜん
+            - term: 学期
+              match: school term
+              item: ja:word:学期:がっき
+            - term: 科目
+              match: school subject
+              item: ja:word:科目:かもく
+            - term: 教科書
+              match: textbook
+              item: ja:word:教科書:きょうかしょ
+            - term: 黒板
+              match: blackboard
+              item: ja:word:黒板:こくばん
+  - key: ja-en:n3:business:ni-yotte
+    type: grammar
+    title: 'By, depending on: によって'
+    status: published
+    items:
+      - ja:grammar:ni-yotte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Customs differ by country.”?
+          options:
+            - text: 国をよって習慣が違います。
+            - text: 国のよって習慣が違います。
+            - text: 国によって習慣が違います。
+            - text: 国でよって習慣が違います。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This house was built by a famous person.”?
+          options:
+            - text: この家は有名な人によって建てました。
+            - text: この家は有名な人をよって建てられました。
+            - text: この家は有名な人によって建てられました。
+            - text: この家は有名な人がよって建てられました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Depending on the day, I walk.”?
+          options:
+            - text: 日をよって、歩きます。
+            - text: 日のよって、歩きます。
+            - text: 日によって、歩きます。
+            - text: 日へよって、歩きます。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「人によって意見が違います。」mean?
+          options:
+            - text: People have the same opinion.
+            - text: Opinions differ from person to person.
+            - text: I heard an opinion from a person.
+            - text: People change their opinion quickly.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「地震によって、たくさんの家が倒れました。」mean?
+          options:
+            - text: Many houses fell because of the earthquake.
+            - text: Many houses were strong in the earthquake.
+            - text: The earthquake was near many houses.
+            - text: They built many houses after the earthquake.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この本は外国人によって書かれました。」mean?
+          options:
+            - text: This book was written for foreigners.
+            - text: This book was written by a foreigner.
+            - text: This book is about foreigners.
+            - text: A foreigner read this book.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which use is it in 「時間によって仕事が違う」?
+          options:
+            - text: depending on
+            - text: made by
+            - text: because of
+            - text: by means of
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which use is it in 「話し合いによって決める」?
+          options:
+            - text: by means of
+            - text: depending on
+            - text: in spite of
+            - text: in contrast to
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「私は母に起こされました」 is fine with に. When is によって better?
+          options:
+            - text: when someone wakes you
+            - text: when something was made or written by someone
+            - text: when someone scolds you
+            - text: when someone hits you
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「店＿、味が違います。」
+          options:
+            - text: によって
+            - text: によると
+            - text: にとって
+            - text: において
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The taste differs from shop to shop.
+          before: 店
+          after: 味が違います。
+          accept:
+            - text: によって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This car was made by an American.
+          before: この車はアメリカ人に
+          after: 作られました。
+          accept:
+            - text: よって
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Depending on the season, the color changes.
+          before: 季節に
+          after: 、色が変わります。
+          accept:
+            - text: よって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Many trees fell because of the typhoon.
+          before: 台風
+          after: 、たくさんの木が倒れました。
+          accept:
+            - text: によって
+            - text: により
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This song was made by my friend. (use 作る)
+          before: この歌は友達によって
+          after: 。
+          accept:
+            - text: 作られました
+            - text: 作られた
+            - text: つくられました
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It depends on the person.
+          before: それは人に
+          after: 違います。
+          accept:
+            - text: よって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Some days I go to bed at one.
+          before: 日
+          after: 、一時に寝ます。
+          accept:
+            - text: によって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We decided it by talking together.
+          before: 話し合うこと
+          after: 決めました。
+          accept:
+            - text: によって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The way of thinking differs by country.
+          answer:
+            text: 国によって考えが違います。
+            tiles:
+              - surface: 国
+                base: 国
+                reading: くに
+                item: ja:word:国:くに
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: 考え
+                base: 考え
+                reading: かんがえ
+                item: ja:word:考え:かんがえ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 違います
+                base: 違う
+                reading: ちがいます
+                item: ja:word:違う:ちがう
+          distractors:
+            - surface: によると
+              base: によると
+              reading: によると
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This picture was painted by a child.
+          answer:
+            text: この絵は子供によってかかれました。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: は
+                base: は
+                reading: は
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: かかれました
+                base: かかれる
+                reading: かかれました
+                item: ja:word:かかる:かかる
+          distractors:
+            - surface: にとって
+              base: にとって
+              reading: にとって
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The shop closed because of the war.
+          answer:
+            text: 戦争によって店が閉まりました。
+            tiles:
+              - surface: 戦争
+                base: 戦争
+                reading: せんそう
+                item: ja:word:戦争:せんそう
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 閉まりました
+                base: 閉まる
+                reading: しまりました
+                item: ja:word:閉まる:しまる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The color differs by the size.
+          answer:
+            text: 大きさによって色が違います。
+            tiles:
+              - surface: 大き
+                base: 大きい
+                reading: おおき
+                item: ja:word:大きい:おおきい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 違います
+                base: 違う
+                reading: ちがいます
+                item: ja:word:違う:ちがう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This story was written by him.
+          answer:
+            text: この話は彼によって書かれました。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: によって
+                base: によって
+                reading: によって
+              - surface: 書かれました
+                base: 書く
+                reading: かかれました
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:business:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:支店:してん
+      - ja:word:会員:かいいん
+      - ja:word:組合:くみあい
+      - ja:word:破産:はさん
+      - ja:word:借金:しゃっきん
+      - ja:word:景気:けいき
+      - ja:word:保証:ほしょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ことわざ
+              match: proverb
+              item: ja:word:ことわざ:ことわざ
+            - term: 言語
+              match: language (formal)
+              item: ja:word:言語:げんご
+            - term: ドイツ語
+              match: German
+              item: ja:word:ドイツ語:ドイツご
+            - term: 熱中
+              match: being wild about
+              item: ja:word:熱中:ねっちゅう
+            - term: 例
+              match: example
+              item: ja:word:例:れい
+  - key: ja-en:n3:business:kanji-1
+    type: kanji
+    title: Kanji 彼 供 経 要 産
+    status: published
+    items:
+      - ja:kanji:彼
+      - ja:kanji:供
+      - ja:kanji:経
+      - ja:kanji:要
+      - ja:kanji:産
+  - key: ja-en:n3:business:ni-tsurete
+    type: grammar
+    title: 'As ..., (so) ...: につれて'
+    status: published
+    items:
+      - ja:grammar:ni-tsurete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As time passes, I forget.”?
+          options:
+            - text: 時間がたってにつれて、忘れます。
+            - text: 時間がたちにつれて、忘れます。
+            - text: 時間がたつにつれて、忘れます。
+            - text: 時間がたつをつれて、忘れます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As I got older, I came to like vegetables.”?
+          options:
+            - text: 年を取ってにつれて、野菜が好きになりました。
+            - text: 年を取るのつれて、野菜が好きになりました。
+            - text: 年を取ったでつれて、野菜が好きになりました。
+            - text: 年を取るにつれて、野菜が好きになりました。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As it got darker, it got colder.”?
+          options:
+            - text: 暗いなるにつれて、寒くなりました。
+            - text: 暗くてにつれて、寒くなりました。
+            - text: 暗くなるをつれて、寒くなりました。
+            - text: 暗くなるにつれて、寒くなりました。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「町が大きくなるにつれて、車も増えました。」mean?
+          options:
+            - text: The town is big because of the cars.
+            - text: The town grew, but the cars did not.
+            - text: As the town grew, so did the number of cars.
+            - text: The cars got bigger in the town.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「練習するにつれて、上手になりました。」mean?
+          options:
+            - text: As I practiced, I got better.
+            - text: I got better without practice.
+            - text: I practiced because I was good.
+            - text: I stopped practicing when I got better.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「春が近づくにつれて、暖かくなります。」mean?
+          options:
+            - text: As spring comes near, it gets warmer.
+            - text: It is warm only in spring.
+            - text: Spring comes late when it is warm.
+            - text: It gets colder in spring.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What do both parts of a につれて sentence show?
+          options:
+            - text: an order
+            - text: a wish
+            - text: a place
+            - text: a change
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before につれて?
+          options:
+            - text: 上がって
+            - text: 上がり
+            - text: 上がらず
+            - text: 上がる
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which ending fits? 「子供が大きくなるにつれて、」
+          options:
+            - text: 今日は学校が休みです。
+            - text: お金がかかるようになりました。
+            - text: 早く寝てください。
+            - text: あの人は子供です。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: In 「A につれて B」, which one changes first?
+          options:
+            - text: B
+            - text: A
+            - text: neither
+            - text: only one of them changes
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As I went north, it got colder. (use 行く)
+          before: 北へ
+          after: につれて、寒くなりました。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As the population grew, problems grew too.
+          before: 人口が増えるに
+          after: 、問題も増えました。
+          accept:
+            - text: つれて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As I read on, it got interesting. (use 読む)
+          before: ''
+          after: につれて、おもしろくなりました。
+          accept:
+            - text: 読む
+            - text: よむ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As the days pass, the pain goes away. (use たつ)
+          before: 日が
+          after: につれて、痛みがなくなります。
+          accept:
+            - text: たつ
+            - text: 経つ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: As the exam comes near, I get nervous. (use 近づく)
+          before: 試験が
+          after: につれて、緊張します。
+          accept:
+            - text: 近づく
+            - text: 近付く
+            - text: ちかづく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As it gets warmer, flowers bloom.
+          before: 暖かくなる
+          after: 、花が咲きます。
+          accept:
+            - text: につれて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As I got used to it, it became fun. (use 慣れる)
+          before: ''
+          after: につれて、楽しくなりました。
+          accept:
+            - text: 慣れる
+            - text: なれる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As the sales grew, the company became big. (use 増える)
+          before: 商売が
+          after: につれて、会社も大きくなりました。
+          accept:
+            - text: 増える
+            - text: ふえる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As he got older, he became kind.
+          answer:
+            text: 年を取るにつれて彼は優しくなりました。
+            tiles:
+              - surface: 年
+                base: 年
+                reading: とし
+                item: ja:word:年:とし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 取る
+                base: 取る
+                reading: とる
+                item: ja:word:取る:とる
+              - surface: につれて
+                base: につれて
+                reading: につれて
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 優しく
+                base: 優しい
+                reading: やさしく
+                item: ja:word:優しい:やさしい
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: によって
+              base: によって
+              reading: によって
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As night came on, the town became quiet.
+          answer:
+            text: 夜になるにつれて町は静かになりました。
+            tiles:
+              - surface: 夜
+                base: 夜
+                reading: よる
+                item: ja:word:夜:よる
+              - surface: に
+                base: に
+                reading: に
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: につれて
+                base: につれて
+                reading: につれて
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 静か
+                base: 静か
+                reading: しずか
+                item: ja:word:静か:しずか
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          distractors:
+            - surface: まで
+              base: まで
+              reading: まで
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As the temperature rises, I get sleepy.
+          answer:
+            text: 気温が上がるにつれて眠くなります。
+            tiles:
+              - surface: 気温
+                base: 気温
+                reading: きおん
+                item: ja:word:気温:きおん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 上がる
+                base: 上がる
+                reading: あがる
+                item: ja:word:上がる:あがる
+              - surface: につれて
+                base: につれて
+                reading: につれて
+              - surface: 眠く
+                base: 眠い
+                reading: ねむく
+                item: ja:word:眠い:ねむい
+              - surface: なります
+                base: なる
+                reading: なります
+                item: ja:word:なる:なる
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As the wind got stronger, it got colder.
+          answer:
+            text: 風が強くなるにつれて寒くなりました。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 強く
+                base: 強い
+                reading: つよく
+                item: ja:word:強い:つよい
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+              - surface: につれて
+                base: につれて
+                reading: につれて
+              - surface: 寒く
+                base: 寒い
+                reading: さむく
+                item: ja:word:寒い:さむい
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As I talked with her, I came to like her.
+          answer:
+            text: 話すにつれて彼女が好きになりました。
+            tiles:
+              - surface: 話す
+                base: 話す
+                reading: はなす
+                item: ja:word:話す:はなす
+              - surface: につれて
+                base: につれて
+                reading: につれて
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:business:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:business:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 議論
+              match: discussion, argument
+              item: ja:word:議論:ぎろん
+            - term: 提案
+              match: proposal
+              item: ja:word:提案:ていあん
+            - term: 案
+              match: idea, plan
+              item: ja:word:案:あん
+            - term: 主張
+              match: claim, insisting
+              item: ja:word:主張:しゅちょう
+            - term: 賛成
+              match: agreeing, being in favor
+              item: ja:word:賛成:さんせい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one means selling things to other countries?
+          options:
+            - text: 輸出
+            - text: 輸入
+            - text: 消費
+            - text: 借金
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この会社は支店が多いです。」mean?
+          options:
+            - text: This company has many products.
+            - text: This company has many branches.
+            - text: This company has many debts.
+            - text: This company has many members.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 反抗
+              match: rebelling
+              item: ja:word:反抗:はんこう
+            - term: 課
+              match: section, department
+              item: ja:word:課:か
+            - term: 何か
+              match: something
+              item: ja:word:何か:なにか
+            - term: 結論
+              match: conclusion
+              item: ja:word:結論:けつろん
+            - term: 結局
+              match: in the end
+              item: ja:word:結局:けっきょく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「父は小さい店を経営しています。」mean?
+          options:
+            - text: My father works at a small shop.
+            - text: My father built a small shop.
+            - text: My father runs a small shop.
+            - text: My father closed a small shop.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The profit differs by company.
+          before: 会社
+          after: 利益が違います。
+          accept:
+            - text: によって
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 要するに
+              match: in short
+              item: ja:word:要するに:ようするに
+            - term: 話し合う
+              match: to talk over
+              item: ja:word:話し合う:はなしあう
+            - term: 述べる
+              match: to state
+              item: ja:word:述べる:のべる
+            - term: 検討
+              match: careful examination
+              item: ja:word:検討:けんとう
+            - term: 見解
+              match: view (formal)
+              item: ja:word:見解:けんかい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As business improves, consumption grows. (use なる)
+          before: 景気がよく
+          after: につれて、消費が増えます。
+          accept:
+            - text: なる
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you have if you have not paid money back?
+          options:
+            - text: 借金
+            - text: 利益
+            - text: 製品
+            - text: 会員
+          correct: 0
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 納得
+              match: being convinced
+              item: ja:word:納得:なっとく
+            - term: 誤解
+              match: misunderstanding
+              item: ja:word:誤解:ごかい
+            - term: 承知
+              match: being aware, accepting
+              item: ja:word:承知:しょうち
+            - term: 同意
+              match: consent
+              item: ja:word:同意:どうい
+            - term: 見当
+              match: guess, estimate
+              item: ja:word:見当:けんとう
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 需要?
+          options:
+            - text: 供給
+            - text: 損害
+            - text: 輸入
+            - text: 商売
+          correct: 0
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This product sells well.
+          answer:
+            text: この製品はよく売れます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 製品
+                base: 製品
+                reading: せいひん
+                item: ja:word:製品:せいひん
+              - surface: は
+                base: は
+                reading: は
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 売れます
+                base: 売れる
+                reading: うれます
+                item: ja:word:売れる:うれる
+          distractors:
+            - surface: 商人
+              base: 商人
+              reading: しょうにん
+              item: ja:word:商人:しょうにん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 決定
+              match: decision
+              item: ja:word:決定:けってい
+            - term: 委員
+              match: committee member
+              item: ja:word:委員:いいん
+            - term: 事務
+              match: office work
+              item: ja:word:事務:じむ
+            - term: 営業
+              match: sales, business
+              item: ja:word:営業:えいぎょう
+            - term: 会計
+              match: accounting, the bill
+              item: ja:word:会計:かいけい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Japan imports oil.
+          answer:
+            text: 日本は油を輸入しています。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 油
+                base: 油
+                reading: あぶら
+                item: ja:word:油:あぶら
+              - surface: を
+                base: を
+                reading: を
+              - surface: 輸入しています
+                base: 輸入する
+                reading: ゆにゅうしています
+                item: ja:word:輸入:ゆにゅう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “profit”?
+          answerLanguage: target
+          accept:
+            - text: 利益
+            - text: りえき

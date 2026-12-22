@@ -1,0 +1,1123 @@
+# N3 unit 25 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:on-the-road
+section: ja-en:n3-2
+title: Turn left at the lights
+status: published
+lessons:
+  - key: ja-en:n3:on-the-road:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:道路:どうろ
+      - ja:word:歩道:ほどう
+      - ja:word:信号:しんごう
+      - ja:word:渋滞:じゅうたい
+      - ja:word:混雑:こんざつ
+      - ja:word:最中:さいちゅう
+      - ja:word:駐車:ちゅうしゃ
+      - ja:word:越す:こす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 職
+              match: job, position
+              item: ja:word:職:しょく
+            - term: 職業
+              match: occupation
+              item: ja:word:職業:しょくぎょう
+            - term: 就職
+              match: getting a job
+              item: ja:word:就職:しゅうしょく
+            - term: 失業
+              match: losing one's job
+              item: ja:word:失業:しつぎょう
+            - term: 給料
+              match: pay, salary
+              item: ja:word:給料:きゅうりょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 才能
+              match: talent
+              item: ja:word:才能:さいのう
+            - term: 就く
+              match: to take (a job)
+              item: ja:word:就く:つく
+            - term: オフィス
+              match: office
+              item: ja:word:オフィス:オフィス
+            - term: 合格
+              match: passing an exam
+              item: ja:word:合格:ごうかく
+            - term: 答案
+              match: answer sheet
+              item: ja:word:答案:とうあん
+  - key: ja-en:n3:on-the-road:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:免許:めんきょ
+      - ja:word:ブレーキ:ブレーキ
+      - ja:word:バイク:バイク
+      - ja:word:トラック:トラック
+      - ja:word:エンジン:エンジン
+      - ja:word:衝突:しょうとつ
+      - ja:word:バン:バン
+      - ja:word:追い付く:おいつく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 働き
+              match: work, performance
+              item: ja:word:働き:はたらき
+            - term: 収入
+              match: income
+              item: ja:word:収入:しゅうにゅう
+            - term: 稼ぐ
+              match: to earn
+              item: ja:word:稼ぐ:かせぐ
+            - term: 雇う
+              match: to employ
+              item: ja:word:雇う:やとう
+            - term: 辞める
+              match: to quit (a job)
+              item: ja:word:辞める:やめる
+  - key: ja-en:n3:on-the-road:ni-sotte
+    type: grammar
+    title: 'Along, in line with: に沿って'
+    status: published
+    items:
+      - ja:grammar:ni-sotte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We walked along the river.”?
+          options:
+            - text: 川を沿って歩きました。
+            - text: 川の沿って歩きました。
+            - text: 川に沿って歩きました。
+            - text: 川で沿って歩きました。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There are trees along the road.”?
+          options:
+            - text: 道に沿って木があります。
+            - text: 道が沿って木があります。
+            - text: 道で沿って木があります。
+            - text: 道を沿って木があります。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We work in line with the plan.”?
+          options:
+            - text: 計画の沿って仕事をします。
+            - text: 計画が沿って仕事をします。
+            - text: 計画に沿って仕事をします。
+            - text: 計画を沿って仕事をします。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「海に沿って道路があります。」mean?
+          options:
+            - text: There is a road under the sea.
+            - text: There is a road along the sea.
+            - text: The road ends at the sea.
+            - text: The road goes far from the sea.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「線に沿って切ってください。」mean?
+          options:
+            - text: Please draw a line and cut.
+            - text: Please do not cut the line.
+            - text: Please cut the line in two.
+            - text: Please cut along the line.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「先生の指導に沿って練習します。」mean?
+          options:
+            - text: I practice following my teacher's guidance.
+            - text: I guide my teacher's practice.
+            - text: I practice without my teacher.
+            - text: I practice to become a teacher.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before a noun?
+          options:
+            - text: に沿った
+            - text: に沿って
+            - text: に沿い
+            - text: に沿うと
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which particle goes before 沿って?
+          options:
+            - text: を
+            - text: に
+            - text: が
+            - text: で
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What two things can go before に沿って?
+          options:
+            - text: a person or an animal
+            - text: a long thing such as a river, or a plan
+            - text: a time or a date
+            - text: a reason or a result
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「歩道＿、店が並んでいます。」
+          options:
+            - text: に応じて
+            - text: に沿って
+            - text: に比べて
+            - text: にとって
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I run along the river every morning.
+          before: 毎朝、川に
+          after: 走ります。
+          accept:
+            - text: 沿って
+            - text: そって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please walk along this street.
+          before: この道
+          after: 沿って歩いてください。
+          accept:
+            - text: に
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They planted flowers along the wall.
+          before: 壁に
+          after: 花を植えました。
+          accept:
+            - text: 沿って
+            - text: そって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The train runs along the sea.
+          before: 電車は海に
+          after: 走ります。
+          accept:
+            - text: 沿って
+            - text: そって
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We talked in line with the theme.
+          before: 題
+          after: 話しました。
+          accept:
+            - text: に沿って
+            - text: にそって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I want an answer that fits the question.
+          before: 質問に
+          after: 答えがほしいです。
+          accept:
+            - text: 沿った
+            - text: そった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Cars are parked along the road.
+          before: 道路
+          after: 、車が止まっています。
+          accept:
+            - text: に沿って
+            - text: にそって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We will make a plan in line with your opinion.
+          before: あなたの意見に
+          after: 計画を作ります。
+          accept:
+            - text: 沿って
+            - text: そって
+            - text: 沿った
+            - text: そった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There are shops along the road.
+          answer:
+            text: 道路に沿って店があります。
+            tiles:
+              - surface: 道路
+                base: 道路
+                reading: どうろ
+                item: ja:word:道路:どうろ
+              - surface: に沿って
+                base: に沿って
+                reading: にそって
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I took a walk along the river.
+          answer:
+            text: 川に沿って散歩しました。
+            tiles:
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: に沿って
+                base: に沿って
+                reading: にそって
+              - surface: 散歩しました
+                base: 散歩する
+                reading: さんぽしました
+                item: ja:word:散歩:さんぽ
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please cut the paper along this line.
+          answer:
+            text: この線に沿って紙を切ってください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 線
+                base: 線
+                reading: せん
+                item: ja:word:線:せん
+              - surface: に沿って
+                base: に沿って
+                reading: にそって
+              - surface: 紙
+                base: 紙
+                reading: かみ
+                item: ja:word:紙:かみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 切って
+                base: 切る
+                reading: きって
+                item: ja:word:切る:きる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We work in line with the plan.
+          answer:
+            text: 計画に沿って作業をします。
+            tiles:
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: に沿って
+                base: に沿って
+                reading: にそって
+              - surface: 作業
+                base: 作業
+                reading: さぎょう
+                item: ja:word:作業:さぎょう
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Red flowers bloom along the path.
+          answer:
+            text: 道に沿って赤い花が咲いています。
+            tiles:
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: に沿って
+                base: に沿って
+                reading: にそって
+              - surface: 赤い
+                base: 赤い
+                reading: あかい
+                item: ja:word:赤い:あかい
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: が
+                base: が
+                reading: が
+              - surface: 咲いています
+                base: 咲く
+                reading: さいています
+                item: ja:word:咲く:さく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+              - 5
+  - key: ja-en:n3:on-the-road:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:回す:まわす
+      - ja:word:通す:とおす
+      - ja:word:左右:さゆう
+      - ja:word:向ける:むける
+      - ja:word:向く:むく
+      - ja:word:引っ張る:ひっぱる
+      - ja:word:急激:きゅうげき
+      - ja:word:カー:カー
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 勤め
+              match: working for a company
+              item: ja:word:勤め:つとめ
+            - term: 休暇
+              match: time off, vacation
+              item: ja:word:休暇:きゅうか
+            - term: 経験
+              match: experience
+              item: ja:word:経験:けいけん
+            - term: 能力
+              match: ability
+              item: ja:word:能力:のうりょく
+            - term: 有能
+              match: capable
+              item: ja:word:有能:ゆうのう
+  - key: ja-en:n3:on-the-road:kanji-1
+    type: kanji
+    title: Kanji 薬 突 路 号
+    status: published
+    items:
+      - ja:kanji:薬
+      - ja:kanji:突
+      - ja:kanji:路
+      - ja:kanji:号
+  - key: ja-en:n3:on-the-road:saichuu-ni
+    type: grammar
+    title: 'Right in the middle of: 最中に'
+    status: published
+    items:
+      - ja:grammar:saichuu-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The phone rang right in the middle of the meal.”?
+          options:
+            - text: 食事最中に電話が鳴りました。
+            - text: 食事な最中に電話が鳴りました。
+            - text: 食事の最中に電話が鳴りました。
+            - text: 食事を最中に電話が鳴りました。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He came right in the middle of our talk.”?
+          options:
+            - text: 話している最中に、彼が来ました。
+            - text: 話した最中に、彼が来ました。
+            - text: 話す最中に、彼が来ました。
+            - text: 話して最中に、彼が来ました。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am right in the middle of thinking.”?
+          options:
+            - text: 今、考えて最中です。
+            - text: 今、考えるの最中です。
+            - text: 今、考え最中です。
+            - text: 今、考えている最中です。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「試験の最中におなかが痛くなりました。」mean?
+          options:
+            - text: My stomach hurt before the exam.
+            - text: I missed the exam because of my stomach.
+            - text: My stomach began to hurt during the exam.
+            - text: My stomach hurt after the exam.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「運転している最中に電話をしないでください。」mean?
+          options:
+            - text: Do not drive after a call.
+            - text: Please call me when you arrive.
+            - text: Do not make calls while you are driving.
+            - text: Please do not drive my car.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「会議の最中に寝てしまいました。」mean?
+          options:
+            - text: I slept before the meeting.
+            - text: I went home after the meeting.
+            - text: I fell asleep in the middle of the meeting.
+            - text: I could not sleep because of the meeting.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What often happens in a 最中に sentence?
+          options:
+            - text: something interrupts
+            - text: nothing changes
+            - text: someone gives an order
+            - text: the first thing ends
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before 最中に?
+          options:
+            - text: 食べている
+            - text: 食べた
+            - text: 食べない
+            - text: 食べよう
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What goes between a noun and 最中に?
+          options:
+            - text: な
+            - text: を
+            - text: と
+            - text: の
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means nearly the same but is weaker?
+          options:
+            - text: 食べる前に
+            - text: 食べた後で
+            - text: 食べるために
+            - text: 食べている時に
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The lights went out in the middle of the bath.
+          before: おふろ
+          after: 最中に、電気が消えました。
+          accept:
+            - text: の
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It started to rain in the middle of the match.
+          before: 試合の
+          after: 、雨が降ってきました。
+          accept:
+            - text: 最中に
+            - text: さいちゅうに
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My mother came right when I was cleaning. (use 掃除する)
+          before: 部屋を
+          after: 最中に、母が来ました。
+          accept:
+            - text: 掃除している
+            - text: そうじしている
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Don't talk while someone is studying. (use 勉強する)
+          before: 人が
+          after: 最中に話さないでください。
+          accept:
+            - text: 勉強している
+            - text: べんきょうしている
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am right in the middle of cooking. (use 作る)
+          before: 今、料理を
+          after: 最中です。
+          accept:
+            - text: 作っている
+            - text: つくっている
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: A child cried in the middle of the movie.
+          before: 映画の
+          after: に、子供が泣きました。
+          accept:
+            - text: 最中
+            - text: さいちゅう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There was an earthquake while I was asleep. (use 寝る)
+          before: ''
+          after: 最中に、地震がありました。
+          accept:
+            - text: 寝ている
+            - text: ねている
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The car stopped right while we were going over the mountain. (use 越す)
+          before: 山を
+          after: 最中に、車が止まりました。
+          accept:
+            - text: 越している
+            - text: こしている
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The phone rang in the middle of the meeting.
+          answer:
+            text: 会議の最中に電話が鳴りました。
+            tiles:
+              - surface: 会議
+                base: 会議
+                reading: かいぎ
+                item: ja:word:会議:かいぎ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 最中
+                base: 最中
+                reading: さいちゅう
+                item: ja:word:最中:さいちゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 鳴りました
+                base: 鳴る
+                reading: なりました
+                item: ja:word:鳴る:なる
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He left in the middle of the meal.
+          answer:
+            text: 食事の最中に彼は帰りました。
+            tiles:
+              - surface: 食事
+                base: 食事
+                reading: しょくじ
+                item: ja:word:食事:しょくじ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 最中
+                base: 最中
+                reading: さいちゅう
+                item: ja:word:最中:さいちゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 帰りました
+                base: 帰る
+                reading: かえりました
+                item: ja:word:帰る:かえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am in the middle of reading.
+          answer:
+            text: 本を読んでいる最中です。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んでいる
+                base: 読む
+                reading: よんでいる
+                item: ja:word:読む:よむ
+              - surface: 最中
+                base: 最中
+                reading: さいちゅう
+                item: ja:word:最中:さいちゅう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 読んだ
+              base: 読む
+              reading: よんだ
+              item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I became sleepy in the middle of the exam.
+          answer:
+            text: 試験の最中に眠くなりました。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 最中
+                base: 最中
+                reading: さいちゅう
+                item: ja:word:最中:さいちゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 眠く
+                base: 眠い
+                reading: ねむく
+                item: ja:word:眠い:ねむい
+              - surface: なりました
+                base: なる
+                reading: なりました
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The engine stopped while I was driving.
+          answer:
+            text: 運転している最中にエンジンが止まりました。
+            tiles:
+              - surface: 運転している
+                base: 運転する
+                reading: うんてんしている
+                item: ja:word:運転:うんてん
+              - surface: 最中
+                base: 最中
+                reading: さいちゅう
+                item: ja:word:最中:さいちゅう
+              - surface: に
+                base: に
+                reading: に
+              - surface: エンジン
+                base: エンジン
+                reading: えんじん
+                item: ja:word:エンジン:エンジン
+              - surface: が
+                base: が
+                reading: が
+              - surface: 止まりました
+                base: 止まる
+                reading: とまりました
+                item: ja:word:止まる:とまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+  - key: ja-en:n3:on-the-road:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:on-the-road:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 税
+              match: tax
+              item: ja:word:税:ぜい
+            - term: 税金
+              match: tax money
+              item: ja:word:税金:ぜいきん
+            - term: 貯金
+              match: savings
+              item: ja:word:貯金:ちょきん
+            - term: 両替
+              match: changing money
+              item: ja:word:両替:りょうがえ
+            - term: 硬貨
+              match: coin
+              item: ja:word:硬貨:こうか
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one tells cars to stop or go?
+          options:
+            - text: 左右
+            - text: 免許
+            - text: 歩道
+            - text: 信号
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「道が渋滞しています。」mean?
+          options:
+            - text: The road is closed.
+            - text: The road is new.
+            - text: There is a car accident.
+            - text: There is a traffic jam.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ここに駐車しないでください。」mean?
+          options:
+            - text: Please do not walk here.
+            - text: Please do not park here.
+            - text: Please do not smoke here.
+            - text: Please do not turn here.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 財産
+              match: fortune, property
+              item: ja:word:財産:ざいさん
+            - term: 金庫
+              match: safe
+              item: ja:word:金庫:きんこ
+            - term: 金
+              match: money
+              item: ja:word:金:かね
+            - term: 金銭
+              match: money (formal)
+              item: ja:word:金銭:きんせん
+            - term: 費用
+              match: cost
+              item: ja:word:費用:ひよう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Walk along the sidewalk.
+          before: 歩道
+          after: 歩いてください。
+          accept:
+            - text: に沿って
+            - text: にそって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The brakes broke right while I was driving. (use 運転する)
+          before: ''
+          after: 最中に、ブレーキが壊れました。
+          accept:
+            - text: 運転している
+            - text: うんてんしている
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you need to drive a car?
+          options:
+            - text: 免許
+            - text: 衝突
+            - text: 混雑
+            - text: 奨学金
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 支出
+              match: spending
+              item: ja:word:支出:ししゅつ
+            - term: 銀
+              match: silver
+              item: ja:word:銀:ぎん
+            - term: 寄付
+              match: donation
+              item: ja:word:寄付:きふ
+            - term: 株
+              match: stock, share
+              item: ja:word:株:かぶ
+            - term: 金融
+              match: finance
+              item: ja:word:金融:きんゆう
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「左右をよく見てください。」mean?
+          options:
+            - text: Look carefully up and down.
+            - text: Look carefully behind you.
+            - text: Look carefully left and right.
+            - text: Look carefully at the sign.
+          correct: 2
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The dog is pulling the rope.
+          answer:
+            text: 犬がひもを引っ張っています。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ひも
+                base: ひも
+                reading: ひも
+                item: ja:word:ひも:ひも
+              - surface: を
+                base: を
+                reading: を
+              - surface: 引っ張っています
+                base: 引っ張る
+                reading: ひっぱっています
+                item: ja:word:引っ張る:ひっぱる
+          distractors:
+            - surface: 回して
+              base: 回す
+              reading: まわして
+              item: ja:word:回す:まわす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物価
+              match: prices
+              item: ja:word:物価:ぶっか
+            - term: 請求
+              match: charging, billing
+              item: ja:word:請求:せいきゅう
+            - term: 金
+              match: gold
+              item: ja:word:金:きん
+            - term: 余裕
+              match: room, something to spare
+              item: ja:word:余裕:よゆう
+            - term: 企業
+              match: company, enterprise
+              item: ja:word:企業:きぎょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We caught up with the truck.
+          answer:
+            text: 私たちはトラックに追い付きました。
+            tiles:
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: トラック
+                base: トラック
+                reading: とらっく
+                item: ja:word:トラック:トラック
+              - surface: に
+                base: に
+                reading: に
+              - surface: 追い付きました
+                base: 追い付く
+                reading: おいつきました
+                item: ja:word:追い付く:おいつく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “engine”?
+          answerLanguage: target
+          accept:
+            - text: エンジン
