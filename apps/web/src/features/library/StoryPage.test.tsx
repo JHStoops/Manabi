@@ -22,11 +22,12 @@ beforeAll(() => {
   })) as unknown as typeof window.matchMedia;
   Object.assign(globalThis, {
     Audio: function (
-      this: { src: string; playbackRate: number; play: () => Promise<void> },
+      this: { src: string; playbackRate: number; play: () => Promise<void>; pause(): void },
       src: string,
     ) {
       this.src = src;
       this.playbackRate = 1;
+      this.pause = () => {};
       this.play = () => {
         played.push({ src: this.src, playbackRate: this.playbackRate });
         return Promise.resolve();

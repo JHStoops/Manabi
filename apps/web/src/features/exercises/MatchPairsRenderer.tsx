@@ -2,11 +2,13 @@ import { useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import type { MatchPairsPayload } from '@manabi/core';
+import { clipUrl, useSpeech } from '../audio/speech';
 import type { ExerciseRendererProps } from './registry';
 import { ChoiceButton, Prompt, shuffled } from './ui';
 
 // EX-02 match pairs (FR-042): tap a term and a match to pair them. A wrong pairing is retried
-// (Product Spec section 4); the answer is reported once every pair is matched.
+// (Product Spec section 4); the answer is reported once every pair is matched. FR-137 (#452): a
+// tapped term is spoken; matches (meanings) are silent.
 
 const Columns = styled.div`
   display: grid;
@@ -29,6 +31,7 @@ export default function MatchPairsRenderer({
   onAnswer,
 }: ExerciseRendererProps<MatchPairsPayload, number[]>) {
   const { t } = useTranslation();
+  const { speak } = useSpeech();
   const [matchOrder] = useState(() => shuffled(payload.pairs.map((_, index) => index)));
   const [selected, setSelected] = useState<{ side: Side; index: number } | null>(null);
   const [matched, setMatched] = useState<number[]>([]);
@@ -36,6 +39,12 @@ export default function MatchPairsRenderer({
 
   const tap = (side: Side, index: number) => {
     if (matched.includes(index)) return;
+    const { term, itemId } = payload.pairs[index]!;
+    // A term is its item's written form, in the course language; without an item it may not be.
+    if (side === 'term' && itemId) {
+      const url = clipUrl({ type: 'item', id: itemId });
+      void speak({ reading: term, clip: () => Promise.resolve(url) });
+    }
     if (!selected || selected.side === side) {
       setSelected(selected?.side === side && selected.index === index ? null : { side, index });
       return;

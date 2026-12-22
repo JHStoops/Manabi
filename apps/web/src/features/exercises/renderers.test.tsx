@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import {
   CHOICE_TYPE,
   CONJUGATE_TYPE,
@@ -106,6 +106,81 @@ describe('EX-02 match pairs renderer', () => {
     });
     expect(onAnswer).toHaveBeenCalledTimes(1);
     expect(grade()).toBe('correct');
+  });
+
+  describe('speech (FR-137, #452)', () => {
+    const jaVoice = { lang: 'ja-JP' } as SpeechSynthesisVoice;
+    let played: string[];
+    let paused: string[];
+    let play: jest.Mock;
+    let speak: jest.Mock;
+    const withItems: Exercise = {
+      type: MATCH_PAIRS_TYPE,
+      payload: {
+        pairs: kana.map((term, i) => ({ term, match: romaji[i], itemId: i === 4 ? null : i + 1 })),
+      },
+    };
+    const tap = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
+
+    beforeEach(() => {
+      played = [];
+      paused = [];
+      play = jest.fn().mockResolvedValue(undefined);
+      speak = jest.fn();
+      Object.assign(globalThis, {
+        speechSynthesis: {
+          getVoices: () => [jaVoice],
+          speak,
+          cancel() {},
+          addEventListener() {},
+          removeEventListener() {},
+        },
+        SpeechSynthesisUtterance: function (this: { text: string }, text: string) {
+          this.text = text;
+        },
+        Audio: function (this: { play: jest.Mock; pause(): void }, src: string) {
+          played.push(src);
+          this.play = play;
+          this.pause = () => void paused.push(src);
+        },
+      });
+    });
+    afterEach(() => {
+      for (const name of ['speechSynthesis', 'SpeechSynthesisUtterance', 'Audio']) {
+        Reflect.deleteProperty(globalThis, name);
+      }
+    });
+
+    it("plays a tapped term's clip and stops the one before it", async () => {
+      renderExercise(withItems);
+      await screen.findByRole('button', { name: 'あ' });
+      tap('あ');
+      await waitFor(() => expect(played).toEqual(['/api/v1/media/audio/item/1']));
+      tap('い');
+      await waitFor(() => expect(played).toHaveLength(2));
+      expect(played[1]).toBe('/api/v1/media/audio/item/2');
+      expect(paused).toEqual(['/api/v1/media/audio/item/1']);
+      expect(speak).not.toHaveBeenCalled();
+    });
+
+    it('uses the device voice when the clip cannot play', async () => {
+      play.mockRejectedValue(new Error('NotSupportedError'));
+      renderExercise(withItems);
+      await screen.findByRole('button', { name: 'あ' });
+      tap('あ');
+      await waitFor(() => expect(speak).toHaveBeenCalled());
+      expect(speak.mock.calls[0]![0]).toMatchObject({ text: 'あ', voice: jaVoice });
+    });
+
+    it('is silent for meanings and for terms without an item', async () => {
+      renderExercise(withItems);
+      await screen.findByRole('button', { name: 'a' });
+      tap('a');
+      tap('お');
+      await Promise.resolve();
+      expect(played).toEqual([]);
+      expect(speak).not.toHaveBeenCalled();
+    });
   });
 });
 
