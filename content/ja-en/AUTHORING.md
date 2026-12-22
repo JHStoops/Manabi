@@ -379,6 +379,10 @@ Example: N4. Do it on a branch `issue-<n>-<slug>`.
    ```
    (The KanjiVG file name follows `datasets.ts`.) Read the run summaries: `unmatched` words need a
    supplementary entry or a different reading, and `skippedOwned` keys belong to an authored item.
+   On a new database, run the Tatoeba import again after the full pack import of step 6: only then
+   do the pack's own spellings (本当 for ほんとう) match, which recovers several hundred sentences.
+   Compare the sentences per level before and after: a new word can take sentences from an easier
+   one that shares its spelling.
 4. **Draft units.** For each unit, add `units/<nn>-<slug>.yaml` with `status: draft` lessons,
    alternating kana or vocabulary or kanji lessons with grammar lessons. Draft grammar pages in
    `grammar/`, tag sentences in `sentences.yaml`, and add topics if needed. Reference the level's plan

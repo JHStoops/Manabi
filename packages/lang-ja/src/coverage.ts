@@ -50,7 +50,9 @@ const KANJI = /\p{Script=Han}/u;
  */
 export function tileForms(tile: Tile): string[] {
   const { base, surface, reading } = tile;
-  const forms = [base];
+  // #446: "please" (下さい), which kuromoji reads as a form of 下さる. It goes first, or listing
+  // くださる at a later level (#100) would take every ～てください sentence there.
+  const forms = surface === 'ください' || surface === '下さい' ? ['ください', base] : [base];
   const add = (form: string) => {
     if (form && !forms.includes(form)) forms.push(form);
   };
@@ -59,8 +61,6 @@ export function tileForms(tile: Tile): string[] {
     base.endsWith('る') && !NOT_POTENTIAL.has(base) ? POTENTIAL[base.at(-2) ?? ''] : undefined;
   if (ending && base.length > 2) add(base.slice(0, -2) + ending);
   if (OWN_WORDS.has(base)) return forms;
-  // #446: "please" (下さい), which kuromoji reads as a form of 下さる.
-  if (surface === 'ください' || surface === '下さい') add('ください');
   // A noun with する (電話する), a group of people (私たち), a polite お or ご (お昼, お会いする).
   if (base.length > 2 && base.endsWith('する')) add(base.slice(0, -2));
   if (/.(たち|達)$/.test(base)) add(base.replace(/(たち|達)$/, ''));
