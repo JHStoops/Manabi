@@ -1,0 +1,1125 @@
+# N3 unit 20 (#101). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:job-hunting
+section: ja-en:n3-2
+title: Looking for a job
+status: published
+lessons:
+  - key: ja-en:n3:job-hunting:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:職:しょく
+      - ja:word:職業:しょくぎょう
+      - ja:word:就職:しゅうしょく
+      - ja:word:失業:しつぎょう
+      - ja:word:給料:きゅうりょう
+      - ja:word:働き:はたらき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 農家
+              match: farmhouse, farmer
+              item: ja:word:農家:のうか
+            - term: 農業
+              match: farming
+              item: ja:word:農業:のうぎょう
+            - term: 農民
+              match: farmer, peasant
+              item: ja:word:農民:のうみん
+            - term: 畑
+              match: field (for crops)
+              item: ja:word:畑:はたけ
+            - term: 野
+              match: field, plain
+              item: ja:word:野:の
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 湾
+              match: bay
+              item: ja:word:湾:わん
+            - term: 田
+              match: rice field
+              item: ja:word:田:た
+            - term: 土
+              match: soil, earth
+              item: ja:word:土:つち
+            - term: 泥
+              match: mud
+              item: ja:word:泥:どろ
+            - term: 岩
+              match: rock
+              item: ja:word:岩:いわ
+  - key: ja-en:n3:job-hunting:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:収入:しゅうにゅう
+      - ja:word:稼ぐ:かせぐ
+      - ja:word:雇う:やとう
+      - ja:word:辞める:やめる
+      - ja:word:勤め:つとめ
+      - ja:word:休暇:きゅうか
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 作物
+              match: crop
+              item: ja:word:作物:さくもつ
+            - term: 収穫
+              match: harvest
+              item: ja:word:収穫:しゅうかく
+            - term: 刈る
+              match: to cut, mow
+              item: ja:word:刈る:かる
+            - term: 穀物
+              match: grain
+              item: ja:word:穀物:こくもつ
+            - term: 丘
+              match: hill
+              item: ja:word:丘:おか
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 地面
+              match: ground
+              item: ja:word:地面:じめん
+            - term: 根
+              match: root
+              item: ja:word:根:ね
+            - term: 芽
+              match: bud, sprout
+              item: ja:word:芽:め
+            - term: 種
+              match: seed
+              item: ja:word:種:たね
+            - term: 土地
+              match: land, plot
+              item: ja:word:土地:とち
+  - key: ja-en:n3:job-hunting:ni-kansuru
+    type: grammar
+    title: 'Concerning: に関する'
+    status: published
+    items:
+      - ja:grammar:ni-kansuru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a book about history.”?
+          options:
+            - text: これは歴史に関する本です。
+            - text: これは歴史を関する本です。
+            - text: これは歴史に関して本です。
+            - text: これは歴史の関する本です。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a question concerning the exam.”?
+          options:
+            - text: 試験に関して質問があります。
+            - text: 試験に関する質問をあります。
+            - text: 試験を関して質問があります。
+            - text: 試験が関して質問があります。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We talked about the salary.”?
+          options:
+            - text: 給料に関する話しました。
+            - text: 給料に関して話しました。
+            - text: 給料を関して話しました。
+            - text: 給料へ関して話しました。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「健康に関するニュース」mean?
+          options:
+            - text: news that is healthy
+            - text: news for healthy people
+            - text: news about health
+            - text: news from a hospital
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この事故に関して、何か知っていますか。」mean?
+          options:
+            - text: Did you have an accident?
+            - text: Do you know anything about this accident?
+            - text: Who caused this accident?
+            - text: Do you know where the accident was?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「日本の経済に関する本を読みました。」mean?
+          options:
+            - text: I read a book about the Japanese economy.
+            - text: I read a book by a Japanese writer.
+            - text: I bought a book in Japan.
+            - text: I read a book about buying things.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before a noun?
+          options:
+            - text: に関して
+            - text: に関した後
+            - text: に関する
+            - text: に関すると
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does に関して sound next to について?
+          options:
+            - text: more casual
+            - text: more childish
+            - text: more formal
+            - text: ruder
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which easier word is close to に関して?
+          options:
+            - text: について
+            - text: にとって
+            - text: として
+            - text: のせいで
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one fits? 「仕事＿質問があります。」
+          options:
+            - text: に関するは
+            - text: にとって
+            - text: の関して
+            - text: に関して
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am looking for a book about animals.
+          before: 動物に
+          after: 本を探しています。
+          accept:
+            - text: 関する
+            - text: かんする
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have nothing to say about that.
+          before: それに
+          after: 、言うことはありません。
+          accept:
+            - text: 関して
+            - text: 関しては
+            - text: かんして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He gave a talk about education.
+          before: 彼は教育
+          after: 関する話をしました。
+          accept:
+            - text: に
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I read an article about the sea.
+          before: 海
+          after: 文章を読みました。
+          accept:
+            - text: に関する
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There was a question about the rule.
+          before: 規則
+          after: 質問がありました。
+          accept:
+            - text: に関する
+            - text: に関して
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I know little about music.
+          before: 音楽に
+          after: 、あまり知りません。
+          accept:
+            - text: 関して
+            - text: 関しては
+            - text: かんして
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: She wrote a letter about her job.
+          before: 彼女は仕事に
+          after: 手紙を書きました。
+          accept:
+            - text: 関する
+            - text: かんする
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We talked about the plan for the trip.
+          before: 旅行の予定に
+          after: 話しました。
+          accept:
+            - text: 関して
+            - text: かんして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I read a book about jobs.
+          answer:
+            text: 職業に関する本を読みました。
+            tiles:
+              - surface: 職業
+                base: 職業
+                reading: しょくぎょう
+                item: ja:word:職業:しょくぎょう
+              - surface: に関する
+                base: に関する
+                reading: にかんする
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読みました
+                base: 読む
+                reading: よみました
+                item: ja:word:読む:よむ
+          distractors:
+            - surface: 関して
+              base: 関す
+              reading: かんして
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He knows a lot about cars.
+          answer:
+            text: 彼は車に関してよく知っています。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: に関して
+                base: に関して
+                reading: にかんして
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 知っています
+                base: 知る
+                reading: しっています
+                item: ja:word:知る:しる
+          distractors:
+            - surface: 関する
+              base: 関する
+              reading: かんする
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This is a problem about money.
+          answer:
+            text: これはお金に関する問題です。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: に関する
+                base: に関する
+                reading: にかんする
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have a question about the vacation.
+          answer:
+            text: 休暇に関して質問があります。
+            tiles:
+              - surface: 休暇
+                base: 休暇
+                reading: きゅうか
+                item: ja:word:休暇:きゅうか
+              - surface: に関して
+                base: に関して
+                reading: にかんして
+              - surface: 質問
+                base: 質問
+                reading: しつもん
+                item: ja:word:質問:しつもん
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I like films about the war.
+          answer:
+            text: 戦争に関する映画が好きです。
+            tiles:
+              - surface: 戦争
+                base: 戦争
+                reading: せんそう
+                item: ja:word:戦争:せんそう
+              - surface: に関する
+                base: に関する
+                reading: にかんする
+              - surface: 映画
+                base: 映画
+                reading: えいが
+                item: ja:word:映画:えいが
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:job-hunting:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:経験:けいけん
+      - ja:word:能力:のうりょく
+      - ja:word:有能:ゆうのう
+      - ja:word:才能:さいのう
+      - ja:word:就く:つく
+      - ja:word:オフィス:オフィス
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 岸
+              match: shore, bank
+              item: ja:word:岸:きし
+            - term: 沖
+              match: open sea
+              item: ja:word:沖:おき
+            - term: 谷
+              match: valley
+              item: ja:word:谷:たに
+            - term: 泉
+              match: spring, fountain
+              item: ja:word:泉:いずみ
+            - term: 陸
+              match: land, shore
+              item: ja:word:陸:りく
+  - key: ja-en:n3:job-hunting:kanji-1
+    type: kanji
+    title: Kanji 園 職 辞 勤
+    status: published
+    items:
+      - ja:kanji:園
+      - ja:kanji:職
+      - ja:kanji:辞
+      - ja:kanji:勤
+  - key: ja-en:n3:job-hunting:wo-tsuujite
+    type: grammar
+    title: 'Through: を通じて'
+    status: published
+    items:
+      - ja:grammar:wo-tsuujite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I met her through a friend.”?
+          options:
+            - text: 友達に通じて彼女に会いました。
+            - text: 友達を通じて彼女に会いました。
+            - text: 友達の通じて彼女に会いました。
+            - text: 友達が通じて彼女に会いました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I learned it through television.”?
+          options:
+            - text: テレビに通じて知りました。
+            - text: テレビで通じて知りました。
+            - text: テレビを通じる知りました。
+            - text: テレビを通じて知りました。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is warm here all year.”?
+          options:
+            - text: ここは一年に通じて暖かいです。
+            - text: ここは一年が通じて暖かいです。
+            - text: ここは一年を通じるに暖かいです。
+            - text: ここは一年を通じて暖かいです。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「仕事を通じて、たくさんの人に会いました。」mean?
+          options:
+            - text: I left my work to meet people.
+            - text: I met many people through my work.
+            - text: Many people came to my work.
+            - text: I work with only a few people.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「スポーツを通じて友達ができました。」mean?
+          options:
+            - text: My friends gave up sports.
+            - text: I can do sports with my friends.
+            - text: I made a sports team for my friends.
+            - text: I made friends through sports.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「本を通して、いろいろなことを学びました。」mean?
+          options:
+            - text: I learned to write books.
+            - text: I taught many things from a book.
+            - text: I learned many things through books.
+            - text: I read books after school.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means the same as を通じて?
+          options:
+            - text: をはじめ
+            - text: にとって
+            - text: のたびに
+            - text: を通して
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does 「一年を通じて」 mean?
+          options:
+            - text: once a year
+            - text: after one year
+            - text: throughout the year
+            - text: for the first year
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You got your job because your uncle knew the company. What do you say?
+          options:
+            - text: おじを通じて就職しました。
+            - text: おじのせいで就職しました。
+            - text: おじにとって就職しました。
+            - text: おじとして就職しました。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which particle goes before 通じて?
+          options:
+            - text: に
+            - text: を
+            - text: が
+            - text: で
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I got the job through my teacher.
+          before: 先生を
+          after: 、就職しました。
+          accept:
+            - text: 通じて
+            - text: 通して
+            - text: つうじて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I heard the news through a friend.
+          before: 友達
+          after: 通じて、ニュースを聞きました。
+          accept:
+            - text: を
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We talk through the computer.
+          before: パソコンを
+          after: 話します。
+          accept:
+            - text: 通じて
+            - text: 通して
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It rains here all through the year.
+          before: ここは一年
+          after: 雨が降ります。
+          accept:
+            - text: を通じて
+            - text: を通して
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I learned about Japan through movies.
+          before: 映画
+          after: 、日本のことを学びました。
+          accept:
+            - text: を通じて
+            - text: を通して
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Children learn through play.
+          before: 子供は遊び
+          after: 学びます。
+          accept:
+            - text: を通じて
+            - text: を通して
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Through this experience, I became strong.
+          before: この経験を
+          after: 、強くなりました。
+          accept:
+            - text: 通じて
+            - text: 通して
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I sent the letter through him.
+          before: 彼
+          after: 手紙を渡しました。
+          accept:
+            - text: を通じて
+            - text: を通して
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I met my husband through work.
+          answer:
+            text: 仕事を通じて夫と会いました。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を通じて
+                base: を通じて
+                reading: をつうじて
+              - surface: 夫
+                base: 夫
+                reading: おっと
+                item: ja:word:夫:おっと
+              - surface: と
+                base: と
+                reading: と
+              - surface: 会いました
+                base: 会う
+                reading: あいました
+                item: ja:word:会う:あう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I found this job through a friend.
+          answer:
+            text: 友達を通じてこの仕事を見つけました。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: を通じて
+                base: を通じて
+                reading: をつうじて
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見つけました
+                base: 見つける
+                reading: みつけました
+                item: ja:word:見つける:みつける
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I know him through my sister.
+          answer:
+            text: 姉を通じて彼を知っています。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: を通じて
+                base: を通じて
+                reading: をつうじて
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 知っています
+                base: 知る
+                reading: しっています
+                item: ja:word:知る:しる
+          distractors:
+            - surface: にとって
+              base: にとって
+              reading: にとって
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I learned Japanese through songs.
+          answer:
+            text: 歌を通じて日本語を学びました。
+            tiles:
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: を通じて
+                base: を通じて
+                reading: をつうじて
+              - surface: 日本語
+                base: 日本語
+                reading: にほんご
+                item: ja:word:日本語:にほんご
+              - surface: を
+                base: を
+                reading: を
+              - surface: 学びました
+                base: 学ぶ
+                reading: まなびました
+                item: ja:word:学ぶ:まなぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: This park is beautiful all year.
+          answer:
+            text: この公園は一年を通じて美しいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一年
+                base: 一年
+                reading: いちねん
+              - surface: を通じて
+                base: を通じて
+                reading: をつうじて
+              - surface: 美しい
+                base: 美しい
+                reading: うつくしい
+                item: ja:word:美しい:うつくしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:job-hunting:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:job-hunting:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合格
+              match: passing an exam
+              item: ja:word:合格:ごうかく
+            - term: 答案
+              match: answer sheet
+              item: ja:word:答案:とうあん
+            - term: 解く
+              match: to solve
+              item: ja:word:解く:とく
+            - term: 解ける
+              match: to be solved
+              item: ja:word:解ける:とける
+            - term: 問い
+              match: question
+              item: ja:word:問い:とい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you get from your company every month?
+          options:
+            - text: 給料
+            - text: 才能
+            - text: 失業
+            - text: 勤め
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「父は会社を辞めました。」mean?
+          options:
+            - text: My father quit his company.
+            - text: My father joined a company.
+            - text: My father started a company.
+            - text: My father rested at his company.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 数字
+              match: number, digit
+              item: ja:word:数字:すうじ
+            - term: 計算
+              match: calculation
+              item: ja:word:計算:けいさん
+            - term: 集中
+              match: concentration
+              item: ja:word:集中:しゅうちゅう
+            - term: 努力
+              match: effort
+              item: ja:word:努力:どりょく
+            - term: 進学
+              match: going on to higher school
+              item: ja:word:進学:しんがく
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「彼女には音楽の才能があります。」mean?
+          options:
+            - text: She has a job in music.
+            - text: She has a lot of music.
+            - text: She has a talent for music.
+            - text: She has time for music.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I read a book about work abroad.
+          before: 外国の仕事
+          after: 本を読みました。
+          accept:
+            - text: に関する
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 留学
+              match: studying abroad
+              item: ja:word:留学:りゅうがく
+            - term: 専攻
+              match: major (subject)
+              item: ja:word:専攻:せんこう
+            - term: 奨学金
+              match: scholarship
+              item: ja:word:奨学金:しょうがくきん
+            - term: 上達
+              match: getting better at
+              item: ja:word:上達:じょうたつ
+            - term: たとえ
+              match: even if
+              item: ja:word:たとえ:たとえ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I got a job through my uncle.
+          before: おじを
+          after: 就職しました。
+          accept:
+            - text: 通じて
+            - text: 通して
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which verb means “to give someone a job”?
+          options:
+            - text: 稼ぐ
+            - text: 雇う
+            - text: 辞める
+            - text: 頼る
+          correct: 1
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ミス
+              match: mistake
+              item: ja:word:ミス:ミス
+            - term: 覚悟
+              match: being ready for the worst
+              item: ja:word:覚悟:かくご
+            - term: 失望
+              match: disappointment
+              item: ja:word:失望:しつぼう
+            - term: がっかり
+              match: feeling let down
+              item: ja:word:がっかり:がっかり
+            - term: 頼る
+              match: to rely on
+              item: ja:word:頼る:たよる
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「経験がなくてもいいですよ。」mean?
+          options:
+            - text: You must have experience.
+            - text: You have a lot of experience.
+            - text: You will lose your experience.
+            - text: You do not need experience.
+          correct: 3
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I took three days off.
+          answer:
+            text: 三日の休暇を取りました。
+            tiles:
+              - surface: 三日
+                base: 三日
+                reading: さんにち
+              - surface: の
+                base: の
+                reading: の
+              - surface: 休暇
+                base: 休暇
+                reading: きゅうか
+                item: ja:word:休暇:きゅうか
+              - surface: を
+                base: を
+                reading: を
+              - surface: 取りました
+                base: 取る
+                reading: とりました
+                item: ja:word:取る:とる
+          distractors:
+            - surface: 職業
+              base: 職業
+              reading: しょくぎょう
+              item: ja:word:職業:しょくぎょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 真剣
+              match: serious, earnest
+              item: ja:word:真剣:しんけん
+            - term: 必死
+              match: desperate, frantic
+              item: ja:word:必死:ひっし
+            - term: 参加
+              match: taking part
+              item: ja:word:参加:さんか
+            - term: 単語
+              match: word
+              item: ja:word:単語:たんご
+            - term: 動詞
+              match: verb
+              item: ja:word:動詞:どうし
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He earns a lot of money.
+          answer:
+            text: 彼はお金をたくさん稼いでいます。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: たくさん
+                base: たくさん
+                reading: たくさん
+                item: ja:word:たくさん:たくさん
+              - surface: 稼いでいます
+                base: 稼ぐ
+                reading: かせいでいます
+                item: ja:word:稼ぐ:かせぐ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “salary”?
+          answerLanguage: target
+          accept:
+            - text: 給料
+            - text: きゅうりょう
