@@ -1,0 +1,1047 @@
+# N3 unit 52 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:politics
+section: ja-en:n3-4
+title: Time to vote
+status: published
+lessons:
+  - key: ja-en:n3:politics:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:政府:せいふ
+      - ja:word:国会:こっかい
+      - ja:word:議会:ぎかい
+      - ja:word:議員:ぎいん
+      - ja:word:議長:ぎちょう
+      - ja:word:大臣:だいじん
+      - ja:word:首相:しゅしょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ついに
+              match: at last
+              item: ja:word:ついに:ついに
+            - term: 直ちに
+              match: immediately
+              item: ja:word:直ちに:ただちに
+            - term: 急に
+              match: suddenly
+              item: ja:word:急に:きゅうに
+            - term: 一時
+              match: for a time
+              item: ja:word:一時:いちじ
+            - term: 一瞬
+              match: an instant
+              item: ja:word:一瞬:いっしゅん
+  - key: ja-en:n3:politics:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:大統領:だいとうりょう
+      - ja:word:党:とう
+      - ja:word:投票:とうひょう
+      - ja:word:候補:こうほ
+      - ja:word:知事:ちじ
+      - ja:word:演説:えんぜつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 瞬間
+              match: moment
+              item: ja:word:瞬間:しゅんかん
+            - term: やがて
+              match: before long
+              item: ja:word:やがて:やがて
+            - term: まもなく
+              match: soon
+              item: ja:word:まもなく:まもなく
+            - term: すでに
+              match: already
+              item: ja:word:すでに:すでに
+            - term: 末
+              match: end (of a period)
+              item: ja:word:末:すえ
+  - key: ja-en:n3:politics:wo-megutte
+    type: grammar
+    title: 'Concerning (a dispute): をめぐって'
+    status: published
+    items:
+      - ja:grammar:wo-megutte
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The two countries are in talks over oil.”?
+          options:
+            - text: 石油がめぐって、二つの国が話し合っている。
+            - text: 石油をめぐって、二つの国が話し合っている。
+            - text: 石油にめぐって、二つの国が話し合っている。
+            - text: 石油のめぐって、二つの国が話し合っている。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The brothers fought over money.”?
+          options:
+            - text: お金をめぐって、兄弟がけんかした。
+            - text: お金でめぐって、兄弟がけんかした。
+            - text: お金はめぐって、兄弟がけんかした。
+            - text: お金へめぐって、兄弟がけんかした。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “problems concerning the plan”?
+          options:
+            - text: 計画がめぐる問題
+            - text: 計画をめぐって問題
+            - text: 計画をめぐる問題
+            - text: 計画にめぐる問題
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「その事件をめぐって、いろいろなうわさがある。」mean?
+          options:
+            - text: The rumors caused that incident.
+            - text: Nobody talks about that incident.
+            - text: The incident is only a rumor.
+            - text: There are many rumors surrounding that incident.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「税金をめぐって、議会で意見が分かれた。」mean?
+          options:
+            - text: The assembly agreed on taxes.
+            - text: The assembly paid the taxes.
+            - text: Taxes were divided among the people.
+            - text: In the assembly, opinions were divided over taxes.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼女をめぐって、二人の男がけんかした。」mean?
+          options:
+            - text: She fought two men.
+            - text: Two men walked around her.
+            - text: She made two men stop.
+            - text: Two men fought over her.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What kind of thing goes before をめぐって?
+          options:
+            - text: the time of a meeting
+            - text: the person who decides
+            - text: the center of a dispute or discussion
+            - text: the result of a vote
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What usually comes after をめぐって?
+          options:
+            - text: arguing or discussing
+            - text: eating, sleeping
+            - text: weather
+            - text: prices of food
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is it different from について?
+          options:
+            - text: It is for one person thinking alone.
+            - text: Many people take part, often against each other.
+            - text: It is more casual.
+            - text: It is only for good things.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which form goes before a noun?
+          options:
+            - text: をめぐって
+            - text: をめぐった後
+            - text: をめぐる
+            - text: をめぐり
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The two parties disagree over the law. (use 法律)
+          before: ''
+          after: をめぐって、二つの党の意見が違う。
+          accept:
+            - text: 法律
+            - text: ほうりつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The candidates argued about schools.
+          before: 学校の問題
+          after: めぐって、候補が話し合った。
+          accept:
+            - text: を
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: There was a long discussion over the plan.
+          before: 計画を
+          after: 、長い話し合いがあった。
+          accept:
+            - text: めぐって
+            - text: 巡って
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There are rumors about the money.
+          before: お金をめぐる
+          after: がある。
+          accept:
+            - text: うわさ
+            - text: 噂
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The family fought over the house. (use 家)
+          before: ''
+          after: をめぐって、家族がけんかした。
+          accept:
+            - text: 家
+            - text: いえ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Opinions differ over the minister's words. (use 言葉)
+          before: 大臣の
+          after: をめぐって、意見が分かれた。
+          accept:
+            - text: 言葉
+            - text: ことば
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The two companies went to court over the design.
+          before: 設計
+          after: 、二つの会社が裁判をした。
+          accept:
+            - text: をめぐって
+            - text: を巡って
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: People talked about the reason for his death. (use 理由)
+          before: 彼が死んだ
+          after: をめぐって、みんなが話した。
+          accept:
+            - text: 理由
+            - text: りゆう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They fought over the land.
+          answer:
+            text: 土地をめぐってけんかした。
+            tiles:
+              - surface: 土地
+                base: 土地
+                reading: とち
+                item: ja:word:土地:とち
+              - surface: をめぐって
+                base: をめぐって
+                reading: をめぐって
+              - surface: けんか
+                base: けんか
+                reading: けんか
+                item: ja:word:けんか:けんか
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There was a trial over the accident.
+          answer:
+            text: 事故をめぐって裁判があった。
+            tiles:
+              - surface: 事故
+                base: 事故
+                reading: じこ
+                item: ja:word:事故:じこ
+              - surface: をめぐって
+                base: をめぐって
+                reading: をめぐって
+              - surface: 裁判
+                base: 裁判
+                reading: さいばん
+                item: ja:word:裁判:さいばん
+              - surface: が
+                base: が
+                reading: が
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The assembly discussed the tax.
+          answer:
+            text: 税金をめぐって議会で話し合った。
+            tiles:
+              - surface: 税金
+                base: 税金
+                reading: ぜいきん
+                item: ja:word:税金:ぜいきん
+              - surface: をめぐって
+                base: をめぐって
+                reading: をめぐって
+              - surface: 議会
+                base: 議会
+                reading: ぎかい
+                item: ja:word:議会:ぎかい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 話し合った
+                base: 話し合う
+                reading: はなしあった
+                item: ja:word:話し合う:はなしあう
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There are many opinions about the plan.
+          answer:
+            text: 計画をめぐっていろいろな意見がある。
+            tiles:
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: をめぐって
+                base: をめぐって
+                reading: をめぐって
+              - surface: いろいろ
+                base: いろいろ
+                reading: いろいろ
+                item: ja:word:いろいろ:いろいろ
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 意見
+                base: 意見
+                reading: いけん
+                item: ja:word:意見:いけん
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The two are in a fight over a woman.
+          answer:
+            text: 女の人をめぐって二人はけんかしている。
+            tiles:
+              - surface: 女
+                base: 女
+                reading: おんな
+                item: ja:word:女:おんな
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: をめぐって
+                base: をめぐって
+                reading: をめぐって
+              - surface: 二人
+                base: 二人
+                reading: ににん
+              - surface: は
+                base: は
+                reading: は
+              - surface: けんか
+                base: けんか
+                reading: けんか
+                item: ja:word:けんか:けんか
+              - surface: している
+                base: する
+                reading: している
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n3:politics:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:代表:だいひょう
+      - ja:word:代理:だいり
+      - ja:word:支配:しはい
+      - ja:word:デモ:デモ
+      - ja:word:集まり:あつまり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 戻す
+              match: to put back
+              item: ja:word:戻す:もどす
+            - term: 最終
+              match: last, final
+              item: ja:word:最終:さいしゅう
+            - term: 同時
+              match: same time
+              item: ja:word:同時:どうじ
+            - term: 際
+              match: occasion
+              item: ja:word:際:さい
+            - term: 癖
+              match: habit
+              item: ja:word:癖:くせ
+  - key: ja-en:n3:politics:kanji-1
+    type: kanji
+    title: Kanji 鳴 投 配 説 演
+    status: published
+    items:
+      - ja:kanji:鳴
+      - ja:kanji:投
+      - ja:kanji:配
+      - ja:kanji:説
+      - ja:kanji:演
+  - key: ja-en:n3:politics:ni-oite
+    type: grammar
+    title: 'In, at (formal): において'
+    status: published
+    items:
+      - ja:grammar:ni-oite
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The meeting will be held in Tokyo.” (formal)?
+          options:
+            - text: 会議は東京をおいて行われます。
+            - text: 会議は東京がおいて行われます。
+            - text: 会議は東京へおいて行われます。
+            - text: 会議は東京において行われます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “In Japan, this is a big problem.”?
+          options:
+            - text: 日本において、これは大きい問題です。
+            - text: 日本をおいて、これは大きい問題です。
+            - text: 日本のおいて、これは大きい問題です。
+            - text: 日本からおいて、これは大きい問題です。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “the influence in society”?
+          options:
+            - text: 社会における影響
+            - text: 社会においてな影響
+            - text: 社会をおける影響
+            - text: 社会のおける影響
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今の社会において、電話は必要だ。」mean?
+          options:
+            - text: A phone was not necessary long ago.
+            - text: In today’s society, a phone is necessary.
+            - text: You must leave your phone now.
+            - text: You need a phone at night.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「試合は三番のグランドにおいて行います。」mean?
+          options:
+            - text: The game is on the third day.
+            - text: The game was at three.
+            - text: The game will be held at ground number three.
+            - text: Three teams use the ground.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「人生において、大切なのは友達だ。」mean?
+          options:
+            - text: My friends live a good life.
+            - text: In life, what matters is friends.
+            - text: Life is more important than friends.
+            - text: I left my friends.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday word for において?
+          options:
+            - text: で
+            - text: を
+            - text: から
+            - text: と
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Where do you often see において?
+          options:
+            - text: in talk between friends
+            - text: in letters to a child
+            - text: in formal notices, news and papers
+            - text: in orders at a café
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What can go before において?
+          options:
+            - text: only a person
+            - text: only a verb
+            - text: a place, a time or a field
+            - text: only a number
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is too formal? You talk to your friend.
+          options:
+            - text: 駅の喫茶店において会おう。
+            - text: 駅の喫茶店で会おう。
+            - text: 駅で待っているね。
+            - text: 喫茶店に行こうよ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The party will be held at the hotel. (use ホテル)
+          before: パーティーは
+          after: において行われます。
+          accept:
+            - text: ホテル
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: In the field of science, he is famous. (use 科学)
+          before: ''
+          after: において、彼は有名です。
+          accept:
+            - text: 科学
+            - text: かがく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: At today's meeting, the head spoke.
+          before: 今日の会議に
+          after: 、首相が話しました。
+          accept:
+            - text: おいて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is the largest problem in the country.
+          before: これはこの国に
+          after: 一番大きい問題です。
+          accept:
+            - text: おける
+            - text: おいて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In that situation, nobody could move. (use 状況)
+          before: その
+          after: において、誰も動けなかった。
+          accept:
+            - text: 状況
+            - text: じょうきょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The vote was held in the assembly. (use 議会)
+          before: 投票は
+          after: において行われた。
+          accept:
+            - text: 議会
+            - text: ぎかい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: In English, this word is not used.
+          before: 英語
+          after: 、この言葉は使いません。
+          accept:
+            - text: において
+            - text: では
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: In history, there was no such king. (use 歴史)
+          before: ''
+          after: において、そんな王はいなかった。
+          accept:
+            - text: 歴史
+            - text: れきし
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The speech was held in the park.
+          answer:
+            text: 演説は公園において行われた。
+            tiles:
+              - surface: 演説
+                base: 演説
+                reading: えんぜつ
+                item: ja:word:演説:えんぜつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: において
+                base: において
+                reading: において
+              - surface: 行われた
+                base: 行う
+                reading: おこなわれた
+                item: ja:word:行う:おこなう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In Japan, the prime minister is not chosen by vote.
+          answer:
+            text: 日本において首相は投票で選ばれない。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: において
+                base: において
+                reading: において
+              - surface: 首相
+                base: 首相
+                reading: しゅしょう
+                item: ja:word:首相:しゅしょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 投票
+                base: 投票
+                reading: とうひょう
+                item: ja:word:投票:とうひょう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 選ばれない
+                base: 選ぶ
+                reading: えらばれない
+                item: ja:word:選ぶ:えらぶ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In sports, the body is important.
+          answer:
+            text: スポーツにおいて体は大切です。
+            tiles:
+              - surface: スポーツ
+                base: スポーツ
+                reading: すぽーつ
+                item: ja:word:スポーツ:スポーツ
+              - surface: において
+                base: において
+                reading: において
+              - surface: 体
+                base: 体
+                reading: からだ
+                item: ja:word:体:からだ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大切
+                base: 大切
+                reading: たいせつ
+                item: ja:word:大切:たいせつ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: と
+              base: と
+              reading: と
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The wedding will be held at the hotel.
+          answer:
+            text: 結婚式はホテルにおいて行われます。
+            tiles:
+              - surface: 結婚式
+                base: 結婚式
+                reading: けっこんしき
+                item: ja:word:結婚式:けっこんしき
+              - surface: は
+                base: は
+                reading: は
+              - surface: ホテル
+                base: ホテル
+                reading: ほてる
+                item: ja:word:ホテル:ホテル
+              - surface: において
+                base: において
+                reading: において
+              - surface: 行われます
+                base: 行う
+                reading: おこなわれます
+                item: ja:word:行う:おこなう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In this company, he is the top.
+          answer:
+            text: この会社において彼がトップです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: において
+                base: において
+                reading: において
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: トップ
+                base: トップ
+                reading: とっぷ
+                item: ja:word:トップ:トップ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:politics:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:politics:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 火災
+              match: fire (disaster)
+              item: ja:word:火災:かさい
+            - term: 消防
+              match: firefighting
+              item: ja:word:消防:しょうぼう
+            - term: 炎
+              match: flame
+              item: ja:word:炎:ほのお
+            - term: 爆発
+              match: explosion
+              item: ja:word:爆発:ばくはつ
+            - term: 救助
+              match: rescue
+              item: ja:word:救助:きゅうじょ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who is the head of the government in Japan?
+          options:
+            - text: 知事
+            - text: 候補
+            - text: 議長
+            - text: 首相
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「投票に行きましたか。」mean?
+          options:
+            - text: Did you go to a party?
+            - text: Did you go to vote?
+            - text: Did you go to the post office?
+            - text: Did you go to the ballpark?
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「社長の代理で来ました。」mean?
+          options:
+            - text: I came to see the president.
+            - text: I came with the president.
+            - text: I am the new president.
+            - text: I came in place of the president.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The parties argued over the tax. (use 税金)
+          before: ''
+          after: をめぐって、党の意見が分かれた。
+          accept:
+            - text: 税金
+            - text: ぜいきん
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 溺れる
+              match: to drown
+              item: ja:word:溺れる:おぼれる
+            - term: 予防
+              match: prevention
+              item: ja:word:予防:よぼう
+            - term: 用心
+              match: taking care
+              item: ja:word:用心:ようじん
+            - term: 備える
+              match: to prepare for
+              item: ja:word:備える:そなえる
+            - term: 苦痛
+              match: pain, agony
+              item: ja:word:苦痛:くつう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The speech will be held in the hall.
+          before: 演説は会場に
+          after: 行われます。
+          accept:
+            - text: おいて
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do many people walking in the street with signs do?
+          options:
+            - text: 投票
+            - text: 代理
+            - text: 支配
+            - text: デモ
+          correct: 3
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He was chosen as a representative. (use 代表)
+          before: 彼は
+          after: に選ばれた。
+          accept:
+            - text: 代表
+            - text: だいひょう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 倒す
+              match: to knock down
+              item: ja:word:倒す:たおす
+            - term: 燃える
+              match: to burn
+              item: ja:word:燃える:もえる
+            - term: 灰
+              match: ash
+              item: ja:word:灰:はい
+            - term: 無事
+              match: safe, unharmed
+              item: ja:word:無事:ぶじ
+            - term: 犯罪
+              match: crime
+              item: ja:word:犯罪:はんざい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The minister made a public speech.
+          answer:
+            text: 大臣が演説をした。
+            tiles:
+              - surface: 大臣
+                base: 大臣
+                reading: だいじん
+                item: ja:word:大臣:だいじん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 演説
+                base: 演説
+                reading: えんぜつ
+                item: ja:word:演説:えんぜつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The president came to Japan.
+          answer:
+            text: 大統領が日本に来た。
+            tiles:
+              - surface: 大統領
+                base: 大統領
+                reading: だいとうりょう
+                item: ja:word:大統領:だいとうりょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “government”?
+          answerLanguage: target
+          accept:
+            - text: 政府
+            - text: せいふ

@@ -1,0 +1,1553 @@
+# N3 unit 50 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:crime
+section: ja-en:n3-4
+title: Call the police
+status: published
+lessons:
+  - key: ja-en:n3:crime:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:犯罪:はんざい
+      - ja:word:犯人:はんにん
+      - ja:word:強盗:ごうとう
+      - ja:word:刑事:けいじ
+      - ja:word:逮捕:たいほ
+      - ja:word:殺す:ころす
+      - ja:word:奪う:うばう
+      - ja:word:つかむ:つかむ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 人生
+              match: (one's) life
+              item: ja:word:人生:じんせい
+            - term: 命
+              match: life
+              item: ja:word:命:いのち
+            - term: 生命
+              match: life (biology)
+              item: ja:word:生命:せいめい
+            - term: 生まれ
+              match: birth
+              item: ja:word:生まれ:うまれ
+            - term: 年齢
+              match: age
+              item: ja:word:年齢:ねんれい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 現在
+              match: the present
+              item: ja:word:現在:げんざい
+            - term: 近頃
+              match: lately
+              item: ja:word:近頃:ちかごろ
+            - term: 以前
+              match: before
+              item: ja:word:以前:いぜん
+            - term: 先日
+              match: the other day
+              item: ja:word:先日:せんじつ
+            - term: 後
+              match: after (ご)
+              item: ja:word:後:ご
+  - key: ja-en:n3:crime:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:罪:つみ
+      - ja:word:罰する:ばっする
+      - ja:word:毒:どく
+      - ja:word:銃:じゅう
+      - ja:word:撃つ:うつ
+      - ja:word:武器:ぶき
+      - ja:word:警告:けいこく
+      - ja:word:跡:あと
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 年寄り
+              match: elderly person
+              item: ja:word:年寄り:としより
+            - term: 老い
+              match: old age
+              item: ja:word:老い:おい
+            - term: 成長
+              match: growth
+              item: ja:word:成長:せいちょう
+            - term: 発達
+              match: development
+              item: ja:word:発達:はったつ
+            - term: 死亡
+              match: death
+              item: ja:word:死亡:しぼう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 今後
+              match: from now on
+              item: ja:word:今後:こんご
+            - term: 今回
+              match: this time
+              item: ja:word:今回:こんかい
+            - term: 礼儀
+              match: courtesy
+              item: ja:word:礼儀:れいぎ
+            - term: 行儀
+              match: behavior
+              item: ja:word:行儀:ぎょうぎ
+            - term: 作法
+              match: etiquette
+              item: ja:word:作法:さほう
+  - key: ja-en:n3:crime:ta-to-omottara
+    type: grammar
+    title: 'Just when: たと思ったら'
+    status: published
+    items:
+      - ja:grammar:ta-to-omottara
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “No sooner did the rain stop than it began again.”?
+          options:
+            - text: 雨がやんだと思ったら、また降り出した。
+            - text: 雨がやんでと思ったら、また降り出した。
+            - text: 雨がやみと思ったら、また降り出した。
+            - text: 雨がやんだを思ったら、また降り出した。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He had just come home when he went out again.”?
+          options:
+            - text: 帰ってくると思うが、また出かけた。
+            - text: 帰ってきてと思ったら、また出かけた。
+            - text: 帰ってきたに思ったら、また出かけた。
+            - text: 帰ってきたと思ったら、また出かけた。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She had just sat down when she stood up.”?
+          options:
+            - text: 座りと思ったら、立ち上がった。
+            - text: 座ろうと思ったら、立ち上がった？
+            - text: 座ったと思ったら、立ち上がった。
+            - text: 座ってと思ったら、立ち上がった。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「泣いていたと思ったら、もう笑っている。」mean?
+          options:
+            - text: They were crying a moment ago, and now they are laughing.
+            - text: They cried because they laughed.
+            - text: They thought that they were crying.
+            - text: They will laugh and then cry.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「晴れたと思ったら、すぐに曇った。」mean?
+          options:
+            - text: It was cloudy, and then it cleared up.
+            - text: I thought that it would clear up.
+            - text: It was clear all day.
+            - text: It cleared up, and then it clouded over right away.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「春が来たと思ったら、雪が降った。」mean?
+          options:
+            - text: It snowed, so spring came.
+            - text: Just when spring seemed to be here, it snowed.
+            - text: I like snow in spring.
+            - text: Spring did not come this year.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the second part show?
+          options:
+            - text: the speaker's own plan
+            - text: something surprising that happens at once
+            - text: an order
+            - text: a reason
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before と思ったら in this use?
+          options:
+            - text: た-form
+            - text: て-form
+            - text: ない-form with で
+            - text: volitional form
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is close in meaning?
+          options:
+            - text: たとたん
+            - text: たことがある
+            - text: たほうがいい
+            - text: たままで
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one can you NOT say?
+          options:
+            - text: 彼は起きたと思ったら、また寝た。
+            - text: 犬は来たと思ったら、もういない。
+            - text: 雪は降ったと思ったら、もう消えた。
+            - text: 私は起きたと思ったら、すぐ顔を洗った。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The train had just come when it left. (use 来る)
+          before: 電車が
+          after: と思ったら、もう出てしまった。
+          accept:
+            - text: 来た
+            - text: きた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He had just begun to eat when he was finished. (use 食べ始める)
+          before: 食べ始めた
+          after: 、もう終わっていた。
+          accept:
+            - text: と思ったら
+            - text: とおもったら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The child had just gone to sleep when they woke up. (use 寝る)
+          before: 子供が
+          after: と思ったら、もう起きた。
+          accept:
+            - text: 寝た
+            - text: ねた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I had just found him when he was gone. (use 見える)
+          before: 彼の姿が
+          after: と思ったら、もう消えていた。
+          accept:
+            - text: 見えた
+            - text: みえた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I had just repaired it when it broke again.
+          before: 直った
+          after: 、また壊れた。
+          accept:
+            - text: と思ったら
+            - text: とおもったら
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The robber had just run away when he fell. (use 逃げる)
+          before: 強盗は
+          after: と思ったら、転んだ。
+          accept:
+            - text: 逃げた
+            - text: にげた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It had just got warm when it got cold again. (use なる)
+          before: 暖かく
+          after: と思ったら、また寒くなった。
+          accept:
+            - text: なった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They had just made up when they fought again.
+          before: 仲がよくなったと
+          after: 、またけんかした。
+          accept:
+            - text: 思ったら
+            - text: おもったら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: He had just arrived when he went home.
+          answer:
+            text: 彼は着いたと思ったらもう帰った。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 着いた
+                base: 着く
+                reading: ついた
+                item: ja:word:着く:つく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思ったら
+                base: 思う
+                reading: おもったら
+                item: ja:word:思う:おもう
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 帰った
+                base: 帰る
+                reading: かえった
+                item: ja:word:帰る:かえる
+          distractors:
+            - surface: 着いて
+              base: 着く
+              reading: ついて
+              item: ja:word:着く:つく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The phone had just stopped when it rang again.
+          answer:
+            text: 電話が止まったと思ったらまた鳴った。
+            tiles:
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 止まった
+                base: 止まる
+                reading: とまった
+                item: ja:word:止まる:とまる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思ったら
+                base: 思う
+                reading: おもったら
+                item: ja:word:思う:おもう
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 鳴った
+                base: 鳴る
+                reading: なった
+                item: ja:word:鳴る:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The sky had just got bright when it rained.
+          answer:
+            text: 空が明るくなったと思ったら雨が降った。
+            tiles:
+              - surface: 空
+                base: 空
+                reading: そら
+                item: ja:word:空:そら
+              - surface: が
+                base: が
+                reading: が
+              - surface: 明るく
+                base: 明るい
+                reading: あかるく
+                item: ja:word:明るい:あかるい
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思ったら
+                base: 思う
+                reading: おもったら
+                item: ja:word:思う:おもう
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 降った
+                base: 降る
+                reading: ふった
+                item: ja:word:降る:ふる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Spring had just come when summer came.
+          answer:
+            text: 春が来たと思ったらもう夏だ。
+            tiles:
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思ったら
+                base: 思う
+                reading: おもったら
+                item: ja:word:思う:おもう
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He had just stood up when he fell over.
+          answer:
+            text: 彼は立ったと思ったら転んだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 立った
+                base: 立つ
+                reading: たった
+                item: ja:word:立つ:たつ
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思ったら
+                base: 思う
+                reading: おもったら
+                item: ja:word:思う:おもう
+              - surface: 転んだ
+                base: 転ぶ
+                reading: ころんだ
+                item: ja:word:転ぶ:ころぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:crime:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:捕まる:つかまる
+      - ja:word:裁判:さいばん
+      - ja:word:証明:しょうめい
+      - ja:word:訴える:うったえる
+      - ja:word:救う:すくう
+      - ja:word:被害:ひがい
+      - ja:word:破る:やぶる
+      - ja:word:弁護士:べんごし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 故郷
+              match: hometown
+              item: ja:word:故郷:こきょう
+            - term: 過去
+              match: past
+              item: ja:word:過去:かこ
+            - term: 未来
+              match: future
+              item: ja:word:未来:みらい
+            - term: 暮らし
+              match: living, daily life
+              item: ja:word:暮らし:くらし
+            - term: 一方
+              match: on the other hand
+              item: ja:word:一方:いっぽう
+  - key: ja-en:n3:crime:kanji-1
+    type: kanji
+    title: Kanji 祖 警 殺 捕 罪
+    status: published
+    items:
+      - ja:kanji:祖
+      - ja:kanji:警
+      - ja:kanji:殺
+      - ja:kanji:捕
+      - ja:kanji:罪
+  - key: ja-en:n3:crime:dokoro-ka
+    type: grammar
+    title: 'Far from, let alone: どころか'
+    status: published
+    items:
+      - ja:grammar:dokoro-ka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Far from being cheap, it is very expensive.”?
+          options:
+            - text: 安くどころか、とても高いです。
+            - text: 安いどころか、とても高いです。
+            - text: 安いのどころか、とても高いです。
+            - text: 安いだどころか、とても高いです。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot even walk, let alone run.”?
+          options:
+            - text: 走ってどころか、歩くこともできない。
+            - text: 走りどころか、歩くこともできない。
+            - text: 走るをどころか、歩くこともできない。
+            - text: 走るどころか、歩くこともできない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not even have a bicycle, let alone a car.”?
+          options:
+            - text: 車のどころか、自転車もない。
+            - text: 車だどころか、自転車もない。
+            - text: 車をどころか、自転車もない。
+            - text: 車どころか、自転車もない。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「薬を飲んだが、治るどころか、もっと悪くなった。」mean?
+          options:
+            - text: I took medicine and got well at once.
+            - text: I got worse because I had no medicine.
+            - text: I took medicine, but far from getting well, I got worse.
+            - text: I got well without medicine.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は独身どころか、子供が三人もいる。」mean?
+          options:
+            - text: Far from being single, he has three children.
+            - text: He is single and has no children.
+            - text: He is single, but wants three children.
+            - text: He has three children, so he is not married.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「休みどころか、寝る時間もない。」mean?
+          options:
+            - text: I have no time even to sleep, let alone a day off.
+            - text: I sleep on my days off.
+            - text: I have a day off to sleep.
+            - text: I do not want a day off.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does どころか do?
+          options:
+            - text: It denies the first thing and says that the truth is far from it.
+            - text: It says that both are a little true.
+            - text: It gives a reason.
+            - text: It asks for a place.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does どころか NOT mean here?
+          options:
+            - text: let alone
+            - text: far from
+            - text: not just that
+            - text: a place
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes before どころか after a な-adjective such as 静か?
+          options:
+            - text: 静かに
+            - text: 静かだ
+            - text: 静かで
+            - text: 静か or 静かな
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend asks “Was the exam easy?” It was very hard. What do you say?
+          options:
+            - text: 簡単どころか、全然分からなかった。
+            - text: 簡単なうえに、全然分からなかった。
+            - text: 簡単なおかげで、全然分からなかった。
+            - text: 簡単にしては、全然分からなかった。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Far from being cold, it is hot. (use 寒い)
+          before: ''
+          after: どころか、暑いくらいだ。
+          accept:
+            - text: 寒い
+            - text: さむい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I do not even have a hundred yen, let alone ten thousand.
+          before: 一万円
+          after: 、百円もない。
+          accept:
+            - text: どころか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Far from thanking me, he got angry. (use 感謝する)
+          before: 彼は
+          after: どころか、怒った。
+          accept:
+            - text: 感謝する
+            - text: かんしゃする
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He cannot write his name, let alone kanji. (use 漢字)
+          before: ''
+          after: どころか、自分の名前も書けない。
+          accept:
+            - text: 漢字
+            - text: かんじ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Far from ending, the work increased. (use 終わる)
+          before: 仕事は
+          after: どころか、増えた。
+          accept:
+            - text: 終わる
+            - text: おわる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Far from being a criminal, he saved us. (use 犯人)
+          before: 彼は
+          after: どころか、私たちを救ってくれた。
+          accept:
+            - text: 犯人
+            - text: はんにん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Far from getting thin, I gained weight.
+          before: やせる
+          after: 、太ってしまった。
+          accept:
+            - text: どころか
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Far from being quiet, it is noisy here.
+          before: ここは静か
+          after: 、とてもうるさい。
+          accept:
+            - text: どころか
+            - text: などころか
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Far from winning, we lost everything.
+          answer:
+            text: 勝つどころか全部負けました。
+            tiles:
+              - surface: 勝つ
+                base: 勝つ
+                reading: かつ
+                item: ja:word:勝つ:かつ
+              - surface: どころか
+                base: どころか
+                reading: どころか
+              - surface: 全部
+                base: 全部
+                reading: ぜんぶ
+                item: ja:word:全部:ぜんぶ
+              - surface: 負けました
+                base: 負ける
+                reading: まけました
+                item: ja:word:負ける:まける
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I cannot even read it, let alone write it.
+          answer:
+            text: 書くどころか読むこともできない。
+            tiles:
+              - surface: 書く
+                base: 書く
+                reading: かく
+                item: ja:word:書く:かく
+              - surface: どころか
+                base: どころか
+                reading: どころか
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: も
+                base: も
+                reading: も
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          distractors:
+            - surface: 書いて
+              base: 書く
+              reading: かいて
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Far from being dull, it was wonderful.
+          answer:
+            text: つまらないどころか素晴らしかった。
+            tiles:
+              - surface: つまらない
+                base: つまらない
+                reading: つまらない
+                item: ja:word:つまらない:つまらない
+              - surface: どころか
+                base: どころか
+                reading: どころか
+              - surface: 素晴らしかった
+                base: 素晴らしい
+                reading: すばらしかった
+                item: ja:word:素晴らしい:すばらしい
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have no money for food, let alone clothes.
+          answer:
+            text: 服どころか食べ物を買うお金もない。
+            tiles:
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: どころか
+                base: どころか
+                reading: どころか
+              - surface: 食べ物
+                base: 食べ物
+                reading: たべもの
+                item: ja:word:食べ物:たべもの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Far from stopping, the rain got stronger.
+          answer:
+            text: 雨はやむどころか強くなった。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: は
+                base: は
+                reading: は
+              - surface: やむ
+                base: やむ
+                reading: やむ
+                item: ja:word:止む:やむ
+              - surface: どころか
+                base: どころか
+                reading: どころか
+              - surface: 強く
+                base: 強い
+                reading: つよく
+                item: ja:word:強い:つよい
+              - surface: なった
+                base: なる
+                reading: なった
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n3:crime:ittai
+    type: grammar
+    title: 'What on earth: いったい'
+    status: published
+    items:
+      - ja:grammar:ittai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What on earth are you doing?”?
+          options:
+            - text: いったい何をしている。
+            - text: いったい彼をしているの？
+            - text: いったい何をしているの？
+            - text: いったいそれをしてください。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Who on earth are you?”?
+          options:
+            - text: いったいあなたは誰ですか。
+            - text: いったいあなたは学生です。
+            - text: いったいあなたへ誰ですか。
+            - text: いったいあなたが学生だ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Where on earth did he go?”?
+          options:
+            - text: 彼はいったい駅へ行ったんだ。
+            - text: 彼はいったいどこへ行きなさい。
+            - text: 彼はいったいどこへ行ったんだろう。
+            - text: 彼はいったい家へ行きました。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「いったい、どうしたんですか。」mean?
+          options:
+            - text: What on earth is the matter?
+            - text: How do I get there?
+            - text: Please do it once.
+            - text: That is just how it is.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「いったい、いつまで待つんだ。」mean?
+          options:
+            - text: How long on earth do I have to wait?
+            - text: I will wait once more.
+            - text: Please wait until then.
+            - text: I waited for a long time.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「いったい誰がこんなことをしたの？」mean?
+          options:
+            - text: Did someone do this once?
+            - text: Nobody did such a thing.
+            - text: Who on earth did such a thing?
+            - text: Who wants to do this?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does いったい need in the sentence?
+          options:
+            - text: a question word
+            - text: a number
+            - text: a person's name
+            - text: a reason
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What feeling does いったい show?
+          options:
+            - text: thanks
+            - text: calm
+            - text: surprise, worry or anger
+            - text: boredom
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one can you NOT say with いったい?
+          options:
+            - text: いったい何が起こったんだ。
+            - text: いったい雨が降りました。
+            - text: いったいどうするの？
+            - text: いったい誰なんだ。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How should you use it to your boss?
+          options:
+            - text: with care, since it can sound like blame
+            - text: freely, since it is very polite
+            - text: in every question
+            - text: only in letters
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What on earth is this?
+          before: いったいこれは
+          after: ですか。
+          accept:
+            - text: 何
+            - text: なん
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Why on earth did you say such a thing?
+          before: ''
+          after: なぜそんなことを言ったの？
+          accept:
+            - text: いったい
+            - text: 一体
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When on earth will he come?
+          before: 彼はいったい
+          after: 来るんだろう。
+          accept:
+            - text: いつ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Who on earth broke the window?
+          before: いったい
+          after: が窓を壊したんだ。
+          accept:
+            - text: 誰
+            - text: だれ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How on earth did the criminal run away?
+          before: 犯人は
+          after: どうやって逃げたんだ。
+          accept:
+            - text: いったい
+            - text: 一体
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Where on earth is my wallet?
+          before: 私の財布はいったい
+          after: にあるの？
+          accept:
+            - text: どこ
+            - text: 何処
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: How much on earth did it cost?
+          before: いったい
+          after: かかったの？
+          accept:
+            - text: いくら
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: What on earth do you want?
+          before: ''
+          after: 何が欲しいんだ。
+          accept:
+            - text: いったい
+            - text: 一体
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What on earth happened?
+          answer:
+            text: いったい何があったんですか。
+            tiles:
+              - surface: いったい
+                base: いったい
+                reading: いったい
+                item: ja:word:一体:いったい
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: が
+                base: が
+                reading: が
+              - surface: あった
+                base: ある
+                reading: あった
+                item: ja:word:ある:ある
+              - surface: んです
+                base: ん
+                reading: んです
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Where on earth did you go?
+          answer:
+            text: いったいどこへ行ったのですか。
+            tiles:
+              - surface: いったい
+                base: いったい
+                reading: いったい
+                item: ja:word:一体:いったい
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行った
+                base: 行く
+                reading: いった
+                item: ja:word:行く:いく
+              - surface: のです
+                base: の
+                reading: のです
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Who on earth said such a thing?
+          answer:
+            text: いったい誰がそんなことを言ったのですか。
+            tiles:
+              - surface: いったい
+                base: いったい
+                reading: いったい
+                item: ja:word:一体:いったい
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: を
+                base: を
+                reading: を
+              - surface: 言った
+                base: 言う
+                reading: いった
+                item: ja:word:言う:いう
+              - surface: のです
+                base: の
+                reading: のです
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Why on earth did he do it?
+          answer:
+            text: 彼はいったいなぜしたんですか。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いったい
+                base: いったい
+                reading: いったい
+                item: ja:word:一体:いったい
+              - surface: なぜ
+                base: なぜ
+                reading: なぜ
+                item: ja:word:なぜ:なぜ
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+              - surface: んです
+                base: ん
+                reading: んです
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Who on earth is that person?
+          answer:
+            text: あの人はいったい誰ですか。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: いったい
+                base: いったい
+                reading: いったい
+                item: ja:word:一体:いったい
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:crime:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:crime:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 放送
+              match: broadcast
+              item: ja:word:放送:ほうそう
+            - term: 報告
+              match: report
+              item: ja:word:報告:ほうこく
+            - term: 発表
+              match: announcement
+              item: ja:word:発表:はっぴょう
+            - term: 情報
+              match: information
+              item: ja:word:情報:じょうほう
+            - term: 事件
+              match: incident, case
+              item: ja:word:事件:じけん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who helps you in court?
+          options:
+            - text: 強盗
+            - text: 犯人
+            - text: 弁護士
+            - text: 俳優
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「犯人が捕まりました。」mean?
+          options:
+            - text: The criminal ran away.
+            - text: The criminal was hurt.
+            - text: The criminal is not known.
+            - text: The criminal was caught.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出来事
+              match: event, happening
+              item: ja:word:出来事:できごと
+            - term: 事態
+              match: situation (serious)
+              item: ja:word:事態:じたい
+            - term: 現象
+              match: phenomenon
+              item: ja:word:現象:げんしょう
+            - term: 異常
+              match: abnormal
+              item: ja:word:異常:いじょう
+            - term: 現場
+              match: the scene, the spot
+              item: ja:word:現場:げんば
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「紙を破らないでください。」mean?
+          options:
+            - text: Please do not write on the paper.
+            - text: Please do not throw away the paper.
+            - text: Please do not tear the paper.
+            - text: Please do not fold the paper.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He had just stood up when he fell.
+          before: 立ち上がった
+          after: 、転んだ。
+          accept:
+            - text: と思ったら
+            - text: とおもったら
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 状況
+              match: circumstances
+              item: ja:word:状況:じょうきょう
+            - term: 状態
+              match: state, condition
+              item: ja:word:状態:じょうたい
+            - term: 現状
+              match: present situation
+              item: ja:word:現状:げんじょう
+            - term: 影響
+              match: influence
+              item: ja:word:影響:えいきょう
+            - term: 結果
+              match: result
+              item: ja:word:結果:けっか
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Far from helping, he laughed. (use 助ける)
+          before: 彼は
+          after: どころか、笑っていた。
+          accept:
+            - text: 助ける
+            - text: たすける
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Who on earth did it?
+          before: ''
+          after: 誰がやったの？
+          accept:
+            - text: いったい
+            - text: 一体
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 事実
+              match: fact
+              item: ja:word:事実:じじつ
+            - term: 行動
+              match: action
+              item: ja:word:行動:こうどう
+            - term: 明らか
+              match: clear, obvious
+              item: ja:word:明らか:あきらか
+            - term: 話題
+              match: topic
+              item: ja:word:話題:わだい
+            - term: 注目
+              match: attention
+              item: ja:word:注目:ちゅうもく
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do police give you before they punish you?
+          options:
+            - text: 毒
+            - text: 警告
+            - text: 武器
+            - text: 跡
+          correct: 1
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The police arrested the robber.
+          answer:
+            text: 警察は強盗を逮捕した。
+            tiles:
+              - surface: 警察
+                base: 警察
+                reading: けいさつ
+                item: ja:word:警察:けいさつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 強盗
+                base: 強盗
+                reading: ごうとう
+                item: ja:word:強盗:ごうとう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 逮捕した
+                base: 逮捕する
+                reading: たいほした
+                item: ja:word:逮捕:たいほ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 強調
+              match: emphasis
+              item: ja:word:強調:きょうちょう
+            - term: 意外
+              match: unexpected
+              item: ja:word:意外:いがい
+            - term: 重大
+              match: grave, important
+              item: ja:word:重大:じゅうだい
+            - term: 深刻
+              match: serious
+              item: ja:word:深刻:しんこく
+            - term: 非常
+              match: emergency
+              item: ja:word:非常:ひじょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The lawyer saved him.
+          answer:
+            text: 弁護士が彼を救った。
+            tiles:
+              - surface: 弁護士
+                base: 弁護士
+                reading: べんごし
+                item: ja:word:弁護士:べんごし
+              - surface: が
+                base: が
+                reading: が
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 救った
+                base: 救う
+                reading: すくった
+                item: ja:word:救う:すくう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “crime”?
+          answerLanguage: target
+          accept:
+            - text: 犯罪
+            - text: はんざい
+            - text: 罪
+            - text: つみ
