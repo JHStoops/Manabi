@@ -1,0 +1,1205 @@
+# N2 unit 21 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:shopping-street
+section: ja-en:n2-2
+title: The shopping street
+status: published
+lessons:
+  - key: ja-en:n2:shopping-street:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:商店:しょうてん
+      - ja:word:書店:しょてん
+      - ja:word:売店:ばいてん
+      - ja:word:ショップ:ショップ
+      - ja:word:商社:しょうしゃ
+      - ja:word:酒場:さかば
+      - ja:word:パターン:パターン
+      - ja:word:定員:ていいん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 仲直り
+              match: making up
+              item: ja:word:仲直り:なかなおり
+            - term: どなる
+              match: to shout, to yell
+              item: ja:word:どなる:どなる
+            - term: だます
+              match: to trick
+              item: ja:word:だます:だます
+            - term: 乱暴
+              match: rough, violent
+              item: ja:word:乱暴:らんぼう
+            - term: 暴れる
+              match: to act violently
+              item: ja:word:暴れる:あばれる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 知り合う
+              match: to get to know each other
+              item: ja:word:知り合う:しりあう
+            - term: 知人
+              match: acquaintance (formal)
+              item: ja:word:知人:ちじん
+            - term: 独り言
+              match: talking to oneself
+              item: ja:word:独り言:ひとりごと
+            - term: ささやく
+              match: to whisper
+              item: ja:word:ささやく:ささやく
+            - term: 話し合い
+              match: talk, discussion
+              item: ja:word:話し合い:はなしあい
+  - key: ja-en:n2:shopping-street:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:売買:ばいばい
+      - ja:word:売り切れ:うりきれ
+      - ja:word:売り切れる:うりきれる
+      - ja:word:売れ行き:うれゆき
+      - ja:word:売り上げ:うりあげ
+      - ja:word:特売:とくばい
+      - ja:word:発売:はつばい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: やっつける
+              match: to beat (an enemy)
+              item: ja:word:やっつける:やっつける
+            - term: 気をつける
+              match: to be careful
+              item: ja:word:気をつける:きをつける
+            - term: 慰める
+              match: to comfort
+              item: ja:word:慰める:なぐさめる
+            - term: 申し訳ない
+              match: I am very sorry
+              item: ja:word:申し訳ない:もうしわけない
+            - term: すまない
+              match: sorry
+              item: ja:word:すまない:すまない
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: エチケット
+              match: good manners
+              item: ja:word:エチケット:エチケット
+            - term: 昼寝
+              match: nap
+              item: ja:word:昼寝:ひるね
+            - term: 一休み
+              match: short break
+              item: ja:word:一休み:ひとやすみ
+            - term: 休息
+              match: rest
+              item: ja:word:休息:きゅうそく
+            - term: 休養
+              match: rest to get well
+              item: ja:word:休養:きゅうよう
+  - key: ja-en:n2:shopping-street:shidai-de
+    type: grammar
+    title: 'Depending on: 次第で'
+    status: published
+    items:
+      - ja:grammar:shidai-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The price changes depending on the size.”?
+          options:
+            - text: 大きさの次第が、ねだんが変わる。
+            - text: 大きさを次第で、ねだんが変わる。
+            - text: 大きさに次第を、ねだんが変わる。
+            - text: 大きさ次第で、ねだんが変わる。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You can pass, depending on your effort.”?
+          options:
+            - text: 努力次第で、合格できる。
+            - text: 努力が次第で、合格できる。
+            - text: 努力へ次第で、合格できる。
+            - text: 努力も次第が、合格できる。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is all up to you.”?
+          options:
+            - text: すべて君次第だ。
+            - text: すべて君が次第だ。
+            - text: すべて君を次第だ。
+            - text: すべて君に次第だ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「使い方次第で、便利にも危険にもなる。」mean?
+          options:
+            - text: It is always dangerous, however you use it.
+            - text: It can be handy or dangerous, depending on how you use it.
+            - text: It is handy because you know how to use it.
+            - text: It becomes dangerous when it is not used.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「考え方次第で、人生は楽しくなる。」mean?
+          options:
+            - text: Life is fun, so do not think.
+            - text: I think that life is not fun.
+            - text: Life can be fun, depending on how you think.
+            - text: Think about life after you have fun.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「行くかどうかは、天気次第です。」mean?
+          options:
+            - text: I will go in any weather.
+            - text: Whether I go depends on the weather.
+            - text: I will go as soon as the weather is fine.
+            - text: I do not care about the weather.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does A 次第で B say?
+          options:
+            - text: B changes with A.
+            - text: B comes right after A.
+            - text: B is the same whatever A is.
+            - text: A is caused by B.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before 次第で here?
+          options:
+            - text: a verb in the て-form
+            - text: a noun with の
+            - text: a noun
+            - text: an い-adjective
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「終わり次第」mean, with a ます-stem before 次第?
+          options:
+            - text: depending on the end
+            - text: until it is over
+            - text: as soon as it is over
+            - text: because it is over
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks if you can buy the car. It depends on the price. What do you say?
+          options:
+            - text: ねだん次第だね。
+            - text: ねだんのせいだね。
+            - text: ねだんのおかげだね。
+            - text: ねだんのくせにね。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You can make friends, depending on how you talk. (use 話し方)
+          before: ''
+          after: 次第で、友達ができる。
+          accept:
+            - text: 話し方
+            - text: はなしかた
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The taste changes depending on the salt. (use 塩)
+          before: ''
+          after: 次第で、味が変わる。
+          accept:
+            - text: 塩
+            - text: しお
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Whether we win depends on you.
+          before: 勝てるかどうかは、君
+          after: だ。
+          accept:
+            - text: 次第
+            - text: しだい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Depending on the shop, the price is different. (use 店)
+          before: ''
+          after: 次第で、ねだんが違う。
+          accept:
+            - text: 店
+            - text: みせ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The result changes depending on the practice. (use 練習)
+          before: ''
+          after: 次第で、結果は変わる。
+          accept:
+            - text: 練習
+            - text: れんしゅう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Life depends on money, some people say. (use お金)
+          before: 人生は
+          after: 次第だと言う人もいる。
+          accept:
+            - text: お金
+            - text: おかね
+            - text: 金
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Depending on the sales, we may get a bonus.
+          before: 売り上げ
+          after: 、ボーナスが出る。
+          accept:
+            - text: 次第で
+            - text: しだいで
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Whether I say yes depends on the job. (use 仕事)
+          before: いいと言うかどうかは
+          after: 次第だ。
+          accept:
+            - text: 仕事
+            - text: しごと
+            - text: 仕事の内容
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: A room gets brighter depending on the color.
+          answer:
+            text: 色次第で部屋は明るくなる。
+            tiles:
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: は
+                base: は
+                reading: は
+              - surface: 明るく
+                base: 明るい
+                reading: あかるく
+                item: ja:word:明るい:あかるい
+              - surface: なる
+                base: なる
+                reading: なる
+                item: ja:word:なる:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It depends on my mother.
+          answer:
+            text: それは母次第です。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You can win depending on your effort.
+          answer:
+            text: 努力次第で勝つことができる。
+            tiles:
+              - surface: 努力
+                base: 努力
+                reading: どりょく
+                item: ja:word:努力:どりょく
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 勝つ
+                base: 勝つ
+                reading: かつ
+                item: ja:word:勝つ:かつ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: できる
+                base: できる
+                reading: できる
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The plan changes depending on the weather.
+          answer:
+            text: 天気次第で計画が変わる。
+            tiles:
+              - surface: 天気
+                base: 天気
+                reading: てんき
+                item: ja:word:天気:てんき
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 変わる
+                base: 変わる
+                reading: かわる
+                item: ja:word:変わる:かわる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Whether we go or not depends on you.
+          answer:
+            text: 行くか行かないかは君次第だ。
+            tiles:
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: か
+                base: か
+                reading: か
+              - surface: 行かない
+                base: 行く
+                reading: いかない
+                item: ja:word:行く:いく
+              - surface: か
+                base: か
+                reading: か
+              - surface: は
+                base: は
+                reading: は
+              - surface: 君
+                base: 君
+                reading: きみ
+                item: ja:word:君:きみ
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:shopping-street:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:定価:ていか
+      - ja:word:割引:わりびき
+      - ja:word:送料:そうりょう
+      - ja:word:有料:ゆうりょう
+      - ja:word:フリー:フリー
+      - ja:word:第一:だいいち
+      - ja:word:賞品:しょうひん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: わびる
+              match: to apologize
+              item: ja:word:わびる:わびる
+            - term: 言い出す
+              match: to bring up, to start to say
+              item: ja:word:言い出す:いいだす
+            - term: ありがたい
+              match: grateful, welcome
+              item: ja:word:ありがたい:ありがたい
+            - term: しゃれ
+              match: joke, pun
+              item: ja:word:しゃれ:しゃれ
+            - term: 知り合い
+              match: acquaintance
+              item: ja:word:知り合い:しりあい
+  - key: ja-en:n2:shopping-street:kanji-1
+    type: kanji
+    title: Kanji 導 賞 届 凍 沸
+    status: published
+    items:
+      - ja:kanji:導
+      - ja:kanji:賞
+      - ja:kanji:届
+      - ja:kanji:凍
+      - ja:kanji:沸
+  - key: ja-en:n2:shopping-street:shidai-dewa
+    type: grammar
+    title: 'In some cases, depending on: 次第では'
+    status: published
+    items:
+      - ja:grammar:shidai-dewa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Depending on the result, I may quit.”?
+          options:
+            - text: 結果が次第では、辞めるかもしれない。
+            - text: 結果を次第では、辞めるかもしれない。
+            - text: 結果に次第では、辞めるかもしれない。
+            - text: 結果次第では、辞めるかもしれない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Depending on the weather, it may be canceled.”?
+          options:
+            - text: 天気の次第が、中止になることもある。
+            - text: 天気次第では、中止になることもある。
+            - text: 天気を次第では、中止になることもある。
+            - text: 天気より次第で、中止になることもある。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “In some cases, depending on the price, I will buy it.”?
+          options:
+            - text: ねだんが次第では、買ってもいい。
+            - text: ねだんで次第には、買ってもいい。
+            - text: ねだんも次第を、買ってもいい。
+            - text: ねだん次第では、買ってもいい。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「検査の結果次第では、入院することになる。」mean?
+          options:
+            - text: You will go into the hospital to have a test.
+            - text: The test shows that you need no hospital.
+            - text: You can leave the hospital after the test.
+            - text: Depending on the result of the test, you may have to go into the hospital.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「君の返事次第では、計画をやめる。」mean?
+          options:
+            - text: I will drop the plan before you answer.
+            - text: Depending on your answer, I may drop the plan.
+            - text: I will not drop the plan, whatever you say.
+            - text: You must answer after I drop the plan.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「やり方次第では、一日で終わる。」mean?
+          options:
+            - text: However you do it, it takes more than a day.
+            - text: It was done in a day.
+            - text: You have a day to learn how to do it.
+            - text: If you do it in the right way, it can be done in a day.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is 次第では different from 次第で?
+          options:
+            - text: 次第では is for every case.
+            - text: 次第では means “as soon as”.
+            - text: 次第では picks out one possible case.
+            - text: 次第では is only for the past.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often comes at the end of the sentence?
+          options:
+            - text: てください
+            - text: ましょう
+            - text: たがる
+            - text: かもしれない or こともある
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one has nearly the same meaning?
+          options:
+            - text: にとっては
+            - text: に対しては
+            - text: によっては
+            - text: としては
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your boss may let you go home early, if the work goes well. What do you say?
+          options:
+            - text: 仕事の進み方次第では、早く帰れるかもしれない。
+            - text: 仕事の進み方のくせに、早く帰れるかもしれない。
+            - text: 仕事の進み方どころか、早く帰れるかもしれない。
+            - text: 仕事の進み方をはじめ、早く帰れるかもしれない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Depending on the day, it may be crowded. (use 日)
+          before: ''
+          after: 次第では、込んでいるかもしれない。
+          accept:
+            - text: 日
+            - text: ひ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Depending on the discount, I may buy two. (use 割引)
+          before: ''
+          after: 次第では、二つ買うかもしれない。
+          accept:
+            - text: 割引
+            - text: わりびき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Depending on the talks, there may be a war.
+          before: 話し合い
+          after: 、戦争になるかもしれない。
+          accept:
+            - text: 次第では
+            - text: しだいでは
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Depending on the score, you may not graduate. (use 点)
+          before: ''
+          after: 次第では、卒業できないこともある。
+          accept:
+            - text: 点
+            - text: てん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: In some cases, depending on how you say it, people get angry. (use 言い方)
+          before: ''
+          after: 次第では、人は怒る。
+          accept:
+            - text: 言い方
+            - text: いいかた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Depending on the road, it may take two hours. (use 道)
+          before: ''
+          after: 次第では、二時間かかるかもしれない。
+          accept:
+            - text: 道
+            - text: みち
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Depending on their health, they may not come. (use 体)
+          before: 彼の
+          after: の具合次第では、来ないかもしれない。
+          accept:
+            - text: 体
+            - text: からだ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Depending on the sales, we may close the shop.
+          before: 売り上げ次第
+          after: 、店を閉めることもある。
+          accept:
+            - text: では
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Depending on the size, it may not go in.
+          answer:
+            text: 大きさ次第では入らないかもしれない。
+            tiles:
+              - surface: 大き
+                base: 大きい
+                reading: おおき
+                item: ja:word:大きい:おおきい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 入らない
+                base: 入る
+                reading: はいらない
+                item: ja:word:入る:はいる
+              - surface: かも
+                base: かも
+                reading: かも
+              - surface: しれない
+                base: しれる
+                reading: しれない
+                item: ja:word:知る:しる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Depending on the time, I can go too.
+          answer:
+            text: 時間次第では私も行ける。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: も
+                base: も
+                reading: も
+              - surface: 行ける
+                base: 行ける
+                reading: いける
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Depending on the answer, I may quit.
+          answer:
+            text: 返事次第では辞めるかもしれない。
+            tiles:
+              - surface: 返事
+                base: 返事
+                reading: へんじ
+                item: ja:word:返事:へんじ
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 辞める
+                base: 辞める
+                reading: やめる
+                item: ja:word:辞める:やめる
+              - surface: かも
+                base: かも
+                reading: かも
+              - surface: しれない
+                base: しれる
+                reading: しれない
+                item: ja:word:知る:しる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Depending on the rain, we may be late.
+          answer:
+            text: 雨次第では遅れるかもしれない。
+            tiles:
+              - surface: 雨
+                base: 雨
+                reading: あめ
+                item: ja:word:雨:あめ
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 遅れる
+                base: 遅れる
+                reading: おくれる
+                item: ja:word:遅れる:おくれる
+              - surface: かも
+                base: かも
+                reading: かも
+              - surface: しれない
+                base: しれる
+                reading: しれない
+                item: ja:word:知る:しる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Depending on the shop, it may be cheaper.
+          answer:
+            text: 店次第ではもっと安いかもしれない。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: 次第
+                base: 次第
+                reading: しだい
+                item: ja:word:次第:しだい
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: もっと
+                base: もっと
+                reading: もっと
+                item: ja:word:もっと:もっと
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: かも
+                base: かも
+                reading: かも
+              - surface: しれない
+                base: しれる
+                reading: しれない
+                item: ja:word:知る:しる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:shopping-street:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:shopping-street:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名所
+              match: famous place
+              item: ja:word:名所:めいしょ
+            - term: 名物
+              match: local specialty
+              item: ja:word:名物:めいぶつ
+            - term: 温泉
+              match: hot spring
+              item: ja:word:温泉:おんせん
+            - term: スケジュール
+              match: schedule
+              item: ja:word:スケジュール:スケジュール
+            - term: 日程
+              match: program, dates
+              item: ja:word:日程:にってい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「売り切れ」mean on a sign?
+          options:
+            - text: half price
+            - text: none left
+            - text: new
+            - text: closed today
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「送料」mean?
+          options:
+            - text: the cost of sending something
+            - text: the price without a discount
+            - text: the money that you win
+            - text: the cost of a bag
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 遠足
+              match: school trip
+              item: ja:word:遠足:えんそく
+            - term: 泊める
+              match: to give a bed for the night
+              item: ja:word:泊める:とめる
+            - term: ロビー
+              match: lobby
+              item: ja:word:ロビー:ロビー
+            - term: 貸し出し
+              match: lending
+              item: ja:word:貸し出し:かしだし
+            - term: 発つ
+              match: to depart
+              item: ja:word:発つ:たつ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 有料?
+          options:
+            - text: 無料
+            - text: 定価
+            - text: 割引
+            - text: 特売
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The new book goes on sale tomorrow.
+          before: 新しい本が明日
+          after: される。
+          accept:
+            - text: 発売
+            - text: はつばい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出迎え
+              match: meeting (an arrival)
+              item: ja:word:出迎え:でむかえ
+            - term: 出迎える
+              match: to go to meet
+              item: ja:word:出迎える:でむかえる
+            - term: 見送る
+              match: to see off
+              item: ja:word:見送る:みおくる
+            - term: お出かけ
+              match: going out
+              item: ja:word:お出かけ:おでかけ
+            - term: ロッカー
+              match: locker
+              item: ja:word:ロッカー:ロッカー
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I got a discount of ten percent.
+          before: 一割の
+          after: をしてもらった。
+          accept:
+            - text: 割引
+            - text: わりびき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It depends on the price.
+          before: それはねだん
+          after: だ。
+          accept:
+            - text: 次第
+            - text: しだい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 入れ物
+              match: container, case
+              item: ja:word:入れ物:いれもの
+            - term: 国籍
+              match: nationality
+              item: ja:word:国籍:こくせき
+            - term: 税関
+              match: customs
+              item: ja:word:税関:ぜいかん
+            - term: 為替
+              match: money order, exchange
+              item: ja:word:為替:かわせ
+            - term: 通貨
+              match: currency
+              item: ja:word:通貨:つうか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Depending on the weather, it may be canceled.
+          before: 天気
+          after: 、中止になるかもしれない。
+          accept:
+            - text: 次第では
+            - text: しだいでは
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The sales of this shop have gone up.
+          answer:
+            text: この店の売り上げが上がった。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 売り上げ
+                base: 売り上げ
+                reading: うりあげ
+                item: ja:word:売り上げ:うりあげ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 上がった
+                base: 上がる
+                reading: あがった
+                item: ja:word:上がる:あがる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 通訳
+              match: interpreter
+              item: ja:word:通訳:つうやく
+            - term: 来日
+              match: coming to Japan
+              item: ja:word:来日:らいにち
+            - term: 西暦
+              match: Western calendar
+              item: ja:word:西暦:せいれき
+            - term: ハンドル
+              match: steering wheel, handle
+              item: ja:word:ハンドル:ハンドル
+            - term: タイヤ
+              match: tire
+              item: ja:word:タイヤ:タイヤ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bread was already sold out.
+          answer:
+            text: パンはもう売り切れていた。
+            tiles:
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: は
+                base: は
+                reading: は
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 売り切れていた
+                base: 売り切れる
+                reading: うりきれていた
+                item: ja:word:売り切れる:うりきれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “fixed price”?
+          answerLanguage: target
+          accept:
+            - text: 定価
+            - text: ていか

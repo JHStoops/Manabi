@@ -1,0 +1,1093 @@
+# N2 unit 30 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:well-spoken
+section: ja-en:n2-2
+title: Well spoken
+status: published
+lessons:
+  - key: ja-en:n2:well-spoken:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:敬語:けいご
+      - ja:word:言葉遣い:ことばづかい
+      - ja:word:方言:ほうげん
+      - ja:word:アクセント:アクセント
+      - ja:word:早口:はやくち
+      - ja:word:用語:ようご
+      - ja:word:日本人:にほんじん
+      - ja:word:筆記:ひっき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手帳
+              match: pocket notebook
+              item: ja:word:手帳:てちょう
+            - term: 便箋
+              match: letter paper
+              item: ja:word:便箋:びんせん
+            - term: 文房具
+              match: stationery
+              item: ja:word:文房具:ぶんぼうぐ
+            - term: 物差し
+              match: ruler
+              item: ja:word:物差し:ものさし
+            - term: 定規
+              match: ruler (for drawing lines)
+              item: ja:word:定規:じょうぎ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 内線
+              match: extension (phone)
+              item: ja:word:内線:ないせん
+            - term: 締め切り
+              match: deadline
+              item: ja:word:締め切り:しめきり
+            - term: 締め切る
+              match: to close (applications)
+              item: ja:word:締め切る:しめきる
+            - term: 問い合わせ
+              match: inquiry
+              item: ja:word:問い合わせ:といあわせ
+            - term: 通知
+              match: notice
+              item: ja:word:通知:つうち
+  - key: ja-en:n2:well-spoken:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:五十音:ごじゅうおん
+      - ja:word:ローマ字:ローマじ
+      - ja:word:問答:もんどう
+      - ja:word:話し中:はなしちゅう
+      - ja:word:くれぐれも:くれぐれも
+      - ja:word:お辞儀:おじぎ
+      - ja:word:各々:おのおの
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 資料
+              match: documents, data
+              item: ja:word:資料:しりょう
+            - term: はがす
+              match: to peel off
+              item: ja:word:はがす:はがす
+            - term: 糊
+              match: glue, paste
+              item: ja:word:糊:のり
+            - term: 複写
+              match: copying
+              item: ja:word:複写:ふくしゃ
+            - term: プリント
+              match: handout
+              item: ja:word:プリント:プリント
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 至急
+              match: urgently
+              item: ja:word:至急:しきゅう
+            - term: 仕上がる
+              match: to be finished
+              item: ja:word:仕上がる:しあがる
+            - term: 書留
+              match: registered mail
+              item: ja:word:書留:かきとめ
+            - term: 記号
+              match: symbol
+              item: ja:word:記号:きごう
+            - term: 職人
+              match: craftsman
+              item: ja:word:職人:しょくにん
+  - key: ja-en:n2:well-spoken:o-itadaku
+    type: grammar
+    title: 'Have someone kindly do: お～いただく'
+    status: published
+    items:
+      - ja:grammar:o-itadaku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Thank you for waiting.” (very polite)?
+          options:
+            - text: お待ちいただかせ、ありがとうございます。
+            - text: お待っていただき、ありがとうございます。
+            - text: お待ちいただき、ありがとうございます。
+            - text: お待つをいただき、ありがとうございます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you write your name here?” (very polite)?
+          options:
+            - text: ここにお名前をお書いていただきますか。
+            - text: ここにお名前をお書きいただけますか。
+            - text: ここにお名前をお書くいただけますか。
+            - text: ここにお名前をお書きにいただけですか。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You can use it for free.” (very polite)?
+          options:
+            - text: 無料でお使っていただけます。
+            - text: 無料でお使いいただけます。
+            - text: 無料でお使うにいただけます。
+            - text: 無料でお使いをいただけます。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生にお教えいただきました。」mean?
+          options:
+            - text: The teacher kindly taught me.
+            - text: I taught the teacher.
+            - text: The teacher asked me to teach.
+            - text: I want to become a teacher.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「少々お待ちいただけますか。」mean?
+          options:
+            - text: Did you wait a little?
+            - text: May I wait a little?
+            - text: Could you wait a little?
+            - text: Do I have to wait a little?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ご連絡いただければ、すぐ伺います。」mean?
+          options:
+            - text: If I contact you, please come right away.
+            - text: I contacted you, so please come.
+            - text: If you contact me, I will come right away.
+            - text: You do not have to contact me.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who does the action in お待ちいただく?
+          options:
+            - text: the speaker, for the other person
+            - text: both of them
+            - text: the other person, for the speaker
+            - text: no one
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between お and いただく?
+          options:
+            - text: the て-form
+            - text: the た-form
+            - text: the ます-stem
+            - text: the ない-form
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one do you use with 連絡, 説明 and other する words?
+          options:
+            - text: ご～いただく
+            - text: お～ていただく
+            - text: ご～になっていただく
+            - text: お～していただくを
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is less formal, with the same meaning as お待ちいただけますか?
+          options:
+            - text: 待ってあげますか
+            - text: 待たせましょうか
+            - text: 待っていただけますか
+            - text: 待つつもりですか
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Could you show it to me? (use 見せる)
+          before: お
+          after: いただけますか。
+          accept:
+            - text: 見せ
+            - text: みせ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Thank you for coming today. (use 集まる)
+          before: 今日はお
+          after: いただき、ありがとうございます。
+          accept:
+            - text: 集まり
+            - text: あつまり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You can choose from three. (use 選ぶ)
+          before: 三つの中からお
+          after: いただけます。
+          accept:
+            - text: 選び
+            - text: えらび
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Could you wait here?
+          before: ここでお待ち
+          after: か。
+          accept:
+            - text: いただけます
+            - text: いただけません
+            - text: 頂けます
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Could you explain it? (use 説明)
+          before: ''
+          after: いただけますか。
+          accept:
+            - text: ご説明
+            - text: ごせつめい
+            - text: 御説明
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Could you lend me a pen? (use 貸す)
+          before: ペンをお
+          after: いただけますか。
+          accept:
+            - text: 貸し
+            - text: かし
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The president kindly spoke to us. (use 話す)
+          before: 社長にお
+          after: いただきました。
+          accept:
+            - text: 話し
+            - text: はなし
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Thank you for calling. (use 電話)
+          before: ''
+          after: いただき、ありがとうございます。
+          accept:
+            - text: お電話
+            - text: おでんわ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Could you tell me your name?
+          answer:
+            text: お名前をお聞かせいただけますか。
+            tiles:
+              - surface: お名前
+                base: お名前
+                reading: おなまえ
+                item: ja:word:名前:なまえ
+              - surface: を
+                base: を
+                reading: を
+              - surface: お聞かせいた
+                base: お聞く
+                reading: おきかせいた
+                item: ja:word:聞く:きく
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: ます
+                base: ます
+                reading: ます
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You can take this home.
+          answer:
+            text: こちらはお持ち帰りいただけます。
+            tiles:
+              - surface: こちら
+                base: こちら
+                reading: こちら
+                item: ja:word:こちら:こちら
+              - surface: は
+                base: は
+                reading: は
+              - surface: お持ち帰り
+                base: お持ち帰り
+                reading: おもちかえり
+              - surface: いただけます
+                base: いただける
+                reading: いただけます
+                item: ja:word:いただく:いただく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Could you sit here?
+          answer:
+            text: こちらにお座りいただけますか。
+            tiles:
+              - surface: こちら
+                base: こちら
+                reading: こちら
+                item: ja:word:こちら:こちら
+              - surface: に
+                base: に
+                reading: に
+              - surface: お座り
+                base: お座り
+                reading: おすわり
+              - surface: いただけます
+                base: いただける
+                reading: いただけます
+                item: ja:word:いただく:いただく
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Thank you for reading my letter.
+          answer:
+            text: 手紙をお読みいただきありがとうございます。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: お読みいただき
+                base: お読む
+                reading: およみいただき
+                item: ja:word:読む:よむ
+              - surface: ありがとう
+                base: ありがとう
+                reading: ありがとう
+                item: ja:word:ありがとう:ありがとう
+              - surface: ございます
+                base: ござる
+                reading: ございます
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Could you help me a little?
+          answer:
+            text: 少しお手伝いいただけますか。
+            tiles:
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: お手伝い
+                base: お手伝い
+                reading: おてつだい
+                item: ja:word:手伝い:てつだい
+              - surface: いただけます
+                base: いただける
+                reading: いただけます
+                item: ja:word:いただく:いただく
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:well-spoken:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:承る:うけたまわる
+      - ja:word:存じる:ぞんじる
+      - ja:word:恐縮:きょうしゅく
+      - ja:word:請う:こう
+      - ja:word:ごらん:ごらん
+      - ja:word:御中:おんちゅう
+      - ja:word:こうして:こうして
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 録音
+              match: sound recording
+              item: ja:word:録音:ろくおん
+            - term: 書き取り
+              match: dictation
+              item: ja:word:書き取り:かきとり
+            - term: 下書き
+              match: rough draft
+              item: ja:word:下書き:したがき
+            - term: 清書
+              match: clean copy
+              item: ja:word:清書:せいしょ
+            - term: 原稿
+              match: manuscript
+              item: ja:word:原稿:げんこう
+  - key: ja-en:n2:well-spoken:kanji-1
+    type: kanji
+    title: Kanji 各 玉 承 敬 筆
+    status: published
+    items:
+      - ja:kanji:各
+      - ja:kanji:玉
+      - ja:kanji:承
+      - ja:kanji:敬
+      - ja:kanji:筆
+  - key: ja-en:n2:well-spoken:o-negau
+    type: grammar
+    title: 'Ask someone kindly to do: お～願う'
+    status: published
+    items:
+      - ja:grammar:o-negau
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Could I ask you to wait?” (very polite)?
+          options:
+            - text: お待って願えますか。
+            - text: お待ち願えますか。
+            - text: お待つを願いますか。
+            - text: お待ちに願うですか。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please refrain from smoking.” (on a sign)?
+          options:
+            - text: たばこはご遠慮するを願います。
+            - text: たばこはご遠慮して願います。
+            - text: たばこはご遠慮願います。
+            - text: たばこはご遠慮に願えです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please take a look at this.” (very polite)?
+          options:
+            - text: こちらをごらんして願います。
+            - text: こちらをごらんなり願います。
+            - text: こちらをごらんで願います。
+            - text: こちらをごらん願います。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ご協力願います。」mean?
+          options:
+            - text: We will help you.
+            - text: We thank you for your help.
+            - text: We ask for your cooperation.
+            - text: We hope to work alone.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「明日までにお返し願います。」mean?
+          options:
+            - text: I will return it by tomorrow.
+            - text: You returned it before tomorrow.
+            - text: I hope that tomorrow comes back.
+            - text: Please return it by tomorrow.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お引き取り願えますか。」mean?
+          options:
+            - text: Could I ask you to leave?
+            - text: Could you pull this?
+            - text: May I take this home?
+            - text: Could you come again?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does お～願う do?
+          options:
+            - text: It asks for something very politely.
+            - text: It gives something very politely.
+            - text: It says no.
+            - text: It makes a guess.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between お and 願う?
+          options:
+            - text: the て-form
+            - text: the dictionary form
+            - text: the た-form
+            - text: the ます-stem
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Where do you often see or hear it?
+          options:
+            - text: at home with children
+            - text: in fights
+            - text: in shops, offices and notices
+            - text: in a diary
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is less formal?
+          options:
+            - text: お待ち願います
+            - text: 待ってください
+            - text: お待ちいただけますか
+            - text: お待ちくださいますよう
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please write it here. (use 書く)
+          before: こちらにお
+          after: 願います。
+          accept:
+            - text: 書き
+            - text: かき
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Could I ask you to come tomorrow? (use 来る → お越し)
+          before: 明日、お越し
+          after: か。
+          accept:
+            - text: 願えます
+            - text: 願えません
+            - text: ねがえます
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please contact us right away. (use 連絡)
+          before: すぐに
+          after: 願います。
+          accept:
+            - text: ご連絡
+            - text: ごれんらく
+            - text: 御連絡
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please answer by Friday. (use 返事)
+          before: 金曜日までにお
+          after: 願います。
+          accept:
+            - text: 返事
+            - text: へんじ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please be quiet here.
+          before: ここではお静かに
+          after: 。
+          accept:
+            - text: 願います
+            - text: ねがいます
+            - text: お願いします
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Could you call the person in charge? (use 呼ぶ)
+          before: 係の方をお
+          after: 願えますか。
+          accept:
+            - text: 呼び
+            - text: よび
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please check the contents. (use 確認)
+          before: 内容を
+          after: 願います。
+          accept:
+            - text: ご確認
+            - text: ごかくにん
+            - text: 御確認
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please take your seats. (use 座る)
+          before: お
+          after: 願います。
+          accept:
+            - text: 座り
+            - text: すわり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please wait here.
+          answer:
+            text: こちらでお待ち願います。
+            tiles:
+              - surface: こちら
+                base: こちら
+                reading: こちら
+                item: ja:word:こちら:こちら
+              - surface: で
+                base: で
+                reading: で
+              - surface: お待ち
+                base: お待ち
+                reading: おまち
+              - surface: 願います
+                base: 願う
+                reading: ねがいます
+                item: ja:word:願う:ねがう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Could I ask you to explain it?
+          answer:
+            text: ご説明願えますか。
+            tiles:
+              - surface: ご説明
+                base: ご説明
+                reading: ごせつめい
+                item: ja:word:説明:せつめい
+              - surface: 願えます
+                base: 願える
+                reading: ねがえます
+                item: ja:word:願う:ねがう
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please pay here.
+          answer:
+            text: こちらでお支払い願います。
+            tiles:
+              - surface: こちら
+                base: こちら
+                reading: こちら
+                item: ja:word:こちら:こちら
+              - surface: で
+                base: で
+                reading: で
+              - surface: お支払い
+                base: お支払い
+                reading: おしはらい
+                item: ja:word:支払い:しはらい
+              - surface: 願います
+                base: 願う
+                reading: ねがいます
+                item: ja:word:願う:ねがう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please take off your shoes here.
+          answer:
+            text: ここで靴をお脱ぎ願います。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: お脱ぎ願います
+                base: お脱ぐ
+                reading: おぬぎねがいます
+                item: ja:word:脱ぐ:ぬぐ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please return the book by Monday.
+          answer:
+            text: 本は月曜日までにお返し願います。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 月曜日
+                base: 月曜日
+                reading: げつようび
+                item: ja:word:月曜日:げつようび
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: に
+                base: に
+                reading: に
+              - surface: お返し
+                base: お返し
+                reading: おかえし
+              - surface: 願います
+                base: 願う
+                reading: ねがいます
+                item: ja:word:願う:ねがう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:well-spoken:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:well-spoken:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 形容詞
+              match: い-adjective
+              item: ja:word:形容詞:けいようし
+            - term: 形容動詞
+              match: な-adjective
+              item: ja:word:形容動詞:けいようどうし
+            - term: 副詞
+              match: adverb
+              item: ja:word:副詞:ふくし
+            - term: 名詞
+              match: noun
+              item: ja:word:名詞:めいし
+            - term: 代名詞
+              match: pronoun
+              item: ja:word:代名詞:だいめいし
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: When do you use 敬語?
+          options:
+            - text: when you talk to your cat
+            - text: when you talk to yourself
+            - text: when you talk to people above you
+            - text: when you are angry
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「早口」mean?
+          options:
+            - text: eating fast
+            - text: walking fast
+            - text: talking fast
+            - text: getting up early
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主語
+              match: subject (grammar)
+              item: ja:word:主語:しゅご
+            - term: 述語
+              match: predicate
+              item: ja:word:述語:じゅつご
+            - term: 括弧
+              match: parentheses
+              item: ja:word:括弧:かっこ
+            - term: 文脈
+              match: context
+              item: ja:word:文脈:ぶんみゃく
+            - term: 単数
+              match: singular
+              item: ja:word:単数:たんすう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you write after the name of a company on an envelope?
+          options:
+            - text: 御中
+            - text: 各々
+            - text: 問答
+            - text: 用語
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I bowed deeply to my teacher.
+          before: 先生に深く
+          after: をした。
+          accept:
+            - text: お辞儀
+            - text: おじぎ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 複数
+              match: plural
+              item: ja:word:複数:ふくすう
+            - term: 句読点
+              match: punctuation marks
+              item: ja:word:句読点:くとうてん
+            - term: 送り仮名
+              match: kana after a kanji
+              item: ja:word:送り仮名:おくりがな
+            - term: 仮名
+              match: kana
+              item: ja:word:仮名:かな
+            - term: 仮名遣い
+              match: kana spelling
+              item: ja:word:仮名遣い:かなづかい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The dialect of this town is difficult.
+          before: この町の
+          after: は難しい。
+          accept:
+            - text: 方言
+            - text: ほうげん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Could you wait? (very polite)
+          before: お待ち
+          after: か。
+          accept:
+            - text: いただけます
+            - text: 願えます
+            - text: いただけません
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かたかな
+              match: katakana
+              item: ja:word:かたかな:かたかな
+            - term: 英文
+              match: English text
+              item: ja:word:英文:えいぶん
+            - term: ひらがな
+              match: hiragana
+              item: ja:word:ひらがな:ひらがな
+            - term: ふりがな
+              match: reading aid over kanji
+              item: ja:word:ふりがな:ふりがな
+            - term: 部首
+              match: radical (of a kanji)
+              item: ja:word:部首:ぶしゅ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please check it. (on a paper)
+          before: ご確認
+          after: 。
+          accept:
+            - text: 願います
+            - text: ください
+            - text: ねがいます
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please give my best to your parents.
+          answer:
+            text: ご両親にくれぐれもよろしくお伝えください。
+            tiles:
+              - surface: ご両親
+                base: ご両親
+                reading: ごりょうしん
+                item: ja:word:両親:りょうしん
+              - surface: に
+                base: に
+                reading: に
+              - surface: くれぐれも
+                base: くれぐれも
+                reading: くれぐれも
+                item: ja:word:くれぐれも:くれぐれも
+              - surface: よろしく
+                base: よろしく
+                reading: よろしく
+                item: ja:word:よろしく:よろしく
+              - surface: お伝え
+                base: お伝える
+                reading: おつたえ
+                item: ja:word:伝える:つたえる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 漢和
+              match: kanji-Japanese (dictionary)
+              item: ja:word:漢和:かんわ
+            - term: 英和
+              match: English-Japanese
+              item: ja:word:英和:えいわ
+            - term: 和英
+              match: Japanese-English
+              item: ja:word:和英:わえい
+            - term: 熟語
+              match: kanji compound, idiom
+              item: ja:word:熟語:じゅくご
+            - term: 文体
+              match: style of writing
+              item: ja:word:文体:ぶんたい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I called, but the line was busy.
+          answer:
+            text: 電話したが話し中だった。
+            tiles:
+              - surface: 電話した
+                base: 電話する
+                reading: でんわした
+                item: ja:word:電話:でんわ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 話し
+                base: 話す
+                reading: はなし
+                item: ja:word:話す:はなす
+              - surface: 中
+                base: 中
+                reading: ちゅう
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “accent”?
+          answerLanguage: target
+          accept:
+            - text: アクセント

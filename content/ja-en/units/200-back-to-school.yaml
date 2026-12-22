@@ -1,0 +1,1081 @@
+# N2 unit 28 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:back-to-school
+section: ja-en:n2-2
+title: Back to school
+status: published
+lessons:
+  - key: ja-en:n2:back-to-school:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:学年:がくねん
+      - ja:word:学級:がっきゅう
+      - ja:word:学科:がっか
+      - ja:word:学部:がくぶ
+      - ja:word:学力:がくりょく
+      - ja:word:在学:ざいがく
+      - ja:word:大学院:だいがくいん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 出勤
+              match: going to work
+              item: ja:word:出勤:しゅっきん
+            - term: 通勤
+              match: commuting
+              item: ja:word:通勤:つうきん
+            - term: 出張
+              match: business trip
+              item: ja:word:出張:しゅっちょう
+            - term: 夜行
+              match: night train
+              item: ja:word:夜行:やこう
+            - term: サラリーマン
+              match: office worker
+              item: ja:word:サラリーマン:サラリーマン
+  - key: ja-en:n2:back-to-school:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ゼミ:ゼミ
+      - ja:word:スクール:スクール
+      - ja:word:校舎:こうしゃ
+      - ja:word:校庭:こうてい
+      - ja:word:正門:せいもん
+      - ja:word:時間割:じかんわり
+      - ja:word:休講:きゅうこう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 面接
+              match: interview (for a job)
+              item: ja:word:面接:めんせつ
+            - term: 起床
+              match: getting up
+              item: ja:word:起床:きしょう
+            - term: 重役
+              match: executive
+              item: ja:word:重役:じゅうやく
+            - term: 就任
+              match: taking up a post
+              item: ja:word:就任:しゅうにん
+            - term: 入社
+              match: joining a company
+              item: ja:word:入社:にゅうしゃ
+  - key: ja-en:n2:back-to-school:ta-tokoro-de
+    type: grammar
+    title: 'Even if: たところで'
+    status: published
+    items:
+      - ja:grammar:ta-tokoro-de
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if you hurry, you will not be in time.”?
+          options:
+            - text: 急ぐところで、間に合わない。
+            - text: 急いでところで、間に合わない。
+            - text: 急いだところを、間に合わない。
+            - text: 急いだところで、間に合わない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is no use to cry.”?
+          options:
+            - text: 泣くところに、何も変わらない。
+            - text: 泣いてところで、何も変わらない。
+            - text: 泣いたところで、何も変わらない。
+            - text: 泣いたところが、何でも変わる。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if I ask them, they will not tell me.”?
+          options:
+            - text: 聞いたところで、教えてくれない。
+            - text: 聞くところで、教えてくれない。
+            - text: 聞いたところへ、教えてくれない。
+            - text: 聞きところで、教えてくれない。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今から勉強したところで、合格できない。」mean?
+          options:
+            - text: Even if you study from now on, you cannot pass.
+            - text: You can pass if you study from now on.
+            - text: You studied, so you will pass.
+            - text: You must study now to pass.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「話したところで、分かってもらえない。」mean?
+          options:
+            - text: They understood after I talked.
+            - text: Even if I talk, they will not understand.
+            - text: I talked at the place where they were.
+            - text: If I talk, they will understand.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「高いと言ったところで、千円ぐらいだ。」mean?
+          options:
+            - text: It is much more than a thousand yen.
+            - text: Even if you call it expensive, it is about a thousand yen.
+            - text: They said that it was expensive, and it was.
+            - text: It got expensive after they said so.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What follows たところで?
+          options:
+            - text: something negative or something small
+            - text: a good result
+            - text: an order
+            - text: an invitation
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form comes before ところで here?
+          options:
+            - text: the dictionary form
+            - text: the た-form
+            - text: the て-form
+            - text: the ない-form
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does ところで mean at the start of a sentence?
+          options:
+            - text: even if
+            - text: because
+            - text: at that place
+            - text: by the way
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend wants to call a shop that closed an hour ago. What do you say?
+          options:
+            - text: 電話したら、すぐ出るよ。
+            - text: 電話したところで、誰も出ないよ。
+            - text: 電話したところ、開いていたよ。
+            - text: 電話したおかげで、閉まったよ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if I explain, they will not listen. (use 説明する)
+          before: ''
+          after: ところで、聞いてくれない。
+          accept:
+            - text: 説明した
+            - text: せつめいした
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if we run, the bus is gone. (use 走る)
+          before: ''
+          after: ところで、バスはもういない。
+          accept:
+            - text: 走った
+            - text: はしった
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is no use to say sorry.
+          before: 謝った
+          after: 、許してくれない。
+          accept:
+            - text: ところで
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even if you stop now, it is too late. (use やめる)
+          before: ''
+          after: ところで、もう遅い。
+          accept:
+            - text: やめた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even if they come, it will be five people at most. (use 来る)
+          before: ''
+          after: ところで、せいぜい五人だ。
+          accept:
+            - text: 来た
+            - text: きた
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if I buy it, I will not use it. (use 買う)
+          before: ''
+          after: ところで、使わない。
+          accept:
+            - text: 買った
+            - text: かった
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even if I lose, nobody will die. (use 負ける)
+          before: ''
+          after: ところで、誰も死なない。
+          accept:
+            - text: 負けた
+            - text: まけた
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if you worry, it cannot be helped.
+          before: 心配した
+          after: で、仕方がない。
+          accept:
+            - text: ところ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if you wait, they will not come.
+          answer:
+            text: 待ったところで彼は来ない。
+            tiles:
+              - surface: 待った
+                base: 待つ
+                reading: まった
+                item: ja:word:待つ:まつ
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 来ない
+                base: 来る
+                reading: こない
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even if I read it, I will not understand it.
+          answer:
+            text: 読んだところで分からない。
+            tiles:
+              - surface: 読んだ
+                base: 読む
+                reading: よんだ
+                item: ja:word:読む:よむ
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 分からない
+                base: 分かる
+                reading: わからない
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is no use to get angry.
+          answer:
+            text: 怒ったところで何も変わらない。
+            tiles:
+              - surface: 怒った
+                base: 怒る
+                reading: おこった
+                item: ja:word:怒る:おこる
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: も
+                base: も
+                reading: も
+              - surface: 変わらない
+                base: 変わる
+                reading: かわらない
+                item: ja:word:変わる:かわる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if I fix it, it will break again.
+          answer:
+            text: 直したところでまた壊れる。
+            tiles:
+              - surface: 直した
+                base: 直す
+                reading: なおした
+                item: ja:word:直す:なおす
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: また
+                base: また
+                reading: また
+                item: ja:word:また:また
+              - surface: 壊れる
+                base: 壊れる
+                reading: こわれる
+                item: ja:word:壊れる:こわれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even if I go now, the shop is closed.
+          answer:
+            text: 今行ったところで店は閉まっている。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: 行った
+                base: 行う
+                reading: おこなった
+                item: ja:word:行う:おこなう
+              - surface: ところ
+                base: ところ
+                reading: ところ
+                item: ja:word:所:ところ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 閉まっている
+                base: 閉まる
+                reading: しまっている
+                item: ja:word:閉まる:しまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:back-to-school:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:自習:じしゅう
+      - ja:word:実習:じっしゅう
+      - ja:word:キャンパス:キャンパス
+      - ja:word:私立:しりつ
+      - ja:word:受験:じゅけん
+      - ja:word:採点:さいてん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 目上
+              match: one's superiors
+              item: ja:word:目上:めうえ
+            - term: 目下
+              match: one's juniors
+              item: ja:word:目下:めした
+            - term: 後輩
+              match: junior (at work, school)
+              item: ja:word:後輩:こうはい
+            - term: 引っ越し
+              match: moving house
+              item: ja:word:引っ越し:ひっこし
+            - term: 打ち合わせ
+              match: planning meeting
+              item: ja:word:打ち合わせ:うちあわせ
+  - key: ja-en:n2:back-to-school:to-shite-mo
+    type: grammar
+    title: 'Even supposing: としても'
+    status: published
+    items:
+      - ja:grammar:to-shite-mo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even supposing it is true, I will not believe it.”?
+          options:
+            - text: 本当をとしても、信じない。
+            - text: 本当にとしても、信じない。
+            - text: 本当がしても、信じない。
+            - text: 本当だとしても、信じない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if I had the time, I would not go.”?
+          options:
+            - text: 時間があってとしても、行かない。
+            - text: 時間がありとしても、行かない。
+            - text: 時間があろうにしても、行かない。
+            - text: 時間があったとしても、行かない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it rains, we will do it.”?
+          options:
+            - text: 雨が降るとしても、やります。
+            - text: 雨が降ってとしても、やります。
+            - text: 雨が降りとしても、やります。
+            - text: 雨が降れとしても、やります。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「行くとしても、来年になる。」mean?
+          options:
+            - text: I will go this year.
+            - text: Even if I go, it will be next year.
+            - text: I went, and it was last year.
+            - text: I will not go next year.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「百年待つとしても、君と結婚する。」mean?
+          options:
+            - text: I waited a hundred years to marry you.
+            - text: Even if I have to wait a hundred years, I will marry you.
+            - text: I will not marry you, even in a hundred years.
+            - text: You must wait a hundred years.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「失敗したとしても、またやります。」mean?
+          options:
+            - text: I failed, so I will stop.
+            - text: I will not fail if I do it again.
+            - text: I did it again and failed.
+            - text: Even if I fail, I will do it again.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does としても do with the first part?
+          options:
+            - text: It says that it is a fact.
+            - text: It supposes it, whether it is true or not.
+            - text: It gives it as an order.
+            - text: It says that it is not true.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between a noun and としても?
+          options:
+            - text: の
+            - text: な
+            - text: だ
+            - text: を
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is たところで different?
+          options:
+            - text: With たところで, the result is always good.
+            - text: たところで is only for places.
+            - text: With たところで, the result is always no good.
+            - text: There is no difference.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend says that they may be rich one day. You think that they would still work. What do you say?
+          options:
+            - text: 金持ちになったとしても、働くよ。
+            - text: 金持ちになったせいで、働くよ。
+            - text: 金持ちになるために、働かないよ。
+            - text: 金持ちになるまで、働かないよ。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if they come, it will be late. (use 来る)
+          before: ''
+          after: としても、遅くなるだろう。
+          accept:
+            - text: 来る
+            - text: くる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even supposing that it is a lie, it is a good story. (use うそ)
+          before: ''
+          after: としても、いい話だ。
+          accept:
+            - text: うそだ
+            - text: 嘘だ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even if I pass, I do not have the money for it. (use 合格する)
+          before: ''
+          after: としても、お金がない。
+          accept:
+            - text: 合格した
+            - text: ごうかくした
+            - text: 合格する
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even if it is cheap, I do not need it.
+          before: 安い
+          after: 、要らない。
+          accept:
+            - text: としても
+            - text: にしても
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even if I had wings, I would not fly. (use ある)
+          before: 羽が
+          after: としても、飛ばない。
+          accept:
+            - text: あった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if no one helps, I will do it. (use 手伝わない)
+          before: 誰も
+          after: としても、私はやる。
+          accept:
+            - text: 手伝わない
+            - text: てつだわない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even if it is possible, it is dangerous. (use 可能)
+          before: ''
+          after: としても、危険だ。
+          accept:
+            - text: 可能だ
+            - text: かのうだ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if I start now, it will take a year.
+          before: 今始めたと
+          after: 、一年かかる。
+          accept:
+            - text: しても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if it is a dream, I am happy.
+          answer:
+            text: 夢だとしてもうれしい。
+            tiles:
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: うれしい
+                base: うれしい
+                reading: うれしい
+                item: ja:word:嬉しい:うれしい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even if they apologize, I will not forgive them.
+          answer:
+            text: 謝ったとしても許さない。
+            tiles:
+              - surface: 謝った
+                base: 謝る
+                reading: あやまった
+                item: ja:word:謝る:あやまる
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: 許さない
+                base: 許す
+                reading: ゆるさない
+                item: ja:word:許す:ゆるす
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even if we lose, I want to try.
+          answer:
+            text: 負けるとしてもやってみたい。
+            tiles:
+              - surface: 負ける
+                base: 負ける
+                reading: まける
+                item: ja:word:負ける:まける
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: やってみたい
+                base: やる
+                reading: やってみたい
+                item: ja:word:やる:やる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if I knew it, I would not tell.
+          answer:
+            text: 知っていたとしても言わない。
+            tiles:
+              - surface: 知っていた
+                base: 知る
+                reading: しっていた
+                item: ja:word:知る:しる
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: 言わない
+                base: 言う
+                reading: いわない
+                item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even if it is free, I will not take it.
+          answer:
+            text: ただだとしてももらわない。
+            tiles:
+              - surface: ただ
+                base: ただ
+                reading: ただ
+                item: ja:word:ただ:ただ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: として
+                base: として
+                reading: として
+              - surface: も
+                base: も
+                reading: も
+              - surface: もらわない
+                base: もらう
+                reading: もらわない
+                item: ja:word:もらう:もらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:back-to-school:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:点数:てんすう
+      - ja:word:満点:まんてん
+      - ja:word:零点:れいてん
+      - ja:word:落第:らくだい
+      - ja:word:教養:きょうよう
+      - ja:word:見学:けんがく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名刺
+              match: business card
+              item: ja:word:名刺:めいし
+            - term: 能率
+              match: efficiency
+              item: ja:word:能率:のうりつ
+            - term: 役目
+              match: duty, role
+              item: ja:word:役目:やくめ
+            - term: 務める
+              match: to serve as
+              item: ja:word:務める:つとめる
+            - term: 本部
+              match: headquarters
+              item: ja:word:本部:ほんぶ
+  - key: ja-en:n2:back-to-school:kanji-1
+    type: kanji
+    title: Kanji 採 門 紹 零 舟
+    status: published
+    items:
+      - ja:kanji:採
+      - ja:kanji:門
+      - ja:kanji:紹
+      - ja:kanji:零
+      - ja:kanji:舟
+  - key: ja-en:n2:back-to-school:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:back-to-school:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 農村
+              match: farming village
+              item: ja:word:農村:のうそん
+            - term: 農産物
+              match: farm products
+              item: ja:word:農産物:のうさんぶつ
+            - term: 農薬
+              match: farm chemicals
+              item: ja:word:農薬:のうやく
+            - term: 牧場
+              match: ranch
+              item: ja:word:牧場:ぼくじょう
+            - term: 牧畜
+              match: raising cattle
+              item: ja:word:牧畜:ぼくちく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「休講」mean?
+          options:
+            - text: The school is new.
+            - text: The class is canceled.
+            - text: The test is over.
+            - text: The class is full.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You got every answer right. What did you get?
+          options:
+            - text: 零点
+            - text: 満点
+            - text: 落第
+            - text: 採点
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 漁業
+              match: fishing industry
+              item: ja:word:漁業:ぎょぎょう
+            - term: 水産
+              match: marine products
+              item: ja:word:水産:すいさん
+            - term: 放る
+              match: to throw
+              item: ja:word:放る:ほうる
+            - term: 耕す
+              match: to plow
+              item: ja:word:耕す:たがやす
+            - term: 耕地
+              match: farmland
+              item: ja:word:耕地:こうち
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Where do you go after four years of university, if you want to study more?
+          options:
+            - text: 大学院
+            - text: 学級
+            - text: 校庭
+            - text: 正門
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The children are playing in the schoolyard.
+          before: 子供たちが
+          after: で遊んでいる。
+          accept:
+            - text: 校庭
+            - text: こうてい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 田植え
+              match: rice planting
+              item: ja:word:田植え:たうえ
+            - term: 田んぼ
+              match: rice field
+              item: ja:word:田んぼ:たんぼ
+            - term: 植木
+              match: garden plant
+              item: ja:word:植木:うえき
+            - term: 養分
+              match: nourishment
+              item: ja:word:養分:ようぶん
+            - term: 粒
+              match: grain, drop
+              item: ja:word:粒:つぶ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I go to a private high school.
+          before: ''
+          after: の高校に通っている。
+          accept:
+            - text: 私立
+            - text: しりつ
+            - text: わたくしりつ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even if you hurry, it is too late. (use 急ぐ)
+          before: ''
+          after: ところで、もう遅い。
+          accept:
+            - text: 急いだ
+            - text: いそいだ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 実る
+              match: to bear fruit
+              item: ja:word:実る:みのる
+            - term: 果実
+              match: fruit (formal)
+              item: ja:word:果実:かじつ
+            - term: 枯れる
+              match: to wither
+              item: ja:word:枯れる:かれる
+            - term: 蓄える
+              match: to store up
+              item: ja:word:蓄える:たくわえる
+            - term: 貯蔵
+              match: storage
+              item: ja:word:貯蔵:ちょぞう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even supposing it is true, I do not mind.
+          before: 本当だと
+          after: 、かまわない。
+          accept:
+            - text: しても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am going to take an exam for this university.
+          answer:
+            text: この大学を受験するつもりだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 大学
+                base: 大学
+                reading: だいがく
+                item: ja:word:大学:だいがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 受験する
+                base: 受験する
+                reading: じゅけんする
+                item: ja:word:受験:じゅけん
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飢える
+              match: to starve
+              item: ja:word:飢える:うえる
+            - term: 増やす
+              match: to increase (something)
+              item: ja:word:増やす:ふやす
+            - term: 製作
+              match: making, manufacture
+              item: ja:word:製作:せいさく
+            - term: 部品
+              match: parts
+              item: ja:word:部品:ぶひん
+            - term: 原料
+              match: raw materials
+              item: ja:word:原料:げんりょう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please look at the timetable.
+          answer:
+            text: 時間割を見てください。
+            tiles:
+              - surface: 時間割
+                base: 時間割
+                reading: じかんわり
+                item: ja:word:時間割:じかんわり
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見て
+                base: 見る
+                reading: みて
+                item: ja:word:見る:みる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “main gate”?
+          answerLanguage: target
+          accept:
+            - text: 正門
+            - text: せいもん
