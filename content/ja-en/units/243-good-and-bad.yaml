@@ -1,0 +1,1150 @@
+# N2 unit 71 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:good-and-bad
+section: ja-en:n2-5
+title: Good points, bad points
+status: published
+lessons:
+  - key: ja-en:n2:good-and-bad:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:長所:ちょうしょ
+      - ja:word:短所:たんしょ
+      - ja:word:弱点:じゃくてん
+      - ja:word:長短:ちょうたん
+      - ja:word:的確:てきかく
+      - ja:word:妥当:だとう
+      - ja:word:例える:たとえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おおよそ
+              match: roughly
+              item: ja:word:おおよそ:おおよそ
+            - term: 幾分
+              match: somewhat
+              item: ja:word:幾分:いくぶん
+            - term: 割と
+              match: rather, fairly
+              item: ja:word:割と:わりと
+            - term: わりあいに
+              match: relatively
+              item: ja:word:わりあいに:わりあいに
+            - term: 比較的
+              match: comparatively
+              item: ja:word:比較的:ひかくてき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: やたら
+              match: recklessly, too much
+              item: ja:word:やたら:やたら
+            - term: 甚だしい
+              match: extreme
+              item: ja:word:甚だしい:はなはだしい
+            - term: うんと
+              match: a great deal
+              item: ja:word:うんと:うんと
+            - term: 一段
+              match: even more
+              item: ja:word:一段:いちだん
+            - term: めっきり
+              match: noticeably
+              item: ja:word:めっきり:めっきり
+  - key: ja-en:n2:good-and-bad:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:合理:ごうり
+      - ja:word:強引:ごういん
+      - ja:word:平凡:へいぼん
+      - ja:word:特殊:とくしゅ
+      - ja:word:特色:とくしょく
+      - ja:word:実例:じつれい
+      - ja:word:ばつ:ばつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大して
+              match: not very
+              item: ja:word:大して:たいして
+            - term: 大層
+              match: very, greatly
+              item: ja:word:大層:たいそう
+            - term: レベル
+              match: level
+              item: ja:word:レベル:レベル
+            - term: 少なくとも
+              match: at least
+              item: ja:word:少なくとも:すくなくとも
+            - term: せめて
+              match: at the very least
+              item: ja:word:せめて:せめて
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 格別
+              match: exceptional
+              item: ja:word:格別:かくべつ
+            - term: 高める
+              match: to raise
+              item: ja:word:高める:たかめる
+            - term: 絶えず
+              match: constantly
+              item: ja:word:絶えず:たえず
+            - term: 続々
+              match: one after another
+              item: ja:word:続々:ぞくぞく
+            - term: 着々
+              match: steadily
+              item: ja:word:着々:ちゃくちゃく
+  - key: ja-en:n2:good-and-bad:to-ittara-nai
+    type: grammar
+    title: 'Nothing is as ... as: といったらない'
+    status: published
+    items:
+      - ja:grammar:to-ittara-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You would not believe how beautiful it was.”?
+          options:
+            - text: その美しくといったらなかった。
+            - text: その美しさといってなかった。
+            - text: その美しいのといわなかった。
+            - text: その美しさといったらなかった。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is unbelievably hot.”?
+          options:
+            - text: 暑くといったらない。
+            - text: 暑いといってもない。
+            - text: 暑いというとない。
+            - text: 暑いといったらない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Nothing was as sad as that.”?
+          options:
+            - text: あの時の悲しさにいったらなかった。
+            - text: あの時の悲しさといったらなかった。
+            - text: あの時の悲しさをいったらなかった。
+            - text: あの時の悲しさがいったらなかった。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼の驚いた顔といったらなかった。」mean?
+          options:
+            - text: They did not look surprised.
+            - text: They told me not to look surprised.
+            - text: You should have seen how surprised they looked.
+            - text: I did not see their face.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「うるさいといったらない。」mean?
+          options:
+            - text: It is not noisy at all.
+            - text: It is noisy beyond words.
+            - text: I did not say that it is noisy.
+            - text: They told me to be quiet.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「あの部屋の汚さといったらない。」mean?
+          options:
+            - text: That room is not dirty.
+            - text: Nobody says that the room is dirty.
+            - text: There is no dirty room.
+            - text: That room is so dirty that words fail me.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the speaker feel?
+          options:
+            - text: that words are not enough
+            - text: that nothing was said
+            - text: that it is a lie
+            - text: that it is about average
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is a more casual form?
+          options:
+            - text: っこない
+            - text: ったらない
+            - text: っけ
+            - text: っぽい
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What can come before it?
+          options:
+            - text: a て-form
+            - text: a noun such as 美しさ, or an い-adjective
+            - text: a particle such as を
+            - text: a counter
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You ate the best cake of your life. What do you say?
+          options:
+            - text: そのケーキのおいしさといったらなかった。
+            - text: そのケーキのおいしさというほどでもなかった。
+            - text: そのケーキのおいしさはさておき。
+            - text: そのケーキのおいしさに限らない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It was unbelievably cold. (use 寒さ)
+          before: 冬の朝の
+          after: といったらなかった。
+          accept:
+            - text: 寒さ
+            - text: さむさ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is dull beyond words. (use つまらない)
+          before: ''
+          after: といったらない。
+          accept:
+            - text: つまらない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was happier than words can say.
+          before: その時のうれしさ
+          after: 。
+          accept:
+            - text: といったらなかった
+            - text: といったらありませんでした
+            - text: ったらなかった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The work was unbelievably hard. (use たいへん)
+          before: 仕事の
+          after: さといったらなかった。
+          accept:
+            - text: たいへん
+            - text: 大変
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is unbelievably bothersome. (use 面倒)
+          before: ''
+          after: といったらない。
+          accept:
+            - text: 面倒
+            - text: めんどう
+            - text: 面倒だ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They are kind beyond words. (use 親切)
+          before: 彼女の
+          after: さといったらない。
+          accept:
+            - text: 親切
+            - text: しんせつ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The view was unbelievably beautiful. (use 美しい)
+          before: 景色の
+          after: さといったらなかった。
+          accept:
+            - text: 美し
+            - text: うつくし
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I was so ashamed that words fail me. (use 恥ずかしい)
+          before: ''
+          after: といったらなかった。
+          accept:
+            - text: 恥ずかしい
+            - text: はずかしい
+            - text: 恥ずかしさ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The baby is cute beyond words.
+          answer:
+            text: あかちゃんのかわいさといったらない。
+            tiles:
+              - surface: あかちゃん
+                base: あかちゃん
+                reading: あかちゃん
+                item: ja:word:あかちゃん:あかちゃん
+              - surface: の
+                base: の
+                reading: の
+              - surface: かわい
+                base: かわいい
+                reading: かわい
+                item: ja:word:かわいい:かわいい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いったら
+                base: いう
+                reading: いったら
+                item: ja:word:言う:いう
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It was scary beyond words.
+          answer:
+            text: 怖いといったらなかった。
+            tiles:
+              - surface: 怖い
+                base: 怖い
+                reading: こわい
+                item: ja:word:怖い:こわい
+              - surface: と
+                base: と
+                reading: と
+              - surface: いったら
+                base: いう
+                reading: いったら
+                item: ja:word:言う:いう
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The size of that fish was unbelievable.
+          answer:
+            text: あの魚の大きさといったらなかった。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: の
+                base: の
+                reading: の
+              - surface: 大き
+                base: 大きい
+                reading: おおき
+                item: ja:word:大きい:おおきい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いったら
+                base: いう
+                reading: いったら
+                item: ja:word:言う:いう
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The food was bad beyond words.
+          answer:
+            text: 料理のまずさといったらなかった。
+            tiles:
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: の
+                base: の
+                reading: の
+              - surface: まず
+                base: まずい
+                reading: まず
+                item: ja:word:まずい:まずい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いったら
+                base: いう
+                reading: いったら
+                item: ja:word:言う:いう
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The crowd was unbelievable.
+          answer:
+            text: 人の多さといったらなかった。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: の
+                base: の
+                reading: の
+              - surface: 多
+                base: 多い
+                reading: おお
+                item: ja:word:多い:おおい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いったら
+                base: いう
+                reading: いったら
+                item: ja:word:言う:いう
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:good-and-bad:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:安易:あんい
+      - ja:word:でたらめ:でたらめ
+      - ja:word:めちゃくちゃ:めちゃくちゃ
+      - ja:word:おおざっぱ:おおざっぱ
+      - ja:word:手頃:てごろ
+      - ja:word:最悪:さいあく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 余計
+              match: extra, unneeded
+              item: ja:word:余計:よけい
+            - term: 膨大
+              match: enormous
+              item: ja:word:膨大:ぼうだい
+            - term: 無限
+              match: infinite
+              item: ja:word:無限:むげん
+            - term: 無数
+              match: countless
+              item: ja:word:無数:むすう
+            - term: ものすごい
+              match: terrific, tremendous
+              item: ja:word:ものすごい:ものすごい
+  - key: ja-en:n2:good-and-bad:kanji-1
+    type: kanji
+    title: Kanji 販 血 弱 缶
+    status: published
+    items:
+      - ja:kanji:販
+      - ja:kanji:血
+      - ja:kanji:弱
+      - ja:kanji:缶
+  - key: ja-en:n2:good-and-bad:nante
+    type: grammar
+    title: 'Such a thing as: なんて'
+    status: published
+    items:
+      - ja:grammar:nante
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I hate things like homework.”?
+          options:
+            - text: 宿題なんとか大嫌いだ。
+            - text: 宿題なにて大嫌いだ。
+            - text: 宿題なんでも大嫌いだ。
+            - text: 宿題なんて大嫌いだ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “To think that they won!”?
+          options:
+            - text: 彼が勝つなんて。
+            - text: 彼が勝ってなんて。
+            - text: 彼が勝ちなんて。
+            - text: 彼が勝とうなんて。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot believe that you are leaving.”?
+          options:
+            - text: あなたが行ってしまうなんて、信じられない。
+            - text: あなたが行ってしまいなんて、信じられない。
+            - text: あなたが行ってしまってなんて、信じられない。
+            - text: あなたが行ってしまえなんて、信じられない。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「神様なんていない。」mean?
+          options:
+            - text: What kind of god is it?
+            - text: The god is not here now.
+            - text: There is no such thing as a god.
+            - text: I want to see a god.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一人で行くなんて危ない。」mean?
+          options:
+            - text: Why do you go alone?
+            - text: It is dangerous to go alone, of all things.
+            - text: It is not dangerous to go alone.
+            - text: Someone dangerous went alone.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「お金なんて要らない。」mean?
+          options:
+            - text: I do not need money or anything like that.
+            - text: How much money do you need?
+            - text: I need only money.
+            - text: There is no money.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What feeling does なんて add?
+          options:
+            - text: politeness
+            - text: surprise, or that something is worth little
+            - text: thanks
+            - text: doubt about the time
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is「なんてきれいな花だろう」different?
+          options:
+            - text: It looks down on the flower.
+            - text: It asks for the name of the flower.
+            - text: 'It is an exclamation: “what a beautiful flower!”'
+            - text: It says that the flower is not beautiful.
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does なんて sound next to など?
+          options:
+            - text: more casual
+            - text: more formal
+            - text: older
+            - text: the same, but only in writing
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your quiet friend sang on TV. What do you say?
+          options:
+            - text: テレビで歌うゆえに、驚いたよ。
+            - text: テレビで歌うただし、驚いたよ。
+            - text: テレビで歌うなんて、驚いたよ。
+            - text: テレビで歌うっこない、驚いたよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not believe in things like luck.
+          before: 運
+          after: 信じない。
+          accept:
+            - text: なんて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: To think that it snows in summer! (use 降る)
+          before: 夏に雪が
+          after: なんて。
+          accept:
+            - text: 降る
+            - text: ふる
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I never thought that I would meet you here. (use 会う)
+          before: ここで君に
+          after: なんて思わなかった。
+          accept:
+            - text: 会う
+            - text: あう
+            - text: 会える
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not want to see such a film. (use 映画)
+          before: そんな
+          after: なんて見たくない。
+          accept:
+            - text: 映画
+            - text: えいが
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is terrible to tell a lie. (use つく)
+          before: うそを
+          after: なんて、ひどい。
+          accept:
+            - text: つく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have no time for things like sleep. (use 寝る)
+          before: ''
+          after: なんて時間はない。
+          accept:
+            - text: 寝る
+            - text: ねる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is a waste to throw it away. (use 捨てる)
+          before: ''
+          after: なんて、もったいない。
+          accept:
+            - text: 捨てる
+            - text: すてる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is nobody called Tanaka here. (use 人)
+          before: 田中なんて
+          after: はいません。
+          accept:
+            - text: 人
+            - text: ひと
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: To think that they are a teacher!
+          answer:
+            text: 彼が先生だなんて。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: なんて
+                base: なんて
+                reading: なんて
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not like things like sport.
+          answer:
+            text: スポーツなんて好きじゃない。
+            tiles:
+              - surface: スポーツ
+                base: スポーツ
+                reading: すぽーつ
+                item: ja:word:スポーツ:スポーツ
+              - surface: なんて
+                base: なんて
+                reading: なんて
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: じゃない
+                base: だ
+                reading: じゃない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is amazing that you can speak five languages.
+          answer:
+            text: 五つの言葉が話せるなんてすごい。
+            tiles:
+              - surface: 五つ
+                base: 五つ
+                reading: いつつ
+                item: ja:word:五つ:いつつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: が
+                base: が
+                reading: が
+              - surface: 話せる
+                base: 話せる
+                reading: はなせる
+                item: ja:word:話す:はなす
+              - surface: なんて
+                base: なんて
+                reading: なんて
+              - surface: すごい
+                base: すごい
+                reading: すごい
+                item: ja:word:凄い:すごい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have never said such a thing.
+          answer:
+            text: そんなことなんて言ったことがない。
+            tiles:
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: なんて
+                base: なんて
+                reading: なんて
+              - surface: 言った
+                base: 言う
+                reading: いった
+                item: ja:word:言う:いう
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: To think that nobody knew!
+          answer:
+            text: 誰も知らなかったなんて。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 知らなかった
+                base: 知る
+                reading: しらなかった
+                item: ja:word:知る:しる
+              - surface: なんて
+                base: なんて
+                reading: なんて
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:good-and-bad:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:good-and-bad:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 代わる
+              match: to take the place of
+              item: ja:word:代わる:かわる
+            - term: 改める
+              match: to change, to reform
+              item: ja:word:改める:あらためる
+            - term: 展開
+              match: development, unfolding
+              item: ja:word:展開:てんかい
+            - term: 転々
+              match: from place to place
+              item: ja:word:転々:てんてん
+            - term: 深まる
+              match: to deepen
+              item: ja:word:深まる:ふかまる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 長所?
+          options:
+            - text: 特色
+            - text: 実例
+            - text: 短所
+            - text: 長短
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「でたらめを言う」mean?
+          options:
+            - text: to tell the truth
+            - text: to speak quietly
+            - text: to talk nonsense
+            - text: to say sorry
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 広める
+              match: to spread (news, a custom)
+              item: ja:word:広める:ひろめる
+            - term: 合流
+              match: joining, confluence
+              item: ja:word:合流:ごうりゅう
+            - term: 広げる
+              match: to spread out, to widen
+              item: ja:word:広げる:ひろげる
+            - term: 膨らむ
+              match: to swell
+              item: ja:word:膨らむ:ふくらむ
+            - term: 膨らます
+              match: to inflate
+              item: ja:word:膨らます:ふくらます
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「手頃なねだん」mean?
+          options:
+            - text: a very high price
+            - text: a secret price
+            - text: a reasonable price
+            - text: a wrong price
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They live an ordinary life. (use 平凡)
+          before: 彼は
+          after: 生活をしている。
+          accept:
+            - text: 平凡な
+            - text: へいぼんな
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 縮む
+              match: to shrink
+              item: ja:word:縮む:ちぢむ
+            - term: 縮める
+              match: to shorten
+              item: ja:word:縮める:ちぢめる
+            - term: 溶ける
+              match: to melt
+              item: ja:word:溶ける:とける
+            - term: 溶かす
+              match: to melt (something)
+              item: ja:word:溶かす:とかす
+            - term: 溶く
+              match: to mix into a liquid
+              item: ja:word:溶く:とく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It was the worst day. (use 最悪)
+          before: ''
+          after: の日だった。
+          accept:
+            - text: 最悪
+            - text: さいあく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is unbelievably hot.
+          before: 暑い
+          after: 。
+          accept:
+            - text: といったらない
+            - text: ったらない
+            - text: といったらありません
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 溶け込む
+              match: to blend in
+              item: ja:word:溶け込む:とけこむ
+            - term: 冷める
+              match: to get cold
+              item: ja:word:冷める:さめる
+            - term: 冷ます
+              match: to let cool
+              item: ja:word:冷ます:さます
+            - term: 乾燥
+              match: dryness
+              item: ja:word:乾燥:かんそう
+            - term: 乾かす
+              match: to dry (something)
+              item: ja:word:乾かす:かわかす
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I hate things like homework.
+          before: 宿題
+          after: 大嫌いだ。
+          accept:
+            - text: なんて
+            - text: なんか
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: People liken life to a journey.
+          answer:
+            text: 人は人生を旅に例える。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 人生
+                base: 人生
+                reading: じんせい
+                item: ja:word:人生:じんせい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 旅
+                base: 旅
+                reading: たび
+                item: ja:word:旅:たび
+              - surface: に
+                base: に
+                reading: に
+              - surface: 例える
+                base: 例える
+                reading: たとえる
+                item: ja:word:例える:たとえる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 固まる
+              match: to harden
+              item: ja:word:固まる:かたまる
+            - term: 修繕
+              match: repair
+              item: ja:word:修繕:しゅうぜん
+            - term: 破く
+              match: to tear
+              item: ja:word:破く:やぶく
+            - term: 破れる
+              match: to get torn
+              item: ja:word:破れる:やぶれる
+            - term: 砕く
+              match: to smash
+              item: ja:word:砕く:くだく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Put a cross by the wrong answer.
+          answer:
+            text: 間違った答えにばつをつけてください。
+            tiles:
+              - surface: 間違った
+                base: 間違う
+                reading: まちがった
+                item: ja:word:間違う:まちがう
+              - surface: 答え
+                base: 答え
+                reading: こたえ
+                item: ja:word:答え:こたえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: ばつ
+                base: ばつ
+                reading: ばつ
+                item: ja:word:ばつ:ばつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけて
+                base: つける
+                reading: つけて
+                item: ja:word:つける:つける
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “weak point”?
+          answerLanguage: target
+          accept:
+            - text: 弱点
+            - text: じゃくてん

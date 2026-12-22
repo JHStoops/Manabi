@@ -1,0 +1,1185 @@
+# N2 unit 73 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:in-and-out
+section: ja-en:n2-5
+title: In and out
+status: published
+lessons:
+  - key: ja-en:n2:in-and-out:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:取り入れる:とりいれる
+      - ja:word:含める:ふくめる
+      - ja:word:兼ねる:かねる
+      - ja:word:属する:ぞくする
+      - ja:word:接する:せっする
+      - ja:word:接近:せっきん
+      - ja:word:接続:せつぞく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そのうえ
+              match: moreover
+              item: ja:word:そのうえ:そのうえ
+            - term: そのため
+              match: for that reason
+              item: ja:word:そのため:そのため
+            - term: そのほか
+              match: besides that
+              item: ja:word:そのほか:そのほか
+            - term: そのころ
+              match: in those days
+              item: ja:word:そのころ:そのころ
+            - term: それなのに
+              match: and yet
+              item: ja:word:それなのに:それなのに
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: せっかく
+              match: with great trouble
+              item: ja:word:せっかく:せっかく
+            - term: まずは
+              match: first of all
+              item: ja:word:まずは:まずは
+            - term: いったん
+              match: once
+              item: ja:word:いったん:いったん
+            - term: あくまで
+              match: to the very end
+              item: ja:word:あくまで:あくまで
+            - term: 改めて
+              match: once again, anew
+              item: ja:word:改めて:あらためて
+  - key: ja-en:n2:in-and-out:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:関わる:かかわる
+      - ja:word:相違:そうい
+      - ja:word:同格:どうかく
+      - ja:word:間接:かんせつ
+      - ja:word:区分:くぶん
+      - ja:word:区切る:くぎる
+      - ja:word:つながる:つながる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そういえば
+              match: come to think of it
+              item: ja:word:そういえば:そういえば
+            - term: ただし
+              match: however, provided that
+              item: ja:word:ただし:ただし
+            - term: もしかしたら
+              match: perhaps
+              item: ja:word:もしかしたら:もしかしたら
+            - term: もしかすると
+              match: possibly
+              item: ja:word:もしかすると:もしかすると
+            - term: なにしろ
+              match: in any case, you see
+              item: ja:word:なにしろ:なにしろ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: どうか
+              match: please, somehow
+              item: ja:word:どうか:どうか
+            - term: さっさと
+              match: quickly
+              item: ja:word:さっさと:さっさと
+            - term: せっせと
+              match: diligently
+              item: ja:word:せっせと:せっせと
+            - term: こっそり
+              match: secretly
+              item: ja:word:こっそり:こっそり
+            - term: うっかり
+              match: carelessly
+              item: ja:word:うっかり:うっかり
+  - key: ja-en:n2:in-and-out:wo-fukumete
+    type: grammar
+    title: 'Including: を含めて'
+    status: published
+    items:
+      - ja:grammar:wo-fukumete
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There are five of us, including me.”?
+          options:
+            - text: 私が含めて五人です。
+            - text: 私に含めて五人です。
+            - text: 私を含めて五人です。
+            - text: 私の含めて五人です。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is 3,000 yen, including tax.”?
+          options:
+            - text: 税金を含めて三千円です。
+            - text: 税金を含まず三千円です。
+            - text: 税金に含めて三千円です。
+            - text: 税金が含めて三千円です。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Including the children, twenty people came.”?
+          options:
+            - text: 子供も含めて二十人来た。
+            - text: 子供も除いて二十人来た。
+            - text: 子供に含めて二十人来た。
+            - text: 子供で含めて二十人来た。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「先生を含めて全員が反対した。」mean?
+          options:
+            - text: Everyone but the teacher was against it.
+            - text: Everyone was against the teacher.
+            - text: Only the teacher was against it.
+            - text: Everyone was against it, even the teacher.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今日を含めて三日間」mean?
+          options:
+            - text: three days from tomorrow
+            - text: the third day of the month
+            - text: three days ago
+            - text: three days, counting today
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「いいところも悪いところも含めて、彼が好きだ。」mean?
+          options:
+            - text: I like only their good points.
+            - text: They like good and bad things.
+            - text: I do not like their bad points.
+            - text: I like them, good points and bad points alike.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does を含めて do with A?
+          options:
+            - text: leaves it out
+            - text: compares it
+            - text: counts it in
+            - text: asks for it
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means the opposite?
+          options:
+            - text: を通して
+            - text: を除いて
+            - text: を込めて
+            - text: を中心に
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「を含む」different?
+          options:
+            - text: It means “to leave out”.
+            - text: It means “to drink”.
+            - text: 'It means “to contain” and describes a thing: 塩を含む水.'
+            - text: It is used only for people.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You book a table for you and three friends. What do you say?
+          options:
+            - text: 私を除いて四人です。
+            - text: 私に対して四人です。
+            - text: 私をめぐって四人です。
+            - text: 私を含めて四人です。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Including my dog, my family has five members. (use 犬)
+          before: ''
+          after: を含めて五人家族です。
+          accept:
+            - text: 犬
+            - text: いぬ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It takes two hours, including the break. (use 休み)
+          before: ''
+          after: を含めて二時間かかる。
+          accept:
+            - text: 休み
+            - text: 休憩
+            - text: やすみ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Including the hotel, the trip is 50,000 yen.
+          before: ホテル
+          after: 五万円の旅行だ。
+          accept:
+            - text: を含めて
+            - text: も含めて
+            - text: を含め
+            - text: をふくめて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Including this one, I have read ten books. (use これ)
+          before: ''
+          after: を含めて十冊読んだ。
+          accept:
+            - text: これ
+            - text: この本
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: All of us, including the president, clean the room. (use 社長)
+          before: ''
+          after: を含めて全員で掃除する。
+          accept:
+            - text: 社長
+            - text: しゃちょう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Including Sunday, I have four days off. (use 日曜日)
+          before: ''
+          after: を含めて四日休む。
+          accept:
+            - text: 日曜日
+            - text: にちようび
+            - text: 日曜
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Including the station, there is nothing here. (use 近く)
+          before: 駅の
+          after: を含めて、店が一つもない。
+          accept:
+            - text: 近く
+            - text: ちかく
+            - text: 周り
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The bill, including drinks, was 8,000 yen. (use 飲み物)
+          before: ''
+          after: を含めて八千円だった。
+          accept:
+            - text: 飲み物
+            - text: のみもの
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Including the baby, there are six of us.
+          answer:
+            text: 小さい子供を含めて六人です。
+            tiles:
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: を
+                base: を
+                reading: を
+              - surface: 含めて
+                base: 含める
+                reading: ふくめて
+                item: ja:word:含める:ふくめる
+              - surface: 六人
+                base: 六人
+                reading: ろくにん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I like this town, including its people.
+          answer:
+            text: 人も含めてこの町が好きだ。
+            tiles:
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: も
+                base: も
+                reading: も
+              - surface: 含めて
+                base: 含める
+                reading: ふくめて
+                item: ja:word:含める:ふくめる
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 町
+                base: 町
+                reading: まち
+                item: ja:word:町:まち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is ten kilos, including the box.
+          answer:
+            text: 箱を含めて十キロです。
+            tiles:
+              - surface: 箱
+                base: 箱
+                reading: はこ
+                item: ja:word:箱:はこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 含めて
+                base: 含める
+                reading: ふくめて
+                item: ja:word:含める:ふくめる
+              - surface: 十キロ
+                base: 十キロ
+                reading: じゅうきろ
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Including me, three people were late.
+          answer:
+            text: 私を含めて三人が遅れた。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 含めて
+                base: 含める
+                reading: ふくめて
+                item: ja:word:含める:ふくめる
+              - surface: 三人
+                base: 三人
+                reading: さんにん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 遅れた
+                base: 遅れる
+                reading: おくれた
+                item: ja:word:遅れる:おくれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Including the garden, it is a large house.
+          answer:
+            text: 庭を含めて大きい家だ。
+            tiles:
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 含めて
+                base: 含める
+                reading: ふくめて
+                item: ja:word:含める:ふくめる
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:in-and-out:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:分かれる:わかれる
+      - ja:word:分類:ぶんるい
+      - ja:word:分布:ぶんぷ
+      - ja:word:偏る:かたよる
+      - ja:word:付属:ふぞく
+      - ja:word:追加:ついか
+      - ja:word:つながり:つながり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ともかく
+              match: anyway
+              item: ja:word:ともかく:ともかく
+            - term: どうせ
+              match: after all, anyhow
+              item: ja:word:どうせ:どうせ
+            - term: さすが
+              match: as one would expect
+              item: ja:word:さすが:さすが
+            - term: なす
+              match: to accomplish
+              item: ja:word:なす:なす
+            - term: かえって
+              match: on the contrary
+              item: ja:word:かえって:かえって
+  - key: ja-en:n2:in-and-out:kanji-1
+    type: kanji
+    title: Kanji 含 永 尊 肌
+    status: published
+    items:
+      - ja:kanji:含
+      - ja:kanji:永
+      - ja:kanji:尊
+      - ja:kanji:肌
+  - key: ja-en:n2:in-and-out:ni-kakawari-naku
+    type: grammar
+    title: 'Regardless of: に関わりなく'
+    status: published
+    items:
+      - ja:grammar:ni-kakawari-naku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Anyone may join, regardless of age.”?
+          options:
+            - text: 年齢を関わりなく、誰でも参加できる。
+            - text: 年齢に関わりなく、誰でも参加できる。
+            - text: 年齢が関わりなく、誰でも参加できる。
+            - text: 年齢に関わりない、誰でも参加できる。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The game is held regardless of the weather.”?
+          options:
+            - text: 天気で関わりなく試合をする。
+            - text: 天気の関わりなくて試合をする。
+            - text: 天気へ関わりなく試合をする。
+            - text: 天気に関わりなく試合をする。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether they come or not, we start at six.”?
+          options:
+            - text: 彼が来る来ないを関わりなく、六時に始める。
+            - text: 彼が来る来ないに関わりなく、六時に始める。
+            - text: 彼が来ると来ないで関わりなく、六時に始める。
+            - text: 彼が来て来ないに関わりなく、六時に始める。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「国に関わりなく、同じねだんだ。」mean?
+          options:
+            - text: The price is the same, whatever the country.
+            - text: The price depends on the country.
+            - text: The country decides the price.
+            - text: No country has the same price.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「好き嫌いに関わりなく、食べなさい。」mean?
+          options:
+            - text: Eat only what you like.
+            - text: You do not have to eat it.
+            - text: Eat it, whether you like it or not.
+            - text: Tell me what you like to eat.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「経験のあるなしに関わりなく」mean?
+          options:
+            - text: with or without experience
+            - text: only with experience
+            - text: because of experience
+            - text: in one's experience
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does it say about A?
+          options:
+            - text: A is the most important thing.
+            - text: A is the reason.
+            - text: A makes no difference.
+            - text: A is unknown.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means nearly the same?
+          options:
+            - text: を込めて
+            - text: を問わず
+            - text: に限って
+            - text: に応じて
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'Which one means the opposite: “depending on”?'
+          options:
+            - text: に関わりなく
+            - text: を問わず
+            - text: はともかく
+            - text: に応じて
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A shop sends things for the same price to any place. What does it say?
+          options:
+            - text: 場所に関わりなく、送料は同じです。
+            - text: 場所に応じて、送料は同じです。
+            - text: 場所をきっかけに、送料は同じです。
+            - text: 場所のゆえに、送料は同じです。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Everyone gets the same pay, whatever their age. (use 年)
+          before: ''
+          after: に関わりなく、給料は同じだ。
+          accept:
+            - text: 年
+            - text: とし
+            - text: 年齢
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The shop is open, whatever the day.
+          before: 曜日
+          after: 、店は開いている。
+          accept:
+            - text: に関わりなく
+            - text: にかかわりなく
+            - text: に関係なく
+            - text: を問わず
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Whatever the result, I will do my best. (use 結果)
+          before: ''
+          after: に関わりなく、頑張ります。
+          accept:
+            - text: 結果
+            - text: けっか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Whatever the time, the machine works. (use 時間)
+          before: ''
+          after: に関わりなく、機械は動いている。
+          accept:
+            - text: 時間
+            - text: じかん
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Everyone must pay, whatever their income. (use 収入)
+          before: ''
+          after: に関わりなく、全員が払う。
+          accept:
+            - text: 収入
+            - text: しゅうにゅう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The rule is the same for all, whatever the position. (use 地位)
+          before: ''
+          after: に関わりなく、規則は同じだ。
+          accept:
+            - text: 地位
+            - text: ちい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: We go, rain or no rain. (use 降る)
+          before: 雨が降る
+          after: に関わりなく、行きます。
+          accept:
+            - text: 降らない
+            - text: ふらない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You can use it at any time of year. (use 季節)
+          before: ''
+          after: に関わりなく使えます。
+          accept:
+            - text: 季節
+            - text: きせつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Anyone can come, whatever their work.
+          answer:
+            text: 仕事に関わりなく誰でも来られる。
+            tiles:
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: に
+                base: に
+                reading: に
+              - surface: 関わり
+                base: 関わり
+                reading: かかわり
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: で
+                base: で
+                reading: で
+              - surface: も
+                base: も
+                reading: も
+              - surface: 来られる
+                base: 来る
+                reading: きたられる
+                item: ja:word:来る:くる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will go, whatever you think.
+          answer:
+            text: 君の考えに関わりなく私は行く。
+            tiles:
+              - surface: 君
+                base: 君
+                reading: きみ
+                item: ja:word:君:きみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 考え
+                base: 考え
+                reading: かんがえ
+                item: ja:word:考え:かんがえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 関わり
+                base: 関わり
+                reading: かかわり
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The price is the same, whatever the size.
+          answer:
+            text: 大きさに関わりなくねだんは同じだ。
+            tiles:
+              - surface: 大き
+                base: 大きい
+                reading: おおき
+                item: ja:word:大きい:おおきい
+              - surface: さ
+                base: さ
+                reading: さ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 関わり
+                base: 関わり
+                reading: かかわり
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: ね
+                base: ね
+                reading: ね
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 同じ
+                base: 同じ
+                reading: おなじ
+                item: ja:word:同じ:おなじ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Children come here, whatever the weather.
+          answer:
+            text: 天気に関わりなく子供たちはここに来る。
+            tiles:
+              - surface: 天気
+                base: 天気
+                reading: てんき
+                item: ja:word:天気:てんき
+              - surface: に
+                base: に
+                reading: に
+              - surface: 関わり
+                base: 関わり
+                reading: かかわり
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 子供たち
+                base: 子供たち
+                reading: こどもたち
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来る
+                base: 来る
+                reading: くる
+                item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is needed, whether you like it or not.
+          answer:
+            text: 好き嫌いに関わりなく必要だ。
+            tiles:
+              - surface: 好き嫌い
+                base: 好き嫌い
+                reading: すききらい
+                item: ja:word:好き嫌い:すききらい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 関わり
+                base: 関わり
+                reading: かかわり
+              - surface: なく
+                base: ない
+                reading: なく
+                item: ja:word:ない:ない
+              - surface: 必要
+                base: 必要
+                reading: ひつよう
+                item: ja:word:必要:ひつよう
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:in-and-out:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:in-and-out:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 必需品
+              match: necessities
+              item: ja:word:必需品:ひつじゅひん
+            - term: 日用品
+              match: everyday items
+              item: ja:word:日用品:にちようひん
+            - term: 欲張り
+              match: greedy person
+              item: ja:word:欲張り:よくばり
+            - term: 催促
+              match: pressing (for payment)
+              item: ja:word:催促:さいそく
+            - term: 要領
+              match: gist, knack
+              item: ja:word:要領:ようりょう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「台風が接近している。」mean?
+          options:
+            - text: A typhoon is coming near.
+            - text: A typhoon has gone.
+            - text: A typhoon did damage.
+            - text: A typhoon is weak.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「道が二つに分かれる」mean?
+          options:
+            - text: Two roads come together.
+            - text: The road splits in two.
+            - text: The road is closed.
+            - text: The road is wide.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「栄養が偏っている」mean?
+          options:
+            - text: The food is good for you.
+            - text: The food is not balanced.
+            - text: The food is cheap.
+            - text: The food is new.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 有無
+              match: presence or absence
+              item: ja:word:有無:うむ
+            - term: 好き好き
+              match: matter of taste
+              item: ja:word:好き好き:すきずき
+            - term: 足る
+              match: to be enough
+              item: ja:word:足る:たる
+            - term: 余る
+              match: to be left over
+              item: ja:word:余る:あまる
+            - term: 揃う
+              match: to be complete, to gather
+              item: ja:word:揃う:そろう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The phone does not connect. (use つながる)
+          before: 電話が
+          after: 。
+          accept:
+            - text: つながらない
+            - text: 繋がらない
+            - text: つながりません
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This room serves also as an office. (use 兼ねる)
+          before: この部屋は事務所も
+          after: いる。
+          accept:
+            - text: 兼ねて
+            - text: かねて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Including me, there are five of us.
+          before: 私
+          after: 五人です。
+          accept:
+            - text: を含めて
+            - text: も含めて
+            - text: を含め
+            - text: をふくめて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 揃える
+              match: to put together, to arrange
+              item: ja:word:揃える:そろえる
+            - term: 整う
+              match: to be ready
+              item: ja:word:整う:ととのう
+            - term: 好き嫌い
+              match: likes and dislikes
+              item: ja:word:好き嫌い:すききらい
+            - term: あれこれ
+              match: this and that
+              item: ja:word:あれこれ:あれこれ
+            - term: ぜひとも
+              match: by all means
+              item: ja:word:ぜひとも:ぜひとも
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Anyone can join, regardless of age.
+          before: 年齢
+          after: 、誰でも参加できる。
+          accept:
+            - text: に関わりなく
+            - text: にかかわりなく
+            - text: に関係なく
+            - text: を問わず
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They belong to the tennis club.
+          answer:
+            text: 彼はテニス部に属している。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: テニス部
+                base: テニス部
+                reading: てにすぶ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 属している
+                base: 属す
+                reading: ぞくしている
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: なんとも
+              match: really, (not) anything
+              item: ja:word:なんとも:なんとも
+            - term: もったいない
+              match: wasteful
+              item: ja:word:もったいない:もったいない
+            - term: 差し支え
+              match: hindrance
+              item: ja:word:差し支え:さしつかえ
+            - term: やむをえない
+              match: unavoidable
+              item: ja:word:やむをえない:やむをえない
+            - term: しょうがない
+              match: it cannot be helped
+              item: ja:word:しょうがない:しょうがない
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The company adopted a new way.
+          answer:
+            text: 会社は新しい方法を取り入れた。
+            tiles:
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 方法
+                base: 方法
+                reading: ほうほう
+                item: ja:word:方法:ほうほう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 取り入れた
+                base: 取り入れる
+                reading: とりいれた
+                item: ja:word:取り入れる:とりいれる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “classification”?
+          answerLanguage: target
+          accept:
+            - text: 分類
+            - text: ぶんるい

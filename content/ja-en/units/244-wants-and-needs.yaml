@@ -1,0 +1,1361 @@
+# N2 unit 72 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:wants-and-needs
+section: ja-en:n2-5
+title: Wants and needs
+status: published
+lessons:
+  - key: ja-en:n2:wants-and-needs:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:必需品:ひつじゅひん
+      - ja:word:日用品:にちようひん
+      - ja:word:欲張り:よくばり
+      - ja:word:催促:さいそく
+      - ja:word:要領:ようりょう
+      - ja:word:有無:うむ
+      - ja:word:好き好き:すきずき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さっさと
+              match: quickly
+              item: ja:word:さっさと:さっさと
+            - term: せっせと
+              match: diligently
+              item: ja:word:せっせと:せっせと
+            - term: こっそり
+              match: secretly
+              item: ja:word:こっそり:こっそり
+            - term: うっかり
+              match: carelessly
+              item: ja:word:うっかり:うっかり
+            - term: 思いっきり
+              match: with all one's strength
+              item: ja:word:思いっきり:おもいっきり
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ぶつぶつ
+              match: grumbling
+              item: ja:word:ぶつぶつ:ぶつぶつ
+            - term: はきはき
+              match: clearly, briskly
+              item: ja:word:はきはき:はきはき
+            - term: すっきり
+              match: refreshed, neat
+              item: ja:word:すっきり:すっきり
+            - term: ぎっしり
+              match: tightly packed
+              item: ja:word:ぎっしり:ぎっしり
+            - term: ずらり
+              match: in a long row
+              item: ja:word:ずらり:ずらり
+  - key: ja-en:n2:wants-and-needs:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:足る:たる
+      - ja:word:余る:あまる
+      - ja:word:揃う:そろう
+      - ja:word:揃える:そろえる
+      - ja:word:整う:ととのう
+      - ja:word:好き嫌い:すききらい
+      - ja:word:あれこれ:あれこれ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ひとりでに
+              match: by itself
+              item: ja:word:ひとりでに:ひとりでに
+            - term: ひとまず
+              match: for now
+              item: ja:word:ひとまず:ひとまず
+            - term: 悠々
+              match: calmly, with ease
+              item: ja:word:悠々:ゆうゆう
+            - term: うろうろ
+              match: wandering about
+              item: ja:word:うろうろ:うろうろ
+            - term: のろのろ
+              match: sluggishly
+              item: ja:word:のろのろ:のろのろ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: のろい
+              match: slow
+              item: ja:word:のろい:のろい
+            - term: 生き生き
+              match: lively
+              item: ja:word:生き生き:いきいき
+            - term: おおよそ
+              match: roughly
+              item: ja:word:おおよそ:おおよそ
+            - term: 幾分
+              match: somewhat
+              item: ja:word:幾分:いくぶん
+            - term: 割と
+              match: rather, fairly
+              item: ja:word:割と:わりと
+  - key: ja-en:n2:wants-and-needs:sashitsukae-nai
+    type: grammar
+    title: 'It is all right to: 差し支えない'
+    status: published
+    items:
+      - ja:grammar:sashitsukae-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is all right to use this room.”?
+          options:
+            - text: この部屋を使っては差し支えない。
+            - text: この部屋を使っても差し支えない。
+            - text: この部屋を使うのも差し支える。
+            - text: この部屋を使ったら差し支える。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you do not mind, please tell me your name.”?
+          options:
+            - text: 差し支えなければ、お名前を教えてください。
+            - text: 差し支えないけれど、お名前を教えてください。
+            - text: 差し支えるなら、お名前を教えてください。
+            - text: 差し支えたので、お名前を教えてください。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It does not matter if you are a little late.”?
+          options:
+            - text: 少し遅れては差し支えありません。
+            - text: 少し遅れても差し支えありません。
+            - text: 少し遅れるも差し支えありません。
+            - text: 少し遅れたも差し支えありません。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「お風呂に入っても差し支えない。」mean?
+          options:
+            - text: You may take a bath.
+            - text: You must take a bath.
+            - text: You must not take a bath.
+            - text: You cannot find the bath.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「差し支えなければ、理由を聞かせてください。」mean?
+          options:
+            - text: If it is no trouble, please tell me the reason.
+            - text: There is no reason for the trouble.
+            - text: Please do not ask me the reason.
+            - text: Tell me the reason, or there will be trouble.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「仕事に差し支える」mean?
+          options:
+            - text: to help with work
+            - text: to get in the way of work
+            - text: to look for work
+            - text: to finish work
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is it in everyday Japanese?
+          options:
+            - text: てもいい, てもかまわない
+            - text: てはいけない
+            - text: なければならない
+            - text: てしまう
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: casual
+            - text: rude
+            - text: formal and polite
+            - text: childish
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form comes before it?
+          options:
+            - text: Verb-ては
+            - text: Verb-たら
+            - text: Verb-ずに
+            - text: Verb-ても
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A doctor tells a patient that sports are fine now. What do they say?
+          options:
+            - text: もう運動しては差し支えます。
+            - text: もう運動しっこないです。
+            - text: もう運動しがたいです。
+            - text: もう運動しても差し支えありません。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You may eat anything. (formal, use 食べる)
+          before: 何を
+          after: も差し支えない。
+          accept:
+            - text: 食べて
+            - text: たべて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is all right to write in pencil. (formal, use 書く)
+          before: 鉛筆で
+          after: も差し支えない。
+          accept:
+            - text: 書いて
+            - text: かいて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You may go home now. (formal)
+          before: もう帰っても
+          after: 。
+          accept:
+            - text: 差し支えない
+            - text: 差し支えありません
+            - text: さしつかえない
+            - text: さしつかえありません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If you do not mind, please write your phone number here. (use 差し支え)
+          before: ''
+          after: なければ、ここに電話番号を書いてください。
+          accept:
+            - text: 差し支え
+            - text: さしつかえ
+            - text: お差し支え
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You may drink a little alcohol. (formal, use 飲む)
+          before: 少しなら酒を
+          after: も差し支えない。
+          accept:
+            - text: 飲んで
+            - text: のんで
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It does not matter if there are no windows. (formal, use なくて)
+          before: 窓が
+          after: も差し支えない。
+          accept:
+            - text: なくて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You may show it to other people. (formal, use 見せる)
+          before: ほかの人に
+          after: も差し支えない。
+          accept:
+            - text: 見せて
+            - text: みせて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It is fine to change the day. (formal, use 変える)
+          before: 日を
+          after: も差し支えない。
+          accept:
+            - text: 変えて
+            - text: かえて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You may start tomorrow. (formal)
+          answer:
+            text: 明日から始めても差し支えない。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: から
+                base: から
+                reading: から
+              - surface: 始めて
+                base: 始める
+                reading: はじめて
+                item: ja:word:始める:はじめる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 差し支えない
+                base: 差し支える
+                reading: さしつかえない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You may put your bag here. (formal)
+          answer:
+            text: ここにかばんを置いても差し支えない。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 置いて
+                base: 置く
+                reading: おいて
+                item: ja:word:置く:おく
+              - surface: も
+                base: も
+                reading: も
+              - surface: 差し支えない
+                base: 差し支える
+                reading: さしつかえない
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You may take photos. (formal)
+          answer:
+            text: 写真を撮っても差し支えありません。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 撮って
+                base: 撮る
+                reading: とって
+                item: ja:word:撮る:とる
+              - surface: も
+                base: も
+                reading: も
+              - surface: 差し支えありません
+                base: 差し支える
+                reading: さしつかえありません
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It does not matter if it is old. (formal)
+          answer:
+            text: 古くても差し支えない。
+            tiles:
+              - surface: 古くて
+                base: 古い
+                reading: ふるくて
+                item: ja:word:古い:ふるい
+              - surface: も
+                base: も
+                reading: も
+              - surface: 差し支えない
+                base: 差し支える
+                reading: さしつかえない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You may ask at any time. (formal)
+          answer:
+            text: いつ聞いても差し支えありません。
+            tiles:
+              - surface: いつ
+                base: いつ
+                reading: いつ
+                item: ja:word:いつ:いつ
+              - surface: 聞いて
+                base: 聞く
+                reading: きいて
+                item: ja:word:聞く:きく
+              - surface: も
+                base: も
+                reading: も
+              - surface: 差し支えありません
+                base: 差し支える
+                reading: さしつかえありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:wants-and-needs:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:ぜひとも:ぜひとも
+      - ja:word:なんとも:なんとも
+      - ja:word:もったいない:もったいない
+      - ja:word:差し支え:さしつかえ
+      - ja:word:やむをえない:やむをえない
+      - ja:word:しょうがない:しょうがない
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まごまご
+              match: confused, at a loss
+              item: ja:word:まごまご:まごまご
+            - term: ふわふわ
+              match: soft, fluffy
+              item: ja:word:ふわふわ:ふわふわ
+            - term: ぴかぴか
+              match: shiny
+              item: ja:word:ぴかぴか:ぴかぴか
+            - term: どきどき
+              match: heart pounding
+              item: ja:word:どきどき:どきどき
+            - term: にこにこ
+              match: smiling
+              item: ja:word:にこにこ:にこにこ
+  - key: ja-en:n2:wants-and-needs:kanji-1
+    type: kanji
+    title: Kanji 歴 星 緑 蒸
+    status: published
+    items:
+      - ja:kanji:歴
+      - ja:kanji:星
+      - ja:kanji:緑
+      - ja:kanji:蒸
+  - key: ja-en:n2:wants-and-needs:yamu-wo-ezu
+    type: grammar
+    title: 'Unavoidably: やむを得ず'
+    status: published
+    items:
+      - ja:grammar:yamu-wo-ezu
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We had no choice but to call off the trip.”?
+          options:
+            - text: やむを得て旅行を中止した。
+            - text: やむが得ず旅行を中止した。
+            - text: やむを得ず旅行を中止した。
+            - text: やむを得るず旅行を中止した。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It cannot be helped.”?
+          options:
+            - text: やむを得ない。
+            - text: やむを得る。
+            - text: やむに得ない。
+            - text: やむで得ない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I was forced to sell the house.”?
+          options:
+            - text: やむを得ず家を売った。
+            - text: やむを得た家を売った。
+            - text: やまず得て家を売った。
+            - text: やむを得ながら家を売った。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「やむを得ない理由で休む」mean?
+          options:
+            - text: to be absent without a reason
+            - text: to be absent because one likes to
+            - text: to be told the reason for being absent
+            - text: to be absent for a reason that cannot be helped
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「電車が止まって、やむを得ず歩いて帰った。」mean?
+          options:
+            - text: I walked home because I like to walk.
+            - text: I stopped the train and walked home.
+            - text: The trains stopped, but I did not walk home.
+            - text: The trains stopped, so I had to walk home.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「やむを得ず引き受けた。」mean?
+          options:
+            - text: They took it on gladly.
+            - text: They took it on against their will.
+            - text: They did not take it on.
+            - text: They forgot to take it on.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does the speaker feel?
+          options:
+            - text: They wanted to do it very much.
+            - text: They did not want to, but there was no other way.
+            - text: They did it by chance.
+            - text: They did it for fun.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is casual and close to やむを得ない?
+          options:
+            - text: しかたがない
+            - text: もったいない
+            - text: とんでもない
+            - text: 差し支えない
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How do you use やむを得ず in a sentence?
+          options:
+            - text: after a noun with の
+            - text: before what you had to do
+            - text: before a wish with たい
+            - text: after a て-form
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: The only seat left was the dear one. What do you say?
+          options:
+            - text: 差し支えなく高い席を買った。
+            - text: 思いっきり高い席を買った。
+            - text: やむを得ず高い席を買った。
+            - text: いつの間にか高い席を買った。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I had no choice but to go alone.
+          before: ''
+          after: 一人で行った。
+          accept:
+            - text: やむを得ず
+            - text: やむをえず
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If it rains, it cannot be helped. (use 雨)
+          before: ''
+          after: ならやむを得ない。
+          accept:
+            - text: 雨
+            - text: あめ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We had to close the shop. (use 閉める)
+          before: やむを得ず店を
+          after: 。
+          accept:
+            - text: 閉めた
+            - text: しめた
+            - text: 閉めました
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They had to borrow money. (use 借りる)
+          before: 彼はやむを得ずお金を
+          after: 。
+          accept:
+            - text: 借りた
+            - text: かりた
+            - text: 借りました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Being late could not be helped.
+          before: 遅れたのも
+          after: 。
+          accept:
+            - text: やむを得ない
+            - text: やむをえない
+            - text: やむを得なかった
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I had to change my plan. (use 変える)
+          before: やむを得ず計画を
+          after: 。
+          accept:
+            - text: 変えた
+            - text: かえた
+            - text: 変えました
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There was no bus, so I had to take a taxi. (use 乗る)
+          before: バスがなくて、やむを得ずタクシーに
+          after: 。
+          accept:
+            - text: 乗った
+            - text: のった
+            - text: 乗りました
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They had to quit school. (use やめる)
+          before: やむを得ず学校を
+          after: 。
+          accept:
+            - text: やめた
+            - text: 辞めた
+            - text: やめました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I had no choice but to wait.
+          answer:
+            text: やむを得ず待つことにした。
+            tiles:
+              - surface: やむを得ず
+                base: やむを得ず
+                reading: やむをえず
+              - surface: 待つ
+                base: 待つ
+                reading: まつ
+                item: ja:word:待つ:まつ
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: に
+                base: に
+                reading: に
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I had to lie.
+          answer:
+            text: やむを得ずうそをついた。
+            tiles:
+              - surface: やむを得ず
+                base: やむを得ず
+                reading: やむをえず
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ついた
+                base: つく
+                reading: ついた
+                item: ja:word:着く:つく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It cannot be helped, as they are ill.
+          answer:
+            text: 病気ならやむを得ない。
+            tiles:
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: なら
+                base: だ
+                reading: なら
+              - surface: やむを得ない
+                base: やむを得ない
+                reading: やむをえない
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: We had to use old tools.
+          answer:
+            text: やむを得ず古い道具を使った。
+            tiles:
+              - surface: やむを得ず
+                base: やむを得ず
+                reading: やむをえず
+              - surface: 古い
+                base: 古い
+                reading: ふるい
+                item: ja:word:古い:ふるい
+              - surface: 道具
+                base: 道具
+                reading: どうぐ
+                item: ja:word:道具:どうぐ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使った
+                base: 使う
+                reading: つかった
+                item: ja:word:使う:つかう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They had to cut down the big tree.
+          answer:
+            text: やむを得ず大きい木を切った。
+            tiles:
+              - surface: やむを得ず
+                base: やむを得ず
+                reading: やむをえず
+              - surface: 大きい
+                base: 大きい
+                reading: おおきい
+                item: ja:word:大きい:おおきい
+              - surface: 木
+                base: 木
+                reading: き
+                item: ja:word:木:き
+              - surface: を
+                base: を
+                reading: を
+              - surface: 切った
+                base: 切る
+                reading: きった
+                item: ja:word:切る:きる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:wants-and-needs:betsu-ni-nai
+    type: grammar
+    title: 'Not particularly: 別に〜ない'
+    status: published
+    items:
+      - ja:grammar:betsu-ni-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am not particularly hungry.”?
+          options:
+            - text: 別におなかはすいていない。
+            - text: 別におなかはすいている。
+            - text: 別のおなかはすいていない。
+            - text: 別なおなかはすいている。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not really care.”?
+          options:
+            - text: 別にかまわない。
+            - text: 別にかまう。
+            - text: 別のかまわない。
+            - text: 別でかまう。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is not especially difficult.”?
+          options:
+            - text: 別に難しい。
+            - text: 別に難しくない。
+            - text: 別で難しくない。
+            - text: 別の難しい。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「別に用事はない。」mean?
+          options:
+            - text: I have another thing to do.
+            - text: I have nothing special to do.
+            - text: I have a lot to do.
+            - text: I have to leave you.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「何か言った？」「いや、別に。」mean?
+          options:
+            - text: “Did you say something?” “Yes, something else.”
+            - text: “What did you say?” “I said goodbye.”
+            - text: “Did you say something?” “No, nothing really.”
+            - text: “Who said it?” “Another person.”
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「別に急いでいない。」mean?
+          options:
+            - text: I am in a big hurry.
+            - text: I hurried in another way.
+            - text: Please do not hurry.
+            - text: I am in no particular hurry.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What usually ends the sentence?
+          options:
+            - text: an order
+            - text: a wish
+            - text: a negative form
+            - text: a て-form
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How can「別に。」as an answer sound?
+          options:
+            - text: very polite
+            - text: very happy
+            - text: formal
+            - text: a little cold
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「別に払う」different?
+          options:
+            - text: It means “not to pay”.
+            - text: It means “to pay a little”.
+            - text: It means “to pay again and again”.
+            - text: It means “to pay separately”.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks if you are angry. You are not. What do you say?
+          options:
+            - text: 別に怒っているよ。
+            - text: 別に怒れよ。
+            - text: 別に怒っていないよ。
+            - text: 別に怒ろうよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not particularly want it. (use 欲しい)
+          before: 別に
+          after: ない。
+          accept:
+            - text: 欲しく
+            - text: ほしく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no special reason. (use 理由)
+          before: 別に
+          after: はない。
+          accept:
+            - text: 理由
+            - text: りゆう
+            - text: 訳
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am not particularly tired.
+          before: ''
+          after: 疲れていない。
+          accept:
+            - text: 別に
+            - text: べつに
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not particularly dislike them. (use 嫌い)
+          before: 彼が別に
+          after: なわけではない。
+          accept:
+            - text: 嫌い
+            - text: きらい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is not particularly expensive. (use 高い)
+          before: 別に
+          after: ない。
+          accept:
+            - text: 高く
+            - text: たかく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am not particularly busy today. (use 忙しい)
+          before: 今日は別に
+          after: ない。
+          accept:
+            - text: 忙しく
+            - text: いそがしく
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: There is nothing particular that I want to buy. (use 買う)
+          before: 別に
+          after: たい物はない。
+          accept:
+            - text: 買い
+            - text: かい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There was nothing new in particular. (use 新しい)
+          before: 別に
+          after: ことはなかった。
+          accept:
+            - text: 新しい
+            - text: あたらしい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am not particularly worried.
+          answer:
+            text: 別に心配していない。
+            tiles:
+              - surface: 別に
+                base: 別に
+                reading: べつに
+                item: ja:word:別に:べつに
+              - surface: 心配していない
+                base: 心配する
+                reading: しんぱいしていない
+                item: ja:word:心配:しんぱい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is nothing wrong in particular.
+          answer:
+            text: 別に問題はない。
+            tiles:
+              - surface: 別
+                base: 別
+                reading: べつ
+                item: ja:word:別:べつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I do not particularly want to go.
+          answer:
+            text: 別に行きたくない。
+            tiles:
+              - surface: 別
+                base: 別
+                reading: べつ
+                item: ja:word:別:べつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きたくない
+                base: 行く
+                reading: いきたくない
+                item: ja:word:行く:いく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It does not hurt particularly.
+          answer:
+            text: 別に痛くない。
+            tiles:
+              - surface: 別に
+                base: 別に
+                reading: べつに
+                item: ja:word:別に:べつに
+              - surface: 痛くない
+                base: 痛い
+                reading: いたくない
+                item: ja:word:痛い:いたい
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I did not say anything in particular.
+          answer:
+            text: 別に何も言わなかった。
+            tiles:
+              - surface: 別に
+                base: 別に
+                reading: べつに
+                item: ja:word:別に:べつに
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: も
+                base: も
+                reading: も
+              - surface: 言わなかった
+                base: 言う
+                reading: いわなかった
+                item: ja:word:言う:いう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:wants-and-needs:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:wants-and-needs:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 長所
+              match: strong point
+              item: ja:word:長所:ちょうしょ
+            - term: 短所
+              match: shortcoming
+              item: ja:word:短所:たんしょ
+            - term: 弱点
+              match: weak point
+              item: ja:word:弱点:じゃくてん
+            - term: 長短
+              match: good and bad points
+              item: ja:word:長短:ちょうたん
+            - term: 的確
+              match: precise
+              item: ja:word:的確:てきかく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「もったいない。」mean?
+          options:
+            - text: How cheap!
+            - text: What a waste!
+            - text: How strange!
+            - text: What a pity that it is late!
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is a 日用品?
+          options:
+            - text: a diamond
+            - text: soap
+            - text: a castle
+            - text: a painting
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「好き嫌いが多い人」mean?
+          options:
+            - text: a kind person
+            - text: a picky person
+            - text: a greedy person
+            - text: a busy person
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 妥当
+              match: appropriate
+              item: ja:word:妥当:だとう
+            - term: 例える
+              match: to compare to, to liken
+              item: ja:word:例える:たとえる
+            - term: 合理
+              match: rationality
+              item: ja:word:合理:ごうり
+            - term: 強引
+              match: pushy, forcible
+              item: ja:word:強引:ごういん
+            - term: 平凡
+              match: ordinary
+              item: ja:word:平凡:へいぼん
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is some rice left over. (use 余る)
+          before: ご飯が
+          after: いる。
+          accept:
+            - text: 余って
+            - text: あまって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Everyone is here now. (use 揃う)
+          before: 全員
+          after: 。
+          accept:
+            - text: 揃った
+            - text: そろった
+            - text: 揃いました
+            - text: そろいました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You may use it. (formal)
+          before: 使っても
+          after: 。
+          accept:
+            - text: 差し支えない
+            - text: 差し支えありません
+            - text: さしつかえない
+            - text: さしつかえありません
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 特殊
+              match: special, unusual
+              item: ja:word:特殊:とくしゅ
+            - term: 特色
+              match: feature
+              item: ja:word:特色:とくしょく
+            - term: 実例
+              match: actual example
+              item: ja:word:実例:じつれい
+            - term: ばつ
+              match: cross mark (wrong)
+              item: ja:word:ばつ:ばつ
+            - term: 安易
+              match: easygoing, too easy
+              item: ja:word:安易:あんい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I had to walk; there was no other way.
+          before: ''
+          after: 歩いた。
+          accept:
+            - text: やむを得ず
+            - text: やむをえず
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am not particularly busy.
+          before: ''
+          after: 忙しくない。
+          accept:
+            - text: 別に
+            - text: べつに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Everything is ready for the trip.
+          answer:
+            text: 旅行の準備が整った。
+            tiles:
+              - surface: 旅行
+                base: 旅行
+                reading: りょこう
+                item: ja:word:旅行:りょこう
+              - surface: の
+                base: の
+                reading: の
+              - surface: 準備
+                base: 準備
+                reading: じゅんび
+                item: ja:word:準備:じゅんび
+              - surface: が
+                base: が
+                reading: が
+              - surface: 整った
+                base: 整う
+                reading: ととのった
+                item: ja:word:整う:ととのう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: でたらめ
+              match: nonsense
+              item: ja:word:でたらめ:でたらめ
+            - term: めちゃくちゃ
+              match: absurd, messed up
+              item: ja:word:めちゃくちゃ:めちゃくちゃ
+            - term: おおざっぱ
+              match: rough, broad
+              item: ja:word:おおざっぱ:おおざっぱ
+            - term: 手頃
+              match: reasonable, handy
+              item: ja:word:手頃:てごろ
+            - term: 最悪
+              match: the worst
+              item: ja:word:最悪:さいあく
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please come by all means.
+          answer:
+            text: ぜひとも来てください。
+            tiles:
+              - surface: ぜひとも
+                base: ぜひとも
+                reading: ぜひとも
+                item: ja:word:ぜひとも:ぜひとも
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “necessities”?
+          answerLanguage: target
+          accept:
+            - text: 必需品
+            - text: ひつじゅひん

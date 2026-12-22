@@ -43,6 +43,9 @@ const KANJI_ONLY = new Set([
   // #492: 思ってたより (than I thought) not 頼り, そろばん (abacus) not 剃る, ほっておく not 掘る, つまんない not 積む, and
   // つまらぬ (trivial) not 詰まる.
   ...['頼り', '剃る', '掘る', '積む', '詰まる'],
+  // #492: うみ (pus) not 有無, あまりいない (not many) not 余る, 目くばせ (wink) not 配る, いいこと尽くめだった not 目立つ,
+  // にもかかわらず (despite) not 関わる, and 髪をとく and 髪をとかす (comb) not 溶く and 溶かす.
+  ...['有無', '余る', '配る', '目立つ', '関わる', '溶く', '溶かす'],
 ]);
 
 /**

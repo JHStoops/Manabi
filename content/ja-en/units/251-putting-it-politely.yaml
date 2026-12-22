@@ -1,0 +1,1051 @@
+# N2 unit 79 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:putting-it-politely
+section: ja-en:n2-5
+title: Putting it politely
+status: published
+lessons:
+  - key: ja-en:n2:putting-it-politely:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:いろんな:いろんな
+      - ja:word:こういう:こういう
+      - ja:word:やつ:やつ
+      - ja:word:使い方:つかいかた
+      - ja:word:持ち主:もちぬし
+      - ja:word:興味深い:きょうみぶかい
+      - ja:word:別々:べつべつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 継続
+              match: continuation
+              item: ja:word:継続:けいぞく
+            - term: 延長
+              match: extension
+              item: ja:word:延長:えんちょう
+            - term: 延ばす
+              match: to extend, to postpone
+              item: ja:word:延ばす:のばす
+            - term: 延びる
+              match: to be extended
+              item: ja:word:延びる:のびる
+            - term: 長引く
+              match: to drag on
+              item: ja:word:長引く:ながびく
+  - key: ja-en:n2:putting-it-politely:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:おねがいします:おねがいします
+      - ja:word:ごちそうさま:ごちそうさま
+      - ja:word:こちらこそ:こちらこそ
+      - ja:word:ええと:ええと
+      - ja:word:まあまあ:まあまあ
+      - ja:word:毎度:まいど
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 過程
+              match: process
+              item: ja:word:過程:かてい
+            - term: 課程
+              match: course (of study)
+              item: ja:word:課程:かてい
+            - term: 苦心
+              match: hard work, pains
+              item: ja:word:苦心:くしん
+            - term: 実績
+              match: actual results
+              item: ja:word:実績:じっせき
+            - term: 消耗
+              match: using up
+              item: ja:word:消耗:しょうもう
+  - key: ja-en:n2:putting-it-politely:sasete-kudasai
+    type: grammar
+    title: 'Please let me: させてください'
+    status: published
+    items:
+      - ja:grammar:sasete-kudasai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please let me do it.”?
+          options:
+            - text: 私にやってください。
+            - text: 私にやらせてください。
+            - text: 私にやられてください。
+            - text: 私にやりてください。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please let me go home early today.”?
+          options:
+            - text: 今日は早く帰ってください。
+            - text: 今日は早く帰られてください。
+            - text: 今日は早く帰りさせてください。
+            - text: 今日は早く帰らせてください。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Please let me think a little.”?
+          options:
+            - text: 少し考えさせてください。
+            - text: 少し考えてください。
+            - text: 少し考えられてください。
+            - text: 少し考えらせてください。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「写真を撮らせてください。」mean?
+          options:
+            - text: Please take a photo of me.
+            - text: Please do not take photos.
+            - text: Please take my photo away.
+            - text: Please let me take a photo.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一言言わせてください。」mean?
+          options:
+            - text: Please say a word to me.
+            - text: Please do not say a word.
+            - text: Please let me say a word.
+            - text: Please say it again.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「ここで待たせてください。」mean?
+          options:
+            - text: Please wait for me here.
+            - text: Please make them wait here.
+            - text: Please do not wait here.
+            - text: Please let me wait here.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who does the act in 〜させてください?
+          options:
+            - text: the listener
+            - text: someone else
+            - text: the speaker
+            - text: nobody
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form comes before ください?
+          options:
+            - text: the passive て-form
+            - text: the plain て-form
+            - text: the causative て-form
+            - text: the potential form
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is even more polite?
+          options:
+            - text: させろ
+            - text: させていただけませんか
+            - text: させなさい
+            - text: させるな
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You feel ill at work. What do you say to your boss?
+          options:
+            - text: 今日は休ませてください。
+            - text: 今日は休んでください。
+            - text: 今日は休まれてください。
+            - text: 今日は休めてください。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please let me use the phone. (use 使う)
+          before: 電話を
+          after: ください。
+          accept:
+            - text: 使わせて
+            - text: つかわせて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please let me read that letter. (use 読む)
+          before: その手紙を
+          after: ください。
+          accept:
+            - text: 読ませて
+            - text: よませて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please let me help you.
+          before: 手伝わせて
+          after: 。
+          accept:
+            - text: ください
+            - text: 下さい
+            - text: くださいませんか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please let me pay today. (use 払う)
+          before: 今日は私に
+          after: ください。
+          accept:
+            - text: 払わせて
+            - text: はらわせて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please let me see it. (use 見る)
+          before: ちょっと
+          after: ください。
+          accept:
+            - text: 見させて
+            - text: みさせて
+            - text: 見せて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Please let me ask one question. (use 質問する)
+          before: 一つ質問
+          after: ください。
+          accept:
+            - text: させて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please let me sit here. (use 座る)
+          before: ここに
+          after: ください。
+          accept:
+            - text: 座らせて
+            - text: すわらせて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Please let me hear the rest. (use 聞く)
+          before: 続きを
+          after: ください。
+          accept:
+            - text: 聞かせて
+            - text: きかせて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please let me carry your bag.
+          answer:
+            text: かばんを持たせてください。
+            tiles:
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 持たせて
+                base: 持つ
+                reading: もたせて
+                item: ja:word:持つ:もつ
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please let me sing one song.
+          answer:
+            text: 一曲歌わせてください。
+            tiles:
+              - surface: 一曲
+                base: 一曲
+                reading: いちきょく
+              - surface: 歌わせて
+                base: 歌う
+                reading: うたわせて
+                item: ja:word:歌う:うたう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please let me work here.
+          answer:
+            text: ここで働かせてください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 働かせて
+                base: 働かせる
+                reading: はたらかせて
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please let me drive.
+          answer:
+            text: 私に運転させてください。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: に
+                base: に
+                reading: に
+              - surface: 運転させて
+                base: 運転する
+                reading: うんてんさせて
+                item: ja:word:運転:うんてん
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please let me meet the president.
+          answer:
+            text: 社長に会わせてください。
+            tiles:
+              - surface: 社長
+                base: 社長
+                reading: しゃちょう
+                item: ja:word:社長:しゃちょう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会わせて
+                base: 会う
+                reading: あわせて
+                item: ja:word:会う:あう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:putting-it-politely:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:呼びかける:よびかける
+      - ja:word:呼び出す:よびだす
+      - ja:word:言いつける:いいつける
+      - ja:word:教わる:おそわる
+      - ja:word:配る:くばる
+      - ja:word:寄せる:よせる
+      - ja:word:よこす:よこす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こらえる
+              match: to endure, to hold back
+              item: ja:word:こらえる:こらえる
+            - term: 怠る
+              match: to neglect
+              item: ja:word:怠る:おこたる
+            - term: 油断
+              match: carelessness
+              item: ja:word:油断:ゆだん
+            - term: くたびれる
+              match: to get worn out
+              item: ja:word:くたびれる:くたびれる
+            - term: 降り続く
+              match: to keep raining
+              item: ja:word:降り続く:ふりつづく
+  - key: ja-en:n2:putting-it-politely:kanji-1
+    type: kanji
+    title: Kanji 禁 坂 荷 胃
+    status: published
+    items:
+      - ja:kanji:禁
+      - ja:kanji:坂
+      - ja:kanji:荷
+      - ja:kanji:胃
+  - key: ja-en:n2:putting-it-politely:no-ue-de-wa
+    type: grammar
+    title: 'As far as ... goes: の上では'
+    status: published
+    items:
+      - ja:grammar:no-ue-de-wa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “By the calendar, it is already spring.”?
+          options:
+            - text: カレンダーを上では、もう春だ。
+            - text: カレンダーに上では、もう春だ。
+            - text: カレンダーが上では、もう春だ。
+            - text: カレンダーの上では、もう春だ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “By law, they are already an adult.”?
+          options:
+            - text: 法律の上では、もう大人だ。
+            - text: 法律の上には、もう大人だ。
+            - text: 法律の上から、もう大人だ。
+            - text: 法律の上まで、もう大人だ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “On paper, the company makes money.”?
+          options:
+            - text: 数字の上へは、会社はもうかっている。
+            - text: 数字の下では、会社はもうかっている。
+            - text: 数字の上では、会社はもうかっている。
+            - text: 数字を上には、会社はもうかっている。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「計算の上では、五時に着く。」mean?
+          options:
+            - text: We get there by five if we add more people.
+            - text: We were late because of a mistake in the sum.
+            - text: The clock on the desk says five.
+            - text: By our reckoning, we get there at five.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「二人は書類の上では夫婦だ。」mean?
+          options:
+            - text: The two wrote a paper about marriage.
+            - text: On paper, the two are husband and wife.
+            - text: The two are happy together.
+            - text: The two signed no papers.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「仕事の上では厳しい人だ。」mean?
+          options:
+            - text: They are strict where work is concerned.
+            - text: They have too much work.
+            - text: They are strict with their boss only.
+            - text: They work on the top floor.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does の上では do?
+          options:
+            - text: tells you where a thing is
+            - text: gives a reason
+            - text: limits what is said to one side of the matter
+            - text: says that something is over
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often follows?
+          options:
+            - text: an order
+            - text: the real state, which is different
+            - text: a thank-you
+            - text: a question
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「机の上では」different?
+          options:
+            - text: It is about a rule.
+            - text: It is about work.
+            - text: It is the same.
+            - text: 'It is about a real place: on the desk.'
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: It is September, but still very hot. What do you say?
+          options:
+            - text: カレンダーの上では秋だが、まだ暑い。
+            - text: カレンダーに応えて秋だが、まだ暑い。
+            - text: カレンダーのゆえに秋だが、まだ暑い。
+            - text: カレンダーを含めて秋だが、まだ暑い。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: By the rules, it is allowed. (use 規則)
+          before: ''
+          after: の上では、許されている。
+          accept:
+            - text: 規則
+            - text: きそく
+            - text: ルール
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: On the map, it looks near.
+          before: 地図
+          after: 、近く見える。
+          accept:
+            - text: の上では
+            - text: のうえでは
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In words, it is simple. (use 言葉)
+          before: ''
+          after: の上では、簡単だ。
+          accept:
+            - text: 言葉
+            - text: ことば
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: By the figures, the town is growing. (use 数字)
+          before: ''
+          after: の上では、町は大きくなっている。
+          accept:
+            - text: 数字
+            - text: すうじ
+            - text: 統計
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: By the plan, it ends in May. (use 計画)
+          before: ''
+          after: の上では、五月に終わる。
+          accept:
+            - text: 計画
+            - text: けいかく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: In looks, there is no difference. (use 形)
+          before: ''
+          after: の上では、違いはない。
+          accept:
+            - text: 形
+            - text: かたち
+            - text: 見た目
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: By law, it is no crime. (use 法律)
+          before: ''
+          after: の上では、罪にならない。
+          accept:
+            - text: 法律
+            - text: ほうりつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: On paper, they are my father. (use 書類)
+          before: ''
+          after: の上では、彼は私の父だ。
+          accept:
+            - text: 書類
+            - text: しょるい
+            - text: 紙
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: By the calendar, it is autumn.
+          answer:
+            text: カレンダーの上では秋だ。
+            tiles:
+              - surface: カレンダー
+                base: カレンダー
+                reading: かれんだー
+                item: ja:word:カレンダー:カレンダー
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 秋
+                base: 秋
+                reading: あき
+                item: ja:word:秋:あき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: On paper, the plan looks good.
+          answer:
+            text: 紙の上ではいい計画だ。
+            tiles:
+              - surface: 紙
+                base: 紙
+                reading: かみ
+                item: ja:word:紙:かみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 計画
+                base: 計画
+                reading: けいかく
+                item: ja:word:計画:けいかく
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: By the rules, we have won.
+          answer:
+            text: 規則の上では私たちの勝ちだ。
+            tiles:
+              - surface: 規則
+                base: 規則
+                reading: きそく
+                item: ja:word:規則:きそく
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私たち
+                base: 私たち
+                reading: わたしたち
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 勝ち
+                base: 勝ち
+                reading: かち
+                item: ja:word:勝ち:かち
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: By our reckoning, it can be done.
+          answer:
+            text: 計算の上ではできる。
+            tiles:
+              - surface: 計算
+                base: 計算
+                reading: けいさん
+                item: ja:word:計算:けいさん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: できる
+                base: できる
+                reading: できる
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: By law, everyone is the same.
+          answer:
+            text: 法律の上ではみんな同じだ。
+            tiles:
+              - surface: 法律
+                base: 法律
+                reading: ほうりつ
+                item: ja:word:法律:ほうりつ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 上
+                base: 上
+                reading: うえ
+                item: ja:word:上:うえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 同じ
+                base: 同じ
+                reading: おなじ
+                item: ja:word:同じ:おなじ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:putting-it-politely:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:putting-it-politely:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 矛盾
+              match: contradiction
+              item: ja:word:矛盾:むじゅん
+            - term: 口実
+              match: excuse, pretext
+              item: ja:word:口実:こうじつ
+            - term: 皮肉
+              match: irony
+              item: ja:word:皮肉:ひにく
+            - term: ばからしい
+              match: silly
+              item: ja:word:ばからしい:ばからしい
+            - term: 実物
+              match: the real thing
+              item: ja:word:実物:じつぶつ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you say after a meal?
+          options:
+            - text: こちらこそ
+            - text: ごちそうさま
+            - text: おねがいします
+            - text: ええと
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Someone says, “Thank you.” You want to say that it is you who should thank them.
+          options:
+            - text: まあまあ
+            - text: 毎度
+            - text: こちらこそ
+            - text: ええと
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「この傘の持ち主」mean?
+          options:
+            - text: the price of this umbrella
+            - text: the maker of this umbrella
+            - text: the color of this umbrella
+            - text: the owner of this umbrella
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The teacher hands out the papers. (use 配る)
+          before: 先生が紙を
+          after: 。
+          accept:
+            - text: 配る
+            - text: くばる
+            - text: 配ります
+            - text: 配っている
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: くだらない
+              match: worthless
+              item: ja:word:くだらない:くだらない
+            - term: 面倒くさい
+              match: bothersome
+              item: ja:word:面倒くさい:めんどうくさい
+            - term: あたりまえ
+              match: natural, obvious
+              item: ja:word:あたりまえ:あたりまえ
+            - term: 平気
+              match: calm, unconcerned
+              item: ja:word:平気:へいき
+            - term: まねる
+              match: to imitate
+              item: ja:word:まねる:まねる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was taught Japanese by my aunt. (use 教わる)
+          before: おばに日本語を
+          after: 。
+          accept:
+            - text: 教わった
+            - text: おそわった
+            - text: 教わりました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please let me do it. (use やる)
+          before: 私に
+          after: ください。
+          accept:
+            - text: やらせて
+            - text: させて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: By the calendar, it is spring.
+          before: カレンダー
+          after: 、春だ。
+          accept:
+            - text: の上では
+            - text: のうえでは
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 倣う
+              match: to follow (an example)
+              item: ja:word:倣う:ならう
+            - term: にらむ
+              match: to glare at
+              item: ja:word:にらむ:にらむ
+            - term: 覗く
+              match: to peek
+              item: ja:word:覗く:のぞく
+            - term: 嗅ぐ
+              match: to smell, to sniff
+              item: ja:word:嗅ぐ:かぐ
+            - term: 初めに
+              match: first, to begin with
+              item: ja:word:初めに:はじめに
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please tell me how to use this machine.
+          answer:
+            text: この機械の使い方を教えてください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 機械
+                base: 機械
+                reading: きかい
+                item: ja:word:機械:きかい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 使い方
+                base: 使い方
+                reading: つかいかた
+                item: ja:word:使い方:つかいかた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 教えて
+                base: 教える
+                reading: おしえて
+                item: ja:word:教える:おしえる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please pay for them separately.
+          answer:
+            text: 別々に払ってください。
+            tiles:
+              - surface: 別々
+                base: 別々
+                reading: べつべつ
+                item: ja:word:別々:べつべつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 払って
+                base: 払う
+                reading: はらって
+                item: ja:word:払う:はらう
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “very interesting”?
+          answerLanguage: target
+          accept:
+            - text: 興味深い
+            - text: きょうみぶかい
