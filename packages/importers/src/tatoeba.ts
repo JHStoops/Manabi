@@ -34,19 +34,36 @@ export interface TatoebaSentence {
 /** A course grammar point and its level, for detection (FR-236). */
 export type LevelledGrammarPoint = GrammarPointPatterns & { level: string | null };
 
+/** A word that is on no list and so keeps sentences out (FR-234). */
+export interface BlockingWord {
+  /** Base form, as the plugin gives it. */
+  base: string;
+  /** Reading of the first tile it was met in, which may be conjugated. */
+  reading: string;
+  /** Sentences that pass the other filters and contain it. */
+  sentences: number;
+  /** Of those, the ones it alone keeps out: adding this one word imports them. */
+  alone: number;
+  /** A sentence it keeps out, by itself when there is one. */
+  example: string;
+}
+
+/** The sentences only one filter drops: what relaxing that filter alone would bring in. */
+export interface DropReport {
+  alone: number;
+  /** The first few, to read. */
+  examples: { sourceId: string; text: string }[];
+}
+
 export interface ParsedTatoeba {
   datasetVersion: string;
   sentences: TatoebaSentence[];
   /** Sentences dropped by each FR-235 filter, counted under the first one they fail. */
-  dropped: {
-    noTranslation: number;
-    latin: number;
-    tooLong: number;
-    notNative: number;
-    /** FR-237: sentences with a word on the language's blocklist. */
-    blocked: number;
-    unknownWords: number;
-  };
+  dropped: Record<TatoebaFilter, number>;
+  /** Per filter, the sentences that fail no other one, whichever comes first. */
+  droppedAlone: Record<TatoebaFilter, DropReport>;
+  /** FR-234: the words that keep the most sentences out, best to add first. */
+  blockingWords: BlockingWord[];
   /** FR-237: source ids of the sentences dropped for a blocked word. */
   blockedIds: string[];
   /**
@@ -57,10 +74,28 @@ export interface ParsedTatoeba {
   challenging: Record<string, number>;
 }
 
+/** The FR-235 filters, in the order they are counted; `blocked` is the FR-237 blocklist. */
+const FILTERS = [
+  'noTranslation',
+  'latin',
+  'tooLong',
+  'notNative',
+  'blocked',
+  'unknownWords',
+] as const;
+export type TatoebaFilter = (typeof FILTERS)[number];
+
 const MAX_LENGTH = 15;
+// Enough to choose from without filling the import run's row.
+const MAX_EXAMPLES = 5;
+const MAX_BLOCKING_WORDS = 100;
 const LATIN = /\p{Script=Latin}/u;
 // FR-235: only spaces and punctuation are left out of the length; symbols such as ♪ count.
 const SPACE_OR_PUNCTUATION = /[\p{P}\p{Z}]/gu;
+
+function perFilter<T>(value: () => T): Record<TatoebaFilter, T> {
+  return Object.fromEntries(FILTERS.map((f) => [f, value()])) as Record<TatoebaFilter, T>;
+}
 
 /** A Tatoeba TSV export's rows, split on tabs. */
 async function* rows(file: string): AsyncGenerator<string[]> {
@@ -127,17 +162,13 @@ export async function parseTatoeba(
   const result: ParsedTatoeba = {
     datasetVersion: manifest.version,
     sentences: [],
-    dropped: {
-      noTranslation: 0,
-      latin: 0,
-      tooLong: 0,
-      notNative: 0,
-      blocked: 0,
-      unknownWords: 0,
-    },
+    dropped: perFilter(() => 0),
+    droppedAlone: perFilter(() => ({ alone: 0, examples: [] })),
+    blockingWords: [],
     blockedIds: [],
     challenging: {},
   };
+  const blocking = new Map<string, BlockingWord>();
   for await (const [id, , text, user] of rows(join(dir, 'jpn_sentences_detailed.tsv'))) {
     if (!id || !text) continue;
     const translations = (links.get(id) ?? [])
@@ -145,60 +176,90 @@ export async function parseTatoeba(
       .map((engId) => english.get(String(engId)))
       .filter((t) => t !== undefined);
     const sentenceOwner = owner(user);
-    if (translations.length === 0) result.dropped.noTranslation++;
-    else if (LATIN.test(text)) result.dropped.latin++;
-    else if ([...text.replace(SPACE_OR_PUNCTUATION, '')].length > MAX_LENGTH) {
-      result.dropped.tooLong++;
-    } else if (!sentenceOwner || !native.has(sentenceOwner)) result.dropped.notNative++;
-    else {
-      const segmented = await segmentSentence(plugin, text, points);
-      if (findBlockedWords(segmented.tiles, blocked).length > 0) {
+    const failed: TatoebaFilter[] = [];
+    if (translations.length === 0) failed.push('noTranslation');
+    if (LATIN.test(text)) failed.push('latin');
+    if ([...text.replace(SPACE_OR_PUNCTUATION, '')].length > MAX_LENGTH) failed.push('tooLong');
+    if (!sentenceOwner || !native.has(sentenceOwner)) failed.push('notNative');
+    if (failed[0]) result.dropped[failed[0]]++;
+    // Its words matter only when it may be kept, or when one filter alone may drop it.
+    if (failed.length > 1) continue;
+
+    const segmented = await segmentSentence(plugin, text, points);
+    const isBlocked = findBlockedWords(segmented.tiles, blocked).length > 0;
+    const unknown = new Map<string, string>();
+    let worst = -1;
+    const tiles = segmented.tiles.map(({ counted, ...tile }) => {
+      if (!counted) return { ...tile, word: null };
+      // shortcut: homographs (いる 居る/要る) pick the word whose reading matches the tile, then
+      // one written or read as the tile over one it is only another spelling of, then the
+      // easiest; authors fix the rest in the sentence editor (FR-238).
+      // Upgrade the ranking if authors report many wrong homograph links after an import.
+      const forms = plugin.tileForms?.(tile) ?? [tile.base];
+      const matches = forms.map((form) => byForm.get(form)).find((words) => words) ?? [];
+      const [word] = [...matches]
+        .sort(
+          (a, b) =>
+            +(b.word.reading === tile.reading) - +(a.word.reading === tile.reading) ||
+            +a.other - +b.other ||
+            rank(a.word) - rank(b.word),
+        )
+        .map((m) => m.word);
+      if (!word) unknown.set(tile.base, tile.reading);
+      else worst = Math.max(worst, rank(word));
+      return { ...tile, word: word ? wordKey(word) : null };
+    });
+    if (failed.length === 0) {
+      if (isBlocked) {
         result.dropped.blocked++;
         result.blockedIds.push(id);
-        continue;
-      }
-      let worst = -1;
-      let covered = true;
-      const tiles = segmented.tiles.map(({ counted, ...tile }) => {
-        if (!counted) return { ...tile, word: null };
-        // shortcut: homographs (いる 居る/要る) pick the word whose reading matches the tile, then
-        // one written or read as the tile over one it is only another spelling of, then the
-        // easiest; authors fix the rest in the sentence editor (FR-238).
-        // Upgrade the ranking if authors report many wrong homograph links after an import.
-        const forms = plugin.tileForms?.(tile) ?? [tile.base];
-        const matches = forms.map((form) => byForm.get(form)).find((words) => words) ?? [];
-        const [word] = [...matches]
-          .sort(
-            (a, b) =>
-              +(b.word.reading === tile.reading) - +(a.word.reading === tile.reading) ||
-              +a.other - +b.other ||
-              rank(a.word) - rank(b.word),
-          )
-          .map((m) => m.word);
-        if (!word) covered = false;
-        else worst = Math.max(worst, rank(word));
-        return { ...tile, word: word ? wordKey(word) : null };
-      });
-      if (!covered) result.dropped.unknownWords++;
-      else {
-        const [translation, ...others] = translations;
-        const grammarRank = Math.max(-1, ...segmented.grammar.map((key) => pointRank.get(key)!));
-        // With no counted tile (vocabulary level null) any detected point counts, even an N5 one.
-        if (grammarRank > worst) {
-          const level = levels[grammarRank]!;
-          result.challenging[level] = (result.challenging[level] ?? 0) + 1;
+      } else if (unknown.size > 0) {
+        result.dropped.unknownWords++;
+        for (const [base, reading] of unknown) {
+          const word = blocking.get(base) ?? {
+            base,
+            reading,
+            sentences: 0,
+            alone: 0,
+            example: text,
+          };
+          word.sentences++;
+          if (unknown.size === 1 && word.alone++ === 0) word.example = text;
+          blocking.set(base, word);
         }
-        result.sentences.push({
-          sentence: { sourceId: id, text, owner: sentenceOwner },
-          translation: translation!,
-          otherTranslationIds: others.map((t) => t.sourceId),
-          tiles,
-          vocabLevel: worst < 0 ? null : levels[worst]!,
-          grammar: segmented.grammar,
-          grammarLevel: grammarRank < 0 ? null : levels[grammarRank]!,
-        });
       }
     }
+    if (isBlocked) failed.push('blocked');
+    if (unknown.size > 0) failed.push('unknownWords');
+    const [only] = failed;
+    if (only) {
+      if (failed.length === 1) {
+        const report = result.droppedAlone[only];
+        report.alone++;
+        if (report.examples.length < MAX_EXAMPLES) report.examples.push({ sourceId: id, text });
+      }
+      continue;
+    }
+
+    const [translation, ...others] = translations;
+    const grammarRank = Math.max(-1, ...segmented.grammar.map((key) => pointRank.get(key)!));
+    // With no counted tile (vocabulary level null) any detected point counts, even an N5 one.
+    if (grammarRank > worst) {
+      const level = levels[grammarRank]!;
+      result.challenging[level] = (result.challenging[level] ?? 0) + 1;
+    }
+    result.sentences.push({
+      sentence: { sourceId: id, text, owner: sentenceOwner },
+      translation: translation!,
+      otherTranslationIds: others.map((t) => t.sourceId),
+      tiles,
+      vocabLevel: worst < 0 ? null : levels[worst]!,
+      grammar: segmented.grammar,
+      grammarLevel: grammarRank < 0 ? null : levels[grammarRank]!,
+    });
   }
+  result.blockingWords = [...blocking.values()]
+    .sort((a, b) => b.alone - a.alone || b.sentences - a.sentences)
+    .slice(0, MAX_BLOCKING_WORDS);
   return result;
 }

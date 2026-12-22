@@ -1,6 +1,7 @@
 import { basename, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { Writable } from 'node:stream';
+import { inspect } from 'node:util';
 import type { Pool } from 'pg';
 import { ContentPackError } from '@manabi/core';
 import { loadConfig } from './config';
@@ -160,7 +161,11 @@ async function main(args: string[]): Promise<void> {
   }
   const pool = createPool(loadConfig().databaseUrl);
   try {
-    console.log(await run(pool));
+    const result = await run(pool);
+    // In full: an import's summary lists the words that block the most sentences (FR-234).
+    console.log(
+      typeof result === 'string' ? result : inspect(result, { depth: null, maxArrayLength: null }),
+    );
   } finally {
     await pool.end();
   }
