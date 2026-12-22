@@ -260,6 +260,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | IF-09 | The system shall call the TTS engine only through the provider interface, over the internal network | PR-52 |
 | IF-10 | The system shall send email only through an SMTP server supplied in configuration; with no SMTP server configured, invites shall be offered as links to copy and password resets shall use admin-set temporary passwords | PR-71 |
 | IF-11 | The system shall require no hardware beyond the server; drawing shall work with mouse, touch or stylus | PR-13 |
+| IF-12 | From 768 px up, the lesson player shall show its content centered, with a limited width and card height, and its action button (Start, Next, Check, Continue) directly under that content; below 768 px the button stays at the bottom of the screen | PR-83 |
 
 ## 5. Non-functional requirements
 
@@ -396,7 +397,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-80 | Languages as packs and plugins | FR-023, FR-227, FR-240, FR-242, FR-244, FR-256 |
 | PR-81 | Script features per language | FR-241 |
 | PR-82 | Translatable interface | FR-243 |
-| PR-83 | Responsive, installable | IF-01, IF-02, NFR-40 |
+| PR-83 | Responsive, installable | IF-01, IF-02, IF-12, NFR-40 |
 | PR-84 | API for a mobile client | FR-052, IF-04 to IF-07 |
 | PR-85 | Container deployment and backups | FR-009, FR-203, IF-08, NFR-21, NFR-22, NFR-41 |
 | PR-86 | Safe on the internet | NFR-10 to NFR-15 |
