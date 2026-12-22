@@ -35,6 +35,41 @@ describe('parseTatoeba (FR-235, FR-238, DR-11)', () => {
     ]);
   });
 
+  it('reports the words that block the most sentences, and what each filter alone drops (FR-234)', async () => {
+    const words = wanted.filter((w) => w.written !== '学生');
+    const parsed = await parseTatoeba(dir, japanese, words, levels, []);
+    const example = { sentences: 1, alone: 1 };
+    expect(parsed.blockingWords).toEqual([
+      { base: '先生', reading: 'せんせい', ...example, example: '私は先生です。' },
+      { base: '学生', reading: 'がくせい', ...example, example: '私は学生です。' },
+    ]);
+    // 猫 and 好き are on no list either, so the owner filter is not all that keeps 354378 out.
+    expect(parsed.droppedAlone.notNative.alone).toBe(0);
+    const more = [
+      ...words,
+      { level: 'N5', written: '猫', reading: 'ねこ' },
+      { level: 'N5', written: '好き', reading: 'すき' },
+    ];
+    const known = await parseTatoeba(dir, japanese, more, levels, []);
+    expect(known.dropped.notNative).toBe(2);
+    expect(known.droppedAlone.notNative).toEqual({
+      alone: 1,
+      examples: [{ sourceId: '354378', text: '猫が好きです。' }],
+    });
+    // Two unknown words in one sentence: neither lets it in by itself.
+    const both = await parseTatoeba(
+      dir,
+      japanese,
+      words.filter((w) => w.written !== '私'),
+      levels,
+      [],
+    );
+    expect(both.blockingWords.find((w) => w.base === '私')).toMatchObject({
+      sentences: 2,
+      alone: 0,
+    });
+  });
+
   it('uses the lowest-id translation, keeps the others and matches words by base form', async () => {
     const [water, student] = (await parseTatoeba(dir, japanese, wanted, levels, [])).sentences;
 

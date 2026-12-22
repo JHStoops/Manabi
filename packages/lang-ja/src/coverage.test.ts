@@ -22,7 +22,7 @@ describe('wantedForms (FR-235, #147)', () => {
   });
 });
 
-describe('tileForms (FR-235, #147)', () => {
+describe('tileForms (FR-235, #147, #446)', () => {
   it.each([
     ['話せる', '話す'],
     ['泳げる', '泳ぐ'],
@@ -31,14 +31,41 @@ describe('tileForms (FR-235, #147)', () => {
     ['読める', '読む'],
     ['帰れる', '帰る'],
     ['買える', '買う'],
-  ])('tries the potential %s as its dictionary verb %s after its own base form', (base, verb) => {
-    expect(tileForms(tile(base))).toEqual([base, verb]);
+    ['電話する', '電話'],
+    ['私たち', '私'],
+    ['子供達', '子供'],
+    ['お昼', '昼'],
+    ['お会う', '会う'],
+    ['ご結婚', '結婚'],
+    ['本当に', '本当'],
+    ['すぐ', 'すぐに'],
+  ])('tries %s as the listed word %s after its own base form', (base, word) => {
+    const forms = tileForms(tile(base));
+    expect(forms[0]).toBe(base);
+    expect(forms).toContain(word);
   });
 
-  it.each(['起きる', '寝る', '見る', 'ご飯', 'する', '切れる', '開ける'])(
+  it.each(['起きる', '寝る', '見る', 'する', '切れる', '開ける', '高い'])(
     'looks %s up by its base form only',
     (base) => {
       expect(tileForms(tile(base))).toEqual([base]);
     },
   );
+
+  it('does not take お off a word that is no polite form', () => {
+    expect(tileForms(tile('お前'))).not.toContain('前');
+    expect(tileForms(tile('おかし'))).not.toContain('かし');
+    expect(tileForms({ surface: 'カエル', base: 'カエル', reading: 'かえる' })).toEqual(['カエル']);
+  });
+
+  it('takes ください as the listed word, but not another form of 下さる', () => {
+    const request = { surface: '下さい', base: '下さる', reading: 'ください' };
+    expect(tileForms(request)).toContain('ください');
+    const gave = { surface: '下さった', base: '下さる', reading: 'くださった' };
+    expect(tileForms(gave)).not.toContain('ください');
+  });
+
+  it('takes a katakana spelling as the word listed in hiragana', () => {
+    expect(tileForms({ surface: 'タバコ', base: 'タバコ', reading: 'たばこ' })).toContain('たばこ');
+  });
 });

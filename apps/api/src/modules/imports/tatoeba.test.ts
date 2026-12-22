@@ -74,6 +74,12 @@ describeWithDb('importTatoeba (FR-226, FR-235, FR-238, DR-11, NFR-62)', () => {
         blocked: 0,
         unknownWords: 1,
       },
+      droppedAlone: expect.objectContaining({
+        unknownWords: { alone: 1, examples: [{ sourceId: '155469', text: '私は先生です。' }] },
+      }),
+      blockingWords: [
+        { base: '先生', reading: 'せんせい', sentences: 1, alone: 1, example: '私は先生です。' },
+      ],
       challenging: {},
       archivedBlocked: 0,
     });

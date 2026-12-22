@@ -288,13 +288,27 @@
       - { partsOfSpeech: [int], meanings: [oh, I see] }
 - key: ja:word:ほんとう:ほんとう
   type: word
-  overrides: { senses: [{ partsOfSpeech: [n, adj-na], meanings: [truth, real, really] }] }
+  overrides:
+    senses: [{ partsOfSpeech: [n, adj-na], meanings: [truth, real, really] }]
+    spellings: [本当]
 - key: ja:word:よい:よい
   type: word
-  overrides: { senses: [{ partsOfSpeech: [adj-i], meanings: [good] }] }
+  overrides:
+    senses: [{ partsOfSpeech: [adj-i], meanings: [good] }]
+    spellings: [良い]
 - key: ja:word:どうして:どうして
   type: word
   overrides: { senses: [{ partsOfSpeech: [adv], meanings: [why, for what reason] }] }
 - key: ja:word:そば:そば
   type: word
   overrides: { senses: [{ partsOfSpeech: [n], meanings: [soba, buckwheat noodles] }] }
+# N4 words from the supplementary list (#446) whose first JMdict sense is not the usual one.
+- key: ja:word:ただ:ただ
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [adv], meanings: [just, only] }] }
+- key: ja:word:携帯:けいたい
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [n], meanings: [mobile phone, cell phone] }] }
+- key: ja:word:調子:ちょうし
+  type: word
+  overrides: { senses: [{ partsOfSpeech: [n], meanings: [condition, how something is going] }] }

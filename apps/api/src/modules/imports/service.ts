@@ -304,7 +304,8 @@ export function importKanjiVg(pool: Pool, { courseKey, file }: ImportFile): Prom
  * pass the sentence filters, unreviewed, with their tiles linked to the course's word items and
  * per-side attribution. `file` is the folder of unpacked exports. Run it after JMdict and the
  * pack import (FR-236: the course's grammar points are detected in each sentence). The summary
- * counts the sentences each filter dropped, the updated ones whose tiles an author owns
+ * counts the sentences each filter dropped and those it alone dropped (`droppedAlone`, with
+ * examples), lists the words that keep the most out (`blockingWords`, FR-234), and counts the updated ones whose tiles an author owns
  * (`tilesKept`) and the sentences detected as challenging in this run, by grammar level
  * (`challenging`; not the stored status, which keeps locked rows and `challenge_override`).
  * FR-237: sentences with a blocked word are dropped (`dropped.blocked`), and those already
@@ -394,6 +395,8 @@ export function importTatoeba(pool: Pool, { courseKey, file }: ImportFile): Prom
         skipped: parsed.sentences.length - written.length,
         tilesKept: written.filter((r) => !r.retiled).length,
         dropped: parsed.dropped,
+        droppedAlone: parsed.droppedAlone,
+        blockingWords: parsed.blockingWords,
         challenging: parsed.challenging,
         archivedBlocked,
       };

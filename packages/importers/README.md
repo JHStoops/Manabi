@@ -63,7 +63,9 @@ again if its lessons link the new words.
   script unpacks the `.bz2` exports there with `bunzip2` and `tar`). Keeps the Japanese-English
   pairs that pass FR-235's filters, with their tiles linked to the course's word items and the
   attribution of each side; new sentences are unreviewed, and tiles an author edited or reviewed
-  are kept on re-import. Run it after JMdict; the summary counts the sentences each filter dropped.
+  are kept on re-import. Run it after JMdict; the summary counts the sentences each filter dropped
+  (`dropped`), those that only it dropped (`droppedAlone`), and ranks the unlisted words that keep
+  the most out (`blockingWords`, the source for the supplementary words, FR-234).
 
 ## Sentence segmentation
 

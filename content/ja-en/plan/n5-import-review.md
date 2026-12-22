@@ -48,7 +48,7 @@ Counts from the import run. A sentence counts once for each filter it fails, so 
 
 - Blocklist: `lists/blocked-words.yaml` is empty (`[]`), so the blocklist dropped nothing and archived nothing. Before the N5 course is published the owner should decide which words belong on it; Tatoeba contains vulgar and violent sentences that pass the other filters. I spot-read 45 random N5 sentences and found none, but a sample of 45 in 11,937 does not tell much.
 - Kept: 11,937 sentences at vocabulary level N5 and 10,940 at N4 (all unreviewed); the pack also has 83 authored sentences.
-- The unknown-words filter is the largest effect in the N5 range: FR-234 expects the supplementary list to be seeded with the missing words that block the most sentences. The run summary does not rank them, so that check is still open for the owner (the importer would need to report the top words).
+- The unknown-words filter is the largest effect in the N5 range: FR-234 expects the supplementary list to be seeded with the missing words that block the most sentences. The run summary does not rank them, so that check is still open for the owner (the importer would need to report the top words). Update 2026-12-22: it does now; the result is in `sentence-drops.md` (#446).
 
 ## Sentences marked challenging by the grammar-level check (FR-236)
 

@@ -160,6 +160,9 @@ export function segment(input: readonly AnalyzerToken[]): SegmentedTile[] {
         isCopulaStart(next, t)
       )
         return push(t, 'nominalizer', false);
+      // Any other の/ん in place of a noun (見るのが好き) is grammar, not a word to teach (#446).
+      if (pos1 === '非自立' && (t.surface === 'の' || t.surface === 'ん'))
+        return push(t, 'noun', false);
       if (pos1 === 'サ変接続') return push(t, 'sahen');
       return push(t, 'noun', !(pos1 === '固有名詞' && (pos2 === '人名' || pos2 === '地域')));
     }

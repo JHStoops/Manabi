@@ -34,13 +34,43 @@ const NOT_POTENTIAL = new Set([
   ...['緩める', '休める', '含める', '進める', '沈める', '止める'],
 ]);
 
+// Words the #446 rules below would take for another one: お前 "you" is not a polite 前, and カエル
+// "frog" is not 帰る. From reading every link the rules made in the Tatoeba import of 2026-12-22.
+const OWN_WORDS = new Set([
+  ...['お前', 'お釣り', 'お化け', 'お陰', 'あまりに', 'ろくに', '未だに', 'いやに'],
+  ...['カエル', 'クモ', 'クビ', 'イカ', 'イヤ', 'ホン', 'シ', 'タメ', 'オタク', 'コショウ'],
+  ...['タトエバ'],
+]);
+const KATAKANA_WORD = /^[ァ-ヶー]+$/;
+const KANJI = /\p{Script=Han}/u;
+
 /**
- * A tile's forms, most likely first: its base form, then, for a verb that may be a godan
- * potential form (kuromoji gives 話せる its own base form), the dictionary verb (話す).
+ * A tile's forms, most likely first: its base form, then the listed word it may be a form of. The
+ * caller takes the first that is a wanted word, so an unlisted guess does no harm.
  */
 export function tileForms(tile: Tile): string[] {
-  const { base } = tile;
+  const { base, surface, reading } = tile;
+  const forms = [base];
+  const add = (form: string) => {
+    if (form && !forms.includes(form)) forms.push(form);
+  };
+  // A verb that may be a godan potential (kuromoji gives 話せる its own base form): 話す.
   const ending =
     base.endsWith('る') && !NOT_POTENTIAL.has(base) ? POTENTIAL[base.at(-2) ?? ''] : undefined;
-  return ending && base.length > 2 ? [base, base.slice(0, -2) + ending] : [base];
+  if (ending && base.length > 2) add(base.slice(0, -2) + ending);
+  if (OWN_WORDS.has(base)) return forms;
+  // #446: "please" (下さい), which kuromoji reads as a form of 下さる.
+  if (surface === 'ください' || surface === '下さい') add('ください');
+  // A noun with する (電話する), a group of people (私たち), a polite お or ご (お昼, お会いする).
+  if (base.length > 2 && base.endsWith('する')) add(base.slice(0, -2));
+  if (/.(たち|達)$/.test(base)) add(base.replace(/(たち|達)$/, ''));
+  if (/^[おご]/.test(base) && KANJI.test(base[1] ?? '')) {
+    add(base.slice(1));
+  }
+  // An adverb with or without its に: すぐ for the listed すぐに, 本当に for 本当.
+  if (base.endsWith('に')) add(base.slice(0, -1));
+  else if (!/[るいだ]$/.test(base)) add(`${base}に`);
+  // A word listed in hiragana but written in katakana: タバコ for たばこ.
+  if (KATAKANA_WORD.test(base)) add(reading);
+  return forms;
 }
