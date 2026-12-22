@@ -1,0 +1,1130 @@
+# N2 unit 4 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:what-they-are-like
+section: ja-en:n2-1
+title: A real character
+status: published
+lessons:
+  - key: ja-en:n2:what-they-are-like:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:素直:すなお
+      - ja:word:おとなしい:おとなしい
+      - ja:word:朗らか:ほがらか
+      - ja:word:頼もしい:たのもしい
+      - ja:word:そそっかしい:そそっかしい
+      - ja:word:だらしない:だらしない
+      - ja:word:勇ましい:いさましい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 記入
+              match: filling in
+              item: ja:word:記入:きにゅう
+            - term: 署名
+              match: signature
+              item: ja:word:署名:しょめい
+            - term: 書類
+              match: documents
+              item: ja:word:書類:しょるい
+            - term: 氏
+              match: Mr., Ms. (formal)
+              item: ja:word:氏:し
+            - term: よう
+              match: way, manner
+              item: ja:word:よう:よう
+  - key: ja-en:n2:what-they-are-like:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:威張る:いばる
+      - ja:word:性質:せいしつ
+      - ja:word:ずうずうしい:ずうずうしい
+      - ja:word:厚かましい:あつかましい
+      - ja:word:生意気:なまいき
+      - ja:word:意地悪:いじわる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 用いる
+              match: to use (formal)
+              item: ja:word:用いる:もちいる
+            - term: 申し込む
+              match: to apply
+              item: ja:word:申し込む:もうしこむ
+            - term: 欠ける
+              match: to be lacking, chipped
+              item: ja:word:欠ける:かける
+            - term: 段
+              match: step, stair
+              item: ja:word:段:だん
+            - term: 額
+              match: sum (of money), frame
+              item: ja:word:額:がく
+  - key: ja-en:n2:what-they-are-like:you-ni-mieru
+    type: grammar
+    title: 'Look as if: ように見える'
+    status: published
+    items:
+      - ja:grammar:you-ni-mieru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They look as if they are asleep.”?
+          options:
+            - text: 彼は寝ているように見る。
+            - text: 彼は寝ているような見える。
+            - text: 彼は寝てように見える。
+            - text: 彼は寝ているように見える。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It looks as if it is easy.”?
+          options:
+            - text: 簡単だように見える。
+            - text: 簡単のように見せる。
+            - text: 簡単をように見える。
+            - text: 簡単なように見える。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The cloud looks like a fish.”?
+          options:
+            - text: 雲が魚なように見える。
+            - text: 雲が魚ように見える。
+            - text: 雲が魚のように見える。
+            - text: 雲を魚のように見える。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼女は怒っているように見えた。」mean?
+          options:
+            - text: She looked as if she was angry.
+            - text: She saw someone angry.
+            - text: She got angry when she saw it.
+            - text: She did not look angry.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この絵は生きているように見える。」mean?
+          options:
+            - text: I want to see this picture while I live.
+            - text: This picture looks as if it were alive.
+            - text: This picture shows someone's life.
+            - text: I live by drawing pictures.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「何も知らないように見えるが、本当は知っている。」mean?
+          options:
+            - text: They know nothing, and it is true.
+            - text: They look as if they know nothing, but in fact they know.
+            - text: They saw nothing.
+            - text: They look for the truth.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ように見える tell you?
+          options:
+            - text: How something looks; the truth may be different.
+            - text: What someone told you.
+            - text: What you must do.
+            - text: What you want to see.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before ように見える after a noun?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: が
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means the same as 元気そうに見える?
+          options:
+            - text: 元気になりたい。
+            - text: 元気なように見える。
+            - text: 元気だったらしい。
+            - text: 元気でなければならない。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone looks tired. What do you say to a friend?
+          options:
+            - text: 彼は疲れさせるね。
+            - text: 彼は疲れているように見えるね。
+            - text: 彼は疲れなくてもいいね。
+            - text: 彼は疲れることにするね。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They look as if they are in trouble. (use 困る)
+          before: 彼は
+          after: ように見える。
+          accept:
+            - text: 困っている
+            - text: こまっている
+            - text: 困ってる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It looks as if it were real. (use 本物)
+          before: まるで
+          after: ように見える。
+          accept:
+            - text: 本物の
+            - text: ほんものの
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The house looks as if no one lives there.
+          before: その家は誰も住んでいない
+          after: に見える。
+          accept:
+            - text: よう
+            - text: 様
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They look as if they are having fun.
+          before: 彼らは楽しんでいるように
+          after: 。
+          accept:
+            - text: 見える
+            - text: みえる
+            - text: 見えます
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It looked as if it were moving. (use 動く)
+          before: それは
+          after: ように見えた。
+          accept:
+            - text: 動いている
+            - text: うごいている
+            - text: 動いてる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They look honest, but they are mean. (use 素直)
+          before: 彼は
+          after: ように見えるが、意地悪だ。
+          accept:
+            - text: 素直な
+            - text: すなおな
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: From here, people look like ants. (use あり)
+          before: ここからは、人が
+          after: ように見える。
+          accept:
+            - text: ありの
+            - text: 蟻の
+            - text: アリの
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They looked as if they had not slept. (use 寝る)
+          before: 彼女は
+          after: ように見えた。
+          accept:
+            - text: 寝ていない
+            - text: ねていない
+            - text: 寝てない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They look as if they are thinking.
+          answer:
+            text: 彼は何かを考えているように見える。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 何か
+                base: 何か
+                reading: なにか
+                item: ja:word:何か:なにか
+              - surface: を
+                base: を
+                reading: を
+              - surface: 考えている
+                base: 考える
+                reading: かんがえている
+                item: ja:word:考える:かんがえる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: へ
+              base: へ
+              reading: へ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The moon looked like the sun.
+          answer:
+            text: 月が太陽のように見えた。
+            tiles:
+              - surface: 月
+                base: 月
+                reading: つき
+                item: ja:word:月:つき
+              - surface: が
+                base: が
+                reading: が
+              - surface: 太陽
+                base: 太陽
+                reading: たいよう
+                item: ja:word:太陽:たいよう
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 見えた
+                base: 見える
+                reading: みえた
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The child looks as if they want to cry.
+          answer:
+            text: 子供は泣きたいように見える。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: 泣きたい
+                base: 泣く
+                reading: なきたい
+                item: ja:word:泣く:なく
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They look as if they are waiting for someone.
+          answer:
+            text: 誰かを待っているように見える。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: か
+                base: か
+                reading: か
+              - surface: を
+                base: を
+                reading: を
+              - surface: 待っている
+                base: 待つ
+                reading: まっている
+                item: ja:word:待つ:まつ
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It looks as if it is broken.
+          answer:
+            text: それは壊れているように見える。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 壊れている
+                base: 壊れる
+                reading: こわれている
+                item: ja:word:壊れる:こわれる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 見える
+                base: 見える
+                reading: みえる
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:what-they-are-like:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:ずるい:ずるい
+      - ja:word:しつこい:しつこい
+      - ja:word:くどい:くどい
+      - ja:word:強気:つよき
+      - ja:word:のんき:のんき
+      - ja:word:謙虚:けんきょ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 留める
+              match: to fasten
+              item: ja:word:留める:とめる
+            - term: 決心
+              match: resolution
+              item: ja:word:決心:けっしん
+            - term: 考慮
+              match: consideration
+              item: ja:word:考慮:こうりょ
+            - term: 無視
+              match: ignoring
+              item: ja:word:無視:むし
+            - term: 相続
+              match: inheritance
+              item: ja:word:相続:そうぞく
+  - key: ja-en:n2:what-they-are-like:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:謙遜:けんそん
+      - ja:word:率直:そっちょく
+      - ja:word:純情:じゅんじょう
+      - ja:word:純粋:じゅんすい
+      - ja:word:偉い:えらい
+      - ja:word:消極的:しょうきょくてき
+  - key: ja-en:n2:what-they-are-like:kanji-1
+    type: kanji
+    title: Kanji 設 極 厚 純 勇
+    status: published
+    items:
+      - ja:kanji:設
+      - ja:kanji:極
+      - ja:kanji:厚
+      - ja:kanji:純
+      - ja:kanji:勇
+  - key: ja-en:n2:what-they-are-like:ni-shite-mo
+    type: grammar
+    title: 'Even if, even for: にしても'
+    status: published
+    items:
+      - ja:grammar:ni-shite-mo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if it is a joke, it is too mean.”?
+          options:
+            - text: 冗談をしても、意地悪すぎる。
+            - text: 冗談としたら、意地悪すぎる。
+            - text: 冗談にしても、意地悪すぎる。
+            - text: 冗談にしたら、意地悪すぎる。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if you are busy, you can call.”?
+          options:
+            - text: 忙しいをしても、電話はできる。
+            - text: 忙しくにしても、電話はできる。
+            - text: 忙しいにしても、電話はできる。
+            - text: 忙しいのでしても、電話はできる。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even if you do not go, please tell me.”?
+          options:
+            - text: 行かないでしても、知らせてください。
+            - text: 行かないにしても、知らせてください。
+            - text: 行かなくにしても、知らせてください。
+            - text: 行くにしたら、知らせてください。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「子供にしても、幼稚すぎる。」mean?
+          options:
+            - text: Even for a child, it is too childish.
+            - text: It is good because they are a child.
+            - text: A child cannot do it.
+            - text: They want to be a child.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「失敗するにしても、やってみたい。」mean?
+          options:
+            - text: I do not want to try, because I will fail.
+            - text: I tried and I failed.
+            - text: Even if I fail, I want to try.
+            - text: I want to see someone fail.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「安いにしても、買わない。」mean?
+          options:
+            - text: I will buy it because it is cheap.
+            - text: I will buy it if it gets cheaper.
+            - text: It is not cheap, so I will not buy it.
+            - text: Even if it is cheap, I will not buy it.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the part before にしても do?
+          options:
+            - text: It gives the reason.
+            - text: It gives an order.
+            - text: It asks a question.
+            - text: It accepts something for the moment.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before にしても?
+          options:
+            - text: the て-form
+            - text: the ます-stem
+            - text: the volitional form
+            - text: the plain form or a noun
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does「行くにしても行かないにしても」mean?
+          options:
+            - text: after you go
+            - text: because you did not go
+            - text: whether you go or not
+            - text: only if you go
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend is two hours late. The road is busy, but you think that it is still too late. What do you say?
+          options:
+            - text: 道が混んでいるにしても、遅すぎる。
+            - text: 道が混んでいるから、早すぎる。
+            - text: 道が混んでいれば、遅すぎない。
+            - text: 道が混んでいたら、行きません。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Even if it is true, I cannot believe it. (use 本当)
+          before: ''
+          after: にしても、信じられない。
+          accept:
+            - text: 本当
+            - text: ほんとう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if you are tired, please wash your face.
+          before: 疲れている
+          after: 、顔を洗ってください。
+          accept:
+            - text: にしても
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Even if I buy one, it will be next year. (use 買う)
+          before: ''
+          after: にしても、来年だ。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even for winter, it is too cold. (use 冬)
+          before: ''
+          after: にしても、寒すぎる。
+          accept:
+            - text: 冬
+            - text: ふゆ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Whether you eat or not, sit down.
+          before: 食べるにしても食べない
+          after: 、座りなさい。
+          accept:
+            - text: にしても
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Even if I had known it, I could not have helped. (use 知る)
+          before: ''
+          after: にしても、助けられなかった。
+          accept:
+            - text: 知っていた
+            - text: しっていた
+            - text: 知ってた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Even if they are great, they should not act big. (use 偉い)
+          before: ''
+          after: にしても、威張ってはいけない。
+          accept:
+            - text: 偉い
+            - text: えらい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Even if you do not like it, eat a little. (use 好き)
+          before: ''
+          after: にしても、少しは食べなさい。
+          accept:
+            - text: 好きではない
+            - text: 好きでない
+            - text: 好きじゃない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Even if it is a lie, it is interesting.
+          answer:
+            text: うそにしてもおもしろい。
+            tiles:
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: も
+                base: も
+                reading: も
+              - surface: おもしろい
+                base: おもしろい
+                reading: おもしろい
+                item: ja:word:おもしろい:おもしろい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Even if you win, do not act big.
+          answer:
+            text: 勝つにしても威張るな。
+            tiles:
+              - surface: 勝つ
+                base: 勝つ
+                reading: かつ
+                item: ja:word:勝つ:かつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: も
+                base: も
+                reading: も
+              - surface: 威張る
+                base: 威張る
+                reading: いばる
+                item: ja:word:威張る:いばる
+              - surface: な
+                base: な
+                reading: な
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even for a small room, it is too expensive.
+          answer:
+            text: 狭い部屋にしても高すぎる。
+            tiles:
+              - surface: 狭い
+                base: 狭い
+                reading: せまい
+                item: ja:word:狭い:せまい
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: も
+                base: も
+                reading: も
+              - surface: 高すぎる
+                base: 高い
+                reading: たかすぎる
+                item: ja:word:高い:たかい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Even if they are easygoing, this is too late.
+          answer:
+            text: のんきにしても遅すぎる。
+            tiles:
+              - surface: のんき
+                base: のんき
+                reading: のんき
+                item: ja:word:のんき:のんき
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: も
+                base: も
+                reading: も
+              - surface: 遅すぎる
+                base: 遅い
+                reading: おそすぎる
+                item: ja:word:遅い:おそい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Even if I go, I will not stay long.
+          answer:
+            text: 行くにしても長くはいない。
+            tiles:
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: に
+                base: に
+                reading: に
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: も
+                base: も
+                reading: も
+              - surface: 長く
+                base: 長い
+                reading: ながく
+                item: ja:word:長い:ながい
+              - surface: は
+                base: は
+                reading: は
+              - surface: いない
+                base: いる
+                reading: いない
+                item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:what-they-are-like:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:what-they-are-like:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 育児
+              match: childcare
+              item: ja:word:育児:いくじ
+            - term: 児童
+              match: schoolchild
+              item: ja:word:児童:じどう
+            - term: 幼児
+              match: young child, toddler
+              item: ja:word:幼児:ようじ
+            - term: 幼稚園
+              match: kindergarten
+              item: ja:word:幼稚園:ようちえん
+            - term: 幼稚
+              match: childish
+              item: ja:word:幼稚:ようち
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What kind of person is そそっかしい?
+          options:
+            - text: someone who is always quiet
+            - text: someone who often forgets things and makes mistakes
+            - text: someone who is very brave
+            - text: someone who works slowly and with care
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is said of someone in a good way?
+          options:
+            - text: ずるい
+            - text: だらしない
+            - text: 朗らか
+            - text: 生意気
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 青少年
+              match: young people
+              item: ja:word:青少年:せいしょうねん
+            - term: 小学生
+              match: elementary school student
+              item: ja:word:小学生:しょうがくせい
+            - term: 風船
+              match: balloon
+              item: ja:word:風船:ふうせん
+            - term: なぞなぞ
+              match: riddle
+              item: ja:word:なぞなぞ:なぞなぞ
+            - term: じゃんけん
+              match: rock-paper-scissors
+              item: ja:word:じゃんけん:じゃんけん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 消極的?
+          options:
+            - text: 基本的
+            - text: 代表的
+            - text: 具体的
+            - text: 積極的
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They always act big. (use 威張る)
+          before: 彼はいつも
+          after: いる。
+          accept:
+            - text: 威張って
+            - text: いばって
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かるた
+              match: Japanese card game
+              item: ja:word:かるた:かるた
+            - term: 童話
+              match: children's story
+              item: ja:word:童話:どうわ
+            - term: ふざける
+              match: to fool around
+              item: ja:word:ふざける:ふざける
+            - term: たたむ
+              match: to fold
+              item: ja:word:たたむ:たたむ
+            - term: 甘やかす
+              match: to spoil (a child)
+              item: ja:word:甘やかす:あまやかす
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My younger brother is quiet and well-behaved.
+          before: 弟は
+          after: 。
+          accept:
+            - text: おとなしい
+            - text: 大人しい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They look as if they are angry.
+          before: 彼は怒っている
+          after: 見える。
+          accept:
+            - text: ように
+            - text: 様に
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かわいがる
+              match: to love and pet
+              item: ja:word:かわいがる:かわいがる
+            - term: 孝行
+              match: being good to one's parents
+              item: ja:word:孝行:こうこう
+            - term: 恵まれる
+              match: to be blessed with
+              item: ja:word:恵まれる:めぐまれる
+            - term: 中年
+              match: middle age
+              item: ja:word:中年:ちゅうねん
+            - term: 年度
+              match: fiscal year, school year
+              item: ja:word:年度:ねんど
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even if it is true, do not say it.
+          before: 本当に
+          after: 、言うな。
+          accept:
+            - text: しても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please tell me your frank opinion.
+          answer:
+            text: 率直な意見を聞かせてください。
+            tiles:
+              - surface: 率直
+                base: 率直
+                reading: そっちょく
+                item: ja:word:率直:そっちょく
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 意見
+                base: 意見
+                reading: いけん
+                item: ja:word:意見:いけん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞かせて
+                base: 聞く
+                reading: きかせて
+                item: ja:word:聞く:きく
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ブラシ
+              match: brush
+              item: ja:word:ブラシ:ブラシ
+            - term: 先祖
+              match: ancestor, forefather
+              item: ja:word:先祖:せんぞ
+            - term: 祖先
+              match: ancestor (of a people or species)
+              item: ja:word:祖先:そせん
+            - term: 子孫
+              match: descendant
+              item: ja:word:子孫:しそん
+            - term: 親類
+              match: relative
+              item: ja:word:親類:しんるい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: That is a mean question.
+          answer:
+            text: それは意地悪な質問だ。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 意地悪
+                base: 意地悪
+                reading: いじわる
+                item: ja:word:意地悪:いじわる
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 質問
+                base: 質問
+                reading: しつもん
+                item: ja:word:質問:しつもん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “modest”?
+          answerLanguage: target
+          accept:
+            - text: 謙虚
+            - text: けんきょ

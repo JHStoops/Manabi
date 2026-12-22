@@ -1,0 +1,1161 @@
+# N2 unit 9 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:house-and-home
+section: ja-en:n2-1
+title: House and home
+status: published
+lessons:
+  - key: ja-en:n2:house-and-home:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:家屋:かおく
+      - ja:word:住居:じゅうきょ
+      - ja:word:マンション:マンション
+      - ja:word:団地:だんち
+      - ja:word:別荘:べっそう
+      - ja:word:貸家:かしや
+      - ja:word:家主:やぬし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 素直
+              match: honest and gentle
+              item: ja:word:素直:すなお
+            - term: おとなしい
+              match: quiet, well-behaved
+              item: ja:word:おとなしい:おとなしい
+            - term: 朗らか
+              match: cheerful
+              item: ja:word:朗らか:ほがらか
+            - term: 頼もしい
+              match: reliable
+              item: ja:word:頼もしい:たのもしい
+            - term: そそっかしい
+              match: careless, hasty
+              item: ja:word:そそっかしい:そそっかしい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 率直
+              match: frank
+              item: ja:word:率直:そっちょく
+            - term: 純情
+              match: pure-hearted
+              item: ja:word:純情:じゅんじょう
+            - term: 純粋
+              match: pure, genuine
+              item: ja:word:純粋:じゅんすい
+            - term: 偉い
+              match: great, admirable
+              item: ja:word:偉い:えらい
+            - term: 消極的
+              match: passive
+              item: ja:word:消極的:しょうきょくてき
+  - key: ja-en:n2:house-and-home:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:れんが:れんが
+      - ja:word:便所:べんじょ
+      - ja:word:座敷:ざしき
+      - ja:word:床の間:とこのま
+      - ja:word:ふすま:ふすま
+      - ja:word:障子:しょうじ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: だらしない
+              match: sloppy
+              item: ja:word:だらしない:だらしない
+            - term: 勇ましい
+              match: brave
+              item: ja:word:勇ましい:いさましい
+            - term: 威張る
+              match: to act big
+              item: ja:word:威張る:いばる
+            - term: 性質
+              match: nature, character
+              item: ja:word:性質:せいしつ
+            - term: ずうずうしい
+              match: shameless, cheeky
+              item: ja:word:ずうずうしい:ずうずうしい
+  - key: ja-en:n2:house-and-home:to-douji-ni
+    type: grammar
+    title: 'At the same time as: と同時に'
+    status: published
+    items:
+      - ja:grammar:to-douji-ni
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The bell rang at the same time as I arrived.”?
+          options:
+            - text: 着きと同時に、ベルが鳴った。
+            - text: 着いてと同時に、ベルが鳴った。
+            - text: 着くと同時に、ベルが鳴った。
+            - text: 着くを同時に、ベルが鳴った。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They got married as soon as they graduated.”?
+          options:
+            - text: 卒業と同時に結婚した。
+            - text: 卒業を同時に結婚した。
+            - text: 卒業が同時に結婚した。
+            - text: 卒業の同時を結婚した。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is a mother, and a doctor at the same time.”?
+          options:
+            - text: 彼女は母であると同時に、医者でもある。
+            - text: 彼女は母で同時と、医者でもある。
+            - text: 彼女は母をと同時に、医者でもある。
+            - text: 彼女は母なと同時に、医者でもある。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「ドアが開くと同時に、みんな走り始めた。」mean?
+          options:
+            - text: Everyone ran before the door opened.
+            - text: Everyone ran to open the door.
+            - text: Everyone ran, but the door did not open.
+            - text: The moment the door opened, everyone started to run.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「この仕事は楽しいと同時に、難しい。」mean?
+          options:
+            - text: This job is fun because it is not difficult.
+            - text: This job was fun, but now it is difficult.
+            - text: This job is neither fun nor difficult.
+            - text: This job is fun, and difficult at the same time.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「二人は同時に答えた。」mean?
+          options:
+            - text: The two gave the same answer.
+            - text: The two answered one after the other.
+            - text: The two could not answer.
+            - text: The two answered at the same time.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does と同時に say about two events?
+          options:
+            - text: One happens long after the other.
+            - text: Neither happens.
+            - text: They happen at the same moment.
+            - text: One stops the other.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does it mean with two descriptions, as in 楽しいと同時に難しい?
+          options:
+            - text: Only the first is true.
+            - text: Both are true.
+            - text: Only the second is true.
+            - text: Neither is true.
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is closest in meaning to 着くと同時に?
+          options:
+            - text: 着くまで
+            - text: 着く前に
+            - text: 着いたとたん
+            - text: 着いてからしばらくして
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You turned on the light, and at that moment the phone rang. What do you say?
+          options:
+            - text: 電気をつけるまで、電話が鳴った。
+            - text: 電気をつけないうちに、電話が鳴った。
+            - text: 電気をつけても、電話が鳴らなかった。
+            - text: 電気をつけると同時に、電話が鳴った。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I fell asleep as soon as the movie started. (use 始まる)
+          before: 映画が
+          after: と同時に寝てしまった。
+          accept:
+            - text: 始まる
+            - text: はじまる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The rain started as soon as I went out.
+          before: 外へ出ると
+          after: 、雨が降り出した。
+          accept:
+            - text: 同時に
+            - text: どうじに
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I felt glad, and lonely at the same time. (use うれしい)
+          before: ''
+          after: と同時に、寂しかった。
+          accept:
+            - text: うれしい
+            - text: 嬉しい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They turned off the light and slept right away. (use 消す)
+          before: 電気を
+          after: と同時に寝た。
+          accept:
+            - text: 消す
+            - text: けす
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I moved as soon as I got married. (use 結婚)
+          before: ''
+          after: と同時に引っ越した。
+          accept:
+            - text: 結婚
+            - text: けっこん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They are a teacher and at the same time a student.
+          before: 彼は先生である
+          after: 、学生でもある。
+          accept:
+            - text: と同時に
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The two of them laughed at the same time.
+          before: 二人は
+          after: 笑った。
+          accept:
+            - text: 同時に
+            - text: どうじに
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The moment I stood up, the chair broke. (use 立つ)
+          before: ''
+          after: と同時に、いすが壊れた。
+          accept:
+            - text: 立つ
+            - text: たつ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The phone rang as soon as I got home.
+          answer:
+            text: 家に着くと同時に電話が鳴った。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 着く
+                base: 着く
+                reading: つく
+                item: ja:word:着く:つく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 同時に
+                base: 同時に
+                reading: どうじに
+                item: ja:word:同時:どうじ
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 鳴った
+                base: 鳴る
+                reading: なった
+                item: ja:word:鳴る:なる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This book is easy, and interesting at the same time.
+          answer:
+            text: この本は易しいと同時におもしろい。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 易しい
+                base: 易しい
+                reading: やさしい
+                item: ja:word:易しい:やさしい
+              - surface: と
+                base: と
+                reading: と
+              - surface: 同時に
+                base: 同時に
+                reading: どうじに
+                item: ja:word:同時:どうじ
+              - surface: おもしろい
+                base: おもしろい
+                reading: おもしろい
+                item: ja:word:おもしろい:おもしろい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Everyone stood up at the same time.
+          answer:
+            text: みんな同時に立ち上がった。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 同時に
+                base: 同時に
+                reading: どうじに
+                item: ja:word:同時:どうじ
+              - surface: 立ち上がった
+                base: 立ち上がる
+                reading: たちあがった
+                item: ja:word:立ち上がる:たちあがる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The door closed as soon as I got on.
+          answer:
+            text: 乗ると同時にドアが閉まった。
+            tiles:
+              - surface: 乗る
+                base: 乗る
+                reading: のる
+                item: ja:word:乗る:のる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 同時に
+                base: 同時に
+                reading: どうじに
+                item: ja:word:同時:どうじ
+              - surface: ドア
+                base: ドア
+                reading: どあ
+                item: ja:word:ドア:ドア
+              - surface: が
+                base: が
+                reading: が
+              - surface: 閉まった
+                base: 閉まる
+                reading: しまった
+                item: ja:word:閉まる:しまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They started working as soon as they graduated.
+          answer:
+            text: 卒業と同時に働き始めた。
+            tiles:
+              - surface: 卒業
+                base: 卒業
+                reading: そつぎょう
+                item: ja:word:卒業:そつぎょう
+              - surface: と
+                base: と
+                reading: と
+              - surface: 同時に
+                base: 同時に
+                reading: どうじに
+                item: ja:word:同時:どうじ
+              - surface: 働き始めた
+                base: 働く
+                reading: はたらきはじめた
+                item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:house-and-home:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:客間:きゃくま
+      - ja:word:雨戸:あまど
+      - ja:word:寮:りょう
+      - ja:word:ろうそく:ろうそく
+      - ja:word:瓦:かわら
+      - ja:word:垣根:かきね
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 厚かましい
+              match: impudent
+              item: ja:word:厚かましい:あつかましい
+            - term: 生意気
+              match: cocky
+              item: ja:word:生意気:なまいき
+            - term: 意地悪
+              match: mean, nasty
+              item: ja:word:意地悪:いじわる
+            - term: ずるい
+              match: sly, unfair
+              item: ja:word:ずるい:ずるい
+            - term: しつこい
+              match: persistent
+              item: ja:word:しつこい:しつこい
+  - key: ja-en:n2:house-and-home:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:屋外:おくがい
+      - ja:word:煙突:えんとつ
+      - ja:word:裏口:うらぐち
+      - ja:word:物置:ものおき
+      - ja:word:車庫:しゃこ
+      - ja:word:手洗い:てあらい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: くどい
+              match: long-winded
+              item: ja:word:くどい:くどい
+            - term: 強気
+              match: confident, bold
+              item: ja:word:強気:つよき
+            - term: のんき
+              match: easygoing
+              item: ja:word:のんき:のんき
+            - term: 謙虚
+              match: modest
+              item: ja:word:謙虚:けんきょ
+            - term: 謙遜
+              match: being humble
+              item: ja:word:謙遜:けんそん
+  - key: ja-en:n2:house-and-home:kanji-1
+    type: kanji
+    title: Kanji 委 団 戸 根 裏
+    status: published
+    items:
+      - ja:kanji:委
+      - ja:kanji:団
+      - ja:kanji:戸
+      - ja:kanji:根
+      - ja:kanji:裏
+  - key: ja-en:n2:house-and-home:ni-tsuki
+    type: grammar
+    title: 'Due to, per: につき'
+    status: published
+    items:
+      - ja:grammar:ni-tsuki
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which notice means “Closed today, as we are getting ready”?
+          options:
+            - text: 準備中をつき、今日は休みます。
+            - text: 準備中につき、今日は休みます。
+            - text: 準備中がつき、今日は休みます。
+            - text: 準備中とつき、今日は休みます。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is five hundred yen per person.”?
+          options:
+            - text: 一人をつき五百円です。
+            - text: 一人がつき五百円です。
+            - text: 一人からつき五百円です。
+            - text: 一人につき五百円です。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which notice means “No entry, due to danger”?
+          options:
+            - text: 危険でつき、入らないでください。
+            - text: 危険につき、入らないでください。
+            - text: 危険をつき、入らないでください。
+            - text: 危険につき、入ってください。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「雨につき、試合は中止です。」mean?
+          options:
+            - text: The game is canceled because of rain.
+            - text: The game goes on in the rain.
+            - text: The game stops when the rain stops.
+            - text: It is raining because the game is canceled.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一時間につき百円かかる。」mean?
+          options:
+            - text: It costs a hundred yen after an hour.
+            - text: It takes a hundred hours.
+            - text: It costs a hundred yen per hour.
+            - text: It costs a hundred yen in all.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「一回につき二つまで」mean?
+          options:
+            - text: up to two each time
+            - text: at least two each time
+            - text: two times for each one
+            - text: only once in two days
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where do you often see につき with a reason?
+          options:
+            - text: in talk between friends
+            - text: in children's songs
+            - text: on notices and in formal letters
+            - text: in a diary
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before につき?
+          options:
+            - text: a verb in the て-form
+            - text: a noun
+            - text: a noun with の
+            - text: an い-adjective
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one can you use for a reason in everyday talk?
+          options:
+            - text: につき
+            - text: ゆえ
+            - text: により
+            - text: から
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone parks for three hours. The sign says「一時間につき三百円」. How much do they pay?
+          options:
+            - text: 900 yen
+            - text: 300 yen
+            - text: 100 yen
+            - text: 3,000 yen
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You can take two per person. (use 一人)
+          before: ''
+          after: につき二つ取ってもいいです。
+          accept:
+            - text: 一人
+            - text: ひとり
+            - text: １人
+            - text: 1人
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please be quiet, as a meeting is going on. (use 会議中)
+          before: ''
+          after: につき、静かにしてください。
+          accept:
+            - text: 会議中
+            - text: かいぎちゅう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It costs a thousand yen per day.
+          before: 一日
+          after: 千円です。
+          accept:
+            - text: につき
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Closed today, as it is Sunday.
+          before: 日曜日
+          after: 、今日は閉めます。
+          accept:
+            - text: につき
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You need one ticket per child. (use 一枚)
+          before: 子供一人につき切符が
+          after: 必要です。
+          accept:
+            - text: 一枚
+            - text: いちまい
+            - text: １枚
+            - text: 1枚
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Smoking is not allowed here, due to danger. (use 危険)
+          before: ''
+          after: につき、たばこは禁止です。
+          accept:
+            - text: 危険
+            - text: きけん
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It costs three hundred yen per kilo. (use 一キロ)
+          before: ''
+          after: につき三百円です。
+          accept:
+            - text: 一キロ
+            - text: いちキロ
+            - text: １キロ
+            - text: 1キロ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Use one bag for each item.
+          before: 品物一つ
+          after: 袋を一枚使ってください。
+          accept:
+            - text: につき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You get one point per question.
+          answer:
+            text: 一問につき一点です。
+            tiles:
+              - surface: 一問
+                base: 一問
+                reading: いちもん
+              - surface: につき
+                base: につき
+                reading: につき
+              - surface: 一点
+                base: 一点
+                reading: いちてん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It costs five hundred yen per dog.
+          answer:
+            text: 犬一匹につき五百円かかる。
+            tiles:
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: 一匹
+                base: 一匹
+                reading: いちひき
+              - surface: につき
+                base: につき
+                reading: につき
+              - surface: 五百円
+                base: 五百円
+                reading: ごひゃくえん
+              - surface: かかる
+                base: かかる
+                reading: かかる
+                item: ja:word:かかる:かかる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Up to three books per person.
+          answer:
+            text: 本は一人につき三冊までです。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: につき
+                base: につき
+                reading: につき
+              - surface: 三冊
+                base: 三冊
+                reading: さんさつ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It takes ten minutes per person.
+          answer:
+            text: 一人につき十分かかる。
+            tiles:
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: につき
+                base: につき
+                reading: につき
+              - surface: 十分
+                base: 十分
+                reading: じゅうふん
+              - surface: かかる
+                base: かかる
+                reading: かかる
+                item: ja:word:かかる:かかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Closed today due to snow.
+          answer:
+            text: 雪につき今日は休みです。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: につき
+                base: につき
+                reading: につき
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 休み
+                base: 休み
+                reading: やすみ
+                item: ja:word:休み:やすみ
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+  - key: ja-en:n2:house-and-home:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:house-and-home:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 懐かしい
+              match: dear, nostalgic
+              item: ja:word:懐かしい:なつかしい
+            - term: 悔しい
+              match: frustrating, bitter
+              item: ja:word:悔しい:くやしい
+            - term: 羨ましい
+              match: envious
+              item: ja:word:羨ましい:うらやましい
+            - term: 惜しい
+              match: a pity, so close
+              item: ja:word:惜しい:おしい
+            - term: 憎い
+              match: hateful
+              item: ja:word:憎い:にくい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Where do you put a car?
+          options:
+            - text: 車庫
+            - text: 床の間
+            - text: 煙突
+            - text: 座敷
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does smoke come out of?
+          options:
+            - text: 障子
+            - text: 煙突
+            - text: ふすま
+            - text: 瓦
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 憎らしい
+              match: hateful, spiteful
+              item: ja:word:憎らしい:にくらしい
+            - term: みじめ
+              match: miserable
+              item: ja:word:みじめ:みじめ
+            - term: 力強い
+              match: powerful
+              item: ja:word:力強い:ちからづよい
+            - term: キス
+              match: kiss
+              item: ja:word:キス:キス
+            - term: 憎む
+              match: to hate
+              item: ja:word:憎む:にくむ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who do you pay when you rent a house?
+          options:
+            - text: 客間
+            - text: 家主
+            - text: 団地
+            - text: 女房
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I live in a dormitory.
+          before: ''
+          after: に住んでいる。
+          accept:
+            - text: 寮
+            - text: りょう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 恨む
+              match: to bear a grudge
+              item: ja:word:恨む:うらむ
+            - term: 恨み
+              match: grudge
+              item: ja:word:恨み:うらみ
+            - term: 羨む
+              match: to envy
+              item: ja:word:羨む:うらやむ
+            - term: 悔やむ
+              match: to regret
+              item: ja:word:悔やむ:くやむ
+            - term: 嫌がる
+              match: to dislike, to be unwilling
+              item: ja:word:嫌がる:いやがる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please come in through the back door.
+          before: ''
+          after: から入ってください。
+          accept:
+            - text: 裏口
+            - text: うらぐち
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It started to rain as soon as I got home.
+          before: 帰ると
+          after: 、雨が降り出した。
+          accept:
+            - text: 同時に
+            - text: どうじに
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ためらう
+              match: to hesitate
+              item: ja:word:ためらう:ためらう
+            - term: ため息
+              match: sigh
+              item: ja:word:ため息:ためいき
+            - term: 感激
+              match: being deeply moved
+              item: ja:word:感激:かんげき
+            - term: 感想
+              match: impressions, thoughts
+              item: ja:word:感想:かんそう
+            - term: 実感
+              match: real feeling
+              item: ja:word:実感:じっかん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is a hundred yen per piece.
+          before: 一つ
+          after: 百円です。
+          accept:
+            - text: につき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They have a vacation home by the sea.
+          answer:
+            text: 彼は海の近くに別荘を持っている。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 近く
+                base: 近く
+                reading: ちかく
+                item: ja:word:近く:ちかく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 別荘
+                base: 別荘
+                reading: べっそう
+                item: ja:word:別荘:べっそう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 持っている
+                base: 持つ
+                reading: もっている
+                item: ja:word:持つ:もつ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 6
+              - 7
+              - 8
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: しみじみ
+              match: deeply, keenly
+              item: ja:word:しみじみ:しみじみ
+            - term: 憧れる
+              match: to long for, to look up to
+              item: ja:word:憧れる:あこがれる
+            - term: あきれる
+              match: to be appalled
+              item: ja:word:あきれる:あきれる
+            - term: 清い
+              match: pure, clean
+              item: ja:word:清い:きよい
+            - term: 失恋
+              match: broken heart
+              item: ja:word:失恋:しつれん
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please light the candle.
+          answer:
+            text: ろうそくに火をつけてください。
+            tiles:
+              - surface: ろうそく
+                base: ろうそく
+                reading: ろうそく
+                item: ja:word:ろうそく:ろうそく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 火
+                base: 火
+                reading: ひ
+                item: ja:word:火:ひ
+              - surface: を
+                base: を
+                reading: を
+              - surface: つけて
+                base: つける
+                reading: つけて
+                item: ja:word:つける:つける
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “brick”?
+          answerLanguage: target
+          accept:
+            - text: れんが
+            - text: 煉瓦

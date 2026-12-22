@@ -1,0 +1,1078 @@
+# N2 unit 3 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:growing-up
+section: ja-en:n2-1
+title: Growing up
+status: published
+lessons:
+  - key: ja-en:n2:growing-up:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:育児:いくじ
+      - ja:word:児童:じどう
+      - ja:word:幼児:ようじ
+      - ja:word:幼稚園:ようちえん
+      - ja:word:幼稚:ようち
+      - ja:word:青少年:せいしょうねん
+      - ja:word:小学生:しょうがくせい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 決心
+              match: resolution
+              item: ja:word:決心:けっしん
+            - term: 考慮
+              match: consideration
+              item: ja:word:考慮:こうりょ
+            - term: 無視
+              match: ignoring
+              item: ja:word:無視:むし
+            - term: 相続
+              match: inheritance
+              item: ja:word:相続:そうぞく
+            - term: 限る
+              match: to limit
+              item: ja:word:限る:かぎる
+  - key: ja-en:n2:growing-up:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:風船:ふうせん
+      - ja:word:なぞなぞ:なぞなぞ
+      - ja:word:じゃんけん:じゃんけん
+      - ja:word:かるた:かるた
+      - ja:word:童話:どうわ
+      - ja:word:ふざける:ふざける
+      - ja:word:たたむ:たたむ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 限界
+              match: limit (of ability)
+              item: ja:word:限界:げんかい
+            - term: 予測
+              match: forecast, estimate
+              item: ja:word:予測:よそく
+            - term: 予期
+              match: expecting
+              item: ja:word:予期:よき
+            - term: よす
+              match: to stop, quit
+              item: ja:word:よす:よす
+            - term: 取り上げる
+              match: to take up, take away
+              item: ja:word:取り上げる:とりあげる
+  - key: ja-en:n2:growing-up:naru-beku
+    type: grammar
+    title: 'As much as possible: なるべく'
+    status: published
+    items:
+      - ja:grammar:naru-beku
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Please come as early as possible.”?
+          options:
+            - text: なるべく早く来てください。
+            - text: なるべくに早く来てください。
+            - text: 早くなるべく来てくださいを。
+            - text: なるべきに早く来てください。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I try not to eat meat if I can help it.”?
+          options:
+            - text: なるべく肉を食べないようにしている。
+            - text: なるべく肉を食べるようにしている。
+            - text: 肉がなるべくを食べない。
+            - text: なるべくの肉を食べない。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「なるべく大きい字で書いてください。」mean?
+          options:
+            - text: Please write one large letter.
+            - text: Please do not write in large letters.
+            - text: Please write in letters as large as possible.
+            - text: You may write in small letters.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「なるべくなら、行きたくない。」mean?
+          options:
+            - text: If possible, I would rather not go.
+            - text: I want to go by all means.
+            - text: I can go if you go.
+            - text: I went although I did not want to.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「なるべく歩くようにしています。」mean?
+          options:
+            - text: I am able to walk now.
+            - text: I have to walk every day.
+            - text: I try to walk as much as I can.
+            - text: I stopped walking.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How strong is a request with なるべく?
+          options:
+            - text: 'Strong: you must do it.'
+            - text: 'Soft: do it if you can.'
+            - text: It is an order that nobody may break.
+            - text: It is not a request at all.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one has a similar meaning?
+          options:
+            - text: できるだけ
+            - text: めったに
+            - text: かならずしも
+            - text: たったいま
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often comes after なるべく when it is about a habit?
+          options:
+            - text: ことがある
+            - text: つもりだった
+            - text: ようにする
+            - text: はずがない
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You do not want people to touch a picture. What do you say softly?
+          options:
+            - text: なるべく触ってください。
+            - text: いくら触ってもいいです。
+            - text: 早く触ってください。
+            - text: なるべく触らないでください。
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one sounds strange?
+          options:
+            - text: なるべく早く行く。
+            - text: なるべく静かに行く。
+            - text: なるべく昨日行った。
+            - text: なるべく一人で行く。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please speak as slowly as possible.
+          before: ''
+          after: ゆっくり話してください。
+          accept:
+            - text: なるべく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I want to go home as early as possible. (use 早い)
+          before: なるべく
+          after: 帰りたい。
+          accept:
+            - text: 早く
+            - text: はやく
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please choose one that is as cheap as possible. (use 安い)
+          before: なるべく
+          after: のを選んでください。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I try not to use the car if I can help it. (use 使う)
+          before: なるべく車を
+          after: ようにしている。
+          accept:
+            - text: 使わない
+            - text: つかわない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Please let the child play outside as much as possible.
+          before: 子供を
+          after: 外で遊ばせてください。
+          accept:
+            - text: なるべく
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I try to eat vegetables as much as possible. (use 野菜)
+          before: なるべく
+          after: を食べるようにしています。
+          accept:
+            - text: 野菜
+            - text: やさい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Please do not be late if you can help it. (use 遅れる)
+          before: なるべく
+          after: でください。
+          accept:
+            - text: 遅れない
+            - text: おくれない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If possible, I want to do it by myself.
+          before: ''
+          after: なら、自分でやりたい。
+          accept:
+            - text: なるべく
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please fold it as small as possible.
+          answer:
+            text: なるべく小さくたたんでください。
+            tiles:
+              - surface: なるべく
+                base: なるべく
+                reading: なるべく
+                item: ja:word:なるべく:なるべく
+              - surface: 小さく
+                base: 小さい
+                reading: ちいさく
+                item: ja:word:小さい:ちいさい
+              - surface: たたんで
+                base: たたむ
+                reading: たたんで
+                item: ja:word:たたむ:たたむ
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I will answer as soon as possible.
+          answer:
+            text: なるべく早く返事をします。
+            tiles:
+              - surface: なるべく
+                base: なるべく
+                reading: なるべく
+                item: ja:word:なるべく:なるべく
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 返事
+                base: 返事
+                reading: へんじ
+                item: ja:word:返事:へんじ
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I try to speak Japanese as much as I can.
+          answer:
+            text: なるべく日本語で話すようにしています。
+            tiles:
+              - surface: なるべく
+                base: なるべく
+                reading: なるべく
+                item: ja:word:なるべく:なるべく
+              - surface: 日本語
+                base: 日本語
+                reading: にほんご
+                item: ja:word:日本語:にほんご
+              - surface: で
+                base: で
+                reading: で
+              - surface: 話す
+                base: 話す
+                reading: はなす
+                item: ja:word:話す:はなす
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: に
+                base: に
+                reading: に
+              - surface: しています
+                base: する
+                reading: しています
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please sit in front if you can.
+          answer:
+            text: なるべく前に座ってください。
+            tiles:
+              - surface: なるべく
+                base: なるべく
+                reading: なるべく
+                item: ja:word:なるべく:なるべく
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 座って
+                base: 座る
+                reading: すわって
+                item: ja:word:座る:すわる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I go to bed as early as possible.
+          answer:
+            text: なるべく早く寝ます。
+            tiles:
+              - surface: なるべく
+                base: なるべく
+                reading: なるべく
+                item: ja:word:なるべく:なるべく
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 寝ます
+                base: 寝る
+                reading: ねます
+                item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n2:growing-up:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:甘やかす:あまやかす
+      - ja:word:かわいがる:かわいがる
+      - ja:word:孝行:こうこう
+      - ja:word:恵まれる:めぐまれる
+      - ja:word:中年:ちゅうねん
+      - ja:word:年度:ねんど
+      - ja:word:ブラシ:ブラシ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 取れる
+              match: to come off
+              item: ja:word:取れる:とれる
+            - term: 去る
+              match: to leave
+              item: ja:word:去る:さる
+            - term: 残す
+              match: to leave behind
+              item: ja:word:残す:のこす
+            - term: これら
+              match: these
+              item: ja:word:これら:これら
+            - term: 前者
+              match: the former
+              item: ja:word:前者:ぜんしゃ
+  - key: ja-en:n2:growing-up:kanji-1
+    type: kanji
+    title: Kanji 児 童 震 幼 甘
+    status: published
+    items:
+      - ja:kanji:児
+      - ja:kanji:童
+      - ja:kanji:震
+      - ja:kanji:幼
+      - ja:kanji:甘
+  - key: ja-en:n2:growing-up:igai-no
+    type: grammar
+    title: 'Other than: 以外の'
+    status: published
+    items:
+      - ja:grammar:igai-no
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like fruit other than apples.”?
+          options:
+            - text: りんごの以外果物が好きだ。
+            - text: りんご以外の果物が好きだ。
+            - text: りんごに以外が果物好きだ。
+            - text: 以外りんごの果物が好きだ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Everyone except me knew it.”?
+          options:
+            - text: 私以外の人はみんな知っていた。
+            - text: 私の以外人はみんな知っていた。
+            - text: 私以外は人のみんな知っていた。
+            - text: 以外の私はみんな知っていた。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Is there any other way than this?”?
+          options:
+            - text: これの以外方法はありますか。
+            - text: この以外の方法はありますか。
+            - text: これを以外の方法はありますか。
+            - text: これ以外の方法はありますか。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「水以外の物を飲んではいけません。」mean?
+          options:
+            - text: You must not drink water.
+            - text: You may drink anything but water.
+            - text: You must drink water and other things.
+            - text: You must not drink anything other than water.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「日曜日以外の日は働いています。」mean?
+          options:
+            - text: I work only on Sundays.
+            - text: I work on Sunday too.
+            - text: I do not work on any day.
+            - text: I work every day except Sunday.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「関係者以外の人は入れません。」mean?
+          options:
+            - text: The people concerned cannot go in.
+            - text: Only the people concerned can go in.
+            - text: Anyone can go in.
+            - text: No one can go in.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes between 以外 and the next noun?
+          options:
+            - text: な
+            - text: が
+            - text: の
+            - text: だ
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does「子供以外は、お金がかかります。」say about children?
+          options:
+            - text: They do not pay.
+            - text: They pay.
+            - text: They pay double.
+            - text: They cannot come.
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word sounds the same but means “unexpected”?
+          options:
+            - text: 意外
+            - text: 以内
+            - text: 以上
+            - text: 以来
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You can speak only Japanese. How do you say that?
+          options:
+            - text: 日本語以外の言葉を話します。
+            - text: 日本語の言葉は話せません。
+            - text: 日本語も言葉も話します。
+            - text: 日本語以外の言葉は話せません。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please choose a color other than red.
+          before: 赤
+          after: の色を選んでください。
+          accept:
+            - text: 以外
+            - text: いがい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Have you been to any country other than Japan? (use 日本)
+          before: ''
+          after: 以外の国に行ったことがありますか。
+          accept:
+            - text: 日本
+            - text: にほん
+            - text: にっぽん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I eat anything other than fish. (use 魚)
+          before: ''
+          after: 以外の物は何でも食べます。
+          accept:
+            - text: 魚
+            - text: さかな
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Do not tell anyone except your family.
+          before: 家族
+          after: の人には話さないで。
+          accept:
+            - text: 以外
+            - text: いがい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is no way other than this. (use 方法)
+          before: これ以外の
+          after: はない。
+          accept:
+            - text: 方法
+            - text: ほうほう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: People other than elementary school students cannot play. (use 小学生)
+          before: ''
+          after: 以外の人は遊べません。
+          accept:
+            - text: 小学生
+            - text: しょうがくせい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I read books other than novels too.
+          before: 小説以外
+          after: 本も読みます。
+          accept:
+            - text: の
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Are you free on a day other than Monday? (use 月曜日)
+          before: ''
+          after: 以外の日は暇ですか。
+          accept:
+            - text: 月曜日
+            - text: げつようび
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: People other than members cannot use it.
+          answer:
+            text: 会員以外の人は使えません。
+            tiles:
+              - surface: 会員
+                base: 会員
+                reading: かいいん
+                item: ja:word:会員:かいいん
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 使えません
+                base: 使える
+                reading: つかえません
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I also play sports other than tennis.
+          answer:
+            text: テニス以外のスポーツもします。
+            tiles:
+              - surface: テニス
+                base: テニス
+                reading: てにす
+                item: ja:word:テニス:テニス
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: スポーツ
+                base: スポーツ
+                reading: すぽーつ
+                item: ja:word:スポーツ:スポーツ
+              - surface: も
+                base: も
+                reading: も
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Is there a color other than white?
+          answer:
+            text: 白以外の色はありますか。
+            tiles:
+              - surface: 白
+                base: 白い
+                reading: しろ
+                item: ja:word:白い:しろい
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: は
+                base: は
+                reading: は
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I like dishes other than this one.
+          answer:
+            text: これ以外の料理が好きだ。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 好き
+                base: 好き
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Everyone except the teacher laughed.
+          answer:
+            text: 先生以外の人はみんな笑った。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: 以外
+                base: 以外
+                reading: いがい
+                item: ja:word:以外:いがい
+              - surface: の
+                base: の
+                reading: の
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 笑った
+                base: 笑う
+                reading: わらった
+                item: ja:word:笑う:わらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:growing-up:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:growing-up:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 先祖
+              match: ancestor, forefather
+              item: ja:word:先祖:せんぞ
+            - term: 祖先
+              match: ancestor (of a people or species)
+              item: ja:word:祖先:そせん
+            - term: 子孫
+              match: descendant
+              item: ja:word:子孫:しそん
+            - term: 親類
+              match: relative
+              item: ja:word:親類:しんるい
+            - term: 父母
+              match: father and mother
+              item: ja:word:父母:ふぼ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you do with じゃんけん?
+          options:
+            - text: decide who goes first
+            - text: clean a room
+            - text: write a letter
+            - text: cook rice
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「幼稚な考え」mean?
+          options:
+            - text: a great idea
+            - text: a childish idea
+            - text: an old idea
+            - text: a kind idea
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夫妻
+              match: Mr. and Mrs., married couple
+              item: ja:word:夫妻:ふさい
+            - term: 女房
+              match: (my) wife
+              item: ja:word:女房:にょうぼう
+            - term: 送別
+              match: farewell, send-off
+              item: ja:word:送別:そうべつ
+            - term: 長男
+              match: eldest son
+              item: ja:word:長男:ちょうなん
+            - term: 長女
+              match: eldest daughter
+              item: ja:word:長女:ちょうじょ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「彼は才能に恵まれている。」mean?
+          options:
+            - text: He is blessed with talent.
+            - text: He wants talent.
+            - text: He lost his talent.
+            - text: He does not believe in talent.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Do not spoil the child too much. (use 甘やかす)
+          before: 子供を
+          after: すぎないでください。
+          accept:
+            - text: 甘やかし
+            - text: あまやかし
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 末っ子
+              match: youngest child
+              item: ja:word:末っ子:すえっこ
+            - term: 姪
+              match: niece
+              item: ja:word:姪:めい
+            - term: 坊や
+              match: little boy
+              item: ja:word:坊や:ぼうや
+            - term: 坊っちゃん
+              match: (someone's) son
+              item: ja:word:坊っちゃん:ぼっちゃん
+            - term: 花嫁
+              match: bride
+              item: ja:word:花嫁:はなよめ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please fold the clothes. (use たたむ)
+          before: 服を
+          after: ください。
+          accept:
+            - text: たたんで
+            - text: 畳んで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please come as early as possible.
+          before: ''
+          after: 早く来てください。
+          accept:
+            - text: なるべく
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名字
+              match: family name
+              item: ja:word:名字:みょうじ
+            - term: 姓
+              match: surname
+              item: ja:word:姓:せい
+            - term: 氏名
+              match: full name
+              item: ja:word:氏名:しめい
+            - term: 年下
+              match: younger
+              item: ja:word:年下:としした
+            - term: 彼氏
+              match: boyfriend
+              item: ja:word:彼氏:かれし
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I like colors other than blue.
+          before: 青
+          after: の色が好きだ。
+          accept:
+            - text: 以外
+            - text: いがい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The red balloon flew away.
+          answer:
+            text: 赤い風船が飛んでいった。
+            tiles:
+              - surface: 赤い
+                base: 赤い
+                reading: あかい
+                item: ja:word:赤い:あかい
+              - surface: 風船
+                base: 風船
+                reading: ふうせん
+                item: ja:word:風船:ふうせん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 飛んでいった
+                base: 飛ぶ
+                reading: とんでいった
+                item: ja:word:飛ぶ:とぶ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生年月日
+              match: date of birth
+              item: ja:word:生年月日:せいねんがっぴ
+            - term: 女の人
+              match: woman
+              item: ja:word:女の人:おんなのひと
+            - term: ご無沙汰
+              match: not being in touch for a while
+              item: ja:word:ご無沙汰:ごぶさた
+            - term: はじめまして
+              match: nice to meet you
+              item: ja:word:はじめまして:はじめまして
+            - term: こんばんは
+              match: good evening
+              item: ja:word:こんばんは:こんばんは
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let us decide it by rock-paper-scissors.
+          answer:
+            text: じゃんけんで決めましょう。
+            tiles:
+              - surface: じゃ
+                base: じゃ
+                reading: じゃ
+                item: ja:word:じゃ:じゃ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: け
+                base: け
+                reading: け
+              - surface: んで
+                base: んで
+                reading: んで
+              - surface: 決めましょう
+                base: 決める
+                reading: きめましょう
+                item: ja:word:決める:きめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “kindergarten”?
+          answerLanguage: target
+          accept:
+            - text: 幼稚園
+            - text: ようちえん

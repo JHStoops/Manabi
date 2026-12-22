@@ -1,0 +1,1170 @@
+# N2 unit 1 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:long-time-no-see
+section: ja-en:n2-1
+title: It has been a while
+status: published
+lessons:
+  - key: ja-en:n2:long-time-no-see:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:ご無沙汰:ごぶさた
+      - ja:word:はじめまして:はじめまして
+      - ja:word:こんばんは:こんばんは
+      - ja:word:さようなら:さようなら
+      - ja:word:バイバイ:バイバイ
+      - ja:word:お帰り:おかえり
+      - ja:word:おはよう:おはよう
+      - ja:word:こないだ:こないだ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 少しも
+              match: not a bit
+              item: ja:word:少しも:すこしも
+            - term: あらゆる
+              match: every, all
+              item: ja:word:あらゆる:あらゆる
+            - term: あんなに
+              match: that much (over there)
+              item: ja:word:あんなに:あんなに
+            - term: こんなに
+              match: this much
+              item: ja:word:こんなに:こんなに
+            - term: どんなに
+              match: how much, no matter how
+              item: ja:word:どんなに:どんなに
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: あっ
+              match: oh! ah!
+              item: ja:word:あっ:あっ
+            - term: とんでもない
+              match: outrageous, not at all
+              item: ja:word:とんでもない:とんでもない
+            - term: どうしても
+              match: no matter what
+              item: ja:word:どうしても:どうしても
+            - term: なんとか
+              match: somehow
+              item: ja:word:なんとか:なんとか
+            - term: まず
+              match: first of all
+              item: ja:word:まず:まず
+  - key: ja-en:n2:long-time-no-see:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:いってらっしゃい:いってらっしゃい
+      - ja:word:いってまいります:いってまいります
+      - ja:word:ごめんください:ごめんください
+      - ja:word:おじゃまします:おじゃまします
+      - ja:word:ごくろうさま:ごくろうさま
+      - ja:word:おまたせしました:おまたせしました
+      - ja:word:おかげさまで:おかげさまで
+      - ja:word:昨年:さくねん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ずいぶん
+              match: quite, very
+              item: ja:word:ずいぶん:ずいぶん
+            - term: なかなか
+              match: quite, not easily
+              item: ja:word:なかなか:なかなか
+            - term: 万一
+              match: in the worst case
+              item: ja:word:万一:まんいち
+            - term: 大いに
+              match: greatly
+              item: ja:word:大いに:おおいに
+            - term: 大した
+              match: great, not much of
+              item: ja:word:大した:たいした
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いけない
+              match: must not, bad
+              item: ja:word:いけない:いけない
+            - term: いや
+              match: no
+              item: ja:word:いや:いや
+            - term: ほんの
+              match: just a, only
+              item: ja:word:ほんの:ほんの
+            - term: きちんと
+              match: neatly
+              item: ja:word:きちんと:きちんと
+            - term: ちゃんと
+              match: properly
+              item: ja:word:ちゃんと:ちゃんと
+  - key: ja-en:n2:long-time-no-see:you-na-ki-ga-suru
+    type: grammar
+    title: 'Have a feeling that: ような気がする'
+    status: published
+    items:
+      - ja:grammar:you-na-ki-ga-suru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a feeling that it will rain.”?
+          options:
+            - text: 雨が降るような気がする。
+            - text: 雨が降るような気にする。
+            - text: 雨が降るような気をする。
+            - text: 雨が降るの気がする。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I feel as if I have met them before.”?
+          options:
+            - text: 前に会ってような気がする。
+            - text: 前に会うような気がした。
+            - text: 前に会ったなような気がする。
+            - text: 前に会ったような気がする。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a feeling that they are not coming.”?
+          options:
+            - text: 彼らは来るような気がしません。
+            - text: 彼らは来ない気になります。
+            - text: 彼らは来ないような気がします。
+            - text: 彼らは来るような気がします。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「誰かに見られているような気がする。」mean?
+          options:
+            - text: I want someone to look at me.
+            - text: I feel as if someone is watching me.
+            - text: I am looking at someone.
+            - text: Someone told me to look.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「どこかで聞いたような気がする。」mean?
+          options:
+            - text: I want to hear it somewhere.
+            - text: I think that I have heard it somewhere.
+            - text: I never heard it anywhere.
+            - text: I will ask about it somewhere.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「今日はいいことがあるような気がします。」mean?
+          options:
+            - text: Something good happened today.
+            - text: I hope that you have a good day.
+            - text: Today is always a good day.
+            - text: I have a feeling that something good will happen today.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How sure is someone who says ような気がする?
+          options:
+            - text: Not very sure; it is only a feeling.
+            - text: Completely sure; they saw it.
+            - text: Sure, because it was in the news.
+            - text: They do not care.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before ような気がする after a noun, as in 夢?
+          options:
+            - text: な
+            - text: の
+            - text: だ
+            - text: を
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You have a feeling that you left the window open. What do you say?
+          options:
+            - text: 窓を閉めたような気がする。
+            - text: 窓を閉めてください。
+            - text: 窓を閉めなかったような気がする。
+            - text: 窓を閉めなければならない。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means that you want to do something, and not that you have a feeling?
+          options:
+            - text: 食べたような気がする。
+            - text: 夢のような気がする。
+            - text: 食べる気がある。
+            - text: 知っているような気がする。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a feeling that I forgot something.
+          before: 何か忘れた
+          after: 気がする。
+          accept:
+            - text: ような
+            - text: 様な
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I feel as if it were a dream. (use 夢)
+          before: まるで
+          after: ような気がする。
+          accept:
+            - text: 夢の
+            - text: ゆめの
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have a feeling that they are lying.
+          before: 彼はうそをついているような
+          after: がする。
+          accept:
+            - text: 気
+            - text: き
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I have a feeling that we can win this time. (use 勝てる)
+          before: 今度は
+          after: ような気がする。
+          accept:
+            - text: 勝てる
+            - text: かてる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I had a feeling that someone called me. (use 呼ぶ)
+          before: 誰かが私を
+          after: ような気がした。
+          accept:
+            - text: 呼んだ
+            - text: よんだ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have a feeling that it is different. (use 違う)
+          before: 何かが
+          after: ような気がします。
+          accept:
+            - text: 違う
+            - text: ちがう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I have a feeling that I know that person.
+          before: あの人を知っているような気
+          after: 。
+          accept:
+            - text: がする
+            - text: がします
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I have a feeling that it is going to snow. (use 雪)
+          before: ''
+          after: が降るような気がする。
+          accept:
+            - text: 雪
+            - text: ゆき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have a feeling that something is wrong.
+          answer:
+            text: 何かがおかしいような気がする。
+            tiles:
+              - surface: 何か
+                base: 何か
+                reading: なにか
+                item: ja:word:何か:なにか
+              - surface: が
+                base: が
+                reading: が
+              - surface: おかしい
+                base: おかしい
+                reading: おかしい
+                item: ja:word:おかしい:おかしい
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: が
+                base: が
+                reading: が
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I feel as if I read this book before.
+          answer:
+            text: この本は前に読んだような気がする。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 前
+                base: 前
+                reading: まえ
+                item: ja:word:前:まえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 読んだ
+                base: 読む
+                reading: よんだ
+                item: ja:word:読む:よむ
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: が
+                base: が
+                reading: が
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          distractors:
+            - surface: へ
+              base: へ
+              reading: へ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I feel as if I had come here last year.
+          answer:
+            text: 昨年ここに来たような気がする。
+            tiles:
+              - surface: 昨年
+                base: 昨年
+                reading: さくねん
+                item: ja:word:昨年:さくねん
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: が
+                base: が
+                reading: が
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have a feeling that they will not say yes.
+          answer:
+            text: 彼は賛成しないような気がする。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 賛成しない
+                base: 賛成する
+                reading: さんせいしない
+                item: ja:word:賛成:さんせい
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: が
+                base: が
+                reading: が
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I feel as if spring has come.
+          answer:
+            text: 春が来たような気がする。
+            tiles:
+              - surface: 春
+                base: 春
+                reading: はる
+                item: ja:word:春:はる
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来た
+                base: 来る
+                reading: きた
+                item: ja:word:来る:くる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: が
+                base: が
+                reading: が
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n2:long-time-no-see:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:おかけください:おかけください
+      - ja:word:かしこまりました:かしこまりました
+      - ja:word:おまちどおさま:おまちどおさま
+      - ja:word:おだいじに:おだいじに
+      - ja:word:おさきに:おさきに
+      - ja:word:おきのどくに:おきのどくに
+      - ja:word:どうぞよろしく:どうぞよろしく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おそらく
+              match: probably
+              item: ja:word:おそらく:おそらく
+            - term: まさに
+              match: exactly
+              item: ja:word:まさに:まさに
+            - term: 実に
+              match: truly
+              item: ja:word:実に:じつに
+            - term: 実は
+              match: to tell the truth
+              item: ja:word:実は:じつは
+            - term: やや
+              match: a little
+              item: ja:word:やや:やや
+  - key: ja-en:n2:long-time-no-see:kanji-1
+    type: kanji
+    title: Kanji 協 輪 宇 黄 机
+    status: published
+    items:
+      - ja:kanji:協
+      - ja:kanji:輪
+      - ja:kanji:宇
+      - ja:kanji:黄
+      - ja:kanji:机
+  - key: ja-en:n2:long-time-no-see:tashika
+    type: grammar
+    title: 'If I remember rightly: たしか'
+    status: published
+    items:
+      - ja:grammar:tashika
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If I remember rightly, the meeting is on Monday.”?
+          options:
+            - text: 会議は月曜日のたしかです。
+            - text: 会議はたしかの月曜日です。
+            - text: 会議はたしかを月曜日です。
+            - text: 会議はたしか月曜日です。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If I remember rightly, they are from this town.”?
+          options:
+            - text: 彼はこの町の出身にたしかだ。
+            - text: 彼はたしかこの町の出身だ。
+            - text: 彼はたしかでこの町の出身だ。
+            - text: 彼はこの町がたしかの出身だ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「たしか、かばんに入れたと思う。」mean?
+          options:
+            - text: I am going to put it in my bag.
+            - text: I think I put it in my bag, if I remember rightly.
+            - text: I am sure that it is not in my bag.
+            - text: Please check your bag.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「あの人の名前は、たしか山田さんだ。」mean?
+          options:
+            - text: That person is certainly not Yamada.
+            - text: I must ask Yamada that person's name.
+            - text: That person's name is Yamada, if I remember rightly.
+            - text: Yamada knows that person's name.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「たしか昨年の夏でした。」mean?
+          options:
+            - text: It was certainly not last summer.
+            - text: It will be next summer.
+            - text: It was hot last summer.
+            - text: It was last summer, I believe.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: How sure is someone who says たしか?
+          options:
+            - text: Completely sure, with proof.
+            - text: Fairly sure, but it comes from memory.
+            - text: Not sure at all; it is a wild guess.
+            - text: They do not remember anything.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one says that something is certain?
+          options:
+            - text: 確かに見た。
+            - text: たしか見た。
+            - text: 見たような気がする。
+            - text: 見たかもしれない。
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: For which of these can you not use たしか?
+          options:
+            - text: The day of a past party
+            - text: The price that you paid
+            - text: Someone's family name
+            - text: Your plan to do something tomorrow
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Someone asks when the library closes. You remember that it is seven. What do you say?
+          options:
+            - text: 七時に閉めてね。
+            - text: たしか七時だよ。
+            - text: 七時はいやだよ。
+            - text: 七時までに来てね。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which phrase often comes at the end of a sentence with たしか?
+          options:
+            - text: てください
+            - text: ましょう
+            - text: と思う
+            - text: たい
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If I remember rightly, it cost three thousand yen.
+          before: それは
+          after: 三千円だった。
+          accept:
+            - text: たしか
+            - text: 確か
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I believe that they have two children.
+          before: 彼女には
+          after: 子供が二人いる。
+          accept:
+            - text: たしか
+            - text: 確か
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If I remember rightly, today is their birthday. (use 誕生日)
+          before: 今日はたしか彼の
+          after: だ。
+          accept:
+            - text: 誕生日
+            - text: たんじょうび
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I believe that I met them the other day.
+          before: ''
+          after: こないだ会ったと思う。
+          accept:
+            - text: たしか
+            - text: 確か
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If I remember rightly, it was a Sunday. (use 日曜日)
+          before: あれはたしか
+          after: だった。
+          accept:
+            - text: 日曜日
+            - text: にちようび
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I think that I closed it, if I remember rightly. (use 閉める)
+          before: たしか窓は
+          after: と思う。
+          accept:
+            - text: 閉めた
+            - text: しめた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If I remember rightly, the key is on the desk. (use かぎ)
+          before: たしか、
+          after: は机の上にある。
+          accept:
+            - text: かぎ
+            - text: 鍵
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If I remember rightly, it was in this town.
+          before: たしかこの
+          after: だった。
+          accept:
+            - text: 町
+            - text: まち
+            - text: 街
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I believe that the test is next week.
+          answer:
+            text: 試験はたしか来週だ。
+            tiles:
+              - surface: 試験
+                base: 試験
+                reading: しけん
+                item: ja:word:試験:しけん
+              - surface: は
+                base: は
+                reading: は
+              - surface: たしか
+                base: たしか
+                reading: たしか
+                item: ja:word:確か:たしか
+              - surface: 来週
+                base: 来週
+                reading: らいしゅう
+                item: ja:word:来週:らいしゅう
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If I remember rightly, they are a doctor.
+          answer:
+            text: 彼はたしか医者だ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: たしか
+                base: たしか
+                reading: たしか
+                item: ja:word:確か:たしか
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I believe that we met last year.
+          answer:
+            text: たしか昨年会いました。
+            tiles:
+              - surface: たしか
+                base: たしか
+                reading: たしか
+                item: ja:word:確か:たしか
+              - surface: 昨年
+                base: 昨年
+                reading: さくねん
+                item: ja:word:昨年:さくねん
+              - surface: 会いました
+                base: 会う
+                reading: あいました
+                item: ja:word:会う:あう
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If I remember rightly, the shop is near the station.
+          answer:
+            text: 店はたしか駅の近くだ。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: たしか
+                base: たしか
+                reading: たしか
+                item: ja:word:確か:たしか
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: の
+                base: の
+                reading: の
+              - surface: 近く
+                base: 近く
+                reading: ちかく
+                item: ja:word:近く:ちかく
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I believe that it was a Friday.
+          answer:
+            text: たしか金曜日だった。
+            tiles:
+              - surface: たしか
+                base: たしか
+                reading: たしか
+                item: ja:word:確か:たしか
+              - surface: 金曜日
+                base: 金曜日
+                reading: きんようび
+                item: ja:word:金曜日:きんようび
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n2:long-time-no-see:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:long-time-no-see:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 振る
+              match: to wave, shake
+              item: ja:word:振る:ふる
+            - term: 経つ
+              match: to pass (time)
+              item: ja:word:経つ:たつ
+            - term: 一生
+              match: whole life
+              item: ja:word:一生:いっしょう
+            - term: 浮かぶ
+              match: to float
+              item: ja:word:浮かぶ:うかぶ
+            - term: 方々
+              match: people (polite)
+              item: ja:word:方々:かたがた
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You go into a friend's house. What do you say?
+          options:
+            - text: おじゃまします。
+            - text: お帰り。
+            - text: おだいじに。
+            - text: いってらっしゃい。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Your friend has a cold. What do you say when you leave?
+          options:
+            - text: おはよう。
+            - text: お帰り。
+            - text: かしこまりました。
+            - text: おだいじに。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: A customer orders tea. What does the waiter say?
+          options:
+            - text: いってまいります。
+            - text: おだいじに。
+            - text: かしこまりました。
+            - text: お帰り。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone in your family goes out. What do you say to them?
+          options:
+            - text: おじゃまします。
+            - text: お帰り。
+            - text: はじめまして。
+            - text: いってらっしゃい。
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物音
+              match: sound, noise
+              item: ja:word:物音:ものおと
+            - term: 叶う
+              match: to come true (wish)
+              item: ja:word:叶う:かなう
+            - term: 真実
+              match: truth
+              item: ja:word:真実:しんじつ
+            - term: 本気
+              match: seriousness
+              item: ja:word:本気:ほんき
+            - term: 信用
+              match: trust, credit
+              item: ja:word:信用:しんよう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a feeling that I have seen it.
+          before: 見たことがあるような
+          after: 。
+          accept:
+            - text: 気がする
+            - text: 気がします
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If I remember rightly, it is Tuesday.
+          before: ''
+          after: 火曜日だ。
+          accept:
+            - text: たしか
+            - text: 確か
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I met the teacher the other day.
+          before: ''
+          after: 先生に会いました。
+          accept:
+            - text: こないだ
+            - text: この間
+            - text: このあいだ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 信頼
+              match: reliance, trust
+              item: ja:word:信頼:しんらい
+            - term: 記入
+              match: filling in
+              item: ja:word:記入:きにゅう
+            - term: 署名
+              match: signature
+              item: ja:word:署名:しょめい
+            - term: 書類
+              match: documents
+              item: ja:word:書類:しょるい
+            - term: 氏
+              match: Mr., Ms. (formal)
+              item: ja:word:氏:し
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have a feeling that it will be fine tomorrow.
+          answer:
+            text: 明日は晴れるような気がする。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: は
+                base: は
+                reading: は
+              - surface: 晴れる
+                base: 晴れる
+                reading: はれる
+                item: ja:word:晴れる:はれる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: 気
+                base: 気
+                reading: き
+                item: ja:word:気:き
+              - surface: が
+                base: が
+                reading: が
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I believe that it was last year.
+          answer:
+            text: たしか昨年だった。
+            tiles:
+              - surface: たしか
+                base: たしか
+                reading: たしか
+                item: ja:word:確か:たしか
+              - surface: 昨年
+                base: 昨年
+                reading: さくねん
+                item: ja:word:昨年:さくねん
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “nice to meet you”?
+          answerLanguage: target
+          accept:
+            - text: はじめまして
+            - text: 初めまして

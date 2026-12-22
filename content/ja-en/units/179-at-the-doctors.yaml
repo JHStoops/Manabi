@@ -1,0 +1,1494 @@
+# N2 unit 7 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:at-the-doctors
+section: ja-en:n2-1
+title: At the doctor's
+status: published
+lessons:
+  - key: ja-en:n2:at-the-doctors:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:内科:ないか
+      - ja:word:外科:げか
+      - ja:word:診断:しんだん
+      - ja:word:診る:みる
+      - ja:word:治す:なおす
+      - ja:word:吐き気:はきけ
+      - ja:word:めまい:めまい
+      - ja:word:消毒:しょうどく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 先祖
+              match: ancestor, forefather
+              item: ja:word:先祖:せんぞ
+            - term: 祖先
+              match: ancestor (of a people or species)
+              item: ja:word:祖先:そせん
+            - term: 子孫
+              match: descendant
+              item: ja:word:子孫:しそん
+            - term: 親類
+              match: relative
+              item: ja:word:親類:しんるい
+            - term: 父母
+              match: father and mother
+              item: ja:word:父母:ふぼ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 名字
+              match: family name
+              item: ja:word:名字:みょうじ
+            - term: 姓
+              match: surname
+              item: ja:word:姓:せい
+            - term: 氏名
+              match: full name
+              item: ja:word:氏名:しめい
+            - term: 年下
+              match: younger
+              item: ja:word:年下:としした
+            - term: 彼氏
+              match: boyfriend
+              item: ja:word:彼氏:かれし
+  - key: ja-en:n2:at-the-doctors:te-made
+    type: grammar
+    title: 'Going so far as to: てまで'
+    status: published
+    items:
+      - ja:grammar:te-made
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not want to buy it if I have to borrow money.”?
+          options:
+            - text: お金を借りてまで買いたくない。
+            - text: お金を借りるてまで買いたくない。
+            - text: お金を借りまで買いたくない。
+            - text: お金を借りたまで買いたくない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They went so far as to lie to get a day off.”?
+          options:
+            - text: 彼はうそをつきまで休んだ。
+            - text: 彼はうそをついてまで休んだ。
+            - text: 彼はうそをつかなくまで休んだ。
+            - text: 彼はうそをつくのまで休んだ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no need to lose sleep over it.”?
+          options:
+            - text: 寝なくまですることはない。
+            - text: 寝ないでまですることはない。
+            - text: 寝るまですることはない。
+            - text: 寝たまですることはない。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「体を壊してまで働く必要はない。」mean?
+          options:
+            - text: You do not need to work so hard that you ruin your health.
+            - text: You must work until you are ill.
+            - text: You cannot work, because you are ill.
+            - text: You do not need to stop working.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「友達とけんかしてまで、それが欲しい？」mean?
+          options:
+            - text: Did you fight because your friend wants it?
+            - text: Do you want it so much that you would fight with your friend?
+            - text: Do you want your friend to fight?
+            - text: Will you want it until you fight?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「彼女は会社を辞めてまで留学した。」mean?
+          options:
+            - text: She even quit her job to study abroad.
+            - text: She studied abroad until she quit her job.
+            - text: She quit studying to get a job.
+            - text: She did not quit her job to study abroad.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How does the speaker see the action before てまで?
+          options:
+            - text: as something easy
+            - text: as something extreme
+            - text: as something usual
+            - text: as something that did not happen
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What often comes after てまで?
+          options:
+            - text: てください
+            - text: ましょう
+            - text: つもりだった
+            - text: たくない or 必要はない
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is only about time?
+          options:
+            - text: 朝まで寝た。
+            - text: 借金をしてまで買った。
+            - text: うそをついてまで休んだ。
+            - text: けがをしてまで続けた。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend waits five hours for cake. You would not do that. What do you say?
+          options:
+            - text: 五時間も並ぶまで食べたい。
+            - text: 五時間も並んだから食べたい。
+            - text: 五時間も並べば食べられる。
+            - text: 五時間も並んでまで食べたくない。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They went so far as to borrow money to buy a car. (use 借りる)
+          before: 彼はお金を
+          after: まで車を買った。
+          accept:
+            - text: 借りて
+            - text: かりて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I do not want to win if I must do something bad. (use する)
+          before: 悪いことを
+          after: まで勝ちたくない。
+          accept:
+            - text: して
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They even sold their house to help me. (use 売る)
+          before: 彼は家を
+          after: まで私を助けてくれた。
+          accept:
+            - text: 売って
+            - text: うって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There is no need to skip work to come. (use 休む)
+          before: 仕事を
+          after: まで来ることはない。
+          accept:
+            - text: 休んで
+            - text: やすんで
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not want to go if I must stand in line.
+          before: 並んで
+          after: 行きたくない。
+          accept:
+            - text: まで
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They even quit school to do music. (use やめる)
+          before: 学校を
+          after: まで音楽をやっている。
+          accept:
+            - text: やめて
+            - text: 辞めて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I do not want to be thin if I cannot eat. (use 我慢する)
+          before: 食べるのを
+          after: までやせたくない。
+          accept:
+            - text: 我慢して
+            - text: がまんして
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They broke the rules to do it. (use 破る)
+          before: 規則を
+          after: までそれをした。
+          accept:
+            - text: 破って
+            - text: やぶって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not want to be rich if I must lie.
+          answer:
+            text: うそをついてまで金持ちになりたくない。
+            tiles:
+              - surface: うそ
+                base: うそ
+                reading: うそ
+                item: ja:word:嘘:うそ
+              - surface: を
+                base: を
+                reading: を
+              - surface: ついて
+                base: つく
+                reading: ついて
+                item: ja:word:着く:つく
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 金持ち
+                base: 金持ち
+                reading: かねもち
+                item: ja:word:金持ち:かねもち
+              - surface: に
+                base: に
+                reading: に
+              - surface: なりたくない
+                base: なる
+                reading: なりたくない
+                item: ja:word:なる:なる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: They even got up at four to study.
+          answer:
+            text: 彼は四時に起きてまで勉強した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 四時
+                base: 四時
+                reading: よんじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 起きて
+                base: 起きる
+                reading: おきて
+                item: ja:word:起きる:おきる
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 勉強した
+                base: 勉強する
+                reading: べんきょうした
+                item: ja:word:勉強:べんきょう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There is no need to hurt yourself for it.
+          answer:
+            text: けがをしてまでやる必要はない。
+            tiles:
+              - surface: けが
+                base: けが
+                reading: けが
+                item: ja:word:怪我:けが
+              - surface: を
+                base: を
+                reading: を
+              - surface: して
+                base: する
+                reading: して
+                item: ja:word:する:する
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: やる
+                base: やる
+                reading: やる
+                item: ja:word:やる:やる
+              - surface: 必要
+                base: 必要
+                reading: ひつよう
+                item: ja:word:必要:ひつよう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not want to eat it if I must wait.
+          answer:
+            text: 待ってまで食べたくない。
+            tiles:
+              - surface: 待って
+                base: 待つ
+                reading: まって
+                item: ja:word:待つ:まつ
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 食べたくない
+                base: 食べる
+                reading: たべたくない
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They even spent their savings to travel.
+          answer:
+            text: 彼は貯金を使ってまで旅行した。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 貯金
+                base: 貯金
+                reading: ちょきん
+                item: ja:word:貯金:ちょきん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 使って
+                base: 使う
+                reading: つかって
+                item: ja:word:使う:つかう
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 旅行した
+                base: 旅行する
+                reading: りょこうした
+                item: ja:word:旅行:りょこう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:at-the-doctors:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:かゆい:かゆい
+      - ja:word:しびれる:しびれる
+      - ja:word:やけど:やけど
+      - ja:word:しゃっくり:しゃっくり
+      - ja:word:くしゃみ:くしゃみ
+      - ja:word:あくび:あくび
+      - ja:word:重体:じゅうたい
+      - ja:word:不潔:ふけつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夫妻
+              match: Mr. and Mrs., married couple
+              item: ja:word:夫妻:ふさい
+            - term: 女房
+              match: (my) wife
+              item: ja:word:女房:にょうぼう
+            - term: 送別
+              match: farewell, send-off
+              item: ja:word:送別:そうべつ
+            - term: 長男
+              match: eldest son
+              item: ja:word:長男:ちょうなん
+            - term: 長女
+              match: eldest daughter
+              item: ja:word:長女:ちょうじょ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生年月日
+              match: date of birth
+              item: ja:word:生年月日:せいねんがっぴ
+            - term: 女の人
+              match: woman
+              item: ja:word:女の人:おんなのひと
+            - term: ご無沙汰
+              match: not being in touch for a while
+              item: ja:word:ご無沙汰:ごぶさた
+            - term: はじめまして
+              match: nice to meet you
+              item: ja:word:はじめまして:はじめまして
+            - term: こんばんは
+              match: good evening
+              item: ja:word:こんばんは:こんばんは
+  - key: ja-en:n2:at-the-doctors:te-kara-de-nai-to
+    type: grammar
+    title: 'Not until: てからでないと'
+    status: published
+    items:
+      - ja:grammar:te-kara-de-nai-to
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot go home until the work is finished.”?
+          options:
+            - text: 仕事が終わるからでないと帰れない。
+            - text: 仕事が終わったでないと帰れない。
+            - text: 仕事が終わりからないと帰れない。
+            - text: 仕事が終わってからでないと帰れない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You cannot go in until you have taken off your shoes.”?
+          options:
+            - text: 靴を脱ぐのでないと入れません。
+            - text: 靴を脱いでからでないと入れません。
+            - text: 靴を脱いでと入れません。
+            - text: 靴を脱ぎでないと入れません。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「親に聞いてからでないと決められない。」mean?
+          options:
+            - text: I can decide without asking my parents.
+            - text: I decided and then asked my parents.
+            - text: I cannot decide until I have asked my parents.
+            - text: My parents cannot decide.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「消毒してからでないと危ないです。」mean?
+          options:
+            - text: It is dangerous to disinfect it.
+            - text: It is dangerous unless you disinfect it first.
+            - text: It is safe without disinfecting it.
+            - text: It was disinfected, so it is dangerous.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「十八歳になってからでないと、免許は取れない。」mean?
+          options:
+            - text: You can get a license before you are eighteen.
+            - text: You lose your license at eighteen.
+            - text: You must get a license at eighteen.
+            - text: You cannot get a license until you are eighteen.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What must happen first in「見てからでないと買わない」?
+          options:
+            - text: You see it.
+            - text: You buy it.
+            - text: You sell it.
+            - text: You take it home.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What comes after てからでないと, as a rule?
+          options:
+            - text: something that is already finished
+            - text: something that cannot be done
+            - text: an invitation
+            - text: thanks
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means the same as 見てからでないと?
+          options:
+            - text: 見ないうちに
+            - text: 見てからでなければ
+            - text: 見たとたん
+            - text: 見ながら
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one can you use for “first eat, then go”, with no “cannot”?
+          options:
+            - text: 食べてから行く。
+            - text: 食べてからでないと行けない。
+            - text: 食べなければ行けない。
+            - text: 食べてからでなければ行けない。
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A child wants to play. You want the homework done first. What do you say?
+          options:
+            - text: 遊んでからでないと、宿題はできないよ。
+            - text: 宿題をしなくても、遊べるよ。
+            - text: 遊びながら宿題をしてね。
+            - text: 宿題をしてからでないと、遊べないよ。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot answer until I have looked into it. (use 調べる)
+          before: ''
+          after: からでないと答えられない。
+          accept:
+            - text: 調べて
+            - text: しらべて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You cannot take this medicine until you have eaten. (use 食べる)
+          before: 何か
+          after: からでないと、この薬は飲めません。
+          accept:
+            - text: 食べて
+            - text: たべて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I cannot say yes until I have seen it.
+          before: 見てから
+          after: 、いいと言えません。
+          accept:
+            - text: でないと
+            - text: でなければ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You cannot use it until you have paid. (use 払う)
+          before: お金を
+          after: からでないと使えません。
+          accept:
+            - text: 払って
+            - text: はらって
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I cannot sleep until I have taken a bath. (use 入る)
+          before: お風呂に
+          after: からでないと眠れない。
+          accept:
+            - text: 入って
+            - text: はいって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We cannot start until everyone has come. (use 来る)
+          before: みんなが
+          after: からでないと始められない。
+          accept:
+            - text: 来て
+            - text: きて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You cannot go out until you are well. (use 治る)
+          before: 病気が
+          after: からでないと出かけられない。
+          accept:
+            - text: 治って
+            - text: なおって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I cannot tell you until tomorrow.
+          before: 明日になってからでない
+          after: 話せません。
+          accept:
+            - text: と
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cannot buy it until I have asked the price.
+          answer:
+            text: ねだんを聞いてからでないと買えない。
+            tiles:
+              - surface: ね
+                base: ね
+                reading: ね
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞いて
+                base: 聞く
+                reading: きいて
+                item: ja:word:聞く:きく
+              - surface: から
+                base: から
+                reading: から
+              - surface: でない
+                base: だ
+                reading: でない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 買えない
+                base: 買える
+                reading: かえない
+                item: ja:word:買う:かう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You cannot go home until you have cleaned up.
+          answer:
+            text: 掃除してからでないと帰れない。
+            tiles:
+              - surface: 掃除して
+                base: 掃除する
+                reading: そうじして
+                item: ja:word:掃除:そうじ
+              - surface: から
+                base: から
+                reading: から
+              - surface: でない
+                base: だ
+                reading: でない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 帰れない
+                base: 帰れる
+                reading: かえれない
+                item: ja:word:帰る:かえる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I cannot drink it until it is cold.
+          answer:
+            text: 冷たくなってからでないと飲めない。
+            tiles:
+              - surface: 冷たく
+                base: 冷たい
+                reading: つめたく
+                item: ja:word:冷たい:つめたい
+              - surface: なって
+                base: なる
+                reading: なって
+                item: ja:word:なる:なる
+              - surface: から
+                base: から
+                reading: から
+              - surface: でない
+                base: だ
+                reading: でない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 飲めない
+                base: 飲める
+                reading: のめない
+                item: ja:word:飲む:のむ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot understand it until I have read it.
+          answer:
+            text: 読んでからでないと分からない。
+            tiles:
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: から
+                base: から
+                reading: から
+              - surface: でない
+                base: だ
+                reading: でない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 分からない
+                base: 分かる
+                reading: わからない
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I cannot go out until it gets light.
+          answer:
+            text: 明るくなってからでないと出かけられない。
+            tiles:
+              - surface: 明るく
+                base: 明るい
+                reading: あかるく
+                item: ja:word:明るい:あかるい
+              - surface: なって
+                base: なる
+                reading: なって
+                item: ja:word:なる:なる
+              - surface: から
+                base: から
+                reading: から
+              - surface: でない
+                base: だ
+                reading: でない
+              - surface: と
+                base: と
+                reading: と
+              - surface: 出かけられない
+                base: 出かける
+                reading: でかけられない
+                item: ja:word:出かける:でかける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:at-the-doctors:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:包帯:ほうたい
+      - ja:word:薬品:やくひん
+      - ja:word:薬局:やっきょく
+      - ja:word:看病:かんびょう
+      - ja:word:輸血:ゆけつ
+      - ja:word:伝染:でんせん
+      - ja:word:救急車:きゅうきゅうしゃ
+      - ja:word:湿る:しめる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 末っ子
+              match: youngest child
+              item: ja:word:末っ子:すえっこ
+            - term: 姪
+              match: niece
+              item: ja:word:姪:めい
+            - term: 坊や
+              match: little boy
+              item: ja:word:坊や:ぼうや
+            - term: 坊っちゃん
+              match: (someone's) son
+              item: ja:word:坊っちゃん:ぼっちゃん
+            - term: 花嫁
+              match: bride
+              item: ja:word:花嫁:はなよめ
+  - key: ja-en:n2:at-the-doctors:kanji-1
+    type: kanji
+    title: Kanji 湿 輸 帯 包 毒
+    status: published
+    items:
+      - ja:kanji:湿
+      - ja:kanji:輸
+      - ja:kanji:帯
+      - ja:kanji:包
+      - ja:kanji:毒
+  - key: ja-en:n2:at-the-doctors:seika
+    type: grammar
+    title: 'Perhaps because of: せいか'
+    status: published
+    items:
+      - ja:grammar:seika
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Perhaps because of the heat, I cannot sleep.”?
+          options:
+            - text: 暑さのせいか、眠れない。
+            - text: 暑さがせいか、眠れない。
+            - text: 暑さをせいか、眠れない。
+            - text: 暑さとせいか、眠れない。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Perhaps because I am tired, I have a headache.”?
+          options:
+            - text: 疲れているせいか、頭が痛い。
+            - text: 疲れていてせいか、頭が痛い。
+            - text: 疲れのでせいか、頭が痛い。
+            - text: 疲れをせいか、頭が痛い。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It may be my imagination, but they look pale.”?
+          options:
+            - text: 気がせいか、彼は顔が青い。
+            - text: 気をせいで、彼は顔が青い。
+            - text: 気のせいか、彼は顔が青い。
+            - text: 気にせいか、彼は顔が青い。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「年のせいか、忘れ物が多くなった。」mean?
+          options:
+            - text: I forgot how old I am.
+            - text: Perhaps because of my age, I forget things more.
+            - text: I forgot the year.
+            - text: I am too young to forget things.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「風邪のせいか、味が分からない。」mean?
+          options:
+            - text: Perhaps because of my cold, I cannot taste anything.
+            - text: I do not know if I have a cold.
+            - text: I caught a cold because of bad food.
+            - text: It tastes bad because it is cold.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「薬を飲んだせいか、眠くなってきた。」mean?
+          options:
+            - text: I took medicine because I was sleepy.
+            - text: I am getting sleepy, perhaps because I took some medicine.
+            - text: I must take medicine before I sleep.
+            - text: The medicine did not make me sleepy.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How is せいか different from せいで?
+          options:
+            - text: With せいか, the result is always good.
+            - text: With せいか, you are quite sure of the cause.
+            - text: With せいか, you are not sure of the cause.
+            - text: They mean exactly the same.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between a noun and せいか?
+          options:
+            - text: の
+            - text: な
+            - text: だ
+            - text: に
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What comes between a な-adjective, as in 静か, and せいか?
+          options:
+            - text: の
+            - text: だ
+            - text: な
+            - text: に
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You did not sleep and now you feel dizzy, but you are not sure why. What do you say?
+          options:
+            - text: 寝なかったおかげで、めまいがする。
+            - text: 寝なかったのに、めまいがする。
+            - text: 寝なかったせいか、めまいがする。
+            - text: 寝なければ、めまいがしない。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Perhaps because of the rain, there are few customers. (use 雨)
+          before: ''
+          after: せいか、お客さんが少ない。
+          accept:
+            - text: 雨の
+            - text: あめの
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Perhaps because I ate too much, my stomach hurts. (use 食べすぎる)
+          before: ''
+          after: せいか、おなかが痛い。
+          accept:
+            - text: 食べすぎた
+            - text: 食べ過ぎた
+            - text: たべすぎた
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Perhaps because of worry, I have no appetite.
+          before: 心配の
+          after: 、食欲がない。
+          accept:
+            - text: せいか
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Perhaps because it is Sunday, the road is empty. (use 日曜日)
+          before: ''
+          after: せいか、道がすいている。
+          accept:
+            - text: 日曜日の
+            - text: にちようびの
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Perhaps because it is quiet, I can study well.
+          before: 静か
+          after: せいか、よく勉強できる。
+          accept:
+            - text: な
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Perhaps because it is cold, my hands went numb. (use 寒い)
+          before: ''
+          after: せいか、手がしびれた。
+          accept:
+            - text: 寒い
+            - text: さむい
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Perhaps because it is new, it is hard to use. (use 新しい)
+          before: ''
+          after: せいか、使いにくい。
+          accept:
+            - text: 新しい
+            - text: あたらしい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Perhaps because I am nervous, my voice does not come out.
+          before: 緊張している
+          after: か、声が出ない。
+          accept:
+            - text: せい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Perhaps because of the wind, my eyes are itchy.
+          answer:
+            text: 風のせいか目がかゆい。
+            tiles:
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: の
+                base: の
+                reading: の
+              - surface: せい
+                base: せい
+                reading: せい
+                item: ja:word:背:せい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 目
+                base: 目
+                reading: め
+                item: ja:word:目:め
+              - surface: が
+                base: が
+                reading: が
+              - surface: かゆい
+                base: かゆい
+                reading: かゆい
+                item: ja:word:かゆい:かゆい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Perhaps because I did not sleep, I feel sick.
+          answer:
+            text: 寝なかったせいか吐き気がする。
+            tiles:
+              - surface: 寝なかった
+                base: 寝る
+                reading: ねなかった
+                item: ja:word:寝る:ねる
+              - surface: せい
+                base: せい
+                reading: せい
+                item: ja:word:背:せい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 吐き気
+                base: 吐き気
+                reading: はきけ
+                item: ja:word:吐き気:はきけ
+              - surface: が
+                base: が
+                reading: が
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Perhaps because I got older, I tire easily.
+          answer:
+            text: 年をとったせいか疲れやすい。
+            tiles:
+              - surface: 年
+                base: 年
+                reading: とし
+                item: ja:word:年:とし
+              - surface: を
+                base: を
+                reading: を
+              - surface: とった
+                base: とる
+                reading: とった
+                item: ja:word:取る:とる
+              - surface: せい
+                base: せい
+                reading: せい
+                item: ja:word:背:せい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 疲れ
+                base: 疲れる
+                reading: つかれ
+                item: ja:word:疲れる:つかれる
+              - surface: やすい
+                base: やすい
+                reading: やすい
+                item: ja:word:安い:やすい
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Perhaps because of the medicine, I am sleepy.
+          answer:
+            text: 薬のせいか眠い。
+            tiles:
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: の
+                base: の
+                reading: の
+              - surface: せい
+                base: せい
+                reading: せい
+                item: ja:word:背:せい
+              - surface: か
+                base: か
+                reading: か
+              - surface: 眠い
+                base: 眠い
+                reading: ねむい
+                item: ja:word:眠い:ねむい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Perhaps because it is dark, I cannot see well.
+          answer:
+            text: 暗いせいかよく見えない。
+            tiles:
+              - surface: 暗い
+                base: 暗い
+                reading: くらい
+                item: ja:word:暗い:くらい
+              - surface: せい
+                base: せい
+                reading: せい
+                item: ja:word:背:せい
+              - surface: か
+                base: か
+                reading: か
+              - surface: よく
+                base: よく
+                reading: よく
+                item: ja:word:よく:よく
+              - surface: 見えない
+                base: 見える
+                reading: みえない
+                item: ja:word:見える:みえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:at-the-doctors:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:at-the-doctors:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手首
+              match: wrist
+              item: ja:word:手首:てくび
+            - term: 親指
+              match: thumb
+              item: ja:word:親指:おやゆび
+            - term: 人差指
+              match: index finger
+              item: ja:word:人差指:ひとさしゆび
+            - term: 中指
+              match: middle finger
+              item: ja:word:中指:なかゆび
+            - term: 薬指
+              match: ring finger
+              item: ja:word:薬指:くすりゆび
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You broke your leg. Where do you go?
+          options:
+            - text: 内科
+            - text: 薬局
+            - text: 外科
+            - text: 救急車
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you call when someone is in danger?
+          options:
+            - text: 薬品
+            - text: 包帯
+            - text: 救急車
+            - text: 輸血
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 小指
+              match: little finger
+              item: ja:word:小指:こゆび
+            - term: 爪
+              match: nail, claw
+              item: ja:word:爪:つめ
+            - term: 塊
+              match: lump
+              item: ja:word:塊:かたまり
+            - term: 皮膚
+              match: skin
+              item: ja:word:皮膚:ひふ
+            - term: へそ
+              match: belly button
+              item: ja:word:へそ:へそ
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My back is itchy.
+          before: 背中が
+          after: 。
+          accept:
+            - text: かゆい
+            - text: 痒い
+            - text: かゆいです
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I put a bandage on my arm.
+          before: 腕に
+          after: をした。
+          accept:
+            - text: 包帯
+            - text: ほうたい
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 脂
+              match: animal fat
+              item: ja:word:脂:あぶら
+            - term: 頭脳
+              match: brain, brains
+              item: ja:word:頭脳:ずのう
+            - term: 全身
+              match: whole body
+              item: ja:word:全身:ぜんしん
+            - term: 心身
+              match: mind and body
+              item: ja:word:心身:しんしん
+            - term: 血液
+              match: blood
+              item: ja:word:血液:けつえき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I cannot go home until I have seen the doctor.
+          before: 医者に診てもらってから
+          after: 帰れない。
+          accept:
+            - text: でないと
+            - text: でなければ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Perhaps because of my cold, I feel dizzy.
+          before: 風邪の
+          after: 、めまいがする。
+          accept:
+            - text: せいか
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中性
+              match: neutral
+              item: ja:word:中性:ちゅうせい
+            - term: 血圧
+              match: blood pressure
+              item: ja:word:血圧:けつあつ
+            - term: 消化
+              match: digestion
+              item: ja:word:消化:しょうか
+            - term: 水分
+              match: water, moisture
+              item: ja:word:水分:すいぶん
+            - term: 体操
+              match: gymnastics, exercises
+              item: ja:word:体操:たいそう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not want to buy it if I must borrow money.
+          before: お金を借りて
+          after: 買いたくない。
+          accept:
+            - text: まで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I nursed my mother all night.
+          answer:
+            text: 一晩中母を看病した。
+            tiles:
+              - surface: 一晩中
+                base: 一晩中
+                reading: いちばんちゅう
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: を
+                base: を
+                reading: を
+              - surface: 看病した
+                base: 看病する
+                reading: かんびょうした
+                item: ja:word:看病:かんびょう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 寿命
+              match: lifespan
+              item: ja:word:寿命:じゅみょう
+            - term: 視力
+              match: eyesight
+              item: ja:word:視力:しりょく
+            - term: 軟骨
+              match: cartilage
+              item: ja:word:軟骨:なんこつ
+            - term: おしゃれ
+              match: stylish
+              item: ja:word:おしゃれ:おしゃれ
+            - term: スマート
+              match: slim, smart
+              item: ja:word:スマート:スマート
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cannot stop sneezing.
+          answer:
+            text: くしゃみが止まらない。
+            tiles:
+              - surface: くしゃみ
+                base: くしゃみ
+                reading: くしゃみ
+                item: ja:word:くしゃみ:くしゃみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 止まらない
+                base: 止まる
+                reading: とまらない
+                item: ja:word:止まる:とまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “yawn”?
+          answerLanguage: target
+          accept:
+            - text: あくび
+            - text: 欠伸

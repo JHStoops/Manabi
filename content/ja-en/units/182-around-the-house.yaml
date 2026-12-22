@@ -1,0 +1,1106 @@
+# N2 unit 10 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:around-the-house
+section: ja-en:n2-1
+title: Around the house
+status: published
+lessons:
+  - key: ja-en:n2:around-the-house:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:たんす:たんす
+      - ja:word:戸棚:とだな
+      - ja:word:じゅうたん:じゅうたん
+      - ja:word:シーツ:シーツ
+      - ja:word:枕:まくら
+      - ja:word:座布団:ざぶとん
+      - ja:word:寝間着:ねまき
+      - ja:word:換気:かんき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: おしゃれ
+              match: stylish
+              item: ja:word:おしゃれ:おしゃれ
+            - term: スマート
+              match: slim, smart
+              item: ja:word:スマート:スマート
+            - term: 派手
+              match: showy
+              item: ja:word:派手:はで
+            - term: 地味
+              match: plain
+              item: ja:word:地味:じみ
+            - term: 下品
+              match: vulgar
+              item: ja:word:下品:げひん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: みっともない
+              match: shameful to see
+              item: ja:word:みっともない:みっともない
+            - term: 見かけ
+              match: outward appearance
+              item: ja:word:見かけ:みかけ
+            - term: 姿勢
+              match: posture
+              item: ja:word:姿勢:しせい
+            - term: 口紅
+              match: lipstick
+              item: ja:word:口紅:くちべに
+            - term: 香水
+              match: perfume
+              item: ja:word:香水:こうすい
+  - key: ja-en:n2:around-the-house:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ほうき:ほうき
+      - ja:word:バケツ:バケツ
+      - ja:word:雑巾:ぞうきん
+      - ja:word:清掃:せいそう
+      - ja:word:掃く:はく
+      - ja:word:拭く:ふく
+      - ja:word:洗濯機:せんたくき
+      - ja:word:飾り:かざり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 醜い
+              match: ugly
+              item: ja:word:醜い:みにくい
+            - term: 艶
+              match: shine, gloss
+              item: ja:word:艶:つや
+            - term: 青白い
+              match: pale
+              item: ja:word:青白い:あおじろい
+            - term: 白髪
+              match: gray hair
+              item: ja:word:白髪:しらが
+            - term: 瞳
+              match: pupil (of the eye)
+              item: ja:word:瞳:ひとみ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: モダン
+              match: modern
+              item: ja:word:モダン:モダン
+            - term: 素直
+              match: honest and gentle
+              item: ja:word:素直:すなお
+            - term: おとなしい
+              match: quiet, well-behaved
+              item: ja:word:おとなしい:おとなしい
+            - term: 朗らか
+              match: cheerful
+              item: ja:word:朗らか:ほがらか
+            - term: 頼もしい
+              match: reliable
+              item: ja:word:頼もしい:たのもしい
+  - key: ja-en:n2:around-the-house:sura
+    type: grammar
+    title: 'Even: すら'
+    status: published
+    items:
+      - ja:grammar:sura
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I could not even sleep.”?
+          options:
+            - text: 寝るすらことができなかった。
+            - text: 寝ることすらできなかった。
+            - text: 寝てすらことができなかった。
+            - text: 寝るのすらをできなかった。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They cannot even write their own name.”?
+          options:
+            - text: 彼は自分のすら名前書けない。
+            - text: 彼は自分の名前がすら書ける。
+            - text: 彼は自分の名前すら書けない。
+            - text: 彼は自分の名前すらが書けない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Even a professor could not solve it.”?
+          options:
+            - text: 教授ですら解けなかった。
+            - text: 教授がですら解けなかった。
+            - text: 教授をすら解けなかった。
+            - text: 教授のすら解けなかった。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「忙しくて、昼ご飯を食べる時間すらない。」mean?
+          options:
+            - text: I am busy, but I have time to eat lunch.
+            - text: I am not busy, so I eat lunch slowly.
+            - text: I eat lunch only when I am busy.
+            - text: I am so busy that I do not even have time to eat lunch.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼のことは、顔すら覚えていない。」mean?
+          options:
+            - text: I remember only their face.
+            - text: I remember everything but their face.
+            - text: I do not even remember their face.
+            - text: They do not remember my face.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「子供ですら知っている。」mean?
+          options:
+            - text: Only a child knows it.
+            - text: No child knows it.
+            - text: Even a child knows it.
+            - text: A child told me.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does すら mark?
+          options:
+            - text: the best example
+            - text: the person who does it
+            - text: an extreme example, so the rest is clear
+            - text: a reason
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which word has the same meaning and is less formal?
+          options:
+            - text: さえ
+            - text: だけ
+            - text: ばかり
+            - text: くらい
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What usually comes at the end of a sentence with すら?
+          options:
+            - text: a negative, such as ない
+            - text: an order
+            - text: an invitation
+            - text: a question
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You have no money at all, not even ten yen. What do you say?
+          options:
+            - text: 十円だけ持っている。
+            - text: 十円も持っている。
+            - text: 十円しか持っていない。
+            - text: 十円すら持っていない。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot even stand up. (use 立つ)
+          before: ''
+          after: ことすらできない。
+          accept:
+            - text: 立つ
+            - text: たつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They do not even say hello. (use あいさつ)
+          before: 彼は
+          after: すらしない。
+          accept:
+            - text: あいさつ
+            - text: 挨拶
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have not even told my family.
+          before: 家族に
+          after: 話していない。
+          accept:
+            - text: すら
+            - text: さえ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not even have water to drink. (use 水)
+          before: 飲む
+          after: すらない。
+          accept:
+            - text: 水
+            - text: みず
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Even the teacher made a mistake.
+          before: 先生で
+          after: 間違えた。
+          accept:
+            - text: すら
+            - text: さえ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot even read hiragana. (use ひらがな)
+          before: ''
+          after: すら読めない。
+          accept:
+            - text: ひらがな
+            - text: 平仮名
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I was so tired that I did not even take a bath. (use お風呂)
+          before: 疲れて、
+          after: にすら入らなかった。
+          accept:
+            - text: お風呂
+            - text: おふろ
+            - text: 風呂
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I do not even want to think about it. (use 考える)
+          before: それは
+          after: ことすらしたくない。
+          accept:
+            - text: 考える
+            - text: かんがえる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They cannot even use a broom.
+          answer:
+            text: 彼はほうきすら使えない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: ほうき
+                base: ほうき
+                reading: ほうき
+                item: ja:word:ほうき:ほうき
+              - surface: すら
+                base: すら
+                reading: すら
+              - surface: 使えない
+                base: 使える
+                reading: つかえない
+                item: ja:word:使う:つかう
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is not even a pillow in this room.
+          answer:
+            text: この部屋には枕すらない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 枕
+                base: 枕
+                reading: まくら
+                item: ja:word:枕:まくら
+              - surface: すら
+                base: すら
+                reading: すら
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I do not even know the reason.
+          answer:
+            text: 理由すら分からない。
+            tiles:
+              - surface: 理由
+                base: 理由
+                reading: りゆう
+                item: ja:word:理由:りゆう
+              - surface: すら
+                base: すら
+                reading: すら
+              - surface: 分からない
+                base: 分かる
+                reading: わからない
+                item: ja:word:分かる:わかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They did not even look at me.
+          answer:
+            text: 彼女は私を見ることすらしなかった。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見る
+                base: 見る
+                reading: みる
+                item: ja:word:見る:みる
+              - surface: こと
+                base: こと
+                reading: こと
+                item: ja:word:こと:こと
+              - surface: すら
+                base: すら
+                reading: すら
+              - surface: しなかった
+                base: する
+                reading: しなかった
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I cannot even buy bread.
+          answer:
+            text: パンすら買えない。
+            tiles:
+              - surface: パン
+                base: パン
+                reading: ぱん
+                item: ja:word:パン:パン
+              - surface: すら
+                base: すら
+                reading: すら
+              - surface: 買えない
+                base: 買える
+                reading: かえない
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n2:around-the-house:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:洗剤:せんざい
+      - ja:word:蛇口:じゃぐち
+      - ja:word:コンセント:コンセント
+      - ja:word:蛍光灯:けいこうとう
+      - ja:word:電球:でんきゅう
+      - ja:word:扇風機:せんぷうき
+      - ja:word:栓:せん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まぶた
+              match: eyelid
+              item: ja:word:まぶた:まぶた
+            - term: 唇
+              match: lip
+              item: ja:word:唇:くちびる
+            - term: 肘
+              match: elbow
+              item: ja:word:肘:ひじ
+            - term: 美容
+              match: beauty care
+              item: ja:word:美容:びよう
+            - term: 若々しい
+              match: youthful
+              item: ja:word:若々しい:わかわかしい
+  - key: ja-en:n2:around-the-house:kanji-1
+    type: kanji
+    title: Kanji 軍 換 布 掃 灯
+    status: published
+    items:
+      - ja:kanji:軍
+      - ja:kanji:換
+      - ja:kanji:布
+      - ja:kanji:掃
+      - ja:kanji:灯
+  - key: ja-en:n2:around-the-house:sae-mo
+    type: grammar
+    title: 'Even: さえも'
+    status: published
+    items:
+      - ja:grammar:sae-mo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Even my parents do not believe me.”?
+          options:
+            - text: 親をさえも私を信じてくれない。
+            - text: 親のさえも私を信じてくれない。
+            - text: 親さえをも私が信じてくれない。
+            - text: 親さえも私を信じてくれない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I forgot even my own birthday.”?
+          options:
+            - text: 自分のさえも誕生日忘れた。
+            - text: 自分さえもの誕生日忘れた。
+            - text: 自分の誕生日もさえ忘れた。
+            - text: 自分の誕生日さえも忘れた。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They did not tell even their best friend.”?
+          options:
+            - text: 親友のさえも話さなかった。
+            - text: 親友さえもに話さなかった。
+            - text: 親友がさえも話さなかった。
+            - text: 親友にさえも話さなかった。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「水さえも飲めなかった。」mean?
+          options:
+            - text: I could drink only water.
+            - text: I could not drink even water.
+            - text: I did not want water.
+            - text: I drank water as well.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼は歩くことさえもできない。」mean?
+          options:
+            - text: They cannot even walk.
+            - text: They can walk, but nothing else.
+            - text: They do not want to walk.
+            - text: They must not walk.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「冬さえも、ここは暖かい。」mean?
+          options:
+            - text: Here it is warm only in winter.
+            - text: It is not warm here in winter.
+            - text: Here it is warm even in winter.
+            - text: Winter is the only cold time here.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does も add to さえ?
+          options:
+            - text: It makes it a question.
+            - text: It makes it stronger.
+            - text: It makes it polite.
+            - text: It turns it into “only”.
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which さえ means “if only”, and is not “even”?
+          options:
+            - text: 時間さえもない。
+            - text: 時間さえあれば、行ける。
+            - text: 名前さえも知らない。
+            - text: 子供にさえもできる。
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one goes in the same place with the same meaning?
+          options:
+            - text: だけ
+            - text: しか
+            - text: すら
+            - text: ばかり
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend says that they cannot boil water. You are surprised. What do you say?
+          options:
+            - text: お湯しか沸かせないの？
+            - text: お湯だけ沸かせるの？
+            - text: お湯さえも沸かせないの？
+            - text: お湯まで沸かせるの？
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I do not know even their name. (use 名前)
+          before: ''
+          after: さえも知らない。
+          accept:
+            - text: 名前
+            - text: なまえ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even a small sound wakes me.
+          before: 小さな音
+          after: 目が覚める。
+          accept:
+            - text: にさえも
+            - text: でさえも
+            - text: さえも
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: They took even the light bulbs. (use 電球)
+          before: 彼は
+          after: さえも持っていった。
+          accept:
+            - text: 電球
+            - text: でんきゅう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Even the doctor does not know the cause.
+          before: 医者
+          after: 原因が分からない。
+          accept:
+            - text: さえも
+            - text: でさえも
+            - text: にさえも
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I cannot remember even yesterday's dinner. (use 晩ご飯)
+          before: 昨日の
+          after: さえも思い出せない。
+          accept:
+            - text: 晩ご飯
+            - text: ばんごはん
+            - text: 晩御飯
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I did not have even one friend. (use 一人)
+          before: 友達が
+          after: さえもいなかった。
+          accept:
+            - text: 一人
+            - text: ひとり
+            - text: １人
+            - text: 1人
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The noise can be heard even at night. (use 夜)
+          before: その音は
+          after: さえも聞こえる。
+          accept:
+            - text: 夜
+            - text: よる
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They could not even speak. (use 話す)
+          before: 彼女は
+          after: ことさえもできなかった。
+          accept:
+            - text: 話す
+            - text: はなす
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is not even an electric fan.
+          answer:
+            text: 扇風機さえもない。
+            tiles:
+              - surface: 扇風機
+                base: 扇風機
+                reading: せんぷうき
+                item: ja:word:扇風機:せんぷうき
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: も
+                base: も
+                reading: も
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I forgot even my address.
+          answer:
+            text: 住所さえも忘れてしまった。
+            tiles:
+              - surface: 住所
+                base: 住所
+                reading: じゅうしょ
+                item: ja:word:住所:じゅうしょ
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 忘れてしまった
+                base: 忘れる
+                reading: わすれてしまった
+                item: ja:word:忘れる:わすれる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even my friends laughed at me.
+          answer:
+            text: 友達さえも私を笑った。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 笑った
+                base: 笑う
+                reading: わらった
+                item: ja:word:笑う:わらう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They cannot even boil an egg.
+          answer:
+            text: 彼は卵さえも料理できない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 卵
+                base: 卵
+                reading: たまご
+                item: ja:word:卵:たまご
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: も
+                base: も
+                reading: も
+              - surface: 料理
+                base: 料理
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I did not have even a coat.
+          answer:
+            text: コートさえもなかった。
+            tiles:
+              - surface: コート
+                base: コート
+                reading: こーと
+                item: ja:word:コート:コート
+              - surface: さえ
+                base: さえ
+                reading: さえ
+              - surface: も
+                base: も
+                reading: も
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n2:around-the-house:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:around-the-house:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 家屋
+              match: house, building
+              item: ja:word:家屋:かおく
+            - term: 住居
+              match: dwelling
+              item: ja:word:住居:じゅうきょ
+            - term: マンション
+              match: apartment building
+              item: ja:word:マンション:マンション
+            - term: 団地
+              match: housing complex
+              item: ja:word:団地:だんち
+            - term: 別荘
+              match: vacation home
+              item: ja:word:別荘:べっそう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you use to sweep the floor?
+          options:
+            - text: 枕
+            - text: 電球
+            - text: ほうき
+            - text: 蛇口
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you plug a machine into?
+          options:
+            - text: コンセント
+            - text: たんす
+            - text: シーツ
+            - text: 雑巾
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貸家
+              match: house for rent
+              item: ja:word:貸家:かしや
+            - term: 家主
+              match: landlord
+              item: ja:word:家主:やぬし
+            - term: れんが
+              match: brick
+              item: ja:word:れんが:れんが
+            - term: 便所
+              match: toilet
+              item: ja:word:便所:べんじょ
+            - term: 座敷
+              match: tatami room
+              item: ja:word:座敷:ざしき
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「換気する」mean?
+          options:
+            - text: change the light bulb
+            - text: wipe the floor
+            - text: let fresh air into a room
+            - text: wash the clothes
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please wipe the table. (use 拭く)
+          before: テーブルを
+          after: ください。
+          accept:
+            - text: 拭いて
+            - text: ふいて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 床の間
+              match: alcove (in a tatami room)
+              item: ja:word:床の間:とこのま
+            - term: ふすま
+              match: sliding door (thick paper)
+              item: ja:word:ふすま:ふすま
+            - term: 障子
+              match: paper sliding screen
+              item: ja:word:障子:しょうじ
+            - term: 客間
+              match: guest room
+              item: ja:word:客間:きゃくま
+            - term: 雨戸
+              match: storm shutter
+              item: ja:word:雨戸:あまど
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I put the clothes in the washing machine.
+          before: 服を
+          after: に入れた。
+          accept:
+            - text: 洗濯機
+            - text: せんたくき
+            - text: せんたっき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I do not even have time to sleep.
+          before: 寝る時間
+          after: ない。
+          accept:
+            - text: すら
+            - text: さえ
+            - text: さえも
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 寮
+              match: dormitory
+              item: ja:word:寮:りょう
+            - term: ろうそく
+              match: candle
+              item: ja:word:ろうそく:ろうそく
+            - term: 瓦
+              match: roof tile
+              item: ja:word:瓦:かわら
+            - term: 垣根
+              match: hedge, fence
+              item: ja:word:垣根:かきね
+            - term: 屋外
+              match: outdoors
+              item: ja:word:屋外:おくがい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I forgot even my own name.
+          before: 自分の名前さえ
+          after: 忘れた。
+          accept:
+            - text: も
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please close the tap.
+          answer:
+            text: 蛇口を閉めてください。
+            tiles:
+              - surface: 蛇口
+                base: 蛇口
+                reading: じゃぐち
+                item: ja:word:蛇口:じゃぐち
+              - surface: を
+                base: を
+                reading: を
+              - surface: 閉めて
+                base: 閉める
+                reading: しめて
+                item: ja:word:閉める:しめる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 煙突
+              match: chimney
+              item: ja:word:煙突:えんとつ
+            - term: 裏口
+              match: back door
+              item: ja:word:裏口:うらぐち
+            - term: 物置
+              match: storeroom
+              item: ja:word:物置:ものおき
+            - term: 車庫
+              match: garage
+              item: ja:word:車庫:しゃこ
+            - term: 手洗い
+              match: hand washing, restroom
+              item: ja:word:手洗い:てあらい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I swept the garden with a broom.
+          answer:
+            text: ほうきで庭を掃いた。
+            tiles:
+              - surface: ほうき
+                base: ほうき
+                reading: ほうき
+                item: ja:word:ほうき:ほうき
+              - surface: で
+                base: で
+                reading: で
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掃いた
+                base: 掃く
+                reading: はいた
+                item: ja:word:掃く:はく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “bucket”?
+          answerLanguage: target
+          accept:
+            - text: バケツ
