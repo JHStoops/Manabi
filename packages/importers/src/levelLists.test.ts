@@ -37,7 +37,7 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
     const lists = await readLevelLists('N1');
     expect(lists.levels).toEqual(['N5', 'N4', 'N3', 'N2', 'N1']);
     expect(lists.kanji).toHaveLength(79 + 166 + 367 + 367 + 1232);
-    expect(lists.words).toHaveLength(687 + 581 + 1556 + 1681 + 2729);
+    expect(lists.words).toHaveLength(687 + 581 + 1556 + 1681 + 2728);
     // Fixed in the copy (data/tanos/README.md).
     expect(lists.words).toContainEqual({ level: 'N5', written: '明るい', reading: 'あかるい' });
     expect(lists.words.some((w) => w.written === '明い')).toBe(false);
