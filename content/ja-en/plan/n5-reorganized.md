@@ -21,7 +21,7 @@ Issue #449, with #398. Status: **draft, not approved**. No unit file changes unt
 
 - All 663 words, 79 kanji and 79 grammar points appear once.
 - No kanji comes before a word written with it.
-- Grammar points that depend on particular words or on another point come in the same unit as those or later (about 60 such rules, for example て ください after the て-form, いちばん after its word).
+- Grammar points that depend on particular words or on another point come in the same unit as those or later (about 100 such rules, for example て ください after the て-form, いちばん after its word).
 
 Not checked: the words inside existing exercise text. See step 3 below.
 
