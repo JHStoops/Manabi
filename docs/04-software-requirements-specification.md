@@ -153,7 +153,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-130 | Provide playable audio for every published word and curated example sentence | PR-50 | M3 |
 | FR-131 | Generate a clip through a free, self-hosted TTS provider the first time a word or sentence without a current clip is played, cache it on disk for later plays, and regenerate it when the text or reading changes; no manual recording and no bulk pre-generation job | PR-52 | M3 |
 | FR-132 | Let an author upload a recording that replaces a generated clip | PR-52 | M3 |
-| FR-133 | Offer playback at normal and 0.75 speed | PR-53 | M3 |
+| FR-133 | Offer playback at normal and half (0.5) speed | PR-53 | M3 |
 | FR-134 | Let a learner skip listening exercises for 15 minutes without penalty | PR-51 | M3 |
 | FR-135 | Fall back to a device speech voice for the course language when no clip can be served (none stored and none can be generated), and hide speaker buttons and skip listening exercises when the device has none | PR-52 | M1 |
 | FR-136 | Send the TTS engine the kana reading of a word or sentence, never its written form; a sentence's reading comes from its stored tiles | PR-52 | M3 |

@@ -32,14 +32,14 @@ export function SpeakerButton({ slow = false, what, owner, ...utterance }: Speak
       variant="secondary"
       type="button"
       aria-label={t(slow ? 'audio.playSlow' : 'audio.play', { what: t(`audio.what.${what}`) })}
-      onClick={() => void speak({ ...utterance, clip, rate: slow ? 0.75 : 1 })}
+      onClick={() => void speak({ ...utterance, clip, rate: slow ? 0.5 : 1 })}
     >
       {slow ? '🐢' : '🔊'}
     </Button>
   );
 }
 
-/** FR-133, Product Spec section 8: the speaker button and the 0.75-speed one beside it. */
+/** FR-133, Product Spec section 8: the speaker button and the 0.5-speed one beside it. */
 export function SpeakerButtons(props: Omit<SpeakerProps, 'slow'>) {
   const { canSpeak } = useSpeech();
   if (!canSpeak && !props.owner && !props.clip) return null;

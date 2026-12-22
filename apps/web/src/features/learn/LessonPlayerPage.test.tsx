@@ -902,7 +902,7 @@ describe('LessonPlayerPage', () => {
       expect(clips).toEqual([`/api/v1/media/audio/item/${water.id}`]);
       fireEvent.click(screen.getByRole('button', { name: 'Play word slowly' }));
       await waitFor(() => expect(speak).toHaveBeenCalledTimes(2));
-      expect(speak.mock.calls[1]![0]).toMatchObject({ rate: 0.75 });
+      expect(speak.mock.calls[1]![0]).toMatchObject({ rate: 0.5 });
 
       fireEvent.click(button('Next'));
       fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'みず' } });

@@ -115,13 +115,35 @@ describe('SpeakerButtons (FR-130, FR-133)', () => {
     expect(synth.speak).not.toHaveBeenCalled();
   });
 
-  it('plays the server clip at 0.75 speed from the slow button', async () => {
+  it('plays the server clip at 0.5 speed from the slow button', async () => {
     renderPair({ type: 'sentence', id: 7 });
     fireEvent.click(screen.getByRole('button', { name: 'Play example slowly' }));
     await waitFor(() => expect(play).toHaveBeenCalled());
     expect(audios).toEqual([
-      expect.objectContaining({ src: '/api/v1/media/audio/sentence/7', playbackRate: 0.75 }),
+      expect.objectContaining({ src: '/api/v1/media/audio/sentence/7', playbackRate: 0.5 }),
     ]);
+  });
+
+  it('keeps the slow speed when the browser resets it while loading the clip (#455)', async () => {
+    // HTML media load algorithm: playbackRate is set to defaultPlaybackRate when loading starts.
+    play.mockImplementation(function (this: HTMLAudioElement) {
+      this.playbackRate = this.defaultPlaybackRate ?? 1;
+      return Promise.resolve();
+    });
+    renderPair({ type: 'sentence', id: 7 });
+    fireEvent.click(screen.getByRole('button', { name: 'Play example slowly' }));
+    await waitFor(() => expect(play).toHaveBeenCalled());
+    expect(audios).toEqual([expect.objectContaining({ playbackRate: 0.5 })]);
+  });
+
+  it('sets the slow speed again when the browser forces normal speed on play (#455)', async () => {
+    play.mockImplementation(function (this: HTMLAudioElement) {
+      this.playbackRate = 1;
+      return Promise.resolve();
+    });
+    renderPair({ type: 'sentence', id: 7 });
+    fireEvent.click(screen.getByRole('button', { name: 'Play example slowly' }));
+    await waitFor(() => expect(audios).toEqual([expect.objectContaining({ playbackRate: 0.5 })]));
   });
 
   it('falls back to the device voice at the same speed when the clip cannot play (NFR-23)', async () => {
@@ -129,7 +151,7 @@ describe('SpeakerButtons (FR-130, FR-133)', () => {
     renderPair({ type: 'sentence', id: 7 });
     fireEvent.click(screen.getByRole('button', { name: 'Play example slowly' }));
     await waitFor(() => expect(synth.speak).toHaveBeenCalled());
-    expect(synth.speak.mock.calls[0]![0]).toMatchObject({ text: 'みずです', rate: 0.75 });
+    expect(synth.speak.mock.calls[0]![0]).toMatchObject({ text: 'みずです', rate: 0.5 });
   });
 
   it('uses the device voice without an owner', async () => {
@@ -145,7 +167,7 @@ describe('SpeakerButtons (FR-130, FR-133)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Play example slowly' }));
     await waitFor(() => expect(play).toHaveBeenCalled());
     expect(audios).toEqual([
-      expect.objectContaining({ src: '/api/v1/media/audio/item/3', playbackRate: 0.75 }),
+      expect.objectContaining({ src: '/api/v1/media/audio/item/3', playbackRate: 0.5 }),
     ]);
   });
 
