@@ -22,6 +22,7 @@ const ID_ROUTES: Record<string, string> = {
   'POST /review-sessions/:id/answers': 'probed',
   'POST /lesson-sessions/:id/complete': 'probed',
   'POST /test-out-sessions/:id/complete': 'probed',
+  'PUT /test-out-sessions/:id/answers/:index': 'probed',
   'PATCH /items/:key/progress': 'probed',
   'GET /items/:key': 'probed',
   'PUT /items/:key/note': 'probed',
@@ -211,6 +212,9 @@ describeWithDb('cross-user access (NFR-14)', () => {
         `/api/v1/test-out-sessions/${testOutSession!.id}/complete`,
         twentyAnswers,
       ),
+      await bob.call('PUT', `/api/v1/test-out-sessions/${testOutSession!.id}/answers/0`, {
+        attempts: ['x'],
+      }),
       await bob.call('POST', `/api/v1/review-sessions/${reviewSession!.id}/answers`, {
         index: 0,
         skipped: true,
