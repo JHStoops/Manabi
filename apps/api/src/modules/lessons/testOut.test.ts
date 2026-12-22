@@ -323,6 +323,92 @@ describeWithDb('unit test-out API', () => {
     expect(await counts()).toEqual({ xp: 0, units: 0, progress: 0, keys: 0, sessions: 2 });
   });
 
+  // FR-260 (#456)
+  describe('resuming', () => {
+    const save = (
+      sessionId: number,
+      index: number,
+      learnerSession: { cookies: object; headers: object },
+      payload: object,
+    ) =>
+      app.inject({
+        method: 'PUT',
+        url: `/api/v1/test-out-sessions/${sessionId}/answers/${index}`,
+        cookies: learnerSession.cookies as Record<string, string>,
+        headers: learnerSession.headers as Record<string, string>,
+        payload,
+      });
+    const right = { attempts: ['Water'] };
+    const wrong = { attempts: ['fire', 'ice'] };
+    const minutesLeft = async () =>
+      (
+        await sql<{ left: number }>(
+          `SELECT round(extract(epoch FROM expires_at - now()) / 60)::int AS left
+             FROM lesson_sessions ORDER BY id DESC LIMIT 1`,
+        )
+      )[0]!.left;
+
+    it('returns the answers so far within the hour, which each answer restarts', async () => {
+      const { courseId, unit } = await seed();
+      const { session } = await learner('aiko', courseId);
+      const { id, answers } = (await start(unit.u1!, session)).json<TestOutSession>();
+      expect(answers).toBeUndefined();
+      expect(await minutesLeft()).toBe(60);
+      await sql(`UPDATE lesson_sessions SET expires_at = now() + interval '5 minutes'`);
+      expect((await save(id, 0, session, right)).statusCode).toBe(204);
+      expect((await save(id, 1, session, wrong)).statusCode).toBe(204);
+      expect(await minutesLeft()).toBe(60);
+
+      const resumed = (await start(unit.u1!, session)).json<TestOutSession>();
+      expect(resumed).toMatchObject({ id, answers: { 0: right, 1: wrong } });
+    });
+
+    it('starts fresh after the hour', async () => {
+      const { courseId, unit } = await seed();
+      const { session } = await learner('aiko', courseId);
+      const { id } = (await start(unit.u1!, session)).json<TestOutSession>();
+      await save(id, 0, session, right);
+      await sql(
+        `UPDATE lesson_sessions
+            SET created_at = now() - interval '2 hours', expires_at = now() - interval '1 second'`,
+      );
+      const fresh = (await start(unit.u1!, session)).json<TestOutSession>();
+      expect(fresh.id).not.toBe(id);
+      expect(fresh.answers).toBeUndefined();
+    });
+
+    it('keeps the first answer, and grades it whatever completion sends', async () => {
+      const { courseId, unit } = await seed();
+      const { session } = await learner('aiko', courseId);
+      const { id } = (await start(unit.u1!, session)).json<TestOutSession>();
+      for (let i = 0; i < 4; i++) await save(id, i, session, wrong);
+      expect((await save(id, 0, session, right)).statusCode).toBe(204);
+      const result = await complete(id, session, { responses: responses() });
+      expect(result.json<TestOutCompletion>()).toMatchObject({ accuracy: 80, passed: false });
+      expect(await counts()).toMatchObject({ xp: 0, units: 0, sessions: 0 });
+    });
+
+    it('refuses answers it could not grade, and sessions that are not the learner’s (NFR-14)', async () => {
+      const { courseId, unit, lesson } = await seed();
+      const aiko = await learner('aiko', courseId);
+      const ben = await learner('ben', courseId);
+      const { id } = (await start(unit.u1!, aiko.session)).json<TestOutSession>();
+      expect((await save(id, 0, ben.session, right)).statusCode).toBe(404);
+      expect((await save(id, 20, aiko.session, right)).statusCode).toBe(404);
+      expect((await save(id, 40, aiko.session, right)).statusCode).toBe(400);
+      expect((await save(id, 0, aiko.session, { skipped: true })).statusCode).toBe(400);
+      expect((await save(id, 0, aiko.session, { attempts: [7] })).statusCode).toBe(400);
+      const lessonSession = await app.inject({
+        method: 'POST',
+        url: `/api/v1/lessons/${lesson.a}/sessions`,
+        ...aiko.session,
+      });
+      const lessonId = lessonSession.json<{ id: number }>().id;
+      expect((await save(lessonId, 0, aiko.session, right)).statusCode).toBe(404);
+      expect((await start(unit.u1!, aiko.session)).json<TestOutSession>().answers).toBeUndefined();
+    });
+  });
+
   // FR-259
   describe('section test-out', () => {
     const startSection = (sectionId: number, session: object) =>
@@ -387,9 +473,17 @@ describeWithDb('unit test-out API', () => {
       expect(started.exercises).toHaveLength(40);
       const fromU2 = started.exercises.filter((e) => String(e.payload.prompt).startsWith('c'));
       expect(fromU2).toHaveLength(20);
-      expect((await startSection(section, session)).json<SectionTestOutSession>().id).toBe(
-        started.id,
-      );
+      const right = { attempts: ['Water'] };
+      await app.inject({
+        method: 'PUT',
+        url: `/api/v1/test-out-sessions/${started.id}/answers/39`,
+        ...session,
+        payload: right,
+      });
+      expect((await startSection(section, session)).json<SectionTestOutSession>()).toMatchObject({
+        id: started.id,
+        answers: { 39: right }, // FR-260
+      });
     });
 
     it('passes at 85%: finishes its units, opens the next section, awards 60 XP once (FR-021)', async () => {

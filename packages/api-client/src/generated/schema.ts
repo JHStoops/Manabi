@@ -4327,7 +4327,7 @@ export interface paths {
     put?: never;
     /**
      * Start a unit test-out, or resume the unexpired one
-     * @description 20 exercises drawn from the unit's items. Offered for an open unit that is not finished. A session is kept for 24 hours; starting again within that time returns it.
+     * @description 20 exercises drawn from the unit's items. Offered for an open unit that is not finished. A session is kept for an hour after the last answer; starting again within that time returns it with the answers saved so far.
      */
     post: {
       parameters: {
@@ -4351,6 +4351,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               exercises: {
                 type: string;
                 payload: {
@@ -4531,7 +4541,7 @@ export interface paths {
     put?: never;
     /**
      * Start a section test-out, or resume the unexpired one
-     * @description 40 exercises drawn from the items of the section's units that are not finished. Offered for an open section with at least two such units. A session is kept for 24 hours; starting again within that time returns it.
+     * @description 40 exercises drawn from the items of the section's units that are not finished. Offered for an open section with at least two such units. A session is kept for an hour after the last answer; starting again within that time returns it with the answers saved so far.
      */
     post: {
       parameters: {
@@ -4555,6 +4565,16 @@ export interface paths {
           };
           content: {
             'application/json': {
+              answers?: {
+                [key: string]:
+                  | {
+                      attempts: unknown[];
+                    }
+                  | {
+                      /** @enum {boolean} */
+                      skipped: true;
+                    };
+              };
               unitIds: number[];
               exercises: {
                 type: string;
@@ -4725,6 +4745,169 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/test-out-sessions/{id}/answers/{index}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Save one answer of a unit or section test-out in progress
+     * @description Keeps the response to the exercise at this index, so starting the test-out again resumes after it. The first response saved for an exercise counts; a later one changes nothing.
+     */
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+          index: number;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json':
+            | {
+                attempts: unknown[];
+              }
+            | {
+                /** @enum {boolean} */
+                skipped: true;
+              };
+        };
+      };
+      responses: {
+        /** @description Default Response */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Default Response */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+        /** @description Default Response */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              error: {
+                /** @enum {string} */
+                code:
+                  | 'bad_request'
+                  | 'validation_failed'
+                  | 'unauthenticated'
+                  | 'password_change_required'
+                  | 'forbidden'
+                  | 'not_found'
+                  | 'conflict'
+                  | 'idempotency_conflict'
+                  | 'payload_too_large'
+                  | 'rate_limited'
+                  | 'internal_error'
+                  | 'service_unavailable';
+                message: string;
+                details?: unknown;
+              };
+            };
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/test-out-sessions/{id}/complete': {
     parameters: {
       query?: never;
@@ -4736,7 +4919,7 @@ export interface paths {
     put?: never;
     /**
      * Complete a unit or section test-out
-     * @description Re-grades the responses on the server. At 85% or better the unit, or each unit the section test-out covered, is finished and test-out XP is earned, in one transaction. A retry with the same Idempotency-Key returns the first response.
+     * @description Re-grades the responses on the server; an answer saved while playing counts over the one sent here. At 85% or better the unit, or each unit the section test-out covered, is finished and test-out XP is earned, in one transaction. A retry with the same Idempotency-Key returns the first response.
      */
     post: {
       parameters: {

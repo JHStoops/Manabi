@@ -81,7 +81,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-047 | Re-present incorrectly answered exercises at the end of the session until answered correctly | PR-4 | M1 |
 | FR-048 | Use in an exercise only items taught in the same or an earlier lesson | PR-3 | M1 |
 | FR-049 | Generate exercises from item data for kana, vocabulary, kanji and listening lessons, and use authored exercises where present | PR-74 | M1 |
-| FR-050 | Preserve an unfinished lesson session for 24 hours and resume it on return | PR-1 | M1 |
+| FR-050 | Preserve an unfinished lesson session for 24 hours and resume it on return (a test-out: FR-260) | PR-1 | M1 |
 | FR-051 | On completion of a lesson or of one of its rounds (FR-257), record lesson progress, create review entries for new items, award XP and update streak in one atomic operation | PR-40, PR-60 | M1 |
 | FR-052 | Ignore a repeated completion request carrying the same idempotency key | PR-84 | M1 |
 | FR-053 | Re-grade submitted responses on the server using the same rules as the client | PR-4 | M1 |
@@ -244,6 +244,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-257 | Play a vocabulary, kanji or grammar lesson in 3 to 6 rounds, a number held in the content pack (3 by default); kana, listening and unit review lessons have one. The first round introduces the items with recognition exercises, the rounds between mix recognition and production, and the last asks for production; every round after the first brings back items from earlier lessons, and no two rounds of a lesson hold the same set of exercises when its material allows. The server counts the rounds: a lesson is completed, and opens the next one, only when all of its rounds are done. The path shows the rounds done of an open lesson. Rounds before the last earn a new lesson's base XP | PR-1, PR-3, PR-60 | v1.0 |
 | FR-258 | Show one section of the path at a time: the one the learner is working on (the first not completed, or the last of a completed course) opens by default and the others show only their title. The learner can open any section, also a locked or finished one; the choice lasts while they stay signed in and the page is open, until they move on to another section | PR-1 | v1.0 |
 | FR-259 | Offer a section test-out of 40 exercises for an open section with at least two units not finished: it draws on the items of every such unit, and 85% or better completes them all as a unit test-out would (FR-021, FR-024), for one award of XP; below that nothing changes. The server decides the result, in one transaction | PR-5 | v1.0 |
+| FR-260 | Keep a unit or section test-out in progress on the server, with every answer checked so far, for one hour after the learner last opened it or answered; reopening it within that time goes on with the exercises not answered yet, after it a new one starts. The first answer saved for an exercise is the one graded on completion | PR-5 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -353,7 +354,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-2 | Lesson types | FR-040 |
 | PR-3 | Mixed exercise types | FR-041, FR-042, FR-048, FR-056, FR-138, FR-257 |
 | PR-4 | Immediate feedback, retry | FR-046, FR-047, FR-053, FR-054 |
-| PR-5 | Unit and section test-out | FR-024, FR-259 |
+| PR-5 | Unit and section test-out | FR-024, FR-259, FR-260 |
 | PR-6 | Furigana and romaji display | FR-140, FR-141 |
 | PR-7 | Typing Japanese | FR-142, FR-143, FR-144 |
 | PR-8 | Unit challenges | FR-057, FR-058 |

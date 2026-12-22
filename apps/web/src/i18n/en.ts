@@ -902,6 +902,10 @@ export const en = {
       'Answer {{exercises}} exercises on {{count}} unit. Get {{pass}}% right to complete it and skip ahead.',
     sectionIntro_other:
       'Answer {{exercises}} exercises on {{count}} units. Get {{pass}}% right to complete them all and skip ahead.',
+    // FR-260: reopened with answers kept by the server.
+    resumed_one: 'You have answered {{count}} of {{total}}. Your answer is saved.',
+    resumed_other: 'You have answered {{count}} of {{total}}. Your answers are saved.',
+    resume: 'Continue',
     passed: 'Unit complete!',
     sectionPassed: 'Section complete!',
     failed: 'Not this time: you need {{pass}}% to pass. Keep going with the lessons.',

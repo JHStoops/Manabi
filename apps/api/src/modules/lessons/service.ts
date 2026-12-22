@@ -45,6 +45,7 @@ import {
   SECTION_TEST_OUT_EXERCISES,
   sectionTestOutStateSchema,
   unitOrSectionTestOutCompletionSchema,
+  TEST_OUT_RESUME_HOURS,
   testOutStateSchema,
   drillStateSchema,
   teachingCardSchema,
@@ -1422,7 +1423,7 @@ export async function completeSession(
 }
 
 /**
- * FR-024, FR-050: the learner's unexpired test-out session for the unit, or a new one. Only a
+ * FR-024, FR-260: the learner's unexpired test-out session for the unit, or a new one. Only a
  * unit the path offers a test-out for (open, not finished) can be started.
  */
 export async function startTestOut(
@@ -1450,12 +1451,13 @@ export async function startTestOut(
   const row = await withTransaction(db, async (client) => {
     await q.lockUnitSessions(client, userId, unitId);
     return (
-      (await q.resumeOpenUnitSession(client, userId, unitId, false)) ??
+      (await q.resumeOpenUnitSession(client, userId, unitId, false, TEST_OUT_RESUME_HOURS)) ??
       q.insertUnitSession(
         client,
         userId,
         unitId,
         await buildTestOutState(client, unit, await drawingOn(client, userId)),
+        TEST_OUT_RESUME_HOURS,
       )
     );
   });
@@ -1471,7 +1473,7 @@ export async function startTestOut(
 }
 
 /**
- * FR-259, FR-050: the learner's unexpired test-out session for the section, or a new one over its
+ * FR-259, FR-260: the learner's unexpired test-out session for the section, or a new one over its
  * units not finished yet. Only a section the path offers a test-out for can be started.
  */
 export async function startSectionTestOut(
@@ -1529,18 +1531,47 @@ async function testedOutOf(client: Queryable, session: LessonSessionRow | null) 
   if (session?.section_id) {
     const context = await q.findSection(client, session.section_id);
     if (!context) throw new AppError('not_found', 'Section not found');
-    const { exercises, unitIds } = sectionTestOutStateSchema.parse(session.state);
+    const { exercises, unitIds, answers } = sectionTestOutStateSchema.parse(session.state);
     const reason = 'section_test_out' as const;
-    return { context, exercises, unitIds, reason, result: { sectionId: context.id } };
+    return { context, exercises, answers, unitIds, reason, result: { sectionId: context.id } };
   }
   if (!session?.unit_id || isChallenge(session)) {
     throw new AppError('not_found', 'Test-out session not found');
   }
   const context = await q.findUnit(client, session.unit_id);
   if (!context) throw new AppError('not_found', 'Unit not found');
-  const { exercises } = testOutStateSchema.parse(session.state);
+  const { exercises, answers } = testOutStateSchema.parse(session.state);
   const reason = 'test_out' as const;
-  return { context, exercises, unitIds: [context.id], reason, result: { unitId: context.id } };
+  return {
+    context,
+    exercises,
+    answers,
+    unitIds: [context.id],
+    reason,
+    result: { unitId: context.id },
+  };
+}
+
+/**
+ * FR-260 (#456): keeps one checked answer of a test-out in progress, so a refresh or a closed tab
+ * does not lose it. It is graded only to refuse an answer that completion could not grade;
+ * nothing about the result is decided or returned here.
+ */
+export async function saveTestOutAnswer(
+  db: Pool,
+  userId: ScopedUserId,
+  sessionId: number,
+  index: number,
+  response: CompletionResponse,
+): Promise<void> {
+  await withTransaction(db, async (client) => {
+    const session = await q.lockOwnSession(client, userId, sessionId);
+    const { context, exercises } = await testedOutOf(client, session);
+    const exercise = exercises[index];
+    if (!exercise) throw new AppError('not_found', 'Test-out exercise not found');
+    gradeAll([exercise], [response], languagePlugins.get(context.plugin));
+    await q.saveTestOutAnswer(client, sessionId, index, response);
+  });
 }
 
 /**
@@ -1567,9 +1598,14 @@ export async function completeTestOut(
       unitOrSectionTestOutCompletionSchema.parse({ achievements: [], ...(saved as object) }),
     async (client) => {
       const session = await q.lockOwnSession(client, userId, sessionId);
-      const { context, exercises, unitIds, reason, result } = await testedOutOf(client, session);
+      const { context, exercises, answers, unitIds, reason, result } = await testedOutOf(
+        client,
+        session,
+      );
       const plugin = languagePlugins.get(context.plugin);
-      const graded = gradeAll(exercises, body.responses, plugin);
+      // FR-260: an answer saved while playing is the one that counts.
+      const responses = body.responses.map((response, i) => answers?.[i] ?? response);
+      const graded = gradeAll(exercises, responses, plugin);
       const accuracy = accuracyOf(graded);
       // #382: pass on the exact ratio; the rounded accuracy is for display (11/13 rounds to 85).
       const answered = graded.filter((g) => g !== null);
@@ -1657,7 +1693,7 @@ export async function startChallenge(
 
   const row = await withTransaction(db, async (client) => {
     await q.lockUnitSessions(client, userId, unitId);
-    const resumed = await q.resumeOpenUnitSession(client, userId, unitId, true);
+    const resumed = await q.resumeOpenUnitSession(client, userId, unitId, true, 24);
     if (resumed) return resumed;
     // Only this unit's pool is needed, so only it counts as completed here.
     const units = path.sections.flatMap((s) =>
@@ -1674,6 +1710,7 @@ export async function startChallenge(
       userId,
       unitId,
       await buildChallengeState(client, unit, pool),
+      24,
     );
   });
   return {
