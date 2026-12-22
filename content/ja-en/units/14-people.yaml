@@ -173,3 +173,211 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:people:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 皆さん
+              match: everyone
+              item: ja:word:皆さん:みなさん
+            - term: そこ
+              match: there (near you)
+              item: ja:word:そこ:そこ
+            - term: どこ
+              match: where
+              item: ja:word:どこ:どこ
+            - term: ここ
+              match: here
+              item: ja:word:ここ:ここ
+            - term: あそこ
+              match: over there
+              item: ja:word:あそこ:あそこ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「ちちはいしゃです。」mean?
+          options:
+            - text: My father is a doctor.
+            - text: My mother is a doctor.
+            - text: My father is a teacher.
+            - text: My older brother is a doctor.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which question asks “Who is the mother?”
+          options:
+            - text: おかあさんはなにですか。
+            - text: おかあさんはだれですか。
+            - text: おかあさんはどこですか。
+            - text: おかあさんはどれですか。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 'You tell a friend something they do not know: “This is water, you
+            know.” Which ending fits「これはみずです＿。」?'
+          options:
+            - text: か
+            - text: の
+            - text: よ
+            - text: は
+          correct: 2
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Are you a student?
+          before: あなたはがくせいです
+          after: 。
+          accept:
+            - text: か
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 庭
+              match: garden
+              item: ja:word:庭:にわ
+            - term: 台所
+              match: kitchen
+              item: ja:word:台所:だいどころ
+            - term: 建物
+              match: building
+              item: ja:word:建物:たてもの
+            - term: 玄関
+              match: entrance hall
+              item: ja:word:玄関:げんかん
+            - term: お願い
+              match: please (a favor)
+              item: ja:word:お願い:おねがい
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My mother is a teacher.
+          before: ''
+          after: は先生です。
+          accept:
+            - text: はは
+            - text: 母
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: This is my family's house, you know.
+          before: ここはかぞくのいえです
+          after: 。
+          accept:
+            - text: よ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Where is the police officer?
+          before: おまわりさんは
+          after: ですか。
+          accept:
+            - text: どこ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Who is that teacher?
+          answer:
+            text: あの先生はだれですか。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: だれ
+                base: だれ
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: なに
+              base: なに
+              reading: なに
+              item: ja:word:何:なに
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さあ
+              match: come on, well
+              item: ja:word:さあ:さあ
+            - term: 大丈夫
+              match: all right, OK
+              item: ja:word:大丈夫:だいじょうぶ
+            - term: ください
+              match: please give me
+              item: ja:word:ください:ください
+            - term: ほう
+              match: direction, way
+              item: ja:word:ほう:ほう
+            - term: どうぞ
+              match: please, go ahead
+              item: ja:word:どうぞ:どうぞ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My parents are not teachers.
+          answer:
+            text: りょうしんは先生じゃありません。
+            tiles:
+              - surface: りょうしん
+                base: りょうしん
+                reading: りょうしん
+                item: ja:word:両親:りょうしん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “family”?
+          answerLanguage: target
+          accept:
+            - text: かぞく
+            - text: 家族
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: What is this? It is a desk, isn't it?
+          before: これはなんですか。つくえです
+          after: 。
+          accept:
+            - text: ね

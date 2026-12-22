@@ -26,6 +26,26 @@ lessons:
       - ja:word:速い:はやい
       - ja:word:近い:ちかい
       - ja:word:遠い:とおい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 軽い
+              match: light (weight)
+              item: ja:word:軽い:かるい
+            - term: 歌
+              match: song
+              item: ja:word:歌:うた
+            - term: プール
+              match: swimming pool
+              item: ja:word:プール:プール
+            - term: 音楽
+              match: music
+              item: ja:word:音楽:おんがく
+            - term: パーティー
+              match: party
+              item: ja:word:パーティー:パーティー
   - key: ja-en:n5:comparing:kanji-1
     type: kanji
     title: 'Kanji 高 長'
@@ -270,3 +290,250 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:comparing:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: もう
+              match: already
+              item: ja:word:もう:もう
+            - term: まだ
+              match: not yet, still
+              item: ja:word:まだ:まだ
+            - term: など
+              match: and so on
+              item: ja:word:など:など
+            - term: もう一度
+              match: once more
+              item: ja:word:もう一度:もういちど
+            - term: もっと
+              match: more
+              item: ja:word:もっと:もっと
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「電車はバスよりはやいです。」mean?
+          options:
+            - text: The bus is faster than the train.
+            - text: The train is as fast as the bus.
+            - text: The train is not fast.
+            - text: The train is faster than the bus.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Summer is better.” (of two)
+          options:
+            - text: 夏のほうがいいです。
+            - text: 夏よりいいです。
+            - text: 夏ほうがいいです。
+            - text: 夏がほうよりいいです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 広い?
+          options:
+            - text: 厚い
+            - text: 狭い
+            - text: 弱い
+            - text: 遠い
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 座る
+              match: to sit
+              item: ja:word:座る:すわる
+            - term: 終わる
+              match: to end
+              item: ja:word:終わる:おわる
+            - term: ほか
+              match: other
+              item: ja:word:ほか:ほか
+            - term: 始まる
+              match: to begin
+              item: ja:word:始まる:はじまる
+            - term: 違う
+              match: to be different
+              item: ja:word:違う:ちがう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: My younger brother is taller than I am.
+          before: おとうとはわたし
+          after: せが高いです。
+          accept:
+            - text: より
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: This book is the thicker one.
+          before: この本の
+          after: があついです。
+          accept:
+            - text: ほう
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The station is near, so let's walk.
+          before: えきは
+          after: ですから、あるきましょう。
+          accept:
+            - text: ちかい
+            - text: 近い
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飛ぶ
+              match: to fly
+              item: ja:word:飛ぶ:とぶ
+            - term: 出かける
+              match: to go out
+              item: ja:word:出かける:でかける
+            - term: 忘れる
+              match: to forget
+              item: ja:word:忘れる:わすれる
+            - term: 泳ぐ
+              match: to swim
+              item: ja:word:泳ぐ:およぐ
+            - term: 終る
+              match: to end
+              item: ja:word:終る:おわる
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: The wind has become strong.
+          before: 風が
+          after: なりました。
+          accept:
+            - text: つよく
+            - text: 強く
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The school is farther than the bank.
+          answer:
+            text: 学校はぎんこうよりとおいです。
+            tiles:
+              - surface: 学校
+                base: 学校
+                reading: がっこう
+                item: ja:word:学校:がっこう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ぎんこう
+                base: ぎんこう
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: より
+                base: より
+                reading: より
+                item: ja:word:より:より
+              - surface: とおい
+                base: とおい
+                reading: とおい
+                item: ja:word:遠い:とおい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The light bag is better.
+          answer:
+            text: かるいかばんのほうがいいです。
+            tiles:
+              - surface: かるい
+                base: かるい
+                reading: かるい
+                item: ja:word:軽い:かるい
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: スポーツ
+              match: sports
+              item: ja:word:スポーツ:スポーツ
+            - term: 出る
+              match: to leave
+              item: ja:word:出る:でる
+            - term: 行く
+              match: to go
+              item: ja:word:行く:ゆく
+            - term: ペット
+              match: pet
+              item: ja:word:ペット:ペット
+            - term: 入る
+              match: to enter
+              item: ja:word:入る:はいる
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “weak”?
+          answerLanguage: target
+          accept:
+            - text: よわい
+            - text: 弱い
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I have not cut the thin paper yet.
+          before: うすいかみは
+          after: きっていません。
+          accept:
+            - text: まだ

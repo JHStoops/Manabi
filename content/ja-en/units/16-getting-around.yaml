@@ -26,6 +26,26 @@ lessons:
       - ja:word:車:くるま
       - ja:word:自転車:じてんしゃ
       - ja:word:飛行機:ひこうき
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 何
+              match: what
+              item: ja:word:何:なん
+            - term: 地下鉄
+              match: subway
+              item: ja:word:地下鉄:ちかてつ
+            - term: 自転車
+              match: bicycle
+              item: ja:word:自転車:じてんしゃ
+            - term: どなた
+              match: who
+              item: ja:word:どなた:どなた
+            - term: 自動車
+              match: car
+              item: ja:word:自動車:じどうしゃ
   - key: ja-en:n5:getting-around:kanji-1
     type: kanji
     title: 'Kanji 行 来 車'
@@ -162,3 +182,229 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:getting-around:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 読む
+              match: to read
+              item: ja:word:読む:よむ
+            - term: お茶
+              match: tea
+              item: ja:word:お茶:おちゃ
+            - term: お酒
+              match: alcohol, sake
+              item: ja:word:お酒:おさけ
+            - term: 見る
+              match: to see
+              item: ja:word:見る:みる
+            - term: 紅茶
+              match: black tea
+              item: ja:word:紅茶:こうちゃ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「母はえきにいます。」mean?
+          options:
+            - text: My mother goes to the station.
+            - text: The station is my mother's.
+            - text: My mother is at the station.
+            - text: My mother is at home.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I read a book on the train.”
+          options:
+            - text: 電車に本をよみます。
+            - text: 電車を本でよみます。
+            - text: 電車は本によみます。
+            - text: 電車で本をよみます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “coffee and black tea”?
+          options:
+            - text: コーヒーとこうちゃ
+            - text: コーヒーのこうちゃ
+            - text: コーヒーもこうちゃ
+            - text: コーヒーへこうちゃ
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 飲み物
+              match: a drink
+              item: ja:word:飲み物:のみもの
+            - term: 果物
+              match: fruit
+              item: ja:word:果物:くだもの
+            - term: 食べ物
+              match: food
+              item: ja:word:食べ物:たべもの
+            - term: お弁当
+              match: boxed lunch
+              item: ja:word:お弁当:おべんとう
+            - term: 野菜
+              match: vegetable
+              item: ja:word:野菜:やさい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I go to school.
+          before: がっこう
+          after: 行きます。
+          accept:
+            - text: に
+            - text: へ
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I eat a boxed lunch in the kitchen.
+          before: だいどころ
+          after: おべんとうを食べます。
+          accept:
+            - text: で
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The bicycle is in the garden.
+          before: じてんしゃはにわに
+          after: 。
+          accept:
+            - text: あります
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: どうも
+              match: thanks, very (much)
+              item: ja:word:どうも:どうも
+            - term: 私
+              match: I, me
+              item: ja:word:私:わたくし
+            - term: ありがとう
+              match: thank you
+              item: ja:word:ありがとう:ありがとう
+            - term: ごめん
+              match: sorry
+              item: ja:word:ごめん:ごめん
+            - term: はい
+              match: yes
+              item: ja:word:はい:はい
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: My father is a doctor. My mother is a doctor too.
+          before: 父はいしゃです。母
+          after: いしゃです。
+          accept:
+            - text: も
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The teacher comes to the apartment.
+          answer:
+            text: 先生はアパートに来ます。
+            tiles:
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: アパート
+                base: アパート
+                reading: アパート
+                item: ja:word:アパート:アパート
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来ます
+                base: 来る
+                reading: きます
+                item: ja:word:来る:くる
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I go home to my house.
+          answer:
+            text: わたしはいえにかえります。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: に
+                base: に
+                reading: に
+              - surface: かえります
+                base: かえる
+                reading: かえります
+                item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 居る
+              match: to be (people, animals)
+              item: ja:word:居る:いる
+            - term: ええ
+              match: yes
+              item: ja:word:ええ:ええ
+            - term: 何
+              match: what
+              item: ja:word:何:なに
+            - term: 駅
+              match: station
+              item: ja:word:駅:えき
+            - term: 誰
+              match: who
+              item: ja:word:誰:だれ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “subway”?
+          answerLanguage: target
+          accept:
+            - text: ちかてつ
+            - text: 地下鉄
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I drink tea and water.
+          before: おちゃ
+          after: 水をのみます。
+          accept:
+            - text: と

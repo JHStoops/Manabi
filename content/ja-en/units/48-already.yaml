@@ -16,6 +16,26 @@ lessons:
       - ja:word:より:より
       - ja:word:など:など
       - ja:word:ほか:ほか
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: よい
+              match: good
+              item: ja:word:よい:よい
+            - term: 煩い
+              match: noisy
+              item: ja:word:煩い:うるさい
+            - term: 欲しい
+              match: wanted
+              item: ja:word:欲しい:ほしい
+            - term: 汚い
+              match: dirty
+              item: ja:word:汚い:きたない
+            - term: 丸い
+              match: round
+              item: ja:word:丸い:まるい
   - key: ja-en:n5:already:words-2
     type: vocabulary
     title: 'Words 2'
@@ -27,6 +47,26 @@ lessons:
       - ja:word:終る:おわる
       - ja:word:違う:ちがう
       - ja:word:忘れる:わすれる
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 円い
+              match: round
+              item: ja:word:円い:まるい
+            - term: もう一度
+              match: once more
+              item: ja:word:もう一度:もういちど
+            - term: もっと
+              match: more
+              item: ja:word:もっと:もっと
+            - term: もう
+              match: already
+              item: ja:word:もう:もう
+            - term: まだ
+              match: not yet, still
+              item: ja:word:まだ:まだ
   - key: ja-en:n5:already:mou-mada
     type: grammar
     title: already, yet, still
@@ -230,3 +270,222 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:already:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 開く
+              match: to open (by itself)
+              item: ja:word:開く:あく
+            - term: 消す
+              match: to turn off, erase
+              item: ja:word:消す:けす
+            - term: つける
+              match: to turn on, attach
+              item: ja:word:つける:つける
+            - term: 閉まる
+              match: to close (by itself)
+              item: ja:word:閉まる:しまる
+            - term: 消える
+              match: to go out, disappear
+              item: ja:word:消える:きえる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「まだ食べていません。」mean?
+          options:
+            - text: I already ate.
+            - text: I am still eating.
+            - text: I have not eaten yet.
+            - text: I do not want to eat.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is the plain form of 行きませんでした?
+          options:
+            - text: 行きなかった
+            - text: 行かない
+            - text: 行った
+            - text: 行かなかった
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The movie has already started.”
+          options:
+            - text: えいがはもうはじまりました。
+            - text: えいがはまだはじまりました。
+            - text: えいがはもうおわりました。
+            - text: えいがはまだはじまっていません。
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 差す
+              match: to hold up (an umbrella)
+              item: ja:word:差す:さす
+            - term: 降る
+              match: to fall (rain, snow)
+              item: ja:word:降る:ふる
+            - term: かける
+              match: to hang, make (a call)
+              item: ja:word:かける:かける
+            - term: 曇る
+              match: to become cloudy
+              item: ja:word:曇る:くもる
+            - term: 吹く
+              match: to blow
+              item: ja:word:吹く:ふく
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Once more, please.
+          before: ''
+          after: おねがいします。
+          accept:
+            - text: もういちど
+            - text: もう一度
+            - text: もう一ど
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Did you already do the homework?
+          before: しゅくだいは
+          after: しましたか。
+          accept:
+            - text: もう
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please do not forget your umbrella.
+          before: かさを
+          after: でください。
+          accept:
+            - text: わすれない
+            - text: 忘れない
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 早い
+              match: early
+              item: ja:word:早い:はやい
+            - term: はし
+              match: chopsticks
+              item: ja:word:はし:はし
+            - term: 鳴く
+              match: to cry (animals)
+              item: ja:word:鳴く:なく
+            - term: 遅い
+              match: late, slow
+              item: ja:word:遅い:おそい
+            - term: 咲く
+              match: to bloom
+              item: ja:word:咲く:さく
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Please sit here.
+          before: ここに
+          after: ください。
+          accept:
+            - text: すわって
+            - text: 座って
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I have not read it yet.
+          answer:
+            text: まだ読んでいません。
+            tiles:
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: 読んで
+                base: 読む
+                reading: よんで
+                item: ja:word:読む:よむ
+              - surface: いません
+                base: いる
+                reading: いません
+          distractors:
+            - surface: もう
+              base: もう
+              reading: もう
+              item: ja:word:もう:もう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The class ended at three.
+          answer:
+            text: じゅぎょうは三時におわりました。
+            tiles:
+              - surface: じゅぎょう
+                base: じゅぎょう
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三時
+                base: 三時
+                reading: さんじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: おわりました
+                base: おわる
+                reading: おわりました
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: せっけん
+              match: soap
+              item: ja:word:せっけん:せっけん
+            - term: 眼鏡
+              match: glasses
+              item: ja:word:眼鏡:めがね
+            - term: 物
+              match: thing, object
+              item: ja:word:物:もの
+            - term: コピー
+              match: copy
+              item: ja:word:コピー:コピー
+            - term: 荷物
+              match: luggage
+              item: ja:word:荷物:にもつ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: What is the plain past negative of 食べる?
+          answerLanguage: target
+          accept:
+            - text: 食べなかった
+            - text: たべなかった
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: It has already become dark.
+          before: もうくらく
+          after: 。
+          accept:
+            - text: なりました

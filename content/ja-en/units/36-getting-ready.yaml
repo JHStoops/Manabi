@@ -33,6 +33,26 @@ lessons:
       - ja:word:上着:うわぎ
       - ja:word:ワイシャツ:ワイシャツ
       - ja:word:セーター:セーター
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冷たい
+              match: cold (to touch)
+              item: ja:word:冷たい:つめたい
+            - term: 甘い
+              match: sweet
+              item: ja:word:甘い:あまい
+            - term: まずい
+              match: bad-tasting
+              item: ja:word:まずい:まずい
+            - term: 飴
+              match: candy
+              item: ja:word:飴:あめ
+            - term: 辛い
+              match: spicy
+              item: ja:word:辛い:からい
   - key: ja-en:n5:getting-ready:words-3
     type: vocabulary
     title: 'Words 3'
@@ -43,6 +63,26 @@ lessons:
       - ja:word:帽子:ぼうし
       - ja:word:靴:くつ
       - ja:word:靴下:くつした
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 長い
+              match: long
+              item: ja:word:長い:ながい
+            - term: 多い
+              match: many, a lot
+              item: ja:word:多い:おおい
+            - term: お風呂
+              match: bath
+              item: ja:word:お風呂:おふろ
+            - term: 短い
+              match: short
+              item: ja:word:短い:みじかい
+            - term: 少ない
+              match: few
+              item: ja:word:少ない:すくない
   - key: ja-en:n5:getting-ready:te-kara
     type: grammar
     title: after doing
@@ -245,3 +285,241 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:getting-ready:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: たばこ
+              match: cigarette, tobacco
+              item: ja:word:たばこ:たばこ
+            - term: お皿
+              match: plate
+              item: ja:word:お皿:おさら
+            - term: 締める
+              match: to tie, fasten
+              item: ja:word:締める:しめる
+            - term: マッチ
+              match: match (for fire)
+              item: ja:word:マッチ:マッチ
+            - term: ちゃわん
+              match: rice bowl
+              item: ja:word:ちゃわん:ちゃわん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「シャワーをあびてから、ねます。」mean?
+          options:
+            - text: I go to bed and then take a shower.
+            - text: I took a shower last night.
+            - text: I take a shower and then go to bed.
+            - text: Please take a shower.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to the company by bus.”
+          options:
+            - text: バスにかいしゃで行きます。
+            - text: バスをかいしゃに行きます。
+            - text: バスとかいしゃに行きます。
+            - text: バスでかいしゃに行きます。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one do you wear on your head?
+          options:
+            - text: 帽子
+            - text: 靴下
+            - text: 背広
+            - text: ズボン
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 撮る
+              match: to take (a photo)
+              item: ja:word:撮る:とる
+            - term: 吸う
+              match: to smoke, breathe in
+              item: ja:word:吸う:すう
+            - term: 弾く
+              match: to play (piano, guitar)
+              item: ja:word:弾く:ひく
+            - term: 無くす
+              match: to lose (something)
+              item: ja:word:無くす:なくす
+            - term: はく
+              match: to put on (shoes, trousers)
+              item: ja:word:はく:はく
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I eat with a fork.
+          before: フォーク
+          after: 食べます。
+          accept:
+            - text: で
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: After doing my homework, I play.
+          before: しゅくだいをして
+          after: 、あそびます。
+          accept:
+            - text: から
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please put the milk in the refrigerator.
+          before: ミルクをれいぞうこ
+          after: 入れてください。
+          accept:
+            - text: に
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 二十歳
+              match: 20 years old
+              item: ja:word:二十歳:はたち
+            - term: 肉
+              match: meat
+              item: ja:word:肉:にく
+            - term: 番号
+              match: number
+              item: ja:word:番号:ばんごう
+            - term: 年
+              match: year, age
+              item: ja:word:年:とし
+            - term: かかる
+              match: to take (time, money)
+              item: ja:word:かかる:かかる
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: You may take off your jacket.
+          before: うわぎを
+          after: もいいです。
+          accept:
+            - text: ぬいで
+            - text: 脱いで
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I put on shoes and then go for a walk.
+          answer:
+            text: くつをはいてからさんぽに行きます。
+            tiles:
+              - surface: くつ
+                base: くつ
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: はいて
+                base: はいて
+                reading: はいて
+              - surface: から
+                base: から
+                reading: から
+              - surface: さんぽ
+                base: さんぽ
+                reading: さんぽ
+                item: ja:word:散歩:さんぽ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          distractors:
+            - surface: で
+              base: で
+              reading: で
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I cut the paper with a knife.
+          answer:
+            text: ナイフでかみをきります。
+            tiles:
+              - surface: ナイフ
+                base: ナイフ
+                reading: ナイフ
+                item: ja:word:ナイフ:ナイフ
+              - surface: で
+                base: で
+                reading: で
+              - surface: かみ
+                base: かみ
+                reading: かみ
+                item: ja:word:紙:かみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: きります
+                base: きる
+                reading: きります
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 魚
+              match: fish
+              item: ja:word:魚:さかな
+            - term: 牛肉
+              match: beef
+              item: ja:word:牛肉:ぎゅうにく
+            - term: とり肉
+              match: chicken (meat)
+              item: ja:word:とり肉:とりにく
+            - term: バター
+              match: butter
+              item: ja:word:バター:バター
+            - term: 豚肉
+              match: pork
+              item: ja:word:豚肉:ぶたにく
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “socks”?
+          answerLanguage: target
+          accept:
+            - text: くつした
+            - text: 靴下
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I am wearing a skirt.
+          before: スカートを
+          after: います。
+          accept:
+            - text: はいて

@@ -27,6 +27,26 @@ lessons:
       - ja:word:いかが:いかが
       - ja:word:いくつ:いくつ
       - ja:word:いくら:いくら
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: どう
+              match: how
+              item: ja:word:どう:どう
+            - term: 昼御飯
+              match: lunch
+              item: ja:word:昼御飯:ひるごはん
+            - term: 貸す
+              match: to lend
+              item: ja:word:貸す:かす
+            - term: 朝御飯
+              match: breakfast
+              item: ja:word:朝御飯:あさごはん
+            - term: 晩御飯
+              match: dinner
+              item: ja:word:晩御飯:ばんごはん
   - key: ja-en:n5:shopping:kanji-1
     type: kanji
     title: 'Kanji 百 千 万'
@@ -139,6 +159,26 @@ lessons:
       - ja:word:八つ:やっつ
       - ja:word:九つ:ここのつ
       - ja:word:一人:ひとり
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夕飯
+              match: dinner
+              item: ja:word:夕飯:ゆうはん
+            - term: いかが
+              match: how about, how
+              item: ja:word:いかが:いかが
+            - term: 四つ
+              match: four (things)
+              item: ja:word:四つ:よっつ
+            - term: なぜ
+              match: why
+              item: ja:word:なぜ:なぜ
+            - term: いくつ
+              match: how many (things)
+              item: ja:word:いくつ:いくつ
   - key: ja-en:n5:shopping:native-counters
     type: grammar
     title: 'counting things one to ten'
@@ -327,3 +367,240 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:shopping:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: きれい
+              match: pretty, clean
+              item: ja:word:きれい:きれい
+            - term: 上手
+              match: good at
+              item: ja:word:上手:じょうず
+            - term: 便利
+              match: convenient
+              item: ja:word:便利:べんり
+            - term: りっぱ
+              match: splendid
+              item: ja:word:りっぱ:りっぱ
+            - term: 下手
+              match: bad at
+              item: ja:word:下手:へた
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「このかばんはいくらですか。」mean?
+          options:
+            - text: How many bags are there?
+            - text: Whose bag is this?
+            - text: How is this bag?
+            - text: How much is this bag?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Five eggs, please.”
+          options:
+            - text: たまごをいつつおねがいします。
+            - text: たまごをやっつおねがいします。
+            - text: たまごがいつかおねがいします。
+            - text: いつつをたまごおねがいします。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which question asks “How many are there?”
+          options:
+            - text: いくらですか。
+            - text: いくつありますか。
+            - text: どうですか。
+            - text: なぜですか。
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大好き
+              match: loved, liked very much
+              item: ja:word:大好き:だいすき
+            - term: 嫌
+              match: unpleasant
+              item: ja:word:嫌:いや
+            - term: 大切
+              match: important
+              item: ja:word:大切:たいせつ
+            - term: 嫌い
+              match: disliked, hated
+              item: ja:word:嫌い:きらい
+            - term: 有名
+              match: famous
+              item: ja:word:有名:ゆうめい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I borrow the teacher's book.
+          before: 先生の本を
+          after: 。
+          accept:
+            - text: かります
+            - text: 借ります
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My father bought a car.
+          before: 父は車を
+          after: 。
+          accept:
+            - text: かいました
+            - text: 買いました
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I put the bag on the desk.
+          before: かばんをつくえの上
+          after: おきます。
+          accept:
+            - text: に
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大使館
+              match: embassy
+              item: ja:word:大使館:たいしかん
+            - term: 国
+              match: country
+              item: ja:word:国:くに
+            - term: 交番
+              match: police box
+              item: ja:word:交番:こうばん
+            - term: 村
+              match: village
+              item: ja:word:村:むら
+            - term: 賑やか
+              match: lively
+              item: ja:word:賑やか:にぎやか
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: My older brother buys an expensive car.
+          before: あには
+          after: 車を買います。
+          accept:
+            - text: たかい
+            - text: 高い
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I took four fruits.
+          answer:
+            text: くだものをよっつとりました。
+            tiles:
+              - surface: くだもの
+                base: くだもの
+                reading: くだもの
+                item: ja:word:果物:くだもの
+              - surface: を
+                base: を
+                reading: を
+              - surface: よっつ
+                base: よっつ
+                reading: よっつ
+                item: ja:word:四つ:よっつ
+              - surface: とりました
+                base: とる
+                reading: とりました
+                item: ja:word:取る:とる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My mother likes this quiet town.
+          answer:
+            text: 母はこのしずかなまちがすきです。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: しずかな
+                base: しずかな
+                reading: しずかな
+              - surface: まち
+                base: まち
+                reading: まち
+                item: ja:word:町:まち
+              - surface: が
+                base: が
+                reading: が
+              - surface: すき
+                base: すき
+                reading: すき
+                item: ja:word:好き:すき
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 誕生日
+              match: birthday
+              item: ja:word:誕生日:たんじょうび
+            - term: 一昨日
+              match: the day before yesterday
+              item: ja:word:一昨日:おととい
+            - term: 今週
+              match: this week
+              item: ja:word:今週:こんしゅう
+            - term: 暇
+              match: free time, not busy
+              item: ja:word:暇:ひま
+            - term: あさって
+              match: the day after tomorrow
+              item: ja:word:あさって:あさって
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “eight things” in kana?
+          answerLanguage: target
+          accept:
+            - text: やっつ
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: How is this coffee?
+          before: このコーヒーは
+          after: ですか。
+          accept:
+            - text: どう
+            - text: いかが

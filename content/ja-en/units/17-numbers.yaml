@@ -238,3 +238,243 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:numbers:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ある
+              match: to be (things)
+              item: ja:word:ある:ある
+            - term: 好き
+              match: liked, favorite
+              item: ja:word:好き:すき
+            - term: 地下鉄
+              match: subway
+              item: ja:word:地下鉄:ちかてつ
+            - term: 居る
+              match: to be (people, animals)
+              item: ja:word:居る:いる
+            - term: 駅
+              match: station
+              item: ja:word:駅:えき
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: How do you say 47?
+          options:
+            - text: ななじゅうよん
+            - text: よんじゅうはち
+            - text: よんひゃくなな
+            - text: よんじゅうなな
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which number is 300?
+          options:
+            - text: さんびゃく
+            - text: さんじゅう
+            - text: さんぜん
+            - text: さんまん
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Two eggs, please.”
+          options:
+            - text: たまごをみっつください。
+            - text: たまごをふたつください。
+            - text: たまごはふたつます。
+            - text: ふたつのたまごです。
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 自転車
+              match: bicycle
+              item: ja:word:自転車:じてんしゃ
+            - term: 何
+              match: what
+              item: ja:word:何:なん
+            - term: 自動車
+              match: car
+              item: ja:word:自動車:じどうしゃ
+            - term: 飛行機
+              match: airplane
+              item: ja:word:飛行機:ひこうき
+            - term: 自分
+              match: oneself
+              item: ja:word:自分:じぶん
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Water, please.
+          before: 水
+          after: ください。
+          accept:
+            - text: を
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: One coffee, please.
+          before: コーヒーを
+          after: ください。
+          accept:
+            - text: ひとつ
+            - text: 一つ
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I eat three sweets.
+          before: おかしを
+          after: 食べます。
+          accept:
+            - text: みっつ
+            - text: 三つ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: どの
+              match: which (thing)
+              item: ja:word:どの:どの
+            - term: 本棚
+              match: bookshelf
+              item: ja:word:本棚:ほんだな
+            - term: その
+              match: that (thing near you)
+              item: ja:word:その:その
+            - term: 万年筆
+              match: fountain pen
+              item: ja:word:万年筆:まんねんひつ
+            - term: どれ
+              match: which one
+              item: ja:word:どれ:どれ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I am at the station.
+          before: えき
+          after: います。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Two beers, please.
+          answer:
+            text: ビールをふたつください。
+            tiles:
+              - surface: ビール
+                base: ビール
+                reading: ビール
+                item: ja:word:ビール:ビール
+              - surface: を
+                base: を
+                reading: を
+              - surface: ふたつ
+                base: ふたつ
+                reading: ふたつ
+                item: ja:word:二つ:ふたつ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I eat an egg at home.
+          answer:
+            text: わたしはいえでたまごを食べます。
+            tiles:
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: は
+                base: は
+                reading: は
+              - surface: いえ
+                base: いえ
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: たまご
+                base: たまご
+                reading: たまご
+                item: ja:word:卵:たまご
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 七
+              match: seven
+              item: ja:word:七:しち
+            - term: 机
+              match: desk
+              item: ja:word:机:つくえ
+            - term: 四
+              match: four
+              item: ja:word:四:し
+            - term: 九
+              match: nine
+              item: ja:word:九:きゅう
+            - term: 零
+              match: zero
+              item: ja:word:零:れい
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: Write 65 in kana.
+          answerLanguage: target
+          accept:
+            - text: ろくじゅうご
+            - text: 六十五
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: The police officer walks to the station.
+          before: おまわりさんはえき
+          after: あるきます。
+          accept:
+            - text: に
+            - text: へ

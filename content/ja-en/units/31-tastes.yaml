@@ -26,6 +26,26 @@ lessons:
       - ja:word:まずい:まずい
       - ja:word:おいしい:おいしい
       - ja:word:冷たい:つめたい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 全部
+              match: all, whole
+              item: ja:word:全部:ぜんぶ
+            - term: 橋
+              match: bridge
+              item: ja:word:橋:はし
+            - term: 乗る
+              match: to ride, get on
+              item: ja:word:乗る:のる
+            - term: 映画館
+              match: movie theater
+              item: ja:word:映画館:えいがかん
+            - term: 交差点
+              match: intersection
+              item: ja:word:交差点:こうさてん
   - key: ja-en:n5:tastes:amari-nai
     type: grammar
     title: not very, not at all
@@ -137,6 +157,26 @@ lessons:
       - ja:word:多い:おおい
       - ja:word:少ない:すくない
       - ja:word:重い:おもい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一緒
+              match: together
+              item: ja:word:一緒:いっしょ
+            - term: 初め
+              match: beginning
+              item: ja:word:初め:はじめ
+            - term: 牛肉
+              match: beef
+              item: ja:word:牛肉:ぎゅうにく
+            - term: 初めて
+              match: for the first time
+              item: ja:word:初めて:はじめて
+            - term: 肉
+              match: meat
+              item: ja:word:肉:にく
   - key: ja-en:n5:tastes:no-pronoun
     type: grammar
     title: 'mine, the one of (noun replaced by の)'
@@ -233,3 +273,238 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:tastes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 半分
+              match: half
+              item: ja:word:半分:はんぶん
+            - term: キログラム
+              match: kilogram
+              item: ja:word:キログラム:キログラム
+            - term: グラム
+              match: gram
+              item: ja:word:グラム:グラム
+            - term: キロ
+              match: kilo
+              item: ja:word:キロ:キロ
+            - term: キロメートル
+              match: kilometer
+              item: ja:word:キロメートル:キロメートル
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「この肉はあまりおいしくないです。」mean?
+          options:
+            - text: This meat is very tasty.
+            - text: This meat is not very tasty.
+            - text: This meat is not spicy at all.
+            - text: This meat is very bad.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This bag is mine.”
+          options:
+            - text: このかばんはわたしです。
+            - text: わたしのはかばんです。
+            - text: このかばんはわたしのです。
+            - text: このわたしはかばんのです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 新しい?
+          options:
+            - text: 長い
+            - text: 重い
+            - text: 多い
+            - text: 古い
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ページ
+              match: page
+              item: ja:word:ページ:ページ
+            - term: 二十歳
+              match: 20 years old
+              item: ja:word:二十歳:はたち
+            - term: メートル
+              match: meter
+              item: ja:word:メートル:メートル
+            - term: 番号
+              match: number
+              item: ja:word:番号:ばんごう
+            - term: 年
+              match: year, age
+              item: ja:word:年:とし
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: This ramen is not spicy at all.
+          before: このラーメンはぜんぜん
+          after: です。
+          accept:
+            - text: からくない
+            - text: 辛くない
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: My father likes fish.
+          before: 父はさかな
+          after: すきです。
+          accept:
+            - text: が
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: There are few people in this village.
+          before: このむらは人が
+          after: です。
+          accept:
+            - text: すくない
+            - text: 少ない
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 九つ
+              match: nine (things)
+              item: ja:word:九つ:ここのつ
+            - term: 郵便局
+              match: post office
+              item: ja:word:郵便局:ゆうびんきょく
+            - term: 八つ
+              match: eight (things)
+              item: ja:word:八つ:やっつ
+            - term: 一人
+              match: one person
+              item: ja:word:一人:ひとり
+            - term: いかが
+              match: how about, how
+              item: ja:word:いかが:いかが
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: The heavy bag is the teacher's.
+          before: おもいかばんは先生
+          after: です。
+          accept:
+            - text: の
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This road is long.
+          answer:
+            text: このみちは長いです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: みち
+                base: みち
+                reading: みち
+                item: ja:word:道:みち
+              - surface: は
+                base: は
+                reading: は
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's buy beef or pork.
+          answer:
+            text: ぎゅうにくかぶたにくをかいましょう。
+            tiles:
+              - surface: ぎゅうにく
+                base: ぎゅうにく
+                reading: ぎゅうにく
+                item: ja:word:牛肉:ぎゅうにく
+              - surface: か
+                base: か
+                reading: か
+              - surface: ぶたにく
+                base: ぶたにく
+                reading: ぶたにく
+                item: ja:word:豚肉:ぶたにく
+              - surface: を
+                base: を
+                reading: を
+              - surface: かいましょう
+                base: かう
+                reading: かいましょう
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 喫茶店
+              match: coffee shop
+              item: ja:word:喫茶店:きっさてん
+            - term: 病院
+              match: hospital
+              item: ja:word:病院:びょういん
+            - term: 八百屋
+              match: greengrocer
+              item: ja:word:八百屋:やおや
+            - term: 食堂
+              match: dining hall
+              item: ja:word:食堂:しょくどう
+            - term: 店
+              match: shop
+              item: ja:word:店:みせ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “delicious”?
+          answerLanguage: target
+          accept:
+            - text: おいしい
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: Three fish, please.
+          before: さかなを
+          after: ください。
+          accept:
+            - text: さんびき
+            - text: 三びき
+            - text: みっつ
+            - text: 三つ
+            - text: 三匹

@@ -237,6 +237,7 @@ Manabi is a self-contained system: one server deployment used through web browse
 | FR-242 | Allow a second course to be added by registering a plugin and importing a content pack, with no change to core, API or web application code (a new analyzer adapter in the importers package is allowed if the language needs one) | PR-80 | v1.0 |
 | FR-243 | Keep all interface text in a translation catalog | PR-82 | M1 |
 | FR-244 | Treat levels and sections as data, so that N2 and N1 sections can be added to the Japanese course by importing content alone | PR-80 | v1.0 |
+| FR-256 | Let a level span several sections, each with its own title and size: a level counts as completed when all its sections are, and a unit number that a practice mode recommends is counted across them. Plan repetition in the pack: each word taught in a level comes back in the exercises of the next 3 units and again 5 or more units later, and each unit ends with a unit review | PR-80 | v1.0 |
 
 ## 4. External interface requirements
 
@@ -386,7 +387,7 @@ Every PRD requirement maps to at least one requirement here.
 | PR-74 | Content editor | FR-022, FR-049, FR-220 to FR-225, FR-228, FR-229, FR-234, FR-237, FR-238, FR-059 |
 | PR-75 | Dataset importer | FR-226, FR-230, FR-233 to FR-239, DR-11, DR-12, DR-13, NFR-62 |
 | PR-76 | Export and delete | FR-008, DR-07, DR-10 |
-| PR-80 | Languages as packs and plugins | FR-023, FR-227, FR-240, FR-242, FR-244 |
+| PR-80 | Languages as packs and plugins | FR-023, FR-227, FR-240, FR-242, FR-244, FR-256 |
 | PR-81 | Script features per language | FR-241 |
 | PR-82 | Translatable interface | FR-243 |
 | PR-83 | Responsive, installable | IF-01, IF-02, NFR-40 |

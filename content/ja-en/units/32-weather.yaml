@@ -26,6 +26,26 @@ lessons:
       - ja:word:温い:ぬるい
       - ja:word:熱い:あつい
       - ja:word:暑い:あつい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: そして
+              match: and, and then
+              item: ja:word:そして:そして
+            - term: 立つ
+              match: to stand
+              item: ja:word:立つ:たつ
+            - term: じゃあ
+              match: well then
+              item: ja:word:じゃあ:じゃあ
+            - term: 歌う
+              match: to sing
+              item: ja:word:歌う:うたう
+            - term: 結構
+              match: fine, no thank you
+              item: ja:word:結構:けっこう
   - key: ja-en:n5:weather:kanji-1
     type: kanji
     title: 'Kanji 天 雨'
@@ -160,6 +180,26 @@ lessons:
       - ja:word:来月:らいげつ
       - ja:word:毎月:まいげつ
       - ja:word:毎月:まいつき
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: じゃ
+              match: well then
+              item: ja:word:じゃ:じゃ
+            - term: 温い
+              match: lukewarm
+              item: ja:word:温い:ぬるい
+            - term: 来週
+              match: next week
+              item: ja:word:来週:らいしゅう
+            - term: 雪
+              match: snow
+              item: ja:word:雪:ゆき
+            - term: 熱い
+              match: hot (to touch)
+              item: ja:word:熱い:あつい
   - key: ja-en:n5:weather:na-adjective-past
     type: grammar
     title: 'na-adjectives, past'
@@ -274,3 +314,222 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:weather:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 肉
+              match: meat
+              item: ja:word:肉:にく
+            - term: 豚肉
+              match: pork
+              item: ja:word:豚肉:ぶたにく
+            - term: バター
+              match: butter
+              item: ja:word:バター:バター
+            - term: 牛肉
+              match: beef
+              item: ja:word:牛肉:ぎゅうにく
+            - term: とり肉
+              match: chicken (meat)
+              item: ja:word:とり肉:とりにく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「せんしゅうはさむかったです。」mean?
+          options:
+            - text: It is cold this week.
+            - text: It was not cold last week.
+            - text: It was cold last week.
+            - text: It was hot last week.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The trip was not good.”
+          options:
+            - text: りょこうはよかったです。
+            - text: りょこうはよくないです。
+            - text: りょこうはいいじゃありませんでした。
+            - text: りょこうはよくなかったです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one means “The town was lively.”
+          options:
+            - text: 町はにぎやかでした。
+            - text: 町はにぎやかかったです。
+            - text: 町はにぎやかじゃありません。
+            - text: 町がにぎやかいです。
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 甘い
+              match: sweet
+              item: ja:word:甘い:あまい
+            - term: まずい
+              match: bad-tasting
+              item: ja:word:まずい:まずい
+            - term: 飴
+              match: candy
+              item: ja:word:飴:あめ
+            - term: 辛い
+              match: spicy
+              item: ja:word:辛い:からい
+            - term: 短い
+              match: short
+              item: ja:word:短い:みじかい
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: The weather was good yesterday.
+          before: きのうは天気が
+          after: です。
+          accept:
+            - text: よかった
+            - text: 良かった
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: It was not hot this month.
+          before: こんげつは
+          after: です。
+          accept:
+            - text: あつくなかった
+            - text: 暑くなかった
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The mountain was quiet.
+          before: 山はしずか
+          after: 。
+          accept:
+            - text: でした
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 重い
+              match: heavy
+              item: ja:word:重い:おもい
+            - term: 買い物
+              match: shopping
+              item: ja:word:買い物:かいもの
+            - term: 少ない
+              match: few
+              item: ja:word:少ない:すくない
+            - term: 始め
+              match: beginning
+              item: ja:word:始め:はじめ
+            - term: 多い
+              match: many, a lot
+              item: ja:word:多い:おおい
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Next month I go to my friend's town.
+          before: ''
+          after: 友だちのまちに行きます。
+          accept:
+            - text: らいげつ
+            - text: 来月
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The wind was cold.
+          answer:
+            text: かぜがつめたかったです。
+            tiles:
+              - surface: かぜ
+                base: かぜ
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: が
+                base: が
+                reading: が
+              - surface: つめたかった
+                base: つめたい
+                reading: つめたかった
+                item: ja:word:冷たい:つめたい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is cool in the evening.
+          answer:
+            text: ゆうがたはすずしいです。
+            tiles:
+              - surface: ゆうがた
+                base: ゆうがた
+                reading: ゆうがた
+                item: ja:word:夕方:ゆうがた
+              - surface: は
+                base: は
+                reading: は
+              - surface: すずしい
+                base: すずしい
+                reading: すずしい
+                item: ja:word:涼しい:すずしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 会う
+              match: to meet
+              item: ja:word:会う:あう
+            - term: 仕事
+              match: work, job
+              item: ja:word:仕事:しごと
+            - term: 知る
+              match: to know
+              item: ja:word:知る:しる
+            - term: 待つ
+              match: to wait
+              item: ja:word:待つ:まつ
+            - term: 勤める
+              match: to be employed
+              item: ja:word:勤める:つとめる
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “snow”?
+          answerLanguage: target
+          accept:
+            - text: ゆき
+            - text: 雪
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: Is the fish new or old?
+          before: さかなはあたらしいですか、
+          after: ですか。
+          accept:
+            - text: ふるい
+            - text: 古い

@@ -148,8 +148,8 @@ A `grammar` lesson with authored exercises (`units/15-eat-drink.yaml`):
         accept: [{ text: を, tiles: [{ surface: を, base: を, reading: を }] }]
 ```
 
-`kanji` and `listening` lessons have the same shape as above (see any N5 unit). A `unit_review` has no
-N5 example yet: when the first one is authored, copy it here.
+`kanji` and `listening` lessons have the same shape as above (see any N5 unit). Every
+N5 unit ends with a `unit_review`; `units/40-body.yaml` is a full example.
 
 ```yaml
 - { key: ja-en:n5:kanji-1:water, type: kanji, title: 水, status: draft, items: [ja:kanji:水] }
@@ -158,7 +158,7 @@ N5 example yet: when the first one is authored, copy it here.
   type: unit_review
   title: Unit review
   status: draft
-  exercises: [] # write 10 to 15 here before publishing; `choice`, `fill_blank` and the rest
+  exercises: [] # write 10 to 15: sentence exercises, and `match_pairs` boards of earlier words
 ```
 
 ### Exercise types
@@ -570,7 +570,8 @@ order). The author decides whether to keep it.
   adjective forms with the first adjectives. Use 1 to 3 points and at most 5 kanji per unit.
 - A kanji never comes before a word written with it.
 - Each item is new in one lesson only, but it must come back: aim for once in the next 3 units and once
-  more 5 or more units later, in exercises that focus on something else.
+  more 5 or more units later, in exercises that focus on something else. Link it with `item`, so
+  `repetition.test.ts` counts it.
 - When a grammar lesson moves earlier, reread its exercise text: lint does not see untaught words there.
 - A particle lesson has only 4 authored exercises, so check that `sentences.yaml` has at least 6 blanks
   for it whose words are all taught by then.

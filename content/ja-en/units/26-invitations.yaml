@@ -46,6 +46,26 @@ lessons:
       - ja:word:初めて:はじめて
       - ja:word:初め:はじめ
       - ja:word:始め:はじめ
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 喫茶店
+              match: coffee shop
+              item: ja:word:喫茶店:きっさてん
+            - term: 郵便局
+              match: post office
+              item: ja:word:郵便局:ゆうびんきょく
+            - term: 八百屋
+              match: greengrocer
+              item: ja:word:八百屋:やおや
+            - term: いろいろ
+              match: various
+              item: ja:word:いろいろ:いろいろ
+            - term: 店
+              match: shop
+              item: ja:word:店:みせ
   - key: ja-en:n5:invitations:masen-ka
     type: grammar
     title: would you like to... (invitation)
@@ -248,3 +268,247 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:invitations:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 売る
+              match: to sell
+              item: ja:word:売る:うる
+            - term: 持つ
+              match: to hold, have
+              item: ja:word:持つ:もつ
+            - term: どう
+              match: how
+              item: ja:word:どう:どう
+            - term: 貸す
+              match: to lend
+              item: ja:word:貸す:かす
+            - term: 取る
+              match: to take
+              item: ja:word:取る:とる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Someone says「一緒に映画を見ませんか。」What do they want?
+          options:
+            - text: to invite you to a movie
+            - text: to say they saw a movie
+            - text: to say they do not watch movies
+            - text: to ask where the movie theater is
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's take a walk in the park.”
+          options:
+            - text: こうえんでさんぽをしました。
+            - text: こうえんでさんぽをしましょう。
+            - text: こうえんがさんぽをしましょう。
+            - text: こうえんでさんぽをしません。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which place do you go to when you want coffee?
+          options:
+            - text: ゆうびんきょく
+            - text: びょういん
+            - text: きっさてん
+            - text: こうさてん
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いかが
+              match: how about, how
+              item: ja:word:いかが:いかが
+            - term: 四つ
+              match: four (things)
+              item: ja:word:四つ:よっつ
+            - term: どうして
+              match: why
+              item: ja:word:どうして:どうして
+            - term: いくつ
+              match: how many (things)
+              item: ja:word:いくつ:いくつ
+            - term: 五つ
+              match: five (things)
+              item: ja:word:五つ:いつつ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Won't you ride the subway?
+          before: ちかてつに
+          after: か。
+          accept:
+            - text: のりません
+            - text: 乗りません
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: Let's rest at the coffee shop.
+          before: きっさてんで
+          after: 。
+          accept:
+            - text: やすみましょう
+            - text: 休みましょう
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The hospital is in front of the bridge.
+          before: びょういんははしの
+          after: にあります。
+          accept:
+            - text: まえ
+            - text: 前
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 七つ
+              match: seven (things)
+              item: ja:word:七つ:ななつ
+            - term: 九つ
+              match: nine (things)
+              item: ja:word:九つ:ここのつ
+            - term: 六つ
+              match: six (things)
+              item: ja:word:六つ:むっつ
+            - term: 八つ
+              match: eight (things)
+              item: ja:word:八つ:やっつ
+            - term: なぜ
+              match: why
+              item: ja:word:なぜ:なぜ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: How much is the ticket?
+          before: きっぷは
+          after: ですか。
+          accept:
+            - text: いくら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Let's buy vegetables at the greengrocer.
+          answer:
+            text: やおやでやさいをかいましょう。
+            tiles:
+              - surface: やおや
+                base: やおや
+                reading: やおや
+                item: ja:word:八百屋:やおや
+              - surface: で
+                base: で
+                reading: で
+              - surface: やさい
+                base: やさい
+                reading: やさい
+                item: ja:word:野菜:やさい
+              - surface: を
+                base: を
+                reading: を
+              - surface: かいましょう
+                base: かう
+                reading: かいましょう
+                item: ja:word:買う:かう
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The post office is beside the movie theater.
+          answer:
+            text: ゆうびんきょくはえいがかんのよこにあります。
+            tiles:
+              - surface: ゆうびんきょく
+                base: ゆうびんきょく
+                reading: ゆうびんきょく
+                item: ja:word:郵便局:ゆうびんきょく
+              - surface: は
+                base: は
+                reading: は
+              - surface: えいがかん
+                base: えいがかん
+                reading: えいがかん
+                item: ja:word:映画館:えいがかん
+              - surface: の
+                base: の
+                reading: の
+              - surface: よこ
+                base: よこ
+                reading: よこ
+                item: ja:word:横:よこ
+              - surface: に
+                base: に
+                reading: に
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: だんだん
+              match: gradually
+              item: ja:word:だんだん:だんだん
+            - term: いつも
+              match: always
+              item: ja:word:いつも:いつも
+            - term: 時々
+              match: sometimes
+              item: ja:word:時々:ときどき
+            - term: すぐに
+              match: immediately
+              item: ja:word:すぐに:すぐに
+            - term: よく
+              match: often, well
+              item: ja:word:よく:よく
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “together”?
+          answerLanguage: target
+          accept:
+            - text: いっしょ
+            - text: いっしょに
+            - text: 一緒
+            - text: 一緒に
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: It was a famous place.
+          before: ゆうめい
+          after: 所でした。
+          accept:
+            - text: な

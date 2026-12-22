@@ -261,3 +261,201 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:this-that:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: はい
+              match: yes
+              item: ja:word:はい:はい
+            - term: ありがとう
+              match: thank you
+              item: ja:word:ありがとう:ありがとう
+            - term: ごめん
+              match: sorry
+              item: ja:word:ごめん:ごめん
+            - term: いいえ
+              match: no
+              item: ja:word:いいえ:いいえ
+            - term: どうも
+              match: thanks, very (much)
+              item: ja:word:どうも:どうも
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「わたしの本」mean?
+          options:
+            - text: your book
+            - text: my desk
+            - text: my book
+            - text: this book
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one means “that umbrella over there”?
+          options:
+            - text: このかさ
+            - text: そのかさ
+            - text: どのかさ
+            - text: あのかさ
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Which one is your bag?”
+          options:
+            - text: あなたのかばんはどれですか。
+            - text: あなたのかばんはこれですか。
+            - text: どれのかばんはあなたですか。
+            - text: あなたはどのかばんですか。
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: This is my fountain pen.
+          before: これはわたし
+          after: まんねんひつです。
+          accept:
+            - text: の
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: That desk (near you) is Mom's.
+          before: その
+          after: はおかあさんのつくえです。
+          accept:
+            - text: つくえ
+            - text: 机
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Which book is it?
+          before: ''
+          after: 本ですか。
+          accept:
+            - text: どの
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 私
+              match: I, me
+              item: ja:word:私:わたくし
+            - term: 自分
+              match: oneself
+              item: ja:word:自分:じぶん
+            - term: ええ
+              match: yes
+              item: ja:word:ええ:ええ
+            - term: 何
+              match: what
+              item: ja:word:何:なん
+            - term: どれ
+              match: which one
+              item: ja:word:どれ:どれ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: This is the teacher's paper.
+          before: このかみはせんせい
+          after: かみです。
+          accept:
+            - text: の
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: That is the doctor's bag.
+          answer:
+            text: それはいしゃのかばんです。
+            tiles:
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いしゃ
+                base: いしゃ
+                reading: いしゃ
+                item: ja:word:いしゃ:いしゃ
+              - surface: の
+                base: の
+                reading: の
+              - surface: かばん
+                base: かばん
+                reading: かばん
+                item: ja:word:かばん:かばん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: この
+              base: この
+              reading: この
+              item: ja:word:この:この
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This is not my bookshelf.
+          answer:
+            text: これはわたしのほんだなじゃありません。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: わたし
+                base: わたし
+                reading: わたし
+                item: ja:word:私:わたし
+              - surface: の
+                base: の
+                reading: の
+              - surface: ほんだな
+                base: ほんだな
+                reading: ほんだな
+                item: ja:word:本棚:ほんだな
+              - surface: じゃありません
+                base: じゃありません
+                reading: じゃありません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “desk”?
+          answerLanguage: target
+          accept:
+            - text: つくえ
+            - text: 机
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: I am not a doctor.
+          before: わたしはいしゃ
+          after: ありません。
+          accept:
+            - text: じゃ
+            - text: では

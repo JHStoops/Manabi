@@ -28,6 +28,26 @@ lessons:
       - ja:word:鳴く:なく
       - ja:word:早い:はやい
       - ja:word:遅い:おそい
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 開く
+              match: to open (by itself)
+              item: ja:word:開く:あく
+            - term: テスト
+              match: test
+              item: ja:word:テスト:テスト
+            - term: 文章
+              match: text, sentences
+              item: ja:word:文章:ぶんしょう
+            - term: 覚える
+              match: to memorize
+              item: ja:word:覚える:おぼえる
+            - term: 作文
+              match: essay
+              item: ja:word:作文:さくぶん
   - key: ja-en:n5:changes:ni-naru
     type: grammar
     title: become
@@ -250,3 +270,225 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:changes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 今年
+              match: this year
+              item: ja:word:今年:ことし
+            - term: 来年
+              match: next year
+              item: ja:word:来年:らいねん
+            - term: 一昨年
+              match: the year before last
+              item: ja:word:一昨年:おととし
+            - term: 去年
+              match: last year
+              item: ja:word:去年:きょねん
+            - term: 毎年
+              match: every year
+              item: ja:word:毎年:まいとし
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「天気がよくなりました。」mean?
+          options:
+            - text: The weather was good.
+            - text: The weather became good.
+            - text: The weather became bad.
+            - text: The weather is good.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Please write it big.”
+          options:
+            - text: 大きい書いてください。
+            - text: 大きいに書いてください。
+            - text: 大きく書いてください。
+            - text: 大きくて書いてください。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The door closed.”
+          options:
+            - text: ドアをしめました。
+            - text: ドアがあきました。
+            - text: ドアをあけました。
+            - text: ドアがしまりました。
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さ来年
+              match: the year after next
+              item: ja:word:さ来年:さらいねん
+            - term: 春
+              match: spring
+              item: ja:word:春:はる
+            - term: 毎年
+              match: every year
+              item: ja:word:毎年:まいねん
+            - term: 時計
+              match: clock, watch
+              item: ja:word:時計:とけい
+            - term: 秋
+              match: autumn
+              item: ja:word:秋:あき
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I want to become a doctor.
+          before: いしゃに
+          after: たいです。
+          accept:
+            - text: なり
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The town became quiet.
+          before: 町はしずか
+          after: なりました。
+          accept:
+            - text: に
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please turn off the light.
+          before: 電気を
+          after: ください。
+          accept:
+            - text: けして
+            - text: 消して
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 休み
+              match: holiday, day off
+              item: ja:word:休み:やすみ
+            - term: 練習
+              match: practice
+              item: ja:word:練習:れんしゅう
+            - term: 夏休み
+              match: summer vacation
+              item: ja:word:夏休み:なつやすみ
+            - term: 勉強
+              match: study
+              item: ja:word:勉強:べんきょう
+            - term: 冬
+              match: winter
+              item: ja:word:冬:ふゆ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Please walk quietly.
+          before: しずか
+          after: あるいてください。
+          accept:
+            - text: に
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The flowers bloom in spring.
+          answer:
+            text: はるに花がさきます。
+            tiles:
+              - surface: はる
+                base: はる
+                reading: はる
+              - surface: に
+                base: に
+                reading: に
+              - surface: 花
+                base: 花
+                reading: はな
+                item: ja:word:花:はな
+              - surface: が
+                base: が
+                reading: が
+              - surface: さきます
+                base: さく
+                reading: さきます
+                item: ja:word:咲く:さく
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I got up early this morning.
+          answer:
+            text: けさはやくおきました。
+            tiles:
+              - surface: けさ
+                base: けさ
+                reading: けさ
+                item: ja:word:今朝:けさ
+              - surface: はやく
+                base: はやい
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: おきました
+                base: おきる
+                reading: おきました
+                item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 教える
+              match: to teach, tell
+              item: ja:word:教える:おしえる
+            - term: 質問
+              match: question
+              item: ja:word:質問:しつもん
+            - term: 答える
+              match: to answer
+              item: ja:word:答える:こたえる
+            - term: 習う
+              match: to learn
+              item: ja:word:習う:ならう
+            - term: 問題
+              match: problem
+              item: ja:word:問題:もんだい
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “to become cloudy” (dictionary form)?
+          answerLanguage: target
+          accept:
+            - text: くもる
+            - text: 曇る
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: It is raining, so I hold up my umbrella.
+          before: 雨がふっています
+          after: 、かさをさします。
+          accept:
+            - text: から

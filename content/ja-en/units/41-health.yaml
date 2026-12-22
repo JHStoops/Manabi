@@ -15,6 +15,26 @@ lessons:
       - ja:word:痛い:いたい
       - ja:word:元気:げんき
       - ja:word:丈夫:じょうぶ
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ワイシャツ
+              match: dress shirt
+              item: ja:word:ワイシャツ:ワイシャツ
+            - term: 洋服
+              match: Western clothes
+              item: ja:word:洋服:ようふく
+            - term: 上着
+              match: jacket
+              item: ja:word:上着:うわぎ
+            - term: ふろ
+              match: bath
+              item: ja:word:ふろ:ふろ
+            - term: 背広
+              match: business suit
+              item: ja:word:背広:せびろ
   - key: ja-en:n5:health:words-2
     type: vocabulary
     title: 'Words 2'
@@ -26,6 +46,26 @@ lessons:
       - ja:word:生まれる:うまれる
       - ja:word:疲れる:つかれる
       - ja:word:困る:こまる
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: セーター
+              match: sweater
+              item: ja:word:セーター:セーター
+            - term: ズボン
+              match: trousers
+              item: ja:word:ズボン:ズボン
+            - term: 靴下
+              match: socks
+              item: ja:word:靴下:くつした
+            - term: スカート
+              match: skirt
+              item: ja:word:スカート:スカート
+            - term: 靴
+              match: shoes
+              item: ja:word:靴:くつ
   - key: ja-en:n5:health:kanji-1
     type: kanji
     title: 'Kanji 気'
@@ -234,3 +274,248 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:health:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: こっち
+              match: this way
+              item: ja:word:こっち:こっち
+            - term: 顔
+              match: face
+              item: ja:word:顔:かお
+            - term: 耳
+              match: ear
+              item: ja:word:耳:みみ
+            - term: 体
+              match: body
+              item: ja:word:体:からだ
+            - term: 目
+              match: eye
+              item: ja:word:目:め
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「ねるまえに、くすりをのみます。」mean?
+          options:
+            - text: I go to bed before taking medicine.
+            - text: I took medicine and slept.
+            - text: Please take medicine before bed.
+            - text: I take medicine before going to bed.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I wash my hands before eating.”
+          options:
+            - text: 食べるまえに手をあらいます。
+            - text: 食べたまえに手をあらいます。
+            - text: 手をあらうまえに食べます。
+            - text: 食べまえに手をあらいます。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Your friend has a cold. What do you tell them?
+          options:
+            - text: おさけをのみましょう。
+            - text: くすりをのんでください。
+            - text: りょうりがきらいです。
+            - text: けっこんしましょう。
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 口
+              match: mouth
+              item: ja:word:口:くち
+            - term: 足
+              match: foot, leg
+              item: ja:word:足:あし
+            - term: 鼻
+              match: nose
+              item: ja:word:鼻:はな
+            - term: 歯
+              match: tooth
+              item: ja:word:歯:は
+            - term: おなか
+              match: stomach
+              item: ja:word:おなか:おなか
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I have a headache (my head hurts).
+          before: 頭が
+          after: です。
+          accept:
+            - text: いたい
+            - text: 痛い
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I read the newspaper before work.
+          before: しごと
+          after: 前にしんぶんを読みます。
+          accept:
+            - text: の
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: My grandmother is healthy.
+          before: おばあさんは
+          after: です。
+          accept:
+            - text: 元気
+            - text: げんき
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 吸う
+              match: to smoke, breathe in
+              item: ja:word:吸う:すう
+            - term: かかる
+              match: to take (time, money)
+              item: ja:word:かかる:かかる
+            - term: 声
+              match: voice
+              item: ja:word:声:こえ
+            - term: はく
+              match: to put on (shoes, trousers)
+              item: ja:word:はく:はく
+            - term: 背
+              match: height, back
+              item: ja:word:背:せ
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: I got tired, so I slept.
+          before: つかれました
+          after: 、ねました。
+          accept:
+            - text: から
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I was born in Japan.
+          answer:
+            text: 日本で生まれました。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にほん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 生まれました
+                base: 生まれる
+                reading: うまれました
+                item: ja:word:生まれる:うまれる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I call my mother before I cook.
+          answer:
+            text: りょうりをするまえに母にでんわをします。
+            tiles:
+              - surface: りょうり
+                base: りょうり
+                reading: りょうり
+                item: ja:word:料理:りょうり
+              - surface: を
+                base: を
+                reading: を
+              - surface: する
+                base: する
+                reading: する
+                item: ja:word:する:する
+              - surface: まえに
+                base: まえに
+                reading: まえに
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: でんわ
+                base: でんわ
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 7
+              - 8
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 冷蔵庫
+              match: refrigerator
+              item: ja:word:冷蔵庫:れいぞうこ
+            - term: お風呂
+              match: bath
+              item: ja:word:お風呂:おふろ
+            - term: ストーブ
+              match: heater
+              item: ja:word:ストーブ:ストーブ
+            - term: 服
+              match: clothes
+              item: ja:word:服:ふく
+            - term: シャワー
+              match: shower
+              item: ja:word:シャワー:シャワー
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “illness”?
+          answerLanguage: target
+          accept:
+            - text: びょうき
+            - text: 病気
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: Please do not take this medicine.
+          before: このくすりを
+          after: でください。
+          accept:
+            - text: のまない
+            - text: 飲まない

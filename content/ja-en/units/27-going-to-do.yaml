@@ -27,6 +27,26 @@ lessons:
       - ja:word:待つ:まつ
       - ja:word:歌う:うたう
       - ja:word:立つ:たつ
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 向こう
+              match: over there, beyond
+              item: ja:word:向こう:むこう
+            - term: 横
+              match: beside, side
+              item: ja:word:横:よこ
+            - term: 後ろ
+              match: behind
+              item: ja:word:後ろ:うしろ
+            - term: 始め
+              match: beginning
+              item: ja:word:始め:はじめ
+            - term: 隣
+              match: next to, neighboring
+              item: ja:word:隣:となり
   - key: ja-en:n5:going-to-do:kanji-1
     type: kanji
     title: 'Kanji 間'
@@ -143,6 +163,26 @@ lessons:
       - ja:word:では:では
       - ja:word:それでは:それでは
       - ja:word:そして:そして
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 近く
+              match: nearby
+              item: ja:word:近く:ちかく
+            - term: 所
+              match: place
+              item: ja:word:所:ところ
+            - term: 廊下
+              match: corridor
+              item: ja:word:廊下:ろうか
+            - term: 辺
+              match: area
+              item: ja:word:辺:へん
+            - term: 部屋
+              match: room
+              item: ja:word:部屋:へや
   - key: ja-en:n5:going-to-do:to-issho
     type: grammar
     title: together with
@@ -246,3 +286,235 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:going-to-do:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 郵便局
+              match: post office
+              item: ja:word:郵便局:ゆうびんきょく
+            - term: 八百屋
+              match: greengrocer
+              item: ja:word:八百屋:やおや
+            - term: 食堂
+              match: dining hall
+              item: ja:word:食堂:しょくどう
+            - term: 店
+              match: shop
+              item: ja:word:店:みせ
+            - term: 喫茶店
+              match: coffee shop
+              item: ja:word:喫茶店:きっさてん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「かいものに行きます。」mean?
+          options:
+            - text: I go to the company.
+            - text: I go shopping.
+            - text: I went shopping.
+            - text: I buy something at home.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I came to the station to meet a friend.”
+          options:
+            - text: えきでともだちにあいました。
+            - text: えきにともだちがあいに来ます。
+            - text: えきにともだちにあいに来ました。
+            - text: ともだちのえきに来ました。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You do not want more tea. What do you say?
+          options:
+            - text: おねがいします。
+            - text: そして。
+            - text: いかがですか。
+            - text: けっこうです。
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 道
+              match: road, way
+              item: ja:word:道:みち
+            - term: 交差点
+              match: intersection
+              item: ja:word:交差点:こうさてん
+            - term: 映画館
+              match: movie theater
+              item: ja:word:映画館:えいがかん
+            - term: 橋
+              match: bridge
+              item: ja:word:橋:はし
+            - term: 旅行
+              match: trip
+              item: ja:word:旅行:りょこう
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I go to a restaurant to eat.
+          before: レストランに
+          after: に行きます。
+          accept:
+            - text: たべ
+            - text: 食べ
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I walked together with my mother.
+          before: 母
+          after: いっしょにあるきました。
+          accept:
+            - text: と
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: My father works at a bank.
+          before: 父はぎんこう
+          after: はたらきます。
+          accept:
+            - text: で
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いちばん
+              match: most, number one
+              item: ja:word:いちばん:いちばん
+            - term: 初めて
+              match: for the first time
+              item: ja:word:初めて:はじめて
+            - term: 全部
+              match: all, whole
+              item: ja:word:全部:ぜんぶ
+            - term: 同じ
+              match: same
+              item: ja:word:同じ:おなじ
+            - term: 乗る
+              match: to ride, get on
+              item: ja:word:乗る:のる
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: Won't you sing together?
+          before: いっしょに
+          after: か。
+          accept:
+            - text: うたいません
+            - text: 歌いません
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I wait at the entrance.
+          answer:
+            text: いりぐちでまちます。
+            tiles:
+              - surface: いりぐち
+                base: いりぐち
+                reading: いりぐち
+                item: ja:word:入口:いりぐち
+              - surface: で
+                base: で
+                reading: で
+              - surface: まちます
+                base: まつ
+                reading: まちます
+                item: ja:word:待つ:まつ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I go to the bank with my older brother.
+          answer:
+            text: あにといっしょにぎんこうに行きます。
+            tiles:
+              - surface: あに
+                base: あに
+                reading: あに
+                item: ja:word:兄:あに
+              - surface: と
+                base: と
+                reading: と
+              - surface: いっしょに
+                base: いっしょに
+                reading: いっしょに
+              - surface: ぎんこう
+                base: ぎんこう
+                reading: ぎんこう
+                item: ja:word:銀行:ぎんこう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行きます
+                base: 行く
+                reading: いきます
+                item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 外
+              match: outside
+              item: ja:word:外:そと
+            - term: 初め
+              match: beginning
+              item: ja:word:初め:はじめ
+            - term: 上
+              match: above, on top
+              item: ja:word:上:うえ
+            - term: 左
+              match: left
+              item: ja:word:左:ひだり
+            - term: 中
+              match: inside
+              item: ja:word:中:なか
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “money”?
+          answerLanguage: target
+          accept:
+            - text: おかね
+            - text: お金
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: There are five tickets.
+          before: きっぷが
+          after: あります。
+          accept:
+            - text: いつつ
+            - text: 五つ
+            - text: ごまい
+            - text: 五まい
+            - text: 五枚

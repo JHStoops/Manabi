@@ -15,6 +15,26 @@ lessons:
       - ja:word:キロメートル:キロメートル
       - ja:word:グラム:グラム
       - ja:word:メートル:メートル
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いくつ
+              match: how many (things)
+              item: ja:word:いくつ:いくつ
+            - term: 置く
+              match: to put
+              item: ja:word:置く:おく
+            - term: なぜ
+              match: why
+              item: ja:word:なぜ:なぜ
+            - term: 借りる
+              match: to borrow
+              item: ja:word:借りる:かりる
+            - term: どう
+              match: how
+              item: ja:word:どう:どう
   - key: ja-en:n5:counting-things:words-2
     type: vocabulary
     title: 'Words 2'
@@ -24,6 +44,26 @@ lessons:
       - ja:word:番号:ばんごう
       - ja:word:二十歳:はたち
       - ja:word:年:とし
+    exercises: # Words from earlier units, so they come back (n5.md, Repetition)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いくら
+              match: how much (money)
+              item: ja:word:いくら:いくら
+            - term: 五つ
+              match: five (things)
+              item: ja:word:五つ:いつつ
+            - term: 七つ
+              match: seven (things)
+              item: ja:word:七つ:ななつ
+            - term: 四つ
+              match: four (things)
+              item: ja:word:四つ:よっつ
+            - term: 六つ
+              match: six (things)
+              item: ja:word:六つ:むっつ
   - key: ja-en:n5:counting-things:kanji-1
     type: kanji
     title: 'Kanji 半'
@@ -218,3 +258,250 @@ lessons:
     type: listening
     title: 'Listening'
     status: published
+  - key: ja-en:n5:counting-things:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一日
+              match: 1st of the month
+              item: ja:word:一日:ついたち
+            - term: 三日
+              match: 3rd of the month
+              item: ja:word:三日:みっか
+            - term: 五日
+              match: 5th of the month
+              item: ja:word:五日:いつか
+            - term: 二日
+              match: 2nd of the month
+              item: ja:word:二日:ふつか
+            - term: 四日
+              match: 4th of the month
+              item: ja:word:四日:よっか
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one means “three books”?
+          options:
+            - text: 本を三さつ
+            - text: 本を三まい
+            - text: 本を三だい
+            - text: 本を三ぼん
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I drink tea or coffee.”
+          options:
+            - text: お茶とコーヒーをのみます。
+            - text: お茶かコーヒーをのみます。
+            - text: お茶もコーヒーものみます。
+            - text: お茶はコーヒーをのみます。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which counter is for cars?
+          options:
+            - text: まい
+            - text: さつ
+            - text: だい
+            - text: ほん
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 六日
+              match: 6th of the month
+              item: ja:word:六日:むいか
+            - term: 八日
+              match: 8th of the month
+              item: ja:word:八日:ようか
+            - term: 一日
+              match: one day
+              item: ja:word:一日:いちにち
+            - term: 七日
+              match: 7th of the month
+              item: ja:word:七日:なのか
+            - term: 九日
+              match: 9th of the month
+              item: ja:word:九日:ここのか
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Two sheets of paper, please.
+          before: かみを二
+          after: ください。
+          accept:
+            - text: まい
+            - text: 枚
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I walk two kilometers every morning.
+          before: まいあさ二
+          after: あるきます。
+          accept:
+            - text: キロ
+            - text: キロメートル
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Is the class on Monday or Wednesday?
+          before: じゅぎょうは月曜日
+          after: 水曜日ですか。
+          accept:
+            - text: か
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 一月
+              match: one month
+              item: ja:word:一月:ひとつき
+            - term: 火曜日
+              match: Tuesday
+              item: ja:word:火曜日:かようび
+            - term: 二十日
+              match: 20th of the month
+              item: ja:word:二十日:はつか
+            - term: 日曜日
+              match: Sunday
+              item: ja:word:日曜日:にちようび
+            - term: 十日
+              match: 10th of the month
+              item: ja:word:十日:とおか
+      - key: fill-4
+        type: fill_blank
+        payload:
+          prompt: My older brother is 20 years old.
+          before: あには
+          after: です。
+          accept:
+            - text: はたち
+            - text: 二十歳
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Half of the money is yours.
+          answer:
+            text: お金のはんぶんはあなたのお金です。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: の
+                base: の
+                reading: の
+              - surface: はんぶん
+                base: はんぶん
+                reading: はんぶん
+                item: ja:word:半分:はんぶん
+              - surface: は
+                base: は
+                reading: は
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: か
+              base: か
+              reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I read ten pages of the book.
+          answer:
+            text: 本を十ページよみました。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 十
+                base: 十
+                reading: じゅっ
+              - surface: ページ
+                base: ページ
+                reading: ページ
+                item: ja:word:ページ:ページ
+              - surface: よみました
+                base: よむ
+                reading: よみました
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 月
+              match: moon
+              item: ja:word:月:つき
+            - term: 木曜日
+              match: Thursday
+              item: ja:word:木曜日:もくようび
+            - term: 土曜日
+              match: Saturday
+              item: ja:word:土曜日:どようび
+            - term: 貸す
+              match: to lend
+              item: ja:word:貸す:かす
+            - term: 金曜日
+              match: Friday
+              item: ja:word:金曜日:きんようび
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “number” (as in a phone number)?
+          answerLanguage: target
+          accept:
+            - text: ばんごう
+            - text: 番号
+      - key: fill-5
+        type: fill_blank
+        payload:
+          prompt: Why is that man at the bank?
+          before: ''
+          after: あの男の人はぎんこうにいますか。
+          accept:
+            - text: どうして
+            - text: なぜ
