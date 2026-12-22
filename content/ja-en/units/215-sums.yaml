@@ -1,0 +1,1189 @@
+# N2 unit 43 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:sums
+section: ja-en:n2-3
+title: Doing the sums
+status: published
+lessons:
+  - key: ja-en:n2:sums:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:算数:さんすう
+      - ja:word:整数:せいすう
+      - ja:word:小数:しょうすう
+      - ja:word:分数:ぶんすう
+      - ja:word:偶数:ぐうすう
+      - ja:word:引き算:ひきざん
+      - ja:word:釣り合う:つりあう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 杉
+              match: Japanese cedar
+              item: ja:word:杉:すぎ
+            - term: 竹
+              match: bamboo
+              item: ja:word:竹:たけ
+            - term: 紅葉
+              match: maple
+              item: ja:word:紅葉:もみじ
+            - term: ばら
+              match: rose
+              item: ja:word:ばら:ばら
+            - term: 生け花
+              match: flower arranging
+              item: ja:word:生け花:いけばな
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 温室
+              match: greenhouse
+              item: ja:word:温室:おんしつ
+            - term: 匂う
+              match: to smell
+              item: ja:word:匂う:におう
+            - term: 干す
+              match: to dry (in the sun)
+              item: ja:word:干す:ほす
+            - term: こする
+              match: to rub
+              item: ja:word:こする:こする
+            - term: 刻む
+              match: to chop, to carve
+              item: ja:word:刻む:きざむ
+  - key: ja-en:n2:sums:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:かけ算:かけざん
+      - ja:word:割り算:わりざん
+      - ja:word:方程式:ほうていしき
+      - ja:word:公式:こうしき
+      - ja:word:四捨五入:ししゃごにゅう
+      - ja:word:等分:とうぶん
+      - ja:word:曲げる:まげる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 紅葉
+              match: autumn leaves
+              item: ja:word:紅葉:こうよう
+            - term: 園芸
+              match: gardening
+              item: ja:word:園芸:えんげい
+            - term: 芯
+              match: core
+              item: ja:word:芯:しん
+            - term: 茂る
+              match: to grow thick
+              item: ja:word:茂る:しげる
+            - term: しぼむ
+              match: to wilt
+              item: ja:word:しぼむ:しぼむ
+  - key: ja-en:n2:sums:to-sureba
+    type: grammar
+    title: 'If we assume: とすれば'
+    status: published
+    items:
+      - ja:grammar:to-sureba
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “If that is true, it is a big problem.”?
+          options:
+            - text: それが本当をとすれば、大きな問題だ。
+            - text: それが本当にすれば、大きな問題だ。
+            - text: それが本当のとすれば、大きな問題だ。
+            - text: それが本当だとすれば、大きな問題だ。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “If you were to go, when would it be?”?
+          options:
+            - text: 行ってとすれば、いつがいいですか。
+            - text: 行きとすれば、いつがいいですか。
+            - text: 行くをすれば、いつがいいですか。
+            - text: 行くとすれば、いつがいいですか。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “If they are not the criminal, who is it?”?
+          options:
+            - text: 彼が犯人でなくとすれば、誰だろう。
+            - text: 彼が犯人でないにすれば、誰だろう。
+            - text: 彼が犯人でなけれとすれば、誰だろう。
+            - text: 彼が犯人でないとすれば、誰だろう。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一日十ページ読むとすれば、一か月かかる。」mean?
+          options:
+            - text: You read ten pages in a month.
+            - text: It took a day to read ten pages.
+            - text: If you read ten pages a day, it takes a month.
+            - text: You must read ten pages every month.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「できる人がいるとすれば、彼だけだ。」mean?
+          options:
+            - text: Everyone but him can do it.
+            - text: If anyone can do it, it is only him.
+            - text: He says that he can do it.
+            - text: He is only one of those who can.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「歩くとすれば、一時間はかかる。」mean?
+          options:
+            - text: We walked for an hour.
+            - text: We can walk for only an hour.
+            - text: If we were to walk, it would take at least an hour.
+            - text: It takes an hour, so we will not walk.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does とすれば do?
+          options:
+            - text: tells what someone said
+            - text: says why something happened
+            - text: asks for permission
+            - text: supposes something and thinks from there
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is used in nearly the same way?
+          options:
+            - text: としては
+            - text: としたら
+            - text: として
+            - text: としても
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What often comes at the end?
+          options:
+            - text: ください
+            - text: ましょう
+            - text: なさい
+            - text: だろう or はずだ
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You guess from a wet road that it rained. Your friend says that the rain stopped at six. What do you say?
+          options:
+            - text: 六時にやんだとしても、もう出られるはずだ。
+            - text: 六時にやんだとすれば、もう出られるはずだ。
+            - text: 六時にやむまで、もう出られるはずだ。
+            - text: 六時にやんだくせに、もう出られるはずだ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: If we suppose that it is a lie, why did they say it? (use うそ)
+          before: ''
+          after: とすれば、なぜ言ったのだろう。
+          accept:
+            - text: うそだ
+            - text: 嘘だ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: If you were to buy one, which would it be? (use 買う)
+          before: ''
+          after: とすれば、どれがいいですか。
+          accept:
+            - text: 買う
+            - text: かう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If they left at nine, they should be here soon. (use 出る)
+          before: 九時に
+          after: とすれば、もうすぐ着くはずだ。
+          accept:
+            - text: 出た
+            - text: でた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: If ten people come, we need more chairs.
+          before: 十人来る
+          after: 、いすが足りない。
+          accept:
+            - text: とすれば
+            - text: としたら
+            - text: とすると
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: If this is right, that is a mistake. (use 正しい)
+          before: これが
+          after: とすれば、あれは間違いだ。
+          accept:
+            - text: 正しい
+            - text: ただしい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: If there is no train, how do we get home? (use ない)
+          before: 電車が
+          after: とすれば、どうやって帰るのか。
+          accept:
+            - text: ない
+            - text: 無い
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: If I were born again, I would be a bird. (use なる)
+          before: 鳥に
+          after: とすれば、どこへ飛ぼうか。
+          accept:
+            - text: なる
+            - text: なれる
+            - text: なった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: If we suppose x is three, y is five. (use 三)
+          before: xが
+          after: とすれば、yは五だ。
+          accept:
+            - text: 三だ
+            - text: さんだ
+            - text: ３だ
+            - text: 3だ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: If it is broken, who broke it?
+          answer:
+            text: 壊れているとすれば誰が壊したのか。
+            tiles:
+              - surface: 壊れている
+                base: 壊れる
+                reading: こわれている
+                item: ja:word:壊れる:こわれる
+              - surface: と
+                base: と
+                reading: と
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 壊した
+                base: 壊す
+                reading: こわした
+                item: ja:word:壊す:こわす
+              - surface: の
+                base: の
+                reading: の
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: If we go by car, it takes two hours.
+          answer:
+            text: 車で行くとすれば二時間かかる。
+            tiles:
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: で
+                base: で
+                reading: で
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: と
+                base: と
+                reading: と
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 二時間
+                base: 二時間
+                reading: にじかん
+              - surface: かかる
+                base: かかる
+                reading: かかる
+                item: ja:word:かかる:かかる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: If that is so, we have no time.
+          answer:
+            text: そうだとすれば時間がない。
+            tiles:
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: If one costs 100 yen, ten cost 1,000 yen.
+          answer:
+            text: 一つ百円だとすれば十で千円だ。
+            tiles:
+              - surface: 一つ
+                base: 一つ
+                reading: ひとつ
+                item: ja:word:一つ:ひとつ
+              - surface: 百円
+                base: 百円
+                reading: ひゃくえん
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: と
+                base: と
+                reading: と
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 十
+                base: 十
+                reading: じゅう
+              - surface: で
+                base: で
+                reading: で
+              - surface: 千円
+                base: 千円
+                reading: せんえん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: If they know it, they will tell us.
+          answer:
+            text: 知っているとすれば教えてくれるだろう。
+            tiles:
+              - surface: 知っている
+                base: 知る
+                reading: しっている
+                item: ja:word:知る:しる
+              - surface: と
+                base: と
+                reading: と
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 教えてくれる
+                base: 教える
+                reading: おしえてくれる
+                item: ja:word:教える:おしえる
+              - surface: だろう
+                base: だ
+                reading: だろう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:sums:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:マイナス:マイナス
+      - ja:word:イコール:イコール
+      - ja:word:面積:めんせき
+      - ja:word:体積:たいせき
+      - ja:word:容積:ようせき
+      - ja:word:チョーク:チョーク
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 散る
+              match: to fall (petals), to scatter
+              item: ja:word:散る:ちる
+            - term: 散らす
+              match: to scatter (something)
+              item: ja:word:散らす:ちらす
+            - term: 大木
+              match: big tree
+              item: ja:word:大木:たいぼく
+            - term: 削る
+              match: to shave, to sharpen
+              item: ja:word:削る:けずる
+            - term: 撒く
+              match: to scatter, to sprinkle
+              item: ja:word:撒く:まく
+  - key: ja-en:n2:sums:kanji-1
+    type: kanji
+    title: Kanji 算 卒 贈 捨
+    status: published
+    items:
+      - ja:kanji:算
+      - ja:kanji:卒
+      - ja:kanji:贈
+      - ja:kanji:捨
+  - key: ja-en:n2:sums:ni-sureba
+    type: grammar
+    title: 'From the standpoint of: にすれば'
+    status: published
+    items:
+      - ja:grammar:ni-sureba
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “For the parents, it is a worry.”?
+          options:
+            - text: 親にすれば、心配だ。
+            - text: 親をすれば、心配だ。
+            - text: 親がすれば、心配だ。
+            - text: 親とにすれば、心配だ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “From my point of view, it is not so easy.”?
+          options:
+            - text: 私をすれば、そう簡単ではない。
+            - text: 私のすれば、そう簡単ではない。
+            - text: 私にすれば、そう簡単ではない。
+            - text: 私へにすれば、そう簡単ではない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “To them, it was only a joke.”?
+          options:
+            - text: 彼にすれば、ただの冗談だった。
+            - text: 彼にするば、ただの冗談だった。
+            - text: 彼がにすれば、ただの冗談だった。
+            - text: 彼をにすれば、ただの冗談だった。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「客にすれば、安いほうがいい。」mean?
+          options:
+            - text: The customers made it cheaper.
+            - text: If you become a customer, it is cheap.
+            - text: To the customers, cheaper is better.
+            - text: Cheap shops have no customers.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「子供にすれば、長い時間だ。」mean?
+          options:
+            - text: It takes a long time to have a child.
+            - text: For a child, it is a long time.
+            - text: The child was away for a long time.
+            - text: It is time for the child to go.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「猫にすれば、迷惑な話だ。」mean?
+          options:
+            - text: The cat is telling a story.
+            - text: It is a nuisance to keep a cat.
+            - text: The story is about a cat.
+            - text: From the cat's point of view, it is a nuisance.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Who comes before にすれば?
+          options:
+            - text: a person whose view you take
+            - text: the person you talk to only
+            - text: a place
+            - text: a time
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is used in the same way?
+          options:
+            - text: にしてみれば
+            - text: にしては
+            - text: にしろ
+            - text: にすぎない
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「水を氷にすれば」different?
+          options:
+            - text: It says “from the view of ice”.
+            - text: It says “if you turn water into ice”.
+            - text: It says “water is like ice”.
+            - text: It is the same pattern.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A shop puts its prices up. You think of how the old people feel. What do you say?
+          options:
+            - text: お年寄りにかけては、大変なことだ。
+            - text: お年寄りにすれば、大変なことだ。
+            - text: お年寄りのくせに、大変なことだ。
+            - text: お年寄りを経て、大変なことだ。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: To a student, it is difficult. (use 学生)
+          before: ''
+          after: にすれば、難しい。
+          accept:
+            - text: 学生
+            - text: がくせい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: From their point of view, I am wrong. (use 彼ら)
+          before: ''
+          after: にすれば、私が悪い。
+          accept:
+            - text: 彼ら
+            - text: かれら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: For the company, it is a big loss.
+          before: 会社
+          after: 、大きな損だ。
+          accept:
+            - text: にすれば
+            - text: にしてみれば
+            - text: にしたら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: To a teacher, every student is important. (use 先生)
+          before: ''
+          after: にすれば、どの学生も大切だ。
+          accept:
+            - text: 先生
+            - text: せんせい
+            - text: 教師
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: To my wife, my hobby is a waste of money. (use 妻)
+          before: ''
+          after: にすれば、私の趣味はお金の無駄だ。
+          accept:
+            - text: 妻
+            - text: つま
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: For the old people, it is too cold. (use お年寄り)
+          before: ''
+          after: にすれば、寒すぎる。
+          accept:
+            - text: お年寄り
+            - text: おとしより
+            - text: 老人
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: To me, that was kindness. (use 親切)
+          before: 私にすれば、それは
+          after: だった。
+          accept:
+            - text: 親切
+            - text: しんせつ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: For the players, one win matters a lot. (use 選手)
+          before: ''
+          after: にすれば、一勝はとても大切だ。
+          accept:
+            - text: 選手
+            - text: せんしゅ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: To a foreigner, the rule is strange.
+          answer:
+            text: 外国人にすればその規則は不思議だ。
+            tiles:
+              - surface: 外国人
+                base: 外国人
+                reading: がいこくじん
+                item: ja:word:外国人:がいこくじん
+              - surface: に
+                base: に
+                reading: に
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 規則
+                base: 規則
+                reading: きそく
+                item: ja:word:規則:きそく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 不思議
+                base: 不思議
+                reading: ふしぎ
+                item: ja:word:不思議:ふしぎ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: For my mother, I am still a child.
+          answer:
+            text: 母にすれば私はまだ子供だ。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: は
+                base: は
+                reading: は
+              - surface: まだ
+                base: まだ
+                reading: まだ
+                item: ja:word:まだ:まだ
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: To them, it was the best way.
+          answer:
+            text: 彼にすれば一番いい方法だった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: に
+                base: に
+                reading: に
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 方法
+                base: 方法
+                reading: ほうほう
+                item: ja:word:方法:ほうほう
+              - surface: だった
+                base: だ
+                reading: だった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: To the one who waits, ten minutes is long.
+          answer:
+            text: 待つ人にすれば十分は長い。
+            tiles:
+              - surface: 待つ
+                base: 待つ
+                reading: まつ
+                item: ja:word:待つ:まつ
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: 十分
+                base: 十分
+                reading: じゅうぶん
+                item: ja:word:十分:じゅうぶん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: For the workers, it is good news.
+          answer:
+            text: 働く人にすればいい知らせだ。
+            tiles:
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: に
+                base: に
+                reading: に
+              - surface: すれば
+                base: する
+                reading: すれば
+                item: ja:word:する:する
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: 知らせ
+                base: 知らせ
+                reading: しらせ
+                item: ja:word:知らせ:しらせ
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:sums:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:sums:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 三角
+              match: triangle
+              item: ja:word:三角:さんかく
+            - term: 四角
+              match: square (shape)
+              item: ja:word:四角:しかく
+            - term: 四角い
+              match: square, four-cornered
+              item: ja:word:四角い:しかくい
+            - term: 正方形
+              match: square (equal sides)
+              item: ja:word:正方形:せいほうけい
+            - term: 長方形
+              match: rectangle
+              item: ja:word:長方形:ちょうほうけい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What is 12 ÷ 3?
+          options:
+            - text: かけ算
+            - text: 割り算
+            - text: 引き算
+            - text: 小数
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is an 偶数?
+          options:
+            - text: '7'
+            - text: '5'
+            - text: '8'
+            - text: '3'
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 楕円
+              match: oval
+              item: ja:word:楕円:だえん
+            - term: 図形
+              match: figure, shape
+              item: ja:word:図形:ずけい
+            - term: 中途
+              match: halfway
+              item: ja:word:中途:ちゅうと
+            - term: 円周
+              match: circumference
+              item: ja:word:円周:えんしゅう
+            - term: 直径
+              match: diameter
+              item: ja:word:直径:ちょっけい
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「ケーキを四等分する」mean?
+          options:
+            - text: to cut a cake into four equal parts
+            - text: to buy four cakes
+            - text: to eat a cake at four
+            - text: to give away four cakes
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My favorite subject was arithmetic.
+          before: 好きな科目は
+          after: だった。
+          accept:
+            - text: 算数
+            - text: さんすう
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 半径
+              match: radius
+              item: ja:word:半径:はんけい
+            - term: 曲線
+              match: curved line
+              item: ja:word:曲線:きょくせん
+            - term: 直線
+              match: straight line
+              item: ja:word:直線:ちょくせん
+            - term: 直角
+              match: right angle
+              item: ja:word:直角:ちょっかく
+            - term: 角度
+              match: angle
+              item: ja:word:角度:かくど
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I wrote on the board with chalk.
+          before: ''
+          after: で黒板に書いた。
+          accept:
+            - text: チョーク
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: If that is true, it is a problem.
+          before: 本当だ
+          after: 、問題だ。
+          accept:
+            - text: とすれば
+            - text: としたら
+            - text: とすると
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 中身
+              match: contents
+              item: ja:word:中身:なかみ
+            - term: 斜め
+              match: diagonal
+              item: ja:word:斜め:ななめ
+            - term: 垂直
+              match: vertical
+              item: ja:word:垂直:すいちょく
+            - term: 水平
+              match: horizontal
+              item: ja:word:水平:すいへい
+            - term: 並行
+              match: going side by side
+              item: ja:word:並行:へいこう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: For a child, it is difficult.
+          before: 子供
+          after: 、難しい。
+          accept:
+            - text: にすれば
+            - text: にしてみれば
+            - text: にしたら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I bent the wire with my hands.
+          answer:
+            text: 手で針金を曲げた。
+            tiles:
+              - surface: 手
+                base: 手
+                reading: て
+                item: ja:word:手:て
+              - surface: で
+                base: で
+                reading: で
+              - surface: 針金
+                base: 針金
+                reading: はりがね
+                item: ja:word:針金:はりがね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 曲げた
+                base: 曲げる
+                reading: まげた
+                item: ja:word:曲げる:まげる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 下線
+              match: underline
+              item: ja:word:下線:かせん
+            - term: 凸凹
+              match: uneven, bumpy
+              item: ja:word:凸凹:でこぼこ
+            - term: とがる
+              match: to be pointed
+              item: ja:word:とがる:とがる
+            - term: 間隔
+              match: interval, space
+              item: ja:word:間隔:かんかく
+            - term: 灰色
+              match: gray
+              item: ja:word:灰色:はいいろ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The area of this room is twenty square meters.
+          answer:
+            text: この部屋の面積は二十平方メートルだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: の
+                base: の
+                reading: の
+              - surface: 面積
+                base: 面積
+                reading: めんせき
+                item: ja:word:面積:めんせき
+              - surface: は
+                base: は
+                reading: は
+              - surface: 二十平方メートル
+                base: 二十平方メートル
+                reading: にじゅうへいほうめーとる
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “fraction”?
+          answerLanguage: target
+          accept:
+            - text: 分数
+            - text: ぶんすう

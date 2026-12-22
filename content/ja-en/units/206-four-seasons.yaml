@@ -1,0 +1,1116 @@
+# N2 unit 34 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:four-seasons
+section: ja-en:n2-3
+title: The four seasons
+status: published
+lessons:
+  - key: ja-en:n2:four-seasons:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:四季:しき
+      - ja:word:シーズン:シーズン
+      - ja:word:上旬:じょうじゅん
+      - ja:word:中旬:ちゅうじゅん
+      - ja:word:下旬:げじゅん
+      - ja:word:初旬:しょじゅん
+      - ja:word:さわやか:さわやか
+      - ja:word:断水:だんすい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 形容詞
+              match: い-adjective
+              item: ja:word:形容詞:けいようし
+            - term: 形容動詞
+              match: な-adjective
+              item: ja:word:形容動詞:けいようどうし
+            - term: 副詞
+              match: adverb
+              item: ja:word:副詞:ふくし
+            - term: 名詞
+              match: noun
+              item: ja:word:名詞:めいし
+            - term: 代名詞
+              match: pronoun
+              item: ja:word:代名詞:だいめいし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: かたかな
+              match: katakana
+              item: ja:word:かたかな:かたかな
+            - term: 英文
+              match: English text
+              item: ja:word:英文:えいぶん
+            - term: ひらがな
+              match: hiragana
+              item: ja:word:ひらがな:ひらがな
+            - term: ふりがな
+              match: reading aid over kanji
+              item: ja:word:ふりがな:ふりがな
+            - term: 部首
+              match: radical (of a kanji)
+              item: ja:word:部首:ぶしゅ
+  - key: ja-en:n2:four-seasons:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:快晴:かいせい
+      - ja:word:日差し:ひざし
+      - ja:word:日陰:ひかげ
+      - ja:word:日当たり:ひあたり
+      - ja:word:夕立:ゆうだち
+      - ja:word:吹雪:ふぶき
+      - ja:word:虹:にじ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 主語
+              match: subject (grammar)
+              item: ja:word:主語:しゅご
+            - term: 述語
+              match: predicate
+              item: ja:word:述語:じゅつご
+            - term: 括弧
+              match: parentheses
+              item: ja:word:括弧:かっこ
+            - term: 文脈
+              match: context
+              item: ja:word:文脈:ぶんみゃく
+            - term: 単数
+              match: singular
+              item: ja:word:単数:たんすう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 漢和
+              match: kanji-Japanese (dictionary)
+              item: ja:word:漢和:かんわ
+            - term: 英和
+              match: English-Japanese
+              item: ja:word:英和:えいわ
+            - term: 和英
+              match: Japanese-English
+              item: ja:word:和英:わえい
+            - term: 熟語
+              match: kanji compound, idiom
+              item: ja:word:熟語:じゅくご
+            - term: 文体
+              match: style of writing
+              item: ja:word:文体:ぶんたい
+  - key: ja-en:n2:four-seasons:kagiri-dewa
+    type: grammar
+    title: 'As far as: 限りでは'
+    status: published
+    items:
+      - ja:grammar:kagiri-dewa
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “As far as I know, they are single.”?
+          options:
+            - text: 私が知っている限りでは、彼は独身だ。
+            - text: 私が知って限りでは、彼は独身だ。
+            - text: 私が知りの限りでは、彼は独身だ。
+            - text: 私が知っている限りをは、彼は独身だ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “As far as I can see, there is no problem.”?
+          options:
+            - text: 見て限りでは、問題はない。
+            - text: 見る限りにも、問題はない。
+            - text: 見に限りでは、問題はない。
+            - text: 見た限りでは、問題はない。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As far as I have heard, the meeting is tomorrow.”?
+          options:
+            - text: 聞いて限りでは、会議は明日だ。
+            - text: 聞き限りでは、会議は明日だ。
+            - text: 聞いた限りでは、会議は明日だ。
+            - text: 聞くの限りまで、会議は明日だ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「調べた限りでは、間違いはない。」mean?
+          options:
+            - text: I will check it until there are no mistakes.
+            - text: As far as I have checked, there are no mistakes.
+            - text: I did not check it, so there may be mistakes.
+            - text: There is a limit to the mistakes.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「私の知る限りでは、彼は来ない。」mean?
+          options:
+            - text: I know that they will come.
+            - text: As far as I know, they will not come.
+            - text: They will not come if I know it.
+            - text: They do not know that I will come.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「今日の新聞を読んだ限りでは、大きな事件はない。」mean?
+          options:
+            - text: Today's paper is about a big incident.
+            - text: I did not read about today's incident.
+            - text: There is no paper today.
+            - text: Judging only from today's paper, there is no big incident.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does 限りでは do?
+          options:
+            - text: It limits what I say to what I know.
+            - text: It says that it is the last time.
+            - text: It gives an order.
+            - text: It says that there is no end.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verbs often come before it?
+          options:
+            - text: 食べる, 飲む, 寝る
+            - text: 知る, 見る, 聞く, 調べる
+            - text: 走る, 泳ぐ, 飛ぶ
+            - text: 買う, 売る, 払う
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「今日限りで」different?
+          options:
+            - text: It means “as far as I know today”.
+            - text: It means “every day”.
+            - text: It means “today is the last day”.
+            - text: It is the same pattern.
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone asks if the shop is open. You looked it up, but you are not quite sure. What do you say?
+          options:
+            - text: 調べたとたん、開いています。
+            - text: 調べたせいで、開いています。
+            - text: 調べた限りでは、開いています。
+            - text: 調べるくせに、開いています。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: As far as I remember, it was blue. (use 覚えている)
+          before: 私が
+          after: 限りでは、青かった。
+          accept:
+            - text: 覚えている
+            - text: おぼえている
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: As far as I have looked, it is not here. (use 探す)
+          before: ''
+          after: 限りでは、ここにはない。
+          accept:
+            - text: 探した
+            - text: さがした
+            - text: 捜した
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As far as I have read, it is a good book. (use 読む)
+          before: ''
+          after: 限りでは、いい本だ。
+          accept:
+            - text: 読んだ
+            - text: よんだ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: As far as I know, this lake is the deepest. (use 知る)
+          before: 私の
+          after: 限りでは、この湖が一番深い。
+          accept:
+            - text: 知る
+            - text: しる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: As far as I have asked, everyone agrees.
+          before: 聞いた
+          after: 、みんな賛成だ。
+          accept:
+            - text: 限りでは
+            - text: かぎりでは
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: As far as one sees from this photo, it is a new house. (use 見る)
+          before: この写真を
+          after: 限りでは、新しい家だ。
+          accept:
+            - text: 見た
+            - text: みた
+            - text: 見る
+            - text: みる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As far as I have used it, it is handy. (use 使う)
+          before: 私が
+          after: 限りでは、便利だ。
+          accept:
+            - text: 使った
+            - text: つかった
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: As far as we know now, no one was hurt. (use 分かる)
+          before: 今
+          after: 限りでは、けがをした人はいない。
+          accept:
+            - text: 分かっている
+            - text: わかっている
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: As far as I have heard, they are well.
+          answer:
+            text: 聞いた限りでは元気だそうだ。
+            tiles:
+              - surface: 聞いた
+                base: 聞く
+                reading: きいた
+                item: ja:word:聞く:きく
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 元気
+                base: 元気
+                reading: げんき
+                item: ja:word:元気:げんき
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: そう
+                base: そう
+                reading: そう
+                item: ja:word:そう:そう
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: As far as I know, there is no other way.
+          answer:
+            text: 私の知る限りではほかに方法はない。
+            tiles:
+              - surface: 私
+                base: 私
+                reading: わたし
+                item: ja:word:私:わたくし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 知る
+                base: 知る
+                reading: しる
+                item: ja:word:知る:しる
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: ほか
+                base: ほか
+                reading: ほか
+                item: ja:word:ほか:ほか
+              - surface: に
+                base: に
+                reading: に
+              - surface: 方法
+                base: 方法
+                reading: ほうほう
+                item: ja:word:方法:ほうほう
+              - surface: は
+                base: は
+                reading: は
+              - surface: ない
+                base: ない
+                reading: ない
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: As far as I have checked, it is safe.
+          answer:
+            text: 調べた限りでは安全です。
+            tiles:
+              - surface: 調べた
+                base: 調べる
+                reading: しらべた
+                item: ja:word:調べる:しらべる
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 安全
+                base: 安全
+                reading: あんぜん
+                item: ja:word:安全:あんぜん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: As far as I have seen, this is the best.
+          answer:
+            text: 見た限りではこれが一番いい。
+            tiles:
+              - surface: 見た
+                base: 見る
+                reading: みた
+                item: ja:word:見る:みる
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 一番
+                base: 一番
+                reading: いちばん
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: As far as I remember, we met once.
+          answer:
+            text: 覚えている限りでは一度会った。
+            tiles:
+              - surface: 覚えている
+                base: 覚える
+                reading: おぼえている
+                item: ja:word:覚える:おぼえる
+              - surface: 限り
+                base: 限り
+                reading: かぎり
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一度
+                base: 一度
+                reading: いちど
+                item: ja:word:一度:いちど
+              - surface: 会った
+                base: 会う
+                reading: あった
+                item: ja:word:会う:あう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:four-seasons:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:涼む:すずむ
+      - ja:word:凍える:こごえる
+      - ja:word:湿気:しっけ
+      - ja:word:湿度:しつど
+      - ja:word:暖まる:あたたまる
+      - ja:word:暖める:あたためる
+      - ja:word:扇ぐ:あおぐ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 複数
+              match: plural
+              item: ja:word:複数:ふくすう
+            - term: 句読点
+              match: punctuation marks
+              item: ja:word:句読点:くとうてん
+            - term: 送り仮名
+              match: kana after a kanji
+              item: ja:word:送り仮名:おくりがな
+            - term: 仮名
+              match: kana
+              item: ja:word:仮名:かな
+            - term: 仮名遣い
+              match: kana spelling
+              item: ja:word:仮名遣い:かなづかい
+  - key: ja-en:n2:four-seasons:kanji-1
+    type: kanji
+    title: Kanji 蔵 羽 季 快 涼
+    status: published
+    items:
+      - ja:kanji:蔵
+      - ja:kanji:羽
+      - ja:kanji:季
+      - ja:kanji:快
+      - ja:kanji:涼
+  - key: ja-en:n2:four-seasons:nanka
+    type: grammar
+    title: 'Things like: なんか'
+    status: published
+    items:
+      - ja:grammar:nanka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not watch things like television.”?
+          options:
+            - text: テレビなにか見ない。
+            - text: テレビのなんか見ない。
+            - text: テレビなんかの見ない。
+            - text: テレビなんか見ない。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not want to meet the likes of them.”?
+          options:
+            - text: あんな人のなんかに会いたくない。
+            - text: あんな人なんかに会いたくない。
+            - text: あんな人なんかいに会いたくない。
+            - text: あんな人をなんかに会いたくない。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “How about something like this one?” (in a shop)?
+          options:
+            - text: これなんといかがですか。
+            - text: これなんかいかがですか。
+            - text: これをなんかいかがですか。
+            - text: これがなんかはいかがですか。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私なんかには無理です。」mean?
+          options:
+            - text: It is not impossible for me.
+            - text: It is impossible without me.
+            - text: It is impossible for someone like me.
+            - text: Nobody is like me.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「お金なんか要らない。」mean?
+          options:
+            - text: I need some money.
+            - text: How much money do you need?
+            - text: I want only money.
+            - text: I do not need money or anything like that.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「うそなんかついていません。」mean?
+          options:
+            - text: I tell only lies.
+            - text: I am not telling lies.
+            - text: Someone told a lie.
+            - text: Do not tell a lie.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What feeling does なんか often add?
+          options:
+            - text: that the thing is not worth much
+            - text: that the thing is very expensive
+            - text: that the thing is far away
+            - text: that the thing is certain
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is a little more polite, with the same meaning?
+          options:
+            - text: だけ
+            - text: こそ
+            - text: さえ
+            - text: など
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「何か」(なにか) different?
+          options:
+            - text: It means “nothing”.
+            - text: It means “something”.
+            - text: It means “things like”.
+            - text: It means “why”.
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks if you are afraid of that dog. You are not at all. What do you say?
+          options:
+            - text: あんな犬ほど怖いよ。
+            - text: あんな犬まで怖いよ。
+            - text: あんな犬なんか怖くないよ。
+            - text: あんな犬こそ怖いよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will not cry over a thing like this. (use こんなこと)
+          before: ''
+          after: なんかで泣かない。
+          accept:
+            - text: こんなこと
+            - text: こんな事
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I have no time for things like games.
+          before: ゲーム
+          after: している時間はない。
+          accept:
+            - text: なんか
+            - text: なんて
+            - text: など
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Flowers and the like would be good for a present. (use 花)
+          before: プレゼントは
+          after: なんかがいい。
+          accept:
+            - text: 花
+            - text: はな
+            - text: お花
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am not angry or anything. (use 怒る)
+          before: ''
+          after: なんかいない。
+          accept:
+            - text: 怒って
+            - text: おこって
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I do not want to go to a place like that. (use あんな所)
+          before: ''
+          after: なんかに行きたくない。
+          accept:
+            - text: あんな所
+            - text: あんなところ
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I cannot win against the likes of you? No way! (use 君)
+          before: ''
+          after: なんかに負けるものか。
+          accept:
+            - text: 君
+            - text: きみ
+            - text: お前
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is not cold or anything.
+          before: 寒く
+          after: ない。
+          accept:
+            - text: なんか
+            - text: なんて
+            - text: など
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I never read things like manga. (use 漫画)
+          before: ''
+          after: なんか読まない。
+          accept:
+            - text: 漫画
+            - text: まんが
+            - text: マンガ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do not believe things like dreams.
+          answer:
+            text: 夢なんか信じない。
+            tiles:
+              - surface: 夢
+                base: 夢
+                reading: ゆめ
+                item: ja:word:夢:ゆめ
+              - surface: なんか
+                base: なんか
+                reading: なんか
+              - surface: 信じない
+                base: 信じる
+                reading: しんじない
+                item: ja:word:信じる:しんじる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have no friends or anything.
+          answer:
+            text: 友達なんかいない。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: なんか
+                base: なんか
+                reading: なんか
+              - surface: いない
+                base: いる
+                reading: いない
+                item: ja:word:居る:いる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I never want to do things like studying.
+          answer:
+            text: 勉強なんかしたくない。
+            tiles:
+              - surface: 勉強
+                base: 勉強
+                reading: べんきょう
+                item: ja:word:勉強:べんきょう
+              - surface: なんか
+                base: なんか
+                reading: なんか
+              - surface: したくない
+                base: する
+                reading: したくない
+                item: ja:word:する:する
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am not sick or anything.
+          answer:
+            text: 病気なんかではない。
+            tiles:
+              - surface: 病気
+                base: 病気
+                reading: びょうき
+                item: ja:word:病気:びょうき
+              - surface: なんか
+                base: なんか
+                reading: なんか
+              - surface: ではない
+                base: だ
+                reading: ではない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: How about a color like this?
+          answer:
+            text: こんな色なんかどうですか。
+            tiles:
+              - surface: こんな
+                base: こんな
+                reading: こんな
+                item: ja:word:こんな:こんな
+              - surface: 色
+                base: 色
+                reading: いろ
+                item: ja:word:色:いろ
+              - surface: なんか
+                base: なんか
+                reading: なんか
+              - surface: どう
+                base: どう
+                reading: どう
+                item: ja:word:どう:どう
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:four-seasons:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:four-seasons:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: アイデア
+              match: idea
+              item: ja:word:アイデア:アイデア
+            - term: 工夫
+              match: clever way, device
+              item: ja:word:工夫:くふう
+            - term: 名案
+              match: great idea
+              item: ja:word:名案:めいあん
+            - term: 発想
+              match: way of thinking
+              item: ja:word:発想:はっそう
+            - term: 思いつく
+              match: to think of, to hit on
+              item: ja:word:思いつく:おもいつく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: When is 中旬?
+          options:
+            - text: from about the 11th to the 20th
+            - text: the first day of the month
+            - text: the last days of the month
+            - text: the middle of the day
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you see in the sky after rain, with many colors?
+          options:
+            - text: 吹雪
+            - text: 湿気
+            - text: 日陰
+            - text: 虹
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 目指す
+              match: to aim at
+              item: ja:word:目指す:めざす
+            - term: 目安
+              match: rough standard
+              item: ja:word:目安:めやす
+            - term: プログラム
+              match: program
+              item: ja:word:プログラム:プログラム
+            - term: 狙い
+              match: aim, target
+              item: ja:word:狙い:ねらい
+            - term: 研修
+              match: training (for staff)
+              item: ja:word:研修:けんしゅう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「さわやかな風」mean?
+          options:
+            - text: a cold storm
+            - text: a hot wind
+            - text: a fresh breeze
+            - text: a wind with rain
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is hot, so let us rest in the shade.
+          before: 暑いから、
+          after: で休もう。
+          accept:
+            - text: 日陰
+            - text: ひかげ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: トレーニング
+              match: workout
+              item: ja:word:トレーニング:トレーニング
+            - term: 張り切る
+              match: to be full of energy
+              item: ja:word:張り切る:はりきる
+            - term: 方針
+              match: policy
+              item: ja:word:方針:ほうしん
+            - term: 段階
+              match: stage, step
+              item: ja:word:段階:だんかい
+            - term: まとめる
+              match: to put together, to sum up
+              item: ja:word:まとめる:まとめる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The room has warmed up. (use 暖まる)
+          before: 部屋が
+          after: 。
+          accept:
+            - text: 暖まった
+            - text: あたたまった
+            - text: 暖まりました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: As far as I know, it is free. (use 知る)
+          before: 私の
+          after: 限りでは、無料だ。
+          accept:
+            - text: 知る
+            - text: しる
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: まとまる
+              match: to come together
+              item: ja:word:まとまる:まとまる
+            - term: 対策
+              match: measures
+              item: ja:word:対策:たいさく
+            - term: 申請
+              match: application
+              item: ja:word:申請:しんせい
+            - term: 予備
+              match: spare
+              item: ja:word:予備:よび
+            - term: 用途
+              match: use, purpose
+              item: ja:word:用途:ようと
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not eat things like that.
+          before: そんな物
+          after: 食べない。
+          accept:
+            - text: なんか
+            - text: なんて
+            - text: など
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I got caught in an evening shower.
+          answer:
+            text: 夕立にあってしまった。
+            tiles:
+              - surface: 夕立
+                base: 夕立
+                reading: ゆうだち
+                item: ja:word:夕立:ゆうだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: あってしまった
+                base: ある
+                reading: あってしまった
+                item: ja:word:ある:ある
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見本
+              match: sample, example
+              item: ja:word:見本:みほん
+            - term: サンプル
+              match: sample (borrowed word)
+              item: ja:word:サンプル:サンプル
+            - term: リスト
+              match: list
+              item: ja:word:リスト:リスト
+            - term: 仮定
+              match: assumption
+              item: ja:word:仮定:かてい
+            - term: 狙う
+              match: to aim for
+              item: ja:word:狙う:ねらう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This room gets good sun.
+          answer:
+            text: この部屋は日当たりがいい。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: は
+                base: は
+                reading: は
+              - surface: 日当たり
+                base: 日当たり
+                reading: ひあたり
+                item: ja:word:日当たり:ひあたり
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “the four seasons”?
+          answerLanguage: target
+          accept:
+            - text: 四季
+            - text: しき

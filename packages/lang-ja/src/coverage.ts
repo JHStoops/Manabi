@@ -35,16 +35,21 @@ const KANJI_ONLY = new Set([
   ...['憎い', '体操', '巻く', '餅', '蒸す', '焦げる', '炊く', '剥く', '姪', '下駄', '惜しい'],
   // トムはね not 跳ねる, 一番のり not 糊, カッコいい not 括弧, ようし！ not 要旨, ラン (orchid) not 欄, 声がかれた not 枯れる.
   ...['跳ねる', '糊', '括弧', '要旨', '欄', '枯れる'],
+  // #492: トムんち not 散る, イケてる not 照る, テラス (terrace) not 照らす, ヤカン (kettle) not 夜間, 空想にふける not 更ける,
+  // しんとする not 芯, ケイコ (a name) not 稽古, and ほっておく not 彫る.
+  ...['散る', '照る', '照らす', '夜間', '更ける', '芯', '稽古', '彫る'],
+  // 彼女にはやる仕事がある (she has work to do) has no はやる.
+  'はやる',
 ]);
 
 /**
- * A wanted word's forms: written, read (but for KANJI_ONLY words), and the other spellings its item
- * has (ご飯 for 御飯).
+ * A wanted word's forms: written, read, and the other spellings its item has (ご飯 for 御飯). A
+ * KANJI_ONLY word has those with kanji only (流行る for はやる).
  */
 export function wantedForms(word: { written: string; reading: string }, data?: unknown): string[] {
   const spellings = wordDataSchema.safeParse(data).data?.spellings ?? [];
-  const read = KANJI_ONLY.has(word.written) ? [] : [word.reading];
-  return [...new Set([word.written, ...read, ...spellings])];
+  const forms = [word.written, word.reading, ...spellings];
+  return [...new Set(KANJI_ONLY.has(word.written) ? forms.filter((f) => KANJI.test(f)) : forms)];
 }
 
 // A godan potential verb's last kana before る, and its dictionary ending: 話せる → 話す.

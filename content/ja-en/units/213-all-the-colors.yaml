@@ -1,0 +1,1159 @@
+# N2 unit 41 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:all-the-colors
+section: ja-en:n2-3
+title: All the colours
+status: published
+lessons:
+  - key: ja-en:n2:all-the-colors:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:灰色:はいいろ
+      - ja:word:茶色い:ちゃいろい
+      - ja:word:ピンク:ピンク
+      - ja:word:真っ白:まっしろ
+      - ja:word:真っ黒:まっくろ
+      - ja:word:真っ青:まっさお
+      - ja:word:濡らす:ぬらす
+      - ja:word:点々:てんてん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 海洋
+              match: ocean
+              item: ja:word:海洋:かいよう
+            - term: 半島
+              match: peninsula
+              item: ja:word:半島:はんとう
+            - term: 列島
+              match: chain of islands
+              item: ja:word:列島:れっとう
+            - term: 運河
+              match: canal
+              item: ja:word:運河:うんが
+            - term: 流域
+              match: river basin
+              item: ja:word:流域:りゅういき
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 針路
+              match: course (of a ship)
+              item: ja:word:針路:しんろ
+            - term: あふれる
+              match: to overflow
+              item: ja:word:あふれる:あふれる
+            - term: 濁る
+              match: to get muddy
+              item: ja:word:濁る:にごる
+            - term: 澄む
+              match: to become clear
+              item: ja:word:澄む:すむ
+            - term: 汲む
+              match: to draw (water)
+              item: ja:word:汲む:くむ
+  - key: ja-en:n2:all-the-colors:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:カラー:カラー
+      - ja:word:絵の具:えのぐ
+      - ja:word:写生:しゃせい
+      - ja:word:墨:すみ
+      - ja:word:縮れる:ちぢれる
+      - ja:word:透明:とうめい
+      - ja:word:透き通る:すきとおる
+      - ja:word:歯磨き:はみがき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 水平線
+              match: horizon (at sea)
+              item: ja:word:水平線:すいへいせん
+            - term: 灯台
+              match: lighthouse
+              item: ja:word:灯台:とうだい
+            - term: 湧く
+              match: to spring up
+              item: ja:word:湧く:わく
+            - term: 潜る
+              match: to dive
+              item: ja:word:潜る:もぐる
+            - term: 浮く
+              match: to float
+              item: ja:word:浮く:うく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 地下水
+              match: groundwater
+              item: ja:word:地下水:ちかすい
+            - term: 淡水
+              match: fresh water
+              item: ja:word:淡水:たんすい
+            - term: 水滴
+              match: drop of water
+              item: ja:word:水滴:すいてき
+            - term: 火山
+              match: volcano
+              item: ja:word:火山:かざん
+            - term: 噴火
+              match: eruption
+              item: ja:word:噴火:ふんか
+  - key: ja-en:n2:all-the-colors:to-iu-ka
+    type: grammar
+    title: 'Or should I say: というか'
+    status: published
+    items:
+      - ja:grammar:to-iu-ka
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is cute, or should I say, small.”?
+          options:
+            - text: かわいいというが、小さいか。
+            - text: かわいいをいうか、小さい。
+            - text: かわいいというか、小さい。
+            - text: かわいいといえか、小さい。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They are brave, or should I say, a dangerous person.”?
+          options:
+            - text: 勇気があるというに、危ない人だ。
+            - text: 勇気があるというか、危ない人だ。
+            - text: 勇気があるをいうか、危ない人だ。
+            - text: 勇気があるにいうか、危ない人だ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I was sad, or how should I put it, lonely.”?
+          options:
+            - text: 悲しいというか、寂しかった。
+            - text: 悲しいというと、寂しかった。
+            - text: 悲しいということ、寂しかった。
+            - text: 悲しいというより、寂しくなかった。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼は友達というか、兄のような人だ。」mean?
+          options:
+            - text: They are neither a friend nor a brother.
+            - text: They are a friend, or should I say, like an older brother.
+            - text: They told a friend about their brother.
+            - text: They said that their brother is a friend.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「というか、もう時間がない。」mean at the start of a sentence?
+          options:
+            - text: That is why there is no time left.
+            - text: Someone said that there is no time left.
+            - text: Well, actually, there is no time left.
+            - text: Is there any time left?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「親切というか、うるさいというか、よく話しかけてくる。」mean?
+          options:
+            - text: Call it kind or annoying, they often talk to me.
+            - text: They are not kind, so they never talk to me.
+            - text: They asked me if I was kind.
+            - text: They talk about kind people.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does the speaker do with というか?
+          options:
+            - text: tells what someone said
+            - text: gives an order
+            - text: looks for a better word
+            - text: asks the time
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does というか become among young people?
+          options:
+            - text: といか
+            - text: とか
+            - text: ていうか / てか
+            - text: っぽいか
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one says clearly that B fits better than A?
+          options:
+            - text: AというとB
+            - text: AといってもB
+            - text: AというよりB
+            - text: AとしてB
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend asks if the food is hot. It is more like painful. What do you say?
+          options:
+            - text: 辛いからこそ、痛くないよ。
+            - text: 辛いうちに、痛いよ。
+            - text: 辛いというか、痛いよ。
+            - text: 辛いおかげで、痛いよ。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is old, or should I say, historic. (use 古い)
+          before: ''
+          after: というか、歴史がある。
+          accept:
+            - text: 古い
+            - text: ふるい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They are quiet, or should I say, dark.
+          before: 静か
+          after: 、暗い人だ。
+          accept:
+            - text: というか
+            - text: と言うか
+            - text: っていうか
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a hobby, or should I say, my job. (use 趣味)
+          before: ''
+          after: というか、仕事だ。
+          accept:
+            - text: 趣味
+            - text: しゅみ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I was surprised, or how should I put it, angry. (use 驚く)
+          before: ''
+          after: というか、腹が立った。
+          accept:
+            - text: 驚いた
+            - text: おどろいた
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is blue, or rather green. (use 青い)
+          before: ''
+          after: というか、緑だ。
+          accept:
+            - text: 青い
+            - text: あおい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is a house, or should I say, a castle. (use 城)
+          before: 家というか、
+          after: だ。
+          accept:
+            - text: 城
+            - text: しろ
+            - text: お城
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They are strict, or how should I put it, cold. (use 冷たい)
+          before: 厳しいというか、
+          after: 人だ。
+          accept:
+            - text: 冷たい
+            - text: つめたい
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: It was interesting, or should I say, strange. (use 変)
+          before: おもしろいというか、
+          after: 話だった。
+          accept:
+            - text: 変な
+            - text: へんな
+            - text: 不思議な
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is cheap, or should I say, almost free.
+          answer:
+            text: 安いというかほとんどただだ。
+            tiles:
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: ほとんど
+                base: ほとんど
+                reading: ほとんど
+                item: ja:word:ほとんど:ほとんど
+              - surface: ただ
+                base: ただ
+                reading: ただ
+                item: ja:word:ただ:ただ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is a river, or should I say, a small sea.
+          answer:
+            text: 川というか小さい海だ。
+            tiles:
+              - surface: 川
+                base: 川
+                reading: かわ
+                item: ja:word:川:かわ
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 小さい
+                base: 小さい
+                reading: ちいさい
+                item: ja:word:小さい:ちいさい
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is snow, or should I say, ice.
+          answer:
+            text: 雪というか氷だ。
+            tiles:
+              - surface: 雪
+                base: 雪
+                reading: ゆき
+                item: ja:word:雪:ゆき
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 氷
+                base: 氷
+                reading: こおり
+                item: ja:word:氷:こおり
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is not bad, or should I say, it is good.
+          answer:
+            text: 悪くないというかいい。
+            tiles:
+              - surface: 悪くない
+                base: 悪い
+                reading: わるくない
+                item: ja:word:悪い:わるい
+              - surface: という
+                base: という
+                reading: という
+              - surface: かいい
+                base: かいい
+                reading: かいい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They are honest, or should I say, simple.
+          answer:
+            text: 正直というか単純だ。
+            tiles:
+              - surface: 正直
+                base: 正直
+                reading: しょうじき
+                item: ja:word:正直:しょうじき
+              - surface: と
+                base: と
+                reading: と
+              - surface: いう
+                base: いう
+                reading: いう
+                item: ja:word:言う:いう
+              - surface: か
+                base: か
+                reading: か
+              - surface: 単純
+                base: 単純
+                reading: たんじゅん
+                item: ja:word:単純:たんじゅん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n2:all-the-colors:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:鈍い:にぶい
+      - ja:word:濃度:のうど
+      - ja:word:薄める:うすめる
+      - ja:word:混ざる:まざる
+      - ja:word:混じる:まじる
+      - ja:word:混ぜる:まぜる
+      - ja:word:映す:うつす
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 浮かべる
+              match: to float (something)
+              item: ja:word:浮かべる:うかべる
+            - term: 海水浴
+              match: sea bathing
+              item: ja:word:海水浴:かいすいよく
+            - term: ダム
+              match: dam
+              item: ja:word:ダム:ダム
+            - term: 井戸
+              match: well (for water)
+              item: ja:word:井戸:いど
+            - term: 水筒
+              match: water bottle
+              item: ja:word:水筒:すいとう
+  - key: ja-en:n2:all-the-colors:kanji-1
+    type: kanji
+    title: Kanji 鈍 齢 混 濃 磨
+    status: published
+    items:
+      - ja:kanji:鈍
+      - ja:kanji:齢
+      - ja:kanji:混
+      - ja:kanji:濃
+      - ja:kanji:磨
+  - key: ja-en:n2:all-the-colors:you-na-mono-da
+    type: grammar
+    title: 'It is like, as good as: ようなものだ'
+    status: published
+    items:
+      - ja:grammar:you-na-mono-da
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “With this, it is as good as finished.”?
+          options:
+            - text: これで終わってようなものだ。
+            - text: これで終わったようなものだ。
+            - text: これで終わりようなものだ。
+            - text: これで終わったようにものだ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Life is like a trip.”?
+          options:
+            - text: 人生は旅のようなものだ。
+            - text: 人生は旅ようなものだ。
+            - text: 人生は旅なようなものだ。
+            - text: 人生は旅をようなものだ。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They are like a mother to me.”?
+          options:
+            - text: 彼女は私の母ようのものだ。
+            - text: 彼女は私の母のようなものだ。
+            - text: 彼女は私の母がようなものだ。
+            - text: 彼女は私の母にようなものだ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「それは捨てるようなものだ。」mean?
+          options:
+            - text: That is like throwing it away.
+            - text: That is something to throw away soon.
+            - text: I want to throw it away.
+            - text: I have already thrown it away.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼が作ったようなものだ。」mean?
+          options:
+            - text: It is as good as made by him.
+            - text: He is making something.
+            - text: He made something strange.
+            - text: It is a thing that he wants to make.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この部屋は物置のようなものだ。」mean?
+          options:
+            - text: This room has no storeroom.
+            - text: This room is like a storeroom.
+            - text: I put things in the storeroom.
+            - text: This room is bigger than a storeroom.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ようなものだ do?
+          options:
+            - text: compares it with something close to it
+            - text: gives an order
+            - text: says that it is not true
+            - text: tells the time
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes between a noun and ようなものだ?
+          options:
+            - text: な
+            - text: だ
+            - text: の
+            - text: を
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「食べるようなものがない」different?
+          options:
+            - text: It means “it is like eating”.
+            - text: It means “I do not eat”.
+            - text: It is the same pattern.
+            - text: It means “there is nothing to eat”.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend bought a car that breaks down every day. What do you say?
+          options:
+            - text: お金を捨てたいものだ。
+            - text: お金を捨てるべきだ。
+            - text: お金を捨てたことがある。
+            - text: お金を捨てたようなものだ。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is like a present. (use プレゼント)
+          before: これは
+          after: のようなものだ。
+          accept:
+            - text: プレゼント
+            - text: 贈り物
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This town is like my home. (use 故郷)
+          before: この町は私の
+          after: のようなものだ。
+          accept:
+            - text: 故郷
+            - text: こきょう
+            - text: ふるさと
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is as good as won. (use 勝つ)
+          before: もう
+          after: ようなものだ。
+          accept:
+            - text: 勝った
+            - text: かった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Going without a map is like walking in the dark. (use 歩く)
+          before: 地図なしで行くのは、暗い所を
+          after: ようなものだ。
+          accept:
+            - text: 歩く
+            - text: あるく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: A dictionary is like a teacher.
+          before: 辞書は先生の
+          after: 。
+          accept:
+            - text: ようなものだ
+            - text: ようなものです
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: That is as good as saying “no”. (use 言う)
+          before: それは「いいえ」と
+          after: ようなものだ。
+          accept:
+            - text: 言う
+            - text: いう
+            - text: 言った
+            - text: 言っている
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: They are like my child. (use 子供)
+          before: 彼は私の
+          after: のようなものだ。
+          accept:
+            - text: 子供
+            - text: こども
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The test is like a game. (use ゲーム)
+          before: 試験は
+          after: のようなものだ。
+          accept:
+            - text: ゲーム
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This is like medicine.
+          answer:
+            text: これは薬のようなものだ。
+            tiles:
+              - surface: これ
+                base: これ
+                reading: これ
+                item: ja:word:これ:これ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is like living in a hotel.
+          answer:
+            text: ホテルに住んでいるようなものだ。
+            tiles:
+              - surface: ホテル
+                base: ホテル
+                reading: ほてる
+                item: ja:word:ホテル:ホテル
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住んでいる
+                base: 住む
+                reading: すんでいる
+                item: ja:word:住む:すむ
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The company is like a family.
+          answer:
+            text: 会社は家族のようなものだ。
+            tiles:
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 家族
+                base: 家族
+                reading: かぞく
+                item: ja:word:家族:かぞく
+              - surface: の
+                base: の
+                reading: の
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It is as good as decided.
+          answer:
+            text: もう決まったようなものだ。
+            tiles:
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 決まった
+                base: 決まる
+                reading: きまった
+                item: ja:word:決まる:きまる
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is like talking to a wall.
+          answer:
+            text: 壁に話しているようなものだ。
+            tiles:
+              - surface: 壁
+                base: 壁
+                reading: かべ
+                item: ja:word:壁:かべ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 話している
+                base: 話す
+                reading: はなしている
+                item: ja:word:話す:はなす
+              - surface: よう
+                base: よう
+                reading: よう
+                item: ja:word:用:よう
+              - surface: な
+                base: だ
+                reading: な
+              - surface: もの
+                base: もの
+                reading: もの
+                item: ja:word:物:もの
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:all-the-colors:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:all-the-colors:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 日の出
+              match: sunrise
+              item: ja:word:日の出:ひので
+            - term: 日の入り
+              match: sunset
+              item: ja:word:日の入り:ひのいり
+            - term: 三日月
+              match: crescent moon
+              item: ja:word:三日月:みかづき
+            - term: 夕日
+              match: evening sun
+              item: ja:word:夕日:ゆうひ
+            - term: 明け方
+              match: dawn
+              item: ja:word:明け方:あけがた
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which color do you get from black and white?
+          options:
+            - text: 茶色
+            - text: ピンク
+            - text: 灰色
+            - text: 真っ青
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you do when the coffee is too strong?
+          options:
+            - text: 薄める
+            - text: 縮れる
+            - text: 映す
+            - text: 濡らす
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 夜間
+              match: nighttime
+              item: ja:word:夜間:やかん
+            - term: 深夜
+              match: late at night
+              item: ja:word:深夜:しんや
+            - term: 映る
+              match: to be reflected
+              item: ja:word:映る:うつる
+            - term: 光線
+              match: ray of light
+              item: ja:word:光線:こうせん
+            - term: 照る
+              match: to shine
+              item: ja:word:照る:てる
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「透明なガラス」mean?
+          options:
+            - text: clear glass
+            - text: broken glass
+            - text: colored glass
+            - text: thick glass
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please mix eggs and milk. (use 混ぜる)
+          before: 卵と牛乳を
+          after: ください。
+          accept:
+            - text: 混ぜて
+            - text: まぜて
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 照らす
+              match: to light up
+              item: ja:word:照らす:てらす
+            - term: まぶしい
+              match: dazzling
+              item: ja:word:まぶしい:まぶしい
+            - term: 望遠鏡
+              match: telescope
+              item: ja:word:望遠鏡:ぼうえんきょう
+            - term: 寝台
+              match: bed, berth
+              item: ja:word:寝台:しんだい
+            - term: ふさぐ
+              match: to block, to close
+              item: ja:word:ふさぐ:ふさぐ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Outside, everything is white with snow.
+          before: 雪で外は
+          after: だ。
+          accept:
+            - text: 真っ白
+            - text: まっしろ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is a hobby, or should I say, work.
+          before: 趣味
+          after: 、仕事だ。
+          accept:
+            - text: というか
+            - text: と言うか
+            - text: っていうか
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 空中
+              match: in the air
+              item: ja:word:空中:くうちゅう
+            - term: 気圧
+              match: air pressure
+              item: ja:word:気圧:きあつ
+            - term: 静まる
+              match: to become quiet
+              item: ja:word:静まる:しずまる
+            - term: 薄暗い
+              match: dim
+              item: ja:word:薄暗い:うすぐらい
+            - term: 真っ暗
+              match: pitch-dark
+              item: ja:word:真っ暗:まっくら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is like a dream.
+          before: 夢の
+          after: 。
+          accept:
+            - text: ようなものだ
+            - text: ようなものです
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This knife is dull and does not cut.
+          answer:
+            text: このナイフは鈍くて切れない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ナイフ
+                base: ナイフ
+                reading: ないふ
+                item: ja:word:ナイフ:ナイフ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 鈍くて切れない
+                base: 鈍い
+                reading: にぶくてきれない
+                item: ja:word:鈍い:にぶい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 更ける
+              match: to get late (night)
+              item: ja:word:更ける:ふける
+            - term: ふさがる
+              match: to be blocked
+              item: ja:word:ふさがる:ふさがる
+            - term: 関東
+              match: the Kanto region
+              item: ja:word:関東:かんとう
+            - term: 関西
+              match: the Kansai region
+              item: ja:word:関西:かんさい
+            - term: 東洋
+              match: the East
+              item: ja:word:東洋:とうよう
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I painted the sea with my new paints.
+          answer:
+            text: 新しい絵の具で海をかいた。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 絵の具
+                base: 絵の具
+                reading: えのぐ
+                item: ja:word:絵の具:えのぐ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: かいた
+                base: かく
+                reading: かいた
+                item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “pink”?
+          answerLanguage: target
+          accept:
+            - text: ピンク

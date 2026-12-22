@@ -1,0 +1,1136 @@
+# N2 unit 44 (#491). Plan: content/ja-en/plan/n2.md.
+key: ja-en:n2:measure-for-measure
+section: ja-en:n2-3
+title: Measure for measure
+status: published
+lessons:
+  - key: ja-en:n2:measure-for-measure:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:測る:はかる
+      - ja:word:量る:はかる
+      - ja:word:はかり:はかり
+      - ja:word:メーター:メーター
+      - ja:word:センチ:センチ
+      - ja:word:ミリ:ミリ
+      - ja:word:加速度:かそくど
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 関東
+              match: the Kanto region
+              item: ja:word:関東:かんとう
+            - term: 関西
+              match: the Kansai region
+              item: ja:word:関西:かんさい
+            - term: 東洋
+              match: the East
+              item: ja:word:東洋:とうよう
+            - term: 欧米
+              match: Europe and America
+              item: ja:word:欧米:おうべい
+            - term: 南米
+              match: South America
+              item: ja:word:南米:なんべい
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 区域
+              match: area, zone
+              item: ja:word:区域:くいき
+            - term: 移転
+              match: moving (an office)
+              item: ja:word:移転:いてん
+            - term: 外部
+              match: the outside
+              item: ja:word:外部:がいぶ
+            - term: 杉
+              match: Japanese cedar
+              item: ja:word:杉:すぎ
+            - term: 竹
+              match: bamboo
+              item: ja:word:竹:たけ
+  - key: ja-en:n2:measure-for-measure:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:箇所:かしょ
+      - ja:word:大小:だいしょう
+      - ja:word:リットル:リットル
+      - ja:word:分量:ぶんりょう
+      - ja:word:重量:じゅうりょう
+      - ja:word:枚数:まいすう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 南極
+              match: the South Pole
+              item: ja:word:南極:なんきょく
+            - term: 北極
+              match: the North Pole
+              item: ja:word:北極:ほっきょく
+            - term: 隙間
+              match: gap
+              item: ja:word:隙間:すきま
+            - term: 赤道
+              match: equator
+              item: ja:word:赤道:せきどう
+            - term: 緯度
+              match: latitude
+              item: ja:word:緯度:いど
+  - key: ja-en:n2:measure-for-measure:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:回数:かいすう
+      - ja:word:高度:こうど
+      - ja:word:桁:けた
+      - ja:word:上る:のぼる
+      - ja:word:測定:そくてい
+      - ja:word:測量:そくりょう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 経度
+              match: longitude
+              item: ja:word:経度:けいど
+            - term: 温帯
+              match: temperate zone
+              item: ja:word:温帯:おんたい
+            - term: 寒帯
+              match: polar zone
+              item: ja:word:寒帯:かんたい
+            - term: 諸国
+              match: various countries
+              item: ja:word:諸国:しょこく
+            - term: 東西
+              match: east and west
+              item: ja:word:東西:とうざい
+  - key: ja-en:n2:measure-for-measure:ni-mitanai
+    type: grammar
+    title: 'Less than: に満たない'
+    status: published
+    items:
+      - ja:grammar:ni-mitanai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The number of guests was less than ten.”?
+          options:
+            - text: 客は十人を満たなかった。
+            - text: 客は十人が満たなかった。
+            - text: 客は十人で満ちなかった。
+            - text: 客は十人に満たなかった。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They work for less than 1,000 yen an hour.”?
+          options:
+            - text: 一時間千円を満たない給料で働いている。
+            - text: 一時間千円の満たない給料で働いている。
+            - text: 一時間千円に満たない給料で働いている。
+            - text: 一時間千円に満ちる給料で働いている。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is a village with under a hundred people.”?
+          options:
+            - text: 人口が百人に満たずの村だ。
+            - text: 人口が百人で満たない村だ。
+            - text: 人口が百人に満たない村だ。
+            - text: 人口が百人と満たない村だ。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「一年に満たない間に、三回も引っ越した。」mean?
+          options:
+            - text: They moved every three years.
+            - text: They have not moved for a year.
+            - text: In less than a year, they moved three times.
+            - text: After a year, they moved for the third time.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「半分に満たない」mean?
+          options:
+            - text: less than half
+            - text: more than half
+            - text: exactly half
+            - text: not the other half
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「二十歳に満たない人」mean?
+          options:
+            - text: people under twenty
+            - text: people over twenty
+            - text: people who are just twenty
+            - text: twenty people
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does に満たない say about the number?
+          options:
+            - text: It is passed.
+            - text: It is just right.
+            - text: It is not known.
+            - text: It is not reached.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before に満たない?
+          options:
+            - text: a person's name
+            - text: a verb
+            - text: a reason
+            - text: an amount
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is an everyday way to say it?
+          options:
+            - text: 十人より多い
+            - text: 十人ちょうど
+            - text: 十人以上
+            - text: 十人より少ない
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How is「月が満ちる」different?
+          options:
+            - text: It means that the moon is too small.
+            - text: It means that there is no moon.
+            - text: It is the same pattern.
+            - text: It means that the moon becomes full.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The score was under fifty. (use 五十点)
+          before: 点数は
+          after: に満たなかった。
+          accept:
+            - text: 五十点
+            - text: ごじゅってん
+            - text: ５０点
+            - text: 50点
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is a small company with fewer than ten people.
+          before: 働く人が十人
+          after: 小さい会社だ。
+          accept:
+            - text: に満たない
+            - text: にみたない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The fish weighed less than two kilos. (use 二キロ)
+          before: 魚は
+          after: に満たなかった。
+          accept:
+            - text: 二キロ
+            - text: ２キロ
+            - text: 2キロ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Those who agreed were less than half. (use 半分)
+          before: 賛成した人は
+          after: に満たなかった。
+          accept:
+            - text: 半分
+            - text: はんぶん
+            - text: 半数
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I have been here for less than a month. (use 一か月)
+          before: ここに来て、まだ
+          after: に満たない。
+          accept:
+            - text: 一か月
+            - text: いっかげつ
+            - text: １か月
+            - text: 1か月
+            - text: 一ヶ月
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Children under six ride for free. (use 六歳)
+          before: ''
+          after: に満たない子供は無料だ。
+          accept:
+            - text: 六歳
+            - text: ろくさい
+            - text: ６歳
+            - text: 6歳
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The rain was less than one millimeter. (use 一ミリ)
+          before: 雨は
+          after: に満たなかった。
+          accept:
+            - text: 一ミリ
+            - text: １ミリ
+            - text: 1ミリ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I sleep for less than five hours. (use 五時間)
+          before: 寝る時間は
+          after: に満たない。
+          accept:
+            - text: 五時間
+            - text: ごじかん
+            - text: ５時間
+            - text: 5時間
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The fish was less than ten centimeters.
+          answer:
+            text: 魚は十センチに満たなかった。
+            tiles:
+              - surface: 魚
+                base: 魚
+                reading: さかな
+                item: ja:word:魚:さかな
+              - surface: は
+                base: は
+                reading: は
+              - surface: 十センチ
+                base: 十センチ
+                reading: じゅうせんち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 満たなかった
+                base: 満つ
+                reading: みたなかった
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My savings are under 10,000 yen.
+          answer:
+            text: 貯金は一万円に満たない。
+            tiles:
+              - surface: 貯金
+                base: 貯金
+                reading: ちょきん
+                item: ja:word:貯金:ちょきん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一万円
+                base: 一万円
+                reading: いちまんえん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 満たない
+                base: 満つ
+                reading: みたない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It took less than three minutes.
+          answer:
+            text: 三分に満たない時間で終わった。
+            tiles:
+              - surface: 三分
+                base: 三分
+                reading: さんふん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 満たない
+                base: 満つ
+                reading: みたない
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 終わった
+                base: 終わる
+                reading: おわった
+                item: ja:word:終わる:おわる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The class has fewer than five students.
+          answer:
+            text: クラスの学生は五人に満たない。
+            tiles:
+              - surface: クラス
+                base: クラス
+                reading: くらす
+                item: ja:word:クラス:クラス
+              - surface: の
+                base: の
+                reading: の
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 五人
+                base: 五人
+                reading: ごにん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 満たない
+                base: 満つ
+                reading: みたない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is a road of less than one kilometer.
+          answer:
+            text: 一キロに満たない道だ。
+            tiles:
+              - surface: 一キロ
+                base: 一キロ
+                reading: いちきろ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 満たない
+                base: 満つ
+                reading: みたない
+              - surface: 道
+                base: 道
+                reading: みち
+                item: ja:word:道:みち
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n2:measure-for-measure:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:重たい:おもたい
+      - ja:word:広さ:ひろさ
+      - ja:word:過半数:かはんすう
+      - ja:word:未満:みまん
+      - ja:word:超過:ちょうか
+      - ja:word:超える:こえる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 帰す
+              match: to send home
+              item: ja:word:帰す:かえす
+            - term: 南北
+              match: north and south
+              item: ja:word:南北:なんぼく
+            - term: 各地
+              match: every area
+              item: ja:word:各地:かくち
+            - term: 地点
+              match: spot, point
+              item: ja:word:地点:ちてん
+            - term: 境界
+              match: boundary
+              item: ja:word:境界:きょうかい
+  - key: ja-en:n2:measure-for-measure:kanji-1
+    type: kanji
+    title: Kanji 超 枚 量 測
+    status: published
+    items:
+      - ja:kanji:超
+      - ja:kanji:枚
+      - ja:kanji:量
+      - ja:kanji:測
+  - key: ja-en:n2:measure-for-measure:ni-noboru
+    type: grammar
+    title: 'Reach, amount to: に上る'
+    status: published
+    items:
+      - ja:grammar:ni-noboru
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The number of injured people reached 200.”?
+          options:
+            - text: けが人は二百人を上った。
+            - text: けが人は二百人に上った。
+            - text: けが人は二百人が上った。
+            - text: けが人は二百人で上った。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The cost amounts to one hundred million yen.”?
+          options:
+            - text: 費用は一億円に上る。
+            - text: 費用は一億円を上る。
+            - text: 費用は一億円へ上って。
+            - text: 費用は一億円の上る。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “As many as half of the students were absent.”?
+          options:
+            - text: 休んだ学生は半分を上った。
+            - text: 休んだ学生は半分が上った。
+            - text: 休んだ学生は半分に上った。
+            - text: 休んだ学生は半分と上った。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「死んだ人は千人に上ると言われる。」mean?
+          options:
+            - text: A thousand people say that someone died.
+            - text: The dead are said to number as many as a thousand.
+            - text: A thousand people went up.
+            - text: The dead are fewer than a thousand.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「参加者は一万人に上った。」mean?
+          options:
+            - text: Only 10,000 people could take part.
+            - text: As many as 10,000 people took part.
+            - text: 10,000 people did not come.
+            - text: 10,000 people climbed up.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does に上る add to the number?
+          options:
+            - text: that it is small
+            - text: that it is exact
+            - text: that it is large
+            - text: that it is wrong
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Where do you often see it?
+          options:
+            - text: in songs for children
+            - text: on menus
+            - text: in the news
+            - text: in love letters
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What comes before に上る here?
+          options:
+            - text: a mountain
+            - text: a person
+            - text: an amount
+            - text: a day of the week
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How is「川を上る」different?
+          options:
+            - text: It means “to go up a river”.
+            - text: It means “to amount to a river”.
+            - text: It means “to cross a river”.
+            - text: It is the same pattern.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one says the opposite?
+          options:
+            - text: 百人を超える
+            - text: 百人以上だ
+            - text: 百人に満たない
+            - text: 百人にもなる
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The damage came to 300 million yen. (use 三億円)
+          before: 損害は
+          after: に上った。
+          accept:
+            - text: 三億円
+            - text: さんおくえん
+            - text: ３億円
+            - text: 3億円
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The number of visitors reached a million.
+          before: 客は百万人
+          after: 。
+          accept:
+            - text: に上った
+            - text: にのぼった
+            - text: に上りました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The number of accidents came to fifty. (use 五十件)
+          before: 事故は
+          after: に上った。
+          accept:
+            - text: 五十件
+            - text: ごじゅっけん
+            - text: ５０件
+            - text: 50件
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The number of words is as many as 5,000. (use 五千)
+          before: 言葉の数は
+          after: に上る。
+          accept:
+            - text: 五千
+            - text: ごせん
+            - text: ５０００
+            - text: '5000'
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My debts amount to a million yen. (use 百万円)
+          before: 借金は
+          after: に上る。
+          accept:
+            - text: 百万円
+            - text: ひゃくまんえん
+            - text: １００万円
+            - text: 100万円
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The number of letters reached a hundred a day. (use 百通)
+          before: 手紙は一日に
+          after: に上った。
+          accept:
+            - text: 百通
+            - text: ひゃくつう
+            - text: １００通
+            - text: 100通
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: As many as eighty percent agreed. (use 八十パーセント)
+          before: 賛成は
+          after: に上った。
+          accept:
+            - text: 八十パーセント
+            - text: はちじゅっぱーせんと
+            - text: ８０パーセント
+            - text: 80パーセント
+            - text: 八割
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The burned houses number as many as twenty. (use 二十軒)
+          before: 焼けた家は
+          after: に上る。
+          accept:
+            - text: 二十軒
+            - text: にじゅっけん
+            - text: ２０軒
+            - text: 20軒
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The number of cars reached 10,000.
+          answer:
+            text: 車の数は一万台に上った。
+            tiles:
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: の
+                base: の
+                reading: の
+              - surface: 数
+                base: 数
+                reading: かず
+                item: ja:word:数:かず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 一万台
+                base: 一万台
+                reading: いちまんだい
+              - surface: に
+                base: に
+                reading: に
+              - surface: 上った
+                base: 上る
+                reading: のぼった
+                item: ja:word:上る:のぼる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The cost of the bridge came to a billion yen.
+          answer:
+            text: 橋の費用は十億円に上った。
+            tiles:
+              - surface: 橋
+                base: 橋
+                reading: はし
+                item: ja:word:橋:はし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 費用
+                base: 費用
+                reading: ひよう
+                item: ja:word:費用:ひよう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 十億円
+                base: 十億円
+                reading: じゅうおくえん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 上った
+                base: 上る
+                reading: のぼった
+                item: ja:word:上る:のぼる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Those who left number over a thousand.
+          answer:
+            text: やめた人は千人以上に上る。
+            tiles:
+              - surface: やめた
+                base: やめる
+                reading: やめた
+                item: ja:word:止める:やめる
+              - surface: 人
+                base: 人
+                reading: ひと
+                item: ja:word:人:ひと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 千人
+                base: 千人
+                reading: せんにん
+              - surface: 以上
+                base: 以上
+                reading: いじょう
+                item: ja:word:以上:いじょう
+              - surface: に
+                base: に
+                reading: に
+              - surface: 上る
+                base: 上る
+                reading: のぼる
+                item: ja:word:上る:のぼる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The number of guests reached fifty.
+          answer:
+            text: お客は五十人に上った。
+            tiles:
+              - surface: お客
+                base: お客
+                reading: おきゃく
+                item: ja:word:客:きゃく
+              - surface: は
+                base: は
+                reading: は
+              - surface: 五十人
+                base: 五十人
+                reading: ごじゅうにん
+              - surface: に
+                base: に
+                reading: に
+              - surface: 上った
+                base: 上る
+                reading: のぼった
+                item: ja:word:上る:のぼる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The number of books is as many as 30,000.
+          answer:
+            text: 本の数は三万冊に上る。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: の
+                base: の
+                reading: の
+              - surface: 数
+                base: 数
+                reading: かず
+                item: ja:word:数:かず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 三万冊
+                base: 三万冊
+                reading: さんまんさつ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 上る
+                base: 上る
+                reading: のぼる
+                item: ja:word:上る:のぼる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n2:measure-for-measure:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n2:measure-for-measure:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 算数
+              match: arithmetic
+              item: ja:word:算数:さんすう
+            - term: 整数
+              match: whole number
+              item: ja:word:整数:せいすう
+            - term: 小数
+              match: decimal
+              item: ja:word:小数:しょうすう
+            - term: 分数
+              match: fraction
+              item: ja:word:分数:ぶんすう
+            - term: 偶数
+              match: even number
+              item: ja:word:偶数:ぐうすう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you use to weigh things?
+          options:
+            - text: 望遠鏡
+            - text: はかり
+            - text: 定規
+            - text: はしご
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「十八歳未満」mean?
+          options:
+            - text: over 18
+            - text: just 18
+            - text: 18 people
+            - text: under 18
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: 51 people out of 100 said yes. What is it?
+          options:
+            - text: 未満
+            - text: 分量
+            - text: 桁
+            - text: 過半数
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 引き算
+              match: subtraction
+              item: ja:word:引き算:ひきざん
+            - term: 釣り合う
+              match: to balance
+              item: ja:word:釣り合う:つりあう
+            - term: かけ算
+              match: multiplication
+              item: ja:word:かけ算:かけざん
+            - term: 割り算
+              match: division
+              item: ja:word:割り算:わりざん
+            - term: 方程式
+              match: equation
+              item: ja:word:方程式:ほうていしき
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This box is heavy. (use 重たい)
+          before: この箱は
+          after: 。
+          accept:
+            - text: 重たい
+            - text: おもたい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I measured the length of the desk. (use 測る)
+          before: 机の長さを
+          after: 。
+          accept:
+            - text: 測った
+            - text: はかった
+            - text: 測りました
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The guests were fewer than ten.
+          before: 客は十人
+          after: 。
+          accept:
+            - text: に満たなかった
+            - text: に満たない
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 公式
+              match: formula, official
+              item: ja:word:公式:こうしき
+            - term: 四捨五入
+              match: rounding off
+              item: ja:word:四捨五入:ししゃごにゅう
+            - term: 等分
+              match: dividing equally
+              item: ja:word:等分:とうぶん
+            - term: 曲げる
+              match: to bend
+              item: ja:word:曲げる:まげる
+            - term: マイナス
+              match: minus
+              item: ja:word:マイナス:マイナス
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The guests came to a thousand.
+          before: 客は千人
+          after: 。
+          accept:
+            - text: に上った
+            - text: に上る
+            - text: にのぼった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The temperature went over forty degrees.
+          answer:
+            text: 気温が四十度を超えた。
+            tiles:
+              - surface: 気温
+                base: 気温
+                reading: きおん
+                item: ja:word:気温:きおん
+              - surface: が
+                base: が
+                reading: が
+              - surface: 四十度
+                base: 四十度
+                reading: よんじゅうど
+              - surface: を
+                base: を
+                reading: を
+              - surface: 超えた
+                base: 超える
+                reading: こえた
+                item: ja:word:超える:こえる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: イコール
+              match: equals
+              item: ja:word:イコール:イコール
+            - term: 面積
+              match: area (size)
+              item: ja:word:面積:めんせき
+            - term: 体積
+              match: volume
+              item: ja:word:体積:たいせき
+            - term: 容積
+              match: capacity
+              item: ja:word:容積:ようせき
+            - term: チョーク
+              match: chalk
+              item: ja:word:チョーク:チョーク
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I buy two liters of milk.
+          answer:
+            text: 牛乳を二リットル買う。
+            tiles:
+              - surface: 牛乳
+                base: 牛乳
+                reading: ぎゅうにゅう
+                item: ja:word:牛乳:ぎゅうにゅう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 二リットル
+                base: 二リットル
+                reading: にりっとる
+              - surface: 買う
+                base: 買う
+                reading: かう
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “number of times”?
+          answerLanguage: target
+          accept:
+            - text: 回数
+            - text: かいすう
