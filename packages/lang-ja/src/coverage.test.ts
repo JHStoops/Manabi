@@ -29,6 +29,7 @@ describe('wantedForms (FR-235, #147)', () => {
 
   it('leaves out the reading of a word whose kana is another word (#101)', () => {
     expect(wantedForms({ written: '玉', reading: 'たま' })).toEqual(['玉']);
+    expect(wantedForms({ written: '救う', reading: 'すくう' })).toEqual(['救う']);
     expect(wantedForms({ written: '瓶', reading: 'びん' })).toEqual(['瓶', 'びん']);
   });
 });
@@ -81,6 +82,11 @@ describe('tileForms (FR-235, #147, #446)', () => {
     ['あきれる', 'あきれる'],
   ])('takes %s as no other word', (base, reading) => {
     expect(tileForms({ surface: base, base, reading })).toEqual([base]);
+  });
+
+  it('does not take 主な as the adverb 主に (#102)', () => {
+    expect(tileForms(tile('主'))).toEqual(['主']);
+    expect(tileForms(tile('主に'))).toContain('主に');
   });
 
   it('takes ください as the listed word, but not another form of 下さる', () => {
