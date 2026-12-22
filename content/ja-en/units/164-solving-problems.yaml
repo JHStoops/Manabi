@@ -1,0 +1,1088 @@
+# N3 unit 72 (#102). Plan: content/ja-en/plan/n3.md.
+key: ja-en:n3:solving-problems
+section: ja-en:n3-5
+title: A way out
+status: published
+lessons:
+  - key: ja-en:n3:solving-problems:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:解決:かいけつ
+      - ja:word:解釈:かいしゃく
+      - ja:word:手段:しゅだん
+      - ja:word:方法:ほうほう
+      - ja:word:知恵:ちえ
+      - ja:word:知識:ちしき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 時期
+              match: time, period
+              item: ja:word:時期:じき
+            - term: 定期
+              match: fixed period
+              item: ja:word:定期:ていき
+            - term: 長期
+              match: long term
+              item: ja:word:長期:ちょうき
+            - term: 週
+              match: week
+              item: ja:word:週:しゅう
+            - term: 再び
+              match: once again
+              item: ja:word:再び:ふたたび
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 延期
+              match: postponement
+              item: ja:word:延期:えんき
+            - term: 中止
+              match: calling off
+              item: ja:word:中止:ちゅうし
+            - term: 今に
+              match: before long
+              item: ja:word:今に:いまに
+            - term: 今にも
+              match: at any moment
+              item: ja:word:今にも:いまにも
+            - term: いつまでも
+              match: forever
+              item: ja:word:いつまでも:いつまでも
+  - key: ja-en:n3:solving-problems:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:選択:せんたく
+      - ja:word:区別:くべつ
+      - ja:word:分野:ぶんや
+      - ja:word:活用:かつよう
+      - ja:word:使用:しよう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ころ
+              match: around the time
+              item: ja:word:ころ:ころ
+            - term: じき
+              match: soon
+              item: ja:word:じき:じき
+            - term: 週間
+              match: weeks (length)
+              item: ja:word:週間:しゅうかん
+            - term: 始まり
+              match: beginning
+              item: ja:word:始まり:はじまり
+            - term: 開始
+              match: start (formal)
+              item: ja:word:開始:かいし
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: いずれ
+              match: someday, sooner or later
+              item: ja:word:いずれ:いずれ
+            - term: 位置
+              match: position
+              item: ja:word:位置:いち
+            - term: 方向
+              match: direction
+              item: ja:word:方向:ほうこう
+            - term: 向かい
+              match: the opposite side
+              item: ja:word:向かい:むかい
+            - term: 右側
+              match: right side
+              item: ja:word:右側:みぎがわ
+  - key: ja-en:n3:solving-problems:you-ga-nai
+    type: grammar
+    title: 'There is no way to: ようがない'
+    status: published
+    items:
+      - ja:grammar:you-ga-nai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “There is no way to fix it.”?
+          options:
+            - text: 直すようがない。
+            - text: 直しようがない。
+            - text: 直してようがない。
+            - text: 直したようがない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not know his number, so I cannot call him.”?
+          options:
+            - text: 番号を知らないので、電話のかけるようがない。
+            - text: 番号を知らないので、電話のかけてようがない。
+            - text: 番号を知らないので、電話のかけようがない。
+            - text: 番号を知らないので、電話のかけたいようがない。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “There was no way to help.”?
+          options:
+            - text: 助けるようがなかった。
+            - text: 助けてようがなかった。
+            - text: 助けたようがなかった。
+            - text: 助けようがなかった。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「道がないので、行きようがない。」mean?
+          options:
+            - text: There is no road, but we will go.
+            - text: There is no road, so there is no way to go.
+            - text: I do not want to go by road.
+            - text: We went, but there was no road.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「もう疑いようがない。」mean?
+          options:
+            - text: I doubt it more and more.
+            - text: You must not doubt it.
+            - text: I did not doubt it before.
+            - text: There is no room for doubt any more.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「何と言ったらいいか、言いようがない。」mean?
+          options:
+            - text: Nobody told me what to say.
+            - text: There is no way to put it into words.
+            - text: I do not want to say it.
+            - text: You should not say it.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Why can't you do it, with ようがない?
+          options:
+            - text: There is no method or means.
+            - text: It is against the rules.
+            - text: You do not want to.
+            - text: You promised not to.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form goes before ようがない?
+          options:
+            - text: dictionary form
+            - text: て-form
+            - text: the ます-form without ます
+            - text: た-form
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does しようがない (しょうがない) mean in everyday talk?
+          options:
+            - text: It can't be helped.
+            - text: It is very good.
+            - text: Let's do it.
+            - text: I will do my best.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one shows a lack of permission, NOT of means?
+          options:
+            - text: 入りようがない
+            - text: 直しようがない
+            - text: 入ってはいけない
+            - text: 調べようがない
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is broken to pieces, so there is no way to use it. (use 使う)
+          before: 壊れていて、
+          after: ようがない。
+          accept:
+            - text: 使い
+            - text: つかい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There is no address, so I cannot send it. (use 送る)
+          before: 住所がないので、
+          after: ようがない。
+          accept:
+            - text: 送り
+            - text: おくり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Without materials, there is no way to make it.
+          before: 材料がなければ、作り
+          after: 。
+          accept:
+            - text: ようがない
+            - text: ようがありません
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I had no way to know it. (use 知る)
+          before: ''
+          after: ようがなかった。
+          accept:
+            - text: 知り
+            - text: しり
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There is no way to explain it. (use 説明する)
+          before: ''
+          after: ようがない。
+          accept:
+            - text: 説明し
+            - text: せつめいし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There is no way to stop him. (use 止める)
+          before: 彼を
+          after: ようがない。
+          accept:
+            - text: 止め
+            - text: とめ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The key is lost, so there is no way to open it. (use 開ける)
+          before: かぎがなくて、
+          after: ようがない。
+          accept:
+            - text: 開け
+            - text: あけ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: There is nothing here, so there is no way to choose. (use 選ぶ)
+          before: 何もないので、
+          after: ようがない。
+          accept:
+            - text: 選び
+            - text: えらび
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is no way to look it up.
+          answer:
+            text: 調べようがない。
+            tiles:
+              - surface: 調べよう
+                base: 調べよう
+                reading: しらべよう
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: 調べる
+              base: 調べる
+              reading: しらべる
+              item: ja:word:調べる:しらべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There is no way to answer such a question.
+          answer:
+            text: そんな質問には答えようがない。
+            tiles:
+              - surface: そんな
+                base: そんな
+                reading: そんな
+                item: ja:word:そんな:そんな
+              - surface: 質問
+                base: 質問
+                reading: しつもん
+                item: ja:word:質問:しつもん
+              - surface: に
+                base: に
+                reading: に
+              - surface: は
+                base: は
+                reading: は
+              - surface: 答えよう
+                base: 答えよう
+                reading: こたえよう
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There is no one, so there is no way to ask.
+          answer:
+            text: 誰もいないので聞きようがない。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: いない
+                base: いる
+                reading: いない
+                item: ja:word:居る:いる
+              - surface: ので
+                base: ので
+                reading: ので
+              - surface: 聞き
+                base: 聞く
+                reading: きき
+                item: ja:word:聞く:きく
+              - surface: よう
+                base: よう
+                reading: よう
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: 聞いて
+              base: 聞く
+              reading: きいて
+              item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There was no way to escape.
+          answer:
+            text: もう逃げようがなかった。
+            tiles:
+              - surface: もう
+                base: もう
+                reading: もう
+                item: ja:word:もう:もう
+              - surface: 逃げ
+                base: 逃げる
+                reading: にげ
+                item: ja:word:逃げる:にげる
+              - surface: よう
+                base: よう
+                reading: よう
+              - surface: が
+                base: が
+                reading: が
+              - surface: なかった
+                base: ない
+                reading: なかった
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: There is no way to solve the problem.
+          answer:
+            text: この問題は解きようがない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 問題
+                base: 問題
+                reading: もんだい
+                item: ja:word:問題:もんだい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 解き
+                base: 解く
+                reading: とき
+                item: ja:word:解く:とく
+              - surface: よう
+                base: よう
+                reading: よう
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:solving-problems:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:困難:こんなん
+      - ja:word:克服:こくふく
+      - ja:word:欠点:けってん
+      - ja:word:欠陥:けっかん
+      - ja:word:単純:たんじゅん
+      - ja:word:容易:ようい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 終える
+              match: to finish
+              item: ja:word:終える:おえる
+            - term: 完了
+              match: completion (of a task)
+              item: ja:word:完了:かんりょう
+            - term: 完成
+              match: being finished (of a thing made)
+              item: ja:word:完成:かんせい
+            - term: 来
+              match: since, next
+              item: ja:word:来:らい
+            - term: 次第
+              match: depending on, order
+              item: ja:word:次第:しだい
+  - key: ja-en:n3:solving-problems:kanji-1
+    type: kanji
+    title: Kanji 困 解 容 識 欠
+    status: published
+    items:
+      - ja:kanji:困
+      - ja:kanji:解
+      - ja:kanji:容
+      - ja:kanji:識
+      - ja:kanji:欠
+  - key: ja-en:n3:solving-problems:nai-dewa-irarenai
+    type: grammar
+    title: 'Cannot help doing: ないではいられない'
+    status: published
+    items:
+      - ja:grammar:nai-dewa-irarenai
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I cannot help laughing.”?
+          options:
+            - text: 笑うないではいられない。
+            - text: 笑わないではいられない。
+            - text: 笑ってないではいられない。
+            - text: 笑いないではいられない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I could not help crying.”?
+          options:
+            - text: 泣くないではいられなかった。
+            - text: 泣きないではいられなかった。
+            - text: 泣いてではいられなかった。
+            - text: 泣かないではいられなかった。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one is the same as 笑わないではいられない but more formal?
+          options:
+            - text: 笑わずにはいられない
+            - text: 笑わなくていい
+            - text: 笑わないでおく
+            - text: 笑わないつもりだ
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「それを聞いて、怒らないではいられなかった。」mean?
+          options:
+            - text: When I heard it, I could not help getting angry.
+            - text: When I heard it, I did not get angry.
+            - text: I must not get angry when I hear it.
+            - text: I heard it because I was angry.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「一言言わないではいられない。」mean?
+          options:
+            - text: I will not say a word.
+            - text: I just have to say something.
+            - text: I cannot say a word.
+            - text: You must not say a word.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この歌を聞くと、踊らないではいられない。」mean?
+          options:
+            - text: I cannot dance to this song.
+            - text: When I hear this song, I cannot help dancing.
+            - text: I do not dance when I hear this song.
+            - text: I may not dance to this song.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ないではいられない show?
+          options:
+            - text: a rule that you must follow
+            - text: a feeling so strong that you cannot stop
+            - text: a plan for the future
+            - text: something that you cannot do
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you make it with する?
+          options:
+            - text: すないではいられない
+            - text: さないではいられない
+            - text: しないではいられない
+            - text: せないではいられない
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: For another person, what do you often add at the end?
+          options:
+            - text: ようだ or らしい
+            - text: ましょう
+            - text: ください
+            - text: つもりだ
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You see a crying child. You feel that you have to help. What do you say?
+          options:
+            - text: 助けないでください。
+            - text: 助けなくてもいい。
+            - text: 助けたことがない。
+            - text: 助けないではいられない。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I cannot help thinking of her. (use 思い出す)
+          before: 彼女を
+          after: ではいられない。
+          accept:
+            - text: 思い出さない
+            - text: おもいださない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I cannot help eating when I see cake. (use 食べる)
+          before: ケーキを見ると、
+          after: ではいられない。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I could not help worrying. (use 心配する)
+          before: ''
+          after: ではいられなかった。
+          accept:
+            - text: 心配しない
+            - text: しんぱいしない
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I could not help asking him.
+          before: 彼に聞かないでは
+          after: 。
+          accept:
+            - text: いられなかった
+            - text: いられませんでした
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It was so funny that we could not help laughing. (use 笑う)
+          before: おかしくて、
+          after: ではいられなかった。
+          accept:
+            - text: 笑わない
+            - text: わらわない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I could not help running to her. (use 走る)
+          before: 彼女の方へ
+          after: ではいられなかった。
+          accept:
+            - text: 走らない
+            - text: はしらない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: When it is hot, I just have to drink beer. (use 飲む)
+          before: 暑いと、ビールを
+          after: ではいられない。
+          accept:
+            - text: 飲まない
+            - text: のまない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I cannot help feeling thankful. (use 感謝する)
+          before: ''
+          after: ではいられません。
+          accept:
+            - text: 感謝しない
+            - text: かんしゃしない
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I cannot help loving this dog.
+          answer:
+            text: この犬を愛さないではいられない。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 犬
+                base: 犬
+                reading: いぬ
+                item: ja:word:犬:いぬ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 愛さない
+                base: 愛す
+                reading: あいさない
+                item: ja:word:愛す:あいす
+              - surface: で
+                base: だ
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: いられない
+                base: いる
+                reading: いられない
+                item: ja:word:居る:いる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I could not help shouting.
+          answer:
+            text: 叫ばないではいられなかった。
+            tiles:
+              - surface: 叫ばないで
+                base: 叫ぶ
+                reading: さけばないで
+                item: ja:word:叫ぶ:さけぶ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いられなかった
+                base: いる
+                reading: いられなかった
+                item: ja:word:居る:いる
+          distractors:
+            - surface: 叫ぶ
+              base: 叫ぶ
+              reading: さけぶ
+              item: ja:word:叫ぶ:さけぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I cannot help buying new clothes.
+          answer:
+            text: 新しい服を買わないではいられない。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買わないで
+                base: 買う
+                reading: かわないで
+                item: ja:word:買う:かう
+              - surface: は
+                base: は
+                reading: は
+              - surface: いられない
+                base: いる
+                reading: いられない
+                item: ja:word:居る:いる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I could not help calling my mother.
+          answer:
+            text: 母に電話しないではいられなかった。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話しないで
+                base: 電話する
+                reading: でんわしないで
+                item: ja:word:電話:でんわ
+              - surface: は
+                base: は
+                reading: は
+              - surface: いられなかった
+                base: いる
+                reading: いられなかった
+                item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I cannot help doubting his words.
+          answer:
+            text: 彼の言葉を疑わないではいられない。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: を
+                base: を
+                reading: を
+              - surface: 疑わないで
+                base: 疑う
+                reading: うたがわないで
+                item: ja:word:疑う:うたがう
+              - surface: は
+                base: は
+                reading: は
+              - surface: いられない
+                base: いる
+                reading: いられない
+                item: ja:word:居る:いる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n3:solving-problems:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n3:solving-problems:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 確かめる
+              match: to make sure
+              item: ja:word:確かめる:たしかめる
+            - term: 間違い
+              match: mistake
+              item: ja:word:間違い:まちがい
+            - term: 適度
+              match: moderate
+              item: ja:word:適度:てきど
+            - term: 適用
+              match: applying (a rule)
+              item: ja:word:適用:てきよう
+            - term: 適する
+              match: to be suited
+              item: ja:word:適する:てきする
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you find when a problem is over?
+          options:
+            - text: 欠点
+            - text: 困難
+            - text: 解決
+            - text: 分野
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「誰にでも欠点はある。」mean?
+          options:
+            - text: Nobody has weak points.
+            - text: Everyone has a good side.
+            - text: Everyone has weak points.
+            - text: Someone has a problem.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「単純な問題」mean?
+          options:
+            - text: a hard problem
+            - text: an old problem
+            - text: a simple problem
+            - text: a new problem
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is no way to repair it. (use 直す)
+          before: ''
+          after: ようがない。
+          accept:
+            - text: 直し
+            - text: なおし
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 記録
+              match: record
+              item: ja:word:記録:きろく
+            - term: 記憶
+              match: memory
+              item: ja:word:記憶:きおく
+            - term: 参考
+              match: reference
+              item: ja:word:参考:さんこう
+            - term: 思い出
+              match: memories (fond)
+              item: ja:word:思い出:おもいで
+            - term: 詳しい
+              match: detailed
+              item: ja:word:詳しい:くわしい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I cannot help laughing. (use 笑う)
+          before: ''
+          after: ではいられない。
+          accept:
+            - text: 笑わない
+            - text: わらわない
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you have when you have learned many facts?
+          options:
+            - text: 知識
+            - text: 手段
+            - text: 選択
+            - text: 欠陥
+          correct: 0
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He overcame his illness. (use 克服する)
+          before: 彼は病気を
+          after: 。
+          accept:
+            - text: 克服した
+            - text: 克服しました
+            - text: こくふくした
+            - text: こくふくしました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気付く
+              match: to notice
+              item: ja:word:気付く:きづく
+            - term: 勘
+              match: intuition
+              item: ja:word:勘:かん
+            - term: 感覚
+              match: sense
+              item: ja:word:感覚:かんかく
+            - term: 勘定
+              match: bill, counting
+              item: ja:word:勘定:かんじょう
+            - term: 閉じる
+              match: to close
+              item: ja:word:閉じる:とじる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: There is no other method.
+          answer:
+            text: ほかに方法がない。
+            tiles:
+              - surface: ほか
+                base: ほか
+                reading: ほか
+                item: ja:word:ほか:ほか
+              - surface: に
+                base: に
+                reading: に
+              - surface: 方法
+                base: 方法
+                reading: ほうほう
+                item: ja:word:方法:ほうほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: ない
+                base: ない
+                reading: ない
+                item: ja:word:ない:ない
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I made my choice alone.
+          answer:
+            text: 一人で選択をした。
+            tiles:
+              - surface: 一人
+                base: 一人
+                reading: いちにん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 選択
+                base: 選択
+                reading: せんたく
+                item: ja:word:選択:せんたく
+              - surface: を
+                base: を
+                reading: を
+              - surface: した
+                base: する
+                reading: した
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “method”?
+          answerLanguage: target
+          accept:
+            - text: 方法
+            - text: ほうほう
