@@ -3,10 +3,37 @@ import { wordDataSchema } from './itemSchemas';
 
 // FR-235 (#147): which wanted word a sentence's tile counts as in the coverage check.
 
-/** A wanted word's forms: written, read, and the other spellings its item has (ご飯 for 御飯). */
+// #101: words that sentences write in kanji. Their reading in kana is another word (たまに is not 玉,
+// おい！ is not 老い, どうだい is not 台) or part of one (どろぼう, めちゃ), so kana does not count as them.
+// From reading the N3 words' links in the Tatoeba import of 2026-12-22.
+const KANJI_ONLY = new Set([
+  ...[
+    '不利',
+    '台',
+    '玉',
+    '老い',
+    '毒',
+    '誘う',
+    '痛む',
+    '分ける',
+    '癖',
+    '使用',
+    '恋',
+    '便り',
+    '従う',
+  ],
+  ...['場', '幕', '除く', '棒', '泥', '霧', '茶', '便'],
+  ...['胃', '濃い', '豆', '腐る', '過ごす', '象'],
+]);
+
+/**
+ * A wanted word's forms: written, read (but for KANJI_ONLY words), and the other spellings its item
+ * has (ご飯 for 御飯).
+ */
 export function wantedForms(word: { written: string; reading: string }, data?: unknown): string[] {
   const spellings = wordDataSchema.safeParse(data).data?.spellings ?? [];
-  return [...new Set([word.written, word.reading, ...spellings])];
+  const read = KANJI_ONLY.has(word.written) ? [] : [word.reading];
+  return [...new Set([word.written, ...read, ...spellings])];
 }
 
 // A godan potential verb's last kana before る, and its dictionary ending: 話せる → 話す.

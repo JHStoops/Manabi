@@ -973,3 +973,13 @@
   overrides:
     senses:
       - { partsOfSpeech: [exp], meanings: ['said before eating'] }
+# 夕 alone is not ゆうべ: with it, 夕ご飯 counted as "last night".
+- key: ja:word:夕べ:ゆうべ
+  type: word
+  overrides:
+    spellings: []
+# Its reading does not count (ぞうきん is not an elephant), its katakana spelling does.
+- key: ja:word:象:ぞう
+  type: word
+  overrides:
+    spellings: ['ゾウ']
