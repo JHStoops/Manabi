@@ -1,0 +1,1121 @@
+# N4 unit 6 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:weekend
+section: ja-en:n4-1
+title: 'A normal weekend'
+status: published
+lessons:
+  - key: ja-en:n4:weekend:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:週末:しゅうまつ
+      - ja:word:普段:ふだん
+      - ja:word:たいてい:たいてい
+      - ja:word:たまに:たまに
+      - ja:word:ほとんど:ほとんど
+      - ja:word:ゆっくり:ゆっくり
+  - key: ja-en:n4:weekend:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:昼間:ひるま
+      - ja:word:昼休み:ひるやすみ
+      - ja:word:今夜:こんや
+      - ja:word:朝食:ちょうしょく
+      - ja:word:昼食:ちゅうしょく
+      - ja:word:夕食:ゆうしょく
+      - ja:word:食事:しょくじ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: さっき
+              match: a moment ago
+              item: ja:word:さっき:さっき
+            - term: 玄関
+              match: entrance hall
+              item: ja:word:玄関:げんかん
+            - term: このごろ
+              match: these days
+              item: ja:word:このごろ:このごろ
+            - term: 皆さん
+              match: everyone
+              item: ja:word:皆さん:みなさん
+            - term: さあ
+              match: come on, well
+              item: ja:word:さあ:さあ
+  - key: ja-en:n4:weekend:tari-tari
+    type: grammar
+    title: 'Doing this and that'
+    status: published
+    items: [ja:grammar:tari-tari]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “On weekends I do things like swim and play tennis.”?
+          options:
+            - text: 週末は泳いだり、テニスをしたりします。
+            - text: 週末は泳いで、テニスをしたいです。
+            - text: 週末は泳ぐたり、テニスをするたりします。
+            - text: 週末は泳いだり、テニスをしました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Yesterday I did things like write letters and read
+            books.”?
+          options:
+            - text: 昨日は手紙を書いたり、本を読んだりします。
+            - text: 昨日は手紙を書くたり、本を読むたりしました。
+            - text: 昨日は手紙を書いて、本を読みませんでした。
+            - text: 昨日は手紙を書いたり、本を読んだりしました。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “At the party we sang and danced, among other
+            things.”?
+          options:
+            - text: パーティーでは歌うたり踊るたりしました。
+            - text: パーティーでは歌ってから踊ってください。
+            - text: パーティーでは歌ったり踊ったりしました。
+            - text: パーティーでは歌ったり踊ったことがあります。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「昼休みは友達と話したり、コーヒーを飲んだりします。」mean?
+          options:
+            - text: At lunch break I talked with a friend, then drank coffee.
+            - text: At lunch break I do things like talk with friends and drink coffee.
+            - text: I want to talk with a friend at lunch break.
+            - text: I drink coffee and then my lunch break ends.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「祖母は電話をかけたり、手紙を書いたりします。」mean?
+          options:
+            - text: My grandmother wrote a letter and then called.
+            - text: My grandmother does things like make calls and write letters.
+            - text: My grandmother can call but cannot write letters.
+            - text: My grandmother calls while writing a letter.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「週末は買い物をしたり、料理を作ったりしました。」mean?
+          options:
+            - text: On the weekend I did things like shop and cook.
+            - text: On the weekend I will shop and cook.
+            - text: I shopped, but I did not cook on the weekend.
+            - text: I like to shop and cook on weekends.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the たり form of「飲む」?
+          options:
+            - text: 飲むたり
+            - text: 飲みたり
+            - text: 飲ったり
+            - text: 飲んだり
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the たり form of「行く」?
+          options:
+            - text: 行きたり
+            - text: 行いたり
+            - text: 行ったり
+            - text: 行くたり
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「掃除したり、洗濯したり＿。」 What comes last?
+          options:
+            - text: ください
+            - text: です
+            - text: します
+            - text: あります
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which sentence only gives examples of what you did?
+          options:
+            - text: 読んで、それから書きました。
+            - text: 読んだり書いたりしました。
+            - text: 読んでから書きました。
+            - text: 読みましたが、書きませんでした。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: On weekends I do things like watch TV and sleep. (use 見る)
+          before: 週末はテレビを
+          after: 、寝たりします。
+          accept:
+            - text: 見たり
+            - text: みたり
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I did things like shop and take a walk. (use 散歩する)
+          before: 買い物をしたり、
+          after: しました。
+          accept:
+            - text: 散歩したり
+            - text: 散歩をしたり
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We ate and drank, among other things. (use 食べる)
+          before: みんなで
+          after: 飲んだりしました。
+          accept:
+            - text: 食べたり
+            - text: たべたり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: In summer I do things like swim and go fishing. (use 泳ぐ)
+          before: 夏は
+          after: 、魚を釣ったりします。
+          accept:
+            - text: 泳いだり
+            - text: およいだり
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: On Sunday I want to do things like play guitar and sing. (use する)
+          before: 日曜日はギターを弾いたり、歌を歌ったり
+          after: です。
+          accept:
+            - text: したい
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: On holidays I meet friends, among other things. (use 会う)
+          before: 休みは友達に
+          after: 、買い物をしたりします。
+          accept:
+            - text: 会ったり
+            - text: あったり
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: In the evening I listen to music, read, and so on. (use 聞く)
+          before: 夜は音楽を
+          after: 、本を読んだりします。
+          accept:
+            - text: 聞いたり
+            - text: きいたり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Yesterday I did things like write in my diary and study. (use 書く)
+          before: 昨日は日記を
+          after: 、勉強したりしました。
+          accept:
+            - text: 書いたり
+            - text: かいたり
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: In class we talk, read and so on. (use 読む)
+          before: 授業では話したり、本を
+          after: します。
+          accept:
+            - text: 読んだり
+            - text: よんだり
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: On weekends I do things like clean and do laundry.
+          answer:
+            text: 週末は掃除したり洗濯したりします。
+            tiles:
+              - surface: 週末
+                base: 週末
+                reading: しゅうまつ
+                item: ja:word:週末:しゅうまつ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 掃除したり
+                base: 掃除
+                reading: そうじしたり
+                item: ja:word:掃除:そうじ
+              - surface: 洗濯したり
+                base: 洗濯
+                reading: せんたくしたり
+                item: ja:word:洗濯:せんたく
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: 洗濯して
+              base: 洗濯
+              reading: せんたくして
+              item: ja:word:洗濯:せんたく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We sang, danced and so on.
+          answer:
+            text: みんなで歌ったり踊ったりしました。
+            tiles:
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: で
+                base: で
+                reading: で
+              - surface: 歌ったり
+                base: 歌う
+                reading: うたったり
+                item: ja:word:歌う:うたう
+              - surface: 踊ったり
+                base: 踊る
+                reading: おどったり
+                item: ja:word:踊る:おどる
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: 踊って
+              base: 踊る
+              reading: おどって
+              item: ja:word:踊る:おどる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I did things like take photos and buy souvenirs.
+          answer:
+            text: 写真を撮ったりお土産を買ったりしました。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 撮ったり
+                base: 撮る
+                reading: とったり
+                item: ja:word:撮る:とる
+              - surface: お土産
+                base: お土産
+                reading: おみやげ
+                item: ja:word:お土産:おみやげ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買ったり
+                base: 買う
+                reading: かったり
+                item: ja:word:買う:かう
+              - surface: しました
+                base: する
+                reading: しました
+                item: ja:word:する:する
+          distractors:
+            - surface: 買って
+              base: 買う
+              reading: かって
+              item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Children run and play and so on in the park.
+          answer:
+            text: 子供は公園で走ったり遊んだりします。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: は
+                base: は
+                reading: は
+              - surface: 公園
+                base: 公園
+                reading: こうえん
+                item: ja:word:公園:こうえん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 走ったり
+                base: 走る
+                reading: はしったり
+                item: ja:word:走る:はしる
+              - surface: 遊んだり
+                base: 遊ぶ
+                reading: あそんだり
+                item: ja:word:遊ぶ:あそぶ
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 5
+              - 4
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 5
+              - 4
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: In the daytime I read, study and so on.
+          answer:
+            text: 昼間は本を読んだり勉強したりします。
+            tiles:
+              - surface: 昼間
+                base: 昼間
+                reading: ひるま
+                item: ja:word:昼間:ひるま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んだり
+                base: 読む
+                reading: よんだり
+                item: ja:word:読む:よむ
+              - surface: 勉強したり
+                base: 勉強
+                reading: べんきょうしたり
+                item: ja:word:勉強:べんきょう
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 5
+              - 2
+              - 3
+              - 4
+              - 6
+  - key: ja-en:n4:weekend:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:寝坊:ねぼう
+      - ja:word:眠る:ねむる
+      - ja:word:日:ひ
+      - ja:word:明日:あす
+      - ja:word:しばらく:しばらく
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 君
+              match: Mr. (after a boy's name)
+              item: ja:word:君:くん
+            - term: なるほど
+              match: I see, that makes sense
+              item: ja:word:なるほど:なるほど
+            - term: 最近
+              match: recently
+              item: ja:word:最近:さいきん
+            - term: あ
+              match: ah, oh
+              item: ja:word:あ:あ
+            - term: 久しぶり
+              match: a long time since last time
+              item: ja:word:久しぶり:ひさしぶり
+  - key: ja-en:n4:weekend:kanji-1
+    type: kanji
+    title: 'Kanji 問 早 朝 夜 夕'
+    status: published
+    items:
+      - ja:kanji:問
+      - ja:kanji:早
+      - ja:kanji:朝
+      - ja:kanji:夜
+      - ja:kanji:夕
+  - key: ja-en:n4:weekend:nagara
+    type: grammar
+    title: 'While doing'
+    status: published
+    items: [ja:grammar:nagara]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I eat breakfast while reading the newspaper.”?
+          options:
+            - text: 新聞を読むながら朝食を食べます。
+            - text: 新聞を読んでから朝食を食べます。
+            - text: 朝食を食べてながら新聞を読みます。
+            - text: 新聞を読みながら朝食を食べます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's talk while walking.”?
+          options:
+            - text: 歩いてながら話しましょう。
+            - text: 歩いてから話しましょう。
+            - text: 歩きながら話しましょう。
+            - text: 話しませんから歩きましょう。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is singing while playing the piano.”?
+          options:
+            - text: 彼女はピアノを弾いながら歌っています。
+            - text: 彼女はピアノを弾きながら歌っています。
+            - text: 彼女はピアノを弾く前に歌っています。
+            - text: 彼女はピアノを弾きますながら歌っています。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「父はお茶を飲みながらテレビを見ています。」mean?
+          options:
+            - text: My father is watching TV while drinking tea.
+            - text: My father watched TV before drinking tea.
+            - text: My father drinks tea after watching TV.
+            - text: My father is watching TV because he has no tea.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「辞書を使いながら英語の本を読みます。」mean?
+          options:
+            - text: I read an English book while using a dictionary.
+            - text: I use a dictionary after reading an English book.
+            - text: I read an English dictionary.
+            - text: I read English books without a dictionary.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「働きながら大学で勉強しています。」mean?
+          options:
+            - text: I work at a university.
+            - text: I will work after studying at a university.
+            - text: I stopped working and study at a university.
+            - text: I am studying at a university while working.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the ながら form of「書く」?
+          options:
+            - text: 書いながら
+            - text: 書くながら
+            - text: 書きながら
+            - text: 書けながら
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the ながら form of「する」?
+          options:
+            - text: すながら
+            - text: しながら
+            - text: してながら
+            - text: するながら
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「歌いながら歩きます。」 Which is the main action?
+          options:
+            - text: singing
+            - text: walking
+            - text: both are finished
+            - text: neither
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: When can you use ながら?
+          options:
+            - text: One person does two things at once.
+            - text: Two people do one thing.
+            - text: One thing happens after another.
+            - text: Something never happens.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I study while listening to the radio. (use 聞く)
+          before: ラジオを
+          after: 勉強します。
+          accept:
+            - text: 聞きながら
+            - text: ききながら
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please do not talk while eating. (use 食べる)
+          before: 食べ
+          after: 話さないでください。
+          accept:
+            - text: ながら
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He smokes while walking. (use 歩く)
+          before: 彼は
+          after: たばこを吸います。
+          accept:
+            - text: 歩きながら
+            - text: あるきながら
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We talked while drinking coffee. (use 飲む)
+          before: コーヒーを
+          after: 話しました。
+          accept:
+            - text: 飲みながら
+            - text: のみながら
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I take a bath while singing. (use 歌う)
+          before: 歌を
+          after: おふろに入ります。
+          accept:
+            - text: 歌いながら
+            - text: うたいながら
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: My mother cooks while watching TV. (use 見る)
+          before: 母はテレビを
+          after: 料理を作ります。
+          accept:
+            - text: 見ながら
+            - text: みながら
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I walked while looking at the map.
+          before: 地図を見
+          after: 歩きました。
+          accept:
+            - text: ながら
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I traveled while working. (use 働く)
+          before: 働き
+          after: 旅行しました。
+          accept:
+            - text: ながら
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Let's have dinner while talking. (use する)
+          before: 話をしながら夕食
+          after: 食べましょう。
+          accept:
+            - text: を
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: I learn words while writing them. (use 書く)
+          before: 言葉を
+          after: 覚えます。
+          accept:
+            - text: 書きながら
+            - text: かきながら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I do my homework while eating sweets.
+          answer:
+            text: お菓子を食べながら宿題をします。
+            tiles:
+              - surface: お菓子
+                base: お菓子
+                reading: おかし
+                item: ja:word:お菓子:おかし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 食べながら
+                base: 食べる
+                reading: たべながら
+                item: ja:word:食べる:たべる
+              - surface: 宿題
+                base: 宿題
+                reading: しゅくだい
+                item: ja:word:宿題:しゅくだい
+              - surface: を
+                base: を
+                reading: を
+              - surface: します
+                base: する
+                reading: します
+                item: ja:word:する:する
+          distractors:
+            - surface: 食べて
+              base: 食べる
+              reading: たべて
+              item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My older sister cleans while singing.
+          answer:
+            text: 姉は歌いながら掃除します。
+            tiles:
+              - surface: 姉
+                base: 姉
+                reading: あね
+                item: ja:word:姉:あね
+              - surface: は
+                base: は
+                reading: は
+              - surface: 歌いながら
+                base: 歌う
+                reading: うたいながら
+                item: ja:word:歌う:うたう
+              - surface: 掃除します
+                base: 掃除
+                reading: そうじします
+                item: ja:word:掃除:そうじ
+          distractors:
+            - surface: 歌って
+              base: 歌う
+              reading: うたって
+              item: ja:word:歌う:うたう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Please do not walk while looking at the phone.
+          answer:
+            text: 電話を見ながら歩かないでください。
+            tiles:
+              - surface: 電話
+                base: 電話
+                reading: でんわ
+                item: ja:word:電話:でんわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見ながら
+                base: 見る
+                reading: みながら
+                item: ja:word:見る:みる
+              - surface: 歩かないで
+                base: 歩く
+                reading: あるかないで
+                item: ja:word:歩く:あるく
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 見て
+              base: 見る
+              reading: みて
+              item: ja:word:見る:みる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I drew a picture while looking at the photo.
+          answer:
+            text: 写真を見ながら絵を描きました。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 見ながら
+                base: 見る
+                reading: みながら
+                item: ja:word:見る:みる
+              - surface: 絵
+                base: 絵
+                reading: え
+                item: ja:word:絵:え
+              - surface: を
+                base: を
+                reading: を
+              - surface: 描きました
+                base: 描く
+                reading: かきました
+                item: ja:word:描く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Let's rest while listening to music.
+          answer:
+            text: 音楽を聞きながら休みましょう。
+            tiles:
+              - surface: 音楽
+                base: 音楽
+                reading: おんがく
+                item: ja:word:音楽:おんがく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞きながら
+                base: 聞く
+                reading: ききながら
+                item: ja:word:聞く:きく
+              - surface: 休みましょう
+                base: 休む
+                reading: やすみましょう
+                item: ja:word:休む:やすむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:weekend:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:weekend:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 旅
+              match: journey
+              item: ja:word:旅:たび
+            - term: 海岸
+              match: coast, beach
+              item: ja:word:海岸:かいがん
+            - term: 港
+              match: harbor
+              item: ja:word:港:みなと
+            - term: 島
+              match: island
+              item: ja:word:島:しま
+            - term: 湖
+              match: lake
+              item: ja:word:湖:みずうみ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which meal is in the evening?
+          options:
+            - text: 朝食
+            - text: 夕食
+            - text: 昼食
+            - text: 昼休み
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: You slept too late. What is that called?
+          options:
+            - text: 寝坊
+            - text: 普段
+            - text: 食事
+            - text: 昼間
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「普段は七時に起きますが、週末はゆっくり寝ます。」mean?
+          options:
+            - text: I always get up at seven, even on weekends.
+            - text: I get up slowly on weekdays.
+            - text: I usually go to bed at seven.
+            - text: I usually get up at seven, but I sleep in on weekends.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: アフリカ
+              match: Africa
+              item: ja:word:アフリカ:アフリカ
+            - term: 海外
+              match: overseas
+              item: ja:word:海外:かいがい
+            - term: アジア
+              match: Asia
+              item: ja:word:アジア:アジア
+            - term: 西洋
+              match: the West
+              item: ja:word:西洋:せいよう
+            - term: 世界
+              match: world
+              item: ja:word:世界:せかい
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「たまに一人で食事をします。」mean?
+          options:
+            - text: I always eat alone.
+            - text: I never eat alone.
+            - text: Once in a while I have a meal alone.
+            - text: I ate alone tonight.
+          correct: 2
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I have done almost all the homework.
+          before: 宿題は
+          after: 終わりました。
+          accept:
+            - text: ほとんど
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: On weekends I do things like read and sleep. (use 読む)
+          before: 週末は本を
+          after: 、寝たりします。
+          accept:
+            - text: 読んだり
+            - text: よんだり
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 泊まる
+              match: to stay overnight
+              item: ja:word:泊まる:とまる
+            - term: 神社
+              match: shrine
+              item: ja:word:神社:じんじゃ
+            - term: 見物
+              match: sightseeing
+              item: ja:word:見物:けんぶつ
+            - term: 寺
+              match: temple
+              item: ja:word:寺:てら
+            - term: 一度
+              match: once
+              item: ja:word:一度:いちど
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I eat breakfast while watching TV. (use 見る)
+          before: テレビを
+          after: 朝食を食べます。
+          accept:
+            - text: 見ながら
+            - text: みながら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Please wait here for a while.
+          answer:
+            text: ここでしばらく待ってください。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: しばらく
+                base: しばらく
+                reading: しばらく
+                item: ja:word:しばらく:しばらく
+              - surface: 待って
+                base: 待つ
+                reading: まって
+                item: ja:word:待つ:まつ
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 待つ
+              base: 待つ
+              reading: まつ
+              item: ja:word:待つ:まつ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will eat at home tonight.
+          answer:
+            text: 今夜は家で食べます。
+            tiles:
+              - surface: 今夜
+                base: 今夜
+                reading: こんや
+                item: ja:word:今夜:こんや
+              - surface: は
+                base: は
+                reading: は
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 食べます
+                base: 食べる
+                reading: たべます
+                item: ja:word:食べる:たべる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ちゃん
+              match: Dear (after a child's name)
+              item: ja:word:ちゃん:ちゃん
+            - term: 彼ら
+              match: they, them
+              item: ja:word:彼ら:かれら
+            - term: 君
+              match: you (casual)
+              item: ja:word:君:きみ
+            - term: うん
+              match: yeah
+              item: ja:word:うん:うん
+            - term: 僕
+              match: I, me (men, casual)
+              item: ja:word:僕:ぼく
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “weekend”?
+          answerLanguage: target
+          accept:
+            - text: 週末
+            - text: しゅうまつ

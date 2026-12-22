@@ -1,0 +1,1392 @@
+# N4 unit 10 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:making-plans
+section: ja-en:n4-1
+title: 'Making plans'
+status: published
+lessons:
+  - key: ja-en:n4:making-plans:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:予定:よてい
+      - ja:word:約束:やくそく
+      - ja:word:用事:ようじ
+      - ja:word:都合:つごう
+      - ja:word:つもり:つもり
+      - ja:word:予約:よやく
+      - ja:word:用:よう
+  - key: ja-en:n4:making-plans:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:将来:しょうらい
+      - ja:word:夢:ゆめ
+      - ja:word:機会:きかい
+      - ja:word:これから:これから
+      - ja:word:今度:こんど
+      - ja:word:もうすぐ:もうすぐ
+      - ja:word:そろそろ:そろそろ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 自動車
+              match: car
+              item: ja:word:自動車:じどうしゃ
+            - term: 百
+              match: hundred
+              item: ja:word:百:ひゃく
+            - term: 神社
+              match: shrine
+              item: ja:word:神社:じんじゃ
+            - term: 零
+              match: zero
+              item: ja:word:零:れい
+            - term: 千
+              match: thousand
+              item: ja:word:千:せん
+  - key: ja-en:n4:making-plans:volitional
+    type: grammar
+    title: "Let's (casual)"
+    status: published
+    items: [ja:grammar:volitional]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's go together.”? (to a friend)
+          options:
+            - text: 一緒に行こう。
+            - text: 一緒に行くよう。
+            - text: 一緒に行きよう。
+            - text: 一緒に行けう。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Let's eat dinner.”? (to a friend)
+          options:
+            - text: 夕食を食べろう。
+            - text: 夕食を食べこう。
+            - text: 夕食を食べりよう。
+            - text: 夕食を食べよう。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Shall we take a taxi?”? (to a friend)
+          options:
+            - text: タクシーに乗ようか。
+            - text: タクシーに乗るうか。
+            - text: タクシーに乗ろうか。
+            - text: タクシーに乗りようか。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「少し休もうか。」mean?
+          options:
+            - text: Did you rest a little?
+            - text: Shall we rest a little?
+            - text: Can you rest a little?
+            - text: Do we have to rest a little?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今度の日曜日、テニスをしよう。」mean?
+          options:
+            - text: I played tennis last Sunday.
+            - text: Let's play tennis this coming Sunday.
+            - text: I cannot play tennis on Sunday.
+            - text: I do not have to play tennis on Sunday.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「何を飲もうか。」mean?
+          options:
+            - text: What shall we drink?
+            - text: What did you drink?
+            - text: What can you drink?
+            - text: Is there anything to drink?
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the volitional form of「話す」?
+          options:
+            - text: 話すよう
+            - text: 話しよう
+            - text: 話せう
+            - text: 話そう
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the volitional form of「来る」?
+          options:
+            - text: 来ろう
+            - text: 来るよう
+            - text: 来よう
+            - text: 来きよう
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What is the volitional form of「待つ」?
+          options:
+            - text: 待つう
+            - text: 待ちよう
+            - text: 待とう
+            - text: 待ろう
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is the polite partner of「帰ろう」?
+          options:
+            - text: 帰ってください
+            - text: 帰りましょう
+            - text: 帰りたいです
+            - text: 帰りました
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Let's meet at the station. (casual; use 会う)
+          before: 駅で
+          after: 。
+          accept:
+            - text: 会おう
+            - text: あおう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let's swim in the sea. (casual; use 泳ぐ)
+          before: 海で
+          after: 。
+          accept:
+            - text: 泳ごう
+            - text: およごう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Let's buy flowers for Mom. (casual; use 買う)
+          before: お母さんに花を
+          after: 。
+          accept:
+            - text: 買おう
+            - text: かおう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Let's go out early tomorrow. (casual; use 出かける)
+          before: 明日早く
+          after: 。
+          accept:
+            - text: 出かけよう
+            - text: でかけよう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Shall I open the window? (casual; use 開ける)
+          before: 窓を
+          after: か。
+          accept:
+            - text: 開けよう
+            - text: あけよう
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Let's study at the library. (casual; use 勉強する)
+          before: 図書館で
+          after: 。
+          accept:
+            - text: 勉強しよう
+            - text: べんきょうしよう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Let's play in the park. (casual; use 遊ぶ)
+          before: 公園で
+          after: 。
+          accept:
+            - text: 遊ぼう
+            - text: あそぼう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Let's listen to this record. (casual; use 聞く)
+          before: このレコードを
+          after: 。
+          accept:
+            - text: 聞こう
+            - text: きこう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Let's walk to the station. (casual)
+          answer:
+            text: 駅まで歩こう。
+            tiles:
+              - surface: 駅
+                base: 駅
+                reading: えき
+                item: ja:word:駅:えき
+              - surface: まで
+                base: まで
+                reading: まで
+              - surface: 歩こう
+                base: 歩く
+                reading: あるこう
+                item: ja:word:歩く:あるく
+          distractors:
+            - surface: 歩いた
+              base: 歩く
+              reading: あるいた
+              item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What shall we make tonight? (casual)
+          answer:
+            text: 今夜何を作ろうか。
+            tiles:
+              - surface: 今夜
+                base: 今夜
+                reading: こんや
+                item: ja:word:今夜:こんや
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作ろう
+                base: 作る
+                reading: つくろう
+                item: ja:word:作る:つくる
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: 作った
+              base: 作る
+              reading: つくった
+              item: ja:word:作る:つくる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Let's make a reservation at that restaurant. (casual)
+          answer:
+            text: あのレストランを予約しよう。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: レストラン
+                base: レストラン
+                reading: レストラン
+                item: ja:word:レストラン:レストラン
+              - surface: を
+                base: を
+                reading: を
+              - surface: 予約しよう
+                base: 予約
+                reading: よやくしよう
+                item: ja:word:予約:よやく
+          distractors:
+            - surface: 予約した
+              base: 予約
+              reading: よやくした
+              item: ja:word:予約:よやく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's take photos here. (casual)
+          answer:
+            text: ここで写真を撮ろう。
+            tiles:
+              - surface: ここ
+                base: ここ
+                reading: ここ
+                item: ja:word:ここ:ここ
+              - surface: で
+                base: で
+                reading: で
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 撮ろう
+                base: 撮る
+                reading: とろう
+                item: ja:word:撮る:とる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Let's talk while drinking tea. (casual)
+          answer:
+            text: お茶を飲みながら話そう。
+            tiles:
+              - surface: お茶
+                base: お茶
+                reading: おちゃ
+                item: ja:word:お茶:おちゃ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲みながら
+                base: 飲む
+                reading: のみながら
+                item: ja:word:飲む:のむ
+              - surface: 話そう
+                base: 話す
+                reading: はなそう
+                item: ja:word:話す:はなす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n4:making-plans:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:さ来週:さらいしゅう
+      - ja:word:さ来月:さらいげつ
+      - ja:word:決める:きめる
+      - ja:word:決まる:きまる
+      - ja:word:変える:かえる
+      - ja:word:変わる:かわる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: アジア
+              match: Asia
+              item: ja:word:アジア:アジア
+            - term: 世界
+              match: world
+              item: ja:word:世界:せかい
+            - term: 寺
+              match: temple
+              item: ja:word:寺:てら
+            - term: 西洋
+              match: the West
+              item: ja:word:西洋:せいよう
+            - term: 見物
+              match: sightseeing
+              item: ja:word:見物:けんぶつ
+  - key: ja-en:n4:making-plans:kanji-1
+    type: kanji
+    title: 'Kanji 用 去 明 度 週'
+    status: published
+    items:
+      - ja:kanji:用
+      - ja:kanji:去
+      - ja:kanji:明
+      - ja:kanji:度
+      - ja:kanji:週
+  - key: ja-en:n4:making-plans:to-omou-plan
+    type: grammar
+    title: 'I am thinking of ...'
+    status: published
+    items: [ja:grammar:to-omou-plan]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am thinking of learning the piano.”?
+          options:
+            - text: ピアノを習うと思っています。
+            - text: ピアノを習いようと思っています。
+            - text: ピアノを習おうを思っています。
+            - text: ピアノを習おうと思っています。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am thinking of changing my job.”?
+          options:
+            - text: 仕事を変えると思っています。
+            - text: 仕事を変えろうと思っています。
+            - text: 仕事を変えようと思っています。
+            - text: 仕事が変えようは思っています。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I am thinking of traveling next month.”?
+          options:
+            - text: 来月旅行しましょうと思っています。
+            - text: 来月旅行しようと思っています。
+            - text: 来月旅行したと思っています。
+            - text: 来月旅行しようと言っています。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「将来は先生になろうと思っています。」mean?
+          options:
+            - text: I am thinking of becoming a teacher in the future.
+            - text: I think he will become a teacher.
+            - text: I used to be a teacher.
+            - text: I think the teacher will come.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今度の休みに祖母に会いに行こうと思っています。」mean?
+          options:
+            - text: I am thinking of going to see my grandmother on my next holiday.
+            - text: I went to see my grandmother on my last holiday.
+            - text: I think my grandmother will come on my holiday.
+            - text: My grandmother is thinking of going on a trip.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「兄は車を買おうと思っています。」mean?
+          options:
+            - text: I think my older brother bought a car.
+            - text: I am thinking of buying my brother a car.
+            - text: My older brother cannot buy a car.
+            - text: My older brother is thinking of buying a car.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before と思っています for a plan?
+          options:
+            - text: 覚えます
+            - text: 覚えて
+            - text: 覚えよう
+            - text: 覚えましょう
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「日本語を勉強しよう＿思っています。」 Which particle fits?
+          options:
+            - text: を
+            - text: と
+            - text: に
+            - text: が
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence is about a plan you have had for some time?
+          options:
+            - text: 来年結婚しました。
+            - text: 来年結婚しようと思っています。
+            - text: 結婚は来年だと思います。
+            - text: 来年結婚しませんか。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend plans to buy a house. How do you say it?
+          options:
+            - text: 友達は家を買おうと思っています。
+            - text: 友達は家を買おうと思います。
+            - text: 友達は家を買いましょうと思います。
+            - text: 友達が家を買って思います。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am thinking of going to bed early tonight. (use 寝る)
+          before: 今夜は早く
+          after: と思っています。
+          accept:
+            - text: 寝よう
+            - text: ねよう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I am thinking of studying French. (use 勉強する)
+          before: フランス語を
+          after: と思っています。
+          accept:
+            - text: 勉強しよう
+            - text: べんきょうしよう
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am thinking of reading this book on the train. (use 読む)
+          before: この本を電車で
+          after: と思っています。
+          accept:
+            - text: 読もう
+            - text: よもう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am thinking of using my old bag. (use 使う)
+          before: 古いかばんを
+          after: と思っています。
+          accept:
+            - text: 使おう
+            - text: つかおう
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I am thinking of going to the dentist tomorrow.
+          before: 明日歯医者へ行こうと
+          after: 。
+          accept:
+            - text: 思っています
+            - text: おもっています
+            - text: 思います
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am thinking of making curry tonight. (use 作る)
+          before: 今夜カレーを
+          after: と思っています。
+          accept:
+            - text: 作ろう
+            - text: つくろう
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I am thinking of asking the teacher. (use 聞く)
+          before: 先生に
+          after: と思っています。
+          accept:
+            - text: 聞こう
+            - text: きこう
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I am thinking of living in the town by the sea. (use 住む)
+          before: 海の近くに
+          after: と思っています。
+          accept:
+            - text: 住もう
+            - text: すもう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am thinking of climbing that mountain.
+          answer:
+            text: あの山に登ろうと思っています。
+            tiles:
+              - surface: あの
+                base: あの
+                reading: あの
+                item: ja:word:あの:あの
+              - surface: 山
+                base: 山
+                reading: やま
+                item: ja:word:山:やま
+              - surface: に
+                base: に
+                reading: に
+              - surface: 登ろう
+                base: 登る
+                reading: のぼろう
+                item: ja:word:登る:のぼる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思っています
+                base: 思う
+                reading: おもっています
+          distractors:
+            - surface: 登る
+              base: 登る
+              reading: のぼる
+              item: ja:word:登る:のぼる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am thinking of writing in my diary from today.
+          answer:
+            text: 今日から日記を書こうと思っています。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: から
+                base: から
+                reading: から
+              - surface: 日記
+                base: 日記
+                reading: にっき
+                item: ja:word:日記:にっき
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書こう
+                base: 書く
+                reading: かこう
+                item: ja:word:書く:かく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思っています
+                base: 思う
+                reading: おもっています
+          distractors:
+            - surface: 書いた
+              base: 書く
+              reading: かいた
+              item: ja:word:書く:かく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I am thinking of getting up early every morning.
+          answer:
+            text: 毎朝早く起きようと思っています。
+            tiles:
+              - surface: 毎朝
+                base: 毎朝
+                reading: まいあさ
+                item: ja:word:毎朝:まいあさ
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 起きよう
+                base: 起きる
+                reading: おきよう
+                item: ja:word:起きる:おきる
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思っています
+                base: 思う
+                reading: おもっています
+          distractors:
+            - surface: 起きます
+              base: 起きる
+              reading: おきます
+              item: ja:word:起きる:おきる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am thinking of making a reservation at a hotel.
+          answer:
+            text: ホテルを予約しようと思っています。
+            tiles:
+              - surface: ホテル
+                base: ホテル
+                reading: ホテル
+                item: ja:word:ホテル:ホテル
+              - surface: を
+                base: を
+                reading: を
+              - surface: 予約しよう
+                base: 予約
+                reading: よやくしよう
+                item: ja:word:予約:よやく
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思っています
+                base: 思う
+                reading: おもっています
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: I am thinking of learning swimming.
+          answer:
+            text: 水泳を習おうと思っています。
+            tiles:
+              - surface: 水泳
+                base: 水泳
+                reading: すいえい
+                item: ja:word:水泳:すいえい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 習おう
+                base: 習う
+                reading: ならおう
+                item: ja:word:習う:ならう
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思っています
+                base: 思う
+                reading: おもっています
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:making-plans:tsumori-yotei
+    type: grammar
+    title: 'Intentions and plans'
+    status: published
+    items: [ja:grammar:tsumori-yotei]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I intend to study every day.”?
+          options:
+            - text: 毎日勉強するつもりです。
+            - text: 毎日勉強しますつもりです。
+            - text: 毎日勉強のつもりです。
+            - text: 毎日勉強してつもりです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I do not intend to buy it.”?
+          options:
+            - text: 買うつもりです。
+            - text: 買いませんつもりです。
+            - text: 買うないつもりです。
+            - text: 買わないつもりです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The plane is due to arrive at three.”?
+          options:
+            - text: 飛行機は三時に着いた予定です。
+            - text: 飛行機は三時に着くの予定です。
+            - text: 飛行機は三時に着く予定です。
+            - text: 飛行機は三時に着きます予定です。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「夏休みに何をするつもりですか。」mean?
+          options:
+            - text: What did you do in the summer vacation?
+            - text: What do you intend to do in the summer vacation?
+            - text: What can you do in the summer vacation?
+            - text: When is the summer vacation?
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「来週は旅行の予定があります。」mean?
+          options:
+            - text: I went on a trip last week.
+            - text: I have plans for a trip next week.
+            - text: I do not want to travel next week.
+            - text: My trip was last week.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「さ来月、大学を卒業する予定です。」mean?
+          options:
+            - text: I am due to graduate from university the month after next.
+            - text: I graduated from university two months ago.
+            - text: I will enter university next month.
+            - text: I do not intend to graduate.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form is right before つもりです?
+          options:
+            - text: 話します
+            - text: 話して
+            - text: 話そう
+            - text: 話す
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What goes between 旅行 and 予定です?
+          options:
+            - text: な
+            - text: だ
+            - text: の
+            - text: を
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 'A train timetable says 10:00. Which word fits: 「電車は十時に出る＿です。」'
+          options:
+            - text: つもり
+            - text: 約束
+            - text: 予定
+            - text: 夢
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “I intend not to tell him”?
+          options:
+            - text: 彼に話すつもりです。
+            - text: 彼に話さないつもりです。
+            - text: 彼に話さなくてもいいです。
+            - text: 彼に話さなければなりません。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I intend to go to university. (use 行く)
+          before: 大学へ
+          after: つもりです。
+          accept:
+            - text: 行く
+            - text: いく
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I do not intend to change jobs. (use 変える)
+          before: 仕事を
+          after: つもりです。
+          accept:
+            - text: 変えない
+            - text: かえない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We are scheduled to meet at two.
+          before: 二時に会う
+          after: です。
+          accept:
+            - text: 予定
+            - text: よてい
+            - text: つもり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I am scheduled to take an exam next week. (use 受ける)
+          before: 来週試験を
+          after: 予定です。
+          accept:
+            - text: 受ける
+            - text: うける
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I intend to stay for three days. (use 泊まる)
+          before: 三日
+          after: つもりです。
+          accept:
+            - text: 泊まる
+            - text: とまる
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There is a party planned for tomorrow. (tomorrow's plan is a party)
+          before: 明日はパーティー
+          after: 予定です。
+          accept:
+            - text: の
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I intend not to eat sweets this month. (use 食べる)
+          before: 今月はお菓子を
+          after: つもりです。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: He is due to come back soon. (use 帰る)
+          before: 彼はもうすぐ
+          after: 予定です。
+          accept:
+            - text: 帰る
+            - text: かえる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I intend to work abroad in the future.
+          answer:
+            text: 将来海外で働くつもりです。
+            tiles:
+              - surface: 将来
+                base: 将来
+                reading: しょうらい
+                item: ja:word:将来:しょうらい
+              - surface: 海外
+                base: 海外
+                reading: かいがい
+                item: ja:word:海外:かいがい
+              - surface: で
+                base: で
+                reading: で
+              - surface: 働く
+                base: 働く
+                reading: はたらく
+                item: ja:word:働く:はたらく
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 働いて
+              base: 働く
+              reading: はたらいて
+              item: ja:word:働く:はたらく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I do not intend to go to the concert.
+          answer:
+            text: コンサートに行かないつもりです。
+            tiles:
+              - surface: コンサート
+                base: コンサート
+                reading: コンサート
+                item: ja:word:コンサート:コンサート
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行かない
+                base: 行く
+                reading: いかない
+                item: ja:word:行く:いく
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 行きません
+              base: 行く
+              reading: いきません
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The class is due to start at nine.
+          answer:
+            text: 授業は九時に始まる予定です。
+            tiles:
+              - surface: 授業
+                base: 授業
+                reading: じゅぎょう
+                item: ja:word:授業:じゅぎょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 九時
+                base: 九時
+                reading: くじ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 始まる
+                base: 始まる
+                reading: はじまる
+                item: ja:word:始まる:はじまる
+              - surface: 予定
+                base: 予定
+                reading: よてい
+                item: ja:word:予定:よてい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 始まり
+              base: 始まり
+              reading: はじまり
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I intend to keep my promise.
+          answer:
+            text: 約束を守るつもりです。
+            tiles:
+              - surface: 約束
+                base: 約束
+                reading: やくそく
+                item: ja:word:約束:やくそく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 守る
+                base: 守る
+                reading: まもる
+                item: ja:word:守る:まもる
+              - surface: つもり
+                base: つもり
+                reading: つもり
+                item: ja:word:つもり:つもり
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The new teacher is due to come the week after next.
+          answer:
+            text: 新しい先生がさ来週来る予定です。
+            tiles:
+              - surface: 新しい
+                base: 新しい
+                reading: あたらしい
+                item: ja:word:新しい:あたらしい
+              - surface: 先生
+                base: 先生
+                reading: せんせい
+                item: ja:word:先生:せんせい
+              - surface: が
+                base: が
+                reading: が
+              - surface: さ来週
+                base: さ来週
+                reading: さらいしゅう
+                item: ja:word:さ来週:さらいしゅう
+              - surface: 来る
+                base: 来る
+                reading: くる
+                item: ja:word:来る:くる
+              - surface: 予定
+                base: 予定
+                reading: よてい
+                item: ja:word:予定:よてい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:making-plans:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:making-plans:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 規則
+              match: rule
+              item: ja:word:規則:きそく
+            - term: 中学校
+              match: junior high school
+              item: ja:word:中学校:ちゅうがっこう
+            - term: 高校生
+              match: high school student
+              item: ja:word:高校生:こうこうせい
+            - term: 小学校
+              match: elementary school
+              item: ja:word:小学校:しょうがっこう
+            - term: 高校
+              match: high school
+              item: ja:word:高校:こうこう
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: You must see the doctor at ten, so you called and set the time. What did
+            you make?
+          options:
+            - text: 夢
+            - text: 機会
+            - text: 予約
+            - text: 都合
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which word means “it is about time”?
+          options:
+            - text: これから
+            - text: そろそろ
+            - text: 今度
+            - text: 将来
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「明日は都合が悪いんです。」mean?
+          options:
+            - text: Tomorrow is not convenient for me, you see.
+            - text: The weather will be bad tomorrow.
+            - text: I will feel sick tomorrow.
+            - text: I am free tomorrow, you see.
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 大学生
+              match: university student
+              item: ja:word:大学生:だいがくせい
+            - term: 数学
+              match: mathematics
+              item: ja:word:数学:すうがく
+            - term: 高等学校
+              match: high school (formal word)
+              item: ja:word:高等学校:こうとうがっこう
+            - term: 入学
+              match: entering a school
+              item: ja:word:入学:にゅうがく
+            - term: 必ず
+              match: without fail
+              item: ja:word:必ず:かならず
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「私の夢は海外に住むことです。」mean?
+          options:
+            - text: I had a dream about living abroad.
+            - text: I live abroad.
+            - text: I do not want to live abroad.
+            - text: My dream is to live abroad.
+          correct: 3
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Let's go home, it is about time. (casual; use 帰る)
+          before: そろそろ
+          after: 。
+          accept:
+            - text: 帰ろう
+            - text: かえろう
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: The time of the party has been decided. (use 決まる)
+          before: パーティーの時間が
+          after: 。
+          accept:
+            - text: 決まりました
+            - text: きまりました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 席
+              match: seat
+              item: ja:word:席:せき
+            - term: 集める
+              match: to collect
+              item: ja:word:集める:あつめる
+            - term: 先輩
+              match: older student, senior
+              item: ja:word:先輩:せんぱい
+            - term: 集まる
+              match: to gather, come together
+              item: ja:word:集まる:あつまる
+            - term: 校長
+              match: principal
+              item: ja:word:校長:こうちょう
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: I intend to change my hobby. (use 変える)
+          before: 趣味を
+          after: つもりです。
+          accept:
+            - text: 変える
+            - text: かえる
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am thinking of learning judo.
+          answer:
+            text: 柔道を習おうと思っています。
+            tiles:
+              - surface: 柔道
+                base: 柔道
+                reading: じゅうどう
+                item: ja:word:柔道:じゅうどう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 習おう
+                base: 習う
+                reading: ならおう
+                item: ja:word:習う:ならう
+              - surface: と
+                base: と
+                reading: と
+              - surface: 思っています
+                base: 思う
+                reading: おもっています
+          distractors:
+            - surface: 習う
+              base: 習う
+              reading: ならう
+              item: ja:word:習う:ならう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have some business tomorrow.
+          answer:
+            text: 明日は用事があります。
+            tiles:
+              - surface: 明日
+                base: 明日
+                reading: あした
+                item: ja:word:明日:あした
+              - surface: は
+                base: は
+                reading: は
+              - surface: 用事
+                base: 用事
+                reading: ようじ
+                item: ja:word:用事:ようじ
+              - surface: が
+                base: が
+                reading: が
+              - surface: あります
+                base: ある
+                reading: あります
+                item: ja:word:ある:ある
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 海岸
+              match: coast, beach
+              item: ja:word:海岸:かいがん
+            - term: 旅
+              match: journey
+              item: ja:word:旅:たび
+            - term: 島
+              match: island
+              item: ja:word:島:しま
+            - term: 港
+              match: harbor
+              item: ja:word:港:みなと
+            - term: お土産
+              match: souvenir
+              item: ja:word:お土産:おみやげ
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “promise”?
+          answerLanguage: target
+          accept:
+            - text: 約束
+            - text: やくそく

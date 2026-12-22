@@ -1,0 +1,1118 @@
+# N4 unit 9 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:school-rules
+section: ja-en:n4-1
+title: 'School rules'
+status: published
+lessons:
+  - key: ja-en:n4:school-rules:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:規則:きそく
+      - ja:word:小学校:しょうがっこう
+      - ja:word:中学校:ちゅうがっこう
+      - ja:word:高校:こうこう
+      - ja:word:高校生:こうこうせい
+      - ja:word:高等学校:こうとうがっこう
+      - ja:word:大学生:だいがくせい
+  - key: ja-en:n4:school-rules:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:入学:にゅうがく
+      - ja:word:卒業:そつぎょう
+      - ja:word:試験:しけん
+      - ja:word:受ける:うける
+      - ja:word:数学:すうがく
+      - ja:word:守る:まもる
+      - ja:word:必ず:かならず
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 食べ物
+              match: food
+              item: ja:word:食べ物:たべもの
+            - term: お弁当
+              match: boxed lunch
+              item: ja:word:お弁当:おべんとう
+            - term: 複雑
+              match: complicated
+              item: ja:word:複雑:ふくざつ
+            - term: 飲み物
+              match: a drink
+              item: ja:word:飲み物:のみもの
+            - term: 居る
+              match: to be (people, animals)
+              item: ja:word:居る:いる
+  - key: ja-en:n4:school-rules:nakereba-naranai
+    type: grammar
+    title: 'Must'
+    status: published
+    items: [ja:grammar:nakereba-naranai]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I must do my homework.”?
+          options:
+            - text: 宿題をしなければなりません。
+            - text: 宿題をするなければなりません。
+            - text: 宿題をしてはなりません。
+            - text: 宿題をしなくてもなります。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You must take off your shoes here.”?
+          options:
+            - text: ここで靴を脱いではいけません。
+            - text: ここで靴を脱ぐなければなりません。
+            - text: ここで靴を脱ぎたくなりません。
+            - text: ここで靴を脱がなければなりません。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I have to get up early tomorrow.”?
+          options:
+            - text: 明日早く起きらなければなりません。
+            - text: 明日早く起きなくなりません。
+            - text: 明日早く起きなければなりません。
+            - text: 明日早く起きることがありません。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「学生は試験を受けなければなりません。」mean?
+          options:
+            - text: Students must not take the exam.
+            - text: Students must take the exam.
+            - text: Students can take the exam.
+            - text: Students took the exam.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「もう行かなくちゃ。」mean?
+          options:
+            - text: I am not going now.
+            - text: I have to go now.
+            - text: I went already.
+            - text: Let's not go.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「漢字を毎日五つ覚えなくてはいけません。」mean?
+          options:
+            - text: I must learn five kanji every day.
+            - text: I must not learn five kanji a day.
+            - text: I learned five kanji every day.
+            - text: I cannot learn five kanji a day.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one means “must buy”?
+          options:
+            - text: 買いなければなりません
+            - text: 買ってはいけません
+            - text: 買うなければなりません
+            - text: 買わなければなりません
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the casual form of「しなければなりません」?
+          options:
+            - text: しちゃ
+            - text: したきゃ
+            - text: しなきゃ
+            - text: するきゃ
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “must not enter”?
+          options:
+            - text: 入らなければなりません
+            - text: 入ったほうがいいです
+            - text: 入ってはいけません
+            - text: 入ることができます
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What is the なければ form of「来る」?
+          options:
+            - text: 来らなければ
+            - text: 来なければ
+            - text: 来るなければ
+            - text: 来きなければ
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I must return the book today. (use 返す)
+          before: 今日本を
+          after: なりません。
+          accept:
+            - text: 返さなければ
+            - text: かえさなければ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I must study kanji. (use 勉強する)
+          before: 漢字を
+          after: なりません。
+          accept:
+            - text: 勉強しなければ
+            - text: 勉強しなくては
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You must write your name here. (use 書く)
+          before: ここに名前を
+          after: なりません。
+          accept:
+            - text: 書かなければ
+            - text: かかなければ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I must go to the dentist tomorrow. (use 行く)
+          before: 明日歯医者へ
+          after: なりません。
+          accept:
+            - text: 行かなければ
+            - text: いかなければ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You must keep the rules.
+          before: 規則を守らなければ
+          after: 。
+          accept:
+            - text: なりません
+            - text: いけません
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I must wait here. (use 待つ)
+          before: ここで
+          after: なりません。
+          accept:
+            - text: 待たなければ
+            - text: またなければ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: We must speak in English in this class. (use 話す)
+          before: この授業では英語で
+          after: なりません。
+          accept:
+            - text: 話さなければ
+            - text: はなさなければ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I had to work on Sunday, too. (use 働く)
+          before: 日曜日も
+          after: なりませんでした。
+          accept:
+            - text: 働かなければ
+            - text: はたらかなければ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I must take this medicine after meals.
+          answer:
+            text: 食事の後この薬を飲まなければなりません。
+            tiles:
+              - surface: 食事
+                base: 食事
+                reading: しょくじ
+                item: ja:word:食事:しょくじ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 後
+                base: 後
+                reading: あと
+                item: ja:word:後:あと
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 薬
+                base: 薬
+                reading: くすり
+                item: ja:word:薬:くすり
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲まなければ
+                base: 飲む
+                reading: のまなければ
+                item: ja:word:飲む:のむ
+              - surface: なりません
+                base: なる
+                reading: なりません
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 飲んでは
+              base: 飲む
+              reading: のんでは
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I must clean my room.
+          answer:
+            text: 部屋を掃除しなければなりません。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: を
+                base: を
+                reading: を
+              - surface: 掃除しなければ
+                base: 掃除
+                reading: そうじしなければ
+                item: ja:word:掃除:そうじ
+              - surface: なりません
+                base: なる
+                reading: なりません
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 掃除して
+              base: 掃除
+              reading: そうじして
+              item: ja:word:掃除:そうじ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You must study mathematics, too.
+          answer:
+            text: 数学も勉強しなければなりません。
+            tiles:
+              - surface: 数学
+                base: 数学
+                reading: すうがく
+                item: ja:word:数学:すうがく
+              - surface: も
+                base: も
+                reading: も
+              - surface: 勉強しなければ
+                base: 勉強
+                reading: べんきょうしなければ
+                item: ja:word:勉強:べんきょう
+              - surface: なりません
+                base: なる
+                reading: なりません
+                item: ja:word:なる:なる
+          distractors:
+            - surface: 勉強して
+              base: 勉強
+              reading: べんきょうして
+              item: ja:word:勉強:べんきょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I must go home early today.
+          answer:
+            text: 今日は早く帰らなければなりません。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 帰らなければ
+                base: 帰る
+                reading: かえらなければ
+                item: ja:word:帰る:かえる
+              - surface: なりません
+                base: なる
+                reading: なりません
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: High school students must wear these clothes.
+          answer:
+            text: 高校生はこの服を着なければなりません。
+            tiles:
+              - surface: 高校生
+                base: 高校生
+                reading: こうこうせい
+                item: ja:word:高校生:こうこうせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 服
+                base: 服
+                reading: ふく
+                item: ja:word:服:ふく
+              - surface: を
+                base: を
+                reading: を
+              - surface: 着なければ
+                base: 着る
+                reading: きなければ
+                item: ja:word:着る:きる
+              - surface: なりません
+                base: なる
+                reading: なりません
+                item: ja:word:なる:なる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:school-rules:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:校長:こうちょう
+      - ja:word:先輩:せんぱい
+      - ja:word:席:せき
+      - ja:word:集まる:あつまる
+      - ja:word:集める:あつめる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 簡単
+              match: simple, easy
+              item: ja:word:簡単:かんたん
+            - term: 間違う
+              match: to be wrong
+              item: ja:word:間違う:まちがう
+            - term: 泳ぎ方
+              match: way of swimming
+              item: ja:word:泳ぎ方:およぎかた
+            - term: 間違える
+              match: to make a mistake
+              item: ja:word:間違える:まちがえる
+            - term: 上がる
+              match: to go up
+              item: ja:word:上がる:あがる
+  - key: ja-en:n4:school-rules:kanji-1
+    type: kanji
+    title: 'Kanji 集 試 験 業'
+    status: published
+    items:
+      - ja:kanji:集
+      - ja:kanji:試
+      - ja:kanji:験
+      - ja:kanji:業
+  - key: ja-en:n4:school-rules:nakute-mo-ii
+    type: grammar
+    title: 'Do not have to'
+    status: published
+    items: [ja:grammar:nakute-mo-ii]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You do not have to write your name.”?
+          options:
+            - text: 名前を書いてもいいです。
+            - text: 名前を書かなければなりません。
+            - text: 名前を書いてはいけません。
+            - text: 名前を書かなくてもいいです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You do not have to go to school tomorrow.”?
+          options:
+            - text: 明日は学校へ行かないもいいです。
+            - text: 明日は学校へ行くなくてもいいです。
+            - text: 明日は学校へ行かなくてもいいです。
+            - text: 明日は学校へ行ってはいけません。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You do not have to wait.”?
+          options:
+            - text: 待ったなくてもいいです。
+            - text: 待たなくてもいいです。
+            - text: 待ってもいいです。
+            - text: 待ちなくてもいいです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この試験は受けなくてもいいです。」mean?
+          options:
+            - text: You do not have to take this exam.
+            - text: You must not take this exam.
+            - text: You must take this exam.
+            - text: You may take this exam.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今日は料理を作らなくてもいいですか。」mean?
+          options:
+            - text: Is it all right if I do not cook today?
+            - text: Do I have to cook today?
+            - text: Can you cook today?
+            - text: Would you like to cook today?
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「もう薬を飲まなくてもいいですよ。」mean?
+          options:
+            - text: You must not take the medicine yet.
+            - text: You have already taken the medicine.
+            - text: You had better take the medicine.
+            - text: You do not have to take the medicine anymore.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the なくても form of「返す」?
+          options:
+            - text: 返しなくても
+            - text: 返すなくても
+            - text: 返さなくても
+            - text: 返なくても
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “may leave”?
+          options:
+            - text: 帰らなくてもいいです
+            - text: 帰ってもいいです
+            - text: 帰ってはいけません
+            - text: 帰らなければなりません
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: The concert is free. What do you tell a friend?
+          options:
+            - text: お金は出してはいけません。
+            - text: お金は出さなくてもいいです。
+            - text: お金を出さなければなりません。
+            - text: お金を出したほうがいいです。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「行かなくても＿です。」 Which word fits?
+          options:
+            - text: いい
+            - text: いけない
+            - text: ならない
+            - text: ください
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You do not have to clean today. (use 掃除する)
+          before: 今日は
+          after: いいです。
+          accept:
+            - text: 掃除しなくても
+            - text: 掃除をしなくても
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You do not have to learn all of them. (use 覚える)
+          before: 全部
+          after: いいです。
+          accept:
+            - text: 覚えなくても
+            - text: おぼえなくても
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You do not have to call. (use する)
+          before: 電話を
+          after: いいです。
+          accept:
+            - text: しなくても
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: You do not have to come early. (use 来る)
+          before: 早く
+          after: いいです。
+          accept:
+            - text: 来なくても
+            - text: こなくても
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do I not have to buy the textbook? (use 買う)
+          before: テキストを
+          after: いいですか。
+          accept:
+            - text: 買わなくても
+            - text: かわなくても
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You do not have to eat the meat. (use 食べる)
+          before: 肉は
+          after: いいです。
+          accept:
+            - text: 食べなくても
+            - text: たべなくても
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You do not have to use kanji. (use 使う)
+          before: 漢字は
+          after: いいです。
+          accept:
+            - text: 使わなくても
+            - text: つかわなくても
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You do not have to go to work on Saturday.
+          before: 土曜日は仕事に行かなくても
+          after: です。
+          accept:
+            - text: いい
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: You do not have to close the window. (use 閉める)
+          before: 窓を
+          after: いいです。
+          accept:
+            - text: 閉めなくても
+            - text: しめなくても
+      - key: type-10
+        type: fill_blank
+        payload:
+          prompt: You do not have to answer this question. (use 答える)
+          before: この質問には
+          after: いいです。
+          accept:
+            - text: 答えなくても
+            - text: こたえなくても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You do not have to return this umbrella.
+          answer:
+            text: この傘は返さなくてもいいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 傘
+                base: 傘
+                reading: かさ
+                item: ja:word:傘:かさ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 返さなくて
+                base: 返す
+                reading: かえさなくて
+                item: ja:word:返す:かえす
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 返して
+              base: 返す
+              reading: かえして
+              item: ja:word:返す:かえす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You do not have to talk about it now.
+          answer:
+            text: 今話さなくてもいいです。
+            tiles:
+              - surface: 今
+                base: 今
+                reading: いま
+                item: ja:word:今:いま
+              - surface: 話さなくて
+                base: 話す
+                reading: はなさなくて
+                item: ja:word:話す:はなす
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 話して
+              base: 話す
+              reading: はなして
+              item: ja:word:話す:はなす
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: University students do not have to come on Saturday.
+          answer:
+            text: 大学生は土曜日に来なくてもいいです。
+            tiles:
+              - surface: 大学生
+                base: 大学生
+                reading: だいがくせい
+                item: ja:word:大学生:だいがくせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 土曜日
+                base: 土曜日
+                reading: どようび
+                item: ja:word:土曜日:どようび
+              - surface: に
+                base: に
+                reading: に
+              - surface: 来なくて
+                base: 来る
+                reading: こなくて
+                item: ja:word:来る:くる
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 来て
+              base: 来る
+              reading: きて
+              item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You do not have to take off your coat.
+          answer:
+            text: コートを脱がなくてもいいです。
+            tiles:
+              - surface: コート
+                base: コート
+                reading: コート
+                item: ja:word:コート:コート
+              - surface: を
+                base: を
+                reading: を
+              - surface: 脱がなくて
+                base: 脱ぐ
+                reading: ぬがなくて
+                item: ja:word:脱ぐ:ぬぐ
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Is it all right not to go to the party?
+          answer:
+            text: パーティーに行かなくてもいいですか。
+            tiles:
+              - surface: パーティー
+                base: パーティー
+                reading: パーティー
+                item: ja:word:パーティー:パーティー
+              - surface: に
+                base: に
+                reading: に
+              - surface: 行かなくて
+                base: 行く
+                reading: いかなくて
+                item: ja:word:行く:いく
+              - surface: も
+                base: も
+                reading: も
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:school-rules:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:school-rules:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 熱
+              match: fever
+              item: ja:word:熱:ねつ
+            - term: 注射
+              match: injection
+              item: ja:word:注射:ちゅうしゃ
+            - term: 入院
+              match: going into the hospital
+              item: ja:word:入院:にゅういん
+            - term: 血
+              match: blood
+              item: ja:word:血:ち
+            - term: 看護師
+              match: nurse
+              item: ja:word:看護師:かんごし
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who is the head of a school?
+          options:
+            - text: 先輩
+            - text: 校長
+            - text: 大学生
+            - text: 高校生
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which school comes last?
+          options:
+            - text: 高校
+            - text: 小学校
+            - text: 中学校
+            - text: 入学
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 首
+              match: neck
+              item: ja:word:首:くび
+            - term: 指
+              match: finger
+              item: ja:word:指:ゆび
+            - term: 退院
+              match: leaving the hospital
+              item: ja:word:退院:たいいん
+            - term: 腕
+              match: arm
+              item: ja:word:腕:うで
+            - term: 背中
+              match: back (of the body)
+              item: ja:word:背中:せなか
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「先輩は去年大学を卒業しました。」mean?
+          options:
+            - text: My senior entered university last year.
+            - text: My senior will graduate from high school this year.
+            - text: My senior teaches at a university.
+            - text: My senior graduated from university last year.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「数学の試験は来週です。」mean?
+          options:
+            - text: The math exam was last week.
+            - text: I like math exams.
+            - text: The math exam is next week.
+            - text: There is no math class next week.
+          correct: 2
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 具合
+              match: condition
+              item: ja:word:具合:ぐあい
+            - term: 痩せる
+              match: to lose weight
+              item: ja:word:痩せる:やせる
+            - term: ひげ
+              match: beard, mustache
+              item: ja:word:ひげ:ひげ
+            - term: 健康
+              match: health
+              item: ja:word:健康:けんこう
+            - term: 髪
+              match: hair (on the head)
+              item: ja:word:髪:かみ
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: Please come without fail tomorrow.
+          before: 明日は
+          after: 来てください。
+          accept:
+            - text: 必ず
+            - text: かならず
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I must follow the school rules. (use 守る)
+          before: 学校の規則を
+          after: なりません。
+          accept:
+            - text: 守らなければ
+            - text: まもらなければ
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 文法
+              match: grammar
+              item: ja:word:文法:ぶんぽう
+            - term: 毛
+              match: hair, fur
+              item: ja:word:毛:け
+            - term: 治る
+              match: to get well
+              item: ja:word:治る:なおる
+            - term: 発音
+              match: pronunciation
+              item: ja:word:発音:はつおん
+            - term: 太る
+              match: to gain weight
+              item: ja:word:太る:ふとる
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: You do not have to sit in that seat. (use 座る)
+          before: その席に
+          after: いいです。
+          accept:
+            - text: 座らなくても
+            - text: すわらなくても
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My little sister collects stamps.
+          answer:
+            text: 妹は切手を集めています。
+            tiles:
+              - surface: 妹
+                base: 妹
+                reading: いもうと
+                item: ja:word:妹:いもうと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 切手
+                base: 切手
+                reading: きって
+                item: ja:word:切手:きって
+              - surface: を
+                base: を
+                reading: を
+              - surface: 集めています
+                base: 集める
+                reading: あつめています
+                item: ja:word:集める:あつめる
+          distractors:
+            - surface: 集まっています
+              base: 集まる
+              reading: あつまっています
+              item: ja:word:集まる:あつまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 復習
+              match: reviewing a lesson
+              item: ja:word:復習:ふくしゅう
+            - term: 翻訳
+              match: translation
+              item: ja:word:翻訳:ほんやく
+            - term: 予習
+              match: preparing for a lesson
+              item: ja:word:予習:よしゅう
+            - term: 会話
+              match: conversation
+              item: ja:word:会話:かいわ
+            - term: 字
+              match: character, letter
+              item: ja:word:字:じ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: All the students gathered in the garden.
+          answer:
+            text: 学生がみんな庭に集まりました。
+            tiles:
+              - surface: 学生
+                base: 学生
+                reading: がくせい
+                item: ja:word:学生:がくせい
+              - surface: が
+                base: が
+                reading: が
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 集まりました
+                base: 集まる
+                reading: あつまりました
+                item: ja:word:集まる:あつまる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+              - 5
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “rule”?
+          answerLanguage: target
+          accept:
+            - text: 規則
+            - text: きそく

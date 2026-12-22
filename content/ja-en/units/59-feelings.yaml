@@ -1,0 +1,1040 @@
+# N4 unit 7 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:feelings
+section: ja-en:n4-1
+title: 'How I feel'
+status: published
+lessons:
+  - key: ja-en:n4:feelings:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:嬉しい:うれしい
+      - ja:word:悲しい:かなしい
+      - ja:word:寂しい:さびしい
+      - ja:word:怖い:こわい
+      - ja:word:恥ずかしい:はずかしい
+      - ja:word:眠い:ねむい
+      - ja:word:凄い:すごい
+  - key: ja-en:n4:feelings:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:泣く:なく
+      - ja:word:笑う:わらう
+      - ja:word:喜ぶ:よろこぶ
+      - ja:word:驚く:おどろく
+      - ja:word:怒る:おこる
+      - ja:word:黙る:だまる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 育つ
+              match: to grow up
+              item: ja:word:育つ:そだつ
+            - term: 両親
+              match: parents
+              item: ja:word:両親:りょうしん
+            - term: 育てる
+              match: to raise (a child)
+              item: ja:word:育てる:そだてる
+            - term: 大丈夫
+              match: all right, OK
+              item: ja:word:大丈夫:だいじょうぶ
+            - term: 警官
+              match: police officer
+              item: ja:word:警官:けいかん
+  - key: ja-en:n4:feelings:te-reason
+    type: grammar
+    title: 'Because of ...'
+    status: published
+    items: [ja:grammar:te-reason]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I heard the news and was surprised.”?
+          options:
+            - text: ニュースを聞いて、驚きました。
+            - text: ニュースを聞くて、驚きました。
+            - text: ニュースを聞きますから、驚いてください。
+            - text: ニュースを驚いて、聞きました。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am happy because I got to meet you.”?
+          options:
+            - text: あなたに会えなくて、嬉しいです。
+            - text: あなたに会えるて、嬉しいです。
+            - text: あなたに会えて、悲しいです。
+            - text: あなたに会えて、嬉しいです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It was hot, and I could not sleep.”?
+          options:
+            - text: 暑いて、眠れませんでした。
+            - text: 暑くて、眠ってください。
+            - text: 暑くて、眠れませんでした。
+            - text: 暑くなくて、眠れませんでした。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「答えが分からなくて、恥ずかしかったです。」mean?
+          options:
+            - text: I knew the answer, so I was not embarrassed.
+            - text: I did not know the answer, and I was embarrassed.
+            - text: I was too embarrassed to say the answer.
+            - text: The answer was embarrassing.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「怖くて、一人で行けません。」mean?
+          options:
+            - text: It is not scary, so I go alone.
+            - text: I am scared, so I cannot go alone.
+            - text: I went alone and was scared.
+            - text: I am scared of people who go alone.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「仕事が忙しくて、休めませんでした。」mean?
+          options:
+            - text: Work was busy, and I could not take time off.
+            - text: Work was not busy, so I took time off.
+            - text: I want to rest from my busy work.
+            - text: I took time off because work was busy.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the て-form of「分からない」?
+          options:
+            - text: 分からないて
+            - text: 分かなくて
+            - text: 分からなくで
+            - text: 分からなくて
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the て-form of「眠い」?
+          options:
+            - text: 眠いて
+            - text: 眠で
+            - text: 眠くて
+            - text: 眠って
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which sentence is right?
+          options:
+            - text: 暑くて、窓を開けてください。
+            - text: 暑くて、窓を開けましょう。
+            - text: 暑いですから、窓を開けてください。
+            - text: 暑くて、窓を開けませんか。
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「病気＿、学校を休みました。」 Which one fits?
+          options:
+            - text: くて
+            - text: で
+            - text: に
+            - text: を
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I read the letter and cried. (use 読む)
+          before: 手紙を
+          after: 、泣きました。
+          accept:
+            - text: 読んで
+            - text: よんで
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I was sad because I could not go. (use 行ける)
+          before: 旅行に
+          after: 、悲しかったです。
+          accept:
+            - text: 行けなくて
+            - text: いけなくて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The box was heavy, and I could not hold it. (use 重い)
+          before: 箱が
+          after: 、持てませんでした。
+          accept:
+            - text: 重くて
+            - text: おもくて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I was absent from work because of a cold.
+          before: 風邪
+          after: 仕事を休みました。
+          accept:
+            - text: で
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The question was difficult, and I could not answer. (use 難しい)
+          before: 質問が
+          after: 、答えられませんでした。
+          accept:
+            - text: 難しくて
+            - text: むずかしくて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He saw the photo and laughed. (use 見る)
+          before: 彼は写真を
+          after: 、笑いました。
+          accept:
+            - text: 見て
+            - text: みて
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I was in trouble because I had no money. (use ない)
+          before: お金が
+          after: 、困りました。
+          accept:
+            - text: なくて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The movie was boring, and I got sleepy. (use つまらない)
+          before: 映画が
+          after: 、眠くなりました。
+          accept:
+            - text: つまらなくて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I heard his story and was surprised.
+          answer:
+            text: 彼の話を聞いて驚きました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 話
+                base: 話
+                reading: はなし
+                item: ja:word:話:はなし
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞いて
+                base: 聞く
+                reading: きいて
+                item: ja:word:聞く:きく
+              - surface: 驚きました
+                base: 驚く
+                reading: おどろきました
+                item: ja:word:驚く:おどろく
+          distractors:
+            - surface: 聞くと
+              base: 聞く
+              reading: きくと
+              item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I am lonely because my friend does not come.
+          answer:
+            text: 友達が来なくて寂しいです。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 来なくて
+                base: 来る
+                reading: こなくて
+                item: ja:word:来る:くる
+              - surface: 寂しい
+                base: 寂しい
+                reading: さびしい
+                item: ja:word:寂しい:さびしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 来ない
+              base: 来る
+              reading: こない
+              item: ja:word:来る:くる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The coffee was hot, and I could not drink it.
+          answer:
+            text: コーヒーが熱くて飲めませんでした。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: コーヒー
+                item: ja:word:コーヒー:コーヒー
+              - surface: が
+                base: が
+                reading: が
+              - surface: 熱くて
+                base: 熱い
+                reading: あつくて
+                item: ja:word:熱い:あつい
+              - surface: 飲めませんでした
+                base: 飲める
+                reading: のめませんでした
+          distractors:
+            - surface: 熱い
+              base: 熱い
+              reading: あつい
+              item: ja:word:熱い:あつい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I met my friend and was happy.
+          answer:
+            text: 友達に会って嬉しかったです。
+            tiles:
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 会って
+                base: 会う
+                reading: あって
+                item: ja:word:会う:あう
+              - surface: 嬉しかった
+                base: 嬉しい
+                reading: うれしかった
+                item: ja:word:嬉しい:うれしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The room was dark and scary.
+          answer:
+            text: 部屋が暗くて怖かったです。
+            tiles:
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: が
+                base: が
+                reading: が
+              - surface: 暗くて
+                base: 暗い
+                reading: くらくて
+                item: ja:word:暗い:くらい
+              - surface: 怖かった
+                base: 怖い
+                reading: こわかった
+                item: ja:word:怖い:こわい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:feelings:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:気持ち:きもち
+      - ja:word:気分:きぶん
+      - ja:word:気:き
+      - ja:word:心:こころ
+      - ja:word:おかしい:おかしい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 子
+              match: child, kid
+              item: ja:word:子:こ
+            - term: 女性
+              match: woman (polite)
+              item: ja:word:女性:じょせい
+            - term: 似る
+              match: to look like
+              item: ja:word:似る:にる
+            - term: 男性
+              match: man (polite)
+              item: ja:word:男性:だんせい
+            - term: 少年
+              match: boy
+              item: ja:word:少年:しょうねん
+  - key: ja-en:n4:feelings:kanji-1
+    type: kanji
+    title: 'Kanji 心 映 昼 持'
+    status: published
+    items:
+      - ja:kanji:心
+      - ja:kanji:映
+      - ja:kanji:昼
+      - ja:kanji:持
+  - key: ja-en:n4:feelings:shi
+    type: grammar
+    title: 'And what is more'
+    status: published
+    items: [ja:grammar:shi]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This room is spacious and also bright.”?
+          options:
+            - text: この部屋は広いだし、明るいです。
+            - text: この部屋は広くし、明るいです。
+            - text: この部屋は広いが、明るくないです。
+            - text: この部屋は広いし、明るいです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is Sunday, and the weather is good too.”?
+          options:
+            - text: 日曜日し、天気もいいです。
+            - text: 日曜日なし、天気もいいです。
+            - text: 日曜日だし、天気もいいです。
+            - text: 日曜日だが、天気が悪いです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I have no money, and no time either.”?
+          options:
+            - text: お金もないで、時間もあります。
+            - text: お金もないし、時間もありません。
+            - text: お金もないだし、時間もありません。
+            - text: お金はないが、時間はあります。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「眠いし、頭も痛いし、今日は帰ります。」mean?
+          options:
+            - text: I am sleepy and my head hurts too, so I am going home today.
+            - text: I am sleepy, but I will not go home.
+            - text: My head hurts when I am sleepy.
+            - text: I went home and slept because my head hurt.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「彼女は歌も上手だし、ピアノも弾けます。」mean?
+          options:
+            - text: She is good at singing, and she can play the piano too.
+            - text: She is good at singing but cannot play the piano.
+            - text: She sings while playing the piano.
+            - text: She can play the piano, so she does not sing.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この町は静かだし、海も近いです。」mean?
+          options:
+            - text: This town is quiet because the sea is far.
+            - text: This town is not quiet, but it is near the sea.
+            - text: The quiet sea is near this town.
+            - text: This town is quiet, and the sea is near too.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is right before し?
+          options:
+            - text: 便利な
+            - text: 便利の
+            - text: 便利だ
+            - text: 便利で
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does し add?
+          options:
+            - text: a time
+            - text: one more reason or point
+            - text: a question
+            - text: the opposite
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「安い＿、おいしいし、よく行きます。」 Which word fits?
+          options:
+            - text: だし
+            - text: し
+            - text: と
+            - text: を
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Why don't you go out? Which answer gives two reasons?
+          options:
+            - text: 寒いし、雨も降っています。
+            - text: 寒くないですが、行きません。
+            - text: 寒いところへ行きます。
+            - text: 寒かったことがあります。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This bag is light, and it is cheap too.
+          before: このかばんは軽い
+          after: 、安いです。
+          accept:
+            - text: し
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He is famous, and he has money too. (use 有名)
+          before: 彼は
+          after: し、お金もあります。
+          accept:
+            - text: 有名だ
+            - text: ゆうめいだ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am tired, and hungry too, so let's eat. (use 疲れる)
+          before: もう
+          after: し、何か食べましょう。
+          accept:
+            - text: 疲れた
+            - text: つかれた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is far, and there is no bus either. (use ない)
+          before: 駅は遠いし、バス
+          after: ありません。
+          accept:
+            - text: も
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: It is raining, so I will stay home today. (use 降る)
+          before: 雨も
+          after: し、今日は家にいます。
+          accept:
+            - text: 降っている
+            - text: ふっている
+            - text: 降る
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She is young, and she is healthy too. (use 元気)
+          before: 彼女は若いし、
+          after: です。
+          accept:
+            - text: 元気
+            - text: げんき
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It is late already, so I will go home.
+          before: もう遅い
+          after: 、帰ります。
+          accept:
+            - text: し
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The work is hard, and the vacation is short too. (use 短い)
+          before: 仕事は難しいし、休みも
+          after: です。
+          accept:
+            - text: 短い
+            - text: みじかい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This shop is near, and it is cheap too.
+          answer:
+            text: この店は近いし安いです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 近い
+                base: 近い
+                reading: ちかい
+                item: ja:word:近い:ちかい
+              - surface: し
+                base: し
+                reading: し
+              - surface: 安い
+                base: 安い
+                reading: やすい
+                item: ja:word:安い:やすい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: から
+              base: から
+              reading: から
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have a cold, so I will not go out.
+          answer:
+            text: 風邪だし出かけません。
+            tiles:
+              - surface: 風邪
+                base: 風邪
+                reading: かぜ
+                item: ja:word:風邪:かぜ
+              - surface: だ
+                base: だ
+                reading: だ
+              - surface: し
+                base: し
+                reading: し
+              - surface: 出かけません
+                base: 出かける
+                reading: でかけません
+                item: ja:word:出かける:でかける
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He can speak English and French, too.
+          answer:
+            text: 彼は英語も話せるしフランス語も話せます。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 英語
+                base: 英語
+                reading: えいご
+                item: ja:word:英語:えいご
+              - surface: も
+                base: も
+                reading: も
+              - surface: 話せる
+                base: 話せる
+                reading: はなせる
+              - surface: し
+                base: し
+                reading: し
+              - surface: フランス語
+                base: フランス語
+                reading: フランスご
+                item: ja:word:フランス語:フランスご
+              - surface: も
+                base: も
+                reading: も
+              - surface: 話せます
+                base: 話せる
+                reading: はなせます
+          distractors:
+            - surface: だし
+              base: だし
+              reading: だし
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This book is short, and it is interesting too.
+          answer:
+            text: この本は短いしおもしろいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: 短い
+                base: 短い
+                reading: みじかい
+                item: ja:word:短い:みじかい
+              - surface: し
+                base: し
+                reading: し
+              - surface: おもしろい
+                base: おもしろい
+                reading: おもしろい
+                item: ja:word:おもしろい:おもしろい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 5
+              - 4
+              - 3
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is cold, and there is no one here either.
+          answer:
+            text: 寒いし誰もいません。
+            tiles:
+              - surface: 寒い
+                base: 寒い
+                reading: さむい
+                item: ja:word:寒い:さむい
+              - surface: し
+                base: し
+                reading: し
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: も
+                base: も
+                reading: も
+              - surface: いません
+                base: いる
+                reading: いません
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:feelings:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:feelings:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 週末
+              match: weekend
+              item: ja:word:週末:しゅうまつ
+            - term: たいてい
+              match: mostly, usually
+              item: ja:word:たいてい:たいてい
+            - term: ほとんど
+              match: almost all
+              item: ja:word:ほとんど:ほとんど
+            - term: 普段
+              match: usually, everyday
+              item: ja:word:普段:ふだん
+            - term: たまに
+              match: once in a while
+              item: ja:word:たまに:たまに
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Your friend forgot your birthday. How do you feel?
+          options:
+            - text: 嬉しい
+            - text: 悲しい
+            - text: 凄い
+            - text: 眠い
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is the opposite of 泣く?
+          options:
+            - text: 笑う
+            - text: 怒る
+            - text: 黙る
+            - text: 驚く
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「彼は怒って、黙っています。」mean?
+          options:
+            - text: He is happy and is talking.
+            - text: He got angry because I was silent.
+            - text: He is quiet because he is sleepy.
+            - text: He is angry and is not saying anything.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 昼休み
+              match: lunch break
+              item: ja:word:昼休み:ひるやすみ
+            - term: 朝食
+              match: breakfast
+              item: ja:word:朝食:ちょうしょく
+            - term: 昼間
+              match: daytime
+              item: ja:word:昼間:ひるま
+            - term: 今夜
+              match: tonight
+              item: ja:word:今夜:こんや
+            - term: 昼食
+              match: lunch
+              item: ja:word:昼食:ちゅうしょく
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「今日は気分がいいです。」mean?
+          options:
+            - text: I am in a bad mood today.
+            - text: The weather is good today.
+            - text: I am in a good mood today.
+            - text: I feel lonely today.
+          correct: 2
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I am happy because I met a friend. (use 会える)
+          before: 友達に
+          after: 、嬉しいです。
+          accept:
+            - text: 会えて
+            - text: あえて
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: I am sleepy, and I am cold too.
+          before: 眠い
+          after: 、寒いです。
+          accept:
+            - text: し
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 眠る
+              match: to sleep
+              item: ja:word:眠る:ねむる
+            - term: 夫
+              match: (my) husband
+              item: ja:word:夫:おっと
+            - term: 寝坊
+              match: oversleeping
+              item: ja:word:寝坊:ねぼう
+            - term: しばらく
+              match: for a while
+              item: ja:word:しばらく:しばらく
+            - term: 夕食
+              match: dinner
+              item: ja:word:夕食:ゆうしょく
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: The child was scared and cried. (use 怖い)
+          before: 子供は
+          after: 、泣きました。
+          accept:
+            - text: 怖くて
+            - text: こわくて
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My mother was delighted and laughed.
+          answer:
+            text: 母は喜んで笑いました。
+            tiles:
+              - surface: 母
+                base: 母
+                reading: はは
+                item: ja:word:母:はは
+              - surface: は
+                base: は
+                reading: は
+              - surface: 喜んで
+                base: 喜ぶ
+                reading: よろこんで
+                item: ja:word:喜ぶ:よろこぶ
+              - surface: 笑いました
+                base: 笑う
+                reading: わらいました
+                item: ja:word:笑う:わらう
+          distractors:
+            - surface: 喜ぶ
+              base: 喜ぶ
+              reading: よろこぶ
+              item: ja:word:喜ぶ:よろこぶ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not understand her feelings.
+          answer:
+            text: 彼女の気持ちが分かりません。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 気持ち
+                base: 気持ち
+                reading: きもち
+                item: ja:word:気持ち:きもち
+              - surface: が
+                base: が
+                reading: が
+              - surface: 分かりません
+                base: 分かる
+                reading: わかりません
+                item: ja:word:分かる:わかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: お嬢さん
+              match: your daughter (polite)
+              item: ja:word:お嬢さん:おじょうさん
+            - term: 親
+              match: parent
+              item: ja:word:親:おや
+            - term: 御主人
+              match: your husband (polite)
+              item: ja:word:御主人:ごしゅじん
+            - term: あかちゃん
+              match: baby (cute word)
+              item: ja:word:あかちゃん:あかちゃん
+            - term: 家内
+              match: my wife (humble)
+              item: ja:word:家内:かない
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “sad”?
+          answerLanguage: target
+          accept:
+            - text: 悲しい
+            - text: かなしい

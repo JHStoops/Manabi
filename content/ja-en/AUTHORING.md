@@ -593,7 +593,8 @@ order). The author decides whether to keep it.
 
 ## Lessons from N5 batch 1 (units 3 to 16)
 
-- Unit file numbers: plan unit `n` is `units/<n+10>-<slug>.yaml`, since the kana units are 01 to 10.
+- Unit file numbers: N5 plan unit `n` is `units/<n+10>-<slug>.yaml`, since the kana units are 01 to 10. N4
+  plan unit `n` is `units/<n+52>-<slug>.yaml`.
 - A grammar lesson without `particles` gets no generated exercises, but a session needs 10, and
   three rounds need 23 (see Rounds). Do not use `typed_answer` there: a grammar
   lesson plays only `choice`, `fill_blank`, `conjugate`, `reorder`, `word_bank` and one
@@ -606,3 +607,15 @@ order). The author decides whether to keep it.
 - Counters (まい, ほん, にん, じ, ふん, がつ) have no word items. Teach them in the grammar page and
   use them in sentences without `item`.
 - New sentences are `reviewStatus: unreviewed` until a human reads them.
+
+## Lessons from N4 Part 1 (units 1 to 14)
+
+- Some words of a level list are already taught in the kana units (テニス, アメリカ, ケーキ). Leave them out of the
+  level's vocabulary lessons.
+- A grammar lesson comes after "Words 2" and before "Words 3". Put the words its exercises need in the first
+  two lessons, or lint reports them in tiles but not in plain text.
+- JMdict lists every sense of a word, some of them crude or slang (息子, 草, ピザ). Read the senses of each new word
+  and override the unsuitable ones in `items/word.yaml`.
+- Write people's names in hiragana (たなかさん): plain exercise text has no readings to show.
+- To check that an import leaves progress alone, seed a learner with the review types that `reviewFacets` gives
+  each item. Otherwise the import corrects those rows, and the comparison shows a difference.

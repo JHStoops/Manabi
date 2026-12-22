@@ -28,6 +28,9 @@ const ABOVE_N5: Record<string, string> = {
   '222833': 'ja:grammar:te-oku', // この家はこのままにしておきたい。
 };
 
+// These read the whole pack, which grows with each level.
+jest.setTimeout(30_000);
+
 const fixture = readFileSync(join(FIXTURE, 'jpn_sentences_detailed.tsv'), 'utf8')
   .trim()
   .split('\n')

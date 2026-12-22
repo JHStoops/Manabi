@@ -1,0 +1,1018 @@
+# N4 unit 13 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:cooking
+section: ja-en:n4-1
+title: 'In the kitchen'
+status: published
+lessons:
+  - key: ja-en:n4:cooking:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:味:あじ
+      - ja:word:味噌:みそ
+      - ja:word:米:こめ
+      - ja:word:スープ:スープ
+      - ja:word:サラダ:サラダ
+  - key: ja-en:n4:cooking:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:りんご:りんご
+      - ja:word:ぶどう:ぶどう
+      - ja:word:チーズ:チーズ
+      - ja:word:ピザ:ピザ
+      - ja:word:苦い:にがい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ひげ
+              match: beard, mustache
+              item: ja:word:ひげ:ひげ
+            - term: 健康
+              match: health
+              item: ja:word:健康:けんこう
+            - term: 髪
+              match: hair (on the head)
+              item: ja:word:髪:かみ
+            - term: 具合
+              match: condition
+              item: ja:word:具合:ぐあい
+            - term: 痩せる
+              match: to lose weight
+              item: ja:word:痩せる:やせる
+  - key: ja-en:n4:cooking:te-miru
+    type: grammar
+    title: 'Try it and see'
+    status: published
+    items: [ja:grammar:te-miru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I will try eating this fish.”?
+          options:
+            - text: この魚を食べるみます。
+            - text: この魚を食べみます。
+            - text: この魚を食べてみます。
+            - text: この魚を見て食べます。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I tried making miso soup.”?
+          options:
+            - text: 味噌のスープを作りみました。
+            - text: 味噌のスープを作ってみました。
+            - text: 味噌のスープを作ってもらいました。
+            - text: 味噌のスープを作るてみました。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to try living abroad.”?
+          options:
+            - text: 海外に住んでみたいです。
+            - text: 海外に住んでたいです。
+            - text: 海外に住むみたいです。
+            - text: 海外に住んでみましたです。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この服を着てみてもいいですか。」mean?
+          options:
+            - text: May I look at these clothes?
+            - text: Did you wear these clothes?
+            - text: Do I have to wear these clothes?
+            - text: May I try on these clothes?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「先生に聞いてみましょう。」mean?
+          options:
+            - text: The teacher asked us to look.
+            - text: Let's listen to the teacher.
+            - text: Let's go to see the teacher.
+            - text: Let's ask the teacher and see.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「電話してみましたが、留守でした。」mean?
+          options:
+            - text: I called, and they were home.
+            - text: I did not call because I was out.
+            - text: I tried calling, but no one was home.
+            - text: I want to call, but I am out.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes before みます?
+          options:
+            - text: 飲む
+            - text: 飲んで
+            - text: 飲み
+            - text: 飲んだ
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one means “Please try it” (food)?
+          options:
+            - text: 食べてみてください。
+            - text: 食べてもいいですか。
+            - text: 食べてもらってください。
+            - text: 食べないでください。
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does 〜てみる say?
+          options:
+            - text: You do it to find out what it is like.
+            - text: You watch someone do it.
+            - text: You finish it completely.
+            - text: You do it for someone.
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you say “I would like to try reading it”?
+          options:
+            - text: 読みたいみます
+            - text: 読んで見ました
+            - text: 読むみたいです
+            - text: 読んでみたいです
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I will try cooking it. (use 作る)
+          before: 料理を
+          after: みます。
+          accept:
+            - text: 作って
+            - text: つくって
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Please try writing it in Japanese. (use 書く)
+          before: 日本語で
+          after: みてください。
+          accept:
+            - text: 書いて
+            - text: かいて
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I tried climbing that mountain. (use 登る)
+          before: あの山に
+          after: みました。
+          accept:
+            - text: 登って
+            - text: のぼって
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: May I try this apple? (use 食べる)
+          before: このりんごを
+          after: みてもいいですか。
+          accept:
+            - text: 食べて
+            - text: たべて
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I want to try riding this bicycle. (use 乗る)
+          before: この自転車に
+          after: みたいです。
+          accept:
+            - text: 乗って
+            - text: のって
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I tried drinking bitter coffee. (use 飲む)
+          before: 苦いコーヒーを
+          after: みました。
+          accept:
+            - text: 飲んで
+            - text: のんで
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: Shall we try going to the new shop? (use 行く)
+          before: 新しい店へ
+          after: みませんか。
+          accept:
+            - text: 行って
+            - text: いって
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: I tried reading a French newspaper.
+          before: フランス語の新聞を読んで
+          after: 。
+          accept:
+            - text: みました
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: Try using this dictionary. (use 使う)
+          before: この辞典を
+          after: みてください。
+          accept:
+            - text: 使って
+            - text: つかって
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I tried making a salad.
+          answer:
+            text: サラダを作ってみました。
+            tiles:
+              - surface: サラダ
+                base: サラダ
+                reading: サラダ
+                item: ja:word:サラダ:サラダ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作って
+                base: 作る
+                reading: つくって
+                item: ja:word:作る:つくる
+              - surface: みました
+                base: みる
+                reading: みました
+          distractors:
+            - surface: 作る
+              base: 作る
+              reading: つくる
+              item: ja:word:作る:つくる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Please try listening to this song.
+          answer:
+            text: この歌を聞いてみてください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 歌
+                base: 歌
+                reading: うた
+                item: ja:word:歌:うた
+              - surface: を
+                base: を
+                reading: を
+              - surface: 聞いて
+                base: 聞く
+                reading: きいて
+                item: ja:word:聞く:きく
+              - surface: みて
+                base: みる
+                reading: みて
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          distractors:
+            - surface: 聞く
+              base: 聞く
+              reading: きく
+              item: ja:word:聞く:きく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I would like to try going to Africa once.
+          answer:
+            text: 一度アフリカへ行ってみたいです。
+            tiles:
+              - surface: 一度
+                base: 一度
+                reading: いちど
+                item: ja:word:一度:いちど
+              - surface: アフリカ
+                base: アフリカ
+                reading: アフリカ
+                item: ja:word:アフリカ:アフリカ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行って
+                base: 行く
+                reading: いって
+                item: ja:word:行く:いく
+              - surface: みたい
+                base: みたい
+                reading: みたい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 行く
+              base: 行く
+              reading: いく
+              item: ja:word:行く:いく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Let's try asking her.
+          answer:
+            text: 彼女に聞いてみましょう。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 聞いて
+                base: 聞く
+                reading: きいて
+                item: ja:word:聞く:きく
+              - surface: みましょう
+                base: みる
+                reading: みましょう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Please try on these shoes.
+          answer:
+            text: この靴をはいてみてください。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 靴
+                base: 靴
+                reading: くつ
+                item: ja:word:靴:くつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: はいて
+                base: はいて
+                reading: はいて
+              - surface: みて
+                base: みる
+                reading: みて
+              - surface: ください
+                base: ください
+                reading: ください
+                item: ja:word:ください:ください
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n4:cooking:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:焼く:やく
+      - ja:word:沸かす:わかす
+      - ja:word:沸く:わく
+      - ja:word:漬ける:つける
+      - ja:word:足す:たす
+      - ja:word:うまい:うまい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 退院
+              match: leaving the hospital
+              item: ja:word:退院:たいいん
+            - term: 腕
+              match: arm
+              item: ja:word:腕:うで
+            - term: 背中
+              match: back (of the body)
+              item: ja:word:背中:せなか
+            - term: 首
+              match: neck
+              item: ja:word:首:くび
+            - term: 指
+              match: finger
+              item: ja:word:指:ゆび
+  - key: ja-en:n4:cooking:kanji-1
+    type: kanji
+    title: 'Kanji 目 買 足 味'
+    status: published
+    items:
+      - ja:kanji:目
+      - ja:kanji:買
+      - ja:kanji:足
+      - ja:kanji:味
+  - key: ja-en:n4:cooking:sugiru
+    type: grammar
+    title: 'Too much'
+    status: published
+    items: [ja:grammar:sugiru]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I ate too much cake.”?
+          options:
+            - text: ケーキを食べるすぎました。
+            - text: ケーキを食べすぎました。
+            - text: ケーキを食べてすぎました。
+            - text: ケーキをあまり食べませんでした。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This bag is too heavy.”?
+          options:
+            - text: このかばんは重すぎます。
+            - text: このかばんは重いすぎます。
+            - text: このかばんは重くすぎます。
+            - text: このかばんはあまり重くないです。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “This question is too difficult.”?
+          options:
+            - text: この問題は難しいすぎます。
+            - text: この問題は難しくすぎます。
+            - text: この問題は難しだすぎます。
+            - text: この問題は難しすぎます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「甘すぎて、食べられません。」mean?
+          options:
+            - text: It is not very sweet, so I eat it.
+            - text: It is sweet, and I can eat it.
+            - text: It is too sweet, so I cannot eat it.
+            - text: I ate too much of the sweet thing.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「テレビを見すぎないほうがいいですよ。」mean?
+          options:
+            - text: You had better watch more TV.
+            - text: You had better not watch TV at all.
+            - text: You had better not watch too much TV.
+            - text: I watched too much TV.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「この町は静かすぎます。」mean?
+          options:
+            - text: This town is quiet.
+            - text: This town is too quiet.
+            - text: This town is not quiet.
+            - text: I like quiet towns.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is right for「高い」?
+          options:
+            - text: 高すぎる
+            - text: 高いすぎる
+            - text: 高くすぎる
+            - text: 高なすぎる
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is right for「話す」?
+          options:
+            - text: 話すすぎる
+            - text: 話してすぎる
+            - text: 話すぎる
+            - text: 話しすぎる
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one is right for「いい」?
+          options:
+            - text: いすぎる
+            - text: いいすぎる
+            - text: よいすぎる
+            - text: よすぎる
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your friend's stomach hurts after dinner. Why?
+          options:
+            - text: 食べませんでした。
+            - text: あまり食べませんでした。
+            - text: 食べすぎました。
+            - text: 食べてみたいです。
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I drank too much coffee. (use 飲む)
+          before: コーヒーを
+          after: 。
+          accept:
+            - text: 飲みすぎました
+            - text: のみすぎました
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This room is too small. (use 狭い)
+          before: この部屋は
+          after: すぎます。
+          accept:
+            - text: 狭
+            - text: せま
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The soup is too hot, so I cannot drink it. (use 熱い)
+          before: スープが
+          after: 、飲めません。
+          accept:
+            - text: 熱すぎて
+            - text: あつすぎて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I bought too much. (use 買う)
+          before: 買い
+          after: 。
+          accept:
+            - text: すぎました
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: He works too much. (use 働く)
+          before: 彼は
+          after: すぎます。
+          accept:
+            - text: 働き
+            - text: はたらき
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This cheese is too expensive. (use 高い)
+          before: このチーズは
+          after: すぎます。
+          accept:
+            - text: 高
+            - text: たか
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I slept too much on Sunday. (use 寝る)
+          before: 日曜日に
+          after: すぎました。
+          accept:
+            - text: 寝
+            - text: ね
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The shirt is too big. (use 大きい)
+          before: シャツが
+          after: すぎます。
+          accept:
+            - text: 大き
+            - text: おおき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This pizza is too big.
+          answer:
+            text: このピザは大きすぎます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: ピザ
+                base: ピザ
+                reading: ピザ
+                item: ja:word:ピザ:ピザ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 大きすぎます
+                base: 大きい
+                reading: おおきすぎます
+                item: ja:word:大きい:おおきい
+          distractors:
+            - surface: 大きいです
+              base: 大きい
+              reading: おおきいです
+              item: ja:word:大きい:おおきい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I sang too much at the party.
+          answer:
+            text: パーティーで歌いすぎました。
+            tiles:
+              - surface: パーティー
+                base: パーティー
+                reading: パーティー
+                item: ja:word:パーティー:パーティー
+              - surface: で
+                base: で
+                reading: で
+              - surface: 歌いすぎました
+                base: 歌う
+                reading: うたいすぎました
+                item: ja:word:歌う:うたう
+          distractors:
+            - surface: 歌います
+              base: 歌う
+              reading: うたいます
+              item: ja:word:歌う:うたう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I walked too much, and I am tired.
+          answer:
+            text: 歩きすぎて疲れました。
+            tiles:
+              - surface: 歩きすぎて
+                base: 歩く
+                reading: あるきすぎて
+                item: ja:word:歩く:あるく
+              - surface: 疲れました
+                base: 疲れる
+                reading: つかれました
+                item: ja:word:疲れる:つかれる
+          distractors:
+            - surface: 歩いて
+              base: 歩く
+              reading: あるいて
+              item: ja:word:歩く:あるく
+          acceptedOrders:
+            - - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This textbook is too easy.
+          answer:
+            text: このテキストは易しすぎます。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: テキスト
+                base: テキスト
+                reading: テキスト
+                item: ja:word:テキスト:テキスト
+              - surface: は
+                base: は
+                reading: は
+              - surface: 易しすぎます
+                base: 易しい
+                reading: やさしすぎます
+                item: ja:word:易しい:やさしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The coffee was too bitter.
+          answer:
+            text: コーヒーが苦すぎました。
+            tiles:
+              - surface: コーヒー
+                base: コーヒー
+                reading: コーヒー
+                item: ja:word:コーヒー:コーヒー
+              - surface: が
+                base: が
+                reading: が
+              - surface: 苦すぎました
+                base: 苦い
+                reading: にがすぎました
+                item: ja:word:苦い:にがい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+  - key: ja-en:n4:cooking:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:cooking:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手伝う
+              match: to help
+              item: ja:word:手伝う:てつだう
+            - term: 運ぶ
+              match: to carry
+              item: ja:word:運ぶ:はこぶ
+            - term: 知らせる
+              match: to let know
+              item: ja:word:知らせる:しらせる
+            - term: 助ける
+              match: to save, rescue
+              item: ja:word:助ける:たすける
+            - term: 伝える
+              match: to pass on (a message)
+              item: ja:word:伝える:つたえる
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one is a fruit?
+          options:
+            - text: 米
+            - text: 味噌
+            - text: チーズ
+            - text: ぶどう
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which taste does black coffee have?
+          options:
+            - text: 甘い
+            - text: 辛い
+            - text: 苦い
+            - text: 冷たい
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「水が沸きましたから、お茶を飲みましょう。」mean?
+          options:
+            - text: Let's boil some water for tea.
+            - text: The water has boiled, so let's drink tea.
+            - text: The tea is cold, so let's drink water.
+            - text: I drank tea while the water boiled.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 連れる
+              match: to take along (a person)
+              item: ja:word:連れる:つれる
+            - term: 住所
+              match: address
+              item: ja:word:住所:じゅうしょ
+            - term: 迎える
+              match: to go to meet, welcome
+              item: ja:word:迎える:むかえる
+            - term: すみません
+              match: excuse me, sorry
+              item: ja:word:すみません:すみません
+            - term: 連絡
+              match: contact
+              item: ja:word:連絡:れんらく
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「パンを焼いて、チーズと一緒に食べました。」mean?
+          options:
+            - text: I toasted bread and ate it with cheese.
+            - text: I bought bread and cheese.
+            - text: I ate bread, but not cheese.
+            - text: I will bake bread for you.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「野菜を味噌に漬けます。」mean?
+          options:
+            - text: I pickle the vegetables in miso.
+            - text: I eat vegetables with miso soup.
+            - text: I cut the vegetables.
+            - text: I dislike vegetables and miso.
+          correct: 0
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: I tried adding salt. (use 足す)
+          before: 塩を
+          after: みました。
+          accept:
+            - text: 足して
+            - text: たして
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 都
+              match: capital, metropolis
+              item: ja:word:都:と
+            - term: 丁寧
+              match: polite, careful
+              item: ja:word:丁寧:ていねい
+            - term: ファックス
+              match: fax
+              item: ja:word:ファックス:ファックス
+            - term: 親切
+              match: kind
+              item: ja:word:親切:しんせつ
+            - term: 返事
+              match: reply
+              item: ja:word:返事:へんじ
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: This soup is too spicy. (use 辛い)
+          before: このスープは
+          after: 。
+          accept:
+            - text: 辛すぎます
+            - text: からすぎます
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: Please boil some water. (use 沸かす)
+          before: 水を
+          after: ください。
+          accept:
+            - text: 沸かして
+            - text: わかして
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This apple tastes good.
+          answer:
+            text: このりんごは味がいいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: りんご
+                base: りんご
+                reading: りんご
+                item: ja:word:りんご:りんご
+              - surface: は
+                base: は
+                reading: は
+              - surface: 味
+                base: 味
+                reading: あじ
+                item: ja:word:味:あじ
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 歯医者
+              match: dentist
+              item: ja:word:歯医者:はいしゃ
+            - term: 血
+              match: blood
+              item: ja:word:血:ち
+            - term: 看護師
+              match: nurse
+              item: ja:word:看護師:かんごし
+            - term: 入院
+              match: going into the hospital
+              item: ja:word:入院:にゅういん
+            - term: 注射
+              match: injection
+              item: ja:word:注射:ちゅうしゃ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I want to try making pizza at home.
+          answer:
+            text: 家でピザを作ってみたいです。
+            tiles:
+              - surface: 家
+                base: 家
+                reading: いえ
+                item: ja:word:家:いえ
+              - surface: で
+                base: で
+                reading: で
+              - surface: ピザ
+                base: ピザ
+                reading: ピザ
+                item: ja:word:ピザ:ピザ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 作って
+                base: 作る
+                reading: つくって
+                item: ja:word:作る:つくる
+              - surface: みたい
+                base: みたい
+                reading: みたい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+              - 6
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “salad”?
+          answerLanguage: target
+          accept:
+            - text: サラダ

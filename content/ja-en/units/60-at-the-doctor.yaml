@@ -1,0 +1,1112 @@
+# N4 unit 8 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:at-the-doctor
+section: ja-en:n4-1
+title: "At the doctor's"
+status: published
+lessons:
+  - key: ja-en:n4:at-the-doctor:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:熱:ねつ
+      - ja:word:血:ち
+      - ja:word:注射:ちゅうしゃ
+      - ja:word:看護師:かんごし
+      - ja:word:歯医者:はいしゃ
+      - ja:word:入院:にゅういん
+      - ja:word:退院:たいいん
+  - key: ja-en:n4:at-the-doctor:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:首:くび
+      - ja:word:腕:うで
+      - ja:word:指:ゆび
+      - ja:word:背中:せなか
+      - ja:word:髪:かみ
+      - ja:word:毛:け
+      - ja:word:ひげ:ひげ
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 楽しむ
+              match: to enjoy
+              item: ja:word:楽しむ:たのしむ
+            - term: 生徒
+              match: pupil
+              item: ja:word:生徒:せいと
+            - term: 踊る
+              match: to dance
+              item: ja:word:踊る:おどる
+            - term: 大嫌い
+              match: to hate, hated
+              item: ja:word:大嫌い:だいきらい
+            - term: お酒
+              match: alcohol, sake
+              item: ja:word:お酒:おさけ
+  - key: ja-en:n4:at-the-doctor:n-desu
+    type: grammar
+    title: 'Explaining: んです'
+    status: published
+    items: [ja:grammar:n-desu]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “(Explaining) I have a cold.”?
+          options:
+            - text: 風邪なんです。
+            - text: 風邪んです。
+            - text: 風邪だんです。
+            - text: 風邪のんです。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “(Explaining) My tooth hurts.”?
+          options:
+            - text: 歯が痛いなんです。
+            - text: 歯が痛くんです。
+            - text: 歯が痛いですんです。
+            - text: 歯が痛いんです。
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Why did you not come yesterday?”?
+          options:
+            - text: どうして昨日来ませんんですか。
+            - text: どうして昨日来なかったですんか。
+            - text: どうして昨日来なかったんですか。
+            - text: どうして昨日来ないなんですか。
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「どうして食べないんですか。おなかが痛いんです。」mean?
+          options:
+            - text: What are you eating? Something for my stomach.
+            - text: Why aren't you eating? Because my stomach hurts.
+            - text: When do you eat? After my stomach hurts.
+            - text: Why did you eat? Because I was hungry.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「熱があるんです。病院へ行きたいんですが。」mean?
+          options:
+            - text: I do not have a fever, so I will not go to the hospital.
+            - text: I have a fever. I would like to go to the hospital, but...
+            - text: The hospital is hot.
+            - text: I went to the hospital and got a fever.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「新しいカメラを買ったんですか。」mean?
+          options:
+            - text: Oh, did you buy a new camera?
+            - text: Please buy a new camera.
+            - text: Where did you buy the new camera?
+            - text: I will buy a new camera.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is right before んです?
+          options:
+            - text: きれい
+            - text: きれいだ
+            - text: きれいの
+            - text: きれいな
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Your friend looks ill. What do you ask?
+          options:
+            - text: どちらですか。
+            - text: 何という人ですか。
+            - text: どうしたんですか。
+            - text: どうぞ。
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How do you say 「行くんです」 to a friend?
+          options:
+            - text: 行くだ
+            - text: 行きんだ
+            - text: 行くんだ
+            - text: 行くなんだ
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Someone asks why you are late. Which answer explains it best?
+          options:
+            - text: 電車が来ませんか。
+            - text: 電車が来なかったんです。
+            - text: 電車が来てください。
+            - text: 電車が来たことがあります。
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The thing is, I am busy tomorrow. (use 忙しい)
+          before: 明日は
+          after: んです。
+          accept:
+            - text: 忙しい
+            - text: いそがしい
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You see, he is a doctor.
+          before: 彼は医者
+          after: んです。
+          accept:
+            - text: な
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My finger hurts, you see. (use 痛い)
+          before: 指が
+          after: んです。
+          accept:
+            - text: 痛い
+            - text: いたい
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Why are you crying? (use 泣いている)
+          before: どうして
+          after: んですか。
+          accept:
+            - text: 泣いている
+            - text: ないている
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You see, I cannot swim. (use 泳げる)
+          before: 私は
+          after: んです。
+          accept:
+            - text: 泳げない
+            - text: およげない
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have no time, you see. (use ない)
+          before: 時間が
+          after: んです。
+          accept:
+            - text: ない
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You see, I like quiet places. (use 好き)
+          before: 静かなところが
+          after: んです。
+          accept:
+            - text: 好きな
+            - text: すきな
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Did something happen? (use ある)
+          before: 何か
+          after: んですか。
+          accept:
+            - text: あった
+      - key: type-9
+        type: fill_blank
+        payload:
+          prompt: I went to the dentist, you see. (use 行く)
+          before: 歯医者へ
+          after: んです。
+          accept:
+            - text: 行った
+            - text: いった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Why don't you drink milk?
+          answer:
+            text: どうして牛乳を飲まないんですか。
+            tiles:
+              - surface: どうして
+                base: どうして
+                reading: どうして
+                item: ja:word:どうして:どうして
+              - surface: 牛乳
+                base: 牛乳
+                reading: ぎゅうにゅう
+                item: ja:word:牛乳:ぎゅうにゅう
+              - surface: を
+                base: を
+                reading: を
+              - surface: 飲まない
+                base: 飲む
+                reading: のまない
+                item: ja:word:飲む:のむ
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          distractors:
+            - surface: 飲みません
+              base: 飲む
+              reading: のみません
+              item: ja:word:飲む:のむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I have a headache, you see.
+          answer:
+            text: 頭が痛いんです。
+            tiles:
+              - surface: 頭
+                base: 頭
+                reading: あたま
+                item: ja:word:頭:あたま
+              - surface: が
+                base: が
+                reading: が
+              - surface: 痛い
+                base: 痛い
+                reading: いたい
+                item: ja:word:痛い:いたい
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You see, today is my birthday.
+          answer:
+            text: 今日は誕生日なんです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 誕生日
+                base: 誕生日
+                reading: たんじょうび
+                item: ja:word:誕生日:たんじょうび
+              - surface: な
+                base: な
+                reading: な
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: だ
+              base: だ
+              reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Where are you going?
+          answer:
+            text: どこへ行くんですか。
+            tiles:
+              - surface: どこ
+                base: どこ
+                reading: どこ
+                item: ja:word:どこ:どこ
+              - surface: へ
+                base: へ
+                reading: へ
+              - surface: 行く
+                base: 行く
+                reading: いく
+                item: ja:word:行く:いく
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: です
+                base: です
+                reading: です
+              - surface: か
+                base: か
+                reading: か
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You see, my grandfather is in the hospital.
+          answer:
+            text: 祖父が入院しているんです。
+            tiles:
+              - surface: 祖父
+                base: 祖父
+                reading: そふ
+                item: ja:word:祖父:そふ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 入院している
+                base: 入院
+                reading: にゅういんしている
+                item: ja:word:入院:にゅういん
+              - surface: ん
+                base: ん
+                reading: ん
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n4:at-the-doctor:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:具合:ぐあい
+      - ja:word:健康:けんこう
+      - ja:word:痩せる:やせる
+      - ja:word:太る:ふとる
+      - ja:word:治る:なおる
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 踊り
+              match: dance
+              item: ja:word:踊り:おどり
+            - term: 漫画
+              match: comic, manga
+              item: ja:word:漫画:まんが
+            - term: 釣る
+              match: to fish
+              item: ja:word:釣る:つる
+            - term: 遊び
+              match: play, a game
+              item: ja:word:遊び:あそび
+            - term: 野球
+              match: baseball
+              item: ja:word:野球:やきゅう
+  - key: ja-en:n4:at-the-doctor:kanji-1
+    type: kanji
+    title: 'Kanji 注 英 者 院 医'
+    status: published
+    items:
+      - ja:kanji:注
+      - ja:kanji:英
+      - ja:kanji:者
+      - ja:kanji:院
+      - ja:kanji:医
+  - key: ja-en:n4:at-the-doctor:hou-ga-ii
+    type: grammar
+    title: 'You had better ...'
+    status: published
+    items: [ja:grammar:hou-ga-ii]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “You had better go to the hospital.”?
+          options:
+            - text: 病院へ行ってほうがいいです。
+            - text: 病院へ行きますほうがいいです。
+            - text: 病院へ行かないほうがいいです。
+            - text: 病院へ行ったほうがいいです。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “You had better not drink alcohol.”?
+          options:
+            - text: お酒を飲んだほうがいいです。
+            - text: お酒を飲まなかったほうがいいです。
+            - text: お酒を飲まないほうがいいです。
+            - text: お酒を飲みませんほうがいいです。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You had better take medicine.”?
+          options:
+            - text: 薬を飲んだことがいいです。
+            - text: 薬を飲んだほうがいいです。
+            - text: 薬を飲むんですがいいです。
+            - text: 薬が飲んだほうをいいです。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「熱がありますから、おふろに入らないほうがいいですよ。」mean?
+          options:
+            - text: You have a fever, so you had better not take a bath.
+            - text: You have a fever, so you had better take a bath.
+            - text: The bath is hot, so do not get in.
+            - text: I took a bath and got a fever.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「傘を持って行ったほうがいいと思います。」mean?
+          options:
+            - text: I think you had better take an umbrella.
+            - text: I think you do not need an umbrella.
+            - text: I think he took the umbrella.
+            - text: I want to buy an umbrella.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「もう遅いですから、帰ったほうがいいですよ。」mean?
+          options:
+            - text: It is late, but you do not have to go home.
+            - text: I went home because it was late.
+            - text: You had better not go home late.
+            - text: It is late already, so you had better go home.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form is right?「もっと＿ほうがいいです。」
+          options:
+            - text: 寝て
+            - text: 寝ます
+            - text: 寝た
+            - text: 寝
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form is right?「あまり＿ほうがいいです。」 (had better not eat)
+          options:
+            - text: 食べた
+            - text: 食べない
+            - text: 食べなかった
+            - text: 食べません
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Your friend has a bad cold. What advice fits?
+          options:
+            - text: たくさん働いたほうがいいですよ。
+            - text: ゆっくり休んだほうがいいですよ。
+            - text: 薬を飲まないほうがいいですよ。
+            - text: 寒い所へ行ったほうがいいですよ。
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: To whom is it rude to say 「〜たほうがいいです」?
+          options:
+            - text: your boss
+            - text: your little brother
+            - text: your child
+            - text: a close friend
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: You had better call him. (use 電話する)
+          before: 彼に
+          after: ほうがいいです。
+          accept:
+            - text: 電話した
+            - text: 電話をした
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: You had better not go out today. (use 出かける)
+          before: 今日は
+          after: ほうがいいです。
+          accept:
+            - text: 出かけない
+            - text: でかけない
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: You had better eat vegetables, too. (use 食べる)
+          before: 野菜も
+          after: ほうがいいです。
+          accept:
+            - text: 食べた
+            - text: たべた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is dangerous, so you had better not swim here. (use 泳ぐ)
+          before: 危ないですから、ここで
+          after: ほうがいいです。
+          accept:
+            - text: 泳がない
+            - text: およがない
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: You had better go to bed early.
+          before: 早く寝た
+          after: がいいです。
+          accept:
+            - text: ほう
+            - text: 方
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: You had better ask the teacher. (use 聞く)
+          before: 先生に
+          after: ほうがいいです。
+          accept:
+            - text: 聞いた
+            - text: きいた
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: You had better not lift heavy things. (use 持つ)
+          before: 重い物は
+          after: ほうがいいです。
+          accept:
+            - text: 持たない
+            - text: もたない
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: You had better take a taxi. (use 乗る)
+          before: タクシーに
+          after: ほうがいいです。
+          accept:
+            - text: 乗った
+            - text: のった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: You had better go home early today.
+          answer:
+            text: 今日は早く帰ったほうがいいです。
+            tiles:
+              - surface: 今日
+                base: 今日
+                reading: きょう
+                item: ja:word:今日:きょう
+              - surface: は
+                base: は
+                reading: は
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 帰った
+                base: 帰る
+                reading: かえった
+                item: ja:word:帰る:かえる
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 帰って
+              base: 帰る
+              reading: かえって
+              item: ja:word:帰る:かえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: You had better not smoke in this room.
+          answer:
+            text: この部屋でたばこを吸わないほうがいいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 部屋
+                base: 部屋
+                reading: へや
+                item: ja:word:部屋:へや
+              - surface: で
+                base: で
+                reading: で
+              - surface: たばこ
+                base: たばこ
+                reading: たばこ
+                item: ja:word:たばこ:たばこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 吸わない
+                base: 吸う
+                reading: すわない
+                item: ja:word:吸う:すう
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 吸った
+              base: 吸う
+              reading: すった
+              item: ja:word:吸う:すう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: You had better wash your hands.
+          answer:
+            text: 手を洗ったほうがいいです。
+            tiles:
+              - surface: 手
+                base: 手
+                reading: て
+                item: ja:word:手:て
+              - surface: を
+                base: を
+                reading: を
+              - surface: 洗った
+                base: 洗う
+                reading: あらった
+                item: ja:word:洗う:あらう
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 洗います
+              base: 洗う
+              reading: あらいます
+              item: ja:word:洗う:あらう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: You had better learn these words.
+          answer:
+            text: この言葉を覚えたほうがいいです。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 言葉
+                base: 言葉
+                reading: ことば
+                item: ja:word:言葉:ことば
+              - surface: を
+                base: を
+                reading: を
+              - surface: 覚えた
+                base: 覚える
+                reading: おぼえた
+                item: ja:word:覚える:おぼえる
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: You had better not drink that water.
+          answer:
+            text: その水は飲まないほうがいいです。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 水
+                base: 水
+                reading: みず
+                item: ja:word:水:みず
+              - surface: は
+                base: は
+                reading: は
+              - surface: 飲まない
+                base: 飲む
+                reading: のまない
+                item: ja:word:飲む:のむ
+              - surface: ほう
+                base: ほう
+                reading: ほう
+                item: ja:word:ほう:ほう
+              - surface: が
+                base: が
+                reading: が
+              - surface: いい
+                base: いい
+                reading: いい
+                item: ja:word:いい:いい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n4:at-the-doctor:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:at-the-doctor:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 嬉しい
+              match: happy, glad
+              item: ja:word:嬉しい:うれしい
+            - term: 寂しい
+              match: lonely
+              item: ja:word:寂しい:さびしい
+            - term: 恥ずかしい
+              match: embarrassing
+              item: ja:word:恥ずかしい:はずかしい
+            - term: 悲しい
+              match: sad
+              item: ja:word:悲しい:かなしい
+            - term: 怖い
+              match: scary
+              item: ja:word:怖い:こわい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Who helps the doctor in a hospital?
+          options:
+            - text: 歯医者
+            - text: 看護師
+            - text: 警官
+            - text: 留学生
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Your tooth hurts. Where do you go?
+          options:
+            - text: 歯医者
+            - text: 八百屋
+            - text: 映画館
+            - text: 郵便局
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「祖父は先月入院しましたが、もう退院しました。」mean?
+          options:
+            - text: My grandfather will go into the hospital next month.
+            - text: My grandfather works at a hospital.
+            - text: My grandfather is still in the hospital.
+            - text: My grandfather went into the hospital last month, but he is already out.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 凄い
+              match: amazing
+              item: ja:word:凄い:すごい
+            - term: 喜ぶ
+              match: to be delighted
+              item: ja:word:喜ぶ:よろこぶ
+            - term: 眠い
+              match: sleepy
+              item: ja:word:眠い:ねむい
+            - term: 笑う
+              match: to laugh
+              item: ja:word:笑う:わらう
+            - term: 驚く
+              match: to be surprised
+              item: ja:word:驚く:おどろく
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「去年から少し太りました。」mean?
+          options:
+            - text: I have lost a little weight since last year.
+            - text: I was a little sick last year.
+            - text: I have gained a little weight since last year.
+            - text: I grew a beard last year.
+          correct: 2
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: My back hurts, you see. (use 痛い)
+          before: 背中が
+          after: んです。
+          accept:
+            - text: 痛い
+            - text: いたい
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: You had better not eat much today. (use 食べる)
+          before: 今日はあまり
+          after: ほうがいいです。
+          accept:
+            - text: 食べない
+            - text: たべない
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 気持ち
+              match: feeling
+              item: ja:word:気持ち:きもち
+            - term: 気
+              match: mind, feeling (used in phrases)
+              item: ja:word:気:き
+            - term: 黙る
+              match: to be silent
+              item: ja:word:黙る:だまる
+            - term: 気分
+              match: mood
+              item: ja:word:気分:きぶん
+            - term: 怒る
+              match: to get angry
+              item: ja:word:怒る:おこる
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: My cold got better. (use 治る)
+          before: 風邪が
+          after: 。
+          accept:
+            - text: 治りました
+            - text: なおりました
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She has long hair.
+          answer:
+            text: 彼女は髪が長いです。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 髪
+                base: 髪
+                reading: かみ
+                item: ja:word:髪:かみ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 長い
+                base: 長い
+                reading: ながい
+                item: ja:word:長い:ながい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 太い
+              base: 太い
+              reading: ふとい
+              item: ja:word:太い:ふとい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I am not feeling very well. (a little bad)
+          answer:
+            text: 少し具合が悪いです。
+            tiles:
+              - surface: 少し
+                base: 少し
+                reading: すこし
+                item: ja:word:少し:すこし
+              - surface: 具合
+                base: 具合
+                reading: ぐあい
+                item: ja:word:具合:ぐあい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 悪い
+                base: 悪い
+                reading: わるい
+                item: ja:word:悪い:わるい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 泳ぎ
+              match: swimming (native word)
+              item: ja:word:泳ぎ:およぎ
+            - term: 心
+              match: heart
+              item: ja:word:心:こころ
+            - term: 興味
+              match: interest (in something)
+              item: ja:word:興味:きょうみ
+            - term: 釣り
+              match: fishing
+              item: ja:word:釣り:つり
+            - term: おかしい
+              match: funny, strange
+              item: ja:word:おかしい:おかしい
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “fever”?
+          answerLanguage: target
+          accept:
+            - text: 熱
+            - text: ねつ

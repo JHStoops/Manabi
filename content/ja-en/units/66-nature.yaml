@@ -1,0 +1,1050 @@
+# N4 unit 14 (#98). Plan: content/ja-en/plan/n4.md.
+key: ja-en:n4:nature
+section: ja-en:n4-1
+title: 'Woods and sky'
+status: published
+lessons:
+  - key: ja-en:n4:nature:words-1
+    type: vocabulary
+    title: 'Words 1'
+    status: published
+    items:
+      - ja:word:森:もり
+      - ja:word:林:はやし
+      - ja:word:草:くさ
+      - ja:word:葉:は
+      - ja:word:枝:えだ
+      - ja:word:石:いし
+      - ja:word:砂:すな
+  - key: ja-en:n4:nature:words-2
+    type: vocabulary
+    title: 'Words 2'
+    status: published
+    items:
+      - ja:word:雲:くも
+      - ja:word:空気:くうき
+      - ja:word:季節:きせつ
+      - ja:word:景色:けしき
+      - ja:word:美しい:うつくしい
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 校長
+              match: principal
+              item: ja:word:校長:こうちょう
+            - term: 席
+              match: seat
+              item: ja:word:席:せき
+            - term: 必ず
+              match: without fail
+              item: ja:word:必ず:かならず
+            - term: 先輩
+              match: older student, senior
+              item: ja:word:先輩:せんぱい
+            - term: 集まる
+              match: to gather, come together
+              item: ja:word:集まる:あつまる
+  - key: ja-en:n4:nature:sou-looks
+    type: grammar
+    title: 'It looks ...'
+    status: published
+    items: [ja:grammar:sou-looks]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “That movie looks interesting.”?
+          options:
+            - text: あの映画はおもしろいそうにです。
+            - text: あの映画はおもしろくそうです。
+            - text: あの映画はおもしろそうです。
+            - text: あの映画はおもしろなそうです。
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It looks as if it will snow.”?
+          options:
+            - text: 雪が降ってそうです。
+            - text: 雪が降りそうです。
+            - text: 雪が降りすぎです。
+            - text: 雪が降りたいです。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “You look well.”?
+          options:
+            - text: 元気そうですね。
+            - text: 元気なそうですね。
+            - text: 元気だったことですね。
+            - text: 元気くそうですね。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「この石は重そうです。」mean?
+          options:
+            - text: This stone is too heavy.
+            - text: This stone is not heavy.
+            - text: I heard about a heavy stone.
+            - text: This stone looks heavy.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「今日は寒くなりそうです。」mean?
+          options:
+            - text: It is too cold today.
+            - text: It got cold today.
+            - text: I want it to get cold today.
+            - text: It looks as if it will get cold today.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「娘は眠そうな顔をしています。」mean?
+          options:
+            - text: My daughter is sleeping.
+            - text: My daughter washes her face before she sleeps.
+            - text: My daughter has a sleepy look on her face.
+            - text: My daughter does not want to sleep.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: How do you say 「いい」 with そう?
+          options:
+            - text: いさそう
+            - text: よさそう
+            - text: いいそう
+            - text: よそう
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How do you say 「ない」 with そう?
+          options:
+            - text: なさそう
+            - text: なそう
+            - text: ないそうに
+            - text: なくそう
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: You see a cake in a shop window. What do you say?
+          options:
+            - text: おいしそう！
+            - text: おいしかった！
+            - text: おいしくない！
+            - text: おいしすぎた！
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「＿ケーキですね。」 Which one fits?
+          options:
+            - text: おいしそう
+            - text: おいしそうの
+            - text: おいしそうだ
+            - text: おいしそうな
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This soup looks hot. (use 熱い)
+          before: このスープは
+          after: そうです。
+          accept:
+            - text: 熱
+            - text: あつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The child looks sad. (use 悲しい)
+          before: 子供は
+          after: そうです。
+          accept:
+            - text: 悲し
+            - text: かなし
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It looks as if it will rain. (use 降る)
+          before: 雨が
+          after: そうです。
+          accept:
+            - text: 降り
+            - text: ふり
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: That book looks difficult. (use 難しい)
+          before: その本は
+          after: そうです。
+          accept:
+            - text: 難し
+            - text: むずかし
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The old man looks lonely. (use 寂しい)
+          before: おじいさんは
+          after: そうです。
+          accept:
+            - text: 寂し
+            - text: さびし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: This chair looks sturdy. (use 丈夫)
+          before: このいすは
+          after: そうです。
+          accept:
+            - text: 丈夫
+            - text: じょうぶ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: It looks as if the movie will start soon. (use 始まる)
+          before: 映画がもうすぐ
+          after: そうです。
+          accept:
+            - text: 始まり
+            - text: はじまり
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: That looks like a tasty apple.
+          before: おいしそう
+          after: りんごですね。
+          accept:
+            - text: な
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: That work looks fun.
+          answer:
+            text: その仕事は楽しそうです。
+            tiles:
+              - surface: その
+                base: その
+                reading: その
+                item: ja:word:その:その
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: は
+                base: は
+                reading: は
+              - surface: 楽しそう
+                base: 楽しい
+                reading: たのしそう
+                item: ja:word:楽しい:たのしい
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 楽しい
+              base: 楽しい
+              reading: たのしい
+              item: ja:word:楽しい:たのしい
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The baby looks as if it will cry.
+          answer:
+            text: 赤ん坊が泣きそうです。
+            tiles:
+              - surface: 赤ん坊
+                base: 赤ん坊
+                reading: あかんぼう
+                item: ja:word:赤ん坊:あかんぼう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 泣きそう
+                base: 泣く
+                reading: なきそう
+                item: ja:word:泣く:なく
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: 泣く
+              base: 泣く
+              reading: なく
+              item: ja:word:泣く:なく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: There seems to be no time.
+          answer:
+            text: 時間がなさそうです。
+            tiles:
+              - surface: 時間
+                base: 時間
+                reading: じかん
+                item: ja:word:時間:じかん
+              - surface: が
+                base: が
+                reading: が
+              - surface: なさそう
+                base: ない
+                reading: なさそう
+              - surface: です
+                base: です
+                reading: です
+          distractors:
+            - surface: ない
+              base: ない
+              reading: ない
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: She looks busy.
+          answer:
+            text: 彼女は忙しそうです。
+            tiles:
+              - surface: 彼女
+                base: 彼女
+                reading: かのじょ
+                item: ja:word:彼女:かのじょ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 忙しそう
+                base: 忙しい
+                reading: いそがしそう
+                item: ja:word:忙しい:いそがしい
+              - surface: です
+                base: です
+                reading: です
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: He bought an expensive-looking watch.
+          answer:
+            text: 彼は高そうな時計を買いました。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 高そう
+                base: 高い
+                reading: たかそう
+                item: ja:word:高い:たかい
+              - surface: な
+                base: な
+                reading: な
+              - surface: 時計
+                base: 時計
+                reading: とけい
+                item: ja:word:時計:とけい
+              - surface: を
+                base: を
+                reading: を
+              - surface: 買いました
+                base: 買う
+                reading: かいました
+                item: ja:word:買う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:nature:words-3
+    type: vocabulary
+    title: 'Words 3'
+    status: published
+    items:
+      - ja:word:虫:むし
+      - ja:word:小鳥:ことり
+      - ja:word:馬:うま
+      - ja:word:動物園:どうぶつえん
+      - ja:word:植える:うえる
+      - ja:word:飼う:かう
+    exercises: # Words from earlier units, so they come back (n4.md)
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 高等学校
+              match: high school (formal word)
+              item: ja:word:高等学校:こうとうがっこう
+            - term: 受ける
+              match: to take (an exam), receive
+              item: ja:word:受ける:うける
+            - term: 守る
+              match: to keep (a rule), protect
+              item: ja:word:守る:まもる
+            - term: 試験
+              match: exam
+              item: ja:word:試験:しけん
+            - term: 数学
+              match: mathematics
+              item: ja:word:数学:すうがく
+  - key: ja-en:n4:nature:kanji-1
+    type: kanji
+    title: 'Kanji 言 図 色 鳥 空'
+    status: published
+    items:
+      - ja:kanji:言
+      - ja:kanji:図
+      - ja:kanji:色
+      - ja:kanji:鳥
+      - ja:kanji:空
+  - key: ja-en:n4:nature:toki
+    type: grammar
+    title: 'When ...'
+    status: published
+    items: [ja:grammar:toki]
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I lived in this town when I was a child.”?
+          options:
+            - text: 子供なとき、この町に住んでいました。
+            - text: 子供のとき、この町に住んでいました。
+            - text: 子供とき、この町に住んでいました。
+            - text: 子供だとき、この町に住んでいました。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “When I am free, I watch movies.”?
+          options:
+            - text: 暇なとき、映画を見ます。
+            - text: 暇とき、映画を見ます。
+            - text: 暇のとき、映画を見ます。
+            - text: 暇いとき、映画を見ます。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “When it is cold, I drink soup.”?
+          options:
+            - text: 寒いのとき、スープを飲みます。
+            - text: 寒くとき、スープを飲みます。
+            - text: 寒いなとき、スープを飲みます。
+            - text: 寒いとき、スープを飲みます。
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「出かけるとき、窓を閉めてください。」mean?
+          options:
+            - text: Please go out when the window is closed.
+            - text: Please open the window after you go out.
+            - text: Please close the window when you go out.
+            - text: I closed the window and went out.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「分からないとき、先生に聞きます。」mean?
+          options:
+            - text: I do not know when the teacher will come.
+            - text: The teacher asks me when I understand.
+            - text: When I do not understand, I ask the teacher.
+            - text: I do not understand the teacher.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「病気になったとき、友達が来てくれました。」mean?
+          options:
+            - text: My friend was sick, so I went.
+            - text: When I got sick, a friend came for me.
+            - text: I got sick after my friend came.
+            - text: My friend comes before I get sick.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 「日本へ行ったとき、買いました。」 Where did you buy it?
+          options:
+            - text: in Japan
+            - text: before leaving for Japan
+            - text: you did not buy it
+            - text: at home
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 「寝る＿、電気を消します。」 Which word fits?
+          options:
+            - text: こと
+            - text: もの
+            - text: ながら
+            - text: とき
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: 「学生＿とき」 Which one fits?
+          options:
+            - text: な
+            - text: だ
+            - text: い
+            - text: の
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 「元気＿とき」 Which one fits?
+          options:
+            - text: の
+            - text: だ
+            - text: な
+            - text: い
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I drink milk when I cannot sleep. (use 眠れる)
+          before: 眠れ
+          after: とき、牛乳を飲みます。
+          accept:
+            - text: ない
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When I was a student, I worked at a bank.
+          before: 学生
+          after: とき、銀行で働きました。
+          accept:
+            - text: の
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: When I met her, it was raining. (use 会う)
+          before: 彼女に
+          after: とき、雨が降っていました。
+          accept:
+            - text: 会った
+            - text: あった
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When you have a headache, take this medicine. (use 痛い)
+          before: 頭が
+          after: とき、この薬を飲んでください。
+          accept:
+            - text: 痛い
+            - text: いたい
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When I was young, I traveled a lot. (use 若い)
+          before: 若い
+          after: 、よく旅行しました。
+          accept:
+            - text: とき
+            - text: 時
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I listen to music when I walk. (use 歩く)
+          before: 歩く
+          after: 、音楽を聞きます。
+          accept:
+            - text: とき
+            - text: 時
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: I take walks when the town is quiet. (use 静か)
+          before: 町が静か
+          after: とき、散歩します。
+          accept:
+            - text: な
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: When you use the dictionary, please tell me. (use 使う)
+          before: 辞書を
+          after: とき、言ってください。
+          accept:
+            - text: 使う
+            - text: つかう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: When I was a child, I lived by the sea.
+          answer:
+            text: 子供のとき海の近くに住んでいました。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: の
+                base: の
+                reading: の
+              - surface: とき
+                base: とき
+                reading: とき
+              - surface: 海
+                base: 海
+                reading: うみ
+                item: ja:word:海:うみ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 近く
+                base: 近く
+                reading: ちかく
+                item: ja:word:近く:ちかく
+              - surface: に
+                base: に
+                reading: に
+              - surface: 住んでいました
+                base: 住む
+                reading: すんでいました
+                item: ja:word:住む:すむ
+          distractors:
+            - surface: な
+              base: な
+              reading: な
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: When I am lonely, I call my friends.
+          answer:
+            text: 寂しいとき友達に電話します。
+            tiles:
+              - surface: 寂しい
+                base: 寂しい
+                reading: さびしい
+                item: ja:word:寂しい:さびしい
+              - surface: とき
+                base: とき
+                reading: とき
+              - surface: 友達
+                base: 友達
+                reading: ともだち
+                item: ja:word:友達:ともだち
+              - surface: に
+                base: に
+                reading: に
+              - surface: 電話します
+                base: 電話
+                reading: でんわします
+                item: ja:word:電話:でんわ
+          distractors:
+            - surface: の
+              base: の
+              reading: の
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: When I took the photo, everyone laughed.
+          answer:
+            text: 写真を撮ったときみんな笑いました。
+            tiles:
+              - surface: 写真
+                base: 写真
+                reading: しゃしん
+                item: ja:word:写真:しゃしん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 撮った
+                base: 撮る
+                reading: とった
+                item: ja:word:撮る:とる
+              - surface: とき
+                base: とき
+                reading: とき
+              - surface: みんな
+                base: みんな
+                reading: みんな
+                item: ja:word:みんな:みんな
+              - surface: 笑いました
+                base: 笑う
+                reading: わらいました
+                item: ja:word:笑う:わらう
+          distractors:
+            - surface: 撮る
+              base: 撮る
+              reading: とる
+              item: ja:word:撮る:とる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: When I am tired, I go to bed early.
+          answer:
+            text: 疲れたとき早く寝ます。
+            tiles:
+              - surface: 疲れた
+                base: 疲れる
+                reading: つかれた
+                item: ja:word:疲れる:つかれる
+              - surface: とき
+                base: とき
+                reading: とき
+              - surface: 早く
+                base: 早い
+                reading: はやく
+                item: ja:word:早い:はやい
+              - surface: 寝ます
+                base: 寝る
+                reading: ねます
+                item: ja:word:寝る:ねる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: When I read books, I wear glasses.
+          answer:
+            text: 本を読むとき眼鏡をかけます。
+            tiles:
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: とき
+                base: とき
+                reading: とき
+              - surface: 眼鏡
+                base: 眼鏡
+                reading: めがね
+                item: ja:word:眼鏡:めがね
+              - surface: を
+                base: を
+                reading: を
+              - surface: かけます
+                base: かける
+                reading: かけます
+                item: ja:word:かける:かける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+  - key: ja-en:n4:nature:listening
+    type: listening
+    title: 'Listening'
+    status: published
+  - key: ja-en:n4:nature:review
+    type: unit_review
+    title: 'Unit review'
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 味
+              match: taste
+              item: ja:word:味:あじ
+            - term: 米
+              match: rice (uncooked)
+              item: ja:word:米:こめ
+            - term: ぶどう
+              match: grapes
+              item: ja:word:ぶどう:ぶどう
+            - term: 味噌
+              match: miso
+              item: ja:word:味噌:みそ
+            - term: サラダ
+              match: salad
+              item: ja:word:サラダ:サラダ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which one grows on a branch?
+          options:
+            - text: 石
+            - text: 砂
+            - text: 雲
+            - text: 葉
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where can you see many animals?
+          options:
+            - text: 歯医者
+            - text: 銀行
+            - text: 動物園
+            - text: 寺
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ピザ
+              match: pizza
+              item: ja:word:ピザ:ピザ
+            - term: 焼く
+              match: to bake, grill
+              item: ja:word:焼く:やく
+            - term: チーズ
+              match: cheese
+              item: ja:word:チーズ:チーズ
+            - term: 苦い
+              match: bitter
+              item: ja:word:苦い:にがい
+            - term: 沸かす
+              match: to boil (water)
+              item: ja:word:沸かす:わかす
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「春はいちばん美しい季節です。」mean?
+          options:
+            - text: Spring is the coldest season.
+            - text: Spring is the most beautiful season.
+            - text: The scenery in spring is not beautiful.
+            - text: I like all the seasons.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「山の空気はきれいで、景色もいいです。」mean?
+          options:
+            - text: The mountain air is clean, and the scenery is good too.
+            - text: The mountains are far, but the scenery is good.
+            - text: The air in the mountains is cold.
+            - text: I can see the mountains from here.
+          correct: 0
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 足す
+              match: to add
+              item: ja:word:足す:たす
+            - term: 毛
+              match: hair, fur
+              item: ja:word:毛:け
+            - term: 漬ける
+              match: to pickle, soak
+              item: ja:word:漬ける:つける
+            - term: うまい
+              match: tasty, skillful
+              item: ja:word:うまい:うまい
+            - term: 沸く
+              match: (water) boils
+              item: ja:word:沸く:わく
+      - key: fill-1
+        type: fill_blank
+        payload:
+          prompt: It looks as if it will rain. There are many clouds. (use 降る)
+          before: 雲が多いです。雨が
+          after: 。
+          accept:
+            - text: 降りそうです
+            - text: ふりそうです
+      - key: fill-2
+        type: fill_blank
+        payload:
+          prompt: When I was a child, I collected insects.
+          before: 子供の
+          after: 、虫を集めました。
+          accept:
+            - text: とき
+            - text: 時
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 小学校
+              match: elementary school
+              item: ja:word:小学校:しょうがっこう
+            - term: 太る
+              match: to gain weight
+              item: ja:word:太る:ふとる
+            - term: 規則
+              match: rule
+              item: ja:word:規則:きそく
+            - term: 中学校
+              match: junior high school
+              item: ja:word:中学校:ちゅうがっこう
+            - term: 治る
+              match: to get well
+              item: ja:word:治る:なおる
+      - key: fill-3
+        type: fill_blank
+        payload:
+          prompt: We keep a horse at home. (use 飼う)
+          before: 家で馬を
+          after: 。
+          accept:
+            - text: 飼っています
+            - text: かっています
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I planted a tree in the garden.
+          answer:
+            text: 庭に木を植えました。
+            tiles:
+              - surface: 庭
+                base: 庭
+                reading: にわ
+                item: ja:word:庭:にわ
+              - surface: に
+                base: に
+                reading: に
+              - surface: 木
+                base: 木
+                reading: き
+                item: ja:word:木:き
+              - surface: を
+                base: を
+                reading: を
+              - surface: 植えました
+                base: 植える
+                reading: うえました
+                item: ja:word:植える:うえる
+          distractors:
+            - surface: 飼いました
+              base: 飼う
+              reading: かいました
+              item: ja:word:飼う:かう
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 卒業
+              match: graduation
+              item: ja:word:卒業:そつぎょう
+            - term: 高校生
+              match: high school student
+              item: ja:word:高校生:こうこうせい
+            - term: 入学
+              match: entering a school
+              item: ja:word:入学:にゅうがく
+            - term: 高校
+              match: high school
+              item: ja:word:高校:こうこう
+            - term: 大学生
+              match: university student
+              item: ja:word:大学生:だいがくせい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: A small bird is singing in the forest.
+          answer:
+            text: 森で小鳥が鳴いています。
+            tiles:
+              - surface: 森
+                base: 森
+                reading: もり
+                item: ja:word:森:もり
+              - surface: で
+                base: で
+                reading: で
+              - surface: 小鳥
+                base: 小鳥
+                reading: ことり
+                item: ja:word:小鳥:ことり
+              - surface: が
+                base: が
+                reading: が
+              - surface: 鳴いています
+                base: 鳴く
+                reading: ないています
+                item: ja:word:鳴く:なく
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+      - key: type-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “stone”?
+          answerLanguage: target
+          accept:
+            - text: 石
+            - text: いし
