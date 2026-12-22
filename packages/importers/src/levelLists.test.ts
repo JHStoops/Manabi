@@ -34,21 +34,23 @@ describe('readLevelLists (FR-233, SDD section 10 step 2)', () => {
   });
 
   it('reads the committed copy', async () => {
-    const lists = await readLevelLists('N3');
-    expect(lists.levels).toEqual(['N5', 'N4', 'N3']);
-    expect(lists.kanji).toHaveLength(79 + 166 + 367);
-    expect(lists.words).toHaveLength(687 + 581 + 1556);
+    const lists = await readLevelLists('N1');
+    expect(lists.levels).toEqual(['N5', 'N4', 'N3', 'N2', 'N1']);
+    expect(lists.kanji).toHaveLength(79 + 166 + 367 + 367 + 1232);
+    expect(lists.words).toHaveLength(687 + 581 + 1556 + 1681 + 2729);
     // Fixed in the copy (data/tanos/README.md).
     expect(lists.words).toContainEqual({ level: 'N5', written: '明るい', reading: 'あかるい' });
     expect(lists.words.some((w) => w.written === '明い')).toBe(false);
     expect(lists.words).toContainEqual({ level: 'N4', written: '落ちる', reading: 'おちる' });
     expect(lists.words.some((w) => w.written === '落る' || w.written === '電報')).toBe(false);
     expect(lists.words).toContainEqual({ level: 'N3', written: '許可', reading: 'きょか' });
-    // No leftover separators or する suffixes from the source rows.
+    expect(lists.words).toContainEqual({ level: 'N2', written: '対立', reading: 'たいりつ' });
+    expect(lists.words).toContainEqual({ level: 'N1', written: '発足', reading: 'ほっそく' });
+    // No leftover separators or する suffixes from the source rows (刷る する, to print, is a word).
     const bad = lists.words.filter(
       ({ written, reading }) =>
         /[・、/（）()\s]/.test(written + reading) ||
-        (reading.endsWith('する') && !written.endsWith('する')),
+        (/.する$/.test(reading) && !written.endsWith('する')),
     );
     expect(bad).toEqual([]);
   });

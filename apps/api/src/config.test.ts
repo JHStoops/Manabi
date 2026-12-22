@@ -16,7 +16,7 @@ describe('loadConfig', () => {
       webDistDir: '',
       logLevel: 'silent',
       trustProxy: 1,
-      levelCeiling: 'N3',
+      levelCeiling: 'N1',
       datasetsDir: './datasets',
       dumpsDir: './dumps',
       appVersion: 'dev',

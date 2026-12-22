@@ -11,7 +11,7 @@ edit here.
 ## Quick path for a new level
 
 1. Add its section to `course.yaml` (see "Procedure for adding a level").
-2. Run the dataset imports with `LEVEL_CEILING` set to the level.
+2. Run the dataset imports (`LEVEL_CEILING` must be the level or higher; the default is `N1`).
 3. Draft units under `units/`, grammar points under `grammar/`, sentences in `sentences.yaml`.
 4. `npm run manabi -- pack lint content/ja-en` until it reports `0 problem(s)`.
 5. Import into a dev database, preview each lesson as an admin, then publish.
@@ -61,8 +61,7 @@ There is no `audio/` folder: packs carry no audio (FR-227). A pack that has one 
 ### course.yaml
 
 The course key, languages and plugin are fixed. `sections` are in path order; each has a `key`
-(`ja-en:<level>`), a `title` and a `level` (`kana`, `N5`, `N4`, `N3`; `N2` and `N1` are known to
-the level lists). A section's `level` is the ceiling for its sentences and stories. `topics` is the
+(`ja-en:<level>`), a `title` and a `level` (`kana`, `N5`, `N4`, `N3`, `N2`, `N1`). A section's `level` is the ceiling for its sentences and stories. `topics` is the
 topic grid (see Topics below). Copy from the real file:
 
 ```yaml
@@ -361,10 +360,9 @@ Example: N4. Do it on a branch `issue-<n>-<slug>`.
      title: N4
      level: N4
    ```
-   `N4` and `N3` are already listed, with their data in `packages/importers/data/tanos/`. A level
-   with no `N<x>-kanji.txt` and `N<x>-words.tsv` there (N2, N1) needs those files added first, in
-   the same format, with the credit in the manifest. Set `LEVEL_CEILING=N4` (default `N3`) in the
-   API environment.
+   The lists of all five levels are in `packages/importers/data/tanos/`, and `LEVEL_CEILING` in the
+   API environment is `N1` by default, so every level is imported. A lower ceiling leaves out the
+   levels above it.
 2. **Add supplementary words.** Add common words the level lists lack to
    `lists/supplementary-words.yaml` (`level`, `written`, `reading`), then continue below.
 3. **Run the imports,** in this order, on a dev database, with `DATABASE_URL` set and datasets

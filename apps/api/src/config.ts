@@ -118,7 +118,7 @@ const envSchema = z
     // and clients cannot spoof it with their own X-Forwarded-For. Setting NPM's address instead
     // also stops other LAN peers from faking X-Forwarded-Proto.
     TRUST_PROXY: trustProxySchema.prefault('1'),
-    LEVEL_CEILING: levelCodeSchema.default('N3'),
+    LEVEL_CEILING: levelCodeSchema.default('N1'),
     DATASETS_DIR: z.string().min(1).default('./datasets'),
     DUMPS_DIR: z.string().min(1).default('./dumps'),
     APP_VERSION: z.string().min(1).default('dev'),

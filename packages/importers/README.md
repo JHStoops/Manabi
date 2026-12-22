@@ -40,7 +40,7 @@ again if its lessons link the new words.
   (`npm run manabi -- pack import content/ja-en --structure-only`).
 - JLPT level lists: `npm run manabi -- import level-lists ja-en`, or the `import-level-lists`
   worker job with `{ courseKey }`. Reads the committed copy in `data/tanos/` (never downloaded,
-  FR-233) up to `LEVEL_CEILING` (default N3), sets `level_code` on imported kanji items and stores
+  FR-233) up to `LEVEL_CEILING` (default N1), sets `level_code` on imported kanji items and stores
   the words in `level_list_words`. Run it after KANJIDIC2; raise the ceiling and run it again to
   add a level.
 - JMdict: `npm run manabi -- import jmdict ja-en packages/importers/datasets/jmdict/JMdict_e`, or

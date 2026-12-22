@@ -119,7 +119,7 @@ One PostgreSQL database holds content, accounts and progress. There is no ORM: e
 | Table | Key columns | Notes |
 | --- | --- | --- |
 | `courses` | id, target_lang, base_lang, plugin, title, status | One row per course |
-| `sections` | id, course_id, position, title, level_code, archived_at | Kana, N5, N4, N3; archived instead of deleted when dropped from a pack |
+| `sections` | id, course_id, position, title, level_code, archived_at | Kana, N5, N4, N3, N2, N1; archived instead of deleted when dropped from a pack |
 | `units` | id, section_id, position, title, status | Draft or published |
 | `lessons` | id, unit_id, position, type, title, status | Type is one of kana, vocabulary, kanji, grammar, listening, unit_review (the Product Spec's lesson types) |
 | `items` | id, course_id, key (unique), type, level_code, data (JSONB), overrides (JSONB), source, dataset_version | Kana, kanji, word, grammar point; `overrides` survive re-import |
