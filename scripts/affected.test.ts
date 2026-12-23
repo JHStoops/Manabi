@@ -38,11 +38,13 @@ test('documentation runs no tests', () => {
 });
 
 test('content runs the content lint and the tests that read the pack', () => {
-  const found = planFor('content/ja-en/units/01-hiragana-1.yaml');
-  expect(found).toMatchObject({ typecheck: [], e2e: [], contentLint: true, bundle: false });
-  expect(Object.keys(found.tests)).toEqual(['apps/api']);
-  expect(found.tests['apps/api']).toContain('apps/api/src/modules/content/repetition.test.ts');
-  expect(found.tests['apps/api']!.length).toBeLessThan(10);
+  for (const file of ['ja-en/units/01-hiragana-1.yaml', 'es-en/units/01-hello.yaml']) {
+    const found = planFor(`content/${file}`);
+    expect(found).toMatchObject({ typecheck: [], e2e: [], contentLint: true, bundle: false });
+    expect(Object.keys(found.tests)).toEqual(['apps/api']);
+    expect(found.tests['apps/api']).toContain('apps/api/src/modules/content/repetition.test.ts');
+    expect(found.tests['apps/api']!.length).toBeLessThan(10);
+  }
 });
 
 test('the Spanish plugin runs its own tests and the other tests that name Spanish', () => {

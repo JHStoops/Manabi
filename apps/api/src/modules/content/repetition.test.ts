@@ -12,6 +12,7 @@ import { readPack } from './packFiles';
 // into them, so such words count only through a link. Homophones written the same count together.
 
 interface Course {
+  /** From the repo root: scripts/affected.ts finds this file by it. */
   pack: string;
   planned: string[];
   /** How many units a level has, once all are written. */
@@ -22,7 +23,7 @@ interface Course {
 }
 
 const japanese: Course = {
-  pack: 'ja-en',
+  pack: 'content/ja-en',
   planned: ['ja-en:n5:', 'ja-en:n4:', 'ja-en:n3:', 'ja-en:n2:', 'ja-en:n1:'],
   complete: { 'ja-en:n5:': 42 },
   analyzer: 'kuromoji-ipadic',
@@ -32,13 +33,13 @@ const japanese: Course = {
       .map((t) => [t.surface, t.baseForm]),
 };
 const spanishCourse: Course = {
-  pack: 'es-en',
+  pack: 'content/es-en',
   planned: ['es-en:a1:', 'es-en:a2:', 'es-en:b1:', 'es-en:b2:', 'es-en:c1:', 'es-en:c2:'],
   complete: {},
   analyzer: 'lexicon-es',
   words: (tokens) => spanish.segment(tokens).flatMap((t) => (t.counted ? [[t.base]] : [])),
 };
-const packPath = (name: string) => join(__dirname, '../../../../../content', name);
+const packPath = (name: string) => join(__dirname, '../../../../..', name);
 // These read the whole pack, which grows with each level.
 jest.setTimeout(30_000);
 
