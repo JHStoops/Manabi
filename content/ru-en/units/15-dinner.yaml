@@ -1,0 +1,1083 @@
+# A1 unit 15. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:dinner
+section: ru-en:a1-2
+title: Lunch and dinner
+status: published
+lessons:
+  - key: ru-en:a1:dinner:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:обед
+      - ru:word:ужин
+      - ru:word:еда
+      - ru:word:мясо
+      - ru:word:рыба
+      - ru:word:суп
+      - ru:word:салат
+      - ru:word:рис
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: говори́ть
+              match: to speak
+              item: ru:word:говорить
+            - term: понима́ть
+              match: to understand
+              item: ru:word:понимать
+            - term: знать
+              match: to know
+              item: ru:word:знать
+            - term: язы́к
+              match: language
+              item: ru:word:язык
+            - term: ру́сский
+              match: Russian
+              item: ru:word:русский
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сло́во
+              match: word
+              item: ru:word:слово
+            - term: ру́сский язы́к
+              match: Russian
+              item: ru:word:русский_язык
+            - term: немно́го
+              match: a little
+              item: ru:word:немного
+            - term: бы́стро
+              match: fast
+              item: ru:word:быстро
+            - term: по-францу́зски
+              match: in French
+              item: ru:word:по-французски
+  - key: ru-en:a1:dinner:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:картофель
+      - ru:word:картошка
+      - ru:word:курица
+      - ru:word:свинина
+      - ru:word:макароны
+      - ru:word:помидор
+      - ru:word:огурец
+      - ru:word:капуста
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: по-ру́сски
+              match: in Russian
+              item: ru:word:по-русски
+            - term: по-англи́йски
+              match: in English
+              item: ru:word:по-английски
+            - term: англи́йский
+              match: English
+              item: ru:word:английский
+            - term: неме́цкий
+              match: German
+              item: ru:word:немецкий
+            - term: францу́зский
+              match: French
+              item: ru:word:французский
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: по-испа́нски
+              match: in Spanish
+              item: ru:word:по-испански
+            - term: хоро́ший
+              match: good
+              item: ru:word:хороший
+            - term: учи́ть
+              match: to learn
+              item: ru:word:учить
+            - term: слова́рь
+              match: dictionary
+              item: ru:word:словарь
+            - term: бу́ква
+              match: letter
+              item: ru:word:буква
+  - key: ru-en:a1:dinner:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:любить
+      - ru:word:лук
+      - ru:word:морковь
+      - ru:word:чеснок
+      - ru:word:соль
+      - ru:word:перец
+      - ru:word:готовить
+      - ru:word:солёный
+      - ru:word:блюдо
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: испа́нский
+              match: Spanish
+              item: ru:word:испанский
+            - term: италья́нский
+              match: Italian
+              item: ru:word:итальянский
+            - term: кита́йский
+              match: Chinese
+              item: ru:word:китайский
+            - term: япо́нский
+              match: Japanese
+              item: ru:word:японский
+            - term: ара́бский
+              match: Arabic
+              item: ru:word:арабский
+  - key: ru-en:a1:dinner:lyubit
+    type: grammar
+    title: I love, I like
+    status: published
+    items:
+      - ru:grammar:lyubit
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like fish.”?
+          options:
+            - text: Я люблю́ ры́бу.
+            - text: Я любю́ ры́бу.
+            - text: Я люблю́ ры́ба.
+            - text: Я лю́бит ры́бу.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you like meat? (to a friend)”?
+          options:
+            - text: Ты лю́блишь мя́со?
+            - text: Ты лю́бит мя́со?
+            - text: Ты лю́бишь мя́со?
+            - text: Ты лю́бишь мя́са?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My wife cooks well.”?
+          options:
+            - text: Моя́ жена́ хорошо́ гото́влит.
+            - text: Моя́ жена́ хоро́шая гото́вит.
+            - text: Моя́ жена́ хорошо́ гото́вит.
+            - text: Моя́ жена́ хорошо́ гото́вить.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We like to cook.”?
+          options:
+            - text: Мы лю́бим гото́вить.
+            - text: Мы лю́бим гото́вим.
+            - text: Мы люби́ть гото́вим.
+            - text: Мы лю́блим гото́вить.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Де́ти не лю́бят лук и чесно́к.” mean?
+          options:
+            - text: The child doesn't like onion and garlic.
+            - text: The children like onion but not garlic.
+            - text: The children don't eat vegetables.
+            - text: The children don't like onion and garlic.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Я о́чень люблю́ карто́шку.” mean?
+          options:
+            - text: I don't like potatoes very much.
+            - text: I cook potatoes very well.
+            - text: I like potatoes very much.
+            - text: I want potatoes.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes with “я”?
+          options:
+            - text: гото́вю
+            - text: гото́вишь
+            - text: гото́вит
+            - text: гото́влю
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Они́ ___ суп.” Which word fits?
+          options:
+            - text: лю́бит
+            - text: лю́бят
+            - text: люблю́
+            - text: лю́бим
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How do you say “I like it very much”?
+          options:
+            - text: Я люблю́ хорошо́ …
+            - text: Я мно́го люблю́ …
+            - text: Я о́чень люблю́ …
+            - text: Я люблю́ большо́й …
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Я люблю́ ___.” Which form fits?
+          options:
+            - text: ку́рица
+            - text: ку́рице
+            - text: ку́рицу
+            - text: курицы́й
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I like soup.
+          before: 'Я '
+          after: ' суп.'
+          accept:
+            - text: люблю́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What do you like? (polite)
+          before: 'Что вы '
+          after: '?'
+          accept:
+            - text: лю́бите
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I cook dinner.
+          before: 'Я '
+          after: ' у́жин.'
+          accept:
+            - text: гото́влю
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Dad cooks fish.
+          before: 'Па́па гото́вит '
+          after: .
+          accept:
+            - text: ры́бу
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My parents like rice.
+          before: 'Мои́ роди́тели '
+          after: ' рис.'
+          accept:
+            - text: лю́бят
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We like salad.
+          before: 'Мы '
+          after: ' сала́т.'
+          accept:
+            - text: лю́бим
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: я
+          word: люби́ть
+          accept:
+            - text: люблю́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: ты
+          word: гото́вить
+          accept:
+            - text: гото́вишь
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: они́
+          word: гото́вить
+          accept:
+            - text: гото́вят
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I don't like cabbage.
+          answer:
+            text: Я не люблю капусту.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: люблю
+                base: любить
+                reading: люблю́
+                item: ru:word:любить
+              - surface: капусту
+                base: капуста
+                reading: капу́сту
+                item: ru:word:капуста
+          distractors:
+            - surface: любит
+              base: любить
+              reading: лю́бит
+              item: ru:word:любить
+            - surface: капуста
+              base: капуста
+              reading: капу́ста
+              item: ru:word:капуста
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What do you like to cook? (polite)
+          answer:
+            text: Что вы любите готовить?
+            tiles:
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: любите
+                base: любить
+                reading: лю́бите
+                item: ru:word:любить
+              - surface: готовить
+                base: готовить
+                reading: гото́вить
+                item: ru:word:готовить
+          distractors:
+            - surface: любят
+              base: любить
+              reading: лю́бят
+              item: ru:word:любить
+            - surface: готовите
+              base: готовить
+              reading: гото́вите
+              item: ru:word:готовить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Who cooks lunch?
+          answer:
+            text: Кто готовит обед?
+            tiles:
+              - surface: кто
+                base: кто
+                reading: кто
+                item: ru:word:кто
+              - surface: готовит
+                base: готовить
+                reading: гото́вит
+                item: ru:word:готовить
+              - surface: обед
+                base: обед
+                reading: обе́д
+                item: ru:word:обед
+          distractors:
+            - surface: готовлю
+              base: готовить
+              reading: гото́влю
+              item: ru:word:готовить
+            - surface: кого
+              base: кто
+              reading: кого́
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My husband likes to cook pasta.
+          answer:
+            text: Мой муж любит готовить макароны.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: муж
+                base: муж
+                reading: муж
+                item: ru:word:муж
+              - surface: любит
+                base: любить
+                reading: лю́бит
+                item: ru:word:любить
+              - surface: готовить
+                base: готовить
+                reading: гото́вить
+                item: ru:word:готовить
+              - surface: макароны
+                base: макароны
+                reading: макаро́ны
+                item: ru:word:макароны
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+  - key: ru-en:a1:dinner:est-pit
+    type: grammar
+    title: To eat and to drink
+    status: published
+    items:
+      - ru:grammar:est-pit
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What are you eating? (to a friend)”?
+          options:
+            - text: Что ты ест?
+            - text: Что ты ешь?
+            - text: Что ты еди́шь?
+            - text: Что ты есть?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They drink tea.”?
+          options:
+            - text: Они́ пьёт чай.
+            - text: Они́ пют чай.
+            - text: Они́ пить чай.
+            - text: Они́ пьют чай.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I don't eat meat.”?
+          options:
+            - text: Я не ем мя́со.
+            - text: Я не ест мя́со.
+            - text: Я не е́ю мя́со.
+            - text: Я нет ем мя́со.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We are eating soup.”?
+          options:
+            - text: Мы ем суп.
+            - text: Мы еди́м суп.
+            - text: Мы едя́т суп.
+            - text: Мы есть суп.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ пьёт сок, а он ест сала́т.” mean?
+          options:
+            - text: He is drinking juice, and she is eating a salad.
+            - text: She wants juice, and he wants a salad.
+            - text: They are eating a salad.
+            - text: She is drinking juice, and he is eating a salad.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Вы еди́те ры́бу?” mean?
+          options:
+            - text: Do you cook fish?
+            - text: Do you eat fish?
+            - text: Do they eat fish?
+            - text: Do you like fish?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which form goes with “они́”?
+          options:
+            - text: еди́м
+            - text: ест
+            - text: ем
+            - text: едя́т
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which verb do you use for soup?
+          options:
+            - text: есть
+            - text: пить
+            - text: Both
+            - text: Neither
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which meal is in the evening?
+          options:
+            - text: обе́д
+            - text: у́жин
+            - text: за́втрак
+            - text: блю́до
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Я ___ во́ду.” Which word fits?
+          options:
+            - text: пьёт
+            - text: ем
+            - text: пьют
+            - text: пью
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I drink water.
+          before: 'Я '
+          after: ' во́ду.'
+          accept:
+            - text: пью
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The child is eating an apple.
+          before: 'Ребёнок '
+          after: ' я́блоко.'
+          accept:
+            - text: ест
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do you drink coffee? (polite)
+          before: 'Вы '
+          after: ' ко́фе?'
+          accept:
+            - text: пьёте
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We are eating chicken.
+          before: 'Мы еди́м '
+          after: .
+          accept:
+            - text: ку́рицу
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They do not eat pork.
+          before: 'Они́ не '
+          after: ' свини́ну.'
+          accept:
+            - text: едя́т
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I am eating a salad.
+          before: 'Я '
+          after: ' сала́т.'
+          accept:
+            - text: ем
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: мы
+          word: есть
+          accept:
+            - text: еди́м
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: он
+          word: пить
+          accept:
+            - text: пьёт
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: вы
+          word: есть
+          accept:
+            - text: еди́те
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: я
+          word: есть
+          accept:
+            - text: ем
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What are you drinking? (polite)
+          answer:
+            text: Что вы пьёте?
+            tiles:
+              - surface: что
+                base: что
+                reading: что
+                item: ru:word:что
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: пьёте
+                base: пить
+                reading: пьёте
+                item: ru:word:пить
+          distractors:
+            - surface: пьют
+              base: пить
+              reading: пьют
+              item: ru:word:пить
+            - surface: кто
+              base: кто
+              reading: кто
+              item: ru:word:кто
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is a very tasty dish.
+          answer:
+            text: Это очень вкусное блюдо.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: вкусное
+                base: вкусный
+                reading: вку́сное
+                item: ru:word:вкусный
+              - surface: блюдо
+                base: блюдо
+                reading: блю́до
+                item: ru:word:блюдо
+          distractors:
+            - surface: вкусный
+              base: вкусный
+              reading: вку́сный
+              item: ru:word:вкусный
+            - surface: эта
+              base: этот
+              reading: э́та
+              item: ru:word:этот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My daughter does not eat carrots.
+          answer:
+            text: Моя дочь не ест морковь.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: дочь
+                base: дочь
+                reading: дочь
+                item: ru:word:дочь
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: ест
+                base: есть
+                reading: ест
+                item: ru:word:есть
+              - surface: морковь
+                base: морковь
+                reading: морко́вь
+                item: ru:word:морковь
+          distractors:
+            - surface: едят
+              base: есть
+              reading: едя́т
+              item: ru:word:есть
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The dog eats meat and drinks water.
+          answer:
+            text: Собака ест мясо и пьёт воду.
+            tiles:
+              - surface: собака
+                base: собака
+                reading: соба́ка
+                item: ru:word:собака
+              - surface: ест
+                base: есть
+                reading: ест
+                item: ru:word:есть
+              - surface: мясо
+                base: мясо
+                reading: мя́со
+                item: ru:word:мясо
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: пьёт
+                base: пить
+                reading: пьёт
+                item: ru:word:пить
+              - surface: воду
+                base: вода
+                reading: во́ду
+                item: ru:word:вода
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+  - key: ru-en:a1:dinner:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:dinner:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I like fish, but I don't eat chicken.”?
+          options:
+            - text: Я люблю́ ры́бу, но не ем ку́рицу.
+            - text: Я люблю́ ры́ба, но не ем ку́рица.
+            - text: Я люблю́ ры́бу, но не ест ку́рицу.
+            - text: Я лю́бит ры́бу, но не ем ку́рицу.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which of these is not a vegetable?
+          options:
+            - text: морко́вь
+            - text: рис
+            - text: капу́ста
+            - text: огуре́ц
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: The soup is too salty. What is there too much of?
+          options:
+            - text: пе́рец
+            - text: лук
+            - text: соль
+            - text: рис
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Мы лю́бим ру́сскую еду́.” mean?
+          options:
+            - text: We cook Russian food.
+            - text: We like Russian food.
+            - text: We are eating in Russia.
+            - text: Russians like our food.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Кто хо́чет гото́вить у́жин?” mean?
+          options:
+            - text: Who is cooking dinner?
+            - text: Who wants to cook dinner?
+            - text: Who wants dinner?
+            - text: Who likes to cook lunch?
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The tomato is red.
+          before: 'Помидо́р '
+          after: .
+          accept:
+            - text: кра́сный
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My brother cooks pasta well.
+          before: 'Мой брат хорошо́ '
+          after: ' макаро́ны.'
+          accept:
+            - text: гото́вит
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The children are eating and drinking.
+          answer:
+            text: Дети едят и пьют.
+            tiles:
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: едят
+                base: есть
+                reading: едя́т
+                item: ru:word:есть
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: пьют
+                base: пить
+                reading: пьют
+                item: ru:word:пить
+          distractors:
+            - surface: ест
+              base: есть
+              reading: ест
+              item: ru:word:есть
+            - surface: пьёт
+              base: пить
+              reading: пьёт
+              item: ru:word:пить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I do not eat garlic.
+          answer:
+            text: Я не ем чеснок.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: ем
+                base: есть
+                reading: ем
+                item: ru:word:есть
+              - surface: чеснок
+                base: чеснок
+                reading: чесно́к
+                item: ru:word:чеснок
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: есть
+              match: to eat
+              item: ru:word:есть
+            - term: пить
+              match: to drink
+              item: ru:word:пить
+            - term: хоте́ть
+              match: to want
+              item: ru:word:хотеть
+            - term: за́втрак
+              match: breakfast
+              item: ru:word:завтрак
+            - term: молоко́
+              match: milk
+              item: ru:word:молоко
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сыр
+              match: cheese
+              item: ru:word:сыр
+            - term: ма́сло
+              match: butter
+              item: ru:word:масло
+            - term: яйцо́
+              match: egg
+              item: ru:word:яйцо
+            - term: са́хар
+              match: sugar
+              item: ru:word:сахар
+            - term: мёд
+              match: honey
+              item: ru:word:мёд
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: йо́гурт
+              match: yogurt
+              item: ru:word:йогурт
+            - term: бутербро́д
+              match: sandwich
+              item: ru:word:бутерброд
+            - term: колбаса́
+              match: sausage
+              item: ru:word:колбаса
+            - term: соси́ска
+              match: frankfurter
+              item: ru:word:сосиска
+            - term: шокола́д
+              match: chocolate
+              item: ru:word:шоколад
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: фрукт
+              match: fruit
+              item: ru:word:фрукт
+            - term: апельси́н
+              match: orange
+              item: ru:word:апельсин
+            - term: лимо́н
+              match: lemon
+              item: ru:word:лимон
+            - term: виногра́д
+              match: grape
+              item: ru:word:виноград
+            - term: гру́ша
+              match: pear
+              item: ru:word:груша
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тёплый
+              match: warm
+              item: ru:word:тёплый
+            - term: сла́дкий
+              match: sweet
+              item: ru:word:сладкий
+            - term: вку́сный
+              match: tasty
+              item: ru:word:вкусный
+            - term: тост
+              match: toast
+              item: ru:word:тост
+            - term: о́вощ
+              match: vegetable
+              item: ru:word:овощ
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: о́вощи
+              match: vegetables
+              item: ru:word:овощи
+            - term: э́тот
+              match: this
+              item: ru:word:этот
+            - term: цвет
+              match: color
+              item: ru:word:цвет
+            - term: бе́лый
+              match: white
+              item: ru:word:белый
+            - term: чёрный
+              match: black
+              item: ru:word:чёрный

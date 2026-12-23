@@ -1,0 +1,1153 @@
+# A1 unit 17. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:counting
+section: ru-en:a1-2
+title: Counting
+status: published
+lessons:
+  - key: ru-en:a1:counting:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:один
+      - ru:word:два
+      - ru:word:три
+      - ru:word:четыре
+      - ru:word:пять
+      - ru:word:шесть
+      - ru:word:семь
+      - ru:word:восемь
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: како́й
+              match: what
+              item: ru:word:какой
+            - term: большо́й
+              match: big
+              item: ru:word:большой
+            - term: ма́ленький
+              match: little
+              item: ru:word:маленький
+            - term: но́вый
+              match: new
+              item: ru:word:новый
+            - term: ста́рый
+              match: old
+              item: ru:word:старый
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сло́жный
+              match: difficult
+              item: ru:word:сложный
+            - term: кру́глый
+              match: round
+              item: ru:word:круглый
+            - term: бога́тый
+              match: rich
+              item: ru:word:богатый
+            - term: бе́дный
+              match: poor
+              item: ru:word:бедный
+            - term: у́мный
+              match: clever
+              item: ru:word:умный
+  - key: ru-en:a1:counting:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:девять
+      - ru:word:десять
+      - ru:word:одиннадцать
+      - ru:word:двенадцать
+      - ru:word:тринадцать
+      - ru:word:четырнадцать
+      - ru:word:пятнадцать
+      - ru:word:шестнадцать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: краси́вый
+              match: beautiful
+              item: ru:word:красивый
+            - term: молодо́й
+              match: young
+              item: ru:word:молодой
+            - term: интере́сный
+              match: interesting
+              item: ru:word:интересный
+            - term: просто́й
+              match: simple
+              item: ru:word:простой
+            - term: тру́дный
+              match: hard
+              item: ru:word:трудный
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тяжёлый
+              match: heavy
+              item: ru:word:тяжёлый
+            - term: некраси́вый
+              match: ugly
+              item: ru:word:некрасивый
+            - term: молодо́й челове́к
+              match: young man
+              item: ru:word:молодой_человек
+            - term: како́й
+              match: what
+              item: ru:word:какой
+            - term: большо́й
+              match: big
+              item: ru:word:большой
+  - key: ru-en:a1:counting:numbers-gender
+    type: grammar
+    title: One and two change
+    status: published
+    items:
+      - ru:grammar:numbers-gender
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “one brother and one sister”?
+          options:
+            - text: оди́н брат и оди́н сестра́
+            - text: оди́н брат и одна́ сестра́
+            - text: одна́ брат и одна́ сестра́
+            - text: одно́ брат и одна́ сестра́
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “two books”?
+          options:
+            - text: два кни́ги
+            - text: две кни́га
+            - text: два кни́га
+            - text: две кни́ги
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “two tables”?
+          options:
+            - text: две стола́
+            - text: два стола́
+            - text: два столы́
+            - text: два стол
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “three sisters”?
+          options:
+            - text: три сестра́
+            - text: трий сестру́
+            - text: три сестру́
+            - text: три сёстры
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Я ви́жу четы́ре маши́ны.” mean?
+          options:
+            - text: I see four houses.
+            - text: I see fourteen cars.
+            - text: I have four cars.
+            - text: I see four cars.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Де́ти едя́т одно́ я́блоко.” mean?
+          options:
+            - text: One child is eating an apple.
+            - text: The children are eating one apple.
+            - text: The children are eating two apples.
+            - text: The children want one apple.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“___ письмо́”: which word fits?'
+          options:
+            - text: оди́н
+            - text: одно́
+            - text: одна́
+            - text: одни́
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“___ окна́” (2): which word fits?'
+          options:
+            - text: два
+            - text: две
+            - text: дво́е
+            - text: оди́н
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which number is 12?
+          options:
+            - text: двена́дцать
+            - text: два́дцать
+            - text: два
+            - text: оди́ннадцать
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which number is 15?
+          options:
+            - text: пять
+            - text: пятна́дцать
+            - text: шестна́дцать
+            - text: четы́рнадцать
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I see one man.
+          before: 'Я ви́жу '
+          after: ' мужчи́ну.'
+          accept:
+            - text: одного́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Here are two cars.
+          before: 'Вот '
+          after: ' маши́ны.'
+          accept:
+            - text: две
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Here are two stores.
+          before: 'Вот '
+          after: ' магази́на.'
+          accept:
+            - text: два
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She knows one word.
+          before: 'Она́ зна́ет '
+          after: ' сло́во.'
+          accept:
+            - text: одно́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Two and two is four.
+          before: 'Два и два — '
+          after: .
+          accept:
+            - text: четы́ре
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Seven and three is ten.
+          before: 'Семь и три — '
+          after: .
+          accept:
+            - text: де́сять
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (сестра́)
+          word: оди́н
+          accept:
+            - text: одна́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (ба́бушки)
+          word: два
+          accept:
+            - text: две
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My sister wants two bananas.
+          answer:
+            text: Моя сестра хочет два банана.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+              - surface: хочет
+                base: хотеть
+                reading: хо́чет
+                item: ru:word:хотеть
+              - surface: два
+                base: два
+                reading: два
+                item: ru:word:два
+              - surface: банана
+                base: банан
+                reading: бана́на
+                item: ru:word:банан
+          distractors:
+            - surface: две
+              base: два
+              reading: две
+              item: ru:word:два
+            - surface: банан
+              base: банан
+              reading: бана́н
+              item: ru:word:банан
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Three students live here.
+          answer:
+            text: Здесь живут три студента.
+            tiles:
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: живут
+                base: жить
+                reading: живу́т
+                item: ru:word:жить
+              - surface: три
+                base: три
+                reading: три
+                item: ru:word:три
+              - surface: студента
+                base: студент
+                reading: студе́нта
+                item: ru:word:студент
+          distractors:
+            - surface: студенты
+              base: студент
+              reading: студе́нты
+              item: ru:word:студент
+            - surface: один
+              base: один
+              reading: оди́н
+              item: ru:word:один
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Here is one spoon and two forks.
+          answer:
+            text: Вот одна ложка и две вилки.
+            tiles:
+              - surface: вот
+                base: вот
+                reading: вот
+                item: ru:word:вот
+              - surface: одна
+                base: один
+                reading: одна́
+                item: ru:word:один
+              - surface: ложка
+                base: ложка
+                reading: ло́жка
+                item: ru:word:ложка
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: две
+                base: два
+                reading: две
+                item: ru:word:два
+              - surface: вилки
+                base: вилка
+                reading: ви́лки
+                item: ru:word:вилка
+          distractors:
+            - surface: один
+              base: один
+              reading: оди́н
+              item: ru:word:один
+            - surface: два
+              base: два
+              reading: два
+              item: ru:word:два
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 4
+              - 5
+              - 3
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I know two languages.
+          answer:
+            text: Я знаю два языка.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: знаю
+                base: знать
+                reading: зна́ю
+                item: ru:word:знать
+              - surface: два
+                base: два
+                reading: два
+                item: ru:word:два
+              - surface: языка
+                base: язык
+                reading: языка́
+                item: ru:word:язык
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Five and six is eleven.
+          answer:
+            text: Пять и шесть — одиннадцать.
+            tiles:
+              - surface: пять
+                base: пять
+                reading: пять
+                item: ru:word:пять
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: шесть
+                base: шесть
+                reading: шесть
+                item: ru:word:шесть
+              - surface: одиннадцать
+                base: одиннадцать
+                reading: оди́ннадцать
+                item: ru:word:одиннадцать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 1
+              - 0
+              - 3
+  - key: ru-en:a1:counting:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:семнадцать
+      - ru:word:восемнадцать
+      - ru:word:девятнадцать
+      - ru:word:двадцать
+      - ru:word:ноль
+      - ru:word:число
+      - ru:word:номер
+      - ru:word:сколько
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дли́нный
+              match: long
+              item: ru:word:длинный
+            - term: коро́ткий
+              match: short
+              item: ru:word:короткий
+            - term: высо́кий
+              match: tall
+              item: ru:word:высокий
+            - term: ни́зкий
+              match: low
+              item: ru:word:низкий
+            - term: плохо́й
+              match: bad
+              item: ru:word:плохой
+  - key: ru-en:a1:counting:phone-numbers
+    type: grammar
+    title: What is your number?
+    status: published
+    items:
+      - ru:grammar:phone-numbers
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What is your number? (to a friend)”?
+          options:
+            - text: Кака́я твой но́мер?
+            - text: Как твоя́ но́мер?
+            - text: Како́й твой но́мер?
+            - text: Ско́лько твой но́мер?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “My number is five, two, zero.”?
+          options:
+            - text: Мой но́мер — пять, два, оди́н.
+            - text: Мой но́мер — шесть, два, ноль.
+            - text: Моя́ но́мер — пять, две, ноль.
+            - text: Мой но́мер — пять, два, ноль.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which number is 9?
+          options:
+            - text: де́сять
+            - text: девятна́дцать
+            - text: семь
+            - text: де́вять
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which number is 20?
+          options:
+            - text: двена́дцать
+            - text: де́сять
+            - text: два́дцать
+            - text: оди́ннадцать
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: Which number is 0?
+          options:
+            - text: оди́н
+            - text: но́мер
+            - text: нет
+            - text: ноль
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: 6, 7, 8 … Which one is next?
+          options:
+            - text: де́сять
+            - text: де́вять
+            - text: пять
+            - text: во́семь
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 10, 12, 14 … Which one is next?
+          options:
+            - text: пятна́дцать
+            - text: шесть
+            - text: шестна́дцать
+            - text: семна́дцать
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which number is the highest?
+          options:
+            - text: трина́дцать
+            - text: восемна́дцать
+            - text: де́вять
+            - text: девятна́дцать
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does “Ско́лько? Во́семь и́ли восемна́дцать?” mean?
+          options:
+            - text: How many? Seven or seventeen?
+            - text: Which one? Eight or eighty?
+            - text: How many? Eight and eighteen!
+            - text: How many? Eight or eighteen?
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What does “Э́то не мой но́мер.” mean?
+          options:
+            - text: My number is not here.
+            - text: I don't know my number.
+            - text: This is not my number.
+            - text: This number is mine.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: '3'
+          before: 'два, '
+          after: ', четы́ре'
+          accept:
+            - text: три
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: '13'
+          before: 'двена́дцать, '
+          after: ', четы́рнадцать'
+          accept:
+            - text: трина́дцать
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: '17'
+          before: 'шестна́дцать, '
+          after: ', восемна́дцать'
+          accept:
+            - text: семна́дцать
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: '8'
+          before: 'семь, '
+          after: ', де́вять'
+          accept:
+            - text: во́семь
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: '11'
+          before: 'де́сять, '
+          after: ', двена́дцать'
+          accept:
+            - text: оди́ннадцать
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is your number? (polite)
+          before: 'Како́й '
+          after: ' но́мер?'
+          accept:
+            - text: ваш
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: How many? Twelve!
+          before: ''
+          after: '? Двена́дцать!'
+          accept:
+            - text: Ско́лько
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My number is one, zero, six.
+          answer:
+            text: Мой номер — один, ноль, шесть.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: номер
+                base: номер
+                reading: но́мер
+                item: ru:word:номер
+              - surface: один
+                base: один
+                reading: оди́н
+                item: ru:word:один
+              - surface: ноль
+                base: ноль
+                reading: ноль
+                item: ru:word:ноль
+              - surface: шесть
+                base: шесть
+                reading: шесть
+                item: ru:word:шесть
+          distractors:
+            - surface: одна
+              base: один
+              reading: одна́
+              item: ru:word:один
+            - surface: моя
+              base: мой
+              reading: моя́
+              item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I don't remember your number. (to a friend)
+          answer:
+            text: Я не помню твой номер.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: помню
+                base: помнить
+                reading: по́мню
+                item: ru:word:помнить
+              - surface: твой
+                base: твой
+                reading: твой
+                item: ru:word:твой
+              - surface: номер
+                base: номер
+                reading: но́мер
+                item: ru:word:номер
+          distractors:
+            - surface: твоя
+              base: твой
+              reading: твоя́
+              item: ru:word:твой
+            - surface: помнит
+              base: помнить
+              reading: по́мнит
+              item: ru:word:помнить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This number is very long.
+          answer:
+            text: Этот номер очень длинный.
+            tiles:
+              - surface: этот
+                base: этот
+                reading: э́тот
+                item: ru:word:этот
+              - surface: номер
+                base: номер
+                reading: но́мер
+                item: ru:word:номер
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: длинный
+                base: длинный
+                reading: дли́нный
+                item: ru:word:длинный
+          distractors:
+            - surface: это
+              base: это
+              reading: э́то
+              item: ru:word:это
+            - surface: длинная
+              base: длинный
+              reading: дли́нная
+              item: ru:word:длинный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Do you know his number? (polite)
+          answer:
+            text: Вы знаете его номер?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: знаете
+                base: знать
+                reading: зна́ете
+                item: ru:word:знать
+              - surface: его
+                base: его
+                reading: его́
+                item: ru:word:его
+              - surface: номер
+                base: номер
+                reading: но́мер
+                item: ru:word:номер
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: знают
+              base: знать
+              reading: зна́ют
+              item: ru:word:знать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Is this your number or mine? (polite)
+          answer:
+            text: Это ваш номер или мой?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: ваш
+                base: ваш
+                reading: ваш
+                item: ru:word:ваш
+              - surface: номер
+                base: номер
+                reading: но́мер
+                item: ru:word:номер
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 4
+              - 2
+              - 3
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Seven, eight or nine?
+          answer:
+            text: Семь, восемь или девять?
+            tiles:
+              - surface: семь
+                base: семь
+                reading: семь
+                item: ru:word:семь
+              - surface: восемь
+                base: восемь
+                reading: во́семь
+                item: ru:word:восемь
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: девять
+                base: девять
+                reading: де́вять
+                item: ru:word:девять
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+  - key: ru-en:a1:counting:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:counting:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I see one dog.”?
+          options:
+            - text: Я ви́жу одну́ соба́ку.
+            - text: Я ви́жу одна́ соба́ка.
+            - text: Я ви́жу оди́н соба́ку.
+            - text: Я ви́жу одну́ соба́ка.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which number is 14?
+          options:
+            - text: четы́ре
+            - text: трина́дцать
+            - text: четы́рнадцать
+            - text: пятна́дцать
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: “Вот ___ сёстры.” There are two of them. Which word fits?
+          options:
+            - text: два
+            - text: оди́н
+            - text: одна́
+            - text: две
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Мой сосе́д зна́ет три языка́.” mean?
+          options:
+            - text: My neighbors know three languages.
+            - text: My neighbor knows thirteen languages.
+            - text: My neighbor knows three languages.
+            - text: Three neighbors know my language.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Ten and ten is twenty.
+          before: 'Де́сять и де́сять — '
+          after: .
+          accept:
+            - text: два́дцать
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Nine and one is ten.
+          before: ''
+          after: ' и оди́н — де́сять.'
+          accept:
+            - text: Де́вять
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We want two pears.
+          before: 'Мы хоти́м '
+          after: ' гру́ши.'
+          accept:
+            - text: две
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: His number is short.
+          before: 'Его́ '
+          after: ' коро́ткий.'
+          accept:
+            - text: но́мер
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I am reading two magazines.
+          answer:
+            text: Я читаю два журнала.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: читаю
+                base: читать
+                reading: чита́ю
+                item: ru:word:читать
+              - surface: два
+                base: два
+                reading: два
+                item: ru:word:два
+              - surface: журнала
+                base: журнал
+                reading: журна́ла
+                item: ru:word:журнал
+          distractors:
+            - surface: две
+              base: два
+              reading: две
+              item: ru:word:два
+            - surface: читает
+              base: читать
+              reading: чита́ет
+              item: ru:word:читать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: How many? Five or six?
+          answer:
+            text: Сколько? Пять или шесть?
+            tiles:
+              - surface: сколько
+                base: сколько
+                reading: ско́лько
+                item: ru:word:сколько
+              - surface: пять
+                base: пять
+                reading: пять
+                item: ru:word:пять
+              - surface: или
+                base: или
+                reading: и́ли
+                item: ru:word:или
+              - surface: шесть
+                base: шесть
+                reading: шесть
+                item: ru:word:шесть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ви́деть
+              match: to see
+              item: ru:word:видеть
+            - term: ждать
+              match: to wait for
+              item: ru:word:ждать
+            - term: слу́шать
+              match: to listen to
+              item: ru:word:слушать
+            - term: смотре́ть
+              match: to watch
+              item: ru:word:смотреть
+            - term: чита́ть
+              match: to read
+              item: ru:word:читать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: писа́ть
+              match: to write
+              item: ru:word:писать
+            - term: себя́
+              match: oneself
+              item: ru:word:себя
+            - term: му́зыка
+              match: music
+              item: ru:word:музыка
+            - term: фильм
+              match: film
+              item: ru:word:фильм
+            - term: письмо́
+              match: letter
+              item: ru:word:письмо
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: текст
+              match: text
+              item: ru:word:текст
+            - term: пе́сня
+              match: song
+              item: ru:word:песня
+            - term: ви́део
+              match: video
+              item: ru:word:видео
+            - term: расска́зывать
+              match: to tell
+              item: ru:word:рассказывать
+            - term: спра́шивать
+              match: to ask
+              item: ru:word:спрашивать
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: по́мнить
+              match: to remember
+              item: ru:word:помнить
+            - term: отвеча́ть
+              match: to answer
+              item: ru:word:отвечать
+            - term: вопро́с
+              match: question
+              item: ru:word:вопрос
+            - term: отве́т
+              match: answer
+              item: ru:word:ответ
+            - term: уче́бник
+              match: textbook
+              item: ru:word:учебник
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кни́жка
+              match: book
+              item: ru:word:книжка
+            - term: диало́г
+              match: dialogue/dialog
+              item: ru:word:диалог
+            - term: люби́мый
+              match: favorite
+              item: ru:word:любимый
+            - term: обе́д
+              match: lunch
+              item: ru:word:обед
+            - term: у́жин
+              match: dinner
+              item: ru:word:ужин

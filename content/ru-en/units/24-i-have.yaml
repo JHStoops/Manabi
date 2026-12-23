@@ -1,0 +1,1042 @@
+# A1 unit 24. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:i-have
+section: ru-en:a1-2
+title: What I have
+status: published
+lessons:
+  - key: ru-en:a1:i-have:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:у
+      - ru:word:быть
+      - ru:word:иметь
+      - ru:word:кошка
+      - ru:word:мышка
+      - ru:word:игра
+      - ru:word:карточка
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: понеде́льник
+              match: Monday
+              item: ru:word:понедельник
+            - term: вто́рник
+              match: Tuesday
+              item: ru:word:вторник
+            - term: среда́
+              match: Wednesday
+              item: ru:word:среда
+            - term: четве́рг
+              match: Thursday
+              item: ru:word:четверг
+            - term: пя́тница
+              match: Friday
+              item: ru:word:пятница
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кино́
+              match: movies
+              item: ru:word:кино
+            - term: спорт
+              match: sport
+              item: ru:word:спорт
+            - term: те́ннис
+              match: tennis
+              item: ru:word:теннис
+            - term: хокке́й
+              match: hockey
+              item: ru:word:хоккей
+            - term: баскетбо́л
+              match: basketball
+              item: ru:word:баскетбол
+  - key: ru-en:a1:i-have:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:мяч
+      - ru:word:паспорт
+      - ru:word:документ
+      - ru:word:виза
+      - ru:word:анкета
+      - ru:word:мобильный
+      - ru:word:мобильный_телефон
+      - ru:word:деньги
+      - ru:word:подарок
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: суббо́та
+              match: Saturday
+              item: ru:word:суббота
+            - term: воскресе́нье
+              match: Sunday
+              item: ru:word:воскресенье
+            - term: неде́ля
+              match: week
+              item: ru:word:неделя
+            - term: день неде́ли
+              match: day of the week
+              item: ru:word:день_недели
+            - term: выходно́й день
+              match: day off
+              item: ru:word:выходной_день
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: волейбо́л
+              match: volleyball
+              item: ru:word:волейбол
+            - term: игра́ть
+              match: to play
+              item: ru:word:играть
+            - term: бассе́йн
+              match: swimming pool
+              item: ru:word:бассейн
+            - term: понеде́льник
+              match: Monday
+              item: ru:word:понедельник
+            - term: вто́рник
+              match: Tuesday
+              item: ru:word:вторник
+  - key: ru-en:a1:i-have:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:женатый
+      - ru:word:замужем
+      - ru:word:не_замужем
+      - ru:word:разведённый
+      - ru:word:вдова
+      - ru:word:вдовец
+      - ru:word:взрослый
+      - ru:word:проблема
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сего́дня
+              match: today
+              item: ru:word:сегодня
+            - term: за́втра
+              match: tomorrow
+              item: ru:word:завтра
+            - term: вчера́
+              match: yesterday
+              item: ru:word:вчера
+            - term: ка́ждый
+              match: every
+              item: ru:word:каждый
+            - term: раз
+              match: time
+              item: ru:word:раз
+  - key: ru-en:a1:i-have:u-menya-est
+    type: grammar
+    title: I have
+    status: published
+    items:
+      - ru:grammar:u-menya-est
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I have a car.”?
+          options:
+            - text: Я есть маши́на.
+            - text: У меня́ есть маши́на.
+            - text: У меня́ есть маши́ну.
+            - text: Я у маши́на.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you have a passport? (polite)”?
+          options:
+            - text: Вы есть па́спорт?
+            - text: У вы есть па́спорт?
+            - text: У вас есть па́спорт?
+            - text: У вас есть паспорта́?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She has a cat.”?
+          options:
+            - text: У её есть ко́шка.
+            - text: У она́ есть ко́шка.
+            - text: У неё есть ко́шка.
+            - text: У неё есть ко́шку.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “They have a new dog.”?
+          options:
+            - text: У них но́вая соба́ка.
+            - text: У их но́вая соба́ка.
+            - text: У них но́вую соба́ку.
+            - text: Они́ но́вая соба́ка.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У нас есть пода́рок.” mean?
+          options:
+            - text: They have a present.
+            - text: We are giving a present.
+            - text: We have a present.
+            - text: This is our present.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “У него́ ма́ленькие де́ти.” mean?
+          options:
+            - text: He has a little child.
+            - text: They have little children.
+            - text: He has little children.
+            - text: His child is small.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “У ___ есть брат?” (to a friend) Which word fits?
+          options:
+            - text: ты
+            - text: твой
+            - text: тебя́
+            - text: вы
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which form comes after “есть”?
+          options:
+            - text: the accusative
+            - text: the genitive
+            - text: the -ть form
+            - text: the dictionary form
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “I have red shoes.” Which one is natural?
+          options:
+            - text: Я кра́сные ту́фли.
+            - text: У меня́ кра́сный ту́фли.
+            - text: Мой кра́сные ту́фли.
+            - text: У меня́ кра́сные ту́фли.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is right?
+          options:
+            - text: у него́
+            - text: у его́
+            - text: у он
+            - text: у нему́
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I have a question.
+          before: 'У меня́ '
+          after: ' вопро́с.'
+          accept:
+            - text: есть
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He has a sister.
+          before: 'У '
+          after: ' есть сестра́.'
+          accept:
+            - text: него́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Do you have a cell phone? (to a friend)
+          before: 'У '
+          after: ' есть моби́льный телефо́н?'
+          accept:
+            - text: тебя́
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We have a small apartment.
+          before: 'У '
+          after: ' ма́ленькая кварти́ра.'
+          accept:
+            - text: нас
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They have a visa.
+          before: 'У них есть '
+          after: .
+          accept:
+            - text: ви́за
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I have money.
+          before: ''
+          after: ' меня́ есть де́ньги.'
+          accept:
+            - text: У
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (у …)
+          word: я
+          accept:
+            - text: меня́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (у …)
+          word: она́
+          accept:
+            - text: неё
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (у …)
+          word: они́
+          accept:
+            - text: них
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do you have children? (polite)
+          answer:
+            text: У вас есть дети?
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+          distractors:
+            - surface: вы
+              base: вы
+              reading: вы
+              item: ru:word:вы
+            - surface: детей
+              base: дети
+              reading: дете́й
+              item: ru:word:дети
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: She has two brothers.
+          answer:
+            text: У неё два брата.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: неё
+                base: она
+                reading: неё
+                item: ru:word:она
+              - surface: два
+                base: два
+                reading: два
+                item: ru:word:два
+              - surface: брата
+                base: брат
+                reading: бра́та
+                item: ru:word:брат
+          distractors:
+            - surface: её
+              base: она
+              reading: её
+              item: ru:word:она
+            - surface: братья
+              base: брат
+              reading: бра́тья
+              item: ru:word:брат
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: We have a problem.
+          answer:
+            text: У нас есть проблема.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: нас
+                base: мы
+                reading: нас
+                item: ru:word:мы
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: проблема
+                base: проблема
+                reading: пробле́ма
+                item: ru:word:проблема
+          distractors:
+            - surface: мы
+              base: мы
+              reading: мы
+              item: ru:word:мы
+            - surface: проблему
+              base: проблема
+              reading: пробле́му
+              item: ru:word:проблема
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have an old ball.
+          answer:
+            text: У меня есть старый мяч.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: старый
+                base: старый
+                reading: ста́рый
+                item: ru:word:старый
+              - surface: мяч
+                base: мяч
+                reading: мяч
+                item: ru:word:мяч
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a1:i-have:u-kogo
+    type: grammar
+    title: My brother has; at my brother's
+    status: published
+    items:
+      - ru:grammar:u-kogo
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My brother has a car.”?
+          options:
+            - text: У бра́та есть маши́на.
+            - text: У брат есть маши́на.
+            - text: Брат есть маши́на.
+            - text: У бра́ту есть маши́ну.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Anna has a son.”?
+          options:
+            - text: У А́нна есть сын.
+            - text: У А́нны есть сын.
+            - text: У А́нну есть сын.
+            - text: А́нна есть сын.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The children are at Grandma's.”?
+          options:
+            - text: Де́ти у ба́бушки.
+            - text: Де́ти у ба́бушка.
+            - text: Де́ти в ба́бушке.
+            - text: Де́ти у ба́бушку.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “My sister is married.”?
+          options:
+            - text: Моя́ сестра́ жена́тый.
+            - text: Моя́ сестра́ за́мужем.
+            - text: Моя́ сестра́ за́мужемая.
+            - text: Моя́ сестра́ у му́жа есть.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Я сейча́с у врача́.” mean?
+          options:
+            - text: I have a doctor now.
+            - text: I am a doctor now.
+            - text: I am at the doctor's now.
+            - text: I am going to the doctor now.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “У моего́ сосе́да две соба́ки.” mean?
+          options:
+            - text: My neighbor has two dogs.
+            - text: My neighbors have two dogs.
+            - text: My dog has two neighbors.
+            - text: I have my neighbor's two dogs.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “У ___ есть па́спорт.” Which form fits?
+          options:
+            - text: тури́ст
+            - text: тури́ста
+            - text: тури́сту
+            - text: тури́сте
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “У ___ есть вопро́с.” Which form fits?
+          options:
+            - text: Ле́на
+            - text: Ле́ну
+            - text: Ле́не
+            - text: Ле́ны
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Who can be “жена́тый”?
+          options:
+            - text: a woman
+            - text: a child
+            - text: a man
+            - text: anyone
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “У мое́й ___ есть ко́шка.” Which form fits?
+          options:
+            - text: подру́га
+            - text: подру́гу
+            - text: подру́ге
+            - text: подру́ги
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Ivan has a bicycle.
+          before: 'У '
+          after: ' есть велосипе́д.'
+          accept:
+            - text: Ива́на
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Mom has a present.
+          before: 'У '
+          after: ' есть пода́рок.'
+          accept:
+            - text: ма́мы
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am at my friend's now. (друг)
+          before: 'Сейча́с я у '
+          after: .
+          accept:
+            - text: дру́га
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Olga has an old dictionary.
+          before: ''
+          after: ' О́льги ста́рый слова́рь.'
+          accept:
+            - text: У
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: My daughter is not married.
+          before: 'Моя́ дочь не '
+          after: .
+          accept:
+            - text: за́мужем
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The teacher has a question. (учи́тель)
+          before: 'У '
+          after: ' есть вопро́с.'
+          accept:
+            - text: учи́теля
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (у …)
+          word: сестра́
+          accept:
+            - text: сёстры
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (у …)
+          word: дя́дя
+          accept:
+            - text: дя́ди
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (у …)
+          word: оте́ц
+          accept:
+            - text: отца́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My father has a new car.
+          answer:
+            text: У моего отца новая машина.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: моего
+                base: мой
+                reading: моего́
+                item: ru:word:мой
+              - surface: отца
+                base: отец
+                reading: отца́
+                item: ru:word:отец
+              - surface: новая
+                base: новый
+                reading: но́вая
+                item: ru:word:новый
+              - surface: машина
+                base: машина
+                reading: маши́на
+                item: ru:word:машина
+          distractors:
+            - surface: мой
+              base: мой
+              reading: мой
+              item: ru:word:мой
+            - surface: отец
+              base: отец
+              reading: оте́ц
+              item: ru:word:отец
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The student has a document. (a man)
+          answer:
+            text: У студента есть документ.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: студента
+                base: студент
+                reading: студе́нта
+                item: ru:word:студент
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: документ
+                base: документ
+                reading: докуме́нт
+                item: ru:word:документ
+          distractors:
+            - surface: студент
+              base: студент
+              reading: студе́нт
+              item: ru:word:студент
+            - surface: документа
+              base: документ
+              reading: докуме́нта
+              item: ru:word:документ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He is a divorced man.
+          answer:
+            text: Он разведённый мужчина.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: разведённый
+                base: разведённый
+                reading: разведённый
+                item: ru:word:разведённый
+              - surface: мужчина
+                base: мужчина
+                reading: мужчи́на
+                item: ru:word:мужчина
+          distractors:
+            - surface: разведённая
+              base: разведённая
+              reading: разведённая
+            - surface: женщина
+              base: женщина
+              reading: же́нщина
+              item: ru:word:женщина
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Today we are at Maksim's.
+          answer:
+            text: Сегодня мы у Максима.
+            tiles:
+              - surface: сегодня
+                base: сегодня
+                reading: сего́дня
+                item: ru:word:сегодня
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: Максима
+                base: Максим
+                reading: Макси́ма
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+  - key: ru-en:a1:i-have:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:i-have:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you have a ticket? (to a friend)”?
+          options:
+            - text: У ты есть биле́т?
+            - text: У тебя́ есть биле́та?
+            - text: Ты есть биле́т?
+            - text: У тебя́ есть биле́т?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We have a cat and a dog.”?
+          options:
+            - text: У нас есть ко́шку и соба́ку.
+            - text: Мы есть ко́шка и соба́ка.
+            - text: У мы есть ко́шка и соба́ка.
+            - text: У нас есть ко́шка и соба́ка.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which one do you fill in with your name and address?
+          options:
+            - text: анке́та
+            - text: мы́шка
+            - text: мяч
+            - text: пода́рок
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Her husband is dead. She is a …
+          options:
+            - text: вдове́ц
+            - text: взро́слый
+            - text: вдова́
+            - text: жена́
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У меня́ есть де́ньги, но они́ до́ма.” mean?
+          options:
+            - text: I have no money at home.
+            - text: My money is not mine.
+            - text: I have a house, but no money.
+            - text: I have money, but it is at home.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They have a problem.
+          before: 'У '
+          after: ' пробле́ма.'
+          accept:
+            - text: них
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My grandpa has an old phone.
+          before: 'У моего́ '
+          after: ' ста́рый телефо́н.'
+          accept:
+            - text: де́душки
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The child has a red ball.
+          before: 'У ребёнка кра́сный '
+          after: .
+          accept:
+            - text: мяч
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Do you have a visa? (polite)
+          answer:
+            text: У вас есть виза?
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: вас
+                base: вы
+                reading: вас
+                item: ru:word:вы
+              - surface: есть
+                base: быть
+                reading: есть
+                item: ru:word:быть
+              - surface: виза
+                base: виза
+                reading: ви́за
+                item: ru:word:виза
+          distractors:
+            - surface: вы
+              base: вы
+              reading: вы
+              item: ru:word:вы
+            - surface: визу
+              base: виза
+              reading: ви́зу
+              item: ru:word:виза
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He has a very good job.
+          answer:
+            text: У него очень хорошая работа.
+            tiles:
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: него
+                base: он
+                reading: него́
+                item: ru:word:он
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: хорошая
+                base: хороший
+                reading: хоро́шая
+                item: ru:word:хороший
+              - surface: работа
+                base: работа
+                reading: рабо́та
+                item: ru:word:работа
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: из
+              match: from
+              item: ru:word:из
+            - term: с
+              match: with
+              item: ru:word:с
+            - term: отку́да
+              match: where from
+              item: ru:word:откуда
+            - term: отсю́да
+              match: from here
+              item: ru:word:отсюда
+            - term: отту́да
+              match: from there
+              item: ru:word:оттуда
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: се́вер
+              match: north
+              item: ru:word:север
+            - term: юг
+              match: south
+              item: ru:word:юг
+            - term: за́пад
+              match: west
+              item: ru:word:запад
+            - term: восто́к
+              match: east
+              item: ru:word:восток
+            - term: Евро́па
+              match: Europe
+              item: ru:word:Европа
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: А́зия
+              match: Asia
+              item: ru:word:Азия
+            - term: А́фрика
+              match: Africa
+              item: ru:word:Африка
+            - term: ро́дина
+              match: homeland
+              item: ru:word:родина
+            - term: украи́нский
+              match: Ukrainian
+              item: ru:word:украинский
+            - term: америка́нский
+              match: American
+              item: ru:word:американский
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: европе́йский
+              match: European
+              item: ru:word:европейский
+            - term: брита́нский
+              match: British
+              item: ru:word:британский
+            - term: по́льский
+              match: Polish
+              item: ru:word:польский
+            - term: фи́нский
+              match: Finnish
+              item: ru:word:финский
+            - term: африка́нский
+              match: African
+              item: ru:word:африканский
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: азиа́тский
+              match: Asian
+              item: ru:word:азиатский
+            - term: инди́йский
+              match: Indian
+              item: ru:word:индийский
+            - term: голла́ндский
+              match: Dutch
+              item: ru:word:голландский
+            - term: белору́сский
+              match: Belarusian
+              item: ru:word:белорусский
+            - term: иностра́нный
+              match: foreign
+              item: ru:word:иностранный

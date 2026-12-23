@@ -1,0 +1,1120 @@
+# A1 unit 18. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:what-time
+section: ru-en:a1-2
+title: What time is it?
+status: published
+lessons:
+  - key: ru-en:a1:what-time:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:время
+      - ru:word:час
+      - ru:word:минута
+      - ru:word:полчаса
+      - ru:word:секунда
+      - ru:word:уже
+      - ru:word:скоро
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: э́тот
+              match: this
+              item: ru:word:этот
+            - term: цвет
+              match: color
+              item: ru:word:цвет
+            - term: бе́лый
+              match: white
+              item: ru:word:белый
+            - term: чёрный
+              match: black
+              item: ru:word:чёрный
+            - term: кра́сный
+              match: red
+              item: ru:word:красный
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пальто́
+              match: coat
+              item: ru:word:пальто
+            - term: ша́пка
+              match: hat
+              item: ru:word:шапка
+            - term: голубо́й
+              match: light blue
+              item: ru:word:голубой
+            - term: се́рый
+              match: gray
+              item: ru:word:серый
+            - term: кори́чневый
+              match: brown
+              item: ru:word:коричневый
+  - key: ru-en:a1:what-time:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:начинаться
+      - ru:word:кончаться
+      - ru:word:конец
+      - ru:word:перерыв
+      - ru:word:днём
+      - ru:word:утром
+      - ru:word:вечером
+      - ru:word:ночью
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: си́ний
+              match: blue
+              item: ru:word:синий
+            - term: зелёный
+              match: green
+              item: ru:word:зелёный
+            - term: жёлтый
+              match: yellow
+              item: ru:word:жёлтый
+            - term: оде́жда
+              match: clothes
+              item: ru:word:одежда
+            - term: руба́шка
+              match: shirt
+              item: ru:word:рубашка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ро́зовый
+              match: pink
+              item: ru:word:розовый
+            - term: ора́нжевый
+              match: orange
+              item: ru:word:оранжевый
+            - term: фиоле́товый
+              match: purple
+              item: ru:word:фиолетовый
+            - term: о́бувь
+              match: footwear
+              item: ru:word:обувь
+            - term: ту́фли
+              match: shoes
+              item: ru:word:туфли
+  - key: ru-en:a1:what-time:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:тридцать
+      - ru:word:сорок
+      - ru:word:пятьдесят
+      - ru:word:вечер
+      - ru:word:ночь
+      - ru:word:точка
+      - ru:word:почти
+      - ru:word:когда
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пла́тье
+              match: dress
+              item: ru:word:платье
+            - term: ю́бка
+              match: skirt
+              item: ru:word:юбка
+            - term: брю́ки
+              match: pants
+              item: ru:word:брюки
+            - term: джи́нсы
+              match: jeans
+              item: ru:word:джинсы
+            - term: ку́ртка
+              match: jacket
+              item: ru:word:куртка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: боти́нок
+              match: boot
+              item: ru:word:ботинок
+            - term: э́тот
+              match: this
+              item: ru:word:этот
+            - term: цвет
+              match: color
+              item: ru:word:цвет
+            - term: бе́лый
+              match: white
+              item: ru:word:белый
+            - term: чёрный
+              match: black
+              item: ru:word:чёрный
+  - key: ru-en:a1:what-time:telling-time
+    type: grammar
+    title: What time is it?
+    status: published
+    items:
+      - ru:grammar:telling-time
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It is three o'clock.”?
+          options:
+            - text: Сейча́с три часа́.
+            - text: Сейча́с три часо́в.
+            - text: Сейча́с три час.
+            - text: Сейча́с три часы́.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is already six o'clock.”?
+          options:
+            - text: Уже́ шесть часо́в.
+            - text: Уже́ шесть часа́.
+            - text: Уже́ шесть час.
+            - text: Ско́ро шесть часо́в.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It is one o'clock now.”?
+          options:
+            - text: Сейча́с час.
+            - text: Сейча́с часа́.
+            - text: Сейча́с оди́н часо́в.
+            - text: Сейча́с часо́в.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “five minutes”?
+          options:
+            - text: пять мину́ты
+            - text: пять мину́та
+            - text: пять мину́т
+            - text: пять мину́ту
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Сейча́с почти́ де́сять часо́в.” mean?
+          options:
+            - text: It is exactly ten o'clock.
+            - text: It is almost ten o'clock.
+            - text: It is already ten o'clock.
+            - text: It is ten hours long.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Ско́лько вре́мени? Два часа́.” mean?
+          options:
+            - text: What time is it? Two o'clock.
+            - text: How many hours? Twelve.
+            - text: Do you have time? Two hours.
+            - text: What time is it? Twelve o'clock.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: 4:00. How do you say it?
+          options:
+            - text: четы́ре часо́в
+            - text: четы́рнадцать часо́в
+            - text: четы́ре час
+            - text: четы́ре часа́
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: 11:00. How do you say it?
+          options:
+            - text: оди́ннадцать часа́
+            - text: оди́н час
+            - text: оди́ннадцать часо́в
+            - text: двена́дцать часо́в
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“две ___”: which form fits?'
+          options:
+            - text: мину́та
+            - text: мину́т
+            - text: мину́ту
+            - text: мину́ты
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“два́дцать ___”: which form fits?'
+          options:
+            - text: мину́ты
+            - text: мину́та
+            - text: часа́
+            - text: мину́т
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is two o'clock.
+          before: 'Сейча́с два '
+          after: .
+          accept:
+            - text: часа́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It is eight o'clock.
+          before: 'Сейча́с во́семь '
+          after: .
+          accept:
+            - text: часо́в
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: It is three twenty.
+          before: 'Сейча́с три часа́ два́дцать '
+          after: .
+          accept:
+            - text: мину́т
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It is already eleven o'clock.
+          before: 'Уже́ '
+          after: ' часо́в.'
+          accept:
+            - text: оди́ннадцать
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: one minute
+          before: ''
+          after: ' мину́та'
+          accept:
+            - text: одна́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It is almost four o'clock.
+          before: 'Уже́ '
+          after: ' четы́ре часа́.'
+          accept:
+            - text: почти́
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: 5 …
+          word: час
+          accept:
+            - text: часо́в
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: 3 …
+          word: час
+          accept:
+            - text: часа́
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: 4 …
+          word: мину́та
+          accept:
+            - text: мину́ты
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: 10 …
+          word: мину́та
+          accept:
+            - text: мину́т
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is already seven o'clock.
+          answer:
+            text: Уже семь часов.
+            tiles:
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: семь
+                base: семь
+                reading: семь
+                item: ru:word:семь
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: часа
+              base: час
+              reading: часа́
+              item: ru:word:час
+            - surface: скоро
+              base: скоро
+              reading: ско́ро
+              item: ru:word:скоро
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is four o'clock and ten minutes.
+          answer:
+            text: Сейчас четыре часа десять минут.
+            tiles:
+              - surface: сейчас
+                base: сейчас
+                reading: сейча́с
+                item: ru:word:сейчас
+              - surface: четыре
+                base: четыре
+                reading: четы́ре
+                item: ru:word:четыре
+              - surface: часа
+                base: час
+                reading: часа́
+                item: ru:word:час
+              - surface: десять
+                base: десять
+                reading: де́сять
+                item: ru:word:десять
+              - surface: минут
+                base: минута
+                reading: мину́т
+                item: ru:word:минута
+          distractors:
+            - surface: часов
+              base: час
+              reading: часо́в
+              item: ru:word:час
+            - surface: минута
+              base: минута
+              reading: мину́та
+              item: ru:word:минута
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is soon twelve.
+          answer:
+            text: Скоро двенадцать часов.
+            tiles:
+              - surface: скоро
+                base: скоро
+                reading: ско́ро
+                item: ru:word:скоро
+              - surface: двенадцать
+                base: двенадцать
+                reading: двена́дцать
+                item: ru:word:двенадцать
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: часа
+              base: час
+              reading: часа́
+              item: ru:word:час
+            - surface: минуты
+              base: минута
+              reading: мину́ты
+              item: ru:word:минута
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The break is ten minutes.
+          answer:
+            text: Перерыв — десять минут.
+            tiles:
+              - surface: перерыв
+                base: перерыв
+                reading: переры́в
+                item: ru:word:перерыв
+              - surface: десять
+                base: десять
+                reading: де́сять
+                item: ru:word:десять
+              - surface: минут
+                base: минута
+                reading: мину́т
+                item: ru:word:минута
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+  - key: ru-en:a1:what-time:v-chas
+    type: grammar
+    title: At one, at two; in the morning
+    status: published
+    items:
+      - ru:grammar:v-chas
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The lesson begins at nine o'clock.”?
+          options:
+            - text: Уро́к начина́ется на де́вять часо́в.
+            - text: Уро́к начина́ется де́вять часа́.
+            - text: Уро́к конча́ется в де́вять часо́в.
+            - text: Уро́к начина́ется в де́вять часо́в.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I work in the evening.”?
+          options:
+            - text: Я рабо́таю ве́чером.
+            - text: Я рабо́таю ве́чер.
+            - text: Я рабо́таю в ве́чер.
+            - text: Я рабо́таю на ве́чере.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “at one o'clock”?
+          options:
+            - text: в оди́н
+            - text: на час
+            - text: в час
+            - text: в ча́се
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “When does the break end?”?
+          options:
+            - text: Когда́ конча́ется переры́в?
+            - text: Когда́ начина́ется переры́в?
+            - text: Кто конча́ется переры́в?
+            - text: Где конча́ется переры́в?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “У́тром он пьёт ко́фе, а ве́чером чай.” mean?
+          options:
+            - text: In the evening he drinks coffee, and in the morning tea.
+            - text: He drinks coffee and tea in the morning.
+            - text: In the morning he drinks coffee, and in the evening tea.
+            - text: He doesn't drink tea in the evening.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Фильм начина́ется в во́семь часо́в ве́чера.” mean?
+          options:
+            - text: The movie ends at eight in the evening.
+            - text: The movie begins at eight in the morning.
+            - text: The movie begins at eight in the evening.
+            - text: The movie is eight hours long.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Я ем ___.” It is noon to four. Which word fits?
+          options:
+            - text: но́чью
+            - text: день
+            - text: днём
+            - text: ве́чером
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “___ ты рабо́таешь?” “У́тром.” What is the question word?
+          options:
+            - text: Где
+            - text: Когда́
+            - text: Кто
+            - text: Како́й
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Фильм начина́ется ___ шесть часо́в.” Which word is missing?
+          options:
+            - text: на
+            - text: и
+            - text: в
+            - text: о
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one means “at night”?
+          options:
+            - text: ночь
+            - text: но́чью
+            - text: у́тром
+            - text: ве́чер
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The movie begins at five o'clock.
+          before: 'Фильм начина́ется '
+          after: ' пять часо́в.'
+          accept:
+            - text: в
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The lesson ends at two o'clock.
+          before: 'Уро́к '
+          after: ' в два часа́.'
+          accept:
+            - text: конча́ется
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I drink tea in the morning.
+          before: 'Я пью чай '
+          after: .
+          accept:
+            - text: у́тром
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She works at night.
+          before: 'Она́ рабо́тает '
+          after: .
+          accept:
+            - text: но́чью
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: When does the film begin?
+          before: ''
+          after: ' начина́ется фильм?'
+          accept:
+            - text: Когда́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We eat at one.
+          before: 'Мы еди́м в '
+          after: .
+          accept:
+            - text: час
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The lesson begins at nine and ends at ten.
+          before: 'Уро́к '
+          after: ' в де́вять часо́в, а конча́ется в де́сять.'
+          accept:
+            - text: начина́ется
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The break begins at twelve o'clock.
+          answer:
+            text: Перерыв начинается в двенадцать часов.
+            tiles:
+              - surface: перерыв
+                base: перерыв
+                reading: переры́в
+                item: ru:word:перерыв
+              - surface: начинается
+                base: начинаться
+                reading: начина́ется
+                item: ru:word:начинаться
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: двенадцать
+                base: двенадцать
+                reading: двена́дцать
+                item: ru:word:двенадцать
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: на
+              base: на
+              reading: на
+              item: ru:word:на
+            - surface: кончается
+              base: кончаться
+              reading: конча́ется
+              item: ru:word:кончаться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 1
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: In the evening we watch television.
+          answer:
+            text: Вечером мы смотрим телевизор.
+            tiles:
+              - surface: вечером
+                base: вечером
+                reading: ве́чером
+                item: ru:word:вечером
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: смотрим
+                base: смотреть
+                reading: смо́трим
+                item: ru:word:смотреть
+              - surface: телевизор
+                base: телевизор
+                reading: телеви́зор
+                item: ru:word:телевизор
+          distractors:
+            - surface: вечер
+              base: вечер
+              reading: ве́чер
+              item: ru:word:вечер
+            - surface: смотрят
+              base: смотреть
+              reading: смо́трят
+              item: ru:word:смотреть
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The lesson ends soon.
+          answer:
+            text: Урок скоро кончается.
+            tiles:
+              - surface: урок
+                base: урок
+                reading: уро́к
+                item: ru:word:урок
+              - surface: скоро
+                base: скоро
+                reading: ско́ро
+                item: ru:word:скоро
+              - surface: кончается
+                base: кончаться
+                reading: конча́ется
+                item: ru:word:кончаться
+          distractors:
+            - surface: начинается
+              base: начинаться
+              reading: начина́ется
+              item: ru:word:начинаться
+            - surface: уже
+              base: уже
+              reading: уже́
+              item: ru:word:уже
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 2
+              - 0
+            - - 1
+              - 0
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: In the afternoon I work at home.
+          answer:
+            text: Днём я работаю дома.
+            tiles:
+              - surface: днём
+                base: днём
+                reading: днём
+                item: ru:word:днём
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: работаю
+                base: работать
+                reading: рабо́таю
+                item: ru:word:работать
+              - surface: дома
+                base: дома
+                reading: до́ма
+                item: ru:word:дома
+          distractors:
+            - surface: день
+              base: день
+              reading: день
+              item: ru:word:день
+            - surface: дом
+              base: дом
+              reading: дом
+              item: ru:word:дом
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 3
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I read at night.
+          answer:
+            text: Я читаю ночью.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: читаю
+                base: читать
+                reading: чита́ю
+                item: ru:word:читать
+              - surface: ночью
+                base: ночью
+                reading: но́чью
+                item: ru:word:ночью
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+            - - 0
+              - 2
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: At three o'clock I am at home.
+          answer:
+            text: В три часа я дома.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: три
+                base: три
+                reading: три
+                item: ru:word:три
+              - surface: часа
+                base: час
+                reading: часа́
+                item: ru:word:час
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: дома
+                base: дома
+                reading: до́ма
+                item: ru:word:дома
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a1:what-time:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:what-time:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Excuse me, what time is it?”?
+          options:
+            - text: Извини́те, како́е вре́мя?
+            - text: Извини́те, как вре́мени?
+            - text: Извини́те, ско́лько ча́са?
+            - text: Извини́те, ско́лько вре́мени?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Thirty minutes is…
+          options:
+            - text: секу́нда
+            - text: мину́та
+            - text: два часа́
+            - text: полчаса́
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which number is 40?
+          options:
+            - text: четы́рнадцать
+            - text: три́дцать
+            - text: четы́ре
+            - text: со́рок
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which word is the opposite of “начина́ется”?
+          options:
+            - text: рабо́тает
+            - text: говори́т
+            - text: живёт
+            - text: конча́ется
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Уже́ ночь, а де́ти чита́ют.” mean?
+          options:
+            - text: It is almost night, and the children are sleeping.
+            - text: The children read at night.
+            - text: It is already night, and the children are reading.
+            - text: It is already morning, and the children are reading.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It is five o'clock.
+          before: 'Сейча́с пять '
+          after: .
+          accept:
+            - text: часо́в
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The movie begins at seven.
+          before: 'Фильм '
+          after: ' в семь часо́в.'
+          accept:
+            - text: начина́ется
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In the afternoon he works.
+          before: ''
+          after: ' он рабо́тает.'
+          accept:
+            - text: Днём
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is almost fifty minutes.
+          answer:
+            text: Это почти пятьдесят минут.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: почти
+                base: почти
+                reading: почти́
+                item: ru:word:почти
+              - surface: пятьдесят
+                base: пятьдесят
+                reading: пятьдеся́т
+                item: ru:word:пятьдесят
+              - surface: минут
+                base: минута
+                reading: мину́т
+                item: ru:word:минута
+          distractors:
+            - surface: минуты
+              base: минута
+              reading: мину́ты
+              item: ru:word:минута
+            - surface: часа
+              base: час
+              reading: ча́са
+              item: ru:word:час
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: оди́н
+              match: one
+              item: ru:word:один
+            - term: два
+              match: two
+              item: ru:word:два
+            - term: три
+              match: three
+              item: ru:word:три
+            - term: четы́ре
+              match: four
+              item: ru:word:четыре
+            - term: пять
+              match: five
+              item: ru:word:пять
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: шесть
+              match: six
+              item: ru:word:шесть
+            - term: семь
+              match: seven
+              item: ru:word:семь
+            - term: во́семь
+              match: eight
+              item: ru:word:восемь
+            - term: де́вять
+              match: nine
+              item: ru:word:девять
+            - term: де́сять
+              match: ten
+              item: ru:word:десять
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: оди́ннадцать
+              match: eleven
+              item: ru:word:одиннадцать
+            - term: двена́дцать
+              match: twelve
+              item: ru:word:двенадцать
+            - term: трина́дцать
+              match: thirteen
+              item: ru:word:тринадцать
+            - term: четы́рнадцать
+              match: fourteen
+              item: ru:word:четырнадцать
+            - term: пятна́дцать
+              match: fifteen
+              item: ru:word:пятнадцать
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: шестна́дцать
+              match: sixteen
+              item: ru:word:шестнадцать
+            - term: семна́дцать
+              match: seventeen
+              item: ru:word:семнадцать
+            - term: восемна́дцать
+              match: eighteen
+              item: ru:word:восемнадцать
+            - term: девятна́дцать
+              match: nineteen
+              item: ru:word:девятнадцать
+            - term: два́дцать
+              match: twenty
+              item: ru:word:двадцать
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ноль
+              match: zero
+              item: ru:word:ноль
+            - term: число́
+              match: number
+              item: ru:word:число
+            - term: ско́лько
+              match: how much
+              item: ru:word:сколько
+            - term: ви́деть
+              match: to see
+              item: ru:word:видеть
+            - term: ждать
+              match: to wait for
+              item: ru:word:ждать
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: но́мер
+              match: number
+              item: ru:word:номер
+            - term: ви́деть
+              match: to see
+              item: ru:word:видеть
+            - term: ждать
+              match: to wait for
+              item: ru:word:ждать
+            - term: слу́шать
+              match: to listen to
+              item: ru:word:слушать
+            - term: смотре́ть
+              match: to watch
+              item: ru:word:смотреть

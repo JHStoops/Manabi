@@ -1,0 +1,1073 @@
+# A1 unit 13. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:clothes
+section: ru-en:a1-2
+title: Clothes and colors
+status: published
+lessons:
+  - key: ru-en:a1:clothes:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:этот
+      - ru:word:цвет
+      - ru:word:белый
+      - ru:word:чёрный
+      - ru:word:красный
+      - ru:word:синий
+      - ru:word:зелёный
+      - ru:word:жёлтый
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: в
+              match: in
+              item: ru:word:в
+            - term: на
+              match: on
+              item: ru:word:на
+            - term: кварти́ра
+              match: apartment
+              item: ru:word:квартира
+            - term: ку́хня
+              match: kitchen
+              item: ru:word:кухня
+            - term: ва́нная
+              match: bathroom
+              item: ru:word:ванная
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: нож
+              match: knife
+              item: ru:word:нож
+            - term: ря́дом
+              match: nearby
+              item: ru:word:рядом
+            - term: верх
+              match: top
+              item: ru:word:верх
+            - term: низ
+              match: bottom
+              item: ru:word:низ
+            - term: ме́бель
+              match: furniture
+              item: ru:word:мебель
+  - key: ru-en:a1:clothes:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:одежда
+      - ru:word:рубашка
+      - ru:word:платье
+      - ru:word:юбка
+      - ru:word:брюки
+      - ru:word:джинсы
+      - ru:word:куртка
+      - ru:word:пальто
+      - ru:word:шапка
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: туале́т
+              match: toilet
+              item: ru:word:туалет
+            - term: пол
+              match: floor
+              item: ru:word:пол
+            - term: холоди́льник
+              match: refrigerator
+              item: ru:word:холодильник
+            - term: плита́
+              match: stove
+              item: ru:word:плита
+            - term: таре́лка
+              match: plate
+              item: ru:word:тарелка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ва́нна
+              match: bathtub
+              item: ru:word:ванна
+            - term: ра́ковина
+              match: sink
+              item: ru:word:раковина
+            - term: посу́да
+              match: dishes
+              item: ru:word:посуда
+            - term: кру́жка
+              match: mug
+              item: ru:word:кружка
+            - term: в
+              match: in
+              item: ru:word:в
+  - key: ru-en:a1:clothes:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:голубой
+      - ru:word:серый
+      - ru:word:коричневый
+      - ru:word:розовый
+      - ru:word:оранжевый
+      - ru:word:фиолетовый
+      - ru:word:обувь
+      - ru:word:туфли
+      - ru:word:ботинок
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: эта́ж
+              match: floor
+              item: ru:word:этаж
+            - term: ча́шка
+              match: cup
+              item: ru:word:чашка
+            - term: стака́н
+              match: glass
+              item: ru:word:стакан
+            - term: ло́жка
+              match: spoon
+              item: ru:word:ложка
+            - term: ви́лка
+              match: fork
+              item: ru:word:вилка
+  - key: ru-en:a1:clothes:etot-tot
+    type: grammar
+    title: This one and that one
+    status: published
+    items:
+      - ru:grammar:etot-tot
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This shirt is white.”?
+          options:
+            - text: Э́то руба́шка бе́лая.
+            - text: Э́та руба́шка бе́лая.
+            - text: Э́тот руба́шка бе́лый.
+            - text: Э́ти руба́шка бе́лая.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a shirt.”?
+          options:
+            - text: Э́та руба́шка.
+            - text: Э́тот руба́шка.
+            - text: Э́то руба́шка.
+            - text: Э́ти руба́шка.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “These jeans are new.”?
+          options:
+            - text: Э́ти джи́нсы но́вые.
+            - text: Э́тот джи́нсы но́вый.
+            - text: Э́то джи́нсы но́вые?
+            - text: Э́та джи́нсы но́вая.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Not this house but that one.”?
+          options:
+            - text: Не э́тот дом, а та.
+            - text: Не э́то дом, а то.
+            - text: Не э́тот дом, а тот.
+            - text: Не э́та дом, а тот.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Та ку́ртка кра́сная, а э́та чёрная.” mean?
+          options:
+            - text: That jacket is red, and this one is black.
+            - text: This jacket is red, and that one is black.
+            - text: These jackets are red and black.
+            - text: The jacket is red and black.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Э́то пла́тье о́чень краси́вое.” mean?
+          options:
+            - text: This dress is very beautiful.
+            - text: These dresses are very beautiful.
+            - text: That is not a beautiful dress.
+            - text: The dress is not very old.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“___ пальто́”: which word fits?'
+          options:
+            - text: э́тот
+            - text: э́то
+            - text: э́та
+            - text: э́ти
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“___ брю́ки”: which word fits?'
+          options:
+            - text: э́ти
+            - text: э́тот
+            - text: э́та
+            - text: э́то
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which one means “This is a hat”?
+          options:
+            - text: Э́та ша́пка.
+            - text: Э́тот ша́пка.
+            - text: Та ша́пка.
+            - text: Э́то ша́пка.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 'Which word points at the farther one: “э́та маши́на и́ли ___”?'
+          options:
+            - text: то
+            - text: та
+            - text: тот
+            - text: те
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This jacket is old.
+          before: ''
+          after: ' ку́ртка ста́рая.'
+          accept:
+            - text: Э́та
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: This man is my teacher.
+          before: ''
+          after: ' челове́к мой учи́тель.'
+          accept:
+            - text: Э́тот
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: These shoes are beautiful.
+          before: ''
+          after: ' ту́фли краси́вые.'
+          accept:
+            - text: Э́ти
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This coat is new.
+          before: ''
+          after: ' пальто́ но́вое.'
+          accept:
+            - text: Э́то
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: That house is big.
+          before: ''
+          after: ' дом большо́й.'
+          accept:
+            - text: Тот
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whose hat is this?
+          before: 'Чья '
+          after: ' ша́пка?'
+          accept:
+            - text: э́то
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (ю́бка)
+          word: э́тот
+          accept:
+            - text: э́та
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (пла́тье)
+          word: э́тот
+          accept:
+            - text: э́то
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (ту́фли)
+          word: э́тот
+          accept:
+            - text: э́ти
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This word is difficult.
+          answer:
+            text: Это слово трудное.
+            tiles:
+              - surface: это
+                base: этот
+                reading: э́то
+                item: ru:word:этот
+              - surface: слово
+                base: слово
+                reading: сло́во
+                item: ru:word:слово
+              - surface: трудное
+                base: трудный
+                reading: тру́дное
+                item: ru:word:трудный
+          distractors:
+            - surface: этот
+              base: этот
+              reading: э́тот
+              item: ru:word:этот
+            - surface: трудный
+              base: трудный
+              reading: тру́дный
+              item: ru:word:трудный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This skirt is short, and that one is long.
+          answer:
+            text: Эта юбка короткая, а та длинная.
+            tiles:
+              - surface: эта
+                base: этот
+                reading: э́та
+                item: ru:word:этот
+              - surface: юбка
+                base: юбка
+                reading: ю́бка
+                item: ru:word:юбка
+              - surface: короткая
+                base: короткий
+                reading: коро́ткая
+                item: ru:word:короткий
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: та
+                base: тот
+                reading: та
+                item: ru:word:тот
+              - surface: длинная
+                base: длинный
+                reading: дли́нная
+                item: ru:word:длинный
+          distractors:
+            - surface: этот
+              base: этот
+              reading: э́тот
+              item: ru:word:этот
+            - surface: тот
+              base: тот
+              reading: тот
+              item: ru:word:тот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Are these jeans yours? (to a friend)
+          answer:
+            text: Эти джинсы твои?
+            tiles:
+              - surface: эти
+                base: этот
+                reading: э́ти
+                item: ru:word:этот
+              - surface: джинсы
+                base: джинсы
+                reading: джи́нсы
+                item: ru:word:джинсы
+              - surface: твои
+                base: твой
+                reading: твои́
+                item: ru:word:твой
+          distractors:
+            - surface: этот
+              base: этот
+              reading: э́тот
+              item: ru:word:этот
+            - surface: твой
+              base: твой
+              reading: твой
+              item: ru:word:твой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This shirt is good, and that one is bad.
+          answer:
+            text: Эта рубашка хорошая, а та плохая.
+            tiles:
+              - surface: эта
+                base: этот
+                reading: э́та
+                item: ru:word:этот
+              - surface: рубашка
+                base: рубашка
+                reading: руба́шка
+                item: ru:word:рубашка
+              - surface: хорошая
+                base: хороший
+                reading: хоро́шая
+                item: ru:word:хороший
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: та
+                base: тот
+                reading: та
+                item: ru:word:тот
+              - surface: плохая
+                base: плохой
+                reading: плоха́я
+                item: ru:word:плохой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 1
+              - 5
+              - 3
+              - 0
+              - 2
+  - key: ru-en:a1:clothes:soft-adjectives
+    type: grammar
+    title: Colors, and the word си́ний
+    status: published
+    items:
+      - ru:grammar:soft-adjectives
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a blue skirt.”?
+          options:
+            - text: Э́то си́ная ю́бка.
+            - text: Э́то си́няя ю́бка.
+            - text: Э́то си́ний ю́бка.
+            - text: Э́то сине́е ю́бка.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The dress is blue. (dark)”?
+          options:
+            - text: Пла́тье си́ное.
+            - text: Пла́тье си́ний.
+            - text: Пла́тье голубо́й.
+            - text: Пла́тье си́нее.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The pants are gray.”?
+          options:
+            - text: Брю́ки се́рые.
+            - text: Брю́ки се́рый.
+            - text: Брю́ки се́рая.
+            - text: Брю́ки се́рое.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “What a beautiful color!”?
+          options:
+            - text: Кака́я краси́вая цвет!
+            - text: Како́й краси́вый цвет!
+            - text: Как краси́вый цвет!
+            - text: Како́е краси́вое цвет!
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Чёрная о́бувь в шкафу́.” mean?
+          options:
+            - text: The black shoes are in the closet.
+            - text: The closet is black.
+            - text: The black shoes are on the closet.
+            - text: There are no black shoes in the closet.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Бана́н жёлтый, а я́блоко зелёное.” mean?
+          options:
+            - text: The banana is green, and the apple is yellow.
+            - text: The banana is yellow, and the apple is green.
+            - text: The banana and the apple are green.
+            - text: The apple is red, and the banana is yellow.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which blue are most jeans?
+          options:
+            - text: голубо́й
+            - text: зелёный
+            - text: се́рый
+            - text: си́ний
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which color do you get from кра́сный and бе́лый?
+          options:
+            - text: кори́чневый
+            - text: чёрный
+            - text: зелёный
+            - text: ро́зовый
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What color is coffee without milk?
+          options:
+            - text: бе́лый
+            - text: ора́нжевый
+            - text: фиоле́товый
+            - text: чёрный
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “си́няя” is the form for…
+          options:
+            - text: a masculine noun
+            - text: a neuter noun
+            - text: a feminine noun
+            - text: a plural
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My jacket is blue. (dark)
+          before: 'Моя́ ку́ртка '
+          after: .
+          accept:
+            - text: си́няя
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: These jeans are blue. (dark)
+          before: 'Э́ти джи́нсы '
+          after: .
+          accept:
+            - text: си́ние
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The coat is brown.
+          before: 'Пальто́ '
+          after: .
+          accept:
+            - text: кори́чневое
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This is a white shirt.
+          before: 'Э́то '
+          after: ' руба́шка.'
+          accept:
+            - text: бе́лая
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The shoes are red.
+          before: 'Ту́фли '
+          after: .
+          accept:
+            - text: кра́сные
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Light blue is a beautiful color.
+          before: ''
+          after: ' — краси́вый цвет.'
+          accept:
+            - text: Голубо́й
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (су́мка)
+          word: си́ний
+          accept:
+            - text: си́няя
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (окно́)
+          word: си́ний
+          accept:
+            - text: си́нее
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The hat is purple, and the coat is gray.
+          answer:
+            text: Шапка фиолетовая, а пальто серое.
+            tiles:
+              - surface: шапка
+                base: шапка
+                reading: ша́пка
+                item: ru:word:шапка
+              - surface: фиолетовая
+                base: фиолетовый
+                reading: фиоле́товая
+                item: ru:word:фиолетовый
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: пальто
+                base: пальто
+                reading: пальто́
+                item: ru:word:пальто
+              - surface: серое
+                base: серый
+                reading: се́рое
+                item: ru:word:серый
+          distractors:
+            - surface: серый
+              base: серый
+              reading: се́рый
+              item: ru:word:серый
+            - surface: фиолетовый
+              base: фиолетовый
+              reading: фиоле́товый
+              item: ru:word:фиолетовый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My clothes are black.
+          answer:
+            text: Моя одежда чёрная.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: одежда
+                base: одежда
+                reading: оде́жда
+                item: ru:word:одежда
+              - surface: чёрная
+                base: чёрный
+                reading: чёрная
+                item: ru:word:чёрный
+          distractors:
+            - surface: чёрные
+              base: чёрный
+              reading: чёрные
+              item: ru:word:чёрный
+            - surface: мои
+              base: мой
+              reading: мои́
+              item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: This boot is brown.
+          answer:
+            text: Этот ботинок коричневый.
+            tiles:
+              - surface: этот
+                base: этот
+                reading: э́тот
+                item: ru:word:этот
+              - surface: ботинок
+                base: ботинок
+                reading: боти́нок
+                item: ru:word:ботинок
+              - surface: коричневый
+                base: коричневый
+                reading: кори́чневый
+                item: ru:word:коричневый
+          distractors:
+            - surface: эта
+              base: этот
+              reading: э́та
+              item: ru:word:этот
+            - surface: коричневая
+              base: коричневый
+              reading: кори́чневая
+              item: ru:word:коричневый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: Pink is not my color.
+          answer:
+            text: Розовый — не мой цвет.
+            tiles:
+              - surface: розовый
+                base: розовый
+                reading: ро́зовый
+                item: ru:word:розовый
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: цвет
+                base: цвет
+                reading: цвет
+                item: ru:word:цвет
+          distractors:
+            - surface: моя
+              base: мой
+              reading: моя́
+              item: ru:word:мой
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The table is white, and the chairs are orange.
+          answer:
+            text: Стол белый, а стулья оранжевые.
+            tiles:
+              - surface: стол
+                base: стол
+                reading: стол
+                item: ru:word:стол
+              - surface: белый
+                base: белый
+                reading: бе́лый
+                item: ru:word:белый
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: стулья
+                base: стул
+                reading: сту́лья
+                item: ru:word:стул
+              - surface: оранжевые
+                base: оранжевый
+                reading: ора́нжевые
+                item: ru:word:оранжевый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a1:clothes:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:clothes:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Whose jacket is this? This jacket is mine.”?
+          options:
+            - text: Чей э́то ку́ртка? Э́та ку́ртка моя́.
+            - text: Чья э́то ку́ртка? Э́то ку́ртка мой.
+            - text: Чья э́та ку́ртка? Э́тот ку́ртка моя́.
+            - text: Чья э́то ку́ртка? Э́та ку́ртка моя́.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “These shoes are old.”?
+          options:
+            - text: Э́ти о́бувь ста́рые.
+            - text: Э́тот о́бувь ста́рый.
+            - text: Э́та о́бувь ста́рая.
+            - text: Э́то о́бувь ста́рое.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which word is a plural in Russian?
+          options:
+            - text: брю́ки
+            - text: оде́жда
+            - text: о́бувь
+            - text: пальто́
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What do you wear on your head?
+          options:
+            - text: ю́бка
+            - text: ту́фли
+            - text: брю́ки
+            - text: ша́пка
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Та кра́сная ша́пка моя́, а э́та си́няя твоя́.” mean?
+          options:
+            - text: This red hat is mine, and that blue one is yours.
+            - text: Your hat is red, and mine is blue.
+            - text: That red hat is mine, and this blue one is yours.
+            - text: These red hats are mine and yours.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Those shoes are beautiful.
+          before: ''
+          after: ' ту́фли краси́вые.'
+          accept:
+            - text: Те
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Her coat is green.
+          before: 'Её пальто́ '
+          after: .
+          accept:
+            - text: зелёное
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My shirts are white.
+          before: 'Мои́ руба́шки '
+          after: .
+          accept:
+            - text: бе́лые
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This skirt is not new.
+          answer:
+            text: Эта юбка не новая.
+            tiles:
+              - surface: эта
+                base: этот
+                reading: э́та
+                item: ru:word:этот
+              - surface: юбка
+                base: юбка
+                reading: ю́бка
+                item: ru:word:юбка
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: новая
+                base: новый
+                reading: но́вая
+                item: ru:word:новый
+          distractors:
+            - surface: это
+              base: это
+              reading: э́то
+              item: ru:word:это
+            - surface: нет
+              base: нет
+              reading: нет
+              item: ru:word:нет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Your dress is very beautiful! (polite)
+          answer:
+            text: Ваше платье очень красивое!
+            tiles:
+              - surface: ваше
+                base: ваш
+                reading: ва́ше
+                item: ru:word:ваш
+              - surface: платье
+                base: платье
+                reading: пла́тье
+                item: ru:word:платье
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: красивое
+                base: красивый
+                reading: краси́вое
+                item: ru:word:красивый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: како́й
+              match: what
+              item: ru:word:какой
+            - term: большо́й
+              match: big
+              item: ru:word:большой
+            - term: ма́ленький
+              match: little
+              item: ru:word:маленький
+            - term: но́вый
+              match: new
+              item: ru:word:новый
+            - term: ста́рый
+              match: old
+              item: ru:word:старый
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: краси́вый
+              match: beautiful
+              item: ru:word:красивый
+            - term: молодо́й
+              match: young
+              item: ru:word:молодой
+            - term: интере́сный
+              match: interesting
+              item: ru:word:интересный
+            - term: просто́й
+              match: simple
+              item: ru:word:простой
+            - term: тру́дный
+              match: hard
+              item: ru:word:трудный
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дли́нный
+              match: long
+              item: ru:word:длинный
+            - term: коро́ткий
+              match: short
+              item: ru:word:короткий
+            - term: высо́кий
+              match: tall
+              item: ru:word:высокий
+            - term: ни́зкий
+              match: low
+              item: ru:word:низкий
+            - term: плохо́й
+              match: bad
+              item: ru:word:плохой
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сло́жный
+              match: difficult
+              item: ru:word:сложный
+            - term: кру́глый
+              match: round
+              item: ru:word:круглый
+            - term: бога́тый
+              match: rich
+              item: ru:word:богатый
+            - term: бе́дный
+              match: poor
+              item: ru:word:бедный
+            - term: у́мный
+              match: clever
+              item: ru:word:умный
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: тяжёлый
+              match: heavy
+              item: ru:word:тяжёлый
+            - term: некраси́вый
+              match: ugly
+              item: ru:word:некрасивый
+            - term: молодо́й челове́к
+              match: young man
+              item: ru:word:молодой_человек
+            - term: америка́нец
+              match: American
+              item: ru:word:американец
+            - term: англича́нин
+              match: Englishman
+              item: ru:word:англичанин

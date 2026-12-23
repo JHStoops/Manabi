@@ -1,0 +1,1138 @@
+# A1 unit 12. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:describing
+section: ru-en:a1-2
+title: Describing things
+status: published
+lessons:
+  - key: ru-en:a1:describing:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:какой
+      - ru:word:большой
+      - ru:word:маленький
+      - ru:word:новый
+      - ru:word:старый
+      - ru:word:красивый
+      - ru:word:молодой
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: где
+              match: where
+              item: ru:word:где
+            - term: здесь
+              match: here
+              item: ru:word:здесь
+            - term: стол
+              match: table
+              item: ru:word:стол
+            - term: стул
+              match: chair
+              item: ru:word:стул
+            - term: окно́
+              match: window
+              item: ru:word:окно
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: одея́ло
+              match: blanket
+              item: ru:word:одеяло
+            - term: очки́
+              match: glasses
+              item: ru:word:очки
+            - term: ключ
+              match: key
+              item: ru:word:ключ
+            - term: су́мка
+              match: bag
+              item: ru:word:сумка
+            - term: ру́чка
+              match: pen
+              item: ru:word:ручка
+  - key: ru-en:a1:describing:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:интересный
+      - ru:word:простой
+      - ru:word:трудный
+      - ru:word:длинный
+      - ru:word:короткий
+      - ru:word:высокий
+      - ru:word:низкий
+      - ru:word:плохой
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дверь
+              match: door
+              item: ru:word:дверь
+            - term: ко́мната
+              match: room
+              item: ru:word:комната
+            - term: крова́ть
+              match: bed
+              item: ru:word:кровать
+            - term: шкаф
+              match: closet
+              item: ru:word:шкаф
+            - term: по́лка
+              match: shelf
+              item: ru:word:полка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: каранда́ш
+              match: pencil
+              item: ru:word:карандаш
+            - term: тетра́дь
+              match: notebook
+              item: ru:word:тетрадь
+            - term: вещь
+              match: thing
+              item: ru:word:вещь
+            - term: часы́
+              match: watch
+              item: ru:word:часы
+            - term: где
+              match: where
+              item: ru:word:где
+  - key: ru-en:a1:describing:adjective-agreement
+    type: grammar
+    title: A new house, a new car
+    status: published
+    items:
+      - ru:grammar:adjective-agreement
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a new car.”?
+          options:
+            - text: Э́то но́вая маши́на.
+            - text: Э́то но́вый маши́на.
+            - text: Э́то но́вое маши́на.
+            - text: Э́то но́вые маши́на.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Our city is old.”?
+          options:
+            - text: Наш го́род ста́рый.
+            - text: Наш го́род ста́рая.
+            - text: На́ша го́род ста́рый.
+            - text: Наш го́род ста́рое.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is young.”?
+          options:
+            - text: Она́ молодо́й.
+            - text: Она́ молодо́е.
+            - text: Она́ молоды́е.
+            - text: Она́ молода́я.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “These are interesting books.”?
+          options:
+            - text: Э́то интере́сная кни́ги.
+            - text: Э́то интере́сный кни́ги.
+            - text: Э́то интере́сные кни́ги.
+            - text: Э́то интере́сные кни́га.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Москва́ больша́я и краси́вая.” mean?
+          options:
+            - text: Moscow is old and beautiful.
+            - text: Moscow is big but not beautiful.
+            - text: Big cities are beautiful.
+            - text: Moscow is big and beautiful.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Э́то ма́ленькое окно́.” mean?
+          options:
+            - text: This window is not small.
+            - text: These are small windows.
+            - text: This is a big window.
+            - text: This is a small window.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “большо́й” ends in -ой, not in -ый. Why?
+          options:
+            - text: The stress is on the ending
+            - text: It is feminine
+            - text: It is a plural
+            - text: It never changes
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“___ сло́во”: which form fits?'
+          options:
+            - text: но́вый
+            - text: но́вая
+            - text: но́вые
+            - text: но́вое
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“___ друзья́”: which form fits?'
+          options:
+            - text: ста́рый
+            - text: ста́рая
+            - text: ста́рое
+            - text: ста́рые
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word means the opposite of “большо́й”?
+          options:
+            - text: ма́ленький
+            - text: но́вый
+            - text: плохо́й
+            - text: ста́рый
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This is an old street.
+          before: 'Э́то '
+          after: ' у́лица.'
+          accept:
+            - text: ста́рая
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I live in Moscow. It is a big city.
+          before: 'Я живу́ в Москве́. Э́то '
+          after: ' го́род.'
+          accept:
+            - text: большо́й
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: This is a beautiful word.
+          before: 'Э́то '
+          after: ' сло́во.'
+          accept:
+            - text: краси́вое
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My children are little.
+          before: 'Мои́ де́ти '
+          after: .
+          accept:
+            - text: ма́ленькие
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: This is a bad pen.
+          before: 'Э́то '
+          after: ' ру́чка.'
+          accept:
+            - text: плоха́я
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Here is our new refrigerator.
+          before: 'Вот наш '
+          after: ' холоди́льник.'
+          accept:
+            - text: но́вый
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (кни́га)
+          word: но́вый
+          accept:
+            - text: но́вая
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(пи́сьма: more than one)'
+          word: ста́рый
+          accept:
+            - text: ста́рые
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (и́мя)
+          word: краси́вый
+          accept:
+            - text: краси́вое
+      - key: form-4
+        type: conjugate
+        payload:
+          prompt: (дочь)
+          word: ма́ленький
+          accept:
+            - text: ма́ленькая
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My sister is young and beautiful.
+          answer:
+            text: Моя сестра молодая и красивая.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+              - surface: молодая
+                base: молодой
+                reading: молода́я
+                item: ru:word:молодой
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: красивая
+                base: красивый
+                reading: краси́вая
+                item: ru:word:красивый
+          distractors:
+            - surface: молодой
+              base: молодой
+              reading: молодо́й
+              item: ru:word:молодой
+            - surface: красивый
+              base: красивый
+              reading: краси́вый
+              item: ru:word:красивый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is not a new phone but an old one.
+          answer:
+            text: Это не новый телефон, а старый.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: новый
+                base: новый
+                reading: но́вый
+                item: ru:word:новый
+              - surface: телефон
+                base: телефон
+                reading: телефо́н
+                item: ru:word:телефон
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: старый
+                base: старый
+                reading: ста́рый
+                item: ru:word:старый
+          distractors:
+            - surface: новая
+              base: новый
+              reading: но́вая
+              item: ru:word:новый
+            - surface: старая
+              base: старый
+              reading: ста́рая
+              item: ru:word:старый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 5
+              - 3
+              - 4
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Our apartment is small.
+          answer:
+            text: Наша квартира маленькая.
+            tiles:
+              - surface: наша
+                base: наш
+                reading: на́ша
+                item: ru:word:наш
+              - surface: квартира
+                base: квартира
+                reading: кварти́ра
+                item: ru:word:квартира
+              - surface: маленькая
+                base: маленький
+                reading: ма́ленькая
+                item: ru:word:маленький
+          distractors:
+            - surface: маленький
+              base: маленький
+              reading: ма́ленький
+              item: ru:word:маленький
+            - surface: маленькое
+              base: маленький
+              reading: ма́ленькое
+              item: ru:word:маленький
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: This is a good old friend.
+          answer:
+            text: Это хороший старый друг.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: хороший
+                base: хороший
+                reading: хоро́ший
+                item: ru:word:хороший
+              - surface: старый
+                base: старый
+                reading: ста́рый
+                item: ru:word:старый
+              - surface: друг
+                base: друг
+                reading: друг
+                item: ru:word:друг
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+  - key: ru-en:a1:describing:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:сложный
+      - ru:word:круглый
+      - ru:word:богатый
+      - ru:word:бедный
+      - ru:word:умный
+      - ru:word:тяжёлый
+      - ru:word:некрасивый
+      - ru:word:молодой_человек
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кре́сло
+              match: armchair
+              item: ru:word:кресло
+            - term: телеви́зор
+              match: television
+              item: ru:word:телевизор
+            - term: компью́тер
+              match: computer
+              item: ru:word:компьютер
+            - term: до́ма
+              match: at home
+              item: ru:word:дома
+            - term: поду́шка
+              match: pillow
+              item: ru:word:подушка
+  - key: ru-en:a1:describing:kakoy
+    type: grammar
+    title: What kind of? Which?
+    status: published
+    items:
+      - ru:grammar:kakoy
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What a beautiful street!”?
+          options:
+            - text: Как краси́вая у́лица!
+            - text: Како́й краси́вая у́лица!
+            - text: Что краси́вая у́лица!
+            - text: Кака́я краси́вая у́лица!
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “What kind of book is this?”?
+          options:
+            - text: Како́й э́то кни́га?
+            - text: Как э́то кни́га?
+            - text: Кака́я э́то кни́га?
+            - text: Кто э́то кни́га?
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What an interesting word!”?
+          options:
+            - text: Како́е интере́сное сло́во!
+            - text: Кака́я интере́сное сло́во!
+            - text: Како́й интере́сный сло́во!
+            - text: Как интере́сно сло́во!
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Како́й он врач? Хоро́ший!” mean?
+          options:
+            - text: Who is the doctor? He is!
+            - text: Is he a doctor? Yes!
+            - text: What kind of doctor is he? A good one!
+            - text: Where is the good doctor?
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Каки́е у́мные де́ти!” mean?
+          options:
+            - text: Which children are clever?
+            - text: What clever children!
+            - text: How are the children?
+            - text: The children are not clever.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: “___ э́то у́лица?” “Э́то у́лица Че́хова.” Which word fits?
+          options:
+            - text: Кака́я
+            - text: Како́й
+            - text: Как
+            - text: Кто
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “___ он говори́т по-ру́сски?” “Хорошо́.” Which word fits?
+          options:
+            - text: Како́й
+            - text: Кака́я
+            - text: Как
+            - text: Что
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Како́й э́то дом?” Which answer fits?
+          options:
+            - text: Больша́я.
+            - text: Бы́стро.
+            - text: До́ма.
+            - text: Большо́й.
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Каки́е э́то часы́?” Which answer fits?
+          options:
+            - text: Ста́рый.
+            - text: Ста́рая.
+            - text: Ста́рое.
+            - text: Ста́рые.
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which word goes with “тяжёлый”?
+          options:
+            - text: кни́га
+            - text: стол
+            - text: ве́щи
+            - text: окно́
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What kind of city is it?
+          before: ''
+          after: ' э́то го́род?'
+          accept:
+            - text: Како́й
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What a beautiful woman!
+          before: ''
+          after: ' краси́вая же́нщина!'
+          accept:
+            - text: Кака́я
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: What kind of glasses are these? New ones.
+          before: ''
+          after: ' э́то очки́? Но́вые.'
+          accept:
+            - text: Каки́е
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What a simple word!
+          before: ''
+          after: ' просто́е сло́во!'
+          accept:
+            - text: Како́е
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: How does he work? Badly.
+          before: ''
+          after: ' он рабо́тает? Пло́хо.'
+          accept:
+            - text: Как
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What kind of person is he? A clever one.
+          before: 'Како́й он челове́к? '
+          after: .
+          accept:
+            - text: У́мный
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What an old house!
+          answer:
+            text: Какой старый дом!
+            tiles:
+              - surface: какой
+                base: какой
+                reading: како́й
+                item: ru:word:какой
+              - surface: старый
+                base: старый
+                reading: ста́рый
+                item: ru:word:старый
+              - surface: дом
+                base: дом
+                reading: дом
+                item: ru:word:дом
+          distractors:
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+            - surface: какая
+              base: какой
+              reading: кака́я
+              item: ru:word:какой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: What street is this?
+          answer:
+            text: Какая это улица?
+            tiles:
+              - surface: какая
+                base: какой
+                reading: кака́я
+                item: ru:word:какой
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: улица
+                base: улица
+                reading: у́лица
+                item: ru:word:улица
+          distractors:
+            - surface: какой
+              base: какой
+              reading: како́й
+              item: ru:word:какой
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: What a long word!
+          answer:
+            text: Какое длинное слово!
+            tiles:
+              - surface: какое
+                base: какой
+                reading: како́е
+                item: ru:word:какой
+              - surface: длинное
+                base: длинный
+                reading: дли́нное
+                item: ru:word:длинный
+              - surface: слово
+                base: слово
+                reading: сло́во
+                item: ru:word:слово
+          distractors:
+            - surface: какой
+              base: какой
+              reading: како́й
+              item: ru:word:какой
+            - surface: длинный
+              base: длинный
+              reading: дли́нный
+              item: ru:word:длинный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-4
+        type: word_bank
+        payload:
+          prompt: What kind of table is it? A round one.
+          answer:
+            text: Какой это стол? Круглый.
+            tiles:
+              - surface: какой
+                base: какой
+                reading: како́й
+                item: ru:word:какой
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: стол
+                base: стол
+                reading: стол
+                item: ru:word:стол
+              - surface: круглый
+                base: круглый
+                reading: кру́глый
+                item: ru:word:круглый
+          distractors:
+            - surface: круглая
+              base: круглый
+              reading: кру́глая
+              item: ru:word:круглый
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-5
+        type: word_bank
+        payload:
+          prompt: What a heavy bag!
+          answer:
+            text: Какая тяжёлая сумка!
+            tiles:
+              - surface: какая
+                base: какой
+                reading: кака́я
+                item: ru:word:какой
+              - surface: тяжёлая
+                base: тяжёлый
+                reading: тяжёлая
+                item: ru:word:тяжёлый
+              - surface: сумка
+                base: сумка
+                reading: су́мка
+                item: ru:word:сумка
+          distractors:
+            - surface: какой
+              base: какой
+              reading: како́й
+              item: ru:word:какой
+            - surface: тяжёлый
+              base: тяжёлый
+              reading: тяжёлый
+              item: ru:word:тяжёлый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-6
+        type: word_bank
+        payload:
+          prompt: What a difficult language!
+          answer:
+            text: Какой трудный язык!
+            tiles:
+              - surface: какой
+                base: какой
+                reading: како́й
+                item: ru:word:какой
+              - surface: трудный
+                base: трудный
+                reading: тру́дный
+                item: ru:word:трудный
+              - surface: язык
+                base: язык
+                reading: язы́к
+                item: ru:word:язык
+          distractors:
+            - surface: какая
+              base: какой
+              reading: кака́я
+              item: ru:word:какой
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He is rich, but she is poor.
+          answer:
+            text: Он богатый, а она бедная.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: богатый
+                base: богатый
+                reading: бога́тый
+                item: ru:word:богатый
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: бедная
+                base: бедный
+                reading: бе́дная
+                item: ru:word:бедный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a1:describing:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:describing:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “This is a very difficult book.”?
+          options:
+            - text: Э́то о́чень сло́жный кни́га.
+            - text: Э́то о́чень сло́жно кни́га.
+            - text: Э́то о́чень проста́я кни́га.
+            - text: Э́то о́чень сло́жная кни́га.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The young man is tall.”?
+          options:
+            - text: Молода́я челове́к высо́кая.
+            - text: Молодо́й челове́к ни́зкий.
+            - text: Молодо́й челове́к высо́кий.
+            - text: Молоды́е челове́к высо́кий.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which two words are opposites?
+          options:
+            - text: просто́й, кру́глый
+            - text: но́вый, молодо́й
+            - text: плохо́й, ста́рый
+            - text: дли́нный, коро́ткий
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: “Кака́я э́то ко́мната?” Which answer fits?
+          options:
+            - text: Ма́ленький.
+            - text: Пло́хо.
+            - text: В ко́мнате.
+            - text: Ма́ленькая.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Моя́ ста́рая ба́бушка о́чень у́мная.” mean?
+          options:
+            - text: My clever grandma is not old.
+            - text: My grandma is young and clever.
+            - text: My old grandma is very clever.
+            - text: My grandma is old but not clever.
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: What an ugly house!
+          before: ''
+          after: ' некраси́вый дом!'
+          accept:
+            - text: Како́й
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The doors here are low.
+          before: 'Две́ри здесь '
+          after: .
+          accept:
+            - text: ни́зкие
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: What a short dictionary!
+          answer:
+            text: Какой короткий словарь!
+            tiles:
+              - surface: какой
+                base: какой
+                reading: како́й
+                item: ru:word:какой
+              - surface: короткий
+                base: короткий
+                reading: коро́ткий
+                item: ru:word:короткий
+              - surface: словарь
+                base: словарь
+                reading: слова́рь
+                item: ru:word:словарь
+          distractors:
+            - surface: какая
+              base: какой
+              reading: кака́я
+              item: ru:word:какой
+            - surface: как
+              base: как
+              reading: как
+              item: ru:word:как
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Our street is small but beautiful.
+          answer:
+            text: Наша улица маленькая, но красивая.
+            tiles:
+              - surface: наша
+                base: наш
+                reading: на́ша
+                item: ru:word:наш
+              - surface: улица
+                base: улица
+                reading: у́лица
+                item: ru:word:улица
+              - surface: маленькая
+                base: маленький
+                reading: ма́ленькая
+                item: ru:word:маленький
+              - surface: но
+                base: но
+                reading: но
+                item: ru:word:но
+              - surface: красивая
+                base: красивый
+                reading: краси́вая
+                item: ru:word:красивый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: америка́нец
+              match: American
+              item: ru:word:американец
+            - term: англича́нин
+              match: Englishman
+              item: ru:word:англичанин
+            - term: не́мец
+              match: German
+              item: ru:word:немец
+            - term: францу́з
+              match: Frenchman
+              item: ru:word:француз
+            - term: испа́нец
+              match: Spaniard
+              item: ru:word:испанец
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: не́мка
+              match: German
+              item: ru:word:немка
+            - term: япо́нец
+              match: Japanese
+              item: ru:word:японец
+            - term: кита́ец
+              match: Chinese
+              item: ru:word:китаец
+            - term: украи́нец
+              match: Ukrainian
+              item: ru:word:украинец
+            - term: поля́к
+              match: Pole
+              item: ru:word:поляк
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: по́лька
+              match: Pole
+              item: ru:word:полька
+            - term: грек
+              match: Greek
+              item: ru:word:грек
+            - term: ара́б
+              match: Arab
+              item: ru:word:араб
+            - term: финн
+              match: Finn
+              item: ru:word:финн
+            - term: европе́ец
+              match: European
+              item: ru:word:европеец
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: граждани́н
+              match: citizen
+              item: ru:word:гражданин
+            - term: америка́нка
+              match: American
+              item: ru:word:американка
+            - term: иностра́нец
+              match: foreigner
+              item: ru:word:иностранец
+            - term: национа́льность
+              match: nationality
+              item: ru:word:национальность
+            - term: Аме́рика
+              match: America
+              item: ru:word:Америка
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: гражда́нка
+              match: citizen
+              item: ru:word:гражданка
+            - term: иностра́нка
+              match: foreigner
+              item: ru:word:иностранка
+            - term: США
+              match: the USA
+              item: ru:word:США
+            - term: Герма́ния
+              match: Germany
+              item: ru:word:Германия
+            - term: Фра́нция
+              match: France
+              item: ru:word:Франция
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: Ита́лия
+              match: Italy
+              item: ru:word:Италия
+            - term: Кита́й
+              match: China
+              item: ru:word:Китай
+            - term: говори́ть
+              match: to speak
+              item: ru:word:говорить
+            - term: понима́ть
+              match: to understand
+              item: ru:word:понимать
+            - term: знать
+              match: to know
+              item: ru:word:знать

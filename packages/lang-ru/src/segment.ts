@@ -131,8 +131,8 @@ interface Place {
   hasVerb: boolean;
   /** The clause has a не before its verb. */
   negated: boolean;
-  /** More words come after the next one, in the same clause. */
-  goesOn: boolean;
+  /** The clause ends in a noun and has no verb: это новое окно, but это окно новое. */
+  names: boolean;
   /** The sentence is a question. */
   asks: boolean;
 }
@@ -144,11 +144,13 @@ const RARE: ReadonlySet<string> = new Set([
   'о́на adjective',
   'по́мочь noun',
   'рад noun',
+  'сыр adjective',
+  'сыра́ adjective',
   'хлеба́ noun',
 ]);
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
-const RARE_BASES = words('деть чаять гот лёт ежели вона го кой часа оный');
+const RARE_BASES = words('деть чаять гот лёт лука ежели вона го кой часа оный');
 
 const TWO = words('два две три четыре полтора полторы');
 
@@ -186,7 +188,7 @@ function fit(reading: Reading, place: Place): number {
     if (is === 'prepositional') score -= 6;
     if (amount && is === 'genitive') {
       const singular = isNoun(reading) && reading.pos.includes('s');
-      score += (amount === 'two') === singular || !isNoun(reading) ? 5 : 1;
+      score += (amount === 'two') === singular || !isNoun(reading) ? 5 : 4;
     }
     if (is === 'nominative' && !hasVerb) score += 1;
     if (is === 'accusative' && hasVerb) score += 2;
@@ -230,8 +232,8 @@ function fit(reading: Reading, place: Place): number {
     if (tag === 'determiner') {
       const neuter =
         nounAt(after, (r) => formOf(r) === 'n') && (surface === 'это' || !isSmall(after!));
-      // Это яблоко. A sentence that ends there says what it is.
-      const whole = (starts && !place.goesOn) || /^чь?[яёеи]й?$/.test(before);
+      // Это яблоко, это новое окно: it says what a thing is.
+      const whole = (starts && place.names) || /^чь?[яёеи]й?$/.test(before);
       score += !neuter
         ? -6
         : whole && surface === 'это'
@@ -257,7 +259,7 @@ function join(a: Reading, b: Reading, { amount }: Place): number {
     else if (isDescribing(a) && isFinite(b)) score -= 0.5;
   }
   // Книга брата.
-  if (isNoun(a) && isNoun(b) && caseOf(b) === 'genitive') score += 1.5;
+  if (isNoun(a) && isNoun(b) && caseOf(b) === 'genitive') score += 3;
   const subject = caseOf(a) === 'nominative' && !isDescribing(a) && a.pos[0] !== 'number';
   if (subject && isFinite(b)) score += fitsSubject(a, b) ? 4 : -3;
   // Пришла весна: the verb first.
@@ -284,6 +286,11 @@ function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
       governed = GOVERNS.get(baseForm ?? '');
       break;
     }
+    // Нет мы́ла. But па́пы нет до́ма: he is not at home.
+    if (lower(token) === 'нет' && lower(tokens[i]!) !== 'дома') {
+      governed = ['genitive'];
+      break;
+    }
     const number = pos[0] === 'number' && !/^оди?н/.test(baseForm ?? '');
     if (!amount && (number || AMOUNTS.has(lower(token)))) {
       const digits = /^\d+$/.test(token.surface) ? token.surface : '';
@@ -298,6 +305,8 @@ function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
     if (tokens[k]!.pos[0] === 'verb') hasVerb = true;
     if (lower(tokens[k]) === 'не') negated = true;
   }
+  const rest: Reading[] = [];
+  for (let k = i + 1; isWord(tokens[k]); k++) rest.push(readingsOf(tokens[k]!)[0]!);
   return {
     small: isSmall(tokens[i]!),
     surface: lower(tokens[i]),
@@ -311,7 +320,7 @@ function placeOf(tokens: readonly AnalyzerToken[], i: number): Place {
     amount: governed && !['accusative'].some((c) => governed.includes(c)) ? undefined : amount,
     hasVerb,
     negated,
-    goesOn: isWord(tokens[i + 1]) && isWord(tokens[i + 2]),
+    names: rest.length > 0 && isNoun(rest.at(-1)!) && !rest.some(isFinite),
     asks: tokens.some((t) => t.surface.includes('?')),
   };
 }
@@ -388,6 +397,7 @@ const LEARNED_AS: Readonly<Record<string, string>> = {
   извините: 'извините',
   здравствуйте: 'здравствуйте',
   часы: 'часы',
+  разведённый: 'разведённый',
 };
 
 /**

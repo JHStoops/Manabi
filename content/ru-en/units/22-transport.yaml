@@ -1,0 +1,1120 @@
+# A1 unit 22. Plan: content/ru-en/plan/a1.md.
+key: ru-en:a1:transport
+section: ru-en:a1-2
+title: Getting around the city
+status: published
+lessons:
+  - key: ru-en:a1:transport:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:автобус
+      - ru:word:трамвай
+      - ru:word:троллейбус
+      - ru:word:такси
+      - ru:word:поезд
+      - ru:word:самолёт
+      - ru:word:автомобиль
+      - ru:word:велосипед
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: оди́н
+              match: one
+              item: ru:word:один
+            - term: два
+              match: two
+              item: ru:word:два
+            - term: три
+              match: three
+              item: ru:word:три
+            - term: четы́ре
+              match: four
+              item: ru:word:четыре
+            - term: пять
+              match: five
+              item: ru:word:пять
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: шестна́дцать
+              match: sixteen
+              item: ru:word:шестнадцать
+            - term: семна́дцать
+              match: seventeen
+              item: ru:word:семнадцать
+            - term: восемна́дцать
+              match: eighteen
+              item: ru:word:восемнадцать
+            - term: девятна́дцать
+              match: nineteen
+              item: ru:word:девятнадцать
+            - term: два́дцать
+              match: twenty
+              item: ru:word:двадцать
+  - key: ru-en:a1:transport:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:ходить
+      - ru:word:пешеход
+      - ru:word:пешеходный
+      - ru:word:подземный_переход
+      - ru:word:переход
+      - ru:word:светофор
+      - ru:word:мотоцикл
+      - ru:word:мост
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: шесть
+              match: six
+              item: ru:word:шесть
+            - term: семь
+              match: seven
+              item: ru:word:семь
+            - term: во́семь
+              match: eight
+              item: ru:word:восемь
+            - term: де́вять
+              match: nine
+              item: ru:word:девять
+            - term: де́сять
+              match: ten
+              item: ru:word:десять
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ноль
+              match: zero
+              item: ru:word:ноль
+            - term: число́
+              match: number
+              item: ru:word:число
+            - term: ско́лько
+              match: how much
+              item: ru:word:сколько
+            - term: оди́н
+              match: one
+              item: ru:word:один
+            - term: два
+              match: two
+              item: ru:word:два
+  - key: ru-en:a1:transport:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:билет
+      - ru:word:вход
+      - ru:word:выход
+      - ru:word:маршрутное_такси
+      - ru:word:эскалатор
+      - ru:word:транспорт
+      - ru:word:место
+      - ru:word:тротуар
+      - ru:word:медленный
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: оди́ннадцать
+              match: eleven
+              item: ru:word:одиннадцать
+            - term: двена́дцать
+              match: twelve
+              item: ru:word:двенадцать
+            - term: трина́дцать
+              match: thirteen
+              item: ru:word:тринадцать
+            - term: четы́рнадцать
+              match: fourteen
+              item: ru:word:четырнадцать
+            - term: пятна́дцать
+              match: fifteen
+              item: ru:word:пятнадцать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: но́мер
+              match: number
+              item: ru:word:номер
+            - term: оди́н
+              match: one
+              item: ru:word:один
+            - term: два
+              match: two
+              item: ru:word:два
+            - term: три
+              match: three
+              item: ru:word:три
+            - term: четы́ре
+              match: four
+              item: ru:word:четыре
+  - key: ru-en:a1:transport:na-avtobuse
+    type: grammar
+    title: By bus, by car
+    status: published
+    items:
+      - ru:grammar:na-avtobuse
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I am going home by bus.”?
+          options:
+            - text: Я е́ду домо́й на авто́бус.
+            - text: Я иду́ домо́й на авто́бусе.
+            - text: Я е́ду домо́й на авто́бусе.
+            - text: Я е́ду до́ма в авто́бус.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “We are going by train.”?
+          options:
+            - text: Мы е́дем на по́езде.
+            - text: Мы е́дем на по́езд.
+            - text: Мы е́дем по́езд.
+            - text: Мы идём на по́езде.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is going to work by car.”?
+          options:
+            - text: Она́ е́дет на рабо́те на маши́ну.
+            - text: Она́ е́дет на рабо́ту на маши́ну.
+            - text: Она́ идёт на рабо́те на маши́не.
+            - text: Она́ е́дет на рабо́ту на маши́не.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “They are going by subway.”?
+          options:
+            - text: Они́ е́дут на ме́тре.
+            - text: Они́ е́дут на метро́.
+            - text: Они́ иду́т на метро́.
+            - text: Они́ е́дут метро́.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мой брат е́дет в шко́лу на велосипе́де.” mean?
+          options:
+            - text: My brother has a bike at school.
+            - text: My brother is going to school by bus.
+            - text: My brother is going to school by bike.
+            - text: My brother is walking to school.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Тури́сты е́дут в центр на трамва́е.” mean?
+          options:
+            - text: The tourists are going downtown by streetcar.
+            - text: The tourists are waiting for the streetcar downtown.
+            - text: The tourist is going downtown by streetcar.
+            - text: The tourists are walking downtown.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Я е́ду ___ такси́.” Which word fits?
+          options:
+            - text: из
+            - text: и
+            - text: от
+            - text: на
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one goes in the air?
+          options:
+            - text: по́езд
+            - text: самолёт
+            - text: тролле́йбус
+            - text: авто́бус
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“е́хать на ___”: which form fits?'
+          options:
+            - text: мотоци́кл
+            - text: мотоци́кле
+            - text: мотоци́кла
+            - text: мотоци́клу
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What do you wait for at the edge of a street?
+          options:
+            - text: биле́т
+            - text: эскала́тор
+            - text: вход
+            - text: светофо́р
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I am going there by trolleybus.
+          before: 'Я е́ду туда́ на '
+          after: .
+          accept:
+            - text: тролле́йбусе
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We are going home by taxi.
+          before: 'Мы е́дем домо́й '
+          after: ' такси́.'
+          accept:
+            - text: на
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Are you going by car? (polite)
+          before: 'Вы '
+          after: ' на маши́не?'
+          accept:
+            - text: е́дете
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My father is going to the airport by train.
+          before: 'Мой оте́ц е́дет в аэропо́рт на '
+          after: .
+          accept:
+            - text: по́езде
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The boy rides a bicycle.
+          before: 'Ма́льчик '
+          after: ' на велосипе́де.'
+          accept:
+            - text: е́дет
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Where is the exit?
+          before: 'Где '
+          after: '?'
+          accept:
+            - text: вы́ход
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (by …)
+          word: автомоби́ль
+          accept:
+            - text: автомоби́ле
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (by …)
+          word: маши́на
+          accept:
+            - text: маши́не
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (by …)
+          word: самолёт
+          accept:
+            - text: самолёте
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Excuse me, where is the crossing here?
+          answer:
+            text: Извините, где здесь переход?
+            tiles:
+              - surface: извините
+                base: извините
+                reading: извини́те
+                item: ru:word:извините
+              - surface: где
+                base: где
+                reading: где
+                item: ru:word:где
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: переход
+                base: переход
+                reading: перехо́д
+                item: ru:word:переход
+          distractors:
+            - surface: туда
+              base: туда
+              reading: туда́
+              item: ru:word:туда
+            - surface: вход
+              base: вход
+              reading: вход
+              item: ru:word:вход
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 1
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: This is a very slow train.
+          answer:
+            text: Это очень медленный поезд.
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: очень
+                base: очень
+                reading: о́чень
+                item: ru:word:очень
+              - surface: медленный
+                base: медленный
+                reading: ме́дленный
+                item: ru:word:медленный
+              - surface: поезд
+                base: поезд
+                reading: по́езд
+                item: ru:word:поезд
+          distractors:
+            - surface: медленная
+              base: медленный
+              reading: ме́дленная
+              item: ru:word:медленный
+            - surface: эта
+              base: этот
+              reading: э́та
+              item: ru:word:этот
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My sister is going to the sea by plane.
+          answer:
+            text: Моя сестра едет на море на самолёте.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+              - surface: едет
+                base: ехать
+                reading: е́дет
+                item: ru:word:ехать
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: море
+                base: море
+                reading: мо́ре
+                item: ru:word:море
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: самолёте
+                base: самолёт
+                reading: самолёте
+                item: ru:word:самолёт
+          distractors:
+            - surface: самолёт
+              base: самолёт
+              reading: самолёт
+              item: ru:word:самолёт
+            - surface: идёт
+              base: идти
+              reading: идёт
+              item: ru:word:идти
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 5
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The entrance is here, and the exit is there.
+          answer:
+            text: Вход здесь, а выход там.
+            tiles:
+              - surface: вход
+                base: вход
+                reading: вход
+                item: ru:word:вход
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: а
+                base: а
+                reading: а
+                item: ru:word:а
+              - surface: выход
+                base: выход
+                reading: вы́ход
+                item: ru:word:выход
+              - surface: там
+                base: там
+                reading: там
+                item: ru:word:там
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+  - key: ru-en:a1:transport:khodit
+    type: grammar
+    title: 'I go there every day: ходи́ть'
+    status: published
+    items:
+      - ru:grammar:khodit
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to the pool every day. (on foot)”?
+          options:
+            - text: Я иду́ в бассе́йне ка́ждый день.
+            - text: Я ходю в бассе́йн ка́ждый день.
+            - text: Я хожу́ в бассе́йне ка́ждый день.
+            - text: Я хожу́ в бассе́йн ка́ждый день.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am on my way to the store. (on foot)”?
+          options:
+            - text: Я хожу́ в магази́н.
+            - text: Я иду́ в магази́не.
+            - text: Я иду́ в магази́н.
+            - text: Я идёт в магази́н.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “We often go to the movies.”?
+          options:
+            - text: Мы ча́сто идёт в кино́.
+            - text: Мы ча́сто хо́дим в кино́.
+            - text: Мы ча́сто хо́дят в кино́.
+            - text: Мы ча́сто хожу́ в кино́.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The child can walk already.”?
+          options:
+            - text: Ребёнок уже́ хо́дит.
+            - text: Ребёнок уже́ идёт.
+            - text: Ребёнок уже́ е́дет.
+            - text: Ребёнок уже́ хо́дят.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Он никогда́ не хо́дит в теа́тр.” mean?
+          options:
+            - text: He never goes to the theater.
+            - text: He is not going to the theater now.
+            - text: He often goes to the theater.
+            - text: He doesn't like the theater.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Трамва́и но́чью не хо́дят.” mean?
+          options:
+            - text: The streetcars are not here at night.
+            - text: The streetcars do not run at night.
+            - text: There are streetcars at night.
+            - text: The streetcars are slow at night.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which verb goes with “ка́ждый день”?
+          options:
+            - text: идти́
+            - text: ходи́ть
+            - text: Both
+            - text: Neither
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Сейча́с я ___ домо́й.” Which word fits?
+          options:
+            - text: хожу́
+            - text: хо́дит
+            - text: иду́
+            - text: идёт
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which form goes with “я”?
+          options:
+            - text: хо́дю
+            - text: хожу́
+            - text: хо́дит
+            - text: хоже́т
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is about a habit?
+          options:
+            - text: Я хожу́ в парк.
+            - text: Я иду́ в парк.
+            - text: Я е́ду в парк.
+            - text: Я в па́рке.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I often go to the library.
+          before: 'Я ча́сто '
+          after: ' в библиоте́ку.'
+          accept:
+            - text: хожу́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Do you go to the market every Sunday? (to a friend)
+          before: 'Ты '
+          after: ' на ры́нок ка́ждое воскресе́нье?'
+          accept:
+            - text: хо́дишь
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: My children go to school.
+          before: 'Мои́ де́ти '
+          after: ' в шко́лу.'
+          accept:
+            - text: хо́дят
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is walking to the park now.
+          before: 'Сейча́с она́ '
+          after: ' в парк.'
+          accept:
+            - text: идёт
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We sometimes go to the café.
+          before: 'Мы иногда́ '
+          after: ' в кафе́.'
+          accept:
+            - text: хо́дим
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Do you often go there? (polite)
+          before: 'Вы ча́сто '
+          after: ' туда́?'
+          accept:
+            - text: хо́дите
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: я
+          word: ходи́ть
+          accept:
+            - text: хожу́
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: они́
+          word: ходи́ть
+          accept:
+            - text: хо́дят
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: он
+          word: ходи́ть
+          accept:
+            - text: хо́дит
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Every Friday we go to the theater.
+          answer:
+            text: Каждую пятницу мы ходим в театр.
+            tiles:
+              - surface: каждую
+                base: каждый
+                reading: ка́ждую
+                item: ru:word:каждый
+              - surface: пятницу
+                base: пятница
+                reading: пя́тницу
+                item: ru:word:пятница
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: ходим
+                base: ходить
+                reading: хо́дим
+                item: ru:word:ходить
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: театр
+                base: театр
+                reading: теа́тр
+                item: ru:word:театр
+          distractors:
+            - surface: театре
+              base: театр
+              reading: теа́тре
+              item: ru:word:театр
+            - surface: идём
+              base: идти
+              reading: идём
+              item: ru:word:идти
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I never go there.
+          answer:
+            text: Я никогда не хожу туда.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: никогда
+                base: никогда
+                reading: никогда́
+                item: ru:word:никогда
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: хожу
+                base: ходить
+                reading: хожу́
+                item: ru:word:ходить
+              - surface: туда
+                base: туда
+                reading: туда́
+                item: ru:word:туда
+          distractors:
+            - surface: там
+              base: там
+              reading: там
+              item: ru:word:там
+            - surface: иду
+              base: идти
+              reading: иду́
+              item: ru:word:идти
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+            - - 0
+              - 4
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The buses run often.
+          answer:
+            text: Автобусы ходят часто.
+            tiles:
+              - surface: автобусы
+                base: автобус
+                reading: авто́бусы
+                item: ru:word:автобус
+              - surface: ходят
+                base: ходить
+                reading: хо́дят
+                item: ru:word:ходить
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+          distractors:
+            - surface: автобус
+              base: автобус
+              reading: авто́бус
+              item: ru:word:автобус
+            - surface: ходит
+              base: ходить
+              reading: хо́дит
+              item: ru:word:ходить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 0
+              - 2
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Grandpa sometimes goes to the forest.
+          answer:
+            text: Дедушка иногда ходит в лес.
+            tiles:
+              - surface: дедушка
+                base: дедушка
+                reading: де́душка
+                item: ru:word:дедушка
+              - surface: иногда
+                base: иногда
+                reading: иногда́
+                item: ru:word:иногда
+              - surface: ходит
+                base: ходить
+                reading: хо́дит
+                item: ru:word:ходить
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: лес
+                base: лес
+                reading: лес
+                item: ru:word:лес
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+  - key: ru-en:a1:transport:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a1:transport:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to work every day, and now I'm going home.
+            (on foot)”?
+          options:
+            - text: Я ка́ждый день хожу́ на рабо́ту, а сейча́с иду́ домо́й.
+            - text: Я ка́ждый день иду́ на рабо́ту, а сейча́с хожу́ домо́й.
+            - text: Я ка́ждый день хожу́ на рабо́те, а сейча́с иду́ до́ма.
+            - text: Я ка́ждый день хо́дит на рабо́ту, а сейча́с идёт домо́й.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which one is only for people on foot?
+          options:
+            - text: по́езд
+            - text: эскала́тор
+            - text: самолёт
+            - text: тротуа́р
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you buy before you get on a train?
+          options:
+            - text: биле́т
+            - text: мост
+            - text: ме́сто
+            - text: перехо́д
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Э́то не вход, а вы́ход.” mean?
+          options:
+            - text: This is the entrance and the exit.
+            - text: This is not the exit but the entrance.
+            - text: There is no exit here.
+            - text: This is not the entrance but the exit.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whose seat is this?
+          before: 'Чьё э́то '
+          after: '?'
+          accept:
+            - text: ме́сто
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We are going by minibus.
+          before: 'Мы е́дем на маршру́тном '
+          after: .
+          accept:
+            - text: такси́
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I am going to the sea by car.
+          before: 'Я е́ду на мо́ре на '
+          after: .
+          accept:
+            - text: маши́не
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The bridge is old.
+          before: ''
+          after: ' ста́рый.'
+          accept:
+            - text: Мост
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The pedestrian is waiting at the crossing.
+          answer:
+            text: Пешеход ждёт на переходе.
+            tiles:
+              - surface: пешеход
+                base: пешеход
+                reading: пешехо́д
+                item: ru:word:пешеход
+              - surface: ждёт
+                base: ждать
+                reading: ждёт
+                item: ru:word:ждать
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: переходе
+                base: переход
+                reading: перехо́де
+                item: ru:word:переход
+          distractors:
+            - surface: ждут
+              base: ждать
+              reading: ждут
+              item: ru:word:ждать
+            - surface: мост
+              base: мост
+              reading: мост
+              item: ru:word:мост
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The bus goes downtown.
+          answer:
+            text: Автобус идёт в центр.
+            tiles:
+              - surface: автобус
+                base: автобус
+                reading: авто́бус
+                item: ru:word:автобус
+              - surface: идёт
+                base: идти
+                reading: идёт
+                item: ru:word:идти
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: центр
+                base: центр
+                reading: центр
+                item: ru:word:центр
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: идти́
+              match: to go
+              item: ru:word:идти
+            - term: куда́
+              match: where to
+              item: ru:word:куда
+            - term: туда́
+              match: there
+              item: ru:word:туда
+            - term: сюда́
+              match: here
+              item: ru:word:сюда
+            - term: рабо́та
+              match: work
+              item: ru:word:работа
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: е́хать
+              match: to go
+              item: ru:word:ехать
+            - term: мо́ре
+              match: sea
+              item: ru:word:море
+            - term: вокза́л
+              match: train station
+              item: ru:word:вокзал
+            - term: аэропо́рт
+              match: airport
+              item: ru:word:аэропорт
+            - term: ры́нок
+              match: market
+              item: ru:word:рынок
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: музе́й
+              match: museum
+              item: ru:word:музей
+            - term: кафе́
+              match: café
+              item: ru:word:кафе
+            - term: суперма́ркет
+              match: supermarket
+              item: ru:word:супермаркет
+            - term: кинотеа́тр
+              match: movie theater
+              item: ru:word:кинотеатр
+            - term: лес
+              match: forest
+              item: ru:word:лес
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: гора́
+              match: mountain
+              item: ru:word:гора
+            - term: напра́во
+              match: to the right
+              item: ru:word:направо
+            - term: нале́во
+              match: to the left
+              item: ru:word:налево
+            - term: пря́мо
+              match: straight ahead
+              item: ru:word:прямо
+            - term: далеко́
+              match: far
+              item: ru:word:далеко
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: бли́зко
+              match: close
+              item: ru:word:близко
+            - term: ста́нция
+              match: station
+              item: ru:word:станция
+            - term: остано́вка
+              match: stop
+              item: ru:word:остановка
+            - term: встава́ть
+              match: to get up
+              item: ru:word:вставать
+            - term: за́втракать
+              match: to have breakfast
+              item: ru:word:завтракать
