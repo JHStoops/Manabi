@@ -1,0 +1,1102 @@
+# A2 unit 57. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:weather-2
+section: ru-en:a2-1
+title: What is the weather
+status: published
+lessons:
+  - key: ru-en:a2:weather-2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:температура
+      - ru:word:градус
+      - ru:word:мороз
+      - ru:word:ветер
+      - ru:word:облако
+      - ru:word:гроза
+      - ru:word:жара
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ку́хонный
+              match: kitchen
+              item: ru:word:кухонный
+            - term: по́вар
+              match: cook
+              item: ru:word:повар
+            - term: вари́ть
+              match: to cook
+              item: ru:word:варить
+            - term: жа́рить
+              match: to fry
+              item: ru:word:жарить
+            - term: ре́зать
+              match: to cut
+              item: ru:word:резать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: жа́реный
+              match: fried
+              item: ru:word:жареный
+            - term: съесть
+              match: to eat
+              item: ru:word:съесть
+            - term: нали́ть
+              match: to pour
+              item: ru:word:налить
+            - term: кусо́к
+              match: piece
+              item: ru:word:кусок
+            - term: кофева́рка
+              match: coffeemaker
+              item: ru:word:кофеварка
+  - key: ru-en:a2:weather-2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:жаркий
+      - ru:word:сухой
+      - ru:word:мокрый
+      - ru:word:лёд
+      - ru:word:луна
+      - ru:word:небо
+      - ru:word:звезда
+      - ru:word:воздух
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сковорода́
+              match: frying pan
+              item: ru:word:сковорода
+            - term: кастрю́ля
+              match: saucepan
+              item: ru:word:кастрюля
+            - term: кры́шка
+              match: cover
+              item: ru:word:крышка
+            - term: соли́ть
+              match: to salt
+              item: ru:word:солить
+            - term: про́бовать
+              match: to try
+              item: ru:word:пробовать
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: налива́ть
+              match: to pour
+              item: ru:word:наливать
+            - term: кусо́чек
+              match: piece
+              item: ru:word:кусочек
+            - term: гриль
+              match: grill
+              item: ru:word:гриль
+            - term: ку́хонный
+              match: kitchen
+              item: ru:word:кухонный
+            - term: по́вар
+              match: cook
+              item: ru:word:повар
+  - key: ru-en:a2:weather-2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:рассвет
+      - ru:word:летний
+      - ru:word:зимний
+      - ru:word:осенний
+      - ru:word:весенний
+      - ru:word:ясно
+      - ru:word:замёрзнуть
+      - ru:word:замерзать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: попро́бовать
+              match: to try
+              item: ru:word:попробовать
+            - term: вкус
+              match: taste
+              item: ru:word:вкус
+            - term: за́пах
+              match: smell
+              item: ru:word:запах
+            - term: горячо́
+              match: hot
+              item: ru:word:горячо
+            - term: све́жий
+              match: fresh
+              item: ru:word:свежий
+  - key: ru-en:a2:weather-2:impersonal-past-future
+    type: grammar
+    title: It was cold, it will be hot
+    status: published
+    items:
+      - ru:grammar:impersonal-past-future
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “It was hot yesterday.”?
+          options:
+            - text: Вчера́ был жа́рко.
+            - text: Вчера́ бы́ло жа́рко.
+            - text: Вчера́ была́ жа́рко.
+            - text: Вчера́ бу́дет жа́рко.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It will be warm tomorrow.”?
+          options:
+            - text: За́втра бу́дут тепло́.
+            - text: За́втра бы́ло тепло́.
+            - text: За́втра бу́дет тёплый.
+            - text: За́втра бу́дет тепло́.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I was cold.”?
+          options:
+            - text: Я был хо́лодно.
+            - text: Мне был хо́лодно.
+            - text: Меня́ бы́ло хо́лодно.
+            - text: Мне бы́ло хо́лодно.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “There was a thunderstorm at night.”?
+          options:
+            - text: Но́чью бы́ло гроза́.
+            - text: Но́чью была́ гроза́.
+            - text: Но́чью был гроза́.
+            - text: Но́чью бу́дет гроза́.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “За́втра бу́дет я́сно, но хо́лодно.” mean?
+          options:
+            - text: Yesterday it was clear but cold.
+            - text: Today it is clear and not cold.
+            - text: Tomorrow it will be clear but cold.
+            - text: It will be clear tomorrow that it is cold.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “На́до бы́ло взять зонт.” mean?
+          options:
+            - text: We have to take an umbrella.
+            - text: We took an umbrella.
+            - text: We should have taken an umbrella.
+            - text: We'll have to take an umbrella.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Вчера́ ___ большо́й моро́з.” Which form fits?
+          options:
+            - text: бы́ло
+            - text: была́
+            - text: был
+            - text: бу́дет
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Ле́том здесь ___ жа́рко.” (every summer until now) Which form fits?
+          options:
+            - text: был
+            - text: была́
+            - text: бы́ли
+            - text: бы́ло
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “___ бы́ло жа́рко в пальто́.” (Anna) Which form fits?
+          options:
+            - text: А́нна
+            - text: А́нну
+            - text: А́нной
+            - text: А́нне
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Сего́дня хо́лодно.” How do you say this for tomorrow?
+          options:
+            - text: За́втра бы́ло хо́лодно.
+            - text: За́втра бу́дет хо́лодно.
+            - text: За́втра холо́дный.
+            - text: За́втра бу́дут хо́лодно.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: It was dark in the room.
+          before: 'В ко́мнате '
+          after: ' темно́.'
+          accept:
+            - text: бы́ло
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It will be cold in the evening.
+          before: 'Ве́чером '
+          after: ' хо́лодно.'
+          accept:
+            - text: бу́дет
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The children were hot.
+          before: ''
+          after: ' бы́ло жа́рко.'
+          accept:
+            - text: Де́тям
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: There was a wind in the morning.
+          before: 'У́тром '
+          after: ' ве́тер.'
+          accept:
+            - text: был
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There will be a frost at night.
+          before: 'Но́чью '
+          after: ' моро́з.'
+          accept:
+            - text: бу́дет
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was very interesting.
+          before: 'Бы́ло о́чень '
+          after: .
+          accept:
+            - text: интере́сно
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: '(вчера́: жа́рко)'
+          word: быть
+          accept:
+            - text: бы́ло
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(за́втра: гроза́)'
+          word: быть
+          accept:
+            - text: бу́дет
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: '(вчера́: гроза́)'
+          word: быть
+          accept:
+            - text: была́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Last winter it was not cold.
+          answer:
+            text: Прошлой зимой было не холодно.
+            tiles:
+              - surface: прошлой
+                base: прошлый
+                reading: про́шлой
+                item: ru:word:прошлый
+              - surface: зимой
+                base: зима
+                reading: зимо́й
+                item: ru:word:зима
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: холодно
+                base: холодно
+                reading: хо́лодно
+                item: ru:word:холодно
+          distractors:
+            - surface: была
+              base: быть
+              reading: была́
+              item: ru:word:быть
+            - surface: холодная
+              base: холодный
+              reading: холо́дная
+              item: ru:word:холодный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It will be hot in the city in summer.
+          answer:
+            text: Летом в городе будет жарко.
+            tiles:
+              - surface: летом
+                base: летом
+                reading: ле́том
+                item: ru:word:летом
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: городе
+                base: город
+                reading: го́роде
+                item: ru:word:город
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: жарко
+                base: жарко
+                reading: жа́рко
+                item: ru:word:жарко
+          distractors:
+            - surface: был
+              base: быть
+              reading: был
+              item: ru:word:быть
+            - surface: жаркий
+              base: жаркий
+              reading: жа́ркий
+              item: ru:word:жаркий
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I was warm in the new coat.
+          answer:
+            text: Мне было тепло в новом пальто.
+            tiles:
+              - surface: мне
+                base: я
+                reading: мне
+                item: ru:word:я
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: тепло
+                base: тепло
+                reading: тепло́
+                item: ru:word:тепло
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: новом
+                base: новый
+                reading: но́вом
+                item: ru:word:новый
+              - surface: пальто
+                base: пальто
+                reading: пальто́
+                item: ru:word:пальто
+          distractors:
+            - surface: тёплый
+              base: тёплый
+              reading: тёплый
+              item: ru:word:тёплый
+            - surface: я
+              base: я
+              reading: я
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There was a wind yesterday.
+          answer:
+            text: Вчера был ветер.
+            tiles:
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: был
+                base: быть
+                reading: был
+                item: ru:word:быть
+              - surface: ветер
+                base: ветер
+                reading: ве́тер
+                item: ru:word:ветер
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 1
+              - 0
+              - 2
+            - - 2
+              - 1
+              - 0
+  - key: ru-en:a2:weather-2:nominative-ordinals-date
+    type: grammar
+    title: What is the date today?
+    status: published
+    items:
+      - ru:grammar:nominative-ordinals-date
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “What is the date today?”?
+          options:
+            - text: Како́й сего́дня число́?
+            - text: Како́е сего́дня число́?
+            - text: Кака́я сего́дня день?
+            - text: Како́го сего́дня чи́сла?
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Today is the first of May.”?
+          options:
+            - text: Сего́дня пе́рвый май.
+            - text: Сего́дня пе́рвого ма́я.
+            - text: Сего́дня пе́рвое ма́я.
+            - text: Сего́дня оди́н ма́я.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “On the first of January it was cold.”?
+          options:
+            - text: Пе́рвое янва́рь бы́ло хо́лодно.
+            - text: В пе́рвое января́ был хо́лодно.
+            - text: Пе́рвого января́ бы́ло хо́лодно.
+            - text: Пе́рвый янва́рь бы́ло хо́лодно.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Tomorrow is the third of July.”?
+          options:
+            - text: За́втра тре́тий ию́ль.
+            - text: За́втра тре́тье ию́ля.
+            - text: За́втра тре́тьего ию́ль.
+            - text: За́втра три ию́ля.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Како́го числа́ вы уезжа́ете?” mean?
+          options:
+            - text: What is the date today?
+            - text: Which year are you leaving?
+            - text: On which date are you leaving?
+            - text: On which day did you leave?
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Второ́го ию́ня была́ гроза́.” mean?
+          options:
+            - text: On June 2 there was a thunderstorm.
+            - text: On June 3 there was a thunderstorm.
+            - text: There were two thunderstorms in June.
+            - text: On June 2 there will be a thunderstorm.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Сего́дня ___ ма́рта.” (2) Which form fits?
+          options:
+            - text: второ́й
+            - text: второ́е
+            - text: второ́го
+            - text: два
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Мой день рожде́ния ___ ма́рта.” (on the 2nd) Which form fits?
+          options:
+            - text: второ́е
+            - text: второ́го
+            - text: второ́й
+            - text: второ́му
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Why is it “пе́рвое” and not “пе́рвый”?
+          options:
+            - text: because of “число́”
+            - text: because of “ма́я”
+            - text: because of “день”
+            - text: because of “сего́дня”
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which case is “ма́я” in “пе́рвое ма́я”?
+          options:
+            - text: nominative
+            - text: genitive
+            - text: dative
+            - text: instrumental
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Today is the second of April.
+          before: 'Сего́дня '
+          after: ' апре́ля.'
+          accept:
+            - text: второ́е
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I'm leaving on the first of August.
+          before: 'Я уезжа́ю '
+          after: ' а́вгуста.'
+          accept:
+            - text: пе́рвого
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Yesterday was the third of December.
+          before: 'Вчера́ бы́ло '
+          after: ' декабря́.'
+          accept:
+            - text: тре́тье
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: What is the date tomorrow?
+          before: 'Како́е за́втра '
+          after: '?'
+          accept:
+            - text: число́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: On the third of March there was a wind.
+          before: ''
+          after: ' ма́рта был ве́тер.'
+          accept:
+            - text: Тре́тьего
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Today is June first.
+          before: 'Сего́дня пе́рвое '
+          after: .
+          accept:
+            - text: ию́ня
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: '(Сего́дня … ма́я: 1)'
+          word: пе́рвый
+          accept:
+            - text: пе́рвое
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(Он прие́хал … ма́я: 2)'
+          word: второ́й
+          accept:
+            - text: второ́го
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (пе́рвое …)
+          word: сентя́брь
+          accept:
+            - text: сентября́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: On the first of September the children go to school.
+          answer:
+            text: Первого сентября дети идут в школу.
+            tiles:
+              - surface: первого
+                base: первый
+                reading: пе́рвого
+                item: ru:word:первый
+              - surface: сентября
+                base: сентябрь
+                reading: сентября́
+                item: ru:word:сентябрь
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: идут
+                base: идти
+                reading: иду́т
+                item: ru:word:идти
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: школу
+                base: школа
+                reading: шко́лу
+                item: ru:word:школа
+          distractors:
+            - surface: первое
+              base: первый
+              reading: пе́рвое
+              item: ru:word:первый
+            - surface: сентябрь
+              base: сентябрь
+              reading: сентя́брь
+              item: ru:word:сентябрь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Yesterday was the first of April.
+          answer:
+            text: Вчера было первое апреля.
+            tiles:
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: первое
+                base: первый
+                reading: пе́рвое
+                item: ru:word:первый
+              - surface: апреля
+                base: апрель
+                reading: апре́ля
+                item: ru:word:апрель
+          distractors:
+            - surface: был
+              base: быть
+              reading: был
+              item: ru:word:быть
+            - surface: первого
+              base: первый
+              reading: пе́рвого
+              item: ru:word:первый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: On the second of February it was cold.
+          answer:
+            text: Второго февраля было холодно.
+            tiles:
+              - surface: второго
+                base: второй
+                reading: второ́го
+                item: ru:word:второй
+              - surface: февраля
+                base: февраль
+                reading: февраля́
+                item: ru:word:февраль
+              - surface: было
+                base: быть
+                reading: бы́ло
+                item: ru:word:быть
+              - surface: холодно
+                base: холодно
+                reading: хо́лодно
+                item: ru:word:холодно
+          distractors:
+            - surface: второе
+              base: второй
+              reading: второ́е
+              item: ru:word:второй
+            - surface: холодный
+              base: холодный
+              reading: холо́дный
+              item: ru:word:холодный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: On January 1 we got up late.
+          answer:
+            text: Первого января мы встали поздно.
+            tiles:
+              - surface: первого
+                base: первый
+                reading: пе́рвого
+                item: ru:word:первый
+              - surface: января
+                base: январь
+                reading: января́
+                item: ru:word:январь
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: встали
+                base: встать
+                reading: вста́ли
+                item: ru:word:встать
+              - surface: поздно
+                base: поздно
+                reading: по́здно
+                item: ru:word:поздно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+  - key: ru-en:a2:weather-2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:weather-2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The sky is blue, the clouds are white.”?
+          options:
+            - text: Не́бо си́нее, облака́ бе́лые.
+            - text: Не́бо си́ний, облака́ бе́лые.
+            - text: Не́бо си́нее, облака́ бе́лое.
+            - text: Не́бо си́няя, о́блако бе́лые.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you see in the sky at night?
+          options:
+            - text: рассве́т
+            - text: звёзды
+            - text: моро́з
+            - text: гра́дусы
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Water at minus ten turns into…
+          options:
+            - text: о́блако
+            - text: ве́тер
+            - text: лёд
+            - text: во́здух
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: '“рассве́т” is a time of day: it begins…'
+          options:
+            - text: at noon
+            - text: early in the morning
+            - text: in the evening
+            - text: at midnight
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Температу́ра — де́сять гра́дусов.” mean?
+          options:
+            - text: It is ten o'clock.
+            - text: The temperature is ten degrees.
+            - text: The temperature was ten degrees yesterday.
+            - text: It is minus twenty degrees.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I froze at the bus stop. (a man)
+          before: 'Я '
+          after: ' на остано́вке.'
+          accept:
+            - text: замёрз
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My shoes are wet.
+          before: 'Моя́ о́бувь '
+          after: .
+          accept:
+            - text: мо́края
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Autumn days are short.
+          before: ''
+          after: ' дни коро́ткие.'
+          accept:
+            - text: Осе́нние
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I love frost and snow.
+          answer:
+            text: Я люблю мороз и снег.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: люблю
+                base: любить
+                reading: люблю́
+                item: ru:word:любить
+              - surface: мороз
+                base: мороз
+                reading: моро́з
+                item: ru:word:мороз
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: снег
+                base: снег
+                reading: снег
+                item: ru:word:снег
+          distractors:
+            - surface: морозом
+              base: мороз
+              reading: моро́зом
+              item: ru:word:мороз
+            - surface: снега
+              base: снег
+              reading: снега́
+              item: ru:word:снег
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Tomorrow it will be hot and dry.
+          answer:
+            text: Завтра будет жарко и сухо.
+            tiles:
+              - surface: завтра
+                base: завтра
+                reading: за́втра
+                item: ru:word:завтра
+              - surface: будет
+                base: быть
+                reading: бу́дет
+                item: ru:word:быть
+              - surface: жарко
+                base: жарко
+                reading: жа́рко
+                item: ru:word:жарко
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: сухо
+                base: сухой
+                reading: су́хо
+                item: ru:word:сухой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 3
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: носи́ть
+              match: to wear
+              item: ru:word:носить
+            - term: наде́ть
+              match: to put on
+              item: ru:word:надеть
+            - term: костю́м
+              match: suit
+              item: ru:word:костюм
+            - term: штаны́
+              match: trousers
+              item: ru:word:штаны
+            - term: шо́рты
+              match: shorts
+              item: ru:word:шорты
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: надева́ть
+              match: to put on
+              item: ru:word:надевать
+            - term: шарф
+              match: scarf
+              item: ru:word:шарф
+            - term: футбо́лка
+              match: T-shirt
+              item: ru:word:футболка
+            - term: ма́йка
+              match: vest
+              item: ru:word:майка
+            - term: колго́тки
+              match: pantyhose
+              item: ru:word:колготки
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кроссо́вки
+              match: trainers
+              item: ru:word:кроссовки
+            - term: та́почки
+              match: slippers
+              item: ru:word:тапочки
+            - term: купа́льник
+              match: swimsuit
+              item: ru:word:купальник
+            - term: дже́мпер
+              match: jumper
+              item: ru:word:джемпер
+            - term: хала́т
+              match: dressing gown
+              item: ru:word:халат
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ночна́я руба́шка
+              match: nightshirt
+              item: ru:word:ночная_рубашка
+            - term: по́яс
+              match: belt
+              item: ru:word:пояс
+            - term: кольцо́
+              match: ring
+              item: ru:word:кольцо
+            - term: разме́р
+              match: size
+              item: ru:word:размер
+            - term: у́зкий
+              match: narrow
+              item: ru:word:узкий
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мо́да
+              match: fashion
+              item: ru:word:мода
+            - term: мо́дный
+              match: fashionable
+              item: ru:word:модный
+            - term: шерсть
+              match: wool
+              item: ru:word:шерсть
+            - term: зонт
+              match: umbrella
+              item: ru:word:зонт
+            - term: де́лать поку́пки
+              match: to go shopping
+              item: ru:word:делать_покупки

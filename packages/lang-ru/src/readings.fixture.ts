@@ -1,5 +1,6 @@
 /** Words of the test sentences as packages/importers/data/wiktionary-ru/forms.tsv.gz reads them. */
 export const READINGS: Readonly<Record<string, string>> = {
+  апреля: 'noun genitive s m inanimate/апрель/апре́ля',
   брата: 'noun accusative s m animate/брат/бра́та|noun genitive s m animate/брат/бра́та',
   были: 'verb past p imperfective/быть/бы́ли|noun nominative p f inanimate/быль/бы́ли|noun accusative p f inanimate/быль/бы́ли|noun genitive s f inanimate/быль/бы́ли|noun prepositional s f inanimate/быль/бы́ли|noun dative s f inanimate/быль/бы́ли',
   было: 'verb past n imperfective/быть/бы́ло|particle/было/бы́ло',
@@ -8,11 +9,16 @@ export const READINGS: Readonly<Record<string, string>> = {
   вечера:
     'noun nominative p m inanimate/вечер/вечера́|noun accusative p m inanimate/вечер/вечера́|noun genitive s m inanimate/вечер/ве́чера',
   вижу: 'verb present 1s imperfective/видеть/ви́жу',
+  воды: 'noun nominative p f inanimate/вода/во́ды|noun accusative p f inanimate/вода/во́ды|noun genitive s f inanimate/вода/воды́',
   все: 'pronoun nominative p/все/|pronoun/всё/всё|determiner nominative n/весь/всё|determiner nominative p/весь/|determiner/все/|determiner accusative n/весь/всё|determiner accusative p/весь/|adverb/все/|adverb/всё/всё|adjective/все/|adjective/всё/всё|interjection/все/|interjection/всё/всё',
+  второе:
+    'adjective nominative n/второй/второ́е|adjective accusative n/второй/второ́е|noun nominative s n inanimate/второе/второ́е|noun accusative s n inanimate/второе/второ́е|adjective/второе/второ́е',
   вы: 'pronoun nominative/вы/|pronoun nominative p/Вы/',
   где: 'conjunction/где/|adverb/где/',
   говорит: 'verb present 3s imperfective/говорить/говори́т',
   году: 'noun dative s m inanimate/год/го́ду|noun locative s m inanimate/год/году́|noun partitive s m inanimate/год/го́ду',
+  горячей:
+    'adjective comparative/горячий/горяче́й|adjective genitive f/горячий/горя́чей|adjective prepositional f/горячий/горя́чей|adjective dative f/горячий/горя́чей|adjective instrumental f/горячий/горя́чей|adverb comparative/горячо/горяче́й',
   два: 'number nominative m/два/|number accusative m/два/',
   две: 'number nominative f/два/|number accusative f/два/',
   двух: 'number accusative/два/|number genitive/два/|number prepositional/два/',
@@ -77,6 +83,7 @@ export const READINGS: Readonly<Record<string, string>> = {
   рад: 'noun nominative s m inanimate/рад/|noun accusative s m inanimate/рад/|noun genitive p m inanimate/рад/|adjective nominative m/рад/|adjective short m/рад/|noun genitive p f inanimate/рада/',
   с: 'preposition/с/',
   саду: 'noun dative s m inanimate/сад/са́ду|noun locative s m inanimate/сад/саду́',
+  сегодня: 'adverb/сегодня/сего́дня|noun nominative s n inanimate/сегодня/сего́дня',
   семь: 'number nominative/семь/|number accusative/семь/',
   сестры: 'noun nominative p f animate/сестра/сёстры|noun genitive s f animate/сестра/сестры́',
   сколько:
@@ -107,11 +114,13 @@ export const READINGS: Readonly<Record<string, string>> = {
   часа: 'noun genitive s m inanimate/час/ча́са|noun paucal s m inanimate/час/часа́|noun nominative s m inanimate/часа/часа́',
   часов: 'noun genitive p m inanimate/час/часо́в|noun genitive p m inanimate/часы/часо́в',
   часы: 'noun nominative p m inanimate/час/часы́|noun nominative p m inanimate/часы/часы́|noun accusative p m inanimate/час/часы́|noun accusative p m inanimate/часы/часы́',
+  чашка: 'noun nominative s f inanimate/чашка/ча́шка',
   человек: 'noun nominative s m animate/человек/челове́к|noun genitive p m animate/человек/челове́к',
   через:
     'preposition/через/че́рез|noun nominative s m inanimate/через/че́рез|noun accusative s m inanimate/через/че́рез',
   четыре: 'number nominative/четыре/четы́ре|number accusative/четыре/четы́ре',
   читать: 'verb infinitive imperfective/читать/чита́ть',
+  что: 'pronoun nominative/что/|pronoun accusative/что/',
   это: 'pronoun/это/э́то|determiner nominative n/этот/э́то|determiner accusative n/этот/э́то|particle/это/э́то|interjection/это/э́то',
   этом: 'determiner prepositional m/этот/э́том|determiner prepositional n/этот/э́том',
   этот: 'determiner nominative m/этот/э́тот|determiner accusative m/этот/э́тот',

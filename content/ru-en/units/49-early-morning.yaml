@@ -1,0 +1,1122 @@
+# A2 unit 49. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:early-morning
+section: ru-en:a2-1
+title: Early and late
+status: published
+lessons:
+  - key: ru-en:a2:early-morning:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:рано
+      - ru:word:поздно
+      - ru:word:обычно
+      - ru:word:утренний
+      - ru:word:просыпаться
+      - ru:word:проснуться
+      - ru:word:будить
+      - ru:word:разбудить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: почему́
+              match: why
+              item: ru:word:почему
+            - term: потому́ что
+              match: because
+              item: ru:word:потому_что
+            - term: поэ́тому
+              match: so
+              item: ru:word:поэтому
+            - term: е́сли
+              match: if
+              item: ru:word:если
+            - term: наприме́р
+              match: for example
+              item: ru:word:например
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ошиби́ться
+              match: to make a mistake
+              item: ru:word:ошибиться
+            - term: лома́ть
+              match: to break
+              item: ru:word:ломать
+            - term: ворова́ть
+              match: to steal
+              item: ru:word:воровать
+            - term: шу́тка
+              match: joke
+              item: ru:word:шутка
+            - term: нехорошо́
+              match: not good
+              item: ru:word:нехорошо
+  - key: ru-en:a2:early-morning:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:ложиться
+      - ru:word:лечь
+      - ru:word:устать
+      - ru:word:уставать
+      - ru:word:сонный
+      - ru:word:привычка
+      - ru:word:вовремя
+      - ru:word:пора
+      - ru:word:проспать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: означа́ть
+              match: to mean
+              item: ru:word:означать
+            - term: ве́рно
+              match: correctly
+              item: ru:word:верно
+            - term: то
+              match: that
+              item: ru:word:то
+            - term: ничего́
+              match: nothing
+              item: ru:word:ничего
+            - term: никто́
+              match: nobody
+              item: ru:word:никто
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: печь
+              match: to bake
+              item: ru:word:печь
+            - term: ко́жа
+              match: skin
+              item: ru:word:кожа
+            - term: почему́
+              match: why
+              item: ru:word:почему
+            - term: потому́ что
+              match: because
+              item: ru:word:потому_что
+            - term: поэ́тому
+              match: so
+              item: ru:word:поэтому
+  - key: ru-en:a2:early-morning:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:опаздывать
+      - ru:word:опоздать
+      - ru:word:опоздание
+      - ru:word:торопиться
+      - ru:word:позже
+      - ru:word:раньше
+      - ru:word:привыкнуть
+      - ru:word:привыкать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: зна́чить
+              match: to mean
+              item: ru:word:значить
+            - term: опя́ть
+              match: again
+              item: ru:word:опять
+            - term: внима́ние
+              match: attention
+              item: ru:word:внимание
+            - term: ошиба́ться
+              match: to make a mistake
+              item: ru:word:ошибаться
+            - term: па́дать
+              match: to fall
+              item: ru:word:падать
+  - key: ru-en:a2:early-morning:short-imperfective
+    type: grammar
+    title: Usually, often, once
+    status: published
+    items:
+      - ru:grammar:short-imperfective
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I usually wake up early.”?
+          options:
+            - text: Обы́чно я просну́сь ра́но.
+            - text: Обы́чно я просну́лся ра́но.
+            - text: Обы́чно я просыпа́юсь ра́но.
+            - text: Обы́чный я просыпа́юсь ра́но.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Today I woke up late. (a man)”?
+          options:
+            - text: Сего́дня я просыпа́ться по́здно.
+            - text: Сего́дня я просну́лся по́здно.
+            - text: Сего́дня я просыпа́юсь по́здний.
+            - text: Сего́дня я просну́сь по́здно.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He is always late.”?
+          options:
+            - text: Он всегда́ опозда́ет.
+            - text: Он всегда́ опа́здывает.
+            - text: Он всегда́ опозда́л.
+            - text: Он всегда́ опозда́ть.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “It's time to get up!”?
+          options:
+            - text: Пора́ встава́ть!
+            - text: Пора́ встаю́!
+            - text: Пора́ встава́й!
+            - text: Пора́ встал!
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Ра́ньше я ложи́лся по́здно.” mean?
+          options:
+            - text: I went to bed late yesterday.
+            - text: I will go to bed earlier.
+            - text: I used to go to bed late.
+            - text: I always go to bed early.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Извини́те, я опозда́л.” mean?
+          options:
+            - text: Sorry, I'm always late.
+            - text: Sorry, I'll be late.
+            - text: Sorry I'm late.
+            - text: Sorry, he is late.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Она́ ча́сто ___ меня́.” (wakes) Which form fits?
+          options:
+            - text: разбу́дит
+            - text: разбуди́ла
+            - text: разбуди́ть
+            - text: бу́дит
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Вчера́ А́нна ___ на рабо́ту.” (one time) Which form fits?
+          options:
+            - text: опозда́ла
+            - text: опа́здывает
+            - text: опозда́ет
+            - text: опа́здывать
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which word goes with an imperfective verb?
+          options:
+            - text: оди́н раз
+            - text: сейча́с же
+            - text: наконе́ц
+            - text: обы́чно
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Мне ___ идти́.” (It's time for me to go.) Which word fits?
+          options:
+            - text: по́здно
+            - text: пора́
+            - text: по́зже
+            - text: ра́но
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I usually get up at seven.
+          before: ''
+          after: ' я встаю́ в семь часо́в.'
+          accept:
+            - text: Обы́чно
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Dad woke me up at six.
+          before: 'Па́па '
+          after: ' меня́ в шесть часо́в.'
+          accept:
+            - text: разбуди́л
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Did you oversleep? (to a friend, a man)
+          before: 'Ты '
+          after: '?'
+          accept:
+            - text: проспа́л
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: It's time to go home!
+          before: ''
+          after: ' идти́ домо́й!'
+          accept:
+            - text: Пора́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I used to work at night. (a man)
+          before: ''
+          after: ' я рабо́тал но́чью.'
+          accept:
+            - text: Ра́ньше
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Don't be late! (to a friend)
+          before: 'Не '
+          after: '!'
+          accept:
+            - text: опа́здывай
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (я, обы́чно)
+          word: просну́ться
+          accept:
+            - text: просыпа́юсь
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (она́, вчера́)
+          word: опа́здывать
+          accept:
+            - text: опозда́ла
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (ма́ма, ка́ждый день)
+          word: разбуди́ть
+          accept:
+            - text: бу́дит
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: On Sunday we usually get up late.
+          answer:
+            text: В воскресенье мы обычно встаём поздно.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: воскресенье
+                base: воскресенье
+                reading: воскресе́нье
+                item: ru:word:воскресенье
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: обычно
+                base: обычно
+                reading: обы́чно
+                item: ru:word:обычно
+              - surface: встаём
+                base: вставать
+                reading: встаём
+                item: ru:word:вставать
+              - surface: поздно
+                base: поздно
+                reading: по́здно
+                item: ru:word:поздно
+          distractors:
+            - surface: встанем
+              base: встать
+              reading: вста́нем
+              item: ru:word:встать
+            - surface: обычный
+              base: обычный
+              reading: обы́чный
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+              - 5
+            - - 3
+              - 2
+              - 4
+              - 5
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I woke up at night. (a woman)
+          answer:
+            text: Я проснулась ночью.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: проснулась
+                base: проснуться
+                reading: просну́лась
+                item: ru:word:проснуться
+              - surface: ночью
+                base: ночью
+                reading: но́чью
+                item: ru:word:ночью
+          distractors:
+            - surface: просыпаюсь
+              base: просыпаться
+              reading: просыпа́юсь
+              item: ru:word:просыпаться
+            - surface: ночь
+              base: ночь
+              reading: ночь
+              item: ru:word:ночь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The bus is often late.
+          answer:
+            text: Автобус часто опаздывает.
+            tiles:
+              - surface: автобус
+                base: автобус
+                reading: авто́бус
+                item: ru:word:автобус
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: опаздывает
+                base: опаздывать
+                reading: опа́здывает
+                item: ru:word:опаздывать
+          distractors:
+            - surface: опоздал
+              base: опоздать
+              reading: опозда́л
+              item: ru:word:опоздать
+            - surface: частый
+              base: частый
+              reading: ча́стый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I wake up earlier than you. (to a friend)
+          answer:
+            text: Я просыпаюсь раньше, чем ты.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: просыпаюсь
+                base: просыпаться
+                reading: просыпа́юсь
+                item: ru:word:просыпаться
+              - surface: раньше
+                base: рано
+                reading: ра́ньше
+                item: ru:word:рано
+              - surface: чем
+                base: что
+                reading: чем
+                item: ru:word:что
+              - surface: ты
+                base: ты
+                reading: ты
+                item: ru:word:ты
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ru-en:a2:early-morning:stat-sest-lech
+    type: grammar
+    title: To lie down, to be lying
+    status: published
+    items:
+      - ru:grammar:stat-sest-lech
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I go to bed at eleven.”?
+          options:
+            - text: Я лежу́сь в оди́ннадцать часо́в.
+            - text: Я ложу́сь в оди́ннадцать часо́в.
+            - text: Я ложу́ в оди́ннадцать часо́в.
+            - text: Я ля́гу в оди́ннадцать час.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The cat is lying on the bed.”?
+          options:
+            - text: Ко́шка лежи́т на крова́ти.
+            - text: Ко́шка ложи́тся на крова́ти.
+            - text: Ко́шка легла́ на крова́ти лежи́т.
+            - text: Ко́шка лежи́т на крова́ть.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She has already gone to bed.”?
+          options:
+            - text: Она́ уже́ легла́.
+            - text: Она́ уже́ лёг.
+            - text: Она́ уже́ лежа́ть.
+            - text: Она́ уже́ ложи́тся была́.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I'll go to bed early today.”?
+          options:
+            - text: Сего́дня я ля́гу ра́но.
+            - text: Сего́дня я лёг ра́но.
+            - text: Сего́дня я ложи́ться ра́но.
+            - text: Сего́дня я бу́ду лечь ра́но.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Де́ти легли́ спать в де́вять часо́в.” mean?
+          options:
+            - text: The children woke up at nine.
+            - text: The children went to bed at nine.
+            - text: The children are asleep at nine.
+            - text: The children go to bed at nine.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Не ложи́сь по́здно!” mean?
+          options:
+            - text: Don't get up late!
+            - text: Don't lie on the floor!
+            - text: Don't go to bed late!
+            - text: He doesn't go to bed late.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Обы́чно он ___ в де́сять.” Which form fits?
+          options:
+            - text: ля́жет
+            - text: лёг
+            - text: лежи́т
+            - text: ложи́тся
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Больно́й ___ в крова́ти весь день.” Which form fits?
+          options:
+            - text: ложи́тся
+            - text: лежи́т
+            - text: лёг
+            - text: ля́жет
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“лечь”: which form goes with “они́”, tomorrow?'
+          options:
+            - text: ля́гут
+            - text: ложа́тся
+            - text: легли́
+            - text: лежа́т
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“лечь в ___”: which form fits?'
+          options:
+            - text: крова́ти
+            - text: крова́ть
+            - text: крова́тью
+            - text: крова́тей
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I went to bed late yesterday. (a man)
+          before: 'Вчера́ я '
+          after: ' по́здно.'
+          accept:
+            - text: лёг
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It's time to go to bed!
+          before: 'Пора́ '
+          after: ' спать!'
+          accept:
+            - text: ложи́ться
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Grandpa is lying on the sofa.
+          before: 'Де́душка '
+          after: ' на дива́не.'
+          accept:
+            - text: лежи́т
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: When do you usually go to bed? (polite)
+          before: 'Когда́ вы обы́чно '
+          after: '?'
+          accept:
+            - text: ложи́тесь
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She went to bed at one in the morning.
+          before: 'Она́ '
+          after: ' в час но́чи.'
+          accept:
+            - text: легла́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: We'll go to bed earlier tomorrow.
+          before: 'За́втра мы '
+          after: ' ра́ньше.'
+          accept:
+            - text: ля́жем
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (я, обы́чно)
+          word: лечь
+          accept:
+            - text: ложу́сь
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (он, за́втра)
+          word: лечь
+          accept:
+            - text: ля́жет
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (они́, вчера́)
+          word: лечь
+          accept:
+            - text: легли́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: 'I am tired and want to go to bed. (a man: “got tired”)'
+          answer:
+            text: Я устал и хочу лечь спать.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: устал
+                base: устать
+                reading: уста́л
+                item: ru:word:устать
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: лечь
+                base: лечь
+                reading: лечь
+                item: ru:word:лечь
+              - surface: спать
+                base: спать
+                reading: спать
+                item: ru:word:спать
+          distractors:
+            - surface: устала
+              base: устать
+              reading: уста́ла
+              item: ru:word:устать
+            - surface: лежу
+              base: лежать
+              reading: лежу́
+              item: ru:word:лежать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My son goes to bed at nine o'clock.
+          answer:
+            text: Мой сын ложится в девять часов.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: сын
+                base: сын
+                reading: сын
+                item: ru:word:сын
+              - surface: ложится
+                base: ложиться
+                reading: ложи́тся
+                item: ru:word:ложиться
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: девять
+                base: девять
+                reading: де́вять
+                item: ru:word:девять
+              - surface: часов
+                base: час
+                reading: часо́в
+                item: ru:word:час
+          distractors:
+            - surface: лежит
+              base: лежать
+              reading: лежи́т
+              item: ru:word:лежать
+            - surface: часа
+              base: час
+              reading: ча́са
+              item: ru:word:час
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The book is lying on the bed.
+          answer:
+            text: Книга лежит на кровати.
+            tiles:
+              - surface: книга
+                base: книга
+                reading: кни́га
+                item: ru:word:книга
+              - surface: лежит
+                base: лежать
+                reading: лежи́т
+                item: ru:word:лежать
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: кровати
+                base: кровать
+                reading: крова́ти
+                item: ru:word:кровать
+          distractors:
+            - surface: легла
+              base: лечь
+              reading: легла́
+              item: ru:word:лечь
+            - surface: кровать
+              base: кровать
+              reading: крова́ть
+              item: ru:word:кровать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Yesterday the children went to bed late.
+          answer:
+            text: Вчера дети легли поздно.
+            tiles:
+              - surface: вчера
+                base: вчера
+                reading: вчера́
+                item: ru:word:вчера
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: легли
+                base: лечь
+                reading: легли́
+                item: ru:word:лечь
+              - surface: поздно
+                base: поздно
+                reading: по́здно
+                item: ru:word:поздно
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 0
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+            - - 0
+              - 3
+              - 2
+              - 1
+  - key: ru-en:a2:early-morning:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:early-morning:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: "Which sentence means “I'm very tired today. (a woman: “got tired”)”?"
+          options:
+            - text: Сего́дня я о́чень устаёт.
+            - text: Сего́дня я о́чень уста́ть.
+            - text: Сего́дня я о́чень уста́ли.
+            - text: Сего́дня я о́чень уста́ла.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He isn't used to getting up early.”?
+          options:
+            - text: Он не привы́к встаёт ра́но.
+            - text: Он не привы́кнуть встава́ть ра́но.
+            - text: Он не привы́к встава́ть ра́но.
+            - text: Он не привы́к встава́ть ра́нний.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: You arrive exactly when you should. You arrive…
+          options:
+            - text: по́здно
+            - text: по́зже
+            - text: во́время
+            - text: обы́чно
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “У него́ плоха́я привы́чка опа́здывать.” mean?
+          options:
+            - text: He is used to getting up late.
+            - text: He has a bad habit of being late.
+            - text: He is late because of bad weather.
+            - text: He usually comes on time.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Hurry up, the bus is leaving! (to a friend)
+          before: ''
+          after: ', авто́бус ухо́дит!'
+          accept:
+            - text: Торопи́сь
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Let's meet later.
+          before: 'Встре́тимся '
+          after: .
+          accept:
+            - text: по́зже
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Morning coffee is my favorite drink.
+          answer:
+            text: Утренний кофе — мой любимый напиток.
+            tiles:
+              - surface: утренний
+                base: утренний
+                reading: у́тренний
+                item: ru:word:утренний
+              - surface: кофе
+                base: кофе
+                reading: ко́фе
+                item: ru:word:кофе
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: любимый
+                base: любимый
+                reading: люби́мый
+                item: ru:word:любимый
+              - surface: напиток
+                base: напиток
+                reading: напи́ток
+                item: ru:word:напиток
+          distractors:
+            - surface: утро
+              base: утро
+              reading: у́тро
+              item: ru:word:утро
+            - surface: моя
+              base: мой
+              reading: моя́
+              item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Mom always wakes me up on time.
+          answer:
+            text: Мама всегда будит меня вовремя.
+            tiles:
+              - surface: мама
+                base: мама
+                reading: ма́ма
+                item: ru:word:мама
+              - surface: всегда
+                base: всегда
+                reading: всегда́
+                item: ru:word:всегда
+              - surface: будит
+                base: будить
+                reading: бу́дит
+                item: ru:word:будить
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: вовремя
+                base: вовремя
+                reading: во́время
+                item: ru:word:вовремя
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: до́брый день
+              match: good day
+              item: ru:word:добрый_день
+            - term: друг дру́га
+              match: each other
+              item: ru:word:друг_друга
+            - term: до́брый ве́чер
+              match: good evening
+              item: ru:word:добрый_вечер
+            - term: споко́йной но́чи
+              match: good night
+              item: ru:word:спокойной_ночи
+            - term: знако́мый
+              match: acquaintance
+              item: ru:word:знакомый
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: незнако́мый
+              match: unknown
+              item: ru:word:незнакомый
+            - term: знако́миться
+              match: to meet
+              item: ru:word:знакомиться
+            - term: передава́ть приве́т
+              match: to say hello
+              item: ru:word:передавать_привет
+            - term: встре́ча
+              match: meeting
+              item: ru:word:встреча
+            - term: представля́ться
+              match: to introduce oneself
+              item: ru:word:представляться
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: познако́миться
+              match: to meet
+              item: ru:word:познакомиться
+            - term: предста́виться
+              match: to introduce oneself
+              item: ru:word:представиться
+            - term: неда́вно
+              match: recently, not long ago, lately
+              item: ru:word:недавно
+            - term: давно́
+              match: long ago
+              item: ru:word:давно
+            - term: па́рень
+              match: guy
+              item: ru:word:парень
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: встре́тить
+              match: to meet
+              item: ru:word:встретить
+            - term: подру́жка
+              match: friend
+              item: ru:word:подружка
+            - term: земля́к
+              match: compatriot
+              item: ru:word:земляк
+            - term: улыба́ться
+              match: to smile
+              item: ru:word:улыбаться
+            - term: улы́бка
+              match: smile
+              item: ru:word:улыбка
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: встреча́ть
+              match: to meet
+              item: ru:word:встречать
+            - term: улыбну́ться
+              match: to smile
+              item: ru:word:улыбнуться
+            - term: до́брый
+              match: kind
+              item: ru:word:добрый
+            - term: свой
+              match: one's own
+              item: ru:word:свой
+            - term: вы́брать
+              match: to choose
+              item: ru:word:выбрать
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: встре́титься
+              match: to meet
+              item: ru:word:встретиться
+            - term: свой
+              match: one's own
+              item: ru:word:свой
+            - term: вы́брать
+              match: to choose
+              item: ru:word:выбрать
+            - term: класть
+              match: to put
+              item: ru:word:класть
+            - term: электри́ческий
+              match: electric
+              item: ru:word:электрический
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: встреча́ться
+              match: to meet
+              item: ru:word:встречаться
+            - term: свой
+              match: one's own
+              item: ru:word:свой
+            - term: вы́брать
+              match: to choose
+              item: ru:word:выбрать
+            - term: класть
+              match: to put
+              item: ru:word:класть
+            - term: электри́ческий
+              match: electric
+              item: ru:word:электрический

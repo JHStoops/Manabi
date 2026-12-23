@@ -1,0 +1,1156 @@
+# A2 unit 54. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:at-the-cafe
+section: ru-en:a2-1
+title: A table for two
+status: published
+lessons:
+  - key: ru-en:a2:at-the-cafe:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:официант
+      - ru:word:подождать
+      - ru:word:меню
+      - ru:word:заказать
+      - ru:word:заказывать
+      - ru:word:чаевые
+      - ru:word:буфет
+      - ru:word:коктейль
+      - ru:word:шампанское
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ра́но
+              match: early
+              item: ru:word:рано
+            - term: по́здно
+              match: late
+              item: ru:word:поздно
+            - term: обы́чно
+              match: usually
+              item: ru:word:обычно
+            - term: у́тренний
+              match: morning-, of the morning
+              item: ru:word:утренний
+            - term: просыпа́ться
+              match: to wake up
+              item: ru:word:просыпаться
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пора́
+              match: it is time
+              item: ru:word:пора
+            - term: проспа́ть
+              match: to oversleep
+              item: ru:word:проспать
+            - term: опа́здывать
+              match: to be late
+              item: ru:word:опаздывать
+            - term: опозда́ние
+              match: delay
+              item: ru:word:опоздание
+            - term: торопи́ться
+              match: to hurry
+              item: ru:word:торопиться
+  - key: ru-en:a2:at-the-cafe:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:рюмка
+      - ru:word:поднос
+      - ru:word:жажда
+      - ru:word:питьевая_вода
+      - ru:word:неприятный
+      - ru:word:с_удовольствием
+      - ru:word:вдвоём
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: просну́ться
+              match: to awake
+              item: ru:word:проснуться
+            - term: буди́ть
+              match: to wake up
+              item: ru:word:будить
+            - term: ложи́ться
+              match: to lie down
+              item: ru:word:ложиться
+            - term: уста́ть
+              match: to get tired
+              item: ru:word:устать
+            - term: со́нный
+              match: sleepy
+              item: ru:word:сонный
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: опозда́ть
+              match: to be late
+              item: ru:word:опоздать
+            - term: по́зже
+              match: later
+              item: ru:word:позже
+            - term: ра́ньше
+              match: earlier
+              item: ru:word:раньше
+            - term: привы́кнуть
+              match: to get used to
+              item: ru:word:привыкнуть
+            - term: ра́но
+              match: early
+              item: ru:word:рано
+  - key: ru-en:a2:at-the-cafe:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:втроём
+      - ru:word:четверо
+      - ru:word:шестеро
+      - ru:word:кинофильм
+      - ru:word:скидка
+      - ru:word:шутить
+      - ru:word:пошутить
+      - ru:word:пепельница
+      - ru:word:минус
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: разбуди́ть
+              match: to wake up
+              item: ru:word:разбудить
+            - term: лечь
+              match: to lie down
+              item: ru:word:лечь
+            - term: устава́ть
+              match: to get tired
+              item: ru:word:уставать
+            - term: привы́чка
+              match: habit
+              item: ru:word:привычка
+            - term: во́время
+              match: on time
+              item: ru:word:вовремя
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: привыка́ть
+              match: to get used to
+              item: ru:word:привыкать
+            - term: ра́но
+              match: early
+              item: ru:word:рано
+            - term: по́здно
+              match: late
+              item: ru:word:поздно
+            - term: обы́чно
+              match: usually
+              item: ru:word:обычно
+            - term: у́тренний
+              match: morning-, of the morning
+              item: ru:word:утренний
+  - key: ru-en:a2:at-the-cafe:vdvoyom
+    type: grammar
+    title: The two of us
+    status: published
+    items:
+      - ru:grammar:vdvoyom
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The two of us live together.”?
+          options:
+            - text: Мы живём два.
+            - text: Мы живём вдвоём.
+            - text: Мы живём двух.
+            - text: Мы живём вторы́м.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “There are four of us.”?
+          options:
+            - text: Нас че́тверо.
+            - text: Мы че́тверо нас.
+            - text: Нам четы́ре.
+            - text: Наш че́тверо.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “They have four children.”?
+          options:
+            - text: У них че́тверо де́ти.
+            - text: У них че́тверо дете́й.
+            - text: У них че́твером дете́й.
+            - text: У них есть четы́ре де́ти.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “The three of them came. (together, on foot)”?
+          options:
+            - text: Они́ пришли́ тре́тий.
+            - text: Они́ пришли́ три.
+            - text: Они́ пришли́ тремя́.
+            - text: Они́ пришли́ втроём.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Пойдём в кино́ вдвоём!” mean?
+          options:
+            - text: Let's go to the movies at two!
+            - text: Let's go to the movies, just the two of us!
+            - text: Let's go to two movies!
+            - text: Let's go to the second movie!
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Нас бы́ло ше́стеро.” mean?
+          options:
+            - text: It was six o'clock.
+            - text: There were six of us.
+            - text: We were six years old.
+            - text: We had six of them.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “___ бы́ло че́тверо.” (them) Which form fits?
+          options:
+            - text: Их
+            - text: Они́
+            - text: Им
+            - text: И́ми
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Мы обе́дали ___.” (three of us) Which word fits?
+          options:
+            - text: три
+            - text: тре́тий
+            - text: втроём
+            - text: трём
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which case follows “че́тверо”?
+          options:
+            - text: nominative
+            - text: genitive
+            - text: dative
+            - text: instrumental
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is about women only?
+          options:
+            - text: четы́ре сестры́
+            - text: че́тверо дете́й
+            - text: ше́стеро друзе́й
+            - text: че́тверо бра́тьев
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My wife and I are having dinner, just the two of us.
+          before: 'Мы с жено́й у́жинаем '
+          after: .
+          accept:
+            - text: вдвоём
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There are six of them.
+          before: 'Их '
+          after: .
+          accept:
+            - text: ше́стеро
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: How many of you are there? Four. (polite)
+          before: 'Ско́лько вас? Нас '
+          after: .
+          accept:
+            - text: че́тверо
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The three of us will go to the sea.
+          before: 'Мы пое́дем на мо́ре '
+          after: .
+          accept:
+            - text: втроём
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: They have six children.
+          before: 'У них ше́стеро '
+          after: .
+          accept:
+            - text: дете́й
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: There were four of us at the table.
+          before: 'За столо́м '
+          after: ' бы́ло че́тверо.'
+          accept:
+            - text: нас
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: '(two of us: жить …)'
+          word: два
+          accept:
+            - text: вдвоём
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: '(three of us: идти́ …)'
+          word: три
+          accept:
+            - text: втроём
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: '(… дете́й: 4)'
+          word: четы́ре
+          accept:
+            - text: че́тверо
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Anna and Oleg work together, just the two of them.
+          answer:
+            text: Анна и Олег работают вдвоём.
+            tiles:
+              - surface: Анна
+                base: Анна
+                reading: А́нна
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: Олег
+                base: Олег
+                reading: Оле́г
+              - surface: работают
+                base: работать
+                reading: рабо́тают
+                item: ru:word:работать
+              - surface: вдвоём
+                base: вдвоём
+                reading: вдвоём
+                item: ru:word:вдвоём
+          distractors:
+            - surface: два
+              base: два
+              reading: два
+              item: ru:word:два
+            - surface: второй
+              base: второй
+              reading: второ́й
+              item: ru:word:второй
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 1
+              - 0
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Four students came to the lesson. (on foot)
+          answer:
+            text: На урок пришли четверо студентов.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: урок
+                base: урок
+                reading: уро́к
+                item: ru:word:урок
+              - surface: пришли
+                base: прийти
+                reading: пришли́
+                item: ru:word:прийти
+              - surface: четверо
+                base: четверо
+                reading: че́тверо
+                item: ru:word:четверо
+              - surface: студентов
+                base: студент
+                reading: студе́нтов
+                item: ru:word:студент
+          distractors:
+            - surface: студенты
+              base: студент
+              reading: студе́нты
+              item: ru:word:студент
+            - surface: урока
+              base: урок
+              reading: уро́ка
+              item: ru:word:урок
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 2
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: In our family there are six of us.
+          answer:
+            text: В нашей семье нас шестеро.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: нашей
+                base: наш
+                reading: на́шей
+                item: ru:word:наш
+              - surface: семье
+                base: семья
+                reading: семье́
+                item: ru:word:семья
+              - surface: нас
+                base: мы
+                reading: нас
+                item: ru:word:мы
+              - surface: шестеро
+                base: шестеро
+                reading: ше́стеро
+                item: ru:word:шестеро
+          distractors:
+            - surface: шесть
+              base: шесть
+              reading: шесть
+              item: ru:word:шесть
+            - surface: мы
+              base: мы
+              reading: мы
+              item: ru:word:мы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: In the evening the three of us played football.
+          answer:
+            text: Вечером мы втроём играли в футбол.
+            tiles:
+              - surface: вечером
+                base: вечером
+                reading: ве́чером
+                item: ru:word:вечером
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: втроём
+                base: втроём
+                reading: втроём
+                item: ru:word:втроём
+              - surface: играли
+                base: играть
+                reading: игра́ли
+                item: ru:word:играть
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: футбол
+                base: футбол
+                reading: футбо́л
+                item: ru:word:футбол
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 0
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 0
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 2
+  - key: ru-en:a2:at-the-cafe:mne-dative-adj
+    type: grammar
+    title: To the new neighbor
+    status: published
+    items:
+      - ru:grammar:mne-dative-adj
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I'm calling an old friend.”?
+          options:
+            - text: Я звоню́ ста́рого дру́га.
+            - text: Я звоню́ ста́рый друг.
+            - text: Я звоню́ ста́рым дру́гом.
+            - text: Я звоню́ ста́рому дру́гу.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She gave the book to the new neighbor.
+            (сосе́дка)”?
+          options:
+            - text: Она́ дала́ кни́гу но́вая сосе́дка.
+            - text: Она́ дала́ кни́гу но́вой сосе́дке.
+            - text: Она́ дала́ кни́гу но́вую сосе́дку.
+            - text: Она́ дала́ кни́гу но́вому сосе́дке.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “My little son likes the dessert.”?
+          options:
+            - text: Мой ма́ленький сын нра́вится десе́рт.
+            - text: Моего́ ма́ленького сы́на нра́вится десе́рт.
+            - text: Моему́ ма́ленькому сы́ну нра́вится десе́рт.
+            - text: Мое́й ма́ленькой сы́ну нра́вится десе́рт.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “We're going to a good doctor. (on foot)”?
+          options:
+            - text: Мы идём к хоро́ший врач.
+            - text: Мы идём к хоро́шему врачу́.
+            - text: Мы идём к хоро́шего врача́.
+            - text: Мы идём к хоро́шей врачу́.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Э́той молодо́й же́нщине нра́вится по́вар.” mean?
+          options:
+            - text: This young woman likes the cook.
+            - text: This young woman is a cook.
+            - text: The cook likes this young woman.
+            - text: This young cook is a woman.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Что ты подари́л свое́й люби́мой ба́бушке?” mean?
+          options:
+            - text: What did your favorite grandma give you?
+            - text: What did you give your favorite grandma?
+            - text: When did you visit your favorite grandma?
+            - text: What does your favorite grandma like?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Он помога́ет ___ ма́ме.” Which form fits?
+          options:
+            - text: моя́
+            - text: мое́й
+            - text: мою́
+            - text: моему́
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Скажи́ э́то ___ официа́нту!” Which form fits?
+          options:
+            - text: э́того
+            - text: э́тот
+            - text: э́тому
+            - text: э́той
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “но́вому” goes with…
+          options:
+            - text: сосе́ду
+            - text: сосе́дке
+            - text: сосе́д
+            - text: сосе́да
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “На́шей ___ два́дцать лет.” Which form fits?
+          options:
+            - text: дочь
+            - text: до́черью
+            - text: сы́на
+            - text: до́чери
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I wrote to my old teacher. (учи́тель, a man)
+          before: 'Я написа́л '
+          after: ' учи́телю.'
+          accept:
+            - text: ста́рому
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: She is helping her old grandma.
+          before: 'Она́ помога́ет свое́й '
+          after: ' ба́бушке.'
+          accept:
+            - text: ста́рой
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Our new student is nineteen.
+          before: ''
+          after: ' но́вому студе́нту девятна́дцать лет.'
+          accept:
+            - text: На́шему
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This tourist likes Moscow.
+          before: ''
+          after: ' тури́сту нра́вится Москва́.'
+          accept:
+            - text: Э́тому
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We walk along the old street.
+          before: 'Мы гуля́ем по '
+          after: ' у́лице.'
+          accept:
+            - text: ста́рой
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I'm going to my good friend. (подру́га, on foot)
+          before: 'Я иду́ к '
+          after: ' подру́ге.'
+          accept:
+            - text: хоро́шей
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (… дру́гу)
+          word: хоро́ший
+          accept:
+            - text: хоро́шему
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (… сестре́)
+          word: моя́
+          accept:
+            - text: мое́й
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (… по́вару)
+          word: но́вый
+          accept:
+            - text: но́вому
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Give the menu to this young man. (to a friend)
+          answer:
+            text: Дай меню этому молодому человеку.
+            tiles:
+              - surface: дай
+                base: дать
+                reading: дай
+                item: ru:word:дать
+              - surface: меню
+                base: меню
+                reading: меню́
+                item: ru:word:меню
+              - surface: этому
+                base: этот
+                reading: э́тому
+                item: ru:word:этот
+              - surface: молодому человеку
+                base: молодой человек
+                reading: молодо́му челове́ку
+                item: ru:word:молодой_человек
+          distractors:
+            - surface: этого
+              base: этот
+              reading: э́того
+              item: ru:word:этот
+            - surface: молодой
+              base: молодой
+              reading: молодо́й
+              item: ru:word:молодой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: My little brother is five years old.
+          answer:
+            text: Моему маленькому брату пять лет.
+            tiles:
+              - surface: моему
+                base: мой
+                reading: моему́
+                item: ru:word:мой
+              - surface: маленькому
+                base: маленький
+                reading: ма́ленькому
+                item: ru:word:маленький
+              - surface: брату
+                base: брат
+                reading: бра́ту
+                item: ru:word:брат
+              - surface: пять
+                base: пять
+                reading: пять
+                item: ru:word:пять
+              - surface: лет
+                base: год
+                reading: лет
+                item: ru:word:год
+          distractors:
+            - surface: моего
+              base: мой
+              reading: моего́
+              item: ru:word:мой
+            - surface: маленький
+              base: маленький
+              reading: ма́ленький
+              item: ru:word:маленький
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: He gave flowers to a beautiful girl.
+          answer:
+            text: Он подарил цветы красивой девушке.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: подарил
+                base: подарить
+                reading: подари́л
+                item: ru:word:подарить
+              - surface: цветы
+                base: цвет
+                reading: цветы́
+                item: ru:word:цвет
+              - surface: красивой
+                base: красивый
+                reading: краси́вой
+                item: ru:word:красивый
+              - surface: девушке
+                base: девушка
+                reading: де́вушке
+                item: ru:word:девушка
+          distractors:
+            - surface: красивую
+              base: красивый
+              reading: краси́вую
+              item: ru:word:красивый
+            - surface: девушку
+              base: девушка
+              reading: де́вушку
+              item: ru:word:девушка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I often call my old grandfather.
+          answer:
+            text: Я часто звоню моему старому дедушке.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: часто
+                base: часто
+                reading: ча́сто
+                item: ru:word:часто
+              - surface: звоню
+                base: звонить
+                reading: звоню́
+                item: ru:word:звонить
+              - surface: моему
+                base: мой
+                reading: моему́
+                item: ru:word:мой
+              - surface: старому
+                base: старый
+                reading: ста́рому
+                item: ru:word:старый
+              - surface: дедушке
+                base: дедушка
+                reading: де́душке
+                item: ru:word:дедушка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a2:at-the-cafe:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:at-the-cafe:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We want to order dinner.”?
+          options:
+            - text: Мы хоти́м зака́зываем у́жин.
+            - text: Мы хоти́м зака́жем у́жин.
+            - text: Мы хоти́м заказа́ть у́жином.
+            - text: Мы хоти́м заказа́ть у́жин.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What do you leave for a good waiter?
+          options:
+            - text: чаевы́е
+            - text: жа́жда
+            - text: подно́с
+            - text: рю́мка
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: '“Ты пойдёшь с на́ми?” You are happy to. You say:'
+          options:
+            - text: С удово́льствием!
+            - text: О́чень неприя́тно.
+            - text: Ещё нет.
+            - text: Не за что.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Подожди́те мину́ту, пожа́луйста.” mean?
+          options:
+            - text: I waited one minute.
+            - text: Wait a minute, please.
+            - text: The minute is over, please.
+            - text: Come in a minute, please.
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We came to the café, just the two of us. (on foot)
+          before: 'Мы пришли́ в кафе́ '
+          after: .
+          accept:
+            - text: вдвоём
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He likes to joke.
+          before: 'Он лю́бит '
+          after: .
+          accept:
+            - text: шути́ть
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Four people sat at the table.
+          before: 'За столо́м сиде́ли '
+          after: .
+          accept:
+            - text: че́тверо
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I always order a cocktail here.
+          answer:
+            text: Я всегда заказываю здесь коктейль.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: всегда
+                base: всегда
+                reading: всегда́
+                item: ru:word:всегда
+              - surface: заказываю
+                base: заказывать
+                reading: зака́зываю
+                item: ru:word:заказывать
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: коктейль
+                base: коктейль
+                reading: кокте́йль
+                item: ru:word:коктейль
+          distractors:
+            - surface: заказать
+              base: заказать
+              reading: заказа́ть
+              item: ru:word:заказать
+            - surface: коктейлем
+              base: коктейль
+              reading: кокте́йлем
+              item: ru:word:коктейль
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 0
+              - 1
+              - 2
+              - 4
+            - - 0
+              - 3
+              - 1
+              - 2
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Give the menu to the new waiter. (polite)
+          answer:
+            text: Дайте меню новому официанту.
+            tiles:
+              - surface: дайте
+                base: дать
+                reading: да́йте
+                item: ru:word:дать
+              - surface: меню
+                base: меню
+                reading: меню́
+                item: ru:word:меню
+              - surface: новому
+                base: новый
+                reading: но́вому
+                item: ru:word:новый
+              - surface: официанту
+                base: официант
+                reading: официа́нту
+                item: ru:word:официант
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: аппети́т
+              match: appetite
+              item: ru:word:аппетит
+            - term: прия́тный
+              match: pleasant
+              item: ru:word:приятный
+            - term: заку́ска
+              match: snack
+              item: ru:word:закуска
+            - term: гарни́р
+              match: garnish
+              item: ru:word:гарнир
+            - term: десе́рт
+              match: dessert
+              item: ru:word:десерт
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пе́рвое
+              match: first course
+              item: ru:word:первое
+            - term: второ́е
+              match: main course
+              item: ru:word:второе
+            - term: ка́ша
+              match: porridge
+              item: ru:word:каша
+            - term: борщ
+              match: borscht
+              item: ru:word:борщ
+            - term: пельме́ни
+              match: dumplings
+              item: ru:word:пельмени
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: гриб
+              match: mushroom
+              item: ru:word:гриб
+            - term: ни
+              match: neither
+              item: ru:word:ни
+            - term: я́года
+              match: berry
+              item: ru:word:ягода
+            - term: клубни́ка
+              match: strawberries
+              item: ru:word:клубника
+            - term: ды́ня
+              match: melon
+              item: ru:word:дыня
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: мандари́н
+              match: tangerine
+              item: ru:word:мандарин
+            - term: свёкла
+              match: beet
+              item: ru:word:свёкла
+            - term: варе́нье
+              match: jam
+              item: ru:word:варенье
+            - term: пече́нье
+              match: biscuit
+              item: ru:word:печенье
+            - term: бу́лочка
+              match: bun
+              item: ru:word:булочка
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ры́бный
+              match: fish
+              item: ru:word:рыбный
+            - term: моло́чный
+              match: milk
+              item: ru:word:молочный
+            - term: сли́вочный
+              match: cream
+              item: ru:word:сливочный
+            - term: ки́слый
+              match: sour
+              item: ru:word:кислый
+            - term: жи́рный
+              match: fatty
+              item: ru:word:жирный
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: морепроду́кты
+              match: seafood
+              item: ru:word:морепродукты
+            - term: вегетариа́нец
+              match: vegetarian
+              item: ru:word:вегетарианец
+            - term: сы́тый
+              match: full
+              item: ru:word:сытый
+            - term: ку́хонный
+              match: kitchen
+              item: ru:word:кухонный
+            - term: по́вар
+              match: cook
+              item: ru:word:повар

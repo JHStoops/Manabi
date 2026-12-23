@@ -1,0 +1,1138 @@
+# A2 unit 55. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:in-the-shops
+section: ru-en:a2-1
+title: In the shops
+status: published
+lessons:
+  - key: ru-en:a2:in-the-shops:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:делать_покупки
+      - ru:word:ходить_по_магазинам
+      - ru:word:распродажа
+      - ru:word:выбор
+      - ru:word:нужный
+      - ru:word:продукт
+      - ru:word:чек
+      - ru:word:пакет
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: стена́
+              match: wall
+              item: ru:word:стена
+            - term: у́гол
+              match: corner
+              item: ru:word:угол
+            - term: потоло́к
+              match: ceiling
+              item: ru:word:потолок
+            - term: кры́ша
+              match: roof
+              item: ru:word:крыша
+            - term: балко́н
+              match: balcony
+              item: ru:word:балкон
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: жалюзи́
+              match: blinds
+              item: ru:word:жалюзи
+            - term: висе́ть
+              match: to hang
+              item: ru:word:висеть
+            - term: ви́дно
+              match: it can be seen
+              item: ru:word:видно
+            - term: вид
+              match: view
+              item: ru:word:вид
+            - term: ве́рхний
+              match: upper
+              item: ru:word:верхний
+  - key: ru-en:a2:in-the-shops:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:покупатель
+      - ru:word:продать
+      - ru:word:продавать
+      - ru:word:платить
+      - ru:word:плата
+      - ru:word:тратить
+      - ru:word:потратить
+      - ru:word:бесплатный
+      - ru:word:бесплатно
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: коридо́р
+              match: corridor
+              item: ru:word:коридор
+            - term: лифт
+              match: elevator
+              item: ru:word:лифт
+            - term: ле́стница
+              match: stairs
+              item: ru:word:лестница
+            - term: спа́льня
+              match: bedroom
+              item: ru:word:спальня
+            - term: гости́ная
+              match: living room
+              item: ru:word:гостиная
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ни́жний
+              match: lower
+              item: ru:word:нижний
+            - term: подоко́нник
+              match: windowsill
+              item: ru:word:подоконник
+            - term: розе́тка
+              match: socket
+              item: ru:word:розетка
+            - term: удо́бный
+              match: comfortable
+              item: ru:word:удобный
+            - term: неудо́бный
+              match: uncomfortable
+              item: ru:word:неудобный
+  - key: ru-en:a2:in-the-shops:platit-za
+    type: grammar
+    title: Paying for things
+    status: published
+    items:
+      - ru:grammar:platit-za
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Who will pay for lunch?”?
+          options:
+            - text: Кто запла́тит обе́д за?
+            - text: Кто запла́тит на обе́д?
+            - text: Кто запла́тит за обе́д?
+            - text: Кто запла́тит для обе́да?
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She spends a lot of money on clothes.”?
+          options:
+            - text: Она́ тра́тит мно́го де́нег за оде́жду.
+            - text: Она́ тра́тит мно́го де́нег оде́жде.
+            - text: Она́ тра́тит мно́го де́нег на оде́жде.
+            - text: Она́ тра́тит мно́го де́нег на оде́жду.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I bought this book for two hundred rubles. (a
+            man)”?
+          options:
+            - text: Я купи́л э́ту кни́гу для две́сти рубле́й.
+            - text: Я купи́л э́ту кни́гу на две́сти рубля́ми.
+            - text: Я купи́л э́ту кни́гу за две́сти рубле́й.
+            - text: Я купи́л э́той кни́ги две́сти рубле́й.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He sold the car to a neighbor. (сосе́д)”?
+          options:
+            - text: Он про́дал маши́ну сосе́ду.
+            - text: Он про́дал маши́ну сосе́да.
+            - text: Он про́дал маши́на сосе́ду.
+            - text: Он про́дал маши́ну на сосе́да.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Спаси́бо за ко́фе!” mean?
+          options:
+            - text: Thanks for the coffee!
+            - text: The coffee is free!
+            - text: How much is the coffee?
+            - text: Pay for the coffee!
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Я уже́ заплати́л за всё.” mean?
+          options:
+            - text: I haven't paid for anything yet.
+            - text: I have already paid for everything.
+            - text: Everything is free here.
+            - text: I will pay for everything.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Мы заплати́ли ___ биле́ты.” Which word fits?
+          options:
+            - text: на
+            - text: для
+            - text: в
+            - text: за
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Он потра́тил все де́ньги ___ и́гры.” Which word fits?
+          options:
+            - text: за
+            - text: на
+            - text: для
+            - text: от
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“прода́ть”: how do you say “they will sell”?'
+          options:
+            - text: продаду́т
+            - text: продаю́т
+            - text: про́дали
+            - text: прода́ст
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Ско́лько ты заплати́л за ___?” Which form fits?
+          options:
+            - text: ша́пки одно́й
+            - text: ша́пке
+            - text: ша́пкой
+            - text: ша́пку
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I'll pay for you. (to a friend)
+          before: 'Я '
+          after: ' за тебя́.'
+          accept:
+            - text: заплачу́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They pay for the apartment every month.
+          before: 'Ка́ждый ме́сяц они́ пла́тят '
+          after: ' кварти́ру.'
+          accept:
+            - text: за
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Don't spend money on candy! (to a friend)
+          before: 'Не '
+          after: ' де́ньги на конфе́ты!'
+          accept:
+            - text: трать
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: This store sells shoes. (“they sell”)
+          before: 'В э́том магази́не '
+          after: ' о́бувь.'
+          accept:
+            - text: продаю́т
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: She sold her bike for five thousand.
+          before: 'Она́ '
+          after: ' велосипе́д за пять ты́сяч.'
+          accept:
+            - text: продала́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: I spent only ten minutes on this. (a woman)
+          before: 'Я '
+          after: ' на э́то то́лько де́сять мину́т.'
+          accept:
+            - text: потра́тила
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (заплати́ть за …)
+          word: су́мка
+          accept:
+            - text: су́мку
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (тра́тить на …)
+          word: оде́жда
+          accept:
+            - text: оде́жду
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (я, за́втра)
+          word: плати́ть
+          accept:
+            - text: заплачу́
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: We paid the waiter for dinner.
+          answer:
+            text: Мы заплатили официанту за ужин.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: заплатили
+                base: заплатить
+                reading: заплати́ли
+                item: ru:word:заплатить
+              - surface: официанту
+                base: официант
+                reading: официа́нту
+                item: ru:word:официант
+              - surface: за
+                base: за
+                reading: за
+                item: ru:word:за
+              - surface: ужин
+                base: ужин
+                reading: у́жин
+                item: ru:word:ужин
+          distractors:
+            - surface: на
+              base: на
+              reading: на
+              item: ru:word:на
+            - surface: официанта
+              base: официант
+              reading: официа́нта
+              item: ru:word:официант
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He bought an old car for a thousand dollars.
+          answer:
+            text: Он купил старую машину за тысячу долларов.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: купил
+                base: купить
+                reading: купи́л
+                item: ru:word:купить
+              - surface: старую
+                base: старый
+                reading: ста́рую
+                item: ru:word:старый
+              - surface: машину
+                base: машина
+                reading: маши́ну
+                item: ru:word:машина
+              - surface: за
+                base: за
+                reading: за
+                item: ru:word:за
+              - surface: тысячу
+                base: тысяча
+                reading: ты́сячу
+                item: ru:word:тысяча
+              - surface: долларов
+                base: доллар
+                reading: до́лларов
+                item: ru:word:доллар
+          distractors:
+            - surface: тысяча
+              base: тысяча
+              reading: ты́сяча
+              item: ru:word:тысяча
+            - surface: доллары
+              base: доллар
+              reading: до́ллары
+              item: ru:word:доллар
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: How much do you spend on food? (polite)
+          answer:
+            text: Сколько вы тратите на еду?
+            tiles:
+              - surface: сколько
+                base: сколько
+                reading: ско́лько
+                item: ru:word:сколько
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: тратите
+                base: тратить
+                reading: тра́тите
+                item: ru:word:тратить
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: еду
+                base: еда
+                reading: еду́
+                item: ru:word:еда
+          distractors:
+            - surface: за
+              base: за
+              reading: за
+              item: ru:word:за
+            - surface: еда
+              base: еда
+              reading: еда́
+              item: ru:word:еда
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Thank you for your letter. (polite)
+          answer:
+            text: Спасибо вам за письмо.
+            tiles:
+              - surface: спасибо
+                base: спасибо
+                reading: спаси́бо
+                item: ru:word:спасибо
+              - surface: вам
+                base: вы
+                reading: вам
+                item: ru:word:вы
+              - surface: за
+                base: за
+                reading: за
+                item: ru:word:за
+              - surface: письмо
+                base: письмо
+                reading: письмо́
+                item: ru:word:письмо
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 2
+              - 3
+              - 1
+  - key: ru-en:a2:in-the-shops:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:кошелёк
+      - ru:word:бумажник
+      - ru:word:монета
+      - ru:word:мелочь
+      - ru:word:зарплата
+      - ru:word:интернет-магазин
+      - ru:word:миллион
+      - ru:word:миллиард
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: прихо́жая
+              match: vestibule
+              item: ru:word:прихожая
+            - term: ва́нная ко́мната
+              match: bathroom
+              item: ru:word:ванная_комната
+            - term: зе́ркало
+              match: mirror
+              item: ru:word:зеркало
+            - term: ковёр
+              match: rug
+              item: ru:word:ковёр
+            - term: занаве́ска
+              match: curtain
+              item: ru:word:занавеска
+  - key: ru-en:a2:in-the-shops:numbers-big
+    type: grammar
+    title: Thousands and millions
+    status: published
+    items:
+      - ru:grammar:numbers-big
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “two thousand rubles”?
+          options:
+            - text: две ты́сячи рубле́й
+            - text: два ты́сячи рубле́й
+            - text: две ты́сяч рубле́й
+            - text: две ты́сячи рубли́
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “five million”?
+          options:
+            - text: пять миллио́нов
+            - text: пять миллио́н
+            - text: пять миллио́на
+            - text: пяти́ миллио́ны
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “two million people”?
+          options:
+            - text: две миллио́на челове́к
+            - text: два миллио́на челове́к
+            - text: два миллио́н челове́к
+            - text: два миллио́нов лю́ди
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “a billion dollars”?
+          options:
+            - text: миллиа́рд до́ллары
+            - text: миллио́н до́лларов
+            - text: миллиа́рд до́ллара
+            - text: миллиа́рд до́лларов
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “В э́том го́роде живёт миллио́н челове́к.” mean?
+          options:
+            - text: A thousand people live in this city.
+            - text: There are a million cities.
+            - text: A million people live in this city.
+            - text: Millions of cities have people like these.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Кварти́ра сто́ит пять миллио́нов рубле́й.” mean?
+          options:
+            - text: The apartment costs five thousand rubles.
+            - text: He has five apartments and a million rubles.
+            - text: The apartment costs five million rubles.
+            - text: He sold five apartments for a million rubles.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“три ___” (ты́сяча): which form fits?'
+          options:
+            - text: ты́сяч
+            - text: ты́сяча
+            - text: ты́сячу
+            - text: ты́сячи
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“шесть ___” (ты́сяча): which form fits?'
+          options:
+            - text: ты́сячи
+            - text: ты́сяча
+            - text: ты́сяч
+            - text: ты́сячам
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does a Russian write “one and a half” in digits?
+          options:
+            - text: '1.5'
+            - text: 1 5
+            - text: 1,5
+            - text: '15'
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: 1 000 000 000 is…
+          options:
+            - text: миллио́н
+            - text: ты́сяча
+            - text: миллиа́рд
+            - text: сто ты́сяч
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The coat costs seven thousand.
+          before: 'Пальто́ сто́ит семь '
+          after: .
+          accept:
+            - text: ты́сяч
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: One million people live here.
+          before: 'Здесь живёт оди́н '
+          after: ' челове́к.'
+          accept:
+            - text: миллио́н
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We paid two thousand for the tickets.
+          before: 'Мы заплати́ли за биле́ты '
+          after: ' ты́сячи.'
+          accept:
+            - text: две
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Ten million dollars!
+          before: 'Де́сять '
+          after: ' до́лларов!'
+          accept:
+            - text: миллио́нов
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: There are three thousand students at our university.
+          before: 'В на́шем университе́те три ты́сячи '
+          after: .
+          accept:
+            - text: студе́нтов
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: He has a billion.
+          before: 'У него́ '
+          after: .
+          accept:
+            - text: миллиа́рд
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (4 …)
+          word: миллио́н
+          accept:
+            - text: миллио́на
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (5 …)
+          word: миллиа́рд
+          accept:
+            - text: миллиа́рдов
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (2 …)
+          word: ты́сяча
+          accept:
+            - text: ты́сячи
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The ticket costs four thousand rubles.
+          answer:
+            text: Билет стоит четыре тысячи рублей.
+            tiles:
+              - surface: билет
+                base: билет
+                reading: биле́т
+                item: ru:word:билет
+              - surface: стоит
+                base: стоить
+                reading: сто́ит
+                item: ru:word:стоить
+              - surface: четыре
+                base: четыре
+                reading: четы́ре
+                item: ru:word:четыре
+              - surface: тысячи
+                base: тысяча
+                reading: ты́сячи
+                item: ru:word:тысяча
+              - surface: рублей
+                base: рубль
+                reading: рубле́й
+                item: ru:word:рубль
+          distractors:
+            - surface: тысяч
+              base: тысяча
+              reading: ты́сяч
+              item: ru:word:тысяча
+            - surface: рубли
+              base: рубль
+              reading: рубли́
+              item: ru:word:рубль
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: There are two million tourists here every year.
+          answer:
+            text: Здесь каждый год два миллиона туристов.
+            tiles:
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: каждый
+                base: каждый
+                reading: ка́ждый
+                item: ru:word:каждый
+              - surface: год
+                base: год
+                reading: год
+                item: ru:word:год
+              - surface: два
+                base: два
+                reading: два
+                item: ru:word:два
+              - surface: миллиона
+                base: миллион
+                reading: миллио́на
+                item: ru:word:миллион
+              - surface: туристов
+                base: турист
+                reading: тури́стов
+                item: ru:word:турист
+          distractors:
+            - surface: туристы
+              base: турист
+              reading: тури́сты
+              item: ru:word:турист
+            - surface: две
+              base: два
+              reading: две
+              item: ru:word:два
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 1
+              - 2
+              - 0
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My phone cost thirty thousand.
+          answer:
+            text: Мой телефон стоил тридцать тысяч.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: телефон
+                base: телефон
+                reading: телефо́н
+                item: ru:word:телефон
+              - surface: стоил
+                base: стоить
+                reading: сто́ил
+                item: ru:word:стоить
+              - surface: тридцать
+                base: тридцать
+                reading: три́дцать
+                item: ru:word:тридцать
+              - surface: тысяч
+                base: тысяча
+                reading: ты́сяч
+                item: ru:word:тысяча
+          distractors:
+            - surface: тысячи
+              base: тысяча
+              reading: ты́сячи
+              item: ru:word:тысяча
+            - surface: стоит
+              base: стоить
+              reading: сто́ит
+              item: ru:word:стоить
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Three million people live in this country.
+          answer:
+            text: В этой стране живёт три миллиона человек.
+            tiles:
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: этой
+                base: этот
+                reading: э́той
+                item: ru:word:этот
+              - surface: стране
+                base: страна
+                reading: стране́
+                item: ru:word:страна
+              - surface: живёт
+                base: жить
+                reading: живёт
+                item: ru:word:жить
+              - surface: три
+                base: три
+                reading: три
+                item: ru:word:три
+              - surface: миллиона
+                base: миллион
+                reading: миллио́на
+                item: ru:word:миллион
+              - surface: человек
+                base: человек
+                reading: челове́к
+                item: ru:word:человек
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a2:in-the-shops:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:in-the-shops:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “How much did you pay for this wallet? (polite)”?
+          options:
+            - text: Ско́лько вы заплати́ли на э́тот кошелёк?
+            - text: Ско́лько вы заплати́ли э́тот кошелёк?
+            - text: Ско́лько вы заплати́ть за э́тот кошелёк?
+            - text: Ско́лько вы заплати́ли за э́тот кошелёк?
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Everything is cheaper today. It is a…
+          options:
+            - text: распрода́жа
+            - text: зарпла́та
+            - text: моне́та
+            - text: ме́лочь
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does the cashier give you after you pay?
+          options:
+            - text: вы́бор
+            - text: паке́т
+            - text: чек
+            - text: покупа́тель
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: You pay nothing. It is…
+          options:
+            - text: до́рого
+            - text: беспла́тно
+            - text: миллио́н
+            - text: деше́вле
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ лю́бит ходи́ть по магази́нам.” mean?
+          options:
+            - text: She likes to work in a shop.
+            - text: She walks past the shops.
+            - text: She likes this shop.
+            - text: She likes to go shopping.
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This shop has a good choice.
+          before: 'В э́том магази́не хоро́ший '
+          after: .
+          accept:
+            - text: вы́бор
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: He spent his whole pay.
+          before: 'Он '
+          after: ' всю зарпла́ту.'
+          accept:
+            - text: потра́тил
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I bought these shoes in an online shop. (a woman)
+          answer:
+            text: Я купила эту обувь в интернет-магазине.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: купила
+                base: купить
+                reading: купи́ла
+                item: ru:word:купить
+              - surface: эту
+                base: этот
+                reading: э́ту
+                item: ru:word:этот
+              - surface: обувь
+                base: обувь
+                reading: о́бувь
+                item: ru:word:обувь
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: интернет-магазине
+                base: интернет-магазин
+                reading: интерне́т-магази́не
+                item: ru:word:интернет-магазин
+          distractors:
+            - surface: этой
+              base: этот
+              reading: э́той
+              item: ru:word:этот
+            - surface: магазина
+              base: магазин
+              reading: магази́на
+              item: ru:word:магазин
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 2
+              - 3
+              - 0
+              - 1
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Fresh products are sold here. (“they sell”)
+          answer:
+            text: Здесь продают свежие продукты.
+            tiles:
+              - surface: здесь
+                base: здесь
+                reading: здесь
+                item: ru:word:здесь
+              - surface: продают
+                base: продавать
+                reading: продаю́т
+                item: ru:word:продавать
+              - surface: свежие
+                base: свежий
+                reading: све́жие
+                item: ru:word:свежий
+              - surface: продукты
+                base: продукт
+                reading: проду́кты
+                item: ru:word:продукт
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 1
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: официа́нт
+              match: waiter
+              item: ru:word:официант
+            - term: подожда́ть
+              match: to wait
+              item: ru:word:подождать
+            - term: меню́
+              match: menu
+              item: ru:word:меню
+            - term: заказа́ть
+              match: to order
+              item: ru:word:заказать
+            - term: чаевы́е
+              match: tip
+              item: ru:word:чаевые
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: зака́зывать
+              match: to order
+              item: ru:word:заказывать
+            - term: буфе́т
+              match: snack bar
+              item: ru:word:буфет
+            - term: кокте́йль
+              match: cocktail
+              item: ru:word:коктейль
+            - term: шампа́нское
+              match: champagne
+              item: ru:word:шампанское
+            - term: рю́мка
+              match: shot glass
+              item: ru:word:рюмка
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: подно́с
+              match: tray
+              item: ru:word:поднос
+            - term: жа́жда
+              match: thirst
+              item: ru:word:жажда
+            - term: питьева́я вода́
+              match: drinking water
+              item: ru:word:питьевая_вода
+            - term: неприя́тный
+              match: disagreeable
+              item: ru:word:неприятный
+            - term: с удово́льствием
+              match: with pleasure
+              item: ru:word:с_удовольствием
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: вдвоём
+              match: two together
+              item: ru:word:вдвоём
+            - term: втроём
+              match: three together
+              item: ru:word:втроём
+            - term: че́тверо
+              match: four
+              item: ru:word:четверо
+            - term: ше́стеро
+              match: six
+              item: ru:word:шестеро
+            - term: кинофи́льм
+              match: motion picture
+              item: ru:word:кинофильм
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: ски́дка
+              match: discount
+              item: ru:word:скидка
+            - term: шути́ть
+              match: to joke
+              item: ru:word:шутить
+            - term: пе́пельница
+              match: ashtray
+              item: ru:word:пепельница
+            - term: ми́нус
+              match: minus
+              item: ru:word:минус
+            - term: аппети́т
+              match: appetite
+              item: ru:word:аппетит
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: пошути́ть
+              match: to joke
+              item: ru:word:пошутить
+            - term: аппети́т
+              match: appetite
+              item: ru:word:аппетит
+            - term: прия́тный
+              match: pleasant
+              item: ru:word:приятный
+            - term: заку́ска
+              match: snack
+              item: ru:word:закуска
+            - term: гарни́р
+              match: garnish
+              item: ru:word:гарнир

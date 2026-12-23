@@ -142,6 +142,10 @@ const RARE: ReadonlySet<string> = new Set([
   'а pronoun',
   'виски́ noun',
   'вра́чу noun',
+  'солью́ verb',
+  'сине́й verb',
+  'хороше́й verb',
+  'свеже́й verb',
   'мо́жет adverb',
   'о́на adjective',
   'по́мочь noun',
@@ -153,7 +157,7 @@ const RARE: ReadonlySet<string> = new Set([
 
 /** Words that share a form with a common one: дел, лет, готов, чай. */
 const RARE_BASES = words(
-  'деть чаять гот лёт лука дал маять мороженый первое третье ежели вона го кой часа оный',
+  'деть чаять гот лёт лука дал маять горячее мороженый первое второе третье ноша ежели вона го кой часа оный',
 );
 
 const TWO = words('два две три четыре полтора полторы');
@@ -169,6 +173,16 @@ function fit(reading: Reading, place: Place): number {
   if (tag === 'noun' && surface.length === 1) score -= 10;
   if (RARE.has(`${reading.reading ?? surface} ${tag}`) || RARE_BASES.has(reading.baseForm ?? ''))
     score -= 8;
+  // Свеже́й for свежее is only said; све́жей рыбы is what is written.
+  if (reading.pos.includes('comparative') && surface.endsWith('ей')) score -= 8;
+  // На второе рыба: a course of a meal; на второе место is second.
+  if (
+    tag === 'noun' &&
+    /^(?:первое|второе)$/.test(surface) &&
+    before === 'на' &&
+    !nounAt(after, (r) => formOf(r) === 'n')
+  )
+    score += 14;
   // Я уже́ до́ма: at home; houses have a word that says so.
   if (reading.reading === 'дома́') score -= 3;
   // Стои́т на мосту́, but сто́ит до́рого.
