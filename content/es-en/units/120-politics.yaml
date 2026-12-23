@@ -1,0 +1,1424 @@
+# A2 unit 120. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:politics
+section: es-en:a2-6
+title: Politics
+status: published
+lessons:
+  - key: es-en:a2:politics:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:presidente
+      - es:word:política
+      - es:word:democrático
+      - es:word:república
+      - es:word:republicano
+      - es:word:elección
+      - es:word:votar
+      - es:word:voto
+      - es:word:representante
+      - es:word:representar
+      - es:word:representación
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: cerebro
+              match: brain
+              item: es:word:cerebro
+            - term: mente
+              match: mind
+              item: es:word:mente
+            - term: medicinal
+              match: medicinal
+              item: es:word:medicinal
+            - term: infectar
+              match: to infect
+              item: es:word:infectar
+            - term: fatiga
+              match: fatigue
+              item: es:word:fatiga
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barra
+              match: bar
+              item: es:word:barra
+            - term: pila
+              match: battery
+              item: es:word:pila
+            - term: cerebro
+              match: brain
+              item: es:word:cerebro
+            - term: mente
+              match: mind
+              item: es:word:mente
+            - term: medicinal
+              match: medicinal
+              item: es:word:medicinal
+  - key: es-en:a2:politics:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:gobierno
+      - es:word:estado
+      - es:word:estatal
+      - es:word:civil
+      - es:word:ciudadano
+      - es:word:constitución
+      - es:word:libertad
+      - es:word:régimen
+      - es:word:sociedad
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: liberar
+              match: to free
+              item: es:word:liberar
+            - term: materno
+              match: maternal
+              item: es:word:materno
+            - term: droga
+              match: drug
+              item: es:word:droga
+            - term: alcohólico
+              match: alcoholic
+              item: es:word:alcohólico
+            - term: medida
+              match: measure
+              item: es:word:medida
+  - key: es-en:a2:politics:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:abolir
+      - es:word:dominar
+      - es:word:defender
+      - es:word:independencia
+      - es:word:independiente
+      - es:word:líder
+      - es:word:sin_embargo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: fortaleza
+              match: fortress
+              item: es:word:fortaleza
+            - term: resistente
+              match: resistant
+              item: es:word:resistente
+            - term: frágil
+              match: fragile
+              item: es:word:frágil
+            - term: natación
+              match: swimming
+              item: es:word:natación
+            - term: olimpiada
+              match: Olympics
+              item: es:word:olimpiada
+  - key: es-en:a2:politics:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:foro
+      - es:word:congreso
+      - es:word:propuesta
+      - es:word:proponer
+      - es:word:promesa
+      - es:word:oral
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: sauna
+              match: sauna
+              item: es:word:sauna
+            - term: habitual
+              match: usual
+              item: es:word:habitual
+            - term: movimiento
+              match: movement
+              item: es:word:movimiento
+            - term: arco
+              match: arch
+              item: es:word:arco
+            - term: cruz
+              match: cross
+              item: es:word:cruz
+  - key: es-en:a2:politics:future-vs-present
+    type: grammar
+    title: 'Promete que bajará los precios: what people promise'
+    status: published
+    items:
+      - es:grammar:future-vs-present
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She promises that she will come back.”?
+          options:
+            - text: Promete volverá.
+            - text: Promete que vuelve ayer.
+            - text: Promete de volver que.
+            - text: Promete que volverá.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “They say that there will be elections in May.”?
+          options:
+            - text: Dicen que habrá elecciones en mayo.
+            - text: Dicen que habrán elecciones en mayo.
+            - text: Dicen habrá elecciones en mayo.
+            - text: Dicen que hay elecciones el mayo pasado.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “He promised that he would lower prices.”?
+          options:
+            - text: Prometió que baja los precios.
+            - text: Prometió que bajó los precios.
+            - text: Promete que bajará los precios.
+            - text: Prometió que bajaría los precios.
+          correct: 3
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I promise to call you. (to a friend)”?
+          options:
+            - text: Prometo que llamarte.
+            - text: Prometo a llamarte.
+            - text: Prometo llamarte.
+            - text: Prometo te llamar.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “El líder dice que no hablará con la prensa.” mean?
+          options:
+            - text: The leader says that he will not speak to the press.
+            - text: The leader did not speak to the press.
+            - text: The press says that the leader will not speak.
+            - text: The leader does not know what to say to the press.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Seguro que lloverá.” mean?
+          options:
+            - text: It is safer when it rains.
+            - text: I am not sure if it will rain.
+            - text: It has surely rained.
+            - text: It will rain for sure.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “El presidente vive en este palacio.” mean?
+          options:
+            - text: The president lives in this palace.
+            - text: The president will live in this palace.
+            - text: The president wants to live in a palace.
+            - text: The palace was built by the president.
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “El gobierno promete que ___ más escuelas.” Which form fits?
+          options:
+            - text: construyó
+            - text: construirá
+            - text: construir
+            - text: construía
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Dijo que ___ mañana.” Which form fits?
+          options:
+            - text: vino
+            - text: venía ayer
+            - text: venir
+            - text: vendría
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Mañana ___ elecciones.” (the date is fixed) Which one is right?
+          options:
+            - text: haya de
+            - text: habrán
+            - text: son en
+            - text: hay
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He says that he will defend the constitution.
+          before: 'Dice que '
+          after: ' la constitución.'
+          accept:
+            - text: defenderá
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They promise that they will help everybody.
+          before: 'Prometen que '
+          after: ' a todos.'
+          accept:
+            - text: ayudarán
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I promise that I will study more.
+          before: 'Prometo '
+          after: ' estudiaré más.'
+          accept:
+            - text: que
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She said that she would call.
+          before: 'Dijo que '
+          after: .
+          accept:
+            - text: llamaría
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The new leader promises to change everything.
+          before: 'El nuevo líder promete '
+          after: ' todo.'
+          accept:
+            - text: cambiar
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They say that the country will be independent.
+          before: 'Dicen que el país '
+          after: ' independiente.'
+          accept:
+            - text: será
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They promise that taxes will not go up.
+          answer:
+            text: Prometen que los impuestos no subirán.
+            tiles:
+              - surface: prometen
+                base: prometer
+                reading: prometen
+                item: es:word:prometer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: impuestos
+                base: impuesto
+                reading: impuestos
+                item: es:word:impuesto
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: subirán
+                base: subir
+                reading: subirán
+                item: es:word:subir
+          distractors:
+            - surface: suben
+              base: subir
+              reading: suben
+              item: es:word:subir
+            - surface: subieron
+              base: subir
+              reading: subieron
+              item: es:word:subir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 4
+              - 5
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The president says that there will be more jobs. (a man; use trabajo)
+          answer:
+            text: El presidente dice que habrá más trabajo.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: presidente
+                base: presidente
+                reading: presidente
+                item: es:word:presidente
+              - surface: dice
+                base: decir
+                reading: dice
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: habrá
+                base: haber
+                reading: habrá
+                item: es:word:haber
+              - surface: más
+                base: más
+                reading: más
+                item: es:word:más
+              - surface: trabajo
+                base: trabajo
+                reading: trabajo
+                item: es:word:trabajo
+          distractors:
+            - surface: habrán
+              base: haber
+              reading: habrán
+              item: es:word:haber
+            - surface: a
+              base: a
+              reading: a
+              item: es:word:a
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 0
+              - 1
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I promise that I will not arrive late.
+          answer:
+            text: Prometo que no llegaré tarde.
+            tiles:
+              - surface: prometo
+                base: prometer
+                reading: prometo
+                item: es:word:prometer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: llegaré
+                base: llegar
+                reading: llegaré
+                item: es:word:llegar
+              - surface: tarde
+                base: tarde
+                reading: tarde
+                item: es:word:tarde
+          distractors:
+            - surface: llegar
+              base: llegar
+              reading: llegar
+              item: es:word:llegar
+            - surface: llegué
+              base: llegar
+              reading: llegué
+              item: es:word:llegar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: They say that the congress will meet tomorrow. (use reunirse)
+          answer:
+            text: Dicen que el congreso se reunirá mañana.
+            tiles:
+              - surface: dicen
+                base: decir
+                reading: dicen
+                item: es:word:decir
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: congreso
+                base: congreso
+                reading: congreso
+                item: es:word:congreso
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: reunirá
+                base: reunir
+                reading: reunirá
+                item: es:word:reunir
+              - surface: mañana
+                base: mañana
+                reading: mañana
+                item: es:word:mañana
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 0
+              - 1
+              - 6
+              - 4
+              - 5
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 6
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 6
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They promise that they will build a hospital.
+          answer:
+            text: Prometen que construirán un hospital.
+            tiles:
+              - surface: prometen
+                base: prometer
+                reading: prometen
+                item: es:word:prometer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: construirán
+                base: construir
+                reading: construirán
+                item: es:word:construir
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: hospital
+                base: hospital
+                reading: hospital
+                item: es:word:hospital
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: She promised me that she would come.
+          answer:
+            text: Me prometió que vendría.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: prometió
+                base: prometer
+                reading: prometió
+                item: es:word:prometer
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: vendría
+                base: venir
+                reading: vendría
+                item: es:word:venir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: He never does what he promises.
+          answer:
+            text: Nunca hace lo que promete.
+            tiles:
+              - surface: nunca
+                base: nunca
+                reading: nunca
+                item: es:word:nunca
+              - surface: hace
+                base: hacer
+                reading: hace
+                item: es:word:hacer
+              - surface: lo
+                base: lo
+                reading: lo
+                item: es:word:lo
+              - surface: que
+                base: que
+                reading: que
+                item: es:word:que
+              - surface: promete
+                base: prometer
+                reading: promete
+                item: es:word:prometer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:politics:connectors-contrast
+    type: grammar
+    title: 'Sin embargo, en cambio: but and however'
+    status: published
+    items:
+      - es:grammar:connectors-contrast
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The plan is good. However, it costs a lot.”?
+          options:
+            - text: El plan es bueno. Sin embargo, cuesta mucho.
+            - text: El plan es bueno. En cambio de, cuesta mucho.
+            - text: El plan es bueno. Sino, cuesta mucho.
+            - text: El plan es bueno. Porque, cuesta mucho.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is not a republic but a kingdom.”?
+          options:
+            - text: No es una república, pero un reino.
+            - text: No es una república, sin embargo un reino.
+            - text: No es una república, sino un reino.
+            - text: No es una república, en cambio un reino de.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Although it was raining, there was a party.”?
+          options:
+            - text: Sin embargo llovía, hubo una fiesta.
+            - text: Aunque llovía, hubo una fiesta.
+            - text: Pero llovía, hubo una fiesta.
+            - text: En cambio llovía, hubo una fiesta.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I like tea. My brother, on the other hand, prefers
+            coffee.”?
+          options:
+            - text: Me gusta el té. Mi hermano, en cambio, prefiere el café.
+            - text: Me gusta el té. Mi hermano, en vez, prefiere el café.
+            - text: Me gusta el té. Mi hermano, sino, prefiere el café.
+            - text: Me gusta el té. Mi hermano, aunque, prefiere el café.
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Tenía mucho dinero. Sin embargo, no era feliz.” mean?
+          options:
+            - text: He had a lot of money, so he was happy.
+            - text: He was not happy because he had no money.
+            - text: He had a lot of money. However, he was not happy.
+            - text: He had a lot of money, but he gave it away.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Aunque no gana mucho, ayuda a todos.” mean?
+          options:
+            - text: She does not help anyone because she does not earn much.
+            - text: Everyone helps her because she does not earn much.
+            - text: Although she does not earn much, she helps everyone.
+            - text: She earns a lot, but she does not help anyone.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “En la costa hace calor; en la sierra, en cambio, hace frío.”
+            mean?
+          options:
+            - text: It is hot on the coast and in the mountains.
+            - text: The weather changes from the coast to the mountains every day.
+            - text: It is cold on the coast because it is hot in the mountains.
+            - text: It is hot on the coast; in the mountains, on the other hand, it is cold.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Es muy joven, ___ sabe mucho.” Which word fits?
+          options:
+            - text: pero
+            - text: sino
+            - text: en cambio de
+            - text: porque
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “No votó el lunes, ___ el martes.” Which word fits?
+          options:
+            - text: pero
+            - text: sino
+            - text: aunque
+            - text: sin embargo
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What comes after “Sin embargo” at the start of a sentence?
+          options:
+            - text: “que”
+            - text: “de”
+            - text: a question mark
+            - text: a comma
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The president promised a lot. However, nothing changed.
+          before: 'El presidente prometió mucho. Sin '
+          after: ', nada cambió.'
+          accept:
+            - text: embargo
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My parents voted. I, on the other hand, forgot.
+          before: 'Mis padres votaron. A mí, en '
+          after: ', se me olvidó.'
+          accept:
+            - text: cambio
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Although he is the leader, nobody listens to him.
+          before: ''
+          after: ' es el líder, nadie lo escucha.'
+          accept:
+            - text: Aunque
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I do not want money but freedom.
+          before: 'No quiero dinero, '
+          after: ' libertad.'
+          accept:
+            - text: sino
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I like politics, but I do not want to be president.
+          before: 'Me gusta la política, '
+          after: ' no quiero ser presidente.'
+          accept:
+            - text: pero
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: It was late. However, everyone stayed.
+          before: 'Era tarde. '
+          after: ' embargo, todos se quedaron.'
+          accept:
+            - text: Sin
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Although I do not agree, I understand your idea. (to a friend)
+          answer:
+            text: Aunque no estoy de acuerdo, entiendo tu idea.
+            tiles:
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: estoy
+                base: estar
+                reading: estoy
+                item: es:word:estar
+              - surface: de acuerdo
+                base: de acuerdo
+                reading: de acuerdo
+                item: es:word:de_acuerdo
+              - surface: entiendo
+                base: entender
+                reading: entiendo
+                item: es:word:entender
+              - surface: tu
+                base: tu
+                reading: tu
+                item: es:word:tu
+              - surface: idea
+                base: idea
+                reading: idea
+                item: es:word:idea
+          distractors:
+            - surface: pero
+              base: pero
+              reading: pero
+              item: es:word:pero
+            - surface: sino
+              base: sino
+              reading: sino
+              item: es:word:sino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: It is not a promise but a law.
+          answer:
+            text: No es una promesa, sino una ley.
+            tiles:
+              - surface: no
+                base: no
+                reading: no
+                item: es:word:no
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: promesa
+                base: promesa
+                reading: promesa
+                item: es:word:promesa
+              - surface: sino
+                base: sino
+                reading: sino
+                item: es:word:sino
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: ley
+                base: ley
+                reading: ley
+                item: es:word:ley
+          distractors:
+            - surface: pero
+              base: pero
+              reading: pero
+              item: es:word:pero
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She works a lot. However, she earns little.
+          answer:
+            text: Trabaja mucho. Sin embargo, gana poco.
+            tiles:
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: sin embargo
+                base: sin embargo
+                reading: sin embargo
+                item: es:word:sin_embargo
+              - surface: gana
+                base: gana
+                reading: gana
+                item: es:word:gana
+              - surface: poco
+                base: poco
+                reading: poco
+                item: es:word:poco
+          distractors:
+            - surface: cambio
+              base: cambio
+              reading: cambio
+              item: es:word:cambio
+            - surface: sino
+              base: sino
+              reading: sino
+              item: es:word:sino
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: It was very cold. However, we went out. (use hacer)
+          answer:
+            text: Hacía mucho frío. Sin embargo, salimos.
+            tiles:
+              - surface: hacía
+                base: hacer
+                reading: hacía
+                item: es:word:hacer
+              - surface: mucho
+                base: mucho
+                reading: mucho
+                item: es:word:mucho
+              - surface: frío
+                base: frío
+                reading: frío
+                item: es:word:frío
+              - surface: sin embargo
+                base: sin embargo
+                reading: sin embargo
+                item: es:word:sin_embargo
+              - surface: salimos
+                base: salir
+                reading: salimos
+                item: es:word:salir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The city is big, but very quiet.
+          answer:
+            text: La ciudad es grande, pero muy tranquila.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: ciudad
+                base: ciudad
+                reading: ciudad
+                item: es:word:ciudad
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: grande
+                base: grande
+                reading: grande
+                item: es:word:grande
+              - surface: pero
+                base: pero
+                reading: pero
+                item: es:word:pero
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: tranquila
+                base: tranquilo
+                reading: tranquila
+                item: es:word:tranquilo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: Although he is old, he works every day.
+          answer:
+            text: Aunque es viejo, trabaja todos los días.
+            tiles:
+              - surface: aunque
+                base: aunque
+                reading: aunque
+                item: es:word:aunque
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: viejo
+                base: viejo
+                reading: viejo
+                item: es:word:viejo
+              - surface: trabaja
+                base: trabajar
+                reading: trabaja
+                item: es:word:trabajar
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: días
+                base: día
+                reading: días
+                item: es:word:día
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: I went to the meeting. He, on the other hand, stayed home.
+          answer:
+            text: Yo fui a la reunión. Él, en cambio, se quedó en casa.
+            tiles:
+              - surface: yo
+                base: yo
+                reading: yo
+                item: es:word:yo
+              - surface: fui
+                base: ir
+                reading: fui
+                item: es:word:ir
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: reunión
+                base: reunión
+                reading: reunión
+                item: es:word:reunión
+              - surface: él
+                base: él
+                reading: él
+                item: es:word:él
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: cambio
+                base: cambio
+                reading: cambio
+                item: es:word:cambio
+              - surface: se
+                base: se
+                reading: se
+                item: es:word:se
+              - surface: quedó
+                base: quedar
+                reading: quedó
+                item: es:word:quedar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: casa
+                base: casa
+                reading: casa
+                item: es:word:casa
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+              - 11
+  - key: es-en:a2:politics:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:politics:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The government proposes a new law.”?
+          options:
+            - text: El gobierno domina una nueva ley.
+            - text: El gobierno propone una nueva ley.
+            - text: El voto propone una nueva ley.
+            - text: El gobierno representa una nueva ley.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “El país logró su independencia en 1821.” mean?
+          options:
+            - text: The country lost its independence in 1821.
+            - text: The country has had 1821 elections.
+            - text: The country gained its independence in 1821.
+            - text: The country was not independent after 1821.
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who lives in a country and can vote there?
+          options:
+            - text: el líder
+            - text: el ciudadano
+            - text: el foro
+            - text: el régimen
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Slavery was… (it ended by law)
+          options:
+            - text: defendida
+            - text: oral
+            - text: estatal
+            - text: abolida
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: He promises that he will defend our freedom.
+          before: 'Promete que '
+          after: ' nuestra libertad.'
+          accept:
+            - text: defenderá
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The plan is good. However, it is expensive.
+          before: 'El plan es bueno. Sin '
+          after: ', es caro.'
+          accept:
+            - text: embargo
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The congress represents all the citizens.
+          answer:
+            text: El congreso representa a todos los ciudadanos.
+            tiles:
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: congreso
+                base: congreso
+                reading: congreso
+                item: es:word:congreso
+              - surface: representa
+                base: representar
+                reading: representa
+                item: es:word:representar
+              - surface: a
+                base: a
+                reading: a
+                item: es:word:a
+              - surface: todos
+                base: todo
+                reading: todos
+                item: es:word:todo
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: ciudadanos
+                base: ciudadano
+                reading: ciudadanos
+                item: es:word:ciudadano
+          distractors:
+            - surface: la
+              base: el
+              reading: la
+              item: es:word:el
+            - surface: de
+              base: de
+              reading: de
+              item: es:word:de
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The election of the president will be on Sunday.
+          answer:
+            text: La elección del presidente será el domingo.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: elección
+                base: elección
+                reading: elección
+                item: es:word:elección
+              - surface: del
+                base: de
+                reading: del
+                item: es:word:de
+              - surface: presidente
+                base: presidente
+                reading: presidente
+                item: es:word:presidente
+              - surface: será
+                base: ser
+                reading: será
+                item: es:word:ser
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: domingo
+                base: domingo
+                reading: domingo
+                item: es:word:domingo
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 5
+              - 6
+              - 4
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: diplomático
+              match: diplomatic
+              item: es:word:diplomático
+            - term: ministerio
+              match: ministry
+              item: es:word:ministerio
+            - term: certificado
+              match: certificate
+              item: es:word:certificado
+            - term: expediente
+              match: file
+              item: es:word:expediente
+            - term: inscribir
+              match: to register
+              item: es:word:inscribir
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: inscripción
+              match: registration
+              item: es:word:inscripción
+            - term: estancia
+              match: stay
+              item: es:word:estancia
+            - term: residente
+              match: resident
+              item: es:word:residente
+            - term: canadiense
+              match: Canadian
+              item: es:word:canadiense
+            - term: norteamericano
+              match: American
+              item: es:word:norteamericano
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: irlandés
+              match: Irish
+              item: es:word:irlandés
+            - term: boliviano
+              match: Bolivian
+              item: es:word:boliviano
+            - term: venezolano
+              match: Venezuelan
+              item: es:word:venezolano
+            - term: uruguayo
+              match: Uruguayan
+              item: es:word:uruguayo
+            - term: costarricense
+              match: Costa Rican
+              item: es:word:costarricense
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: nicaragüense
+              match: Nicaraguan
+              item: es:word:nicaragüense
+            - term: ruso
+              match: Russian
+              item: es:word:ruso
+            - term: soviético
+              match: Soviet
+              item: es:word:soviético
+            - term: asiático
+              match: Asian
+              item: es:word:asiático
+            - term: africano
+              match: African
+              item: es:word:africano
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: secretaría
+              match: secretariat
+              item: es:word:secretaría
+            - term: sección
+              match: section
+              item: es:word:sección
+            - term: recinto
+              match: site
+              item: es:word:recinto
+            - term: asistente
+              match: assistant
+              item: es:word:asistente
+            - term: gestión
+              match: management
+              item: es:word:gestión
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: auxiliar
+              match: assistant
+              item: es:word:auxiliar
+            - term: encargar
+              match: to order
+              item: es:word:encargar
+            - term: designar
+              match: to designate
+              item: es:word:designar
+            - term: administrativo
+              match: administrative
+              item: es:word:administrativo
+            - term: peluquería
+              match: hair salon
+              item: es:word:peluquería

@@ -1,0 +1,1350 @@
+# A2 unit 119. Plan: content/es-en/plan/a2.md.
+key: es-en:a2:at-the-consulate
+section: es-en:a2-6
+title: Papers and offices
+status: published
+lessons:
+  - key: es-en:a2:at-the-consulate:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - es:word:diplomático
+      - es:word:ministerio
+      - es:word:certificado
+      - es:word:expediente
+      - es:word:inscribir
+      - es:word:inscripción
+      - es:word:estancia
+      - es:word:residente
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: informática
+              match: computer science
+              item: es:word:informática
+            - term: informático
+              match: computer
+              item: es:word:informático
+            - term: tecnología
+              match: technology
+              item: es:word:tecnología
+            - term: tecnológico
+              match: technological
+              item: es:word:tecnológico
+            - term: portátil
+              match: portable
+              item: es:word:portátil
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: falla
+              match: fault
+              item: es:word:falla
+            - term: instalar
+              match: to install
+              item: es:word:instalar
+            - term: instalación
+              match: installation
+              item: es:word:instalación
+            - term: automático
+              match: automatic
+              item: es:word:automático
+            - term: función
+              match: function
+              item: es:word:función
+  - key: es-en:a2:at-the-consulate:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - es:word:canadiense
+      - es:word:norteamericano
+      - es:word:irlandés
+      - es:word:boliviano
+      - es:word:venezolano
+      - es:word:uruguayo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: web
+              match: website
+              item: es:word:web
+            - term: imposible
+              match: impossible
+              item: es:word:imposible
+            - term: vía
+              match: track
+              item: es:word:vía
+            - term: usuario
+              match: user
+              item: es:word:usuario
+            - term: usual
+              match: usual
+              item: es:word:usual
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: uso
+              match: use
+              item: es:word:uso
+            - term: activar
+              match: to activate
+              item: es:word:activar
+            - term: informática
+              match: computer science
+              item: es:word:informática
+            - term: informático
+              match: computer
+              item: es:word:informático
+            - term: tecnología
+              match: technology
+              item: es:word:tecnología
+  - key: es-en:a2:at-the-consulate:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - es:word:costarricense
+      - es:word:nicaragüense
+      - es:word:ruso
+      - es:word:soviético
+      - es:word:asiático
+      - es:word:africano
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: aplicación
+              match: application
+              item: es:word:aplicación
+            - term: aplicar
+              match: to apply
+              item: es:word:aplicar
+            - term: programar
+              match: to program
+              item: es:word:programar
+            - term: grabar
+              match: to record
+              item: es:word:grabar
+            - term: guardar
+              match: to keep
+              item: es:word:guardar
+  - key: es-en:a2:at-the-consulate:usted-formal-requests
+    type: grammar
+    title: '¿Podría decirme…?: asking politely at an office'
+    status: published
+    items:
+      - es:grammar:usted-formal-requests
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Could you tell me where the consulate is?
+            (polite)”?
+          options:
+            - text: ¿Podría decirme dónde está el consulado?
+            - text: ¿Podría decirme dónde el consulado?
+            - text: ¿Podría me decir dónde está el consulado?
+            - text: ¿Podría dígame dónde está el consulado?
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Would you mind waiting a moment? (polite)”?
+          options:
+            - text: ¿Le importaría esperar un momento?
+            - text: ¿Le importaría espera un momento?
+            - text: ¿Usted importaría esperar un momento?
+            - text: ¿Le importa que esperar un momento?
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “I wanted to make an appointment. (polite; use
+            pedir)”?
+          options:
+            - text: Quería pedido una cita.
+            - text: Quería pedir una cita.
+            - text: Quise pido una cita.
+            - text: Quería a pedir una cita.
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you know if the office is open? (polite)”?
+          options:
+            - text: ¿Sabe que la oficina está abierta si?
+            - text: ¿Sabes sí la oficina está abierta?
+            - text: ¿Sabe la oficina si abierta?
+            - text: ¿Sabe si la oficina está abierta?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “¿Sería tan amable de firmar aquí?” mean?
+          options:
+            - text: Is this the nice man who signed here?
+            - text: Would you be so kind as to sign here?
+            - text: Were you nice when you signed here?
+            - text: Would it be good to sign here?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “¿Me permite su pasaporte, por favor?” mean?
+          options:
+            - text: Do you want a passport, please?
+            - text: May I see your passport, please?
+            - text: May I use my passport, please?
+            - text: Is this passport yours, please?
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Quisiera hablar con el director.” mean?
+          options:
+            - text: The director wanted to speak with me.
+            - text: Does the director want to speak?
+            - text: I spoke with the director.
+            - text: I would like to speak with the director.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: Which one is the most polite?
+          options:
+            - text: Cierra la ventana.
+            - text: Cierre la ventana.
+            - text: ¿Cierras la ventana?
+            - text: ¿Podría cerrar la ventana?
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “¿Podría decirme ___ dura la espera?” Which word fits?
+          options:
+            - text: cuánto
+            - text: cuanto
+            - text: que
+            - text: cómo de
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: How do you begin a question to a stranger at an office?
+          options:
+            - text: Disculpe,
+            - text: Oye,
+            - text: Mira,
+            - text: Chao,
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Could you help me, please? (polite)
+          before: ¿
+          after: ' ayudarme, por favor?'
+          accept:
+            - text: Podría
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Would you mind repeating your name? (polite)
+          before: '¿Le '
+          after: ' repetir su nombre?'
+          accept:
+            - text: importaría
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Could you tell me what time it closes? (polite)
+          before: '¿Podría decirme a '
+          after: ' hora cierra?'
+          accept:
+            - text: qué
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I wanted to ask you something. (polite; use preguntar)
+          before: ''
+          after: ' preguntarle algo.'
+          accept:
+            - text: Quería
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Do you know if there is a bank near here? (polite)
+          before: '¿Sabe '
+          after: ' hay un banco cerca de aquí?'
+          accept:
+            - text: si
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Would you be so kind as to call me tomorrow? (polite)
+          before: '¿Sería tan '
+          after: ' de llamarme mañana?'
+          accept:
+            - text: amable
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Could you tell me how much it costs? (polite)
+          answer:
+            text: ¿Podría decirme cuánto cuesta?
+            tiles:
+              - surface: podría
+                base: poder
+                reading: podría
+                item: es:word:poder
+              - surface: decirme
+                base: decir
+                reading: decirme
+                item: es:word:decir
+              - surface: cuánto
+                base: cuánto
+                reading: cuánto
+                item: es:word:cuánto
+              - surface: cuesta
+                base: costar
+                reading: cuesta
+                item: es:word:costar
+          distractors:
+            - surface: dígame
+              base: decir
+              reading: dígame
+              item: es:word:decir
+            - surface: costar
+              base: costar
+              reading: costar
+              item: es:word:costar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I would like to register for the course. (use me gustaría, inscribirse)
+          answer:
+            text: Me gustaría inscribirme en el curso.
+            tiles:
+              - surface: me
+                base: me
+                reading: me
+                item: es:word:me
+              - surface: gustaría
+                base: gustar
+                reading: gustaría
+                item: es:word:gustar
+              - surface: inscribirme
+                base: inscribir
+                reading: inscribirme
+                item: es:word:inscribir
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: el
+                base: el
+                reading: el
+                item: es:word:el
+              - surface: curso
+                base: curso
+                reading: curso
+                item: es:word:curso
+          distractors:
+            - surface: gustaba
+              base: gustar
+              reading: gustaba
+              item: es:word:gustar
+            - surface: inscribo
+              base: inscribir
+              reading: inscribo
+              item: es:word:inscribir
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Would you mind closing the door? (polite)
+          answer:
+            text: ¿Le importaría cerrar la puerta?
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: importaría
+                base: importar
+                reading: importaría
+                item: es:word:importar
+              - surface: cerrar
+                base: cerrar
+                reading: cerrar
+                item: es:word:cerrar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: puerta
+                base: puerta
+                reading: puerta
+                item: es:word:puerta
+          distractors:
+            - surface: cierra
+              base: cerrar
+              reading: cierra
+              item: es:word:cerrar
+            - surface: lo
+              base: el
+              reading: lo
+              item: es:word:el
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Could you write your last name here? (polite)
+          answer:
+            text: ¿Podría escribir su apellido aquí?
+            tiles:
+              - surface: podría
+                base: poder
+                reading: podría
+                item: es:word:poder
+              - surface: escribir
+                base: escribir
+                reading: escribir
+                item: es:word:escribir
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: apellido
+                base: apellido
+                reading: apellido
+                item: es:word:apellido
+              - surface: aquí
+                base: aquí
+                reading: aquí
+                item: es:word:aquí
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 4
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Excuse me, do you know where the exit is? (polite)
+          answer:
+            text: Disculpe, ¿sabe dónde está la salida?
+            tiles:
+              - surface: disculpe
+                base: disculpar
+                reading: disculpe
+                item: es:word:disculpar
+              - surface: sabe
+                base: saber
+                reading: sabe
+                item: es:word:saber
+              - surface: dónde
+                base: dónde
+                reading: dónde
+                item: es:word:dónde
+              - surface: está
+                base: estar
+                reading: está
+                item: es:word:estar
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: salida
+                base: salida
+                reading: salida
+                item: es:word:salida
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: I wanted to order a certificate. (use pedir)
+          answer:
+            text: Quería pedir un certificado.
+            tiles:
+              - surface: quería
+                base: querer
+                reading: quería
+                item: es:word:querer
+              - surface: pedir
+                base: pedir
+                reading: pedir
+                item: es:word:pedir
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: certificado
+                base: certificado
+                reading: certificado
+                item: es:word:certificado
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: May I ask you a question? (polite; use hacer)
+          answer:
+            text: ¿Le puedo hacer una pregunta?
+            tiles:
+              - surface: le
+                base: le
+                reading: le
+                item: es:word:le
+              - surface: puedo
+                base: poder
+                reading: puedo
+                item: es:word:poder
+              - surface: hacer
+                base: hacer
+                reading: hacer
+                item: es:word:hacer
+              - surface: una
+                base: un
+                reading: una
+                item: es:word:un
+              - surface: pregunta
+                base: pregunta
+                reading: pregunta
+                item: es:word:pregunta
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: es-en:a2:at-the-consulate:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - es:word:secretaría
+      - es:word:sección
+      - es:word:recinto
+      - es:word:asistente
+      - es:word:auxiliar
+      - es:word:gestión
+      - es:word:encargar
+      - es:word:designar
+      - es:word:administrativo
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: desconectar
+              match: to disconnect
+              item: es:word:desconectar
+            - term: red
+              match: network
+              item: es:word:red
+            - term: chip
+              match: chip
+              item: es:word:chip
+            - term: cable
+              match: cable
+              item: es:word:cable
+            - term: máquina
+              match: machine
+              item: es:word:máquina
+  - key: es-en:a2:at-the-consulate:nationality-article
+    type: grammar
+    title: 'Los rusos, un canadiense: people by where they are from'
+    status: published
+    items:
+      - es:grammar:nationality-article
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Venezuelans cook very well.”?
+          options:
+            - text: Venezolanos cocinan muy bien.
+            - text: Las gentes venezolanos cocinan muy bien.
+            - text: Los venezolanos cocinan muy bien.
+            - text: Los Venezuela cocinan muy bien.
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am Bolivian. (a woman)”?
+          options:
+            - text: Soy la boliviana.
+            - text: Soy Boliviana de.
+            - text: Estoy boliviana.
+            - text: Soy boliviana.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “A Canadian woman helped us.”?
+          options:
+            - text: Una canadiense nos ayudó.
+            - text: Una canadiensa nos ayudó.
+            - text: Canadiense nos ayudó.
+            - text: La canadiense mujer nos ayudó una.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “He is a very famous Uruguayan.”?
+          options:
+            - text: Es uruguayo muy famoso un.
+            - text: Está un uruguayo muy famoso.
+            - text: Es un uruguayo muy famoso.
+            - text: Es el muy uruguayo famoso.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Los irlandeses son muy simpáticos.” mean?
+          options:
+            - text: The Irishman is very nice.
+            - text: Two Irish people were very nice.
+            - text: Ireland is very nice.
+            - text: Irish people are very nice.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “El ruso no es fácil.” mean?
+          options:
+            - text: Russia is not easy to visit.
+            - text: Russian is not easy.
+            - text: The Russians are not easy.
+            - text: The Russian girl is not easy to understand.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does “Conocí a un nicaragüense en el consulado.” mean?
+          options:
+            - text: I know the consulate in Nicaragua.
+            - text: I met a woman from Nicaragua at the consulate.
+            - text: The Nicaraguans work at the consulate.
+            - text: I met a Nicaraguan man at the consulate.
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is the feminine of “irlandés”?
+          options:
+            - text: irlandesa
+            - text: irlandésa
+            - text: irlandense
+            - text: irlanda
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Mis vecinos son ___.” (from Canada) Which form is right?
+          options:
+            - text: canadiensos
+            - text: los canadiense
+            - text: Canadienses
+            - text: canadienses
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Which one is written correctly?
+          options:
+            - text: los Africanos
+            - text: africanos los
+            - text: Los de África Africanos
+            - text: los africanos
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Costa Ricans say “pura vida”.
+          before: ''
+          after: ' costarricenses dicen “pura vida”.'
+          accept:
+            - text: Los
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: My boss is Russian. (a woman)
+          before: 'Mi jefa es '
+          after: .
+          accept:
+            - text: rusa
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I have two Uruguayan friends. (men)
+          before: 'Tengo dos amigos '
+          after: .
+          accept:
+            - text: uruguayos
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: She is a very well-known Bolivian.
+          before: 'Es '
+          after: ' boliviana muy conocida.'
+          accept:
+            - text: una
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Many Venezuelans live in this city.
+          before: 'Muchos '
+          after: ' viven en esta ciudad.'
+          accept:
+            - text: venezolanos
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Do Canadians drink a lot of coffee?
+          before: ¿
+          after: ' canadienses toman mucho café?'
+          accept:
+            - text: Los
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Nicaraguans are very proud of their country.
+          answer:
+            text: Los nicaragüenses están muy orgullosos de su país.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: nicaragüenses
+                base: nicaragüense
+                reading: nicaragüenses
+                item: es:word:nicaragüense
+              - surface: están
+                base: estar
+                reading: están
+                item: es:word:estar
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: orgullosos
+                base: orgulloso
+                reading: orgullosos
+                item: es:word:orgulloso
+              - surface: de
+                base: de
+                reading: de
+                item: es:word:de
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: país
+                base: país
+                reading: país
+                item: es:word:país
+          distractors:
+            - surface: son
+              base: ser
+              reading: son
+              item: es:word:ser
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            - - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: An Irish man teaches English at my school.
+          answer:
+            text: Un irlandés enseña inglés en mi escuela.
+            tiles:
+              - surface: un
+                base: un
+                reading: un
+                item: es:word:un
+              - surface: irlandés
+                base: irlandés
+                reading: irlandés
+                item: es:word:irlandés
+              - surface: enseña
+                base: enseñar
+                reading: enseña
+                item: es:word:enseñar
+              - surface: inglés
+                base: inglés
+                reading: inglés
+                item: es:word:inglés
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: escuela
+                base: escuela
+                reading: escuela
+                item: es:word:escuela
+          distractors:
+            - surface: una
+              base: un
+              reading: una
+              item: es:word:un
+            - surface: irlandesa
+              base: irlandés
+              reading: irlandesa
+              item: es:word:irlandés
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+            - - 4
+              - 5
+              - 6
+              - 0
+              - 1
+              - 2
+              - 3
+            - - 4
+              - 5
+              - 6
+              - 2
+              - 3
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Her husband is Asian.
+          answer:
+            text: Su esposo es asiático.
+            tiles:
+              - surface: su
+                base: su
+                reading: su
+                item: es:word:su
+              - surface: esposo
+                base: esposo
+                reading: esposo
+                item: es:word:esposo
+              - surface: es
+                base: ser
+                reading: es
+                item: es:word:ser
+              - surface: asiático
+                base: asiático
+                reading: asiático
+                item: es:word:asiático
+          distractors:
+            - surface: un
+              base: un
+              reading: un
+              item: es:word:un
+            - surface: está
+              base: estar
+              reading: está
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The Americans arrived yesterday. (use norteamericano, men)
+          answer:
+            text: Los norteamericanos llegaron ayer.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: norteamericanos
+                base: norteamericano
+                reading: norteamericanos
+                item: es:word:norteamericano
+              - surface: llegaron
+                base: llegar
+                reading: llegaron
+                item: es:word:llegar
+              - surface: ayer
+                base: ayer
+                reading: ayer
+                item: es:word:ayer
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Bolivians speak Spanish and other languages.
+          answer:
+            text: Los bolivianos hablan español y otras lenguas.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: bolivianos
+                base: boliviano
+                reading: bolivianos
+                item: es:word:boliviano
+              - surface: hablan
+                base: hablar
+                reading: hablan
+                item: es:word:hablar
+              - surface: español
+                base: español
+                reading: español
+                item: es:word:español
+              - surface: y
+                base: y
+                reading: y
+                item: es:word:y
+              - surface: otras
+                base: otro
+                reading: otras
+                item: es:word:otro
+              - surface: lenguas
+                base: lengua
+                reading: lenguas
+                item: es:word:lengua
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-3
+        type: reorder
+        payload:
+          prompt: My grandmother was Russian.
+          answer:
+            text: Mi abuela era rusa.
+            tiles:
+              - surface: mi
+                base: mi
+                reading: mi
+                item: es:word:mi
+              - surface: abuela
+                base: abuelo
+                reading: abuela
+                item: es:word:abuelo
+              - surface: era
+                base: ser
+                reading: era
+                item: es:word:ser
+              - surface: rusa
+                base: ruso
+                reading: rusa
+                item: es:word:ruso
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: order-4
+        type: reorder
+        payload:
+          prompt: Two Bolivian women work in this office.
+          answer:
+            text: Dos bolivianas trabajan en esta oficina.
+            tiles:
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: bolivianas
+                base: boliviano
+                reading: bolivianas
+                item: es:word:boliviano
+              - surface: trabajan
+                base: trabajar
+                reading: trabajan
+                item: es:word:trabajar
+              - surface: en
+                base: en
+                reading: en
+                item: es:word:en
+              - surface: esta
+                base: este
+                reading: esta
+                item: es:word:este
+              - surface: oficina
+                base: oficina
+                reading: oficina
+                item: es:word:oficina
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+  - key: es-en:a2:at-the-consulate:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: es-en:a2:at-the-consulate:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I need a certificate for the ministry.”?
+          options:
+            - text: Necesito un expediente por el ministerio.
+            - text: Necesito un recinto para el ministerio.
+            - text: Necesito una estancia para el ministerio.
+            - text: Necesito un certificado para el ministerio.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does “Me encargaron un informe.” mean?
+          options:
+            - text: They took my report.
+            - text: They asked me to do a report.
+            - text: I was in charge of the office.
+            - text: I asked them for a report.
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: How long you stay in a country is your…
+          options:
+            - text: gestión
+            - text: sección
+            - text: estancia
+            - text: secretaría
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Someone who lives in a place is a…
+          options:
+            - text: asistente
+            - text: residente
+            - text: diplomático
+            - text: auxiliar
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: A person from Costa Rica is…
+          options:
+            - text: costarricense
+            - text: nicaragüense
+            - text: boliviano
+            - text: uruguayo
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I want to register for the course. (use inscribirse)
+          before: 'Quiero '
+          after: ' en el curso.'
+          accept:
+            - text: inscribirme
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Could you tell me where the exit is? (polite)
+          before: '¿Podría '
+          after: ' dónde está la salida?'
+          accept:
+            - text: decirme
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The assistant was very kind. (a woman)
+          answer:
+            text: La asistente fue muy amable.
+            tiles:
+              - surface: la
+                base: el
+                reading: la
+                item: es:word:el
+              - surface: asistente
+                base: asistente
+                reading: asistente
+                item: es:word:asistente
+              - surface: fue
+                base: ser
+                reading: fue
+                item: es:word:ser
+              - surface: muy
+                base: muy
+                reading: muy
+                item: es:word:muy
+              - surface: amable
+                base: amable
+                reading: amable
+                item: es:word:amable
+          distractors:
+            - surface: el
+              base: el
+              reading: el
+              item: es:word:el
+            - surface: estuvo
+              base: estar
+              reading: estuvo
+              item: es:word:estar
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Canadians speak two languages. (use lengua)
+          answer:
+            text: Los canadienses hablan dos lenguas.
+            tiles:
+              - surface: los
+                base: el
+                reading: los
+                item: es:word:el
+              - surface: canadienses
+                base: canadiense
+                reading: canadienses
+                item: es:word:canadiense
+              - surface: hablan
+                base: hablar
+                reading: hablan
+                item: es:word:hablar
+              - surface: dos
+                base: dos
+                reading: dos
+                item: es:word:dos
+              - surface: lenguas
+                base: lengua
+                reading: lenguas
+                item: es:word:lengua
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: peluquería
+              match: hair salon
+              item: es:word:peluquería
+            - term: quiosco
+              match: kiosk
+              item: es:word:quiosco
+            - term: sede
+              match: headquarters
+              item: es:word:sede
+            - term: almacén
+              match: warehouse
+              item: es:word:almacén
+            - term: hamburguesa
+              match: hamburger
+              item: es:word:hamburguesa
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: columna
+              match: column
+              item: es:word:columna
+            - term: sinagoga
+              match: synagogue
+              item: es:word:sinagoga
+            - term: claustro
+              match: cloister
+              item: es:word:claustro
+            - term: pilar
+              match: pillar
+              item: es:word:pilar
+            - term: bloque
+              match: block
+              item: es:word:bloque
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: bloqueo
+              match: blockade
+              item: es:word:bloqueo
+            - term: circuito
+              match: circuit
+              item: es:word:circuito
+            - term: ferrocarril
+              match: railroad
+              item: es:word:ferrocarril
+            - term: ambulante
+              match: traveling
+              item: es:word:ambulante
+            - term: entorno
+              match: environment
+              item: es:word:entorno
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: infraestructura
+              match: infrastructure
+              item: es:word:infraestructura
+            - term: construcción
+              match: construction
+              item: es:word:construcción
+            - term: local
+              match: local
+              item: es:word:local
+            - term: emblemático
+              match: emblematic
+              item: es:word:emblemático
+            - term: renacimiento
+              match: rebirth
+              item: es:word:renacimiento
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: barroco
+              match: Baroque
+              item: es:word:barroco
+            - term: rascacielos
+              match: skyscraper
+              item: es:word:rascacielos
+            - term: inmenso
+              match: immense
+              item: es:word:inmenso
+            - term: reformar
+              match: to reform
+              item: es:word:reformar
+            - term: fundar
+              match: to found
+              item: es:word:fundar
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: puesta
+              match: setting
+              item: es:word:puesta
+            - term: lanzar
+              match: to throw
+              item: es:word:lanzar
+            - term: marino
+              match: marine
+              item: es:word:marino
+            - term: muelle
+              match: dock
+              item: es:word:muelle
+            - term: universal
+              match: universal
+              item: es:word:universal

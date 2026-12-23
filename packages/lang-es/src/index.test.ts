@@ -539,7 +539,10 @@ describe('conjugation practice (FR-249)', () => {
   it('never drills vosotros, and writes the pronoun of a reflexive verb', () => {
     const items = [{ item: word('levantarse', 'verb', 'to get up'), learned: true }];
     const seen = new Map<string, string[]>();
-    for (let round = 0; round < 150; round++) {
+    // The exercises are drawn at random: go on until each form checked below has come up.
+    const wanted = ['Present: yo', 'Gerund (-ando, -iendo)', 'Imperfect subjunctive: nosotros'];
+    const missing = () => wanted.some((prompt) => !seen.has(prompt));
+    for (let round = 0; round < 150 || (missing() && round < 5000); round++) {
       const options = mode.options!.map((o) => ({ id: o.id, learned: true }));
       for (const { payload } of mode.generate(10, { options, items }).exercises) {
         const { word: verb, prompt } = conjugatePayloadSchema.parse(payload);
