@@ -346,7 +346,7 @@ One language-neutral set for every language. Characters, words, grammar, course 
 | Characters | 10, 50, 100, 300, 650 characters at Familiar or above (languages with character study; Japanese counts kanji) |
 | Words | 100, 500, 1,000, 3,000 words at Familiar or above |
 | Grammar | 10, 50, 100 grammar points learned |
-| Course | 1, 2, 3, 4, 6, 8, 10 sections complete; 1, 2, 3, 4 levels complete (Kana, N5, N4, N3) |
+| Course | 1, 2, 3, 4, 6, 8, 10, 12, 17, 23 sections complete; 1, 2, 3, 4, 5, 6 levels complete (Kana, N5, N4, N3, N2, N1) |
 | Effort | First perfect lesson; 100 reviews in a day; 1,000 XP in a week |
 | Drawing | 100 characters drawn from memory (languages with stroke drawing) |
 

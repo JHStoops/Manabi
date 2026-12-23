@@ -75,7 +75,7 @@ describeWithDb('achievements', () => {
     );
     expect(rows).toEqual([
       { group_key: 'characters', n: 5 },
-      { group_key: 'course', n: 11 },
+      { group_key: 'course', n: 16 },
       { group_key: 'drawing', n: 1 },
       { group_key: 'effort', n: 3 },
       { group_key: 'grammar', n: 3 },
@@ -273,6 +273,37 @@ describeWithDb('achievements', () => {
     expect(await evaluate(userId, ['levels_completed'])).toEqual([]);
     await finish(second);
     expect(await evaluate(userId, ['levels_completed'])).toEqual(['levels_1']);
+  });
+
+  it('course achievements go on to N2 and N1 (#510)', async () => {
+    const { userId, courseId } = await setup();
+    // The sections of the Japanese course, level by level.
+    const levels = { kana: 1, N5: 3, N4: 3, N3: 5, N2: 5, N1: 6 };
+    let position = 0;
+    const finishLevel = async (level: string, count: number) => {
+      for (let part = 1; part <= count; part++) {
+        await sql(
+          `WITH s AS (INSERT INTO sections (course_id, key, position, title, level_code)
+                      VALUES ($1, $2, $3, 'Part', $4) RETURNING id),
+                u AS (INSERT INTO units (section_id, key, position, title, status)
+                      SELECT id, $2, 0, 'Unit', 'published' FROM s RETURNING id)
+           INSERT INTO unit_completions (user_id, unit_id) SELECT $5, id FROM u`,
+          [courseId, `ja-en:${level}-${part}`, position++, level, userId],
+        );
+      }
+      return (await evaluate(userId, ['sections_completed', 'levels_completed'])).sort();
+    };
+    await finishLevel('kana', levels.kana);
+    await finishLevel('N5', levels.N5);
+    await finishLevel('N4', levels.N4);
+    expect(await finishLevel('N3', levels.N3)).toEqual([
+      'levels_4',
+      'sections_10',
+      'sections_12',
+      'sections_8',
+    ]);
+    expect(await finishLevel('N2', levels.N2)).toEqual(['levels_5', 'sections_17']);
+    expect(await finishLevel('N1', levels.N1)).toEqual(['levels_6', 'sections_23']);
   });
 
   it('sections_completed ignores a course that is not published', async () => {
@@ -501,9 +532,9 @@ describeWithDb('achievements', () => {
         [aiko.userId],
       );
       const mine = await list(aiko);
-      // Plus the 24 per-language ones for Japanese.
-      expect(mine).toHaveLength(31);
-      expect(mine.filter((a) => a.language === 'ja')).toHaveLength(24);
+      // Plus the 29 per-language ones for Japanese.
+      expect(mine).toHaveLength(36);
+      expect(mine.filter((a) => a.language === 'ja')).toHaveLength(29);
       expect(mine.find((a) => a.key === 'words_100')).toMatchObject({
         language: 'ja',
         group: 'words',
