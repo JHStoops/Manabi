@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { LibraryItem, LibraryItemDetail } from '@manabi/core';
 import { tapTarget } from '../../theme';
-import { useApi } from '../../state/session';
+import { useApi, useSettings } from '../../state/session';
 import { ActivePluginContext, ActivePluginStatusContext } from '../../state/plugins';
 import { SpeakerButtons } from '../audio/SpeakerButton';
 import { SpeechProvider } from '../audio/speech';
@@ -14,6 +14,7 @@ import { StrokeCanvas } from '../strokes/StrokeCanvas';
 import { AddToList } from './AddToList';
 import { BackLink } from './BackLink';
 import { listedWord } from './cardItem';
+import { DictionaryWords } from './DictionaryWords';
 import { ItemProgressButtons } from './ItemProgressButtons';
 import { NoteBlock } from './NoteBlock';
 import { PracticeLink } from './PracticeLink';
@@ -103,6 +104,7 @@ export default function KanjiDetailPage() {
   const { key = '' } = useParams();
   const { t } = useTranslation();
   const api = useApi();
+  const { activeCourseId } = useSettings();
   const plugin = useContext(ActivePluginContext);
   const pluginStatus = useContext(ActivePluginStatusContext);
   const [item, setItem] = useState<LibraryItemDetail | null>(null);
@@ -250,7 +252,7 @@ export default function KanjiDetailPage() {
                     ]}
                   />{' '}
                   {word.reading && <span lang={plugin.code}>{word.reading}</span>}{' '}
-                  {[word.meaning, stage(w)].filter(Boolean).join(' · ')}{' '}
+                  {[word.meaning, w.levelCode, stage(w)].filter(Boolean).join(' · ')}{' '}
                   <SpeakerButtons
                     reading={word.spoken}
                     what="word"
@@ -262,6 +264,16 @@ export default function KanjiDetailPage() {
           </ul>
         </SpeechProvider>
       </section>
+
+      {activeCourseId !== null && (
+        <section aria-labelledby="k-dictionary">
+          <h2 id="k-dictionary">{t('dictionary.moreWords')}</h2>
+          <DictionaryWords
+            query={{ courseId: activeCourseId, character: kanji.character }}
+            lang={plugin.code}
+          />
+        </section>
+      )}
 
       {item.sentences.length > 0 && (
         <section aria-labelledby="k-sentences">

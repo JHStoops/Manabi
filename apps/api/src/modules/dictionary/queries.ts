@@ -173,16 +173,25 @@ export function searchEntries(
   );
 }
 
-/** FR-264: the entries written with a character, a course's own words by level first. */
+/**
+ * FR-264: the entries written with a character, a course's own words by level first. Words whose
+ * item links to the character's item are left out: its page lists them with their stage.
+ */
 export function listCharacterEntries(
   db: Queryable,
   o: PageOptions & { character: string },
 ): Promise<EntryRow[]> {
   return query(
     db,
-    `WITH ${LEVELS}, hits AS (
+    `WITH ${LEVELS}, linked AS (
+       SELECT d.entry_id FROM items c
+         JOIN item_links l ON l.to_item_id = c.id AND l.kind = 'contains'
+         JOIN items i ON i.id = l.from_item_id AND i.archived_at IS NULL
+         JOIN dictionary_items d ON d.item_id = i.id
+        WHERE c.course_id = $1 AND c.archived_at IS NULL AND c.data ->> 'character' = $5
+     ), hits AS (
        SELECT id, 1 AS rank FROM dictionary_entries
-        WHERE characters @> ARRAY[$5::text]
+        WHERE characters @> ARRAY[$5::text] AND id NOT IN (SELECT entry_id FROM linked)
      ) ${PAGE}`,
     [o.courseId, o.commonOnly, o.limit, o.offset, o.character],
   );

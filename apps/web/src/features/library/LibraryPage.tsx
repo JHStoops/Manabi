@@ -276,6 +276,8 @@ export default function LibraryPage() {
   const areas = [
     // FR-101: the vocabulary list, for every course.
     { id: 'words' as const, to: '/library/words' },
+    // FR-263: the full dictionary, for every course.
+    { id: 'dictionary' as const, to: '/library/dictionary' },
     { id: 'grammar' as const, to: '/library/grammar' },
     // FR-245: study by topic, for every course.
     { id: 'topics' as const, to: '/library/topics' },

@@ -14,7 +14,8 @@ export const dictionaryRoutes: FastifyPluginAsyncZod = async (app) => {
           'Give `q` (a word, its reading or an English meaning) or `character`, not both. ' +
           "`words=common` (the default) keeps common words and the course's own words; `all` is " +
           'the full dictionary. Best matches first, then course words by level, then common ' +
-          'words. `item` is the course word an entry stands for, with its level. Cursor paginated.',
+          'words; a character leaves out the course words linked to it, which `GET /items/:key` lists. ' +
+          '`item` is the course word an entry stands for, with its level. Cursor paginated.',
         tags: ['library'],
         querystring: dictionaryQuerySchema,
         response: {

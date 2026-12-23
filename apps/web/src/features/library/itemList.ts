@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import type { LibraryItem, LibraryItemsQuery } from '@manabi/core';
+import type { DictionaryEntry, DictionaryQuery, LibraryItemsQuery, Page } from '@manabi/core';
 import { useApi } from '../../state/session';
 import { tapTarget } from '../../theme';
 import { apiErrorMessage } from '../auth/ui';
 
 // The paged, server-filtered item lists of the Library (FR-075 kanji and kana grid, FR-101
-// vocabulary list): their search and filter bar, the course's levels, and the GET /items pages.
+// vocabulary list) and its dictionary lists (FR-263, FR-264): their search and filter bar, the
+// course's levels, and the pages of a list.
 
 export const PAGE_SIZE = 100;
 export const SEARCH_DELAY_MS = 300;
@@ -43,7 +44,7 @@ export const Controls = styled.form`
   }
 `;
 
-interface ListState {
+interface ListState<T> {
   /** The query the items belong to, as JSON. */
   forQuery: string;
   /**
@@ -51,19 +52,19 @@ interface ListState {
    * unless it still matches, even when a later round asked the very same query.
    */
   generation: number;
-  items: LibraryItem[];
+  items: T[];
   nextCursor: string | null;
   loading: boolean;
   problem: string | null;
 }
 
-type ListAction =
+type ListAction<T> =
   | { type: 'start'; forQuery: string }
   | { type: 'more' }
-  | { type: 'page'; generation: number; items: LibraryItem[]; nextCursor: string | null }
+  | { type: 'page'; generation: number; items: T[]; nextCursor: string | null }
   | { type: 'failed'; generation: number; problem: string };
 
-const initialList: ListState = {
+const initialList: ListState<never> = {
   forQuery: '',
   generation: 0,
   items: [],
@@ -72,7 +73,7 @@ const initialList: ListState = {
   problem: null,
 };
 
-function listReducer(state: ListState, action: ListAction): ListState {
+function listReducer<T>(state: ListState<T>, action: ListAction<T>): ListState<T> {
   switch (action.type) {
     case 'start':
       return { ...initialList, forQuery: action.forQuery, generation: state.generation + 1 };
@@ -121,27 +122,49 @@ export function useCourseLevels(courseId: number | null): string[] {
   return levels;
 }
 
-/**
- * The items for `query` (null: none yet), a page at a time. `loadMore` asks for the next page
- * once; after a failure it waits for `retry`.
- */
+/** The course items for `query` (null: none yet). */
 export function useItemList(query: Omit<LibraryItemsQuery, 'cursor'> | null) {
-  const { t } = useTranslation();
   const api = useApi();
-  const [list, dispatch] = useReducer(listReducer, initialList);
+  const get = useCallback(
+    (params: LibraryItemsQuery) => api.GET('/api/v1/items', { params: { query: params } }),
+    [api],
+  );
+  return usePagedList(query, get);
+}
+
+/** The dictionary entries for `query` (null: none yet). */
+export function useDictionaryList(query: Omit<DictionaryQuery, 'cursor'> | null) {
+  const api = useApi();
+  const get = useCallback(
+    (params: DictionaryQuery): Promise<Page<DictionaryEntry>> =>
+      api.GET('/api/v1/dictionary', { params: { query: params } }),
+    [api],
+  );
+  return usePagedList(query, get);
+}
+
+/**
+ * What `get` (stable between renders) gives for `query`, a page at a time. `loadMore` asks for the
+ * next page once; after a failure it waits for `retry`.
+ */
+function usePagedList<Q extends { cursor?: string }, T>(
+  query: Omit<Q, 'cursor'> | null,
+  get: (query: Q) => Promise<Page<T>>,
+) {
+  const { t } = useTranslation();
+  const [list, dispatch] = useReducer(listReducer<T>, initialList);
   // The page last asked for, as "generation:cursor", so one page is never requested twice.
   const requested = useRef('');
   const queryKey = JSON.stringify(query);
 
   const fetchPage = useCallback(
     (forQuery: string, generation: number, cursor: string | undefined) => {
-      const params = { ...(JSON.parse(forQuery) as LibraryItemsQuery), cursor };
-      api.GET('/api/v1/items', { params: { query: params } }).then(
+      get({ ...(JSON.parse(forQuery) as Q), cursor }).then(
         (page) => dispatch({ type: 'page', generation, ...page }),
         (error) => dispatch({ type: 'failed', generation, problem: apiErrorMessage(t, error) }),
       );
     },
-    [api, t],
+    [get, t],
   );
 
   // A new query starts a new generation; its first page is fetched once the reducer has it.

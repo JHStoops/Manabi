@@ -38,6 +38,7 @@ test('the learner’s screens have no serious accessibility problem', async ({ p
     '/library/kanji',
     '/library/grammar',
     '/library/words',
+    '/library/dictionary',
     '/library/topics',
     '/library/stories',
     '/library/lists',
