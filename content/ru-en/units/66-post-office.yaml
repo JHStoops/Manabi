@@ -1,0 +1,1128 @@
+# A2 unit 66. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:post-office
+section: ru-en:a2-2
+title: Letters and parcels
+status: published
+lessons:
+  - key: ru-en:a2:post-office:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:отправить
+      - ru:word:отправлять
+      - ru:word:слать
+      - ru:word:получатель
+      - ru:word:почтовая_марка
+      - ru:word:почтовый_ящик
+      - ru:word:почтовый
+      - ru:word:ящик
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: направле́ние
+              match: direction
+              item: ru:word:направление
+            - term: вверх
+              match: upwards
+              item: ru:word:вверх
+            - term: вниз
+              match: downwards
+              item: ru:word:вниз
+            - term: вверху́
+              match: above
+              item: ru:word:вверху
+            - term: внизу́
+              match: below
+              item: ru:word:внизу
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сбо́ку
+              match: at the side
+              item: ru:word:сбоку
+            - term: напро́тив
+              match: opposite
+              item: ru:word:напротив
+            - term: о́коло
+              match: near
+              item: ru:word:около
+            - term: посереди́не
+              match: in the middle
+              item: ru:word:посередине
+            - term: све́рху
+              match: from above
+              item: ru:word:сверху
+  - key: ru-en:a2:post-office:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:электронный
+      - ru:word:электронная_почта
+      - ru:word:адрес_электронной_почты
+      - ru:word:СМС
+      - ru:word:сообщение
+      - ru:word:звонок
+      - ru:word:телефонный
+      - ru:word:смартфон
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: наве́рх
+              match: up
+              item: ru:word:наверх
+            - term: наверху́
+              match: above
+              item: ru:word:наверху
+            - term: вперёд
+              match: forward
+              item: ru:word:вперёд
+            - term: впереди́
+              match: ahead
+              item: ru:word:впереди
+            - term: наза́д
+              match: back
+              item: ru:word:назад
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сни́зу
+              match: from below
+              item: ru:word:снизу
+            - term: спе́реди
+              match: from the front
+              item: ru:word:спереди
+            - term: далёкий
+              match: far
+              item: ru:word:далёкий
+            - term: недалеко́
+              match: not far, not far off, nearby, close
+              item: ru:word:недалеко
+            - term: расстоя́ние
+              match: distance
+              item: ru:word:расстояние
+  - key: ru-en:a2:post-office:dative-recipient
+    type: grammar
+    title: To friends and parents
+    status: published
+    items:
+      - ru:grammar:dative-recipient
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “I sent a parcel to my parents. (a man)”?
+          options:
+            - text: Я отпра́вил посы́лку роди́телям.
+            - text: Я отпра́вил посы́лку роди́телей.
+            - text: Я отпра́вил посы́лка роди́телям.
+            - text: Я отпра́вил посы́лку к роди́телями.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She writes to old friends.”?
+          options:
+            - text: Она́ пи́шет ста́рых друзья́м.
+            - text: Она́ пи́шет ста́рые друзья́.
+            - text: Она́ пи́шет ста́рыми друзья́ми.
+            - text: Она́ пи́шет ста́рым друзья́м.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Send this letter to Moscow! (to a friend)”?
+          options:
+            - text: Отпра́вь э́то письмо́ Москве́!
+            - text: Отпра́вь э́то письмо́ в Москве́!
+            - text: Отпра́вь э́то письмо́ в Москву́!
+            - text: Отпра́вить э́то письмо́ Москва́!
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Mom sent me to the store.”?
+          options:
+            - text: Ма́ма посла́ла мне в магази́н.
+            - text: Ма́ма посла́ла меня́ в магази́не.
+            - text: Ма́ма посла́ла меня́ в магази́н.
+            - text: Ма́ма посла́л меня́ магази́н.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Кому́ ты отправля́ешь э́ту откры́тку?” mean?
+          options:
+            - text: Who sent you this postcard?
+            - text: Who are you sending this postcard to?
+            - text: Who wrote this postcard?
+            - text: When will you send this postcard?
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Учи́тель отпра́вил сообще́ние всем роди́телям.” mean?
+          options:
+            - text: All the parents sent the teacher a message.
+            - text: The teacher got a message from all the parents.
+            - text: The teacher wrote to one parent.
+            - text: The teacher sent a message to all the parents.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Я звоню́ ___.” (my sisters) Which form fits?
+          options:
+            - text: сёстры
+            - text: сестёр
+            - text: сёстрами
+            - text: сёстрам
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“пода́рки ___ де́тям”: which form fits?'
+          options:
+            - text: ма́леньким
+            - text: ма́леньких
+            - text: ма́ленькие
+            - text: ма́ленькими
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“отпра́вить посы́лку ___ Кита́й”: which word fits?'
+          options:
+            - text: к
+            - text: от
+            - text: в
+            - text: по
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: What stands after “Кому́:” on an envelope?
+          options:
+            - text: А́нна
+            - text: А́нне
+            - text: А́нну
+            - text: А́нной
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I'll send you a message in the evening. (polite)
+          before: 'Ве́чером я '
+          after: ' вам сообще́ние.'
+          accept:
+            - text: отпра́влю
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We help our parents.
+          before: 'Мы помога́ем на́шим '
+          after: .
+          accept:
+            - text: роди́телям
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: He sends money to the children every month.
+          before: 'Ка́ждый ме́сяц он '
+          after: ' де́ньги де́тям.'
+          accept:
+            - text: отправля́ет
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Who is this letter from?
+          before: 'От '
+          after: ' э́то письмо́?'
+          accept:
+            - text: кого́
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: 'She bought presents for her friends. (dative: купи́ть кому́)'
+          before: 'Она́ купи́ла пода́рки свои́м '
+          after: .
+          accept:
+            - text: друзья́м
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The tourists like the museum.
+          before: ''
+          after: ' нра́вится музе́й.'
+          accept:
+            - text: Тури́стам
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (кому́? …)
+          word: студе́нты
+          accept:
+            - text: студе́нтам
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (кому́? … лю́дям)
+          word: молоды́е
+          accept:
+            - text: молоды́м
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (она́, вчера́)
+          word: отправля́ть
+          accept:
+            - text: отпра́вила
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Did you already send the letter? (polite)
+          answer:
+            text: Вы уже отправили письмо?
+            tiles:
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: уже
+                base: уже
+                reading: уже́
+                item: ru:word:уже
+              - surface: отправили
+                base: отправить
+                reading: отпра́вили
+                item: ru:word:отправить
+              - surface: письмо
+                base: письмо
+                reading: письмо́
+                item: ru:word:письмо
+          distractors:
+            - surface: отправлять
+              base: отправлять
+              reading: отправля́ть
+              item: ru:word:отправлять
+            - surface: письму
+              base: письмо
+              reading: письму́
+              item: ru:word:письмо
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: I explain the exercise to my friends.
+          answer:
+            text: Я объясняю задание моим друзьям.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: объясняю
+                base: объяснять
+                reading: объясня́ю
+                item: ru:word:объяснять
+              - surface: задание
+                base: задание
+                reading: зада́ние
+                item: ru:word:задание
+              - surface: моим
+                base: мой
+                reading: мои́м
+                item: ru:word:мой
+              - surface: друзьям
+                base: друг
+                reading: друзья́м
+                item: ru:word:друг
+          distractors:
+            - surface: друзей
+              base: друг
+              reading: друзе́й
+              item: ru:word:друг
+            - surface: моих
+              base: мой
+              reading: мои́х
+              item: ru:word:мой
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: She sends her sisters postcards from Italy.
+          answer:
+            text: Она посылает сёстрам открытки из Италии.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: посылает
+                base: посылать
+                reading: посыла́ет
+                item: ru:word:посылать
+              - surface: сёстрам
+                base: сестра
+                reading: сёстрам
+                item: ru:word:сестра
+              - surface: открытки
+                base: открытка
+                reading: откры́тки
+                item: ru:word:открытка
+              - surface: из
+                base: из
+                reading: из
+                item: ru:word:из
+              - surface: Италии
+                base: Италия
+                reading: Ита́лии
+          distractors:
+            - surface: послать
+              base: послать
+              reading: посла́ть
+              item: ru:word:послать
+            - surface: Италия
+              base: Италия
+              reading: Ита́лия
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 0
+              - 1
+              - 3
+              - 2
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: He gave books to all the students.
+          answer:
+            text: Он дал книги всем студентам.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: дал
+                base: дать
+                reading: дал
+                item: ru:word:дать
+              - surface: книги
+                base: книга
+                reading: кни́ги
+                item: ru:word:книга
+              - surface: всем
+                base: весь
+                reading: всем
+                item: ru:word:весь
+              - surface: студентам
+                base: студент
+                reading: студе́нтам
+                item: ru:word:студент
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a2:post-office:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:междугородный
+      - ru:word:киоск
+      - ru:word:бланк
+      - ru:word:образец
+      - ru:word:строка
+      - ru:word:строчка
+      - ru:word:приглашение
+      - ru:word:поздравление
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: сза́ди
+              match: behind
+              item: ru:word:сзади
+            - term: спра́ва
+              match: on the right
+              item: ru:word:справа
+            - term: сле́ва
+              match: on the left
+              item: ru:word:слева
+            - term: впра́во
+              match: to the right
+              item: ru:word:вправо
+            - term: вле́во
+              match: to the left
+              item: ru:word:влево
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: обра́тно
+              match: back
+              item: ru:word:обратно
+            - term: да́льше
+              match: further
+              item: ru:word:дальше
+            - term: направле́ние
+              match: direction
+              item: ru:word:направление
+            - term: вверх
+              match: upwards
+              item: ru:word:вверх
+            - term: вниз
+              match: downwards
+              item: ru:word:вниз
+  - key: ru-en:a2:post-office:compound-nouns
+    type: grammar
+    title: E-mail, stamps and mailboxes
+    status: published
+    items:
+      - ru:grammar:compound-nouns
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “in the mailbox”?
+          options:
+            - text: в по́чта я́щике
+            - text: в почто́вый я́щике
+            - text: в почто́вом я́щике
+            - text: в почто́вого я́щика
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “a phone call”?
+          options:
+            - text: телефо́н зво́нок
+            - text: зво́нок телефо́нный я
+            - text: телефо́на зво́нок
+            - text: телефо́нный звоно́к
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “What is your phone number? (polite)”?
+          options:
+            - text: Како́й у вас телефо́н но́мера?
+            - text: Како́й у вас но́мер телефо́на?
+            - text: Како́й у вас но́мер телефо́н?
+            - text: Како́й у вас телефо́нный номера́?
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Do you have e-mail? (polite)”?
+          options:
+            - text: У вас есть электро́нная по́чта?
+            - text: У вас есть электро́нную по́чту?
+            - text: У вас есть электро́нный по́чта?
+            - text: У вас есть электро́ника по́чты?
+          correct: 0
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Напиши́те здесь а́дрес электро́нной по́чты.” mean?
+          options:
+            - text: Send an e-mail to this address.
+            - text: Write the address of the post office here.
+            - text: Write your e-mail address here.
+            - text: Your e-mail address is here.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Нам нужны́ две почто́вые ма́рки.” mean?
+          options:
+            - text: We have two mailboxes.
+            - text: We need two postcards.
+            - text: We need two stamps.
+            - text: We bought two stamps.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“шко́ла”: which adjective comes from it?'
+          options:
+            - text: шко́льный
+            - text: шко́ловый
+            - text: шко́лский
+            - text: шко́ла
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What do Russians call the sign @?
+          options:
+            - text: соба́ка
+            - text: ко́шка
+            - text: я́щик
+            - text: зво́нок
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: '“но́мер ___” (phone number): which form fits?'
+          options:
+            - text: телефо́н
+            - text: телефо́ну
+            - text: телефо́нный
+            - text: телефо́на
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“без ___ ма́рки”: which form fits?'
+          options:
+            - text: почто́вая
+            - text: почто́вого
+            - text: почто́вой
+            - text: по́чта
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: There is a letter in the mailbox.
+          before: 'В '
+          after: ' я́щике лежи́т письмо́.'
+          accept:
+            - text: почто́вом
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I need stamps.
+          before: 'Мне нужны́ почто́вые '
+          after: .
+          accept:
+            - text: ма́рки
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I had a phone call from Mom.
+          before: 'Мне был '
+          after: ' звоно́к от ма́мы.'
+          accept:
+            - text: телефо́нный
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Give me your e-mail address. (polite)
+          before: 'Да́йте мне а́дрес ва́шей '
+          after: ' по́чты.'
+          accept:
+            - text: электро́нной
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: We buy dairy products here.
+          before: 'Мы покупа́ем здесь '
+          after: ' проду́кты.'
+          accept:
+            - text: моло́чные
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: What is the address of the hotel?
+          before: 'Како́й а́дрес '
+          after: '?'
+          accept:
+            - text: гости́ницы
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (… я́щик)
+          word: по́чта
+          accept:
+            - text: почто́вый
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (… ма́рка)
+          word: по́чта
+          accept:
+            - text: почто́вая
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (… зво́нок)
+          word: телефо́н
+          accept:
+            - text: телефо́нный
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I write to him by e-mail.
+          answer:
+            text: Я пишу ему по электронной почте.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: пишу
+                base: писать
+                reading: пишу́
+                item: ru:word:писать
+              - surface: ему
+                base: он
+                reading: ему́
+                item: ru:word:он
+              - surface: по
+                base: по
+                reading: по
+                item: ru:word:по
+              - surface: электронной почте
+                base: электронная почта
+                reading: электро́нной по́чте
+                item: ru:word:электронная_почта
+          distractors:
+            - surface: электронная
+              base: электронный
+              reading: электро́нная
+              item: ru:word:электронный
+            - surface: почту
+              base: почесть
+              reading: почту́
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Our mailbox is red.
+          answer:
+            text: Наш почтовый ящик красный.
+            tiles:
+              - surface: наш
+                base: наш
+                reading: наш
+                item: ru:word:наш
+              - surface: почтовый ящик
+                base: почтовый ящик
+                reading: почто́вый я́щик
+                item: ru:word:почтовый_ящик
+              - surface: красный
+                base: красный
+                reading: кра́сный
+                item: ru:word:красный
+          distractors:
+            - surface: почта
+              base: почта
+              reading: по́чта
+              item: ru:word:почта
+            - surface: наша
+              base: наш
+              reading: на́ша
+              item: ru:word:наш
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Is this your e-mail address? (polite)
+          answer:
+            text: Это адрес вашей электронной почты?
+            tiles:
+              - surface: это
+                base: это
+                reading: э́то
+                item: ru:word:это
+              - surface: адрес
+                base: адрес
+                reading: а́дрес
+                item: ru:word:адрес
+              - surface: вашей
+                base: ваш
+                reading: ва́шей
+                item: ru:word:ваш
+              - surface: электронной почты
+                base: электронная почта
+                reading: электро́нной по́чты
+                item: ru:word:электронная_почта
+          distractors:
+            - surface: ваш
+              base: ваш
+              reading: ваш
+              item: ru:word:ваш
+            - surface: почтовый
+              base: почтовый
+              reading: почто́вый
+              item: ru:word:почтовый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: There is no stamp on the envelope.
+          answer:
+            text: На конверте нет почтовой марки.
+            tiles:
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: конверте
+                base: конверт
+                reading: конве́рте
+                item: ru:word:конверт
+              - surface: нет
+                base: нет
+                reading: нет
+                item: ru:word:нет
+              - surface: почтовой марки
+                base: почтовая марка
+                reading: почто́вой ма́рки
+                item: ru:word:почтовая_марка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+            - - 3
+              - 0
+              - 1
+              - 2
+  - key: ru-en:a2:post-office:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:post-office:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Thank you for the invitation!”?
+          options:
+            - text: Спаси́бо на приглаше́ние!
+            - text: Спаси́бо за приглаше́нию!
+            - text: Спаси́бо приглаше́ния!
+            - text: Спаси́бо за приглаше́ние!
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Who gets the parcel?
+          options:
+            - text: получа́тель
+            - text: отправи́тель
+            - text: пассажи́р
+            - text: чита́тель
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you fill in at the post office?
+          options:
+            - text: бланк
+            - text: кио́ск
+            - text: зво́нок
+            - text: смартфо́н
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Ва́ше сообще́ние отпра́влено?” mean?
+          options:
+            - text: Is this your message?
+            - text: Did you get my message?
+            - text: Who sent this message?
+            - text: Has your message been sent?
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Write your name in this line. (polite)
+          before: 'Напиши́те и́мя в э́той '
+          after: .
+          accept:
+            - text: строке́
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: There was a call from school.
+          before: 'Был '
+          after: ' из шко́лы.'
+          accept:
+            - text: звоно́к
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: She sent an invitation to all her friends.
+          answer:
+            text: Она отправила приглашение всем друзьям.
+            tiles:
+              - surface: она
+                base: она
+                reading: она́
+                item: ru:word:она
+              - surface: отправила
+                base: отправить
+                reading: отпра́вила
+                item: ru:word:отправить
+              - surface: приглашение
+                base: приглашение
+                reading: приглаше́ние
+                item: ru:word:приглашение
+              - surface: всем
+                base: весь
+                reading: всем
+                item: ru:word:весь
+              - surface: друзьям
+                base: друг
+                reading: друзья́м
+                item: ru:word:друг
+          distractors:
+            - surface: друзей
+              base: друг
+              reading: друзе́й
+              item: ru:word:друг
+            - surface: отправляет
+              base: отправлять
+              reading: отправля́ет
+              item: ru:word:отправлять
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 0
+              - 1
+              - 3
+              - 4
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I forgot my smartphone at home. (a man)
+          answer:
+            text: Я забыл смартфон дома.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: забыл
+                base: забыть
+                reading: забы́л
+                item: ru:word:забыть
+              - surface: смартфон
+                base: смартфон
+                reading: смартфо́н
+                item: ru:word:смартфон
+              - surface: дома
+                base: дом
+                reading: до́ма
+                item: ru:word:дом
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+            - - 2
+              - 0
+              - 1
+              - 3
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: принести́
+              match: to bring
+              item: ru:word:принести
+            - term: нести́
+              match: to bear
+              item: ru:word:нести
+            - term: везти́
+              match: to carry
+              item: ru:word:везти
+            - term: вози́ть
+              match: to take
+              item: ru:word:возить
+            - term: уноси́ть
+              match: to carry away
+              item: ru:word:уносить
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: привезти́
+              match: to bring
+              item: ru:word:привезти
+            - term: унести́
+              match: to carry away
+              item: ru:word:унести
+            - term: относи́ть
+              match: to take
+              item: ru:word:относить
+            - term: забра́ть
+              match: to take away
+              item: ru:word:забрать
+            - term: посы́лка
+              match: parcel
+              item: ru:word:посылка
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: привози́ть
+              match: to bring
+              item: ru:word:привозить
+            - term: отнести́
+              match: to take
+              item: ru:word:отнести
+            - term: забира́ть
+              match: to take away
+              item: ru:word:забирать
+            - term: посыла́ть
+              match: to send
+              item: ru:word:посылать
+            - term: приезжа́ть
+              match: to arrive
+              item: ru:word:приезжать
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: отвезти́
+              match: to take
+              item: ru:word:отвезти
+            - term: посла́ть
+              match: to send
+              item: ru:word:послать
+            - term: переезжа́ть
+              match: to move
+              item: ru:word:переезжать
+            - term: путеше́ствие
+              match: journey
+              item: ru:word:путешествие
+            - term: путеше́ствовать
+              match: to travel
+              item: ru:word:путешествовать
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: отвози́ть
+              match: to take
+              item: ru:word:отвозить
+            - term: присла́ть
+              match: to send
+              item: ru:word:прислать
+            - term: перее́хать
+              match: to move
+              item: ru:word:переехать
+            - term: путеше́ствие
+              match: journey
+              item: ru:word:путешествие
+            - term: путеше́ствовать
+              match: to travel
+              item: ru:word:путешествовать
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: отвести́
+              match: to take
+              item: ru:word:отвести
+            - term: присыла́ть
+              match: to send
+              item: ru:word:присылать
+            - term: путеше́ствие
+              match: journey
+              item: ru:word:путешествие
+            - term: путеше́ствовать
+              match: to travel
+              item: ru:word:путешествовать
+            - term: путеше́ственник
+              match: traveler
+              item: ru:word:путешественник
+      - key: earlier-words-7
+        type: match_pairs
+        payload:
+          pairs:
+            - term: отводи́ть
+              match: to take
+              item: ru:word:отводить
+            - term: путеше́ствие
+              match: journey
+              item: ru:word:путешествие
+            - term: путеше́ствовать
+              match: to travel
+              item: ru:word:путешествовать
+            - term: путеше́ственник
+              match: traveler
+              item: ru:word:путешественник
+            - term: пое́здка
+              match: trip
+              item: ru:word:поездка

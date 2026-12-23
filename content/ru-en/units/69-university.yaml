@@ -1,0 +1,1118 @@
+# A2 unit 69. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:university
+section: ru-en:a2-2
+title: At the university
+status: published
+lessons:
+  - key: ru-en:a2:university:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:университетский
+      - ru:word:профессор
+      - ru:word:декан
+      - ru:word:деканат
+      - ru:word:лекция
+      - ru:word:аудитория
+      - ru:word:преподавать
+      - ru:word:курс
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: путеше́ствие
+              match: journey
+              item: ru:word:путешествие
+            - term: путеше́ствовать
+              match: to travel
+              item: ru:word:путешествовать
+            - term: путеше́ственник
+              match: traveler
+              item: ru:word:путешественник
+            - term: пое́здка
+              match: trip
+              item: ru:word:поездка
+            - term: о́тпуск
+              match: holiday
+              item: ru:word:отпуск
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: достопримеча́тельность
+              match: sight
+              item: ru:word:достопримечательность
+            - term: па́мятник
+              match: monument
+              item: ru:word:памятник
+            - term: сувени́р
+              match: souvenir
+              item: ru:word:сувенир
+            - term: холл
+              match: lobby
+              item: ru:word:холл
+            - term: фотоаппара́т
+              match: camera
+              item: ru:word:фотоаппарат
+  - key: ru-en:a2:university:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:наука
+      - ru:word:учёный
+      - ru:word:образование
+      - ru:word:конкурс
+      - ru:word:поступить
+      - ru:word:поступать
+      - ru:word:закончить
+      - ru:word:заканчивать
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: о́тдых
+              match: rest
+              item: ru:word:отдых
+            - term: оте́ль
+              match: hotel
+              item: ru:word:отель
+            - term: экску́рсия
+              match: excursion
+              item: ru:word:экскурсия
+            - term: тури́зм
+              match: tourism
+              item: ru:word:туризм
+            - term: океа́н
+              match: ocean
+              item: ru:word:океан
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: фотографи́ровать
+              match: to photograph
+              item: ru:word:фотографировать
+            - term: спорти́вная площа́дка
+              match: sports ground
+              item: ru:word:спортивная_площадка
+            - term: прекра́сный
+              match: beautiful
+              item: ru:word:прекрасный
+            - term: путеше́ствие
+              match: journey
+              item: ru:word:путешествие
+            - term: путеше́ствовать
+              match: to travel
+              item: ru:word:путешествовать
+  - key: ru-en:a2:university:postupit-v
+    type: grammar
+    title: Getting in and finishing
+    status: published
+    items:
+      - ru:grammar:postupit-v
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “She got into the university.”?
+          options:
+            - text: Она́ поступи́ла в университе́те.
+            - text: Она́ поступи́ла университе́т.
+            - text: Она́ поступи́л в университе́т.
+            - text: Она́ поступи́ла в университе́т.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “He finished school.”?
+          options:
+            - text: Он зако́нчил шко́лу.
+            - text: Он зако́нчил в шко́лу.
+            - text: Он зако́нчил шко́ла.
+            - text: Он зако́нчился шко́лу.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “She is in the third year.”?
+          options:
+            - text: Она́ в тре́тий курс.
+            - text: Она́ на тре́тий курс.
+            - text: Она́ на тре́тьем ку́рсе.
+            - text: Она́ на тре́тьем ку́рсом.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I want to get into the institute.”?
+          options:
+            - text: Я хочу́ поступа́ю в институ́т.
+            - text: Я хочу́ поступи́ть в институ́т.
+            - text: Я хочу́ поступи́ть в институ́те.
+            - text: Я хочу́ поступи́ть институ́т.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мой сын поступа́л два ра́за и поступи́л.” mean?
+          options:
+            - text: My son got in twice.
+            - text: My son has two years left.
+            - text: My son applied twice but didn't get in.
+            - text: My son applied twice and got in.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Когда́ ты зако́нчишь рабо́ту?” mean?
+          options:
+            - text: When did you finish work?
+            - text: When will you start work?
+            - text: When will you finish work?
+            - text: When will you get a job?
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: '“учи́ться в ___”: which form fits?'
+          options:
+            - text: университе́т
+            - text: университе́та
+            - text: университе́те
+            - text: университе́том
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“поступи́ть в ___”: which form fits?'
+          options:
+            - text: университе́те
+            - text: университе́т
+            - text: университе́та
+            - text: университе́том
+          correct: 1
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Он зако́нчил ___.” (stop reading) Which form fits?
+          options:
+            - text: прочита́ть
+            - text: чита́ть
+            - text: чита́ет
+            - text: прочита́л
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“на ___ курсе́” (1): which form fits?'
+          options:
+            - text: пе́рвым
+            - text: пе́рвом
+            - text: пе́рвый
+            - text: одно́м
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My brother got into the university.
+          before: 'Мой брат '
+          after: ' в университе́т.'
+          accept:
+            - text: поступи́л
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I'm finishing work at six. (every day)
+          before: 'Я '
+          after: ' рабо́ту в шесть часо́в.'
+          accept:
+            - text: зака́нчиваю
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In June she will finish the institute.
+          before: 'В ию́не она́ '
+          after: ' институ́т.'
+          accept:
+            - text: зако́нчит
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: He is a first-year student. (“on the first year”)
+          before: 'Он у́чится на пе́рвом '
+          after: .
+          accept:
+            - text: ку́рсе
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Did you finish the exercise? (to a friend, a woman)
+          before: 'Ты '
+          after: ' упражне́ние?'
+          accept:
+            - text: зако́нчила
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They are applying to our institute.
+          before: 'Они́ '
+          after: ' в наш институ́т.'
+          accept:
+            - text: поступа́ют
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (она́, вчера́, и всё!)
+          word: поступа́ть
+          accept:
+            - text: поступи́ла
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (мы, за́втра)
+          word: зака́нчивать
+          accept:
+            - text: зако́нчим
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (ле́кция в …)
+          word: аудито́рия
+          accept:
+            - text: аудито́рии
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Anna finished school and got into the university.
+          answer:
+            text: Анна закончила школу и поступила в университет.
+            tiles:
+              - surface: Анна
+                base: Анна
+                reading: А́нна
+              - surface: закончила
+                base: закончить
+                reading: зако́нчила
+                item: ru:word:закончить
+              - surface: школу
+                base: школа
+                reading: шко́лу
+                item: ru:word:школа
+              - surface: и
+                base: и
+                reading: и
+                item: ru:word:и
+              - surface: поступила
+                base: поступить
+                reading: поступи́ла
+                item: ru:word:поступить
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: университет
+                base: университет
+                reading: университе́т
+                item: ru:word:университет
+          distractors:
+            - surface: поступает
+              base: поступать
+              reading: поступа́ет
+              item: ru:word:поступать
+            - surface: университете
+              base: университет
+              reading: университе́те
+              item: ru:word:университет
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He finishes the lecture at three. (every week)
+          answer:
+            text: Он заканчивает лекцию в три часа.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: заканчивает
+                base: заканчивать
+                reading: зака́нчивает
+                item: ru:word:заканчивать
+              - surface: лекцию
+                base: лекция
+                reading: ле́кцию
+                item: ru:word:лекция
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: три
+                base: три
+                reading: три
+                item: ru:word:три
+              - surface: часа
+                base: час
+                reading: часа́
+                item: ru:word:час
+          distractors:
+            - surface: закончить
+              base: закончить
+              reading: зако́нчить
+              item: ru:word:закончить
+            - surface: лекция
+              base: лекция
+              reading: ле́кция
+              item: ru:word:лекция
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 0
+              - 1
+              - 2
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: My sister studies in the second year.
+          answer:
+            text: Моя сестра учится на втором курсе.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: сестра
+                base: сестра
+                reading: сестра́
+                item: ru:word:сестра
+              - surface: учится
+                base: учиться
+                reading: у́чится
+                item: ru:word:учиться
+              - surface: на
+                base: на
+                reading: на
+                item: ru:word:на
+              - surface: втором
+                base: второй
+                reading: второ́м
+                item: ru:word:второй
+              - surface: курсе
+                base: курс
+                reading: ку́рсе
+                item: ru:word:курс
+          distractors:
+            - surface: второй
+              base: второй
+              reading: второ́й
+              item: ru:word:второй
+            - surface: курс
+              base: курс
+              reading: курс
+              item: ru:word:курс
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 3
+              - 4
+              - 5
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Where did you study after school? (polite)
+          answer:
+            text: Где вы учились после школы?
+            tiles:
+              - surface: где
+                base: где
+                reading: где
+                item: ru:word:где
+              - surface: вы
+                base: вы
+                reading: вы
+                item: ru:word:вы
+              - surface: учились
+                base: учиться
+                reading: учи́лись
+                item: ru:word:учиться
+              - surface: после
+                base: после
+                reading: по́сле
+                item: ru:word:после
+              - surface: школы
+                base: школа
+                reading: шко́лы
+                item: ru:word:школа
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 3
+              - 4
+              - 1
+              - 0
+              - 2
+  - key: ru-en:a2:university:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:тестирование
+      - ru:word:письменный
+      - ru:word:устный
+      - ru:word:трудиться
+      - ru:word:труд
+      - ru:word:стать
+      - ru:word:становиться
+      - ru:word:профессия
+      - ru:word:инженер
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: о́стров
+              match: island
+              item: ru:word:остров
+            - term: полуо́стров
+              match: peninsula
+              item: ru:word:полуостров
+            - term: о́зеро
+              match: lake
+              item: ru:word:озеро
+            - term: приро́да
+              match: nature
+              item: ru:word:природа
+            - term: купа́ться
+              match: to swim
+              item: ru:word:купаться
+  - key: ru-en:a2:university:stat-instrumental
+    type: grammar
+    title: To become an engineer
+    status: published
+    items:
+      - ru:grammar:stat-instrumental
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He wants to become an engineer.”?
+          options:
+            - text: Он хо́чет стать инжене́р.
+            - text: Он хо́чет стать инжене́ром.
+            - text: Он хо́чет стать инжене́ра.
+            - text: Он хо́чет стано́вится инжене́ром.
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She became a professor.”?
+          options:
+            - text: Она́ ста́ла профе́ссором.
+            - text: Она́ ста́ла профе́ссор.
+            - text: Она́ стал профе́ссором.
+            - text: Она́ станови́лась профе́ссора.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “It got dark.”?
+          options:
+            - text: Стал темно́.
+            - text: Ста́ло тёмным оно́.
+            - text: Ста́ло темно́.
+            - text: Ста́ла темно́.
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: 'Which sentence means “What do you want to become? (to a friend:
+            “who”)”?'
+          options:
+            - text: Кто ты хо́чешь стать?
+            - text: Кого́ ты хо́чешь стать?
+            - text: Чем ты хо́чет стать?
+            - text: Кем ты хо́чешь стать?
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мне ста́ло ску́чно на ле́кции.” mean?
+          options:
+            - text: I got bored at the lecture.
+            - text: I am boring at lectures.
+            - text: The lecture was not boring.
+            - text: I will be bored at the lecture.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Наш го́род стано́вится краси́вым.” mean?
+          options:
+            - text: Our city was beautiful.
+            - text: Our beautiful city is old.
+            - text: Our city has beautiful streets.
+            - text: Our city is becoming beautiful.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Моя́ дочь бу́дет ___.” Which form fits?
+          options:
+            - text: врач
+            - text: врача́
+            - text: врачу́
+            - text: врачо́м
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: '“Он ___.” (now: an engineer) Which one is right?'
+          options:
+            - text: инжене́ром
+            - text: инжене́ра
+            - text: инжене́р
+            - text: инжене́ру
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Она́ ста́нет ___.” (famous) Which form fits?
+          options:
+            - text: изве́стная
+            - text: изве́стную
+            - text: изве́стной
+            - text: изве́стный
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“стать”: which form goes with “я”?'
+          options:
+            - text: ста́ю
+            - text: ста́новлю
+            - text: ста́ну
+            - text: ста́ню
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My brother became a teacher.
+          before: 'Мой брат стал '
+          after: .
+          accept:
+            - text: учи́телем
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: When did you become a vegetarian? (to a friend, a man)
+          before: 'Когда́ ты '
+          after: ' вегетариа́нцем?'
+          accept:
+            - text: стал
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: In the evening it got cold.
+          before: 'Ве́чером '
+          after: ' хо́лодно.'
+          accept:
+            - text: ста́ло
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: I'll become a doctor. (стать)
+          before: 'Я '
+          after: ' врачо́м.'
+          accept:
+            - text: ста́ну
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The days are becoming long.
+          before: 'Дни '
+          after: ' дли́нными.'
+          accept:
+            - text: стано́вятся
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: She was a good student. (студе́нтка)
+          before: 'Она́ была́ хоро́шей '
+          after: .
+          accept:
+            - text: студе́нткой
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (стать …)
+          word: музыка́нт
+          accept:
+            - text: музыка́нтом
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (стать …)
+          word: актри́са
+          accept:
+            - text: актри́сой
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (она́, вчера́)
+          word: стать
+          accept:
+            - text: ста́ла
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: All our students became engineers.
+          answer:
+            text: Все наши студенты стали инженерами.
+            tiles:
+              - surface: все
+                base: весь
+                reading: все
+                item: ru:word:весь
+              - surface: наши
+                base: наш
+                reading: на́ши
+                item: ru:word:наш
+              - surface: студенты
+                base: студент
+                reading: студе́нты
+                item: ru:word:студент
+              - surface: стали
+                base: стать
+                reading: ста́ли
+                item: ru:word:стать
+              - surface: инженерами
+                base: инженер
+                reading: инжене́рами
+                item: ru:word:инженер
+          distractors:
+            - surface: инженеры
+              base: инженер
+              reading: инжене́ры
+              item: ru:word:инженер
+            - surface: стал
+              base: стать
+              reading: стал
+              item: ru:word:стать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: After the tablet he felt better.
+          answer:
+            text: После таблетки ему стало лучше.
+            tiles:
+              - surface: после
+                base: после
+                reading: по́сле
+                item: ru:word:после
+              - surface: таблетки
+                base: таблетка
+                reading: табле́тки
+                item: ru:word:таблетка
+              - surface: ему
+                base: он
+                reading: ему́
+                item: ru:word:он
+              - surface: стало
+                base: стать
+                reading: ста́ло
+                item: ru:word:стать
+              - surface: лучше
+                base: хорошо
+                reading: лу́чше
+                item: ru:word:хорошо
+          distractors:
+            - surface: он
+              base: он
+              reading: он
+              item: ru:word:он
+            - surface: стал
+              base: стать
+              reading: стал
+              item: ru:word:стать
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I don't want to become a dean.
+          answer:
+            text: Я не хочу стать деканом.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: хочу
+                base: хотеть
+                reading: хочу́
+                item: ru:word:хотеть
+              - surface: стать
+                base: стать
+                reading: стать
+                item: ru:word:стать
+              - surface: деканом
+                base: декан
+                reading: дека́ном
+                item: ru:word:декан
+          distractors:
+            - surface: декан
+              base: декан
+              reading: дека́н
+              item: ru:word:декан
+            - surface: становлюсь
+              base: становиться
+              reading: становлю́сь
+              item: ru:word:становиться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 0
+              - 3
+              - 1
+              - 2
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My daughter wants to become an actress.
+          answer:
+            text: Моя дочь хочет стать актрисой.
+            tiles:
+              - surface: моя
+                base: мой
+                reading: моя́
+                item: ru:word:мой
+              - surface: дочь
+                base: дочь
+                reading: дочь
+                item: ru:word:дочь
+              - surface: хочет
+                base: хотеть
+                reading: хо́чет
+                item: ru:word:хотеть
+              - surface: стать
+                base: стать
+                reading: стать
+                item: ru:word:стать
+              - surface: актрисой
+                base: актриса
+                reading: актри́сой
+                item: ru:word:актриса
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 4
+              - 2
+              - 3
+              - 0
+              - 1
+  - key: ru-en:a2:university:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:university:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The professor is giving a lecture. (чита́ть)”?
+          options:
+            - text: Профе́ссор чита́ет ле́кция.
+            - text: Профе́ссор чита́ть ле́кцию.
+            - text: Профе́ссор чита́ет ле́кцией.
+            - text: Профе́ссор чита́ет ле́кцию.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Where is the lecture?
+          options:
+            - text: в ваго́не
+            - text: в аудито́рии
+            - text: в багаже́
+            - text: в гараже́
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Who is the head of the faculty?
+          options:
+            - text: инжене́р
+            - text: дека́н
+            - text: шофёр
+            - text: шко́льник
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Он преподаёт в на́шем университе́те.” mean?
+          options:
+            - text: He teaches at our university.
+            - text: He studies at our university.
+            - text: He got into our university.
+            - text: He finished our university.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The exam will be in writing. (пи́сьменный)
+          before: 'Экза́мен бу́дет '
+          after: .
+          accept:
+            - text: пи́сьменный
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: What is your profession? (polite)
+          before: 'Кака́я у вас '
+          after: '?'
+          accept:
+            - text: профе́ссия
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: She got into the institute.
+          before: 'Она́ '
+          after: ' в институ́т.'
+          accept:
+            - text: поступи́ла
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: My father became a scientist.
+          answer:
+            text: Мой отец стал учёным.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: отец
+                base: отец
+                reading: оте́ц
+                item: ru:word:отец
+              - surface: стал
+                base: стать
+                reading: стал
+                item: ru:word:стать
+              - surface: учёным
+                base: учёный
+                reading: учёным
+                item: ru:word:учёный
+          distractors:
+            - surface: учёный
+              base: учёный
+              reading: учёный
+              item: ru:word:учёный
+            - surface: становиться
+              base: становиться
+              reading: станови́ться
+              item: ru:word:становиться
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 3
+              - 2
+              - 0
+              - 1
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Science was his whole life.
+          answer:
+            text: Наука была всей его жизнью.
+            tiles:
+              - surface: наука
+                base: наука
+                reading: нау́ка
+                item: ru:word:наука
+              - surface: была
+                base: быть
+                reading: была́
+                item: ru:word:быть
+              - surface: всей
+                base: весь
+                reading: всей
+                item: ru:word:весь
+              - surface: его
+                base: его
+                reading: его́
+                item: ru:word:его
+              - surface: жизнью
+                base: жизнь
+                reading: жи́знью
+                item: ru:word:жизнь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+            - - 2
+              - 3
+              - 4
+              - 1
+              - 0
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: грамма́тика
+              match: grammar
+              item: ru:word:грамматика
+            - term: граммати́ческий
+              match: grammatical
+              item: ru:word:грамматический
+            - term: языково́й
+              match: language
+              item: ru:word:языковой
+            - term: ле́ксика
+              match: vocabulary
+              item: ru:word:лексика
+            - term: словосочета́ние
+              match: word combination
+              item: ru:word:словосочетание
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: фра́за
+              match: sentence
+              item: ru:word:фраза
+            - term: выраже́ние
+              match: expression
+              item: ru:word:выражение
+            - term: абза́ц
+              match: paragraph
+              item: ru:word:абзац
+            - term: роди́тельный
+              match: genitive
+              item: ru:word:родительный
+            - term: да́тельный
+              match: dative
+              item: ru:word:дательный
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: вини́тельный
+              match: accusative
+              item: ru:word:винительный
+            - term: твори́тельный
+              match: instrumental
+              item: ru:word:творительный
+            - term: предло́жный
+              match: prepositional
+              item: ru:word:предложный
+            - term: прилага́тельное
+              match: adjective
+              item: ru:word:прилагательное
+            - term: числи́тельное
+              match: numeral
+              item: ru:word:числительное
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: прича́стие
+              match: participle
+              item: ru:word:причастие
+            - term: мно́жественное число́
+              match: plural
+              item: ru:word:множественное_число
+            - term: настоя́щее вре́мя
+              match: present tense
+              item: ru:word:настоящее_время
+            - term: соверше́нный
+              match: absolute
+              item: ru:word:совершенный
+            - term: несоверше́нный
+              match: imperfective
+              item: ru:word:несовершенный
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: кавы́чка
+              match: quotation mark
+              item: ru:word:кавычка
+            - term: анто́ним
+              match: antonym
+              item: ru:word:антоним
+            - term: интона́ция
+              match: intonation
+              item: ru:word:интонация
+            - term: шко́льный
+              match: school
+              item: ru:word:школьный
+            - term: шко́льник
+              match: schoolboy
+              item: ru:word:школьник

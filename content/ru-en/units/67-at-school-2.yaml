@@ -1,0 +1,1121 @@
+# A2 unit 67. Plan: content/ru-en/plan/a2.md.
+key: ru-en:a2:at-school-2
+section: ru-en:a2-2
+title: At school
+status: published
+lessons:
+  - key: ru-en:a2:at-school-2:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ru:word:школьный
+      - ru:word:школьник
+      - ru:word:учебный
+      - ru:word:изучать
+      - ru:word:изучить
+      - ru:word:научить
+      - ru:word:научиться
+      - ru:word:обучение
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: желе́зная доро́га
+              match: railway
+              item: ru:word:железная_дорога
+            - term: железнодоро́жная ста́нция
+              match: railway station
+              item: ru:word:железнодорожная_станция
+            - term: ваго́н
+              match: carriage
+              item: ru:word:вагон
+            - term: купе́
+              match: compartment
+              item: ru:word:купе
+            - term: электри́чка
+              match: suburban train
+              item: ru:word:электричка
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: проезжа́ть
+              match: to go past
+              item: ru:word:проезжать
+            - term: подъезжа́ть
+              match: to drive up
+              item: ru:word:подъезжать
+            - term: доходи́ть
+              match: to reach
+              item: ru:word:доходить
+            - term: подходи́ть
+              match: to come up to
+              item: ru:word:подходить
+            - term: проходи́ть
+              match: to pass
+              item: ru:word:проходить
+  - key: ru-en:a2:at-school-2:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ru:word:упражнение
+      - ru:word:правило
+      - ru:word:пример
+      - ru:word:исправить
+      - ru:word:исправлять
+      - ru:word:проверить
+      - ru:word:проверять
+      - ru:word:проверка
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: железнодоро́жный
+              match: railway
+              item: ru:word:железнодорожный
+            - term: маршру́тка
+              match: marshrutka
+              item: ru:word:маршрутка
+            - term: турнике́т
+              match: turnstile
+              item: ru:word:турникет
+            - term: расписа́ние
+              match: schedule
+              item: ru:word:расписание
+            - term: прое́зд
+              match: passage
+              item: ru:word:проезд
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: дойти́
+              match: to reach
+              item: ru:word:дойти
+            - term: останови́ться
+              match: to stop
+              item: ru:word:остановиться
+            - term: взять такси́
+              match: to take a taxi
+              item: ru:word:взять_такси
+            - term: желе́зная доро́га
+              match: railway
+              item: ru:word:железная_дорога
+            - term: железнодоро́жная ста́нция
+              match: railway station
+              item: ru:word:железнодорожная_станция
+  - key: ru-en:a2:at-school-2:uchit-verbs
+    type: grammar
+    title: To learn, to study, to teach
+    status: published
+    items:
+      - ru:grammar:uchit-verbs
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “My son goes to school. (is a pupil)”?
+          options:
+            - text: Мой сын изуча́ет в шко́ле.
+            - text: Мой сын у́чит в шко́ле.
+            - text: Мой сын у́чится шко́лу.
+            - text: Мой сын у́чится в шко́ле.
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “She studies Russian.”?
+          options:
+            - text: Она́ изуча́ет ру́сский язы́к.
+            - text: Она́ у́чится ру́сский язы́к.
+            - text: Она́ изуча́ет ру́сским языко́м.
+            - text: Она́ нау́чится ру́сский язы́к.
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “Who taught you to swim? (to a friend)”?
+          options:
+            - text: Кто научи́л тебе́ пла́вать?
+            - text: Кто научи́лся тебя́ пла́вать?
+            - text: Кто научи́л тебя́ пла́вать?
+            - text: Кто изучи́л тебя́ пла́вать?
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “I have learned to drive. (a woman)”?
+          options:
+            - text: Я научи́ла води́ть маши́ну.
+            - text: Я научи́лась води́ть маши́ну.
+            - text: Я вы́учила води́ть маши́ну.
+            - text: Я изуча́ла води́ть маши́ну.
+          correct: 1
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Мы у́чим но́вые слова́ ка́ждый день.” mean?
+          options:
+            - text: We teach new words every day.
+            - text: We learned the new words in a day.
+            - text: We learn new words every day.
+            - text: We go to school every day.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Она́ уже́ вы́учила все пра́вила.” mean?
+          options:
+            - text: She is learning all the rules.
+            - text: She already teaches all the rules.
+            - text: She has already learned all the rules.
+            - text: She has forgotten all the rules.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “Где вы ___?” “В институ́те.” Which form fits?
+          options:
+            - text: учи́те
+            - text: учи́тесь
+            - text: изуча́ете
+            - text: научи́те
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Брат ___ меня́ игра́ть в футбо́л.” (I can do it now) Which form fits?
+          options:
+            - text: научи́лся
+            - text: изуча́л
+            - text: у́чится
+            - text: научи́л
+          correct: 3
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: Which verb takes no object?
+          options:
+            - text: учи́ть
+            - text: учи́ться
+            - text: изуча́ть
+            - text: научи́ть
+          correct: 1
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: “Я ___ э́то пра́вило.” (I know it now, a man) Which form fits?
+          options:
+            - text: вы́учил
+            - text: учи́лся
+            - text: научи́л
+            - text: научи́лся
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: My sister goes to university. (is a student)
+          before: 'Моя́ сестра́ '
+          after: ' в университе́те.'
+          accept:
+            - text: у́чится
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They study French.
+          before: 'Они́ '
+          after: ' францу́зский язы́к.'
+          accept:
+            - text: изуча́ют
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I want to learn to cook well.
+          before: 'Я хочу́ '
+          after: ' хорошо́ гото́вить.'
+          accept:
+            - text: научи́ться
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Learn these words by heart! (to children)
+          before: ''
+          after: ' э́ти слова́ наизу́сть!'
+          accept:
+            - text: Вы́учите
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Teach me to play football! (to a friend)
+          before: ''
+          after: ' меня́ игра́ть в футбо́л!'
+          accept:
+            - text: Научи́
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: When did you learn to read? (to a friend, a man)
+          before: 'Когда́ ты '
+          after: ' чита́ть?'
+          accept:
+            - text: научи́лся
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (я, в шко́ле)
+          word: изуча́ть
+          accept:
+            - text: учу́сь
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (мы, ру́сский язы́к)
+          word: учи́ться
+          accept:
+            - text: изуча́ем
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (она́, пла́вать, вчера́)
+          word: научи́ть
+          accept:
+            - text: научи́лась
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Grandpa taught me to swim. (I am a boy)
+          answer:
+            text: Дедушка научил меня плавать.
+            tiles:
+              - surface: дедушка
+                base: дедушка
+                reading: де́душка
+                item: ru:word:дедушка
+              - surface: научил
+                base: научить
+                reading: научи́л
+                item: ru:word:научить
+              - surface: меня
+                base: я
+                reading: меня́
+                item: ru:word:я
+              - surface: плавать
+                base: плавать
+                reading: пла́вать
+                item: ru:word:плавать
+          distractors:
+            - surface: научился
+              base: научиться
+              reading: научи́лся
+              item: ru:word:научиться
+            - surface: мне
+              base: я
+              reading: мне
+              item: ru:word:я
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 1
+              - 3
+              - 0
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: We study in Moscow.
+          answer:
+            text: Мы учимся в Москве.
+            tiles:
+              - surface: мы
+                base: мы
+                reading: мы
+                item: ru:word:мы
+              - surface: учимся
+                base: учиться
+                reading: у́чимся
+                item: ru:word:учиться
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: Москве
+                base: Москва
+                reading: Москве́
+          distractors:
+            - surface: изучаем
+              base: изучать
+              reading: изуча́ем
+              item: ru:word:изучать
+            - surface: Москву
+              base: Москва
+              reading: Москву́
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Children quickly learn to speak.
+          answer:
+            text: Дети быстро учатся говорить.
+            tiles:
+              - surface: дети
+                base: дети
+                reading: де́ти
+                item: ru:word:дети
+              - surface: быстро
+                base: быстро
+                reading: бы́стро
+                item: ru:word:быстро
+              - surface: учатся
+                base: учиться
+                reading: у́чатся
+                item: ru:word:учиться
+              - surface: говорить
+                base: говорить
+                reading: говори́ть
+                item: ru:word:говорить
+          distractors:
+            - surface: учат
+              base: учить
+              reading: у́чат
+              item: ru:word:учить
+            - surface: быстрый
+              base: быстрый
+              reading: бы́стрый
+              item: ru:word:быстрый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I have been learning Russian for a year.
+          answer:
+            text: Я изучаю русский язык год.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: изучаю
+                base: изучать
+                reading: изуча́ю
+                item: ru:word:изучать
+              - surface: русский язык
+                base: русский язык
+                reading: ру́сский язы́к
+                item: ru:word:русский_язык
+              - surface: год
+                base: год
+                reading: год
+                item: ru:word:год
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 0
+              - 3
+              - 1
+              - 2
+            - - 2
+              - 0
+              - 1
+              - 3
+  - key: ru-en:a2:at-school-2:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ru:word:балл
+      - ru:word:сдавать_экзамен
+      - ru:word:линейка
+      - ru:word:записывать
+      - ru:word:записать
+      - ru:word:запись
+      - ru:word:каникулы
+      - ru:word:повторить
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: прое́хать
+              match: to go past
+              item: ru:word:проехать
+            - term: подъе́хать
+              match: to drive up
+              item: ru:word:подъехать
+            - term: дое́хать
+              match: to reach
+              item: ru:word:доехать
+            - term: подойти́
+              match: to come up to
+              item: ru:word:подойти
+            - term: пройти́
+              match: to pass
+              item: ru:word:пройти
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: остана́вливаться
+              match: to stop
+              item: ru:word:останавливаться
+            - term: желе́зная доро́га
+              match: railway
+              item: ru:word:железная_дорога
+            - term: железнодоро́жная ста́нция
+              match: railway station
+              item: ru:word:железнодорожная_станция
+            - term: ваго́н
+              match: carriage
+              item: ru:word:вагон
+            - term: купе́
+              match: compartment
+              item: ru:word:купе
+  - key: ru-en:a2:at-school-2:aspect-exam
+    type: grammar
+    title: He studied, but did not learn it
+    status: published
+    items:
+      - ru:grammar:aspect-exam
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “He studied this rule but did not learn it.”?
+          options:
+            - text: Он учи́л э́то пра́вило, но не вы́учил.
+            - text: Он вы́учил э́то пра́вило, но не учи́л.
+            - text: Он учи́л э́то пра́вило, но не вы́учить.
+            - text: Он у́чит э́то пра́вилом, но не вы́учил.
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “I am taking an exam tomorrow.”?
+          options:
+            - text: За́втра я сдава́л экза́мен.
+            - text: За́втра я сдаю́ экза́меном.
+            - text: За́втра я сдава́ть экза́мен.
+            - text: За́втра я сдаю́ экза́мен.
+          correct: 3
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence means “The teacher checked all the tests.”?
+          options:
+            - text: Учи́тель прове́рил все те́сты.
+            - text: Учи́тель прове́рить все те́сты.
+            - text: Учи́тель прове́рил всех те́стов.
+            - text: Учи́тель проверя́ет был все те́сты.
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: Which sentence means “Correct the mistakes, please. (polite)”?
+          options:
+            - text: Испра́вили оши́бки, пожа́луйста.
+            - text: Испра́вьте оши́бок, пожа́луйста.
+            - text: Испра́вьте оши́бки, пожа́луйста.
+            - text: Исправля́ет оши́бки, пожа́луйста.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does “Она́ сдава́ла экза́мен в ию́не.” mean?
+          options:
+            - text: She took the exam in June.
+            - text: She will take the exam in June.
+            - text: She takes exams every June.
+            - text: She forgot the exam in June.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does “Я уже́ записа́ла твой а́дрес.” mean?
+          options:
+            - text: I have already written down your address.
+            - text: I am writing down your address.
+            - text: I have lost your address.
+            - text: I already wrote to your address.
+          correct: 0
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: “сдава́ть экза́мен” means…
+          options:
+            - text: take an exam
+            - text: pass an exam
+            - text: fail an exam
+            - text: give an exam to students
+          correct: 0
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: “Она́ весь день ___ слова́.” (tried to learn) Which form fits?
+          options:
+            - text: вы́учила
+            - text: вы́учит
+            - text: учи́ла
+            - text: вы́учить
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: “Учи́тель ка́ждый ве́чер ___ те́сты.” Which form fits?
+          options:
+            - text: прове́рит
+            - text: прове́рил
+            - text: прове́рить
+            - text: проверя́ет
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: '“испра́вить”: which form goes with “я”?'
+          options:
+            - text: испра́вю
+            - text: исправля́ю
+            - text: испра́вил
+            - text: испра́влю
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Did you learn the words? (to a friend, a man)
+          before: 'Ты '
+          after: ' слова́?'
+          accept:
+            - text: вы́учил
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I'll check your exercise. (to a friend)
+          before: 'Я '
+          after: ' твоё упражне́ние.'
+          accept:
+            - text: прове́рю
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Write down this rule! (to children)
+          before: ''
+          after: ' э́то пра́вило!'
+          accept:
+            - text: Запиши́те
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The teacher always corrects our mistakes.
+          before: 'Учи́тель всегда́ '
+          after: ' на́ши оши́бки.'
+          accept:
+            - text: исправля́ет
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Yesterday she was taking an exam.
+          before: 'Вчера́ она́ '
+          after: ' экза́мен.'
+          accept:
+            - text: сдава́ла
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Repeat the word, please. (polite, one time)
+          before: ''
+          after: ' сло́во, пожа́луйста.'
+          accept:
+            - text: Повтори́те
+      - key: form-1
+        type: conjugate
+        payload:
+          prompt: (она́, и тепе́рь зна́ет)
+          word: учи́ть
+          accept:
+            - text: вы́учила
+      - key: form-2
+        type: conjugate
+        payload:
+          prompt: (я, за́втра, оди́н раз)
+          word: проверя́ть
+          accept:
+            - text: прове́рю
+      - key: form-3
+        type: conjugate
+        payload:
+          prompt: (мы, ка́ждый уро́к)
+          word: повтори́ть
+          accept:
+            - text: повторя́ем
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I corrected all the mistakes. (a woman)
+          answer:
+            text: Я исправила все ошибки.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: исправила
+                base: исправить
+                reading: испра́вила
+                item: ru:word:исправить
+              - surface: все
+                base: весь
+                reading: все
+                item: ru:word:весь
+              - surface: ошибки
+                base: ошибка
+                reading: оши́бки
+                item: ru:word:ошибка
+          distractors:
+            - surface: исправлять
+              base: исправлять
+              reading: исправля́ть
+              item: ru:word:исправлять
+            - surface: ошибок
+              base: ошибка
+              reading: оши́бок
+              item: ru:word:ошибка
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 3
+              - 0
+              - 1
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: He was explaining the rule, but nobody understood.
+          answer:
+            text: Он объяснял правило, но никто не понял.
+            tiles:
+              - surface: он
+                base: он
+                reading: он
+                item: ru:word:он
+              - surface: объяснял
+                base: объяснять
+                reading: объясня́л
+                item: ru:word:объяснять
+              - surface: правило
+                base: правило
+                reading: пра́вило
+                item: ru:word:правило
+              - surface: но
+                base: но
+                reading: но
+                item: ru:word:но
+              - surface: никто
+                base: никто
+                reading: никто́
+                item: ru:word:никто
+              - surface: не
+                base: не
+                reading: не
+                item: ru:word:не
+              - surface: понял
+                base: понять
+                reading: по́нял
+                item: ru:word:понять
+          distractors:
+            - surface: понимать
+              base: понимать
+              reading: понима́ть
+              item: ru:word:понимать
+            - surface: правила
+              base: правило
+              reading: пра́вила
+              item: ru:word:правило
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: I learned the new words in an hour. (a man)
+          answer:
+            text: Я выучил новые слова за час.
+            tiles:
+              - surface: я
+                base: я
+                reading: я
+                item: ru:word:я
+              - surface: выучил
+                base: выучить
+                reading: вы́учил
+                item: ru:word:выучить
+              - surface: новые
+                base: новый
+                reading: но́вые
+                item: ru:word:новый
+              - surface: слова
+                base: слово
+                reading: слова́
+                item: ru:word:слово
+              - surface: за
+                base: за
+                reading: за
+                item: ru:word:за
+              - surface: час
+                base: час
+                reading: час
+                item: ru:word:час
+          distractors:
+            - surface: учил
+              base: учить
+              reading: учи́л
+              item: ru:word:учить
+            - surface: новый
+              base: новый
+              reading: но́вый
+              item: ru:word:новый
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: My brother is taking an exam today.
+          answer:
+            text: Мой брат сегодня сдаёт экзамен.
+            tiles:
+              - surface: мой
+                base: мой
+                reading: мой
+                item: ru:word:мой
+              - surface: брат
+                base: брат
+                reading: брат
+                item: ru:word:брат
+              - surface: сегодня
+                base: сегодня
+                reading: сего́дня
+                item: ru:word:сегодня
+              - surface: сдаёт экзамен
+                base: сдавать экзамен
+                reading: сдаёт экза́мен
+                item: ru:word:сдавать_экзамен
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 2
+              - 0
+              - 1
+              - 3
+            - - 0
+              - 1
+              - 3
+              - 2
+  - key: ru-en:a2:at-school-2:listen
+    type: listening
+    title: Listening
+    status: published
+  - key: ru-en:a2:at-school-2:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Give an example, please! (polite)”?
+          options:
+            - text: Да́йте приме́ра, пожа́луйста!
+            - text: Дать приме́р, пожа́луйста!
+            - text: Да́йте приме́ром, пожа́луйста!
+            - text: Да́йте приме́р, пожа́луйста!
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: When do pupils not go to school?
+          options:
+            - text: упражне́ния
+            - text: прове́рка
+            - text: кани́кулы
+            - text: пра́вила
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What do you draw a straight line with?
+          options:
+            - text: за́пись
+            - text: балл
+            - text: лине́йка
+            - text: приме́р
+          correct: 2
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does “Де́ти научи́лись писа́ть свои́ имена́.” mean?
+          options:
+            - text: The children have learned to write their names.
+            - text: The children taught us to write their names.
+            - text: The children are writing their names.
+            - text: The children forgot how to write their names.
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: This exercise is very difficult.
+          before: 'Э́то '
+          after: ' о́чень тру́дное.'
+          accept:
+            - text: упражне́ние
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: I don't understand this rule.
+          before: 'Я не понима́ю э́то '
+          after: .
+          accept:
+            - text: пра́вило
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I study Chinese.
+          before: 'Я '
+          after: ' кита́йский язы́к.'
+          accept:
+            - text: изуча́ю
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: In summer the pupils have holidays.
+          answer:
+            text: Летом у школьников каникулы.
+            tiles:
+              - surface: летом
+                base: летом
+                reading: ле́том
+                item: ru:word:летом
+              - surface: у
+                base: у
+                reading: у
+                item: ru:word:у
+              - surface: школьников
+                base: школьник
+                reading: шко́льников
+                item: ru:word:школьник
+              - surface: каникулы
+                base: каникулы
+                reading: кани́кулы
+                item: ru:word:каникулы
+          distractors:
+            - surface: школьники
+              base: школьник
+              reading: шко́льники
+              item: ru:word:школьник
+            - surface: каникул
+              base: каникулы
+              reading: кани́кул
+              item: ru:word:каникулы
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+            - - 1
+              - 2
+              - 0
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The new school year begins in September.
+          answer:
+            text: Новый учебный год начинается в сентябре.
+            tiles:
+              - surface: новый
+                base: новый
+                reading: но́вый
+                item: ru:word:новый
+              - surface: учебный
+                base: учебный
+                reading: уче́бный
+                item: ru:word:учебный
+              - surface: год
+                base: год
+                reading: год
+                item: ru:word:год
+              - surface: начинается
+                base: начинаться
+                reading: начина́ется
+                item: ru:word:начинаться
+              - surface: в
+                base: в
+                reading: в
+                item: ru:word:в
+              - surface: сентябре
+                base: сентябрь
+                reading: сентябре́
+                item: ru:word:сентябрь
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+            - - 4
+              - 5
+              - 3
+              - 0
+              - 1
+              - 2
+      - key: earlier-words-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: отпра́вить
+              match: to send
+              item: ru:word:отправить
+            - term: получа́тель
+              match: addressee
+              item: ru:word:получатель
+            - term: почто́вая ма́рка
+              match: postage stamp
+              item: ru:word:почтовая_марка
+            - term: почто́вый я́щик
+              match: mailbox
+              item: ru:word:почтовый_ящик
+            - term: почто́вый
+              match: mail
+              item: ru:word:почтовый
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: отправля́ть
+              match: to send
+              item: ru:word:отправлять
+            - term: я́щик
+              match: box
+              item: ru:word:ящик
+            - term: электро́нный
+              match: electronic
+              item: ru:word:электронный
+            - term: электро́нная по́чта
+              match: e-mail
+              item: ru:word:электронная_почта
+            - term: а́дрес электро́нной по́чты
+              match: email address
+              item: ru:word:адрес_электронной_почты
+      - key: earlier-words-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: слать
+              match: to send
+              item: ru:word:слать
+            - term: СМС
+              match: text message
+              item: ru:word:СМС
+            - term: сообще́ние
+              match: report
+              item: ru:word:сообщение
+            - term: звоно́к
+              match: bell
+              item: ru:word:звонок
+            - term: телефо́нный
+              match: telephone
+              item: ru:word:телефонный
+      - key: earlier-words-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: смартфо́н
+              match: smartphone
+              item: ru:word:смартфон
+            - term: междугоро́дный
+              match: intercity
+              item: ru:word:междугородный
+            - term: кио́ск
+              match: kiosk
+              item: ru:word:киоск
+            - term: бланк
+              match: form
+              item: ru:word:бланк
+            - term: образе́ц
+              match: sample
+              item: ru:word:образец
+      - key: earlier-words-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: строка́
+              match: line
+              item: ru:word:строка
+            - term: приглаше́ние
+              match: invitation
+              item: ru:word:приглашение
+            - term: поздравле́ние
+              match: congratulation
+              item: ru:word:поздравление
+            - term: принести́
+              match: to bring
+              item: ru:word:принести
+            - term: нести́
+              match: to bear
+              item: ru:word:нести
+      - key: earlier-words-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: стро́чка
+              match: line
+              item: ru:word:строчка
+            - term: принести́
+              match: to bring
+              item: ru:word:принести
+            - term: нести́
+              match: to bear
+              item: ru:word:нести
+            - term: везти́
+              match: to carry
+              item: ru:word:везти
+            - term: вози́ть
+              match: to take
+              item: ru:word:возить
