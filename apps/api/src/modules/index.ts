@@ -9,6 +9,7 @@ import { itemsRoutes } from './authoring/itemsRoutes';
 import { sentencesRoutes } from './authoring/sentencesRoutes';
 import { wordListsRoutes } from './authoring/wordListsRoutes';
 import { coursesRoutes } from './courses/routes';
+import { dictionaryRoutes } from './dictionary/routes';
 import { healthRoutes } from './health/routes';
 import { importsRoutes } from './imports/routes';
 import { lessonsRoutes } from './lessons/routes';
@@ -36,6 +37,7 @@ export const featureModules: readonly FastifyPluginAsyncZod[] = [
   achievementsRoutes,
   reviewsRoutes,
   libraryRoutes,
+  dictionaryRoutes,
   topicsRoutes,
   storiesRoutes,
   studyListsRoutes,

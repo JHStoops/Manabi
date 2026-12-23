@@ -8,6 +8,7 @@ import {
   kanaItems,
   kanjiVgToHanziWriter,
   parseJmdict,
+  parseJmdictDictionary,
   parseKanjidic2,
   parseKanjiVg,
   parseTatoeba,
@@ -20,6 +21,7 @@ import type { DatasetList } from '@manabi/core';
 import type { Queryable } from '../../db/db';
 import { withTransaction } from '../../db/db';
 import { languagePlugins } from '../../plugins';
+import { storeDictionary } from '../dictionary/service';
 import { refreshLibraryFields } from '../library/service';
 import { syncEditedItemFacets } from '../reviews/service';
 import { findCourseByKey, listBlockedWords } from '../content/queries';
@@ -246,7 +248,8 @@ export function importLevelLists(
 /**
  * SDD section 10 step 3: one word item per level-list or supplementary word found in JMdict,
  * with its list level and `contains` links to the course's kanji items. Run it after the
- * level-list import (and KANJIDIC2, for the links); the summary lists the words not found.
+ * level-list import (and KANJIDIC2, for the links); the summary lists the words not found. The
+ * same run fills the dictionary with every JMdict entry (FR-263, FR-264).
  */
 export function importJmdict(pool: Pool, { courseKey, file }: ImportFile): Promise<ImportSummary> {
   return recordRun(pool, 'jmdict', async () => {
@@ -264,7 +267,13 @@ export function importJmdict(pool: Pool, { courseKey, file }: ImportFile): Promi
         source: 'jmdict',
         links: parsed.links,
       });
-      return { linksAdded, unmatched: parsed.unmatched };
+      // FR-263: the whole file again, in batches, as the dictionary.
+      const dictionary = await storeDictionary(db, {
+        course,
+        read: (store) => parseJmdictDictionary(createReadStream(file, 'utf8'), store),
+        items: parsed.entries,
+      });
+      return { linksAdded, unmatched: parsed.unmatched, dictionary };
     });
   });
 }

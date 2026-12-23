@@ -1,0 +1,123 @@
+import { join } from 'node:path';
+import type { FastifyInstance } from 'fastify';
+import type { DictionaryPage } from '@manabi/core';
+import { query } from '../../db/db';
+import { testApp } from '../../test/app';
+import type { TestApp } from '../../test/app';
+import { describeWithDb, useTestDatabase } from '../../test/db';
+import { seedCourse, seedUser } from '../../test/fixtures';
+import { SESSION_COOKIE } from '../auth/guard';
+import { hashPassword } from '../auth/passwords';
+import { importJmdict } from '../imports/service';
+
+// API tests for the full dictionary (#517): FR-263, FR-264, on the JMdict fixture.
+
+const PASSWORD = 'correct horse battery';
+const file = join(__dirname, '../../../../../packages/importers/fixtures/jmdict.xml');
+
+describeWithDb('dictionary API (FR-263, FR-264)', () => {
+  const pool = useTestDatabase();
+  let current: TestApp | undefined;
+  let app: FastifyInstance;
+  let courseId: number;
+  let cookies: Record<string, string>;
+
+  beforeEach(async () => {
+    current = await testApp({ pool: pool() });
+    app = current.app;
+    courseId = await seedCourse(pool());
+    await query(pool(), `UPDATE courses SET status = 'published' WHERE id = $1`, [courseId]);
+    // 水 is a word of the course at N5; 会う is only common; 上手 and 日 are neither.
+    await query(
+      pool(),
+      `INSERT INTO level_list_words (course_id, level_code, written, reading)
+       VALUES ($1, 'N5', '水', 'みず')`,
+      [courseId],
+    );
+    await importJmdict(pool(), { courseKey: 'ja-en', file });
+    await seedUser(pool(), { username: 'reader', passwordHash: await hashPassword(PASSWORD) });
+    const login = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      payload: { identifier: 'reader', password: PASSWORD },
+    });
+    cookies = { [SESSION_COOKIE]: login.cookies.find((c) => c.name === SESSION_COOKIE)!.value };
+  });
+
+  afterEach(async () => {
+    await current?.close();
+    current = undefined;
+  });
+
+  const get = (params: Record<string, string>) =>
+    app.inject({
+      url: `/api/v1/dictionary?${new URLSearchParams({ courseId: String(courseId), ...params })}`,
+      cookies,
+    });
+  async function words(params: Record<string, string>) {
+    const res = await get(params);
+    expect(res.statusCode).toBe(200);
+    return res.json<DictionaryPage>().items.map((e) => e.written);
+  }
+
+  it('finds a word by English, kana, kanji and romaji, with its course word and level', async () => {
+    for (const q of ['water', 'みず', 'ミズ', '水', 'mizu']) {
+      const [first] = (await get({ q })).json<DictionaryPage>().items;
+      expect(first).toMatchObject({
+        written: '水',
+        reading: 'みず',
+        senses: [{ meanings: ['water', 'cold water'] }],
+        item: { key: 'ja:word:水:みず', levelCode: 'N5' },
+      });
+    }
+    // An exact meaning, without its "to", and an unfinished word.
+    expect(await words({ q: 'meet' })).toEqual(['会う']);
+    expect(await words({ q: 'encoun' })).toEqual(['会う']);
+    expect(await words({ q: '%' })).toEqual([]);
+  });
+
+  it('shows common and course words, or the full dictionary', async () => {
+    expect(await words({ q: 'みず' })).toEqual(['水']);
+    expect(await words({ q: 'みず', words: 'all' })).toEqual(['水', '水着']);
+    expect(await words({ q: 'day' })).toEqual([]);
+    expect(await words({ q: 'day', words: 'all' })).toEqual(['日']);
+  });
+
+  it('lists the words written with a character, course words first, in pages', async () => {
+    expect(await words({ character: '水' })).toEqual(['水']);
+    const first = (await get({ character: '水', words: 'all', limit: '1' })).json<DictionaryPage>();
+    expect(first.items.map((e) => e.written)).toEqual(['水']);
+    const next = { character: '水', words: 'all', limit: '1', cursor: first.nextCursor! };
+    const second = (await get(next)).json<DictionaryPage>();
+    expect(second.items.map((e) => e.written)).toEqual(['水着']);
+    expect(second.nextCursor).toBeNull();
+  });
+
+  it('shows a crude word or sense only when its exact form is searched', async () => {
+    expect(await words({ q: 'shit', words: 'all' })).toEqual([]);
+    expect(await words({ character: '糞', words: 'all' })).toEqual([]);
+    expect(await words({ q: 'くそ', words: 'all' })).toEqual(['糞']);
+    const senses = async (q: string) =>
+      (await get({ q, words: 'all' })).json<DictionaryPage>().items.map((e) => e.senses.length);
+    expect(await senses('swimsuit')).toEqual([1]);
+    expect(await senses('水着')).toEqual([2]);
+  });
+
+  it('refuses a request without a search, with both kinds, or without a session', async () => {
+    expect((await get({})).statusCode).toBe(400);
+    expect((await get({ q: '水', character: '水' })).statusCode).toBe(400);
+    cookies = {};
+    expect((await get({ q: '水' })).statusCode).toBe(401);
+  });
+
+  it('follows the dataset on a new import: changed, dropped and unchanged entries', async () => {
+    const again = await importJmdict(pool(), { courseKey: 'ja-en', file });
+    expect(again.dictionary).toEqual({ added: 0, updated: 0, removed: 0 });
+    await query(pool(), `UPDATE dictionary_entries SET reading = 'x' WHERE written = '水'`);
+    await query(pool(), `UPDATE dictionary_entries SET source_id = 'gone' WHERE written = '日'`);
+    const third = await importJmdict(pool(), { courseKey: 'ja-en', file });
+    expect(third.dictionary).toEqual({ added: 1, updated: 1, removed: 1 });
+    expect(await words({ q: 'day', words: 'all' })).toEqual(['日']);
+    expect(await words({ q: 'mizu' })).toEqual(['水']);
+  });
+});

@@ -11,7 +11,7 @@ import { tileForms, wantedForms } from './coverage';
 import { detectGrammar } from './grammar';
 import { generators } from './generators';
 import { itemSchemas } from './itemSchemas';
-import { componentInfo, libraryFields, searchKey } from './library';
+import { componentInfo, libraryFields, searchForms, searchKey } from './library';
 import { answerClip } from './answerClip';
 import { alsoAcceptedFacet, reviewFacets, sentenceTypes, testsFacet } from './reviewFacets';
 import { segment } from './segment';
@@ -69,6 +69,7 @@ export const japanese: LanguagePlugin = {
   testsFacet,
   libraryFields,
   searchKey,
+  searchForms,
   // FR-136, TTS spike: Kokoro misreads kanji, so it is always sent the kana reading.
   ttsVoice: {
     provider: 'kokoro',

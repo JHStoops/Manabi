@@ -31,7 +31,12 @@ const toItem = (row: q.LibraryItemRow): LibraryItem => ({
 });
 
 /** Published courses only; admins also browse drafts, as in `GET /courses`. */
-async function visibleCourse(db: Queryable, auth: AuthContext, courseId: number, what = 'Course') {
+export async function visibleCourse(
+  db: Queryable,
+  auth: AuthContext,
+  courseId: number,
+  what = 'Course',
+) {
   const course = await findCourse(db, courseId);
   if (!course || (course.status !== 'published' && auth.user.role !== 'admin')) {
     throw new AppError('not_found', `${what} not found`);

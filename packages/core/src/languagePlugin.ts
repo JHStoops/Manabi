@@ -382,6 +382,11 @@ export interface LanguagePlugin {
   libraryFields(item: { type: string; data: unknown }): LibraryFields;
   /** Folds search text so a query compares equal to the terms `libraryFields` returns. */
   searchKey(text: string): string;
+  /**
+   * FR-263: the word forms a dictionary search may mean, each folded by `searchKey` (Japanese:
+   * "shika" is also しか). Absent: `searchKey(text)` alone.
+   */
+  searchForms?(text: string): string[];
   /** Text-to-speech provider, voice and which text to send (FR-136). */
   ttsVoice: TtsVoice;
   /** FR-136: the reading sent to TTS for these tiles (Japanese: readings joined, no spaces). */
