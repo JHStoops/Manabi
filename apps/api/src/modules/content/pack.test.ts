@@ -1155,7 +1155,7 @@ describeWithDb('content packs', () => {
     expect(await query(pool(), 'SELECT key FROM units')).toEqual([]);
     const datasets = { courseKey: 'ja-en' };
     await importKanjidic2(pool(), { ...datasets, file: join(DATASETS, 'kanjidic2.xml') });
-    await importLevelLists(pool(), { ...datasets, ceiling: 'N3', dir: join(DATASETS, 'tanos') });
+    await importLevelLists(pool(), { ...datasets, dir: join(DATASETS, 'tanos') });
     await importJmdict(pool(), { ...datasets, file: join(DATASETS, 'jmdict.xml') });
     await importKanjiVg(pool(), { ...datasets, file: join(DATASETS, 'kanjivg.xml') });
     await importPack(pool(), pack);

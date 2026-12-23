@@ -26,7 +26,7 @@ const USAGE = `Usage: manabi pack lint <dir>   (database checks too when DATABAS
        manabi pack export <dir>   (the folder name is the course key, for example content/ja-en)
        manabi pack gaps <course-key>   (the imported course's words that no sentence uses)
        manabi import kanjidic2 <course-key> <file>
-       manabi import level-lists <course-key>   (up to LEVEL_CEILING, default N1,C2)
+       manabi import level-lists <course-key>
        manabi import jmdict <course-key> <file>
        manabi import kanjivg <course-key> <file>
        manabi import tatoeba <course-key> <dir>
@@ -67,7 +67,7 @@ function command(args: string[]): ((pool: Pool) => Promise<unknown>) | null {
     return (pool) => importTatoeba(pool, { courseKey: arg, file: resolve(cwd, file) });
   }
   if (group === 'import' && name === 'level-lists' && !file) {
-    return (pool) => importLevelLists(pool, { courseKey: arg, ceiling: loadConfig().levelCeiling });
+    return (pool) => importLevelLists(pool, { courseKey: arg });
   }
   if (group === 'pack' && name === 'gaps' && !file) {
     return (pool) => wordsWithoutSentence(pool, arg);

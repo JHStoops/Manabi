@@ -1,23 +1,33 @@
 #!/bin/sh
-# FR-228: runs the full content lint before a push whose commits change content/, so the slow
-# database checks (strokes, imported items) run here instead of in CI. Set DATABASE_URL to a
-# database with the packs and datasets imported to include them; without it only the file checks
-# run. Installed by `npm install` (the root `prepare` script sets core.hooksPath to .githooks).
-changed=
+# Runs before a push, on what the pushed commits change (#544):
+#  - the format check, type check and tests they affect (scripts/affected.ts, as CI does on a pull
+#    request). Set DATABASE_URL for the database tests; without it they are skipped.
+#  - FR-228: the full content lint when they change content/, so the slow database checks (strokes,
+#    imported items) run here instead of in CI. Set DATABASE_URL to a database with the packs and
+#    datasets imported to include them; without it only the file checks run.
+# Skip it with `git push --no-verify`. Installed by `npm install` (the root `prepare` script sets
+# core.hooksPath to .githooks).
+content=
+base=
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$local_sha" in *[!0]*) ;; *) continue ;; esac # all zeros: a branch is being deleted
   # The pushed commits are those no remote has yet.
-  files=$(git log --format= --name-only "$local_sha" --not --remotes -- content/) || exit 1
-  [ -n "$files" ] && changed=1
+  first=$(git rev-list --topo-order --reverse "$local_sha" --not --remotes | head -n 1)
+  [ -n "$first" ] || continue
+  base=$(git rev-parse --verify --quiet "$first^") || base=$first
+  git log --format= --name-only "$local_sha" --not --remotes | grep -q '^content/' && content=1
 done
-[ -n "$changed" ] || exit 0
+[ -n "$base" ] || exit 0
 
-# shortcut: lints the working tree, not the pushed commits, so uncommitted edits count and
-# pushing an older commit lints newer files; lint a `git worktree` of $local_sha if that bites.
+# shortcut: checks the working tree, not the pushed commits, so uncommitted edits count and
+# pushing an older commit checks newer files; check a `git worktree` of $local_sha if that bites.
 status=0
-for course in content/*/course.yaml; do
-  [ -f "$course" ] || continue
-  npm run --silent manabi -- pack lint "$(dirname "$course")" || status=1
-done
-[ "$status" -eq 0 ] || echo "pre-push: content lint failed; fix the problems above or push with --no-verify" >&2
+node scripts/affected.ts all "$base" || status=1
+if [ -n "$content" ]; then
+  for course in content/*/course.yaml; do
+    [ -f "$course" ] || continue
+    npm run --silent manabi -- pack lint "$(dirname "$course")" || status=1
+  done
+fi
+[ "$status" -eq 0 ] || echo "pre-push: checks failed; fix the problems above or push with --no-verify" >&2
 exit $status

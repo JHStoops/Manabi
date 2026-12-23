@@ -16,7 +16,6 @@ describe('loadConfig', () => {
       webDistDir: '',
       logLevel: 'silent',
       trustProxy: 1,
-      levelCeiling: 'N1,C2',
       datasetsDir: './datasets',
       dumpsDir: './dumps',
       appVersion: 'dev',
@@ -48,6 +47,7 @@ describe('loadConfig', () => {
       DATABASE_URL: DB,
       MEDIA_DIR: '/media',
       LOG_LEVEL: 'warn',
+      // An old .env may still have this removed setting (#543).
       LEVEL_CEILING: 'N2',
       SMTP_HOST: '',
     });
@@ -56,7 +56,6 @@ describe('loadConfig', () => {
       port: 8080,
       databaseUrl: DB,
       logLevel: 'warn',
-      levelCeiling: 'N2',
     });
   });
 
@@ -125,7 +124,6 @@ describe('loadConfig', () => {
       'LESSON_CARDS_PER_EXERCISES',
     ],
     ['a bad refresher stage', { NODE_ENV: 'test', REFRESHER_MAX_STAGE: '9' }, 'REFRESHER_MAX'],
-    ['a bad LEVEL_CEILING', { NODE_ENV: 'test', LEVEL_CEILING: 'N 2' }, 'LEVEL_CEILING'],
     [
       'an http production URL',
       { NODE_ENV: 'production', DATABASE_URL: DB, PUBLIC_URL: 'http://m' },

@@ -13,13 +13,12 @@ const file = join(FIXTURES, 'jmdict.xml');
 describeWithDb('importJmdict (FR-226, FR-234, DR-02, DR-09)', () => {
   const pool = useTestDatabase();
 
-  /** Course, kanji 水 and 逢, and the fixture level lists up to N2, plus one supplementary word. */
+  /** Course, kanji 水 and 逢, and the fixture level lists, plus one supplementary word. */
   async function seed() {
     const courseId = await seedCourse(pool());
     await importKanjidic2(pool(), { courseKey: 'ja-en', file: join(FIXTURES, 'kanjidic2.xml') });
     await importLevelLists(pool(), {
       courseKey: 'ja-en',
-      ceiling: 'N2',
       dir: join(FIXTURES, 'tanos'),
     });
     await query(

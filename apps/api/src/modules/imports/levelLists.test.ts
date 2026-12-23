@@ -29,38 +29,29 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
     return courseId;
   }
 
-  it('skips levels above the ceiling, adds them when it is raised, and is idempotent', async () => {
+  it('stores every level that has lists, and is idempotent', async () => {
     await seed();
-    const run = {
+    const first = await importLevelLists(pool(), { courseKey: 'ja-en', dir });
+    // 水 and 逢 are set; 日 has no kanji item yet, so it is skipped along with the N4 repeat of 水.
+    expect(first).toEqual({
       datasetVersion: '2010-11-21',
       licence: 'CC BY',
       attribution: 'JLPT Resources by Jonathan Waller (tanos.co.uk)',
-    };
-
-    const n3 = await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N3', dir });
-    // 水 is set; 日 has no kanji item yet, so it is skipped along with the N4 repeat of 水.
-    expect(n3).toEqual({
-      ...run,
-      ceiling: 'N3',
-      levels: ['N5', 'N4'],
-      added: 3,
-      updated: 1,
+      levels: ['N5', 'N4', 'N2'],
+      added: 4,
+      updated: 2,
       skipped: 1,
     });
     expect(await levelOf('ja:kanji:水')).toBe('N5');
-    expect(await levelOf('ja:kanji:逢')).toBeNull();
+    expect(await levelOf('ja:kanji:逢')).toBe('N2');
     expect(await words()).toEqual([
       { level_code: 'N5', written: 'あさって', reading: 'あさって' },
       { level_code: 'N5', written: '水', reading: 'みず' },
       { level_code: 'N4', written: '会う', reading: 'あう' },
+      { level_code: 'N2', written: '逢う', reading: 'あう' },
     ]);
 
-    const n2 = await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N2', dir });
-    expect(n2).toMatchObject({ levels: ['N5', 'N4', 'N2'], added: 1, updated: 1, skipped: 5 });
-    expect(await levelOf('ja:kanji:逢')).toBe('N2');
-    expect(await words()).toContainEqual({ level_code: 'N2', written: '逢う', reading: 'あう' });
-
-    const again = await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N2', dir });
+    const again = await importLevelLists(pool(), { courseKey: 'ja-en', dir });
     expect(again).toMatchObject({ added: 0, updated: 0, skipped: 7 });
 
     const runs = await query<{ importer: string; status: string; summary: object }>(
@@ -68,7 +59,7 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
       `SELECT importer, status, summary FROM import_runs WHERE importer = 'level-lists' ORDER BY id`,
     );
     expect(runs).toEqual(
-      [n3, n2, again].map((summary) => ({ importer: 'level-lists', status: 'succeeded', summary })),
+      [first, again].map((summary) => ({ importer: 'level-lists', status: 'succeeded', summary })),
     );
   });
 
@@ -85,7 +76,7 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
       datasetVersion: null,
     });
 
-    await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N3', dir });
+    await importLevelLists(pool(), { courseKey: 'ja-en', dir });
 
     expect(await findItemByKey(pool(), 'ja:kanji:水')).toMatchObject({
       level_code: 'N5',
@@ -109,7 +100,7 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
       });
     }
     try {
-      const summary = await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N1' });
+      const summary = await importLevelLists(pool(), { courseKey: 'ja-en' });
       expect(summary).toMatchObject({
         levels: ['N5', 'N4', 'N3', 'N2', 'N1'],
         added: 687 + 581 + 1556 + 1681 + 2728,
@@ -127,23 +118,23 @@ describeWithDb('importLevelLists (FR-226, FR-233, FR-244, NFR-62)', () => {
       `INSERT INTO courses (key, target_lang, base_lang, plugin, title, status)
        VALUES ('es-en', 'es', 'en', 'es', 'Spanish', 'published')`,
     );
-    const summary = await importLevelLists(pool(), { courseKey: 'es-en', ceiling: 'N1,A1' });
-    expect(summary).toMatchObject({ licence: 'CC BY-NC-SA 4.0', levels: ['A1'], added: 1265 });
+    const summary = await importLevelLists(pool(), { courseKey: 'es-en' });
+    expect(summary).toMatchObject({ licence: 'CC BY-NC-SA 4.0', added: 7461 });
     expect(await words()).toContainEqual({ level_code: 'A1', written: 'perro', reading: 'perro' });
     // FR-230, NFR-62: the About page credits both languages' lists, not only the last import.
     await seedCourse(pool());
-    await importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N5,A1' });
+    await importLevelLists(pool(), { courseKey: 'ja-en' });
     expect((await listDatasets(pool())).map((d) => d.licence).sort()).toEqual([
       'CC BY',
       'CC BY-NC-SA 4.0',
     ]);
   });
 
-  it('records a failed run for a ceiling that is not a level', async () => {
+  it('records a failed run when the lists cannot be read', async () => {
     await seed();
     await expect(
-      importLevelLists(pool(), { courseKey: 'ja-en', ceiling: 'N9', dir }),
-    ).rejects.toThrow(/N9/);
+      importLevelLists(pool(), { courseKey: 'ja-en', dir: join(FIXTURES, 'none') }),
+    ).rejects.toThrow(/manifest/);
     const [run] = await query<{ status: string }>(
       pool(),
       `SELECT status FROM import_runs WHERE importer = 'level-lists'`,
