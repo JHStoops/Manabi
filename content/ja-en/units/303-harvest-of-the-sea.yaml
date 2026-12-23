@@ -1,0 +1,813 @@
+# N1 unit 51 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:harvest-of-the-sea
+section: ja-en:n1-3
+title: From sea and mine
+status: published
+lessons:
+  - key: ja-en:n1:harvest-of-the-sea:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:漁船:ぎょせん
+      - ja:word:漁村:ぎょそん
+      - ja:word:捕鯨:ほげい
+      - ja:word:網:あみ
+      - ja:word:獲物:えもの
+      - ja:word:捕獲:ほかく
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 収支
+              match: income and expenses
+              item: ja:word:収支:しゅうし
+            - term: 収益
+              match: earnings
+              item: ja:word:収益:しゅうえき
+            - term: 利潤
+              match: profit
+              item: ja:word:利潤:りじゅん
+            - term: 利子
+              match: interest (on money)
+              item: ja:word:利子:りし
+            - term: 利息
+              match: interest (bank)
+              item: ja:word:利息:りそく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 生計
+              match: livelihood
+              item: ja:word:生計:せいけい
+            - term: 家計
+              match: household budget
+              item: ja:word:家計:かけい
+            - term: 送金
+              match: sending money
+              item: ja:word:送金:そうきん
+            - term: 返済
+              match: repayment
+              item: ja:word:返済:へんさい
+            - term: 滞納
+              match: falling behind in payment
+              item: ja:word:滞納:たいのう
+  - key: ja-en:n1:harvest-of-the-sea:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:鉱業:こうぎょう
+      - ja:word:鉱山:こうざん
+      - ja:word:採掘:さいくつ
+      - ja:word:炭素:たんそ
+      - ja:word:鉛:なまり
+      - ja:word:アルミ:アルミ
+      - ja:word:産出:さんしゅつ
+      - ja:word:産物:さんぶつ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 所得
+              match: income
+              item: ja:word:所得:しょとく
+            - term: 賃金
+              match: wages
+              item: ja:word:賃金:ちんぎん
+            - term: 大金
+              match: large sum of money
+              item: ja:word:大金:たいきん
+            - term: まかなう
+              match: to cover (costs)
+              item: ja:word:まかなう:まかなう
+            - term: 出費
+              match: expense
+              item: ja:word:出費:しゅっぴ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 貯蓄
+              match: savings
+              item: ja:word:貯蓄:ちょちく
+            - term: 預金
+              match: bank deposit
+              item: ja:word:預金:よきん
+            - term: 残高
+              match: balance (of an account)
+              item: ja:word:残高:ざんだか
+            - term: 残金
+              match: remaining money
+              item: ja:word:残金:ざんきん
+            - term: 差額
+              match: difference (in price)
+              item: ja:word:差額:さがく
+  - key: ja-en:n1:harvest-of-the-sea:kanji-1
+    type: kanji
+    title: Kanji 獲 網 鯨 鉛 賄 滝
+    status: published
+    items:
+      - ja:kanji:獲
+      - ja:kanji:網
+      - ja:kanji:鯨
+      - ja:kanji:鉛
+      - ja:kanji:賄
+      - ja:kanji:滝
+  - key: ja-en:n1:harvest-of-the-sea:ya-ina-ya
+    type: grammar
+    title: 'In that very moment: や否や'
+    status: published
+    items:
+      - ja:grammar:ya-ina-ya
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “The moment the door opened, the dog ran out.”?
+          options:
+            - text: ドアが開いてや否や、犬が飛び出した。
+            - text: ドアが開くや否や、犬が飛び出した。
+            - text: ドアが開いたや否や、犬が飛び出した。
+            - text: ドアが開きや否や、犬が飛び出した。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “The new book sold out the moment it came out.”?
+          options:
+            - text: 新しい本は、出るや否や売り切れた。
+            - text: 新しい本は、出るまでもなく売り切れた。
+            - text: 新しい本は、出るに足り売り切れた。
+            - text: 新しい本は、出るこなし売り切れた。
+          correct: 0
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 母の顔を見るや否や、子供は泣き出した。
+            - text: 母の顔を見るや否や、泣いてください。
+            - text: 母の顔を見るや否や、泣きたい。
+            - text: 母の顔を見るや否や、泣くつもりだ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「彼は家に帰るや否や、寝てしまった。」mean?
+          options:
+            - text: They fell asleep before they got home.
+            - text: They went home because they were sleepy.
+            - text: The moment they got home, they fell asleep.
+            - text: They did not go home to sleep.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「知らせを聞くや、彼女は立ち上がった。」mean?
+          options:
+            - text: She stood up to hear the news.
+            - text: She heard the news standing.
+            - text: The moment she heard the news, she stood up.
+            - text: She did not hear the news.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「夜が明けるや否や、出発した。」mean?
+          options:
+            - text: We left before midnight.
+            - text: We left the moment day broke.
+            - text: We left when night fell.
+            - text: We could not leave until noon.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What form goes before や否や?
+          options:
+            - text: the た-form
+            - text: the て-form
+            - text: the ない-form
+            - text: the dictionary form
+          correct: 3
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What is left out in the short form?
+          options:
+            - text: '否や: 見るや'
+            - text: 'や: 見る否'
+            - text: '見る: や否や'
+            - text: nothing
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What kind of language is it?
+          options:
+            - text: children's talk
+            - text: slang
+            - text: written
+            - text: a greeting
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A story tells how the thief ran the moment he saw a policeman. What does it say?
+          options:
+            - text: 泥棒は警官を見るや否や、逃げた。
+            - text: 泥棒は警官を見るべく、逃げた。
+            - text: 泥棒は警官を見るところを、逃げた。
+            - text: 泥棒は警官を見るまいと、逃げた。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The moment they sat down, they began to talk. (use 座る)
+          before: 彼は
+          after: や否や、話し始めた。
+          accept:
+            - text: 座る
+            - text: すわる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The moment the bell rang, everyone stood up.
+          before: ベルが鳴るや
+          after: 、みんな立ち上がった。
+          accept:
+            - text: 否や
+            - text: いなや
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The moment they ate one bite, their face changed. (use 食べる)
+          before: 一口
+          after: や否や、顔が変わった。
+          accept:
+            - text: 食べる
+            - text: たべる
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The moment the train arrived, everyone got on. (use 着く)
+          before: 電車が
+          after: や否や、みんな乗った。
+          accept:
+            - text: 着く
+            - text: つく
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: The moment I lay down, the telephone rang.
+          before: 横になる
+          after: 、電話が鳴った。
+          accept:
+            - text: や否や
+            - text: やいなや
+            - text: や
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: The moment they saw me, they smiled. (use 見る)
+          before: 彼は私を
+          after: や否や、笑った。
+          accept:
+            - text: 見る
+            - text: みる
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The moment the rain stopped, they left. (use やむ)
+          before: 雨が
+          after: や否や、彼は出かけた。
+          accept:
+            - text: やむ
+            - text: 止む
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The moment school ended, they ran home.
+          before: 学校が終わる
+          after: 否や、走って帰った。
+          accept:
+            - text: や
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The moment they got the money, they left.
+          answer:
+            text: お金をもらうや否や出ていった。
+            tiles:
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: もらう
+                base: もらう
+                reading: もらう
+                item: ja:word:もらう:もらう
+              - surface: や
+                base: や
+                reading: や
+              - surface: 否や
+                base: 否や
+                reading: いなや
+              - surface: 出ていった
+                base: 出る
+                reading: でていった
+                item: ja:word:出る:でる
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The moment they lay down in bed, they fell asleep.
+          answer:
+            text: ベッドに入るや否や眠ってしまった。
+            tiles:
+              - surface: ベッド
+                base: ベッド
+                reading: べっど
+                item: ja:word:ベッド:ベッド
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入る
+                base: 入る
+                reading: はいる
+                item: ja:word:入る:はいる
+              - surface: や
+                base: や
+                reading: や
+              - surface: 否や
+                base: 否や
+                reading: いなや
+              - surface: 眠ってしまった
+                base: 眠る
+                reading: ねむってしまった
+                item: ja:word:眠る:ねむる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: The moment they read the letter, they cried.
+          answer:
+            text: 手紙を読むや否や泣き出した。
+            tiles:
+              - surface: 手紙
+                base: 手紙
+                reading: てがみ
+                item: ja:word:手紙:てがみ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読む
+                base: 読む
+                reading: よむ
+                item: ja:word:読む:よむ
+              - surface: や
+                base: や
+                reading: や
+              - surface: 否や
+                base: 否や
+                reading: いなや
+              - surface: 泣き出した
+                base: 泣く
+                reading: なきだした
+                item: ja:word:泣く:なく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The moment they came home, they opened the refrigerator.
+          answer:
+            text: 帰るや否や冷蔵庫を開けた。
+            tiles:
+              - surface: 帰る
+                base: 帰る
+                reading: かえる
+                item: ja:word:帰る:かえる
+              - surface: や
+                base: や
+                reading: や
+              - surface: 否
+                base: 否
+                reading: いな
+              - surface: や
+                base: や
+                reading: や
+              - surface: 冷蔵庫
+                base: 冷蔵庫
+                reading: れいぞうこ
+                item: ja:word:冷蔵庫:れいぞうこ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 開けた
+                base: 開ける
+                reading: あけた
+                item: ja:word:開ける:あける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: The moment the shop opened, customers came in.
+          answer:
+            text: 店が開くや否や客が入ってきた。
+            tiles:
+              - surface: 店
+                base: 店
+                reading: みせ
+                item: ja:word:店:みせ
+              - surface: が
+                base: が
+                reading: が
+              - surface: 開く
+                base: 開く
+                reading: ひらく
+                item: ja:word:開く:あく
+              - surface: や
+                base: や
+                reading: や
+              - surface: 否
+                base: 否
+                reading: いな
+              - surface: や
+                base: や
+                reading: や
+              - surface: 客
+                base: 客
+                reading: きゃく
+                item: ja:word:客:きゃく
+              - surface: が
+                base: が
+                reading: が
+              - surface: 入ってきた
+                base: 入る
+                reading: はいってきた
+                item: ja:word:入る:はいる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+  - key: ja-en:n1:harvest-of-the-sea:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:特産:とくさん
+      - ja:word:名産:めいさん
+      - ja:word:林業:りんぎょう
+      - ja:word:埋蔵:まいぞう
+      - ja:word:アルカリ:アルカリ
+      - ja:word:原油:げんゆ
+      - ja:word:燃料:ねんりょう
+      - ja:word:岩石:がんせき
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 経費
+              match: running costs
+              item: ja:word:経費:けいひ
+            - term: 実費
+              match: actual cost
+              item: ja:word:実費:じっぴ
+            - term: 光熱費
+              match: heating and lighting costs
+              item: ja:word:光熱費:こうねつひ
+            - term: 月謝
+              match: monthly fee (for lessons)
+              item: ja:word:月謝:げっしゃ
+            - term: 月賦
+              match: monthly installments
+              item: ja:word:月賦:げっぷ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 差し引く
+              match: to deduct
+              item: ja:word:差し引く:さしひく
+            - term: 控除
+              match: (tax) deduction
+              item: ja:word:控除:こうじょ
+            - term: 好況
+              match: economic boom
+              item: ja:word:好況:こうきょう
+            - term: 不況
+              match: recession
+              item: ja:word:不況:ふきょう
+            - term: 不景気
+              match: hard times
+              item: ja:word:不景気:ふけいき
+  - key: ja-en:n1:harvest-of-the-sea:kanji-2
+    type: kanji
+    title: Kanji 弥 赦 唄 檀 斤
+    status: published
+    items:
+      - ja:kanji:弥
+      - ja:kanji:赦
+      - ja:kanji:唄
+      - ja:kanji:檀
+      - ja:kanji:斤
+  - key: ja-en:n1:harvest-of-the-sea:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:harvest-of-the-sea:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 農耕
+              match: farming
+              item: ja:word:農耕:のうこう
+            - term: 農場
+              match: farm
+              item: ja:word:農場:のうじょう
+            - term: 農地
+              match: farmland
+              item: ja:word:農地:のうち
+            - term: 水田
+              match: rice paddy
+              item: ja:word:水田:すいでん
+            - term: 耕作
+              match: tilling the land
+              item: ja:word:耕作:こうさく
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do fishermen catch fish with?
+          options:
+            - text: 鉛
+            - text: 炭素
+            - text: 網
+            - text: 岩石
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「この町の特産」mean?
+          options:
+            - text: something this town is known for making
+            - text: the oldest house in town
+            - text: the people of this town
+            - text: something this town does not have
+          correct: 0
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 栽培
+              match: growing (plants)
+              item: ja:word:栽培:さいばい
+            - term: 苗
+              match: seedling
+              item: ja:word:苗:なえ
+            - term: 豊作
+              match: good harvest
+              item: ja:word:豊作:ほうさく
+            - term: 凶作
+              match: bad harvest
+              item: ja:word:凶作:きょうさく
+            - term: 肥料
+              match: fertilizer
+              item: ja:word:肥料:ひりょう
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「捕鯨」mean?
+          options:
+            - text: watching whales
+            - text: feeding whales
+            - text: hunting whales
+            - text: drawing whales
+          correct: 2
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: They dig for gold in this mine. (use 鉱山)
+          before: この
+          after: で金を掘っている。
+          accept:
+            - text: 鉱山
+            - text: こうざん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 畜産
+              match: livestock farming
+              item: ja:word:畜産:ちくさん
+            - term: 家畜
+              match: farm animal
+              item: ja:word:家畜:かちく
+            - term: 飼育
+              match: raising animals
+              item: ja:word:飼育:しいく
+            - term: 開拓
+              match: opening up new land
+              item: ja:word:開拓:かいたく
+            - term: 穂
+              match: ear (of grain)
+              item: ja:word:穂:ほ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The moment the door opened, the dog ran out.
+          before: ドアが開くや
+          after: 、犬が飛び出した。
+          accept:
+            - text: 否や
+            - text: いなや
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The rocket needs a lot of fuel. (use 燃料)
+          before: ロケットにはたくさんの
+          after: が必要だ。
+          accept:
+            - text: 燃料
+            - text: ねんりょう
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 田園
+              match: countryside, fields
+              item: ja:word:田園:でんえん
+            - term: 野生
+              match: wild
+              item: ja:word:野生:やせい
+            - term: 生やす
+              match: to grow (a beard)
+              item: ja:word:生やす:はやす
+            - term: 花壇
+              match: flower bed
+              item: ja:word:花壇:かだん
+            - term: 生育
+              match: growth (of plants)
+              item: ja:word:生育:せいいく
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: The boats came back to the fishing village. (use 漁村)
+          before: 船が
+          after: に帰ってきた。
+          accept:
+            - text: 漁村
+            - text: ぎょそん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: This pan is made of aluminum.
+          answer:
+            text: この鍋はアルミでできている。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 鍋
+                base: 鍋
+                reading: なべ
+                item: ja:word:鍋:なべ
+              - surface: は
+                base: は
+                reading: は
+              - surface: アルミ
+                base: アルミ
+                reading: あるみ
+                item: ja:word:アルミ:アルミ
+              - surface: で
+                base: で
+                reading: で
+              - surface: できている
+                base: できる
+                reading: できている
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 繁殖
+              match: breeding
+              item: ja:word:繁殖:はんしょく
+            - term: ブーム
+              match: boom, craze
+              item: ja:word:ブーム:ブーム
+            - term: 製法
+              match: way of making
+              item: ja:word:製法:せいほう
+            - term: 加工
+              match: processing
+              item: ja:word:加工:かこう
+            - term: 製鉄
+              match: iron making
+              item: ja:word:製鉄:せいてつ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The cat caught its prey.
+          answer:
+            text: 猫は獲物を捕まえた。
+            tiles:
+              - surface: 猫
+                base: 猫
+                reading: ねこ
+                item: ja:word:猫:ねこ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 獲物
+                base: 獲物
+                reading: えもの
+                item: ja:word:獲物:えもの
+              - surface: を
+                base: を
+                reading: を
+              - surface: 捕まえた
+                base: 捕まえる
+                reading: つかまえた
+                item: ja:word:捕まえる:つかまえる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “crude oil”?
+          answerLanguage: target
+          accept:
+            - text: 原油
+            - text: げんゆ

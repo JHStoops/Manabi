@@ -1,0 +1,811 @@
+# N1 unit 53 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:data-and-files
+section: ja-en:n1-3
+title: For the record
+status: published
+lessons:
+  - key: ja-en:n1:data-and-files:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:データ:データ
+      - ja:word:目録:もくろく
+      - ja:word:記載:きさい
+      - ja:word:掲載:けいさい
+      - ja:word:年鑑:ねんかん
+      - ja:word:カテゴリー:カテゴリー
+      - ja:word:等級:とうきゅう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 取り引き
+              match: deal, transaction
+              item: ja:word:取り引き:とりひき
+            - term: 交渉
+              match: negotiation
+              item: ja:word:交渉:こうしょう
+            - term: 交易
+              match: trade, commerce
+              item: ja:word:交易:こうえき
+            - term: 契機
+              match: turning point, trigger
+              item: ja:word:契機:けいき
+            - term: 打ち合わせる
+              match: to arrange beforehand
+              item: ja:word:打ち合わせる:うちあわせる
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 了承
+              match: approval
+              item: ja:word:了承:りょうしょう
+            - term: 了解
+              match: understanding, "roger"
+              item: ja:word:了解:りょうかい
+            - term: オーケー
+              match: OK
+              item: ja:word:オーケー:オーケー
+            - term: イエス
+              match: yes
+              item: ja:word:イエス:イエス
+            - term: 折衷
+              match: blending, compromise
+              item: ja:word:折衷:せっちゅう
+  - key: ja-en:n1:data-and-files:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:版:はん
+      - ja:word:概略:がいりゃく
+      - ja:word:概説:がいせつ
+      - ja:word:詳細:しょうさい
+      - ja:word:要因:よういん
+      - ja:word:該当:がいとう
+      - ja:word:照合:しょうごう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 根回し
+              match: groundwork (behind the scenes)
+              item: ja:word:根回し:ねまわし
+            - term: 見積り
+              match: estimate
+              item: ja:word:見積り:みつもり
+            - term: 合意
+              match: agreement
+              item: ja:word:合意:ごうい
+            - term: 妥協
+              match: compromise
+              item: ja:word:妥協:だきょう
+            - term: 妥結
+              match: settlement
+              item: ja:word:妥結:だけつ
+  - key: ja-en:n1:data-and-files:kanji-1
+    type: kanji
+    title: Kanji 該 標 載 掲 詳 雷
+    status: published
+    items:
+      - ja:kanji:該
+      - ja:kanji:標
+      - ja:kanji:載
+      - ja:kanji:掲
+      - ja:kanji:詳
+      - ja:kanji:雷
+  - key: ja-en:n1:data-and-files:te-shikaru-beki
+    type: grammar
+    title: 'It would be only right: てしかるべき'
+    status: published
+    items:
+      - ja:grammar:te-shikaru-beki
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “They ought to apologize.”?
+          options:
+            - text: 彼は謝るしかるべきだ。
+            - text: 彼は謝ってしかるべきだ。
+            - text: 彼は謝りしかるべきだ。
+            - text: 彼は謝ろうしかるべきだ。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Her work ought to be valued more.”?
+          options:
+            - text: 彼女の仕事はもっと評価されてはおろかだ。
+            - text: 彼女の仕事はもっと評価されて始末だ。
+            - text: 彼女の仕事はもっと評価されてしかるべきだ。
+            - text: 彼女の仕事はもっと評価されて限りだ。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 昨日雨が降ってしかるべきだ。
+            - text: こんなに働いたのだから、休んでしかるべきだ。
+            - text: 私は眠くてしかるべきだ。
+            - text: りんごは赤くてしかるべきだ。
+          correct: 1
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「しかるべき人に相談しなさい。」mean?
+          options:
+            - text: Talk to anyone you like.
+            - text: Do not talk to anybody.
+            - text: Talk to the person who scolds you.
+            - text: Talk it over with the proper person.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「もっと早く知らせてしかるべきだった。」mean?
+          options:
+            - text: They ought to have let us know sooner.
+            - text: They let us know very early.
+            - text: They must not let us know.
+            - text: They will let us know soon.
+          correct: 0
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「罰を受けてしかるべきだ。」mean?
+          options:
+            - text: They were not punished.
+            - text: They deserve to be punished.
+            - text: They must not be punished.
+            - text: They punish others.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does しかるべき mean before a noun?
+          options:
+            - text: angry
+            - text: proper, due
+            - text: possible
+            - text: small
+          correct: 1
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What form goes before しかるべきだ?
+          options:
+            - text: the て-form
+            - text: the た-form
+            - text: the dictionary form
+            - text: the ない-form
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: When is it often used?
+          options:
+            - text: when all is well
+            - text: when one is tired
+            - text: when one says goodbye
+            - text: when things are not as they should be
+          correct: 3
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: A friend worked hard, but nobody thanked them. What do you say?
+          options:
+            - text: お礼を言われてしかるべきだ。
+            - text: お礼を言われるや否やだ。
+            - text: お礼を言われそびれだ。
+            - text: お礼を言われるに足りない。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We ought to be told the reason. (use 説明される)
+          before: 理由が
+          after: しかるべきだ。
+          accept:
+            - text: 説明されて
+            - text: せつめいされて
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They ought to thank you. (use 感謝する)
+          before: 彼はあなたに
+          after: しかるべきだ。
+          accept:
+            - text: 感謝して
+            - text: かんしゃして
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The price ought to be lower. (use 安い)
+          before: もっと
+          after: しかるべきだ。
+          accept:
+            - text: 安くて
+            - text: やすくて
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please send it to the proper place.
+          before: ''
+          after: 所に送ってください。
+          accept:
+            - text: しかるべき
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Such a rule ought to be changed. (use 変える)
+          before: こんな規則は
+          after: しかるべきだ。
+          accept:
+            - text: 変えられて
+            - text: かえられて
+            - text: 変えて
+            - text: かえて
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: They ought to pay the money. (use 払う)
+          before: 彼がお金を
+          after: しかるべきだ。
+          accept:
+            - text: 払って
+            - text: はらって
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The student ought to be praised. (use ほめられる)
+          before: あの学生は
+          after: しかるべきだ。
+          accept:
+            - text: ほめられて
+            - text: 褒められて
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: They ought to have asked me first.
+          before: まず私に聞いて
+          after: だった。
+          accept:
+            - text: しかるべき
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They ought to be more careful.
+          answer:
+            text: もっと注意してしかるべきだ。
+            tiles:
+              - surface: もっと
+                base: もっと
+                reading: もっと
+                item: ja:word:もっと:もっと
+              - surface: 注意して
+                base: 注意する
+                reading: ちゅういして
+                item: ja:word:注意:ちゅうい
+              - surface: しかる
+                base: しかる
+                reading: しかる
+                item: ja:word:しかる:しかる
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: The book ought to be read more.
+          answer:
+            text: この本はもっと読まれてしかるべきだ。
+            tiles:
+              - surface: この
+                base: この
+                reading: この
+                item: ja:word:この:この
+              - surface: 本
+                base: 本
+                reading: ほん
+                item: ja:word:本:ほん
+              - surface: は
+                base: は
+                reading: は
+              - surface: もっと
+                base: もっと
+                reading: もっと
+                item: ja:word:もっと:もっと
+              - surface: 読まれて
+                base: 読む
+                reading: よまれて
+                item: ja:word:読む:よむ
+              - surface: しかる
+                base: しかる
+                reading: しかる
+                item: ja:word:しかる:しかる
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: They ought to give it back.
+          answer:
+            text: 彼はそれを返してしかるべきだ。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 返して
+                base: 返す
+                reading: かえして
+                item: ja:word:返す:かえす
+              - surface: しかる
+                base: しかる
+                reading: しかる
+                item: ja:word:しかる:しかる
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The company ought to help them.
+          answer:
+            text: 会社は彼を助けてしかるべきだ。
+            tiles:
+              - surface: 会社
+                base: 会社
+                reading: かいしゃ
+                item: ja:word:会社:かいしゃ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 助けて
+                base: 助ける
+                reading: たすけて
+                item: ja:word:助ける:たすける
+              - surface: しかる
+                base: しかる
+                reading: しかる
+                item: ja:word:しかる:しかる
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: They ought to have come.
+          answer:
+            text: 彼は来てしかるべきだった。
+            tiles:
+              - surface: 彼
+                base: 彼
+                reading: かれ
+                item: ja:word:彼:かれ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 来て
+                base: 来る
+                reading: きて
+                item: ja:word:来る:くる
+              - surface: しかる
+                base: しかる
+                reading: しかる
+                item: ja:word:しかる:しかる
+              - surface: べき
+                base: べし
+                reading: べき
+              - surface: だった
+                base: だ
+                reading: だった
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+  - key: ja-en:n1:data-and-files:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:参照:さんしょう
+      - ja:word:報告書:ほうこくしょ
+      - ja:word:グラフ:グラフ
+      - ja:word:目盛り:めもり
+      - ja:word:調べ:しらべ
+      - ja:word:集計:しゅうけい
+      - ja:word:分子:ぶんし
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 調印
+              match: signing (a treaty)
+              item: ja:word:調印:ちょういん
+            - term: 協定
+              match: pact
+              item: ja:word:協定:きょうてい
+            - term: 条約
+              match: treaty
+              item: ja:word:条約:じょうやく
+            - term: 譲歩
+              match: concession
+              item: ja:word:譲歩:じょうほ
+            - term: 申し入れる
+              match: to propose formally
+              item: ja:word:申し入れる:もうしいれる
+  - key: ja-en:n1:data-and-files:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:分母:ぶんぼ
+      - ja:word:倍率:ばいりつ
+      - ja:word:比率:ひりつ
+      - ja:word:比重:ひじゅう
+      - ja:word:座標:ざひょう
+      - ja:word:誤差:ごさ
+      - ja:word:換算:かんさん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 申し込み
+              match: application
+              item: ja:word:申し込み:もうしこみ
+            - term: 申し出
+              match: offer
+              item: ja:word:申し出:もうしで
+            - term: 申し出る
+              match: to come forward with
+              item: ja:word:申し出る:もうしでる
+            - term: 引き取る
+              match: to take over, to take back
+              item: ja:word:引き取る:ひきとる
+            - term: 取り次ぐ
+              match: to pass on (a message)
+              item: ja:word:取り次ぐ:とりつぐ
+  - key: ja-en:n1:data-and-files:kanji-2
+    type: kanji
+    title: Kanji 庄 泡 橘 彗 捺
+    status: published
+    items:
+      - ja:kanji:庄
+      - ja:kanji:泡
+      - ja:kanji:橘
+      - ja:kanji:彗
+      - ja:kanji:捺
+  - key: ja-en:n1:data-and-files:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:data-and-files:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手順
+              match: procedure
+              item: ja:word:手順:てじゅん
+            - term: 手際
+              match: skill, efficiency
+              item: ja:word:手際:てぎわ
+            - term: 手配
+              match: arrangement
+              item: ja:word:手配:てはい
+            - term: 手はず
+              match: plan, preparations
+              item: ja:word:手はず:てはず
+            - term: 手分け
+              match: splitting up the work
+              item: ja:word:手分け:てわけ
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: In 2/3, what is the「分子」?
+          options:
+            - text: '2'
+            - text: '3'
+            - text: '5'
+            - text: '6'
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「円をドルに換算する」mean?
+          options:
+            - text: to spend yen in America
+            - text: to save yen and dollars
+            - text: to work out how much yen is in dollars
+            - text: to lose money
+          correct: 2
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 手回し
+              match: getting things ready
+              item: ja:word:手回し:てまわし
+            - term: 仕事中
+              match: at work
+              item: ja:word:仕事中:しごとちゅう
+            - term: 取り扱い
+              match: handling
+              item: ja:word:取り扱い:とりあつかい
+            - term: 取り扱う
+              match: to handle
+              item: ja:word:取り扱う:とりあつかう
+            - term: 取り組む
+              match: to tackle
+              item: ja:word:取り組む:とりくむ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「条件に該当する人」mean?
+          options:
+            - text: a person who makes the conditions
+            - text: a person who meets the conditions
+            - text: a person who does not know the conditions
+            - text: a person who refuses the conditions
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Please show it in a graph. (use グラフ)
+          before: それを
+          after: で見せてください。
+          accept:
+            - text: グラフ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 取り立てる
+              match: to collect (a debt)
+              item: ja:word:取り立てる:とりたてる
+            - term: 手掛かり
+              match: clue
+              item: ja:word:手掛かり:てがかり
+            - term: 手掛ける
+              match: to deal with, to work on
+              item: ja:word:手掛ける:てがける
+            - term: 着手
+              match: starting on
+              item: ja:word:着手:ちゃくしゅ
+            - term: はかどる
+              match: to make good progress
+              item: ja:word:はかどる:はかどる
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: They ought to apologize.
+          before: 彼は謝って
+          after: だ。
+          accept:
+            - text: しかるべき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I will tell you the details later. (use 詳細)
+          before: ''
+          after: はあとで話します。
+          accept:
+            - text: 詳細
+            - text: しょうさい
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 済ます
+              match: to get done
+              item: ja:word:済ます:すます
+            - term: 後回し
+              match: putting off
+              item: ja:word:後回し:あとまわし
+            - term: 効率
+              match: efficiency
+              item: ja:word:効率:こうりつ
+            - term: 急かす
+              match: to rush (someone)
+              item: ja:word:急かす:せかす
+            - term: 多忙
+              match: very busy
+              item: ja:word:多忙:たぼう
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: My article was printed in the newspaper. (use 掲載)
+          before: 私の記事が新聞に
+          after: された。
+          accept:
+            - text: 掲載
+            - text: けいさい
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: I wrote a report about the accident.
+          answer:
+            text: 事故の報告書を書いた。
+            tiles:
+              - surface: 事故
+                base: 事故
+                reading: じこ
+                item: ja:word:事故:じこ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 報告書
+                base: 報告書
+                reading: ほうこくしょ
+                item: ja:word:報告書:ほうこくしょ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 書いた
+                base: 書く
+                reading: かいた
+                item: ja:word:書く:かく
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 期日
+              match: fixed date, deadline
+              item: ja:word:期日:きじつ
+            - term: 手数
+              match: trouble, bother
+              item: ja:word:手数:てすう
+            - term: 手引き
+              match: guide, manual
+              item: ja:word:手引き:てびき
+            - term: 務まる
+              match: to be fit for (a role)
+              item: ja:word:務まる:つとまる
+            - term: 勤め先
+              match: place of work
+              item: ja:word:勤め先:つとめさき
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Please enter the data into the computer.
+          answer:
+            text: データをコンピューターに入れてください。
+            tiles:
+              - surface: データ
+                base: データ
+                reading: でーた
+                item: ja:word:データ:データ
+              - surface: を
+                base: を
+                reading: を
+              - surface: コンピューター
+                base: コンピューター
+                reading: こんぴゅーたー
+                item: ja:word:コンピューター:コンピューター
+              - surface: に
+                base: に
+                reading: に
+              - surface: 入れて
+                base: 入れる
+                reading: いれて
+                item: ja:word:入れる:いれる
+              - surface: ください
+                base: くださる
+                reading: ください
+                item: ja:word:くださる:くださる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “ratio”?
+          answerLanguage: target
+          accept:
+            - text: 比率
+            - text: ひりつ

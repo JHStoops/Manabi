@@ -1,0 +1,760 @@
+# N1 unit 55 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:planning-ahead
+section: ja-en:n1-3
+title: Planning ahead
+status: published
+lessons:
+  - key: ja-en:n1:planning-ahead:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:見通し:みとおし
+      - ja:word:方策:ほうさく
+      - ja:word:措置:そち
+      - ja:word:処置:しょち
+      - ja:word:対処:たいしょ
+      - ja:word:対応:たいおう
+      - ja:word:意向:いこう
+      - ja:word:日取り:ひどり
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 農耕
+              match: farming
+              item: ja:word:農耕:のうこう
+            - term: 農場
+              match: farm
+              item: ja:word:農場:のうじょう
+            - term: 農地
+              match: farmland
+              item: ja:word:農地:のうち
+            - term: 水田
+              match: rice paddy
+              item: ja:word:水田:すいでん
+            - term: 耕作
+              match: tilling the land
+              item: ja:word:耕作:こうさく
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 田園
+              match: countryside, fields
+              item: ja:word:田園:でんえん
+            - term: 野生
+              match: wild
+              item: ja:word:野生:やせい
+            - term: 生やす
+              match: to grow (a beard)
+              item: ja:word:生やす:はやす
+            - term: 花壇
+              match: flower bed
+              item: ja:word:花壇:かだん
+            - term: 生育
+              match: growth (of plants)
+              item: ja:word:生育:せいいく
+  - key: ja-en:n1:planning-ahead:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:予感:よかん
+      - ja:word:予想:よそう
+      - ja:word:見合わせる:みあわせる
+      - ja:word:未定:みてい
+      - ja:word:前もって:まえもって
+      - ja:word:あらかじめ:あらかじめ
+      - ja:word:事前:じぜん
+      - ja:word:備わる:そなわる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 栽培
+              match: growing (plants)
+              item: ja:word:栽培:さいばい
+            - term: 苗
+              match: seedling
+              item: ja:word:苗:なえ
+            - term: 豊作
+              match: good harvest
+              item: ja:word:豊作:ほうさく
+            - term: 凶作
+              match: bad harvest
+              item: ja:word:凶作:きょうさく
+            - term: 肥料
+              match: fertilizer
+              item: ja:word:肥料:ひりょう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 繁殖
+              match: breeding
+              item: ja:word:繁殖:はんしょく
+            - term: ブーム
+              match: boom, craze
+              item: ja:word:ブーム:ブーム
+            - term: 製法
+              match: way of making
+              item: ja:word:製法:せいほう
+            - term: 加工
+              match: processing
+              item: ja:word:加工:かこう
+            - term: 製鉄
+              match: iron making
+              item: ja:word:製鉄:せいてつ
+  - key: ja-en:n1:planning-ahead:kanji-1
+    type: kanji
+    title: Kanji 措 促 陣 徳 菊 拐
+    status: published
+    items:
+      - ja:kanji:措
+      - ja:kanji:促
+      - ja:kanji:陣
+      - ja:kanji:徳
+      - ja:kanji:菊
+      - ja:kanji:拐
+  - key: ja-en:n1:planning-ahead:dake-mashi
+    type: grammar
+    title: 'It could be worse: だけましだ'
+    status: published
+    items:
+      - ja:grammar:dake-mashi
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “At least nobody was hurt.”?
+          options:
+            - text: けがをしなかっただけましだ。
+            - text: けがをしなくてだけましだ。
+            - text: けがをしなかったまでましだ。
+            - text: けがをしなかったこそましだ。
+          correct: 0
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “It is small, but at least it is quiet.”?
+          options:
+            - text: 狭いけれど、静かだけましだ。
+            - text: 狭いけれど、静かなだけましだ。
+            - text: 狭いけれど、静かにだけましだ。
+            - text: 狭いけれど、静かでだけましだ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 給料は安いが、仕事があるだけましだ。
+            - text: 給料も高く、休みも多いだけましだ。
+            - text: 給料は安いが、仕事がないだけましだ。
+            - text: 給料は安いが、あるだけましでください。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「財布をなくしたが、かばんが残っただけましだ。」mean?
+          options:
+            - text: I lost my bag, but not my wallet.
+            - text: I lost both my wallet and my bag.
+            - text: I lost my wallet, but at least I still have my bag.
+            - text: My wallet was in my bag.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「熱が下がっただけましだ。」mean?
+          options:
+            - text: The fever has gone up.
+            - text: Only the fever is a problem.
+            - text: I never had a fever.
+            - text: At least the fever has gone down.
+          correct: 3
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「雨だが、寒くないだけましだ。」mean?
+          options:
+            - text: It is raining, and it is cold too.
+            - text: It is cold, but it is not raining.
+            - text: It is not cold because of the rain.
+            - text: It is raining, but at least it is not cold.
+          correct: 3
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What does ましだ say?
+          options:
+            - text: It is excellent.
+            - text: It is the worst.
+            - text: It is better, though not good.
+            - text: It is unknown.
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How is the whole situation?
+          options:
+            - text: bad, but it could be worse
+            - text: very good
+            - text: exactly as wished
+            - text: nobody knows
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What do な-adjectives take?
+          options:
+            - text: な (静かなだけ)
+            - text: の (静かのだけ)
+            - text: だ (静かだだけ)
+            - text: に (静かにだけ)
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your train is an hour late, but it is running. What do you say?
+          options:
+            - text: 動いているに足らない。
+            - text: 動いてしかるべきだ。
+            - text: 動いている始末だ。
+            - text: 動いているだけましだ。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The room is old, but at least it is clean. (use きれい)
+          before: 部屋は古いが、
+          after: だけましだ。
+          accept:
+            - text: きれいな
+            - text: 綺麗な
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: The food is bad, but at least it is cheap. (use 安い)
+          before: まずいが、
+          after: だけましだ。
+          accept:
+            - text: 安い
+            - text: やすい
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: I was late, but at least I was able to get in. (use 入れる)
+          before: 遅れたが、
+          after: だけましだ。
+          accept:
+            - text: 入れた
+            - text: はいれた
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: At least we have a house.
+          before: 家がある
+          after: ましだ。
+          accept:
+            - text: だけ
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: I failed, but at least I have friends.
+          before: 失敗したが、友達がいるだけ
+          after: 。
+          accept:
+            - text: ましだ
+            - text: ましです
+            - text: まし
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: At least there is water. (use ある)
+          before: 食べ物はないが、水が
+          after: だけましだ。
+          accept:
+            - text: ある
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The work is hard, but at least the people are kind. (use 親切)
+          before: 仕事はきついが、みんな
+          after: だけましだ。
+          accept:
+            - text: 親切な
+            - text: しんせつな
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: The car broke, but at least nobody died. (use 死ぬ)
+          before: 車は壊れたが、誰も
+          after: だけましだ。
+          accept:
+            - text: 死ななかった
+            - text: しななかった
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: It is far, but at least there is a bus.
+          answer:
+            text: 遠いがバスがあるだけましだ。
+            tiles:
+              - surface: 遠い
+                base: 遠い
+                reading: とおい
+                item: ja:word:遠い:とおい
+              - surface: が
+                base: が
+                reading: が
+              - surface: バス
+                base: バス
+                reading: ばす
+                item: ja:word:バス:バス
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: まし
+                base: ます
+                reading: まし
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: At least it did not break.
+          answer:
+            text: 壊れなかっただけましだ。
+            tiles:
+              - surface: 壊れなかった
+                base: 壊れる
+                reading: こわれなかった
+                item: ja:word:壊れる:こわれる
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: まし
+                base: ます
+                reading: まし
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It is late, but at least it arrived.
+          answer:
+            text: 遅かったが届いただけましだ。
+            tiles:
+              - surface: 遅かった
+                base: 遅い
+                reading: おそかった
+                item: ja:word:遅い:おそい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 届いた
+                base: 届く
+                reading: とどいた
+                item: ja:word:届く:とどく
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: まし
+                base: ます
+                reading: まし
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: At least I can eat.
+          answer:
+            text: 食べられるだけましだ。
+            tiles:
+              - surface: 食べられる
+                base: 食べる
+                reading: たべられる
+                item: ja:word:食べる:たべる
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: まし
+                base: ます
+                reading: まし
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It is hot, but at least there is wind.
+          answer:
+            text: 暑いが風があるだけましだ。
+            tiles:
+              - surface: 暑い
+                base: 暑い
+                reading: あつい
+                item: ja:word:暑い:あつい
+              - surface: が
+                base: が
+                reading: が
+              - surface: 風
+                base: 風
+                reading: かぜ
+                item: ja:word:風:かぜ
+              - surface: が
+                base: が
+                reading: が
+              - surface: ある
+                base: ある
+                reading: ある
+                item: ja:word:ある:ある
+              - surface: だけ
+                base: だけ
+                reading: だけ
+              - surface: まし
+                base: ます
+                reading: まし
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+  - key: ja-en:n1:planning-ahead:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:下地:したじ
+      - ja:word:振り出し:ふりだし
+      - ja:word:促進:そくしん
+      - ja:word:推進:すいしん
+      - ja:word:進展:しんてん
+      - ja:word:進行:しんこう
+      - ja:word:進度:しんど
+      - ja:word:進み:すすみ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 畜産
+              match: livestock farming
+              item: ja:word:畜産:ちくさん
+            - term: 家畜
+              match: farm animal
+              item: ja:word:家畜:かちく
+            - term: 飼育
+              match: raising animals
+              item: ja:word:飼育:しいく
+            - term: 開拓
+              match: opening up new land
+              item: ja:word:開拓:かいたく
+            - term: 穂
+              match: ear (of grain)
+              item: ja:word:穂:ほ
+  - key: ja-en:n1:planning-ahead:kanji-2
+    type: kanji
+    title: Kanji 敦 又 呂 梓 茉
+    status: published
+    items:
+      - ja:kanji:敦
+      - ja:kanji:又
+      - ja:kanji:呂
+      - ja:kanji:梓
+      - ja:kanji:茉
+  - key: ja-en:n1:planning-ahead:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:planning-ahead:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 総会
+              match: general meeting
+              item: ja:word:総会:そうかい
+            - term: 議題
+              match: topic of discussion
+              item: ja:word:議題:ぎだい
+            - term: 議案
+              match: bill, proposal
+              item: ja:word:議案:ぎあん
+            - term: 討議
+              match: discussion
+              item: ja:word:討議:とうぎ
+            - term: 討論
+              match: debate
+              item: ja:word:討論:とうろん
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What does「日取りを決める」mean?
+          options:
+            - text: to draw a picture of the sun
+            - text: to take a day off
+            - text: to count the days
+            - text: to fix the date
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「予定は未定だ」mean?
+          options:
+            - text: The plan is decided.
+            - text: The plan is not decided yet.
+            - text: The plan was changed.
+            - text: The plan was forgotten.
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 協議
+              match: consultation
+              item: ja:word:協議:きょうぎ
+            - term: 審議
+              match: deliberation
+              item: ja:word:審議:しんぎ
+            - term: 決議
+              match: resolution
+              item: ja:word:決議:けつぎ
+            - term: 議決
+              match: decision by vote
+              item: ja:word:議決:ぎけつ
+            - term: 採決
+              match: taking a vote
+              item: ja:word:採決:さいけつ
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「旅行を見合わせる」mean?
+          options:
+            - text: to go on a trip
+            - text: to put off a trip
+            - text: to plan a trip
+            - text: to talk about a trip
+          correct: 1
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I had a feeling that something would happen. (use 予感)
+          before: 何かが起こる
+          after: がした。
+          accept:
+            - text: 予感
+            - text: よかん
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合議
+              match: consulting together
+              item: ja:word:合議:ごうぎ
+            - term: 否決
+              match: voting down
+              item: ja:word:否決:ひけつ
+            - term: 多数決
+              match: majority vote
+              item: ja:word:多数決:たすうけつ
+            - term: 発言
+              match: speaking up, remark
+              item: ja:word:発言:はつげん
+            - term: 提示
+              match: presenting, showing
+              item: ja:word:提示:ていじ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: At least nobody was hurt.
+          before: けがをしなかっただけ
+          after: 。
+          accept:
+            - text: ましだ
+            - text: ましです
+            - text: まし
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Please tell me in advance. (use 前もって)
+          before: ''
+          after: 知らせてください。
+          accept:
+            - text: 前もって
+            - text: まえもって
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 申し分
+              match: fault to find, complaint
+              item: ja:word:申し分:もうしぶん
+            - term: 質疑
+              match: question (in a meeting)
+              item: ja:word:質疑:しつぎ
+            - term: 異議
+              match: objection
+              item: ja:word:異議:いぎ
+            - term: 異論
+              match: different opinion
+              item: ja:word:異論:いろん
+            - term: 論議
+              match: argument
+              item: ja:word:論議:ろんぎ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: They dealt with the problem quickly. (use 対処)
+          before: 問題に早く
+          after: した。
+          accept:
+            - text: 対処
+            - text: たいしょ
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The outlook for this year is bright.
+          answer:
+            text: 今年の見通しは明るい。
+            tiles:
+              - surface: 今年
+                base: 今年
+                reading: ことし
+                item: ja:word:今年:ことし
+              - surface: の
+                base: の
+                reading: の
+              - surface: 見通し
+                base: 見通し
+                reading: みとおし
+                item: ja:word:見通し:みとおし
+              - surface: は
+                base: は
+                reading: は
+              - surface: 明るい
+                base: 明るい
+                reading: あかるい
+                item: ja:word:明るい:あかるい
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 弁論
+              match: public speaking, pleading
+              item: ja:word:弁論:べんろん
+            - term: 会談
+              match: talks
+              item: ja:word:会談:かいだん
+            - term: 対決
+              match: showdown
+              item: ja:word:対決:たいけつ
+            - term: 会見
+              match: interview, press conference
+              item: ja:word:会見:かいけん
+            - term: データ
+              match: data
+              item: ja:word:データ:データ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The construction is making progress.
+          answer:
+            text: 工事は進展している。
+            tiles:
+              - surface: 工事
+                base: 工事
+                reading: こうじ
+                item: ja:word:工事:こうじ
+              - surface: は
+                base: は
+                reading: は
+              - surface: 進展している
+                base: 進展する
+                reading: しんてんしている
+                item: ja:word:進展:しんてん
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “intention”, what someone wants to do?
+          answerLanguage: target
+          accept:
+            - text: 意向
+            - text: いこう

@@ -1,0 +1,746 @@
+# N1 unit 60 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:off-the-road
+section: ja-en:n1-3
+title: Travel notes
+status: published
+lessons:
+  - key: ja-en:n1:off-the-road:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:十字路:じゅうじろ
+      - ja:word:街道:かいどう
+      - ja:word:徐行:じょこう
+      - ja:word:徒歩:とほ
+      - ja:word:遠回り:とおまわり
+      - ja:word:立ち寄る:たちよる
+      - ja:word:辿り着く:たどりつく
+      - ja:word:たどる:たどる
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見通し
+              match: outlook, forecast
+              item: ja:word:見通し:みとおし
+            - term: 方策
+              match: plan, policy
+              item: ja:word:方策:ほうさく
+            - term: 措置
+              match: measure, step
+              item: ja:word:措置:そち
+            - term: 処置
+              match: treatment, dealing with
+              item: ja:word:処置:しょち
+            - term: 対処
+              match: coping with
+              item: ja:word:対処:たいしょ
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 備わる
+              match: to be equipped with
+              item: ja:word:備わる:そなわる
+            - term: 下地
+              match: groundwork, base
+              item: ja:word:下地:したじ
+            - term: 振り出し
+              match: starting point
+              item: ja:word:振り出し:ふりだし
+            - term: 促進
+              match: promotion, speeding up
+              item: ja:word:促進:そくしん
+            - term: 推進
+              match: pushing forward
+              item: ja:word:推進:すいしん
+  - key: ja-en:n1:off-the-road:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:ガイド:ガイド
+      - ja:word:ガイドブック:ガイドブック
+      - ja:word:フロント:フロント
+      - ja:word:赴く:おもむく
+      - ja:word:免許証:めんきょしょう
+      - ja:word:左側:ひだりがわ
+      - ja:word:遠方:えんぽう
+      - ja:word:近郊:きんこう
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 対応
+              match: response
+              item: ja:word:対応:たいおう
+            - term: 意向
+              match: intention
+              item: ja:word:意向:いこう
+            - term: 日取り
+              match: fixing the date
+              item: ja:word:日取り:ひどり
+            - term: 予感
+              match: premonition
+              item: ja:word:予感:よかん
+            - term: 予想
+              match: expectation
+              item: ja:word:予想:よそう
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 進展
+              match: development, progress
+              item: ja:word:進展:しんてん
+            - term: 進行
+              match: progress, moving on
+              item: ja:word:進行:しんこう
+            - term: 進度
+              match: rate of progress
+              item: ja:word:進度:しんど
+            - term: 進み
+              match: advance
+              item: ja:word:進み:すすみ
+            - term: 総会
+              match: general meeting
+              item: ja:word:総会:そうかい
+  - key: ja-en:n1:off-the-road:kanji-1
+    type: kanji
+    title: Kanji 証 街 免 丁 徐 鏡
+    status: published
+    items:
+      - ja:kanji:証
+      - ja:kanji:街
+      - ja:kanji:免
+      - ja:kanji:丁
+      - ja:kanji:徐
+      - ja:kanji:鏡
+  - key: ja-en:n1:off-the-road:ikan
+    type: grammar
+    title: 'It all depends: いかんで'
+    status: published
+    items:
+      - ja:grammar:ikan
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “We will change the plan depending on the result.”?
+          options:
+            - text: 結果いかに、計画を変えます。
+            - text: 結果いかにも、計画を変えます。
+            - text: 結果いかなる、計画を変えます。
+            - text: 結果いかんで、計画を変えます。
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether one succeeds or not depends on effort.”?
+          options:
+            - text: 成功するかどうかは、努力だけましだ。
+            - text: 成功するかどうかは、努力いかんだ。
+            - text: 成功するかどうかは、努力をおいてだ。
+            - text: 成功するかどうかは、努力であれだ。
+          correct: 1
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 天気のいかんによって、予定が変わる。
+            - text: りんごのいかんによって、甘い。
+            - text: 昨日のいかんによって、寒かった。
+            - text: 私のいかんによって、学生だ。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「返事いかんで、行くかどうか決めます。」mean?
+          options:
+            - text: I will go and give an answer.
+            - text: I decided to go without an answer.
+            - text: I will decide whether to go depending on the answer.
+            - text: The answer is that I will not go.
+          correct: 2
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「合格は面接のいかんによる。」mean?
+          options:
+            - text: Passing has nothing to do with the interview.
+            - text: Passing depends on the interview.
+            - text: One must pass before the interview.
+            - text: The interview was a success.
+          correct: 1
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「君の考えいかんだ。」mean?
+          options:
+            - text: Your idea is no good.
+            - text: It depends on what you think.
+            - text: I do not know what you think.
+            - text: You must not think.
+          correct: 1
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: Which one is close and more common?
+          options:
+            - text: おかげで
+            - text: くせに
+            - text: 次第で
+            - text: なしに
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: How does いかん sound here?
+          options:
+            - text: casual
+            - text: like a child
+            - text: formal
+            - text: like slang
+          correct: 2
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: What does いかん mean?
+          options:
+            - text: must not
+            - text: nothing
+            - text: how it is
+            - text: only
+          correct: 2
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: Your boss says the bonus depends on this year's sales. What do they say?
+          options:
+            - text: 今年の売り上げいかんで決まる。
+            - text: 今年の売り上げたりとも決まる。
+            - text: 今年の売り上げにかまけて決まる。
+            - text: 今年の売り上げをものともせず決まる。
+          correct: 0
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: The price changes depending on the season. (use 季節)
+          before: ''
+          after: いかんで、ねだんが変わる。
+          accept:
+            - text: 季節
+            - text: きせつ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: It depends on the weather whether we go out. (use 天気)
+          before: 出かけるかどうかは、
+          after: いかんだ。
+          accept:
+            - text: 天気
+            - text: てんき
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Depending on how you use it, it can be medicine or poison.
+          before: 使い方の
+          after: によって、薬にも毒にもなる。
+          accept:
+            - text: いかん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Depending on your attitude, I will forgive you. (use 態度)
+          before: あなたの
+          after: いかんで、許します。
+          accept:
+            - text: 態度
+            - text: たいど
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Whether we win depends on tomorrow's match.
+          before: 優勝できるかは、明日の試合
+          after: だ。
+          accept:
+            - text: いかん
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Depending on the results, you may have to stay in the hospital. (use 結果)
+          before: 検査の
+          after: いかんで、入院が必要だ。
+          accept:
+            - text: 結果
+            - text: けっか
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: The future of the company depends on this plan. (use 計画)
+          before: 会社の未来はこの
+          after: いかんだ。
+          accept:
+            - text: 計画
+            - text: けいかく
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: We decide depending on everyone's opinions.
+          before: みんなの意見の
+          after: で決める。
+          accept:
+            - text: いかん
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: The salary is decided depending on the work.
+          answer:
+            text: 仕事いかんで給料が決まる。
+            tiles:
+              - surface: 仕事いかん
+                base: 仕事いかん
+                reading: しごといかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 給料
+                base: 給料
+                reading: きゅうりょう
+                item: ja:word:給料:きゅうりょう
+              - surface: が
+                base: が
+                reading: が
+              - surface: 決まる
+                base: 決まる
+                reading: きまる
+                item: ja:word:決まる:きまる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Life changes depending on what one thinks.
+          answer:
+            text: 考えいかんで人生は変わる。
+            tiles:
+              - surface: 考えいかん
+                base: 考えいかん
+                reading: かんがえいかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 人生
+                base: 人生
+                reading: じんせい
+                item: ja:word:人生:じんせい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 変わる
+                base: 変わる
+                reading: かわる
+                item: ja:word:変わる:かわる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: It depends on the doctor's words.
+          answer:
+            text: 医者の言葉いかんだ。
+            tiles:
+              - surface: 医者
+                base: 医者
+                reading: いしゃ
+                item: ja:word:医者:いしゃ
+              - surface: の
+                base: の
+                reading: の
+              - surface: 言葉いかん
+                base: 言葉いかん
+                reading: ことばいかん
+              - surface: だ
+                base: だ
+                reading: だ
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I will decide depending on the price.
+          answer:
+            text: ねだんいかんで決めます。
+            tiles:
+              - surface: ねだん
+                base: ねだる
+                reading: ねだん
+                item: ja:word:ねだる:ねだる
+              - surface: いかん
+                base: いかん
+                reading: いかん
+              - surface: で
+                base: で
+                reading: で
+              - surface: 決めます
+                base: 決める
+                reading: きめます
+                item: ja:word:決める:きめる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: It depends on your effort.
+          answer:
+            text: あなたの努力いかんだ。
+            tiles:
+              - surface: あなた
+                base: あなた
+                reading: あなた
+                item: ja:word:あなた:あなた
+              - surface: の
+                base: の
+                reading: の
+              - surface: 努力いかん
+                base: 努力いかん
+                reading: どりょくいかん
+              - surface: だ
+                base: だ
+                reading: だ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+  - key: ja-en:n1:off-the-road:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:はるか:はるか
+      - ja:word:途上:とじょう
+      - ja:word:果て:はて
+      - ja:word:市街:しがい
+      - ja:word:街頭:がいとう
+      - ja:word:丁目:ちょうめ
+      - ja:word:渡り鳥:わたりどり
+      - ja:word:インフォメーション:インフォメーション
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 見合わせる
+              match: to put off, to exchange looks
+              item: ja:word:見合わせる:みあわせる
+            - term: 未定
+              match: undecided
+              item: ja:word:未定:みてい
+            - term: 前もって
+              match: in advance
+              item: ja:word:前もって:まえもって
+            - term: あらかじめ
+              match: beforehand
+              item: ja:word:あらかじめ:あらかじめ
+            - term: 事前
+              match: prior
+              item: ja:word:事前:じぜん
+  - key: ja-en:n1:off-the-road:kanji-2
+    type: kanji
+    title: Kanji 忍 濁 巽 絢 栞
+    status: published
+    items:
+      - ja:kanji:忍
+      - ja:kanji:濁
+      - ja:kanji:巽
+      - ja:kanji:絢
+      - ja:kanji:栞
+  - key: ja-en:n1:off-the-road:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:off-the-road:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 船舶
+              match: ships, vessels
+              item: ja:word:船舶:せんぱく
+            - term: 汽船
+              match: steamship
+              item: ja:word:汽船:きせん
+            - term: 桟橋
+              match: pier
+              item: ja:word:桟橋:さんばし
+            - term: 海運
+              match: shipping by sea
+              item: ja:word:海運:かいうん
+            - term: 航海
+              match: voyage
+              item: ja:word:航海:こうかい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you need to drive a car?
+          options:
+            - text: 十字路
+            - text: 丁目
+            - text: 免許証
+            - text: 市街
+          correct: 2
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「駅まで徒歩五分」mean?
+          options:
+            - text: five minutes by train
+            - text: five minutes on foot to the station
+            - text: five stops to the station
+            - text: five people at the station
+          correct: 1
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: フェリー
+              match: ferry
+              item: ja:word:フェリー:フェリー
+            - term: 潜水
+              match: diving
+              item: ja:word:潜水:せんすい
+            - term: 運輸
+              match: transportation
+              item: ja:word:運輸:うんゆ
+            - term: 運送
+              match: shipping (goods)
+              item: ja:word:運送:うんそう
+            - term: 運搬
+              match: carrying
+              item: ja:word:運搬:うんぱん
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: What does「遠回りをする」mean?
+          options:
+            - text: to take the shortest way
+            - text: to turn around
+            - text: to walk around at night
+            - text: to take the longer way
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: I stopped by the bookstore. (use 立ち寄る)
+          before: 本屋に
+          after: 。
+          accept:
+            - text: 立ち寄った
+            - text: たちよった
+            - text: 立ち寄りました
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 幹線
+              match: main line
+              item: ja:word:幹線:かんせん
+            - term: 沿線
+              match: along the railroad
+              item: ja:word:沿線:えんせん
+            - term: 運賃
+              match: fare
+              item: ja:word:運賃:うんちん
+            - term: 走行
+              match: running (of a vehicle)
+              item: ja:word:走行:そうこう
+            - term: 準急
+              match: semi-express train
+              item: ja:word:準急:じゅんきゅう
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: We will change the plan depending on the result.
+          before: 結果
+          after: 、計画を変える。
+          accept:
+            - text: いかんで
+            - text: いかんによって
+            - text: のいかんで
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: We finally reached the village. (use 辿り着く)
+          before: やっと村に
+          after: 。
+          accept:
+            - text: 辿り着いた
+            - text: たどりついた
+            - text: たどり着いた
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 始発
+              match: first train
+              item: ja:word:始発:しはつ
+            - term: 回送
+              match: out-of-service (train), forwarding
+              item: ja:word:回送:かいそう
+            - term: 区間
+              match: section (of a line)
+              item: ja:word:区間:くかん
+            - term: つりかわ
+              match: hanging strap
+              item: ja:word:つりかわ:つりかわ
+            - term: 旅券
+              match: passport
+              item: ja:word:旅券:りょけん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Please leave the key at the front desk. (use フロント)
+          before: かぎを
+          after: に預けてください。
+          accept:
+            - text: フロント
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Cars drive on the left side in Japan.
+          answer:
+            text: 日本では車は左側を走る。
+            tiles:
+              - surface: 日本
+                base: 日本
+                reading: にっぽん
+              - surface: で
+                base: で
+                reading: で
+              - surface: は
+                base: は
+                reading: は
+              - surface: 車
+                base: 車
+                reading: くるま
+                item: ja:word:車:くるま
+              - surface: は
+                base: は
+                reading: は
+              - surface: 左側
+                base: 左側
+                reading: ひだりがわ
+                item: ja:word:左側:ひだりがわ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 走る
+                base: 走る
+                reading: はしる
+                item: ja:word:走る:はしる
+          distractors:
+            - surface: に
+              base: に
+              reading: に
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: レンタカー
+              match: rental car
+              item: ja:word:レンタカー:レンタカー
+            - term: パンク
+              match: flat tire
+              item: ja:word:パンク:パンク
+            - term: ドライバー
+              match: driver, screwdriver
+              item: ja:word:ドライバー:ドライバー
+            - term: ダンプ
+              match: dump truck
+              item: ja:word:ダンプ:ダンプ
+            - term: インターチェンジ
+              match: interchange
+              item: ja:word:インターチェンジ:インターチェンジ
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: I read the guidebook on the plane.
+          answer:
+            text: 飛行機でガイドブックを読んだ。
+            tiles:
+              - surface: 飛行機
+                base: 飛行機
+                reading: ひこうき
+                item: ja:word:飛行機:ひこうき
+              - surface: で
+                base: で
+                reading: で
+              - surface: ガイドブック
+                base: ガイドブック
+                reading: がいどぶっく
+                item: ja:word:ガイドブック:ガイドブック
+              - surface: を
+                base: を
+                reading: を
+              - surface: 読んだ
+                base: 読む
+                reading: よんだ
+                item: ja:word:読む:よむ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “migratory bird”?
+          answerLanguage: target
+          accept:
+            - text: 渡り鳥
+            - text: わたりどり

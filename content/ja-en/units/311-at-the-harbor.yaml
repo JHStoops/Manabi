@@ -1,0 +1,764 @@
+# N1 unit 59 (#494). Plan: content/ja-en/plan/n1.md.
+key: ja-en:n1:at-the-harbor
+section: ja-en:n1-3
+title: By land and sea
+status: published
+lessons:
+  - key: ja-en:n1:at-the-harbor:words-1
+    type: vocabulary
+    title: Words 1
+    status: published
+    items:
+      - ja:word:船舶:せんぱく
+      - ja:word:汽船:きせん
+      - ja:word:桟橋:さんばし
+      - ja:word:海運:かいうん
+      - ja:word:航海:こうかい
+      - ja:word:フェリー:フェリー
+      - ja:word:潜水:せんすい
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 総会
+              match: general meeting
+              item: ja:word:総会:そうかい
+            - term: 議題
+              match: topic of discussion
+              item: ja:word:議題:ぎだい
+            - term: 議案
+              match: bill, proposal
+              item: ja:word:議案:ぎあん
+            - term: 討議
+              match: discussion
+              item: ja:word:討議:とうぎ
+            - term: 討論
+              match: debate
+              item: ja:word:討論:とうろん
+      - key: earlier-words-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 弁論
+              match: public speaking, pleading
+              item: ja:word:弁論:べんろん
+            - term: 会談
+              match: talks
+              item: ja:word:会談:かいだん
+            - term: 対決
+              match: showdown
+              item: ja:word:対決:たいけつ
+            - term: 会見
+              match: interview, press conference
+              item: ja:word:会見:かいけん
+            - term: データ
+              match: data
+              item: ja:word:データ:データ
+  - key: ja-en:n1:at-the-harbor:words-2
+    type: vocabulary
+    title: Words 2
+    status: published
+    items:
+      - ja:word:運輸:うんゆ
+      - ja:word:運送:うんそう
+      - ja:word:運搬:うんぱん
+      - ja:word:幹線:かんせん
+      - ja:word:沿線:えんせん
+      - ja:word:運賃:うんちん
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 協議
+              match: consultation
+              item: ja:word:協議:きょうぎ
+            - term: 審議
+              match: deliberation
+              item: ja:word:審議:しんぎ
+            - term: 決議
+              match: resolution
+              item: ja:word:決議:けつぎ
+            - term: 議決
+              match: decision by vote
+              item: ja:word:議決:ぎけつ
+            - term: 採決
+              match: taking a vote
+              item: ja:word:採決:さいけつ
+  - key: ja-en:n1:at-the-harbor:kanji-1
+    type: kanji
+    title: Kanji 沿 搬 舶 汽 桟 潜
+    status: published
+    items:
+      - ja:kanji:沿
+      - ja:kanji:搬
+      - ja:kanji:舶
+      - ja:kanji:汽
+      - ja:kanji:桟
+      - ja:kanji:潜
+  - key: ja-en:n1:at-the-harbor:de-are
+    type: grammar
+    title: 'No matter who or what: であれ'
+    status: published
+    items:
+      - ja:grammar:de-are
+    exercises:
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: Which sentence means “Whoever it is, they must keep the rules.”?
+          options:
+            - text: 誰であり、規則は守らなければならない。
+            - text: 誰であれ、規則は守らなければならない。
+            - text: 誰であると、規則は守らなければならない。
+            - text: 誰であって、規則は守らなければならない。
+          correct: 1
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: Which sentence means “Whether it rains or snows, the match will be held.”?
+          options:
+            - text: 雨であり雪であり、試合は行います。
+            - text: 雨だれ雪だれ、試合は行います。
+            - text: 雨であれ雪であれ、試合は行います。
+            - text: 雨をおいて雪をおいて、試合は行います。
+          correct: 2
+      - key: pick-3
+        type: choice
+        payload:
+          prompt: Which sentence is natural?
+          options:
+            - text: 理由が何であれ、嘘はよくない。
+            - text: 理由が何であれ、昨日は寒かった。
+            - text: 理由が病気であれが、嘘はよくない。
+            - text: 理由が何であれ、何であった。
+          correct: 0
+      - key: pick-4
+        type: choice
+        payload:
+          prompt: What does「たとえ社長であれ、許されない。」mean?
+          options:
+            - text: Only the company president is allowed.
+            - text: The company president does not allow it.
+            - text: It is allowed if one is the company president.
+            - text: Even if it is the company president, it is not allowed.
+          correct: 3
+      - key: pick-5
+        type: choice
+        payload:
+          prompt: What does「結果がどうであれ、私は満足だ。」mean?
+          options:
+            - text: I am satisfied only with a good result.
+            - text: I do not know the result.
+            - text: Whatever the result is, I am satisfied.
+            - text: The result did not satisfy me.
+          correct: 2
+      - key: pick-6
+        type: choice
+        payload:
+          prompt: What does「相手が子供であれ大人であれ、同じことだ。」mean?
+          options:
+            - text: A child is different from an adult.
+            - text: The other is neither a child nor an adult.
+            - text: It is the same whether the other is a child or an adult.
+            - text: A child and an adult said the same thing.
+          correct: 2
+      - key: pick-7
+        type: choice
+        payload:
+          prompt: What is the everyday form?
+          options:
+            - text: では
+            - text: でも (only for places)
+            - text: でも
+            - text: だけ
+          correct: 2
+      - key: pick-8
+        type: choice
+        payload:
+          prompt: What does 何であれ mean?
+          options:
+            - text: whatever it is
+            - text: nothing at all
+            - text: what is it?
+            - text: that is what it is
+          correct: 0
+      - key: pick-9
+        type: choice
+        payload:
+          prompt: How does it sound?
+          options:
+            - text: formal
+            - text: casual
+            - text: rude
+            - text: like a child
+          correct: 0
+      - key: pick-10
+        type: choice
+        payload:
+          prompt: You say that you will help, whatever the job is. What do you say?
+          options:
+            - text: どんな仕事をおいて、手伝います。
+            - text: どんな仕事ともなると、手伝います。
+            - text: どんな仕事にかまけて、手伝います。
+            - text: どんな仕事であれ、手伝います。
+          correct: 3
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: Whoever comes, do not open the door. (use 誰)
+          before: 来たのが
+          after: であれ、ドアを開けるな。
+          accept:
+            - text: 誰
+            - text: だれ
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Even if it is a joke, do not say it. (use 冗談)
+          before: たとえ
+          after: であれ、言ってはいけない。
+          accept:
+            - text: 冗談
+            - text: じょうだん
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: Whatever the reason is, fighting is bad.
+          before: 理由が何
+          after: 、けんかはいけない。
+          accept:
+            - text: であれ
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: Whether it is morning or night, I will go. (use 夜)
+          before: 朝であれ
+          after: であれ、行きます。
+          accept:
+            - text: 夜
+            - text: よる
+      - key: type-5
+        type: fill_blank
+        payload:
+          prompt: Whatever country it is, people are the same. (use 国)
+          before: どんな
+          after: であれ、人は同じだ。
+          accept:
+            - text: 国
+            - text: くに
+      - key: type-6
+        type: fill_blank
+        payload:
+          prompt: Whether man or woman, anyone can enter.
+          before: 男であれ女
+          after: 、誰でも入れる。
+          accept:
+            - text: であれ
+      - key: type-7
+        type: fill_blank
+        payload:
+          prompt: However small it is, a lie is a lie. (use 嘘)
+          before: どんなに小さな
+          after: であれ、嘘は嘘だ。
+          accept:
+            - text: 嘘
+            - text: うそ
+      - key: type-8
+        type: fill_blank
+        payload:
+          prompt: Whatever the price is, I will buy it. (use いくら)
+          before: ねだんが
+          after: であれ、買います。
+          accept:
+            - text: いくら
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: Whatever the job is, I will do it.
+          answer:
+            text: 何の仕事であれやります。
+            tiles:
+              - surface: 何
+                base: 何
+                reading: なに
+                item: ja:word:何:なに
+              - surface: の
+                base: の
+                reading: の
+              - surface: 仕事
+                base: 仕事
+                reading: しごと
+                item: ja:word:仕事:しごと
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: やります
+                base: やる
+                reading: やります
+                item: ja:word:やる:やる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: build-2
+        type: word_bank
+        payload:
+          prompt: Whether a child or an adult, one must pay.
+          answer:
+            text: 子供であれ大人であれお金を払う。
+            tiles:
+              - surface: 子供
+                base: 子供
+                reading: こども
+                item: ja:word:子供:こども
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 大人
+                base: 大人
+                reading: おとな
+                item: ja:word:大人:おとな
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: お金
+                base: お金
+                reading: おかね
+                item: ja:word:お金:おかね
+              - surface: を
+                base: を
+                reading: を
+              - surface: 払う
+                base: 払う
+                reading: はらう
+                item: ja:word:払う:はらう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+      - key: build-3
+        type: word_bank
+        payload:
+          prompt: Even a king cannot do that.
+          answer:
+            text: たとえ王であれそれはできない。
+            tiles:
+              - surface: たとえ
+                base: たとえ
+                reading: たとえ
+                item: ja:word:たとえ:たとえ
+              - surface: 王
+                base: 王
+                reading: おう
+                item: ja:word:王:おう
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: それ
+                base: それ
+                reading: それ
+                item: ja:word:それ:それ
+              - surface: は
+                base: は
+                reading: は
+              - surface: できない
+                base: できる
+                reading: できない
+                item: ja:word:できる:できる
+          distractors:
+            - surface: を
+              base: を
+              reading: を
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: Whoever it is, I will help.
+          answer:
+            text: 誰であれ助けます。
+            tiles:
+              - surface: 誰
+                base: 誰
+                reading: だれ
+                item: ja:word:誰:だれ
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 助けます
+                base: 助ける
+                reading: たすけます
+                item: ja:word:助ける:たすける
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+      - key: order-2
+        type: reorder
+        payload:
+          prompt: Whether summer or winter, they swim.
+          answer:
+            text: 夏であれ冬であれ泳ぐ。
+            tiles:
+              - surface: 夏
+                base: 夏
+                reading: なつ
+                item: ja:word:夏:なつ
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 冬
+                base: 冬
+                reading: ふゆ
+                item: ja:word:冬:ふゆ
+              - surface: であれ
+                base: だ
+                reading: であれ
+              - surface: 泳ぐ
+                base: 泳ぐ
+                reading: およぐ
+                item: ja:word:泳ぐ:およぐ
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+  - key: ja-en:n1:at-the-harbor:words-3
+    type: vocabulary
+    title: Words 3
+    status: published
+    items:
+      - ja:word:走行:そうこう
+      - ja:word:準急:じゅんきゅう
+      - ja:word:始発:しはつ
+      - ja:word:回送:かいそう
+      - ja:word:区間:くかん
+      - ja:word:つりかわ:つりかわ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 合議
+              match: consulting together
+              item: ja:word:合議:ごうぎ
+            - term: 否決
+              match: voting down
+              item: ja:word:否決:ひけつ
+            - term: 多数決
+              match: majority vote
+              item: ja:word:多数決:たすうけつ
+            - term: 発言
+              match: speaking up, remark
+              item: ja:word:発言:はつげん
+            - term: 提示
+              match: presenting, showing
+              item: ja:word:提示:ていじ
+  - key: ja-en:n1:at-the-harbor:words-4
+    type: vocabulary
+    title: Words 4
+    status: published
+    items:
+      - ja:word:旅券:りょけん
+      - ja:word:レンタカー:レンタカー
+      - ja:word:パンク:パンク
+      - ja:word:ドライバー:ドライバー
+      - ja:word:ダンプ:ダンプ
+      - ja:word:インターチェンジ:インターチェンジ
+    exercises:
+      - key: earlier-words
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 申し分
+              match: fault to find, complaint
+              item: ja:word:申し分:もうしぶん
+            - term: 質疑
+              match: question (in a meeting)
+              item: ja:word:質疑:しつぎ
+            - term: 異議
+              match: objection
+              item: ja:word:異議:いぎ
+            - term: 異論
+              match: different opinion
+              item: ja:word:異論:いろん
+            - term: 論議
+              match: argument
+              item: ja:word:論議:ろんぎ
+  - key: ja-en:n1:at-the-harbor:kanji-2
+    type: kanji
+    title: Kanji 循 忌 苑 汐 冶
+    status: published
+    items:
+      - ja:kanji:循
+      - ja:kanji:忌
+      - ja:kanji:苑
+      - ja:kanji:汐
+      - ja:kanji:冶
+  - key: ja-en:n1:at-the-harbor:listening
+    type: listening
+    title: Listening
+    status: published
+  - key: ja-en:n1:at-the-harbor:review
+    type: unit_review
+    title: Unit review
+    status: published
+    exercises:
+      - key: match-1
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 配布
+              match: handing out
+              item: ja:word:配布:はいふ
+            - term: 配給
+              match: rationing
+              item: ja:word:配給:はいきゅう
+            - term: 配分
+              match: allotment
+              item: ja:word:配分:はいぶん
+            - term: 配置
+              match: arrangement, placing
+              item: ja:word:配置:はいち
+            - term: 分配
+              match: distribution, sharing out
+              item: ja:word:分配:ぶんぱい
+      - key: pick-1
+        type: choice
+        payload:
+          prompt: What do you hold in a train when you stand?
+          options:
+            - text: 旅券
+            - text: 桟橋
+            - text: 運賃
+            - text: つりかわ
+          correct: 3
+      - key: pick-2
+        type: choice
+        payload:
+          prompt: What does「タイヤがパンクする」mean?
+          options:
+            - text: The tire is new.
+            - text: The tire turns.
+            - text: The tire is changed.
+            - text: The tire goes flat.
+          correct: 3
+      - key: match-2
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 納入
+              match: delivery, payment
+              item: ja:word:納入:のうにゅう
+            - term: 交付
+              match: issuing (a document)
+              item: ja:word:交付:こうふ
+            - term: 割り当て
+              match: quota, share
+              item: ja:word:割り当て:わりあて
+            - term: 進呈
+              match: presenting (a gift)
+              item: ja:word:進呈:しんてい
+            - term: 寄贈
+              match: donation (of things)
+              item: ja:word:寄贈:きぞう
+      - key: type-1
+        type: fill_blank
+        payload:
+          prompt: We rented a car. (use レンタカー)
+          before: ''
+          after: を借りた。
+          accept:
+            - text: レンタカー
+      - key: type-2
+        type: fill_blank
+        payload:
+          prompt: Whoever it is, they must keep the rules.
+          before: 誰
+          after: 、規則は守らなければならない。
+          accept:
+            - text: であれ
+      - key: match-3
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 募金
+              match: fund-raising
+              item: ja:word:募金:ぼきん
+            - term: 寄与
+              match: contribution
+              item: ja:word:寄与:きよ
+            - term: 基金
+              match: fund
+              item: ja:word:基金:ききん
+            - term: 融資
+              match: financing, loan
+              item: ja:word:融資:ゆうし
+            - term: 補助
+              match: help, subsidy
+              item: ja:word:補助:ほじょ
+      - key: type-3
+        type: fill_blank
+        payload:
+          prompt: The fare went up. (use 運賃)
+          before: ''
+          after: が上がった。
+          accept:
+            - text: 運賃
+            - text: うんちん
+      - key: type-4
+        type: fill_blank
+        payload:
+          prompt: We crossed to the island by ferry. (use フェリー)
+          before: ''
+          after: で島に渡った。
+          accept:
+            - text: フェリー
+      - key: match-4
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 物資
+              match: goods, supplies
+              item: ja:word:物資:ぶっし
+            - term: 補給
+              match: resupply
+              item: ja:word:補給:ほきゅう
+            - term: 補充
+              match: filling up, replacement
+              item: ja:word:補充:ほじゅう
+            - term: 補足
+              match: adding what is missing
+              item: ja:word:補足:ほそく
+            - term: 補償
+              match: compensation
+              item: ja:word:補償:ほしょう
+      - key: build-1
+        type: word_bank
+        payload:
+          prompt: They transport goods by ship.
+          answer:
+            text: 船で荷物を運送する。
+            tiles:
+              - surface: 船
+                base: 船
+                reading: ふね
+                item: ja:word:船:ふね
+              - surface: で
+                base: で
+                reading: で
+              - surface: 荷物
+                base: 荷物
+                reading: にもつ
+                item: ja:word:荷物:にもつ
+              - surface: を
+                base: を
+                reading: を
+              - surface: 運送する
+                base: 運送する
+                reading: うんそうする
+                item: ja:word:運送:うんそう
+          distractors:
+            - surface: が
+              base: が
+              reading: が
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+              - 4
+      - key: match-5
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 賠償
+              match: reparation
+              item: ja:word:賠償:ばいしょう
+            - term: 弁償
+              match: paying for damage
+              item: ja:word:弁償:べんしょう
+            - term: 報酬
+              match: reward, fee
+              item: ja:word:報酬:ほうしゅう
+            - term: 懸賞
+              match: prize contest
+              item: ja:word:懸賞:けんしょう
+            - term: 奨励
+              match: encouragement
+              item: ja:word:奨励:しょうれい
+      - key: order-1
+        type: reorder
+        payload:
+          prompt: The voyage took two months.
+          answer:
+            text: 航海は二か月かかった。
+            tiles:
+              - surface: 航海
+                base: 航海
+                reading: こうかい
+                item: ja:word:航海:こうかい
+              - surface: は
+                base: は
+                reading: は
+              - surface: 二か月
+                base: 二か月
+                reading: にかげつ
+              - surface: かかった
+                base: かかる
+                reading: かかった
+                item: ja:word:かかる:かかる
+          acceptedOrders:
+            - - 0
+              - 1
+              - 2
+              - 3
+      - key: match-6
+        type: match_pairs
+        payload:
+          pairs:
+            - term: 激励
+              match: cheering on
+              item: ja:word:激励:げきれい
+            - term: 提供
+              match: offering
+              item: ja:word:提供:ていきょう
+            - term: 指図
+              match: directions, orders
+              item: ja:word:指図:さしず
+            - term: 指令
+              match: order, command
+              item: ja:word:指令:しれい
+            - term: 指示
+              match: instructions
+              item: ja:word:指示:しじ
+      - key: answer-1
+        type: typed_answer
+        payload:
+          prompt: How do you say “diving”, going under the water?
+          answerLanguage: target
+          accept:
+            - text: 潜水
+            - text: せんすい

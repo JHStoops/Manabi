@@ -52,6 +52,9 @@ const KANJI_ONLY = new Set([
   // #494: チョウ (butterfly) not 腸, シカ (deer) not 歯科, ごく (very) not 語句, マサル (a name) not 勝る, 見といで not 研ぐ,
   // もたれる (lean) not 垂れる, まっていた (waited) not 舞う, タンパ (Tampa) not 短波, and あせも (heat rash) not 焦る.
   ...['腸', '歯科', '語句', '勝る', '研ぐ', '垂れる', '舞う', '短波', '焦る'],
+  // #494: げっぷ (burp) not 月賦, どうしようもない not 仕様, なまり (accent) not 鉛, メモリ (memory) not 目盛り, やだ (no!)
+  // not 矢, and ゾウ (elephant) not 像.
+  ...['月賦', '仕様', '鉛', '目盛り', '矢', '像'],
 ]);
 
 /**
