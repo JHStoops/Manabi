@@ -204,6 +204,19 @@ An imported word needs no entry. Add one only to fix what the import got wrong o
   topics: [ja-en:topic:colors]
 ```
 
+A name that JMdict does not have (亮, 弘前) is written whole, with `level` and `data`, and needs no line in
+`lists/supplementary-words.yaml`:
+
+```yaml
+- key: ja:word:弘前:ひろさき
+  type: word
+  level: N1
+  data:
+    written: 弘前
+    reading: ひろさき
+    senses: [{ partsOfSpeech: [n], meanings: ['Hirosaki (a city in Aomori Prefecture)'] }]
+```
+
 `overrides.senses` replaces the whole sense list. Listing a word here makes the pack own its
 overrides, so re-import resets in-app edits to it: export first, merge, then import.
 
